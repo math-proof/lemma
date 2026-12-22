@@ -5,7 +5,9 @@ import Lemma.Representation.EqIndBotMk
 open CategoryTheory Rep
 
 
-/-- ported from external source -/
+/--
+[Rep_indBotPi_indBotMk](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Rep_indBotPi_indBotMk.lean)
+-/
 @[path]
 private lemma main
   {k G : Type u} [CommRing k] [Group G]
@@ -19,3 +21,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

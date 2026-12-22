@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Lemma.Matrix.CuspSpace
-import Lemma.ZMod.GenusNumerics
+import Lemma.Nat.GenusNumerics
 import Theorem.Int.P2MUtil
 
 open Matrix Matrix.SpecialLinearGroup OnePoint CongruenceSubgroup

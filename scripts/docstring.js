@@ -79,18 +79,30 @@ function generate(rel, attrs) {
   return doc;
 }
 
-function syncGeneratedPaths(names, sourceModule, canonicalPath) {
+export function generatedPathSyncSql(names, sourceModule, canonicalPath, exists = name =>
+  fs.existsSync(path.join(ROOT, 'Lemma', name.replaceAll('.', '/') + '.lean'))) {
   const targets = [...new Set(names)].filter(name =>
-    name !== sourceModule && name !== canonicalPath &&
-    !fs.existsSync(path.join(ROOT, 'Lemma', name.replaceAll('.', '/') + '.lean')));
-  if (!targets.length) return;
+    name !== sourceModule && name !== canonicalPath && !exists(name));
   const sqlText = value => `CONVERT(X'${Buffer.from(value, 'utf8').toString('hex')}' USING utf8mb4)`;
   const pathSql = sqlText(canonicalPath);
-  const rows = targets.map(name =>
-    `(${sqlText(name)}, '[]', NULL, '[]', '[]', JSON_OBJECT('error', JSON_ARRAY(), 'attributeGenerated', CAST('true' AS JSON), 'path', ${pathSql}), '[]')`);
-  const sql = 'INSERT INTO lemma (module, imports, header, declaration, lemma, meta, date) VALUES\n' +
-    rows.join(',\n') +
-    `\nON DUPLICATE KEY UPDATE meta = JSON_SET(IFNULL(meta, '{}'), '$.attributeGenerated', CAST('true' AS JSON), '$.path', ${pathSql});\n`;
+  const statements = [];
+  if (targets.length) {
+    const rows = targets.map(name =>
+      `(${sqlText(name)}, '[]', NULL, '[]', '[]', JSON_OBJECT('error', JSON_ARRAY(), 'attributeGenerated', CAST('true' AS JSON), 'path', ${pathSql}), '[]')`);
+    statements.push('INSERT INTO lemma (module, imports, header, declaration, lemma, meta, date) VALUES\n' +
+      rows.join(',\n') +
+      `\nON DUPLICATE KEY UPDATE meta = JSON_SET(IFNULL(meta, '{}'), '$.attributeGenerated', CAST('true' AS JSON), '$.path', ${pathSql});`);
+  }
+  const keep = targets.length ? ` AND module NOT IN (${targets.map(sqlText).join(', ')})` : '';
+  statements.push(
+    `DELETE FROM lemma WHERE COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') = 'true'` +
+    ` AND JSON_UNQUOTE(JSON_EXTRACT(meta, '$.path')) = ${pathSql}${keep};`,
+  );
+  return { targets, sql: 'START TRANSACTION;\n' + statements.join('\n') + '\nCOMMIT;\n' };
+}
+
+function syncGeneratedPaths(names, sourceModule, canonicalPath) {
+  const { targets, sql } = generatedPathSyncSql(names, sourceModule, canonicalPath);
   const result = spawnSync('mysql', [
     '--port=' + (process.env.MYSQL_PORT || '3306'), '--default-character-set=utf8mb4', '-D', 'axiom',
   ], { cwd: ROOT, input: sql, encoding: 'utf8', windowsHide: true });

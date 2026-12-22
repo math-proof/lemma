@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 import Lemma.Submodule.HopfKer
 
 
-/-- ported from external source -/
+/--
+[HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed.lean)
+-/
 
 private lemma  extend {K : Type u} [Field K] {A : Type v} [CommRing A] [Algebra K A] [Module.Finite K A]
   (C : Subalgebra K A) (Ω : Type x) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
@@ -93,4 +95,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-15
+-- updated on 2026-12-22

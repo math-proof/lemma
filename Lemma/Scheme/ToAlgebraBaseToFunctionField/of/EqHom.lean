@@ -4,7 +4,9 @@ import Theorem.Scheme.CurveModel
 open CategoryTheory AlgebraicGeometry AlgebraicCurve Scheme
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_nonempty_algEquiv_functionField_of_iso](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_nonempty_algEquiv_functionField_of_iso.lean)
+-/
 @[path]
 private lemma main
   {K : Type u} [Field K]
@@ -62,3 +64,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

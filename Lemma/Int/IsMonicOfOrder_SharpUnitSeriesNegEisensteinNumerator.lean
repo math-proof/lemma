@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.UpperHalfPlane.EtaQuotient
+import Lemma.Complex.EtaQuotient
 import Theorem.Int.P2MUtil
 
 open ModularCurve UpperHalfPlane

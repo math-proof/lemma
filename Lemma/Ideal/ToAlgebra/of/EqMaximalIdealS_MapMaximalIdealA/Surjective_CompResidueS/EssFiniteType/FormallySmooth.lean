@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open IsLocalRing
 
 
-/-- ported from external source -/
+/--
+[RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_map_sup_span](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_map_sup_span.lean)
+-/
 @[path]
 private lemma main
   [CommRing A] [IsLocalRing A] [CommRing S] [IsLocalRing S]
@@ -123,3 +125,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

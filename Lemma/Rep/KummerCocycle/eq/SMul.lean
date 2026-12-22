@@ -9,7 +9,9 @@ open Definitions
 open groupCohomology groupCohomology.Kummer
 
 
-/-- ported from external source -/
+/--
+[groupCohomology_Kummer_kummerCocycle_conj](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_groupCohomology_Kummer_kummerCocycle_conj.lean)
+-/
 @[path]
 private lemma main
   [Field k] [Field Ω] [Algebra k Ω]
@@ -24,3 +26,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

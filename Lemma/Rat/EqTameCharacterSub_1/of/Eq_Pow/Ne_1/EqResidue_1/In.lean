@@ -7,7 +7,9 @@ open ValuationSubring
 open scoped Pointwise
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_tameCharacter_sub_one_eq_natCast](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_tameCharacter_sub_one_eq_natCast.lean)
+-/
 
 private lemma tameCharacter_of_mem
   (P : ValuationSubring (AlgebraicClosure ℚ))
@@ -54,4 +56,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-22

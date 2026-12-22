@@ -9,7 +9,9 @@ open Definitions
 open AlgebraicCurve Valuation
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Place_ord_add_eq_of_lt](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Place_ord_add_eq_of_lt.lean)
+-/
 
 private lemma  ord_add_eq_of_lt
   {K F : Type*}
@@ -42,3 +44,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

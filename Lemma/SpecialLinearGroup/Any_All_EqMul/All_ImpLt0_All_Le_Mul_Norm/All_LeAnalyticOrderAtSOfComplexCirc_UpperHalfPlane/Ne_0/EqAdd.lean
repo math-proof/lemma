@@ -87,7 +87,9 @@ private lemma vanish {P : ℍ → ℂ} {W : Set ℍ} {τ₀ : ℍ}
   have := hEq τ.im_pos
   simpa [ofComplex_apply] using this
 
-/-- ported from external source -/
+/--
+[ModularForm_exists_cuspForm_mul_eq_of_forall_analyticOrderAt_le](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularForm_exists_cuspForm_mul_eq_of_forall_analyticOrderAt_le.lean)
+-/
 @[path]
 private lemma main
   {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)}
@@ -203,3 +205,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

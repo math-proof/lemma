@@ -1,6 +1,6 @@
 import Mathlib
 import Lemma.IntermediateField.IgusaFunctionField
-import Lemma.UpperHalfPlane.X1
+import Lemma.Complex.X1
 import Structure.ModularCurve_IgusaFunctionFieldX1
 
 set_option autoImplicit false

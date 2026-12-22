@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 import Lemma.Finset.DedekindSum
 
 
-/-- ported from external source -/
+/--
+[rademacher_phi_level_witness_mod_sixty_eq_thirteen](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_rademacher_phi_level_witness_mod_sixty_eq_thirteen.lean)
+-/
 
 private lemma  two_mul_sum_range_natCast (k : ℕ) :
   2 * ∑ r ∈ Finset.range k, (r : ℚ) = k * ((k : ℚ) - 1) := by
@@ -1547,4 +1549,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-22

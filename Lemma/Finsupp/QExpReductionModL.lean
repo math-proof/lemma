@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.UpperHalfPlane.X1
+import Lemma.Complex.X1
 
 set_option autoImplicit false
 

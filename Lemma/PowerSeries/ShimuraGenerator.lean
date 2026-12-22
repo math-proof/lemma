@@ -1,5 +1,5 @@
 import Lemma.HahnSeries.X0
-import Lemma.UpperHalfPlane.EtaQuotient
+import Lemma.Complex.EtaQuotient
 import Lemma.PowerSeries.TateFormal
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 

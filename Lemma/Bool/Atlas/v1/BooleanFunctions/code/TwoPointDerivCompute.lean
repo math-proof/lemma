@@ -1,3 +1,0 @@
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.TwoPointDerivCompute.booleanFourier.twoPointLogPathFn_eq_log
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.TwoPointDerivCompute.booleanFourier.twoPointLogPathFn_deriv_decomp
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.TwoPointDerivCompute.booleanFourier.twoPointLogSumGap_nonneg

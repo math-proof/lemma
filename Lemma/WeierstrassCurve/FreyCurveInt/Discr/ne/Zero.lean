@@ -5,7 +5,9 @@ open FreyPackage
 open WeierstrassCurve
 
 
-/-- ported from external source -/
+/--
+[FreyPackage_freyCurveInt_discr_ne_zero](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_FreyPackage_freyCurveInt_discr_ne_zero.lean)
+-/
 
 noncomputable def c₄Int (P : FreyPackage) : ℤ :=
   (P.a ^ P.p) ^ 2 + P.a ^ P.p * P.b ^ P.p + (P.b ^ P.p) ^ 2
@@ -151,3 +153,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

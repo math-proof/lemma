@@ -5,7 +5,9 @@ import Theorem.Int.P2MUtil
 open FormalHecke
 
 
-/-- ported from external source -/
+/--
+[FormalHecke_IsEigensystem_isRecursive](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_FormalHecke_IsEigensystem_isRecursive.lean)
+-/
 
 private lemma _root_.FormalHecke.IsEigensystem.prime_pow'
   {R : Type*}
@@ -85,3 +87,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -4,7 +4,9 @@ open Complex
 open Matrix
 
 
-/-- ported from external source -/
+/--
+[Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag.lean)
+-/
 
 private lemma  exp_mul_exp (u v : ℝ) : Complex.exp (u * I) * Complex.exp (v * I) = Complex.exp (((u + v : ℝ) : ℂ) * I) := by
   rw [← Complex.exp_add]; congr 1; push_cast; ring
@@ -101,3 +103,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

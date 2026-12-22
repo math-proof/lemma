@@ -6,7 +6,9 @@ import Definitions.Def_FormalGroup_PointTransport
 open FormalGroup IsLocalRing
 
 
-/-- ported from external source -/
+/--
+[FormalGroup_IsBaseChange_nthSeries_eq_map](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_FormalGroup_IsBaseChange_nthSeries_eq_map.lean)
+-/
 @[path]
 private lemma main
   [CommRing R] [CommRing S]
@@ -40,3 +42,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

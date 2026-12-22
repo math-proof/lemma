@@ -1,7 +1,7 @@
 import Mathlib
 import Theorem.UpperHalfPlane.Gamma0FundamentalSet
 import Lemma.Measure.L2AutomorphicCarrier
-import Lemma.UpperHalfPlane.TruncatedDomainPartition
+import Lemma.Complex.TruncatedDomainPartition
 import Abbrev.AutomorphicForm_L2ProductionInstance
 
 set_option autoImplicit false

@@ -5,7 +5,9 @@ open MeasureTheory LanglandsTunnell.TateLocal Metric
 open scoped NNReal ENNReal Pointwise
 
 
-/-- ported from external source -/
+/--
+[LanglandsTunnell_TateLocal_modulus_complex_eq_nnnorm_sq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_LanglandsTunnell_TateLocal_modulus_complex_eq_nnnorm_sq.lean)
+-/
 
 private lemma  distribHaarChar_complex_eq_nnnorm_sq (z : ℂˣ) :
   distribHaarChar ℂ z = nnnorm (z : ℂ) ^ 2 := by
@@ -52,3 +54,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

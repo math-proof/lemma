@@ -12,6 +12,7 @@ import { json2regex } from '../../server/parser/lean/json2regex.js';
 
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
+import { defBodyExactWarning } from '../defPath.js';
 
 export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'decl-grouping', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
 AST_RULES.add('prefer-cube-root');
@@ -2442,7 +2443,7 @@ function proofStructure(ctx, tree) {
     const {
         LeanTactic, LeanBy, LeanCalc, LeanParenthesis, LeanBracket, LeanSequentialTacticCombinator,
         LeanFrom, LeanStatements, LeanArgsSemicolonSeparated, LeanArgsSpaceSeparated, LeanToken,
-        LeanLemma, LeanTheorem, LeanAssign, LeanColon, LeanArgsCommaSeparated, LeanCaret,
+        LeanLemma, LeanTheorem, LeanDef, LeanAssign, LeanColon, LeanArgsCommaSeparated, LeanCaret,
     } = Lean.classes;
     const warn = (rule, node, word, msg) => {
         if (typeof node?.line !== 'number') return;
@@ -2558,6 +2559,15 @@ function proofStructure(ctx, tree) {
             ctx.warn('term-mode-exact', byLine + 1, byCol + 1,
                 `the proof is a single \`exact\`: use term mode — \`… :=\` (no \`by\`) / \`-- proof\` / \`  ${term}\` (the term without \`exact\`, 2-indented, as in Lemma/Random/Measurable_R.lean); this takes precedence over "prefer \`apply\` instead of \`exact\`"`);
         }
+        if (wantTerm && n instanceof LeanDef) {
+            const hit = defBodyExactWarning(n);
+            if (!hit || typeof hit.line !== 'number') continue;
+            if (hit.sameLine) {
+                const byCol = keywordCol(ctx, hit.line, 'by') - 1;
+                (ctx.termModeExact ??= []).push({ from: hit.line - 1, to: hit.line - 1, byLine: hit.line - 1, byCol });
+            }
+            warn('term-mode-exact', { line: hit.line }, 'by', hit.message);
+        }
     }
 }
 
@@ -2571,10 +2581,11 @@ function proofStructure(ctx, tree) {
  */
 function arithRhsBreak(ctx, tree) {
     if (!ctx.ruleEnabled('proof-binop-newline') || !tree) return;
-    const { LeanAdd, LeanSub, LeanMul, LeanDiv, LeanAppend } = Lean.classes;
+    const { LeanAdd, LeanSub, LeanMul, LeanDiv, LeanAppend, Lean_cdotp } = Lean.classes;
     const warnedLine = (line) => (ctx.warnings || []).some((w) => w.rule === 'proof-binop-newline' && w.line === line);
     for (const n of walk(tree)) {
-        const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul || n instanceof LeanAppend;
+        const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul || n instanceof LeanAppend
+            || (!!Lean_cdotp && n instanceof Lean_cdotp);
         if (!arith) continue;
         const lhsEnd = Lean.lastSourceLine(n.lhs);
         const rhsLine = n.rhs?.line;

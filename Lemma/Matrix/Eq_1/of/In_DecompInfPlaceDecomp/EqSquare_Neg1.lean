@@ -5,7 +5,9 @@ open NumberField
 open scoped NumberField.InfPlaceDecomp
 
 
-/-- ported from external source -/
+/--
+[NumberField_InfPlaceDecomp_eq_one_of_mem_decomp_of_sq_eq_neg_one](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_NumberField_InfPlaceDecomp_eq_one_of_mem_decomp_of_sq_eq_neg_one.lean)
+-/
 @[path]
 private lemma main
   [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] [IsGalois E K]
@@ -40,3 +42,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

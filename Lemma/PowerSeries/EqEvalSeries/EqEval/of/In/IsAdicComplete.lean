@@ -4,7 +4,9 @@ import Lemma.FormalGroup.NSeries
 open FormalGroup
 
 
-/-- ported from external source -/
+/--
+[FormalGroup_exists_ringHom_evalSeries_eq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_FormalGroup_exists_ringHom_evalSeries_eq.lean)
+-/
 
 private lemma  aux {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [uR : UniformSpace R] [DiscreteUniformity R]
@@ -46,3 +48,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

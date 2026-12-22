@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open MeasureTheory Real Filter Topology FourierTransform Complex
 
 
-/-- ported from external source -/
+/--
+[MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral.lean)
+-/
 
 private lemma  setIntegral_fourierChar_Icc (a t : ℝ) (ha : 0 ≤ a) (ht : t ≠ 0) :
   ∫ u in Set.Icc (-a) a, ((𝐞 (-(t * u)) : Circle) : ℂ) =
@@ -147,3 +149,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

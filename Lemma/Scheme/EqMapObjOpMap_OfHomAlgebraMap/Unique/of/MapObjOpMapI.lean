@@ -5,7 +5,9 @@ open CategoryTheory Opposite AlgebraicGeometry Algebra.TensorProduct Algebra.Des
 open scoped TensorProduct
 
 
-/-- ported from external source -/
+/--
+[AlgebraicGeometry_Scheme_existsUnique_section_of_map_i1_eq_map_i2](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicGeometry_Scheme_existsUnique_section_of_map_i1_eq_map_i2.lean)
+-/
 @[path]
 private lemma main
   {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] [Module.FaithfullyFlat R A] [Algebra.FinitePresentation R A]
@@ -53,3 +55,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -1,6 +1,6 @@
 import Mathlib
 import Def.FLTPrelim_Ramification
-import Lemma.UpperHalfPlane.X1Diamond
+import Lemma.Complex.X1Diamond
 import Theorem.WeierstrassCurve.TateModule
 import Def.ModularCurve_X1PrimitiveSpecialization
 import Structure.ModularCurve_X1PrimitiveSpecialization

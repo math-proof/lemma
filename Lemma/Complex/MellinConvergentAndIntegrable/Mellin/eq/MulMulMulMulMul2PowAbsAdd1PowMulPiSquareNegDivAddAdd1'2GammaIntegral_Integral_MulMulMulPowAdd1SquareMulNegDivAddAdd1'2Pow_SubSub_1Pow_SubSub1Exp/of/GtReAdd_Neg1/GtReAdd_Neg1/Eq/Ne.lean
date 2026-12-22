@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 open MeasureTheory Set Real
 
-/-- ported from external source -/
+/--
+[LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral.lean)
+-/
 
 noncomputable def F (a p q κ x : ℝ) (σ w r : ℝ) : ℝ :=
   σ ^ (x - 1) * rexp (-(π * a ^ 2 * σ ^ 2)) *
@@ -647,4 +649,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-22

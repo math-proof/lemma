@@ -4,7 +4,9 @@ import Theorem.Int.P2MUtil
 open scoped Polynomial
 
 
-/-- ported from external source -/
+/--
+[Polynomial_isCoprime_of_monic_of_isCoprime_map_of_maximalIdeal_le_ker](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Polynomial_isCoprime_of_monic_of_isCoprime_map_of_maximalIdeal_le_ker.lean)
+-/
 
 private lemma isCoprime_of_monic_of_isCoprime_map_residue
   {R : Type*} [CommRing R] [IsLocalRing R]
@@ -91,3 +93,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

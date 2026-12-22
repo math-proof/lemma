@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open Polynomial Finset
 
 
-/-- ported from external source -/
+/--
+[fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.lean)
+-/
 
 noncomputable def binom
   {R : Type*}
@@ -178,3 +180,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

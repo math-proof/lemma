@@ -4,7 +4,9 @@ import Lemma.Ideal.IdempotentSplitting
 open IharaLemma Ideal
 
 
-/-- ported from external source -/
+/--
+[IharaLemma_IdempotentSplitting_mem_maxIdeal_iff_apply_toCornerRing_eq_zero](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_IharaLemma_IdempotentSplitting_mem_maxIdeal_iff_apply_toCornerRing_eq_zero.lean)
+-/
 @[path]
 private lemma main
   [CommRing 𝒪] [IsLocalRing 𝒪] [CommRing B] [Algebra 𝒪 B]
@@ -43,3 +45,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -4,7 +4,9 @@ open MeasureTheory
 open scoped ENNReal
 
 
-/-- ported from external source -/
+/--
+[MeasureTheory_exists_section_integral_mul_eq_sum_div_of_forall_eq_of_forall_exists](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_MeasureTheory_exists_section_integral_mul_eq_sum_div_of_forall_eq_of_forall_exists.lean)
+-/
 
 private lemma  exists_section
   {G : Type*}
@@ -144,3 +146,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

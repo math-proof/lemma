@@ -6,7 +6,9 @@ open Polynomial
 open RubinSilverberg
 
 
-/-- ported from external source -/
+/--
+[RubinSilverberg_IsKleinDatum_kleinT_ne_zero](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_RubinSilverberg_IsKleinDatum_kleinT_ne_zero.lean)
+-/
 
 private lemma  map_kleinH
   {R : Type*}
@@ -168,3 +170,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -5,7 +5,9 @@ import Theorem.Int.P2MUtil
 open ModularCurve Int
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_eisensteinTwoCoeff_mul_level](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_eisensteinTwoCoeff_mul_level.lean)
+-/
 
 private lemma filter_divisors_mul_prime {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : n ≠ 0) :
   (n * p).divisors.filter (fun d => ¬ p ∣ d) = n.divisors.filter (fun d => ¬ p ∣ d) := by
@@ -42,3 +44,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -465,21 +465,64 @@ export function compileForDefPath(source) {
   return compile(String(source).replace(unsupportedMeta, "$1    "));
 }
 
+function isNamespaceTrivia(node) {
+  return isBodyTrivia(node) || cls(node) === "LeanDocString";
+}
+
+/** Commands inside a namespace that do not count as declarations for the single-def check. */
+function isNonDeclarationCommand(node) {
+  const c = cls(node);
+  if (c === "Lean_open" || c === "LeanAttribute" || c === "LeanSetOption" || c === "Lean_import") return true;
+  if (c === "LeanArgsSpaceSeparated") {
+    const first = (node.args || []).find((a) => a && !isNamespaceTrivia(a));
+    const head = cls(first) === "LeanToken" ? first.text : "";
+    return head === "variable" || head === "universe";
+  }
+  return false;
+}
+
 function walkModule(ast, visit) {
   const stack = [];
+  const scopes = [];
+  const singleDefNamespaces = new Map();
   for (const node of ast.args || []) {
     const c = cls(node);
     if (c === "Lean_namespace") {
-      stack.push(namespaceName(node));
-    } else if (c === "Lean_section") {
-      stack.push("");
-    } else if (c === "Lean_end") {
-      stack.pop();
-    } else {
-      const declaration = unwrappedCommand(node);
-      if (isDefLike(declaration)) visit(declaration, stack.filter(Boolean));
+      const name = namespaceName(node);
+      stack.push(name);
+      scopes.push({ kind: "namespace", name, node, items: [] });
+      continue;
     }
+    if (c === "Lean_section") {
+      stack.push("");
+      scopes.push({ kind: "section", items: [] });
+      continue;
+    }
+    if (c === "Lean_end") {
+      stack.pop();
+      const scope = scopes.pop();
+      if (!scope) continue;
+      const parent = scopes[scopes.length - 1];
+      if (scope.kind === "section") {
+        if (parent) parent.items.push(...scope.items);
+      } else {
+        if (scope.items.length === 1 && scope.items[0].kind === "def") {
+          singleDefNamespaces.set(scope.items[0].node, { line: scope.node.line, name: scope.name });
+        }
+        if (parent) parent.items.push({ kind: "namespace" });
+      }
+      continue;
+    }
+    if (isNamespaceTrivia(node)) continue;
+    const top = scopes[scopes.length - 1];
+    if (top && !isNonDeclarationCommand(node)) {
+      const declaration = unwrappedCommand(node);
+      top.items.push({ kind: cls(declaration) === "LeanDef" ? "def" : "other", node: declaration });
+    }
+    const declaration = unwrappedCommand(node);
+    if (isDefLike(declaration)) visit(declaration, stack.filter(Boolean));
   }
+  return singleDefNamespaces;
 }
 
 export function unwrappedCommand(node) {
@@ -511,6 +554,45 @@ function matrixNotationWarnings(signature) {
   for (const binder of signature.explicit) visit(binder.typeNode);
   visit(signature.returnNode);
   return warnings;
+}
+
+function isBodyTrivia(node) {
+  const c = cls(node);
+  return c === "LeanCaret" || c === "LeanLineComment" || c === "LeanBlockComment";
+}
+
+/**
+ * A `def` body written as a tactic block whose final top-level tactic is
+ * `exact` (including `:= by exact e`) should use term mode instead:
+ * `def foo … :=` with the term at the body indentation, without `by` / `exact`.
+ * Shared by `defPath.js` and the lint AST rule (`lint/astRules.js`).
+ */
+export function defBodyExactWarning(defNode) {
+  if (cls(defNode) !== "LeanDef") return null;
+  const assignment = (defNode.args || []).find((a) => cls(a) === "LeanAssign");
+  const byNode = (assignment?.args || []).find((a) => cls(a) === "LeanBy");
+  if (!byNode) return null;
+  const body = byNode.arg ?? byNode.args?.[0];
+  let exact = null;
+  if (cls(body) === "LeanTactic" && body.tacticName === "exact") exact = body;
+  else if (cls(body) === "LeanStatements") {
+    const statements = (body.args || []).filter((a) => a && !isBodyTrivia(a));
+    const last = statements[statements.length - 1];
+    if (last && cls(last) === "LeanTactic" && last.tacticName === "exact") exact = last;
+  }
+  if (!exact) return null;
+  const arg = (exact.args || []).find((a) => a && !isBodyTrivia(a));
+  if (!arg) return null;
+  let term = String(arg).replace(/\s+/g, " ").trim();
+  if (term.length > 60) term = `${term.slice(0, 59)}…`;
+  const message = `the def body ends with \`exact\`: use term mode — \`… :=\` (no \`by\`), drop \`exact\`, and write the term at the body indentation (e.g. \`  ${term}\`)`;
+  return {
+    rule: "term-mode-exact",
+    line: byNode.line,
+    sameLine: exact.line === byNode.line,
+    message,
+    info: `[term-mode-exact] ${message}`,
+  };
 }
 
 const inferenceCache = new Map();
@@ -632,7 +714,7 @@ export function defPaths(filePath, options = {}) {
   const ast = compileForDefPath(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const entries = [];
-  walkModule(ast, (node, enclosing) => {
+  const singleDefNamespaces = walkModule(ast, (node, enclosing) => {
     const signature = defSignature(node);
     if (!signature || !signature.name) return;
     const fullName = [...enclosing, signature.name].filter(Boolean).join(".");
@@ -649,8 +731,17 @@ export function defPaths(filePath, options = {}) {
       );
     }
     const warnings = matrixNotationWarnings(signature);
+    const exactWarning = defBodyExactWarning(node);
+    if (exactWarning) warnings.push(`warning:${exactWarning.line}: ${exactWarning.info}`);
     entries.push({ node, signature, fullName, namespace, isTheorem, warnings });
   });
+  for (const entry of entries) {
+    const block = singleDefNamespaces.get(entry.node);
+    if (!block) continue;
+    entry.warnings.push(
+      `warning:${block.line}: [single-def-namespace] namespace \`${block.name}\` contains only a single def: write the fully qualified declaration \`def ${entry.fullName} …\` and remove \`namespace ${block.name}\` / \`end ${block.name}\``,
+    );
+  }
   const missingReturns = entries.filter((entry) => !entry.signature.returnNode);
   if (missingReturns.length) {
     const inferred = inferReturnNodes(source, missingReturns.map((entry) => entry.fullName));

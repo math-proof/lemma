@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open Polynomial Algebra IsCyclotomicExtension
 
 
-/-- ported from external source -/
+/--
+[IsCyclotomicExtension_exists_int_dvd_pow_totient_and_algebraMap_eq_discr_powerBasis](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_IsCyclotomicExtension_exists_int_dvd_pow_totient_and_algebraMap_eq_discr_powerBasis.lean)
+-/
 
 private lemma isIntegral_aeval_int {L : Type v} [CommRing L]
   {ζ : L}
@@ -177,4 +179,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-17
+-- updated on 2026-12-22

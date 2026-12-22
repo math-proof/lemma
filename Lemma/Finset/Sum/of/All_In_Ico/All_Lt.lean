@@ -19,11 +19,11 @@ private lemma main
   let v := fun k : Fin m =>
     (d[k] : ℝ) - (i : ℝ) - (n : ℝ) * (if d[k] ≥ i then (1 : ℝ) else 0)
   (∑ j ∈ Finset.univ.filter (fun j : Fin m => d[j] < i), f i j) =
-    ∑ j ∈ Finset.univ.filter (fun j : Fin m => j.val ≤ v.finArgmax.val), f i j := by
+    ∑ j ∈ Finset.univ.filter (fun j : Fin m => j.val ≤ v.Argmax.val), f i j := by
 -- proof
   intro v
   let x := v
-  let M := x.finArgmax
+  let M := x.Argmax
   have hM : ∀ j, x j ≤ x M := by
     have hm : M ∈ Finset.univ.filter fun k => ∀ j, x j ≤ x k := Finset.min'_mem _ _
     apply (Finset.mem_filter.mp hm).2
@@ -59,4 +59,4 @@ private lemma main
 
 
 -- created on 2022-04-30
--- updated on 2026-12-21
+-- updated on 2026-12-22

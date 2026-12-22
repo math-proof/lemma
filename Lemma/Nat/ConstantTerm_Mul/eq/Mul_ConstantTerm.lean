@@ -4,7 +4,9 @@ import Def.AutomorphicForm_ConstantTerm
 open AutomorphicForm MeasureTheory
 
 
-/-- ported from external source -/
+/--
+[AutomorphicForm_constantTerm_smul](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AutomorphicForm_constantTerm_smul.lean)
+-/
 @[path]
 private lemma main
   [MeasurableSpace Q] [Group G]
@@ -21,3 +23,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

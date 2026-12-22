@@ -6,7 +6,9 @@ open scoped TensorProduct
 open AlgebraicCurve Scheme.TwoChartIntegralModel Scheme
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgInf](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgInf.lean)
+-/
 @[path]
 private lemma main
   {R : Type u} [CommRing R]
@@ -55,3 +57,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

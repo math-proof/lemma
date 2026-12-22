@@ -6,6 +6,9 @@ open Manifold Topology Metric Set
 public section
 
 
+/--
+[SmoothFlow.toFun_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/VectorFieldFlow.lean)
+-/
 @[path]
 private lemma main
   {n : ℕ}
@@ -21,4 +24,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-29
+-- updated on 2026-12-22

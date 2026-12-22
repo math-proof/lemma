@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 
-/-- ported from external source -/
+/--
+[AlgebraicGeometry_isPullback_specMap_awayToAwayRight_awayToAwayLeft](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicGeometry_isPullback_specMap_awayToAwayRight_awayToAwayLeft.lean)
+-/
 @[path]
 private lemma main
   {R : Type u} [CommRing R]
@@ -58,3 +60,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

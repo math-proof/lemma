@@ -5,7 +5,9 @@ open SimpleGraph
 open CerednikDrinfeld.Mumford CerednikDrinfeld List
 
 
-/-- ported from external source -/
+/--
+[CerednikDrinfeld_Mumford_dist_add_dist_sub_dist_sub_dist_eq_two_mul_walkOverlap](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_CerednikDrinfeld_Mumford_dist_add_dist_sub_dist_sub_dist_eq_two_mul_walkOverlap.lean)
+-/
 
 private lemma  sigma_eq_one_or
   {V : Type}
@@ -188,3 +190,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

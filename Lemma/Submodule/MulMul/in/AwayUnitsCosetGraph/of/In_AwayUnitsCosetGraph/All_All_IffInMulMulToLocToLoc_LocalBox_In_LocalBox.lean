@@ -3,7 +3,7 @@ import Initialize.Tactic.Attr.Basic
 import Theorem.Polynomial.DrinfeldHolomorphic
 import Lemma.ValuationSubring.CompletionRatClosure
 import Def.FLTPrelim_Ramification
-import Lemma.UpperHalfPlane.CosetGraphAtPrime
+import Lemma.Complex.CosetGraphAtPrime
 import Theorem.Int.P2MUtil
 open scoped TensorProduct Quaternion NumberField
 open CerednikDrinfeld CerednikDrinfeld.Omega ValuationSubring QuaternionAlgebra IsDedekindDomain UpperHalfPlane Polynomial

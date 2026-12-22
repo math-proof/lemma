@@ -4,7 +4,9 @@ import Initialize.Tactic.Attr.Basic
 open MeasureTheory Set Complex
 
 
-/-- ported from external source -/
+/--
+[AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div.lean)
+-/
 
 private lemma scaledGammaIntegral {a : ℂ} {r : ℝ}
   -- given
@@ -386,4 +388,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-17
+-- updated on 2026-12-22

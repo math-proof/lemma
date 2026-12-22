@@ -11,7 +11,9 @@ open Definitions
 open AlgebraicCurve IsLocalRing Valuation
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt.lean)
+-/
 @[path]
 private lemma main
   [Field K] [Field F] [Algebra K F]
@@ -43,3 +45,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

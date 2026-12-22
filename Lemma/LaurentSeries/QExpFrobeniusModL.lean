@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Lemma.UpperHalfPlane.X1
+public import Lemma.Complex.X1
 public import Lemma.LaurentSeries.FrobeniusModL
 set_option autoImplicit false
 

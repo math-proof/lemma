@@ -1,9 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.UpperHalfPlane.X1
+import Lemma.Complex.X1
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_coeffEmb_jq_ne_zero](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_coeffEmb_jq_ne_zero.lean)
+-/
 @[path]
 private lemma main
   [Field L] [CharZero L] :
@@ -14,3 +16,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -6,6 +6,9 @@ open scoped Topology
 public section
 
 
+/--
+[Complex.betaIntegral_eq_Gamma_mul_div_Lecture18](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture18.lean)
+-/
 @[path]
 private lemma main
   {z w : ℂ}
@@ -19,4 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-29
+-- updated on 2026-12-22

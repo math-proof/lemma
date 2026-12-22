@@ -4,7 +4,9 @@ import Abbrev.AlgebraicCurve_Correspondence
 import Lemma.Scheme.Correspondence
 open AlgebraicCurve
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_finiteAlong_of_isIntegral](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_finiteAlong_of_isIntegral.lean)
+-/
 @[path]
 private lemma main
   [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra.EssFiniteType K F']
@@ -28,4 +30,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-22

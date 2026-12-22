@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 import Lemma.Finset.DedekindSum
 
 
-/-- ported from external source -/
+/--
+[exists_intCast_eq_six_mul_dedekindSum](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_exists_intCast_eq_six_mul_dedekindSum.lean)
+-/
 
 private lemma  two_mul_sum_range_natCast (k : ℕ) :
   2 * ∑ r ∈ Finset.range k, (r : ℚ) = k * ((k : ℚ) - 1) := by
@@ -1232,4 +1234,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-22

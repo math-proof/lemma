@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open scoped NumberField
 
 
-/-- ported from external source -/
+/--
+[NumberField_subgroup_eq_top_of_forall_inertia_le](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_NumberField_subgroup_eq_top_of_forall_inertia_le.lean)
+-/
 @[path]
 private lemma main
   [Field K] [NumberField K] [IsGalois ℚ K]
@@ -56,4 +58,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-22

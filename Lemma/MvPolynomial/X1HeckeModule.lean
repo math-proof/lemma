@@ -1,5 +1,5 @@
 import Theorem.LaurentSeries.X1HeckeOperator
-import Lemma.UpperHalfPlane.X1Diamond
+import Lemma.Complex.X1Diamond
 import Lemma.WeierstrassCurve.JZeroTateModule
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Abbrev.ModularCurve_X1HeckeModule

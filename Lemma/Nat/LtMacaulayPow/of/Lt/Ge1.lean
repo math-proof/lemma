@@ -4,7 +4,9 @@ import Def.Nat_MacaulayPow
 open Nat
 
 
-/-- ported from external source -/
+/--
+[Nat_macaulayPow_lt_macaulayPow_of_lt](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Nat_macaulayPow_lt_macaulayPow_of_lt.lean)
+-/
 
 noncomputable def top (d a : ℕ) : ℕ := Nat.findGreatest (fun k => k.choose (d + 1) ≤ a) (a + d + 1)
 
@@ -144,3 +146,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

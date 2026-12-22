@@ -929,6 +929,19 @@ export function suggestExpressionPath(filePath, lemmaName, options = {}) {
 }
 
 /**
+ * Whether `suggested` already names a different Lemma file. Renaming into an
+ * occupied destination requires `scripts/lemmaMove.js ... --suffix`; when the
+ * suggestion is the source file's own path, no rename is needed.
+ */
+export function suggestedPathCollision(filePath, suggested, options = {}) {
+  if (!suggested) return false;
+  const abs = options.file ? path.resolve(options.file) : path.resolve(filePath);
+  const target = path.join(LEMMA_ROOT, ...String(suggested).split(".")) + ".lean";
+  if (path.resolve(target) === abs) return false;
+  return fs.statSync(target, { throwIfNoEntry: false })?.isFile() ?? false;
+}
+
+/**
  * Parse a lemma file offline and return its conclusion as a `toJSON()` tree.
  *
  * Much cheaper than `suggestExpressionPath`: it skips the section bookkeeping
@@ -1368,7 +1381,8 @@ async function cli() {
     }
     if (options.has("--from")) throw new Error("--from requires --table");
     const { section, imply, givens, path: suggested } = suggestExpressionPath(file, lemmaName);
-    console.log(json ? JSON.stringify({ section, imply, givens, path: suggested }, null, 2) : suggested);
+    const collision = suggestedPathCollision(file, suggested);
+    console.log(json ? JSON.stringify({ section, imply, givens, path: suggested, collision }, null, 2) : suggested);
   } catch (e) {
     console.error(e.message || e);
     process.exitCode = 1;

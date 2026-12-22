@@ -1,5 +1,0 @@
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative.booleanFourier.boolDiscreteDerivative_apply
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative.booleanFourier.flipCoord_insertNth
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative.booleanFourier.ne_flipCoord_iff_insertNth
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative.booleanFourier.influence_filter_card_eq
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative.booleanFourier.influence_eq_l2_norm_sq_discreteDerivative

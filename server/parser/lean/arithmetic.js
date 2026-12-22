@@ -192,11 +192,11 @@ export class LeanMul extends LeanArithmetic {
             rhs = new L.LeanParenthesis(rhs, this.indent, level);
             rhs.is_closed = true;
         }
-        if (lhs instanceof L.LeanParenthesis && lhs.arg instanceof LeanDiv) {
+        // A negative leading factor needs no grouping: TeX reads `-x y` as
+        // `(-x)y`. Drop both the source pair of `(-x) * y` and the old
+        // synthesized `LeanParenthesis` wrapper around a bare `-x`.
+        if (lhs instanceof L.LeanParenthesis && (lhs.arg instanceof LeanDiv || lhs.arg instanceof LeanNeg)) {
             lhs = lhs.arg;
-        } else if (lhs instanceof LeanNeg) {
-            lhs = new L.LeanParenthesis(lhs, this.indent, level);
-            lhs.is_closed = true;
         }
         return [lhs.toLatex(syntax), rhs.toLatex(syntax)];
     }

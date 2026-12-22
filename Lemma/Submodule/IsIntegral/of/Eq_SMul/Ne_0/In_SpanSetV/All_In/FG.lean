@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open Polynomial
 
 
-/-- ported from external source -/
+/--
+[IsIntegral_of_mem_span_of_apply_eq_smul](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_IsIntegral_of_mem_span_of_apply_eq_smul.lean)
+-/
 
 noncomputable def restr
   {V : Type*}
@@ -86,3 +88,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

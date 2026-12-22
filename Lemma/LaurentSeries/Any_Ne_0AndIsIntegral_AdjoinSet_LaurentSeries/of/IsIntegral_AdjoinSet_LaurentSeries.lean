@@ -4,7 +4,9 @@ import Theorem.LaurentSeries.LaurentCoeff
 import Lemma.HahnSeries.X0
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat.lean)
+-/
 
 private lemma  adjoinRat_exists_int_mul_mem_adjoinInt (t : LaurentSeries ℚ) {y : LaurentSeries ℚ}
   (hy : y ∈ Algebra.adjoin ℚ ({t} : Set (LaurentSeries ℚ))) :
@@ -92,3 +94,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

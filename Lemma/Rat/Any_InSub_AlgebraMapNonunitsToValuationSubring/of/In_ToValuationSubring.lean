@@ -10,7 +10,9 @@ open AlgebraicCurve Valuation
 open scoped Pointwise
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Place_exists_sub_algebraMap_mem_nonunits_of_isAlgClosed](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Place_exists_sub_algebraMap_mem_nonunits_of_isAlgClosed.lean)
+-/
 @[path]
 private lemma main
   [Field κ'] [IsAlgClosed κ'] [Field F'] [Algebra κ' F']
@@ -41,3 +43,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

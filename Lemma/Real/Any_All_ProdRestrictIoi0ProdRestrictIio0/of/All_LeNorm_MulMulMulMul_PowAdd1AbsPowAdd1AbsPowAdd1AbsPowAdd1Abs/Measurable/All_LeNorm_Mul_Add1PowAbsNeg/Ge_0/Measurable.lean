@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open MeasureTheory Set
 
 
-/-- ported from external source -/
+/--
+[LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound.lean)
+-/
 
 lemma one_add_pow_mul_gauss_le (N : ℕ) (z : ℝ) :
   (1 + |z|) ^ N * Real.exp (-(Real.pi * z ^ 2)) ≤ Real.exp ((N : ℝ) ^ 2 / (2 * Real.pi)) * Real.exp (-(Real.pi / 2) * z ^ 2) := by
@@ -525,3 +527,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

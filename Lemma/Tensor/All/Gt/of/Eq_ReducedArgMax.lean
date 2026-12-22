@@ -10,19 +10,19 @@ private lemma main
   {x : Fin n → ℝ}
   {M : Fin n}
 -- given
-  (h : M = x.finArgmax) :
+  (h : M = x.Argmax) :
 -- imply
   ∀ k : Fin n, (k : ℕ) < (M : ℕ) → x[M] > x[k] := by
 -- proof
   subst h
   intro k hk
-  have hm : x.finArgmax ∈ Finset.univ.filter fun i : Fin n => ∀ j : Fin n, x[j] ≤ x[i] :=
+  have hm : x.Argmax ∈ Finset.univ.filter fun i : Fin n => ∀ j : Fin n, x[j] ≤ x[i] :=
     Finset.min'_mem _ _
   by_contra! he
-  apply not_le_of_gt (show k < x.finArgmax from hk)
+  apply not_le_of_gt (show k < x.Argmax from hk)
   exact Finset.min'_le _ _
     (Finset.mem_filter.mpr ⟨Finset.mem_univ k, fun j => ((Finset.mem_filter.mp hm).2 j).trans he⟩)
 
 
 -- created on 2023-11-05
--- updated on 2026-12-21
+-- updated on 2026-12-22

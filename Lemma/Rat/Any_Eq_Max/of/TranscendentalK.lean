@@ -9,7 +9,9 @@ open Definitions
 open AlgebraicCurve Valuation
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_exists_divisor_eq_max_ord_sub_algebraMap](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_exists_divisor_eq_max_ord_sub_algebraMap.lean)
+-/
 @[path]
 private lemma main
   [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F]
@@ -32,3 +34,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

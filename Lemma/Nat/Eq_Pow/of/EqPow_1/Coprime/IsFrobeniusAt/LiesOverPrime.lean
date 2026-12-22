@@ -5,7 +5,9 @@ import Def.EllipticCurve_FrobeniusTrace
 import Theorem.WeierstrassCurve.FrobeniusTrace
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one.lean)
+-/
 @[path]
 private lemma main
   [Field K] [Field L] [Algebra K L]
@@ -86,3 +88,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

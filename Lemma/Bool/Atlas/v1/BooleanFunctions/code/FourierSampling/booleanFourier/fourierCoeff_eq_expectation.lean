@@ -1,4 +1,5 @@
 import Mathlib
+import Initialize.Tactic.Attr.Basic
 import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierExpansion
 open BooleanFourier Bool
 
@@ -28,4 +29,4 @@ lemma BooleanFourier.fourierCoeff_eq_expectation
 
 
 -- created on 2026-10-23
--- updated on 2026-11-24
+-- updated on 2026-12-22

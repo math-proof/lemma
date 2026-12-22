@@ -4,7 +4,9 @@ import Lemma.LinearMap.TateCohomology
 open CategoryTheory Rep
 
 
-/-- ported from external source -/
+/--
+[Rep_exact_tateH0Map_tateH0Map](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Rep_exact_tateH0Map_tateH0Map.lean)
+-/
 @[path]
 private lemma main
   [CommRing k] [Group G] [Fintype G]
@@ -67,3 +69,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

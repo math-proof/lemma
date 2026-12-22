@@ -6,7 +6,7 @@ open scoped MatrixGroups Topology
 
 noncomputable section
 
-namespace UpperHalfPlane.SmoothedFundamental
+namespace Complex.SmoothedFundamental
 
 
 theorem coe_smul (γ : SL(2, ℤ)) (τ : ℍ) : ((γ • τ : ℍ) : ℂ) = mob γ τ := by
@@ -156,10 +156,10 @@ theorem tsupport_puCut_subset (T : ℝ) : tsupport (puCut T) ⊆ box T :=
 theorem puCut_eq_pu_of_im_le {T : ℝ} {z : ℂ} (h : z.im ≤ T) : puCut T z = pu T z := by
   rw [puCut, gcut_eq_one h, mul_one]
 
-end UpperHalfPlane.SmoothedFundamental
+end Complex.SmoothedFundamental
 
 
-namespace UpperHalfPlane.SmoothedFundamental
+namespace Complex.SmoothedFundamental
 
 theorem smoothedFundamental_nonneg (Γ : Subgroup SL(2, ℤ)) (T : ℝ) (z : ℂ) :
     0 ≤ ModularCurve.smoothedFundamental Γ T z :=
@@ -170,6 +170,6 @@ theorem smoothedFundamental_eq_sum (Γ : Subgroup SL(2, ℤ)) [Fintype (SL(2, �
       ∑ q : SL(2, ℤ) ⧸ Γ, puCut T (mob (Quotient.out q) z) :=
   finsum_eq_sum_of_fintype _
 
-end UpperHalfPlane.SmoothedFundamental
+end Complex.SmoothedFundamental
 
 end

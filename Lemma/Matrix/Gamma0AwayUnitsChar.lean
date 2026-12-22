@@ -1,5 +1,5 @@
 import Lemma.Matrix.Main
-import Lemma.ZMod.Gamma0UnitsChar
+import Lemma.Nat.Gamma0UnitsChar
 import Lemma.Matrix.IharaAmalgamMap
 import Mathlib.Data.ZMod.Basic
 

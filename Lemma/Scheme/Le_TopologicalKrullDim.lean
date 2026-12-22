@@ -4,7 +4,9 @@ open CategoryTheory AlgebraicGeometry
 open TensorProduct IsLocalRing TopologicalSpace Topology
 
 
-/-- ported from external source -/
+/--
+[AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le.lean)
+-/
 
 private lemma  spanFinrank_maximalIdeal_le_finrank_kaehler
   (L P : Type*) [CommRing L] [CommRing P] [Algebra L P] [IsLocalRing P] [IsNoetherianRing P]
@@ -184,3 +186,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

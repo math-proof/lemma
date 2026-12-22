@@ -8,8 +8,8 @@ public import Mathlib.Data.Finset.Max
 @[expose] public section
 
 /-- The first index attaining the maximum of a nonempty vector.
-Mathlib reserves `Function.argmax` for well-founded orders. -/
-noncomputable def Function.finArgmax {n : ℕ} {α : Type*} [NeZero n] [LinearOrder α]
+Named `Argmax` because Mathlib already defines `argmax`. -/
+noncomputable def Function.Argmax {n : ℕ} {α : Type*} [NeZero n] [LinearOrder α]
     (x : Fin n → α) : Fin n :=
   (Finset.univ.filter fun i => ∀ j, x j ≤ x i).min' (by
     obtain ⟨i, hi⟩ := Finite.exists_max x

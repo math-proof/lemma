@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.UpperHalfPlane.X1
+import Lemma.Complex.X1
 import Theorem.LaurentSeries.LaurentCoeff
 import Theorem.Int.P2MUtil
 

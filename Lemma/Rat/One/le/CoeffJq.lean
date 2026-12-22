@@ -7,7 +7,9 @@ open PowerSeries Finset
 open ModularCurve HahnSeries
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_one_le_coeff_jq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_one_le_coeff_jq.lean)
+-/
 
 private noncomputable def geomSeries (d : ℕ) : PowerSeries ℤ :=
   PowerSeries.mk fun k => if d ∣ k then 1 else 0
@@ -380,3 +382,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

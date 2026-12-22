@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open Filter Topology Finset Set
 
 
-/-- ported from external source -/
+/--
+[Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant.lean)
+-/
 
 noncomputable def term (s : ℂ) (k : ℕ) : ℂ := 1 / ((k : ℂ) + 1) - 1 / ((k : ℂ) + s)
 
@@ -538,4 +540,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-15
+-- updated on 2026-12-22

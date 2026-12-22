@@ -7,7 +7,9 @@ open ValuationSubring
 open scoped Pointwise
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one.lean)
+-/
 
 private lemma residue_eq_one_of_pow_prime_pow_eq_one
   (P : ValuationSubring (AlgebraicClosure ℚ))
@@ -44,4 +46,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-22

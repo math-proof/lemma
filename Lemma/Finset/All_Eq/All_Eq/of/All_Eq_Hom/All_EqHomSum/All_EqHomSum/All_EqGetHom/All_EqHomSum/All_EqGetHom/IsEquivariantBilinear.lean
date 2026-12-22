@@ -4,7 +4,9 @@ import Lemma.Rep.CupProduct
 open CategoryTheory
 
 
-/-- ported from external source -/
+/--
+[Rep_coind_pairing_adjoint](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Rep_coind_pairing_adjoint.lean)
+-/
 @[path]
 private lemma main
   {k G : Type u} [CommRing k] [Group G]
@@ -57,3 +59,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

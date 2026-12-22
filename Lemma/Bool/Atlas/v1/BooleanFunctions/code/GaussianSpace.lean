@@ -1,2 +1,0 @@
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.GaussianSpace.gaussianSpace.stdGaussianDensity_eq_gaussianPDFReal
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.GaussianSpace.gaussianSpace.integral_stdGaussianDensity_eq_one

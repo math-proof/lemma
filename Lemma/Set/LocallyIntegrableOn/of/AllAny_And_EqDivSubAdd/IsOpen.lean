@@ -4,7 +4,9 @@ open MeasureTheory Filter Metric Set
 open scoped Topology
 
 
-/-- ported from external source -/
+/--
+[Complex_locallyIntegrableOn_of_simplePoles](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Complex_locallyIntegrableOn_of_simplePoles.lean)
+-/
 
 private lemma  integrableOn_const_div (c : ℂ) (r : ℝ) :
   IntegrableOn (fun x : ℂ => c / x) (ball 0 r) := by
@@ -76,3 +78,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

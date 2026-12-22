@@ -7,6 +7,9 @@ open scoped ENNReal MeasureTheory
 public section
 
 
+/--
+[IsExchangeableEventWrt.measurableSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HewittSavage.lean)
+-/
 @[path]
 private lemma main
   [MeasurableSpace Ω]
@@ -27,4 +30,4 @@ and identically distributed) and `E` is an exchangeable event (i.e. `E ∈ ℰ`,
 
 
 -- created on 2026-10-23
--- updated on 2026-11-29
+-- updated on 2026-12-22

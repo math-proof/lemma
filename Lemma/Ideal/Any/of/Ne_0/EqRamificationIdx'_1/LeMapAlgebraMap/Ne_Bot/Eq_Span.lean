@@ -4,7 +4,9 @@ open scoped Pointwise
 open IsDedekindDomain WithZero
 
 
-/-- ported from external source -/
+/--
+[IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one.lean)
+-/
 @[path]
 private lemma main
   {A : Type u} [CommRing A] [IsDedekindDomain A]
@@ -70,3 +72,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

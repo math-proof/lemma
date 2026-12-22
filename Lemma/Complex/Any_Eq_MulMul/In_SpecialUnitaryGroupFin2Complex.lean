@@ -4,7 +4,9 @@ import Syntax.LinearAlgebra.Matrix.Pow
 open Complex Matrix
 
 
-/-- ported from external source -/
+/--
+[Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag.lean)
+-/
 
 private lemma exp_mul_exp
 -- given
@@ -126,4 +128,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-16
+-- updated on 2026-12-22

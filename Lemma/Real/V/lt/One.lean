@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.UpperHalfPlane.FormalUpperHalfPlaneFrame
+import Lemma.Complex.FormalUpperHalfPlaneFrame
 open CerednikDrinfeld.Omega CerednikDrinfeld.FormalOmega
 
 

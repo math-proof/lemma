@@ -4,7 +4,9 @@ open Matrix Finset
 open scoped MatrixGroups
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_surjective_specialLinearGroup_map_zmod](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_surjective_specialLinearGroup_map_zmod.lean)
+-/
 
 private noncomputable def primeSel (c d : ℤ) : ℕ :=
   ∏ p ∈ c.natAbs.primeFactors, if p ∣ d.natAbs then 1 else p
@@ -165,3 +167,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

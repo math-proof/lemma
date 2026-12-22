@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open Topology Polynomial Filter
 
 
-/-- ported from external source -/
+/--
+[Complex_exists_differentiableOn_forall_eval_map_eval_eq_zero_iff_eq_of_derivative_ne_zero_pi](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Complex_exists_differentiableOn_forall_eval_map_eval_eq_zero_iff_eq_of_derivative_ne_zero_pi.lean)
+-/
 @[path]
 private lemma main
   {n : ℕ}
@@ -95,3 +97,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

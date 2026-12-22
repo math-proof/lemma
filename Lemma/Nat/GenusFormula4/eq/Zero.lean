@@ -4,7 +4,9 @@ import Def.ModularCurve_GenusNumerics
 open ModularCurve
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_genusFormula_four](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_genusFormula_four.lean)
+-/
 
 private lemma  divisors_eq : Nat.divisors 4 = {1, 2, 4} := by decide
 
@@ -39,3 +41,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

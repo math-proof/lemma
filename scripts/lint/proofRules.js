@@ -53,7 +53,7 @@ function continuesTerm(P, i) {
 // ---------------------------------------------------------------------------------------------------------------
 // proof body
 
-const BINOPS = ['++', ':', '+', '-', '*', '/', '=', '≠', '>', '<', '≥', '≤'];
+const BINOPS = ['++', ':', '+', '-', '*', '/', '⬝ᵥ', '⬝', '=', '≠', '>', '<', '≥', '≤'];
 const NOT_BINOP = /^(:=|<;>|<\||<->|<-|<;|=>|->|>>|\*>|\*\]|\*,|\*\)|-\/|-\]|-,|-⟩|\/\\|<>|<\$>|<\*>)/;
 /** a `calc` step head: `_ =`, `_ ≤`, `_ <`, … (not a lone binder `_`) */
 const CALC_STEP = /^_\s*[=≠<>≤≥↔∼≈≃≅]/;
@@ -91,10 +91,12 @@ export function proofRules(ctx) {
             const d = b.decl;
             const proofStart = d.markers.proof != null && d.markers.proof > d.sig.assign.line ? d.markers.proof + 1 : d.sig.assign.line + 1;
 
-            // `++` and binary `-` opening a continuation line in a declaration
+            // `++`, binary `-`, and `⬝` opening a continuation line in a declaration
             // statement. Inside parentheses a line-leading `-` is parsed as unary
             // `LeanNeg`, so the AST `LeanSub` check does not see it. A `-` after a
             // line that ends with an operator or `:=` stays unary and is silent.
+            // A line-leading `⬝` parses as `Lean_cdotp` with an empty placeholder
+            // LHS, so `arithRhsBreak` does not see the split either.
             if (wantBinop) {
                 const sigEnd = d.sig.assign.line;
                 for (let i = d.line; i <= sigEnd; i++) {
@@ -105,7 +107,7 @@ export function proofRules(ctx) {
                         if (/^-\s*[⟩,|)]/.test(t)) continue;
                         const pk = prevCode(P, i);
                         if (pk >= i || /([=≠<>≤≥+\-*/(\[,:]|:=|=>|↦)\s*$/.test(P.code[pk])) continue;
-                    } else if (op !== '++') continue;
+                    } else if (op !== '++' && op !== '⬝' && op !== '⬝ᵥ') continue;
                     ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1,
                         `line starts with \`${op}\`: keep the binary operator on the previous line (no line break before \`${op}\`)`);
                 }

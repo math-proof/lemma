@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 import Lemma.Scheme.Correspondence
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Divisor_exists_pullbackAlong_single_one_eq_sum](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Divisor_exists_pullbackAlong_single_one_eq_sum.lean)
+-/
 
 private lemma  exists_fin_sum_eq_sum_nsmul {α M : Type*} [DecidableEq α] [AddCommMonoid M] (s : Finset α)
   (e : α → ℕ) (f : α → M) :
@@ -78,3 +80,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

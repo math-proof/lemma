@@ -5,7 +5,9 @@ import Def.WeierstrassCurve_VariableChangePointEquiv
 open WeierstrassCurve
 
 
-/-- ported from external source -/
+/--
+[FLT_ModelTransfer_card_eq_of_variableChange_smul_eq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq.lean)
+-/
 @[path]
 private lemma main
   [Field K] [DecidableEq K]
@@ -20,3 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

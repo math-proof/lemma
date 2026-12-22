@@ -11,6 +11,7 @@
 import { Closable } from '../node.js';
 import { LeanUnary } from './abstract.js';
 import { Lean } from './base.js';
+import { leanIsInfixContinue } from './utility.js';
 
 const L = Lean.classes;
 
@@ -344,6 +345,17 @@ export class LeanParenthesis extends LeanPairedGroup {
                 const c = new L.LeanCaret(indent, caret.level);
                 host.parent.replace(host, new L.LeanArgsSpaceSeparated([host, c], host.indent, caret.level));
                 return c;
+            }
+            // `(lhs\n    + rhs)` — an infix operator that opens the continuation
+            // line continues the completed term, it is not another argument of
+            // the open group. Give the operator's column to the completed term so
+            // `push_arithmetic` builds a binary with `opLeadIndent`; opening an
+            // indented argument list here would leave a fresh caret and make
+            // `+` a unary `LeanPlus` (see `leanInfixContinue`). `|` is excluded:
+            // it opens a `LeanCond` through `insert_bar`, which needs a caret.
+            if (indent > this.indent && next !== '|' && leanIsInfixContinue(next)) {
+                caret.pendingOpLead = indent;
+                return caret;
             }
             return this.push_args_indented(indent, newline_count, false);
         }

@@ -5,7 +5,9 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Algebra CategoryTheory.Algebra IsLocalRing TensorProduct Algebra.TensorProduct
 
 
-/-- ported from external source -/
+/--
+[AlgebraicGeometry_exists_etale_nhd_of_flat_stalkMap_of_map_maximalIdeal_eq_of_isIso_residueFieldMap](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicGeometry_exists_etale_nhd_of_flat_stalkMap_of_map_maximalIdeal_eq_of_isIso_residueFieldMap.lean)
+-/
 
 private lemma  Algebra.isEtaleAt_of_isUnramifiedAt_of_flat_localization
   {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S]
@@ -148,3 +150,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

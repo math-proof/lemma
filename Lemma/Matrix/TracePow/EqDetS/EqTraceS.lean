@@ -3,7 +3,9 @@ import Notation.Algebra.Power
 import Syntax.LinearAlgebra.Matrix.Pow
 
 
-/-- ported from external source -/
+/--
+[Matrix_trace_pow_eq_of_trace_eq_of_det_eq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Matrix_trace_pow_eq_of_trace_eq_of_det_eq.lean)
+-/
 @[path]
 private lemma main
   [CommRing R]
@@ -38,4 +40,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-21
+-- updated on 2026-12-22

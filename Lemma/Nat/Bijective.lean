@@ -4,7 +4,9 @@ import Lemma.LinearMap.TateCohomology
 open CategoryTheory groupCohomology
 
 
-/-- ported from external source -/
+/--
+[groupCohomology_bijective_map_top_subtype](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_groupCohomology_bijective_map_top_subtype.lean)
+-/
 @[path]
 private lemma main
   [CommRing k] [Group G]
@@ -41,3 +43,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

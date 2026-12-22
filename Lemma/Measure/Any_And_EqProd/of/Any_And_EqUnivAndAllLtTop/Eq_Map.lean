@@ -4,7 +4,9 @@ open MeasureTheory MeasureTheory.Measure Set
 open scoped ENNReal NNReal
 
 
-/-- ported from external source -/
+/--
+[MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left.lean)
+-/
 
 noncomputable def slice
   {G : Type*}
@@ -204,3 +206,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

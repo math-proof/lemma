@@ -78,6 +78,42 @@ function commute(module, index) {
   }
 }
 
+export function docstringGeneratedModules(source) {
+  const names = [];
+  const text = String(source ?? '');
+  for (const match of text.matchAll(/\/--([\s\S]*?)-\//g)) {
+    const body = match[1];
+    const header = /^[ \t]*(?:attribute generated:|\| attributes \| lemma \|)[ \t]*$/m.exec(body);
+    if (!header) continue;
+    const tail = body.slice(header.index + header[0].length);
+    for (const line of tail.split(/\r?\n/)) {
+      const bullet = /^- \[[^\]]+\]\(\?lemma=([^\r\n]+)\)\s*$/.exec(line);
+      if (bullet) {
+        names.push(bullet[1].trim());
+        continue;
+      }
+      const table = /^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/.exec(line);
+      if (!table) continue;
+      const attr = table[1].trim();
+      const name = table[2].trim();
+      if (!attr || attr === 'attributes' || !name || name.startsWith(':')) continue;
+      names.push(name);
+    }
+  }
+  return [...new Set(names)];
+}
+
+export function declaresModuleName(source, module) {
+  const text = String(source ?? '')
+    .replace(/\/-[\s\S]*?-\//g, ' ')
+    .replace(/--[^\n]*/g, ' ');
+  const escape = value => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const keyword = '(?:lemma|theorem|def|abbrev|instance|opaque|axiom|structure|class|inductive)';
+  if (new RegExp('\\b' + keyword + '\\s+' + escape(module) + '(?=\\s|:|$)', 'mu').test(text)) return true;
+  const tail = String(module).split('.').at(-1) || '';
+  return Boolean(tail) && new RegExp('\\b' + keyword + '\\s+' + escape(tail) + '(?=\\s|:|\\(|\\{|\\[|$)', 'mu').test(text);
+}
+
 export function syntheticModules(module, source, file, log = console.log) {
   const main = /\n@\[\s*path,\s*([^\]]+)\]/.exec(source);
   if (!main) return [];

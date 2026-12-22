@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open PrimeSpectrum
 
 
-/-- ported from external source -/
+/--
+[PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_of_isLocallyConstant](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_of_isLocallyConstant.lean)
+-/
 
 private lemma  exists_completeOrthogonalIdempotents_of_isLocallyConstant
   {T : Type*} [CommRing T] {Y : Type*} (f : PrimeSpectrum T → Y) (hf : IsLocallyConstant f) :
@@ -73,3 +75,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

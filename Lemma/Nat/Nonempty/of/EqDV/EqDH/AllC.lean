@@ -4,7 +4,9 @@ import Def.AlgebraicGeometry_DoubleComplex
 open DoubleComplex
 
 
-/-- ported from external source -/
+/--
+[DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv.lean)
+-/
 
 private lemma helper_main
   {R : Type u} [CommRing R] (D D' : DoubleComplex.Bounded R)
@@ -89,3 +91,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

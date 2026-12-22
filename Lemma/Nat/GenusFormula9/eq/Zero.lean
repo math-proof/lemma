@@ -4,7 +4,9 @@ import Def.ModularCurve_GenusNumerics
 open ModularCurve
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_genusFormula_nine](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_genusFormula_nine.lean)
+-/
 
 private lemma  divisors_eq : Nat.divisors 9 = {1, 3, 9} := by decide
 
@@ -39,3 +41,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

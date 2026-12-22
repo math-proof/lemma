@@ -4,7 +4,7 @@ import path from 'node:path';
 import { homedir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { syntheticModules } from './bulkRunAttributes.js';
+import { syntheticModules, docstringGeneratedModules, declaresModuleName } from './bulkRunAttributes.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sqlString = value => "'" + value.replaceAll('\\', '\\\\').replaceAll("'", "''") + "'";
@@ -80,6 +80,7 @@ function dateMetadata(source) {
 function scan(modules, included) {
   const disk = new Map();
   const synthetic = new Set();
+  const generated = new Map();
   const selectedRoots = new Set(modules.map(module => module.split(/[.*]/)[0]));
   let lineCount = 0;
   for (const file of walk('Lemma')) {
@@ -98,10 +99,40 @@ function scan(modules, included) {
     disk.set(module, { imports, date: dateMetadata(source) });
     // Preserve legacy generated rows that predate the docstring ownership flag.
     for (const target of syntheticModules(module, source, file)) {
-      if (!fs.existsSync(lemmaFile(target))) synthetic.add(target);
+      if (!fs.existsSync(lemmaFile(target))) {
+        synthetic.add(target);
+        generated.set(target, module);
+      }
+    }
+    for (const target of docstringGeneratedModules(source)) {
+      if (!fs.existsSync(lemmaFile(target))) {
+        synthetic.add(target);
+        generated.set(target, module);
+      }
     }
   }
-  return { disk, synthetic, lineCount };
+  return { disk, synthetic, generated, lineCount };
+}
+
+export function staleGeneratedRows(rows, { disk, generated, full, readSource }) {
+  const synthetic = new Set();
+  const retained = new Set();
+  const stale = [];
+  for (const row of rows) {
+    if (row.attributeGenerated !== 'true' || disk.has(row.module)) continue;
+    if (!full || generated.has(row.module)) {
+      synthetic.add(row.module);
+      continue;
+    }
+    const canonical = row.path;
+    if (canonical && disk.has(canonical) &&
+        !declaresModuleName(readSource ? readSource(canonical) : '', row.module)) {
+      stale.push({ module: row.module, path: canonical });
+    } else {
+      retained.add(row.module);
+    }
+  }
+  return { synthetic, retained, stale };
 }
 
 function diagnostics(log, included) {
@@ -264,7 +295,7 @@ function run({ modules, limit, dryRun }) {
   const logFile = prefix + '.log';
   const sqlFile = 'scripts/sql/test' + tag + '.sql';
   if (dryRun) {
-    const { disk, synthetic, lineCount } = scan(modules, included);
+    const { disk, synthetic, generated, lineCount } = scan(modules, included);
     console.log('log = ' + logFile);
     console.log('SQL = ' + sqlFile);
     console.log('total theorems  = ' + disk.size);
@@ -309,7 +340,7 @@ function run({ modules, limit, dryRun }) {
     };
 
     console.log('log = ' + logFile);
-    const { disk, synthetic, lineCount } = scan(modules, included);
+    const { disk, synthetic, generated, lineCount } = scan(modules, included);
     const imports = [...disk.keys()].map(module => 'import Lemma.' + module + '\n');
     fs.writeFileSync(prefix + '.lean', imports.join(''));
     fs.writeFileSync(logFile, '');
@@ -349,7 +380,7 @@ function run({ modules, limit, dryRun }) {
       return result.text;
     };
     const select = () => mysql(['--batch', '--skip-column-names', '--raw', '-D', 'axiom', '-e',
-      "SELECT module, imports, COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') FROM lemma"]);
+      "SELECT module, imports, COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), ''), COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.path')), '') FROM lemma"]);
     let snapshot = select();
     if (/Unknown database 'axiom'/.test(snapshot.text)) {
       console.log('CREATE DATABASE axiom;');
@@ -363,12 +394,28 @@ function run({ modules, limit, dryRun }) {
       snapshot = select();
     }
     const oldImports = new Map();
+    const snapshotRows = [];
     for (const line of check(snapshot).split(/\r?\n/)) {
-      const [module, imports, attributeGenerated] = line.split('\t');
+      const [module, imports, attributeGenerated, path] = line.split('\t');
       if (module && imports) oldImports.set(module, imports);
-      if (attributeGenerated === 'true' && !disk.has(module)) synthetic.add(module);
+      if (module) snapshotRows.push({ module, attributeGenerated, path: path || '' });
     }
+    const classified = staleGeneratedRows(snapshotRows, {
+      disk, generated, full,
+      readSource: module => fs.readFileSync(lemmaFile(module), 'utf8'),
+    });
+    for (const module of classified.synthetic) synthetic.add(module);
+    const generatedProtected = new Set([...synthetic, ...classified.retained]);
     if (sql) process.stdout.write(check(mysql(['-D', 'axiom'], sql)));
+    if (full && classified.stale.length) {
+      const clauses = classified.stale.map(({ module, path }) =>
+        'module = ' + sqlString(module) +
+        " AND JSON_UNQUOTE(JSON_EXTRACT(meta, '$.path')) = " + sqlString(path));
+      process.stdout.write(check(mysql(['-D', 'axiom'],
+        "DELETE FROM lemma WHERE COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') = 'true' AND (" +
+        clauses.join(' OR ') + ');\n')));
+      console.log('retired ' + classified.stale.length + ' stale generated alias row(s)');
+    }
     const keep = list([...disk.keys(), ...synthetic]);
     if (full && keep) {
       // Also protect rows inserted by docstring after the snapshot above.
@@ -378,7 +425,7 @@ function run({ modules, limit, dryRun }) {
       console.log('-Modules set: skipping orphan delete');
     }
 
-    const affected = affectedModules(disk, synthetic, oldImports, included);
+    const affected = affectedModules(disk, generatedProtected, oldImports, included);
     if (affected.size) {
       process.stdout.write(check(mysql(['-D', 'axiom'],
         "UPDATE lemma SET meta = JSON_SET(IFNULL(meta, '{}'), '$.callee', CAST('null' AS JSON)) WHERE module IN (" +

@@ -5,7 +5,9 @@ import Definitions.Def_ModularCurve_LevelModuliPackageAbs
 open ModularCurve Int
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_LevelModuliPackageAbs_exists_algEquiv_map_univ_eq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_LevelModuliPackageAbs_exists_algEquiv_map_univ_eq.lean)
+-/
 @[path]
 private lemma main
   {A : Type u} [CommRing A]
@@ -32,3 +34,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

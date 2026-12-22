@@ -5,7 +5,9 @@ import Lemma.LinearMap.TateCohomology
 open CategoryTheory Rep
 
 
-/-- ported from external source -/
+/--
+[GroupCohomology_RepPi_nonempty_tateHneg1_obj_linearEquiv](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_GroupCohomology_RepPi_nonempty_tateHneg1_obj_linearEquiv.lean)
+-/
 @[path]
 private lemma main
   {k G ι : Type u} [CommRing k] [Group G] [Fintype G]
@@ -106,3 +108,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

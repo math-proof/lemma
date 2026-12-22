@@ -1,2 +1,0 @@
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.NoisyHypercube.booleanFourier.correlatedProb_factor_nonneg
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.NoisyHypercube.booleanFourier.correlatedProb_factor_sum

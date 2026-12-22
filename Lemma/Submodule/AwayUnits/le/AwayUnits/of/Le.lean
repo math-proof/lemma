@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.UpperHalfPlane.CosetGraphAtPrime
+import Lemma.Complex.CosetGraphAtPrime
 import Theorem.Int.P2MUtil
 
 open scoped TensorProduct Quaternion

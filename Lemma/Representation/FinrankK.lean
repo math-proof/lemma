@@ -5,7 +5,9 @@ open Module
 open scoped IntermediateField Pointwise
 
 
-/-- ported from external source -/
+/--
+[Representation_finrank_invariants_linHom_dual_twist_ofChar](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Representation_finrank_invariants_linHom_dual_twist_ofChar.lean)
+-/
 
 private lemma twist_trivial_apply_apply_T4a {k : Type*} [Field k] {Γ : Type*} [Group Γ]
   (ψ : Γ →* kˣ) (g : Γ) (x : k) : (Representation.trivial k Γ k).twist ψ g x = (ψ g : k) * x := rfl
@@ -66,3 +68,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

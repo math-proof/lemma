@@ -6,7 +6,9 @@ open scoped Pointwise
 open IsDedekindDomain NumberField Valuation
 
 
-/-- ported from external source -/
+/--
+[NumberField_PlaceTransport_orbit_eq_setOf_under_eq](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_NumberField_PlaceTransport_orbit_eq_setOf_under_eq.lean)
+-/
 
 private lemma  numberField_of_algebra (E K : Type*) [Field E] [Field K] [NumberField K] [Algebra E K] : NumberField E := by
   have : CharZero E := RingHom.charZero (algebraMap E K)
@@ -53,3 +55,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -1,11 +1,13 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.ZMod.MonicKpoly
+import Lemma.Polynomial.MonicKpoly
 open scoped TensorProduct
 open PadicInt.KummerCarrier Polynomial
 
 
-/-- ported from external source -/
+/--
+[PadicInt_KummerCarrier_evalAt_bijective_convHom](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_PadicInt_KummerCarrier_evalAt_bijective_convHom.lean)
+-/
 @[path]
 private lemma main
   {p : ℕ} [Fact p.Prime]
@@ -240,3 +242,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

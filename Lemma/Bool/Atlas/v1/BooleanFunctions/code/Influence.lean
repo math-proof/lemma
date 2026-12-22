@@ -1,1 +1,0 @@
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Influence.booleanFourier.totalInfluence_eq_expected_pivotal

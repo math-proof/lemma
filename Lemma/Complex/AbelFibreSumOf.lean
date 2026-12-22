@@ -1,6 +1,6 @@
 import Mathlib
-import Lemma.UpperHalfPlane.PeriodOf
-import Lemma.UpperHalfPlane.AbelFibreSum
+import Lemma.Complex.PeriodOf
+import Lemma.Complex.AbelFibreSum
 import Def.ModularCurve_AbelFibreSumOf
 
 set_option autoImplicit false

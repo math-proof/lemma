@@ -1,5 +1,5 @@
 import Lemma.Int.EqNegNeg
-open Int
+open Int Finset
 
 
 /--

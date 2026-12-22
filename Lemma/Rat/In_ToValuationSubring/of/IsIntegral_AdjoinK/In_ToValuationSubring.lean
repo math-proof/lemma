@@ -4,7 +4,9 @@ import Lemma.Valuation.DivisorClassGroup
 open AlgebraicCurve Valuation
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin.lean)
+-/
 
 private noncomputable def placeSubalgebra {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) :
   Subalgebra K F :=
@@ -52,3 +54,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

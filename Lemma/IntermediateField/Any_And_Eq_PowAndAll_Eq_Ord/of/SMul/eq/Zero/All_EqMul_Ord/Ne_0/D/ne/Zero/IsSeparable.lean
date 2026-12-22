@@ -6,7 +6,9 @@ open KaehlerDifferential
 open AlgebraicCurve Valuation
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Divisor_exists_eq_pow_and_eq_ord_of_inv_smul_D_eq_zero](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Divisor_exists_eq_pow_and_eq_ord_of_inv_smul_D_eq_zero.lean)
+-/
 
 private lemma  isSeparable_expansionField
   {K F : Type*}
@@ -80,3 +82,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

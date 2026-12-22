@@ -7,7 +7,9 @@ open Polynomial
 open WeierstrassCurve Int
 
 
-/-- ported from external source -/
+/--
+[WeierstrassCurve_hasseInvariant_variableChange](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_WeierstrassCurve_hasseInvariant_variableChange.lean)
+-/
 @[path]
 private lemma main
   [CommRing R]
@@ -92,3 +94,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

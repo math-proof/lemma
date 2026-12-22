@@ -5,7 +5,9 @@ import Theorem.Int.P2MUtil
 open IsLocalRing
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_residueValuationSubring_valuation_lt_one_iff](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_residueValuationSubring_valuation_lt_one_iff.lean)
+-/
 
 private lemma  isUnit_iff
   {L : Type*}
@@ -60,3 +62,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

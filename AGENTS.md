@@ -15,29 +15,24 @@ If $Assigner wants to edit files beyond his scoped folder, how does he determine
   - determine the each AGENTS.md for each file using previous step
   - determine the common parent folder (containing AGENTS.md) for multiple AGENTS.md discovered in previous step
 
-## Inter-agent protocol
-- Inter-agent communication should forward necessary context to avoid misunderstanding.
-- Grok Bot, Codex & Qoder deliver messages themselves, so the programmer is not a courier.
-- Cursor and Trae can't deliver messages between chat agents, either
-  - the programmer is a courier who will paste the prompt prepared by the current agent to the target agent, or
-  - they need spawn sub coding agents who will take charge of the target folder and abide by its AGENTS.md within it
+## Inter-agent Protocol
+Inter-agent communication should forward necessary context to avoid misunderstanding. Check if the session-messaging tool is enabled:
+- √. Coding agents like Codex, Qoder, CodeBuddy and Grok Bot deliver messages themselves, so the programmer is not a courier.
+- ×. Coding agents like Trae and Cursor can't deliver messages between chat agents, either
+  - spawn sub coding agents who will take charge of the target folder and abide by its AGENTS.md within it, or
+  - tell the programmer as a courier to paste the prompt prepared by the assigner agent to the assignee agent
 
-### Instruction ($Assigner → $Assignee)
-$Assigner hands a one-shot instruction to $Assignee. 
-Write a self-contained prompt as a clickable to copy:
+### Instruction Protocol ($Assigner → $Assignee)
+$Assigner hands a one-shot instruction to $Assignee. Write a self-contained prompt as a clickable to copy:
 - `To: $Assignee; From $Assigner.`
-- `## Goal`:
-  - describe $Assigner's issues and the final goal.
+- `## Goal`: describe $Assigner's issues and the final goal.
 
-### Conversation ($Assigner ⇄ $Assignee)
-$Assigner handshakes with $Assignee in a conversation. 
-It is same with previous protocol, plus a Report section from both sides:
-- for $Assigner, append `## Report requested`:
-  - list items needed for further/subsequent instructions
+### Conversation Protocol ($Assigner ⇄ $Assignee)
+$Assigner handshakes with $Assignee in a conversation. It's same with Instruction Protocol, plus a Report section from both sides:
+- for $Assigner, append `## Report requested`: list items needed for further/subsequent instructions
 - for $Assignee, the Report is also a clickable to copy
   - `To: $Assigner; From $Assignee.`
-  - `## Report delivered`:
-    - report the results of $Assignee's task.
+  - `## Report delivered`: report the results of $Assignee's task.
 
 ## Edit Privilege
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.

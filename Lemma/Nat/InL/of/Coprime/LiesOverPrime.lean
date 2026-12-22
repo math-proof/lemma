@@ -5,7 +5,9 @@ import Theorem.Int.P2MUtil
 open ValuationSubring
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_inv_natCast_mem_of_coprime_of_liesOverPrime](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_inv_natCast_mem_of_coprime_of_liesOverPrime.lean)
+-/
 
 private lemma  inv_natCast_notMem_of_liesOverPrime
   {L : Type*}
@@ -73,3 +75,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

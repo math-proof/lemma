@@ -11,7 +11,9 @@ open HahnSeries ModularCurve AlgebraicCurve LaurentSeries
 open Int
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_traceDiff_apply](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_traceDiff_apply.lean)
+-/
 
 private lemma thetaL_coeff {L : Type*} [Field L] (f : LaurentSeries L) (n : ℤ) :
   (thetaL L f).coeff n = n • f.coeff n := by
@@ -176,3 +178,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

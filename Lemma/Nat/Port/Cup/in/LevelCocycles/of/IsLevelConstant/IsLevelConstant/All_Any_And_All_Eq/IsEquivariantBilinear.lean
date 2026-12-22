@@ -5,7 +5,9 @@ import Lemma.Rep.CupProduct
 open CategoryTheory groupCohomology
 
 
-/-- ported from external source -/
+/--
+[groupCohomology_cup_mem_levelCocycles2](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_groupCohomology_cup_mem_levelCocycles2.lean)
+-/
 @[path]
 private lemma main
   {k G : Type u} [CommRing k] [Group G]
@@ -66,3 +68,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

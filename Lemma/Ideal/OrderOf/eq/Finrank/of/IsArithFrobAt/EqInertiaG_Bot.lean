@@ -4,7 +4,9 @@ import Lemma.Ideal.ArithFrobResidue
 open scoped Pointwise
 
 
-/-- ported from external source -/
+/--
+[ArithFrobResidue_orderOf_arithFrob_eq_finrank_of_inertia_eq_bot](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ArithFrobResidue_orderOf_arithFrob_eq_finrank_of_inertia_eq_bot.lean)
+-/
 @[path]
 private lemma main
   [CommRing A] [CommRing B] [Algebra A B] [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -20,3 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

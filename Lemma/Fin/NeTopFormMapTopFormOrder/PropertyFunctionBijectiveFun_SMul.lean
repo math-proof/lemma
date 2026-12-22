@@ -4,7 +4,9 @@ open NeronModelInfra.TopFormOrder
 set_option backward.isDefEq.respectTransparency false
 
 
-/-- ported from external source -/
+/--
+[NeronModelInfra_TopFormOrder_topFormMap_ne_zero_of_bijective_smul_of_isLocalization](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_NeronModelInfra_TopFormOrder_topFormMap_ne_zero_of_bijective_smul_of_isLocalization.lean)
+-/
 private lemma orderEmbedding_fin_eq_id
   {d : ℕ}
 -- given
@@ -136,4 +138,4 @@ private lemma main
 
 
 -- created on 2026-10-24
--- updated on 2026-12-21
+-- updated on 2026-12-22

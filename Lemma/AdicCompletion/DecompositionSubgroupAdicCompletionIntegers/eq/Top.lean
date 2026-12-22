@@ -5,7 +5,9 @@ open IsDedekindDomain NumberField
 open scoped NumberField.PlaceDecomp Pointwise
 
 
-/-- ported from external source -/
+/--
+[NumberField_PlaceDecomp_decompositionSubgroup_fixedPoints_eq_top](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_NumberField_PlaceDecomp_decompositionSubgroup_fixedPoints_eq_top.lean)
+-/
 @[path]
 private lemma main
   [Field E] [Field K] [NumberField K] [Algebra E K]
@@ -28,3 +30,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -6,7 +6,9 @@ open scoped Quaternion
 open Polynomial
 
 
-/-- ported from external source -/
+/--
+[QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd.lean)
+-/
 
 noncomputable def subalg
   {a b : ℚ}
@@ -115,3 +117,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

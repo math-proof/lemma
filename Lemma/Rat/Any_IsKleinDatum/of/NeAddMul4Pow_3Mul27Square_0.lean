@@ -12,7 +12,9 @@ open RubinSilverberg
 open Int
 
 
-/-- ported from external source -/
+/--
+[RubinSilverberg_exists_isKleinDatum](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_RubinSilverberg_exists_isKleinDatum.lean)
+-/
 
 private lemma map_kleinH
   {R : Type*}
@@ -172,3 +174,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

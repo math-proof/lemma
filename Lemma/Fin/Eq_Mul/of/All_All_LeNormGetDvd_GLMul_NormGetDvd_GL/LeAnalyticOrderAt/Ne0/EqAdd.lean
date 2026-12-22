@@ -4,7 +4,9 @@ open UpperHalfPlane Filter
 open scoped MatrixGroups ModularForm Manifold Topology
 
 
-/-- ported from external source -/
+/--
+[ModularForm_exists_cuspForm_mul_eq_of_analyticOrderAt_le](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularForm_exists_cuspForm_mul_eq_of_analyticOrderAt_le.lean)
+-/
 
 noncomputable def quo (F G : ℂ → ℂ) (z : ℂ) : ℂ := limUnder (𝓝[≠] z) (fun w => F w / G w)
 
@@ -182,3 +184,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

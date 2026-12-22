@@ -4,7 +4,9 @@ import Def.GroupCohomology_TateTwist
 open CategoryTheory Module groupCohomology
 
 
-/-- ported from external source -/
+/--
+[groupCohomology_finrank_ker_frobeniusOnCoinvariants_le_finrank_ker_of_model](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_groupCohomology_finrank_ker_frobeniusOnCoinvariants_le_finrank_ker_of_model.lean)
+-/
 @[path]
 private lemma main
   {k G : Type u} [Field k] [Group G]
@@ -177,3 +179,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

@@ -4,7 +4,9 @@ import Definitions.Def_AlgebraicCurve_RegularProlongation
 open AlgebraicCurve IsLocalRing Scheme
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_RegularProlongation_krullDimLE_one_integers](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_RegularProlongation_krullDimLE_one_integers.lean)
+-/
 @[path]
 private lemma main
   [Field L] [Field F] [Algebra L F] [Field Fbar]
@@ -77,3 +79,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

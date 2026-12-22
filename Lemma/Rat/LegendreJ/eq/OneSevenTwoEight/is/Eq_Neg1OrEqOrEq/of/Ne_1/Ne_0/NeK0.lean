@@ -5,7 +5,9 @@ import Theorem.Int.P2MUtil
 open ModularCurve
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_legendreJ_eq_ofNat_iff](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_legendreJ_eq_ofNat_iff.lean)
+-/
 
 private lemma  legendreJ_eq_ofNat_iff' {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
   {t : K} (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
@@ -59,3 +61,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

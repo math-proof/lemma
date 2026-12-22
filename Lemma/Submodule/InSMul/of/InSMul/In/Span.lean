@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open scoped Pointwise
 
 
-/-- ported from external source -/
+/--
+[Submodule_mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_Submodule_mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton.lean)
+-/
 @[path]
 private lemma main
   [CommRing A] [AddCommGroup M] [Module A M] [Module.Projective A M] [AddCommGroup N] [Module A N]
@@ -70,3 +72,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

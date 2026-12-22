@@ -92,7 +92,7 @@ Two passes:
 - `prefer-unicode-type` suggests `ℝ₊` for `ENNReal` in type annotations, including compound types.
 - `prefer-infix-heq` suggests the built-in `a ≍ b` notation for `HEq a b`.
 - `fin-append-infix` suggests `a ++ b` for `Fin.append a b` (`instHAppendFinFun` in `Instance/Data/Fin/Append.lean`). `Fin.append_left` and `Fin.append_right` are not that application. A parenthesized unary minus prints without the grouping parens (`-x[d:] ++ x[:d]`).
-- `proof-binop-newline` also covers `++` (`LeanAppend`) alongside `+` `-` `*` `/`, for both line-leading and line-trailing splits; the declaration-statement text scan catches a parenthesized line-leading `++` that the parser leaves as two unary `+`s.
+- `proof-binop-newline` also covers `++` (`LeanAppend`) alongside `+` `-` `*` `/`, for both line-leading and line-trailing splits; the declaration-statement text scan catches a parenthesized line-leading `++` that the parser leaves as two unary `+`s. It also covers the matrix dot operators `⬝` / `⬝ᵥ` (`Lean_cdotp`); the statement text scan catches a line-leading `⬝` that the parser represents as a `Lean_cdotp` with an empty placeholder LHS.
 
 `open-prefix` (text scan): when `open Random` (plain, not selective/`scoped`) and the source
 writes `Random.Foo.Bar`, warn to drop the leading `Random.` **only if** (1) `Lemma/Random/Foo/Bar.lean`
@@ -121,6 +121,9 @@ follows at the `exact` column, with a top-level `;` / `<;>`, a `·` / `<;>` cont
 The warning asks for term mode, `… :=` / `-- proof` / `  e` (as in `Lemma/Random/Measurable_R.lean`). Not an AGENTS.md
 rule (no quote). It takes precedence over AGENTS.md's "prefer `apply` instead of `exact`": inside such a proof
 `lintLean` drops the `apply` hints (`have-inline-once`, `hole-question` in an `exact`) and a `by-exact` at the same `by`.
+For a `def` declaration (including a `def` inside a `Lemma/` file), the shared `defBodyExactWarning` helper in
+`scripts/defPath.js` warns when the final top-level tactic of a `:= by` body is `exact` (even after earlier tactics);
+`lint/astRules.js` references that helper so `defPath.js` and `lint.js` report the same message.
 
 
 `rw-exact` (text scan): `rw […]` (optional `at`) whose next tactic, after blank lines and comments, is `exact` of one atomic term (`h₅`, `this`, `h.symm`, or parentheses around just that — not `by` / `show` / `fun` / `calc` and not a second argument). Suggest `rwa` and dropping the `exact`. `exact` inside the rewrite brackets is not the next tactic. `<;>` is not this pattern.

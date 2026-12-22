@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.UpperHalfPlane.X1
+import Lemma.Complex.X1
 import Def.CohCarrier_Level
 import Theorem.WeierstrassCurve.TateModule
 import Abbrev.ModularCurve_XH

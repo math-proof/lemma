@@ -8,10 +8,10 @@ private lemma main
   [NeZero (n : ℕ)]
   {x : Fin n → ℝ} :
 -- imply
-  x.exp.finArgmax = x.finArgmax := by
+  x.exp.Argmax = x.Argmax := by
 -- proof
-  simp only [Function.finArgmax, Function.exp_apply, Real.exp_le_exp]
+  simp only [Function.Argmax, Function.exp_apply, Real.exp_le_exp]
 
 
 -- created on 2021-12-20
--- updated on 2026-12-21
+-- updated on 2026-12-22

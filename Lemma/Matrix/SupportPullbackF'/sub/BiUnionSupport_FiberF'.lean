@@ -4,7 +4,9 @@ import Lemma.Matrix.DivisorPushPull
 open AlgebraicCurve AlgebraicCurve.Divisor Matrix
 
 
-/-- ported from external source -/
+/--
+[AlgebraicCurve_Divisor_support_pullback_subset](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AlgebraicCurve_Divisor_support_pullback_subset.lean)
+-/
 @[path]
 private lemma main
   [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] [HasPrincipalDivisors K F'] [DecidableEq (Place K F')]
@@ -19,3 +21,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

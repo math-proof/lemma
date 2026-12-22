@@ -1,4 +1,4 @@
-import Lemma.UpperHalfPlane.X1
+import Lemma.Complex.X1
 import Def.ModularCurve_X1Diamond
 
 set_option autoImplicit false

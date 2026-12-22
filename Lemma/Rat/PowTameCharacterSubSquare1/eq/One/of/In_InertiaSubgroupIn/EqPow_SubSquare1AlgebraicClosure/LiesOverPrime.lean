@@ -4,7 +4,9 @@ import Def.FLTPrelim_Ramification
 import Def.GaloisRep_TameCharacter
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn.lean)
+-/
 @[path]
 private lemma main
   {p : ℕ} [Fact p.Prime]
@@ -40,4 +42,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-22

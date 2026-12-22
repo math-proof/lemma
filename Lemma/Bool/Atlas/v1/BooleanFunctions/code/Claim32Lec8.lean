@@ -1,5 +1,0 @@
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8.booleanAnalysis.indicator_ne_iff
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8.booleanAnalysis.flipCoord_eq_flip
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8.booleanAnalysis.totalInfluence_indicator
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8.booleanAnalysis.card_boundary_eq_sum
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8.booleanAnalysis.edgeBoundaryMeasure_eq_totalInfluence_indicator_div_n

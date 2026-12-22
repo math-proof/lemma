@@ -7,7 +7,9 @@ open Complex
 open scoped ArithmeticFunction.sigma
 
 
-/-- ported from external source -/
+/--
+[ModularCurve_hasSum_eisensteinTwoCoeff_mul_cexp_pow](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ModularCurve_hasSum_eisensteinTwoCoeff_mul_cexp_pow.lean)
+-/
 
 private lemma summable_sigma_mul_cexp_pow (z : UpperHalfPlane) :
   Summable fun n : ℕ => (σ 1 n : ℂ) * Complex.exp (2 * Real.pi * Complex.I * z) ^ n := by
@@ -151,3 +153,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

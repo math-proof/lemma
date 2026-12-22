@@ -440,7 +440,9 @@ private lemma splitsIdem_adeleRing
 -- proof
   splitsIdem_prod (splitsIdem_infiniteAdeleRing (F := F)) (splitsIdem_finiteAdeleRing (F := F))
 
-/-- ported from external source -/
+/--
+[NumberField_AdeleRing_free_of_pi_linearEquiv_pi](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_NumberField_AdeleRing_free_of_pi_linearEquiv_pi.lean)
+-/
 @[path]
 private lemma main
   [Field F] [NumberField F] [AddCommGroup P] [Module (AdeleRing (𝓞 F) F) P]
@@ -455,4 +457,4 @@ private lemma main
 
 
 -- created on 2026-10-24
--- updated on 2026-12-20
+-- updated on 2026-12-22

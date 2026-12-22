@@ -118,6 +118,7 @@ export function mergeSource(source, destination, name, today, options = {}) {
     ? new RegExp('^import Lemma\\.' + escapeRegex(realDst) + '(?:\\s|$)')
     : null;
   const seenAttributes = new Set(destinationLines.map(attributeLineKey).filter(Boolean));
+  const seenOptions = new Set(destinationLines.map(optionLineKey).filter(Boolean));
   const body = [];
   for (let index = 0; index < sourceLines.length; index++) {
     const line = sourceLines[index];
@@ -126,6 +127,9 @@ export function mergeSource(source, destination, name, today, options = {}) {
     const attributeKey = attributeLineKey(line);
     if (attributeKey && seenAttributes.has(attributeKey)) continue;
     if (attributeKey) seenAttributes.add(attributeKey);
+    const optionKey = optionLineKey(line);
+    if (optionKey && seenOptions.has(optionKey)) continue;
+    if (optionKey) seenOptions.add(optionKey);
     body.push(rename(line));
   }
   if (realDst) {
@@ -217,8 +221,14 @@ function headerOpenLines(fileLines) {
 }
 
 function attributeLineKey(line) {
-  const trimmed = String(line).trim();
+  const trimmed = String(line).trim().replace(/\s+--.*$/, '').trim();
   if (!/^attribute\b/.test(trimmed)) return null;
+  return trimmed.replace(/\s+/g, ' ');
+}
+
+function optionLineKey(line) {
+  const trimmed = String(line).trim().replace(/\s+--.*$/, '').trim();
+  if (!/^set_option\b/.test(trimmed) || /\bin\s*$/.test(trimmed)) return null;
   return trimmed.replace(/\s+/g, ' ');
 }
 
@@ -404,7 +414,7 @@ function rewriteDestinationReferences(text, { realDst, destination, openedPackag
   return mapLeanCode(text, rewriteCode);
 }
 
-function updateMysql(src, dst, sublemma) {
+function mysqlCli(skipLabel) {
   const host = process.env.MYSQL_HOST || '127.0.0.1';
   const port = process.env.MYSQL_PORT || '3306';
   function mysql(sql, [user, password]) {
@@ -425,8 +435,8 @@ function updateMysql(src, dst, sublemma) {
   for (const candidate of candidates) {
     const probe = mysql('SELECT 1', candidate);
     if (probe.error?.code === 'ENOENT') {
-      console.warn('warning: mysql client not found; skipped axiom.lemma hierarchy update');
-      return;
+      console.warn('warning: mysql client not found; skipped ' + skipLabel);
+      return null;
     }
     if (probe.status === 0) {
       login = candidate;
@@ -434,9 +444,40 @@ function updateMysql(src, dst, sublemma) {
     }
   }
   if (!login) {
-    console.warn('warning: could not connect to MySQL (' + host + '/axiom); skipped axiom.lemma hierarchy update');
-    return;
+    console.warn('warning: could not connect to MySQL (' + host + '/axiom); skipped ' + skipLabel);
+    return null;
   }
+  return { host, login, mysql };
+}
+
+export function retiredGeneratedAliasSql(oldPublished) {
+  const literal = (value) => "CONVERT(X'" + Buffer.from(value, 'utf8').toString('hex') + "' USING utf8mb4)";
+  return 'DELETE FROM lemma WHERE module = ' + literal(oldPublished) +
+    " AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') = 'true'; SELECT ROW_COUNT();";
+}
+
+export function retireGeneratedAliasMysql(oldPublished, newPublished) {
+  if (!oldPublished || oldPublished === newPublished) return { count: 0 };
+  const client = mysqlCli('axiom.lemma generated-alias cleanup');
+  if (!client) return { count: 0 };
+  const result = client.mysql(retiredGeneratedAliasSql(oldPublished), client.login);
+  if (result.status !== 0) {
+    console.warn('warning: MySQL generated-alias cleanup failed:\n' + (result.stderr || result.error?.message || ''));
+    return { count: 0 };
+  }
+  const count = Number(String(result.stdout || '').trim()) || 0;
+  if (count > 0) {
+    console.log('MySQL axiom.lemma: retired ' + count + ' stale generated alias row(s) for ' + oldPublished +
+      (newPublished ? ' (published name now ' + newPublished + ')' : '') +
+      ' (login ' + (client.login[0] || 'passwordless') + '@' + client.host + ')');
+  }
+  return { count };
+}
+
+function updateMysql(src, dst, sublemma) {
+  const client = mysqlCli('axiom.lemma hierarchy update');
+  if (!client) return;
+  const { host, login, mysql } = client;
 
   const literal = (value) => "CONVERT(X'" + Buffer.from(value).toString('hex') + "' USING utf8mb4)";
   const oldModule = literal(src);
@@ -573,16 +614,20 @@ function errorPathNormalizer(renamed) {
 /** Error identity counts; line/column shifts in a merged file are not new errors. */
 export function errorFingerprints(output, renamed) {
   const normalizePath = errorPathNormalizer(renamed);
+  const normalizeMessage = (message) => {
+    if (!renamed?.fromModule || !renamed?.toModule || renamed.fromModule === renamed.toModule) return message;
+    return String(message).replaceAll(renamed.toModule, renamed.fromModule);
+  };
   const errors = new Map();
   const add = (key) => errors.set(key, (errors.get(key) ?? 0) + 1);
   for (const line of String(output).split(/\r?\n/)) {
     const located = /^(.*\.lean):\d+:\d+: error: (.*)$/.exec(line) ??
       /^error: (.*\.lean):\d+:\d+: (.*)$/.exec(line);
     if (located) {
-      add(`${normalizePath(located[1])}: ${located[2]}`);
+      add(`${normalizePath(located[1])}: ${normalizeMessage(located[2])}`);
       continue;
     }
-    if (/^error:/.test(line) && !/build failed/i.test(line)) add(line.trim());
+    if (/^error:/.test(line) && !/build failed/i.test(line)) add(normalizeMessage(line.trim()));
   }
   return errors;
 }
@@ -844,7 +889,9 @@ export function makeInPlaceRewriter(options) {
 export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast }) {
   const srcPattern = escapeRegex(src);
   const tail = "((?:\\.[a-z0-9_']+)*(?:\\b[^.\\r\\n]|$))";
-  const qualified = new RegExp('\\b' + srcPattern + tail, 'gm');
+  // `\b` also matches after `.`, so `Theorem.ZMod.Foo` would be rewritten when
+  // moving the Lemma module `ZMod.Foo`. Keep a non-Lemma library prefix intact.
+  const qualified = new RegExp('((?:[\\p{L}_][\\p{L}\\p{N}_\'!?]*\\.)*)' + srcPattern + tail, 'gmu');
   const short = new RegExp('([^.]\\b|^)' + escapeRegex(srcShort) + "((?:\\.[a-z0-9_']+)*)(?=\\b[^.\\r\\n]|$)", 'gm');
   const hasShort = new RegExp('\\b' + escapeRegex(srcShort) + "((?:\\.[a-z0-9_']+)*)(?=\\b[^.\\r\\n]|$)", 'gm');
   let allowedShort = null;
@@ -870,7 +917,11 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
         ? content.replace(oldImportLine, '')
         : content.replace(new RegExp(oldImport.source, 'gm'), () => 'import Lemma.' + realDst);
     }
-    content = content.replace(qualified, (_, suffix) => dst + suffix);
+    content = content.replace(qualified, (match, prefix, suffix) => {
+      const head = prefix.replace(/\.$/, '').split('.')[0];
+      if (head && head !== 'Lemma') return match;
+      return prefix + dst + suffix;
+    });
     const isLemmaFile = !file || path.relative(root, file).split(path.sep)[0] === 'Lemma';
     if (srcPackage !== dstPackage && isLemmaFile && hasShortReference(content)) {
       content = content.replace(/^[^\S\r\n]*open[^\S\r\n]+[^\r\n]*/gm, (line) => {
@@ -1129,6 +1180,10 @@ function renameModule(from, to, options = {}) {
       fs.writeFileSync(dstFile, mergeSource(source, destination, sublemma, today, { realDst }), { flag: destinationExists ? 'w' : 'wx' });
       console.log('rm', srcFile);
       fs.unlinkSync(srcFile);
+      if (isFile(srcEcho)) {
+        console.log('rm', srcEcho);
+        fs.unlinkSync(srcEcho);
+      }
     } else {
       console.log('mv', srcFile, dstFile);
       fs.renameSync(srcFile, dstFile);
@@ -1152,7 +1207,7 @@ function renameModule(from, to, options = {}) {
     }
 
     const postTargets = [...new Set([...(dstTarget ? [dstTarget] : []), ...callerTargets])];
-    const moved = { from: srcFile, to: dstFile };
+    const moved = { from: srcFile, to: dstFile, fromModule: src, toModule: dst };
     if (!skipBuild) for (const target of postTargets) {
       const result = lakeBuild(target);
       if (result.ok) continue;
@@ -1178,6 +1233,7 @@ function renameModule(from, to, options = {}) {
   }
 
   if (!sameFile) updateMysql(src, realDst, sublemma);
+  else retireGeneratedAliasMysql(publishedName(src, srcLemma), publishedName(src, dstLemma));
   if (!skipBuild) logRename(src, realDst, dst, sublemma, now, today);
 
   if (created && created < '2024-07-01') {

@@ -4,7 +4,9 @@ import Def.EllipticCurve_PointReduction
 open WeierstrassCurve IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
 
 
-/-- ported from external source -/
+/--
+[WeierstrassCurve_reducePoint_some](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_WeierstrassCurve_reducePoint_some.lean)
+-/
 @[path]
 private lemma main
   [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
@@ -50,3 +52,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

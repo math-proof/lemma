@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open WeierstrassCurve IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
 
 
-/-- ported from external source -/
+/--
+[WeierstrassCurve_valuation_le_one_of_equation](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_WeierstrassCurve_valuation_le_one_of_equation.lean)
+-/
 @[path]
 private lemma main
   [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
@@ -62,3 +64,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

@@ -4,7 +4,9 @@ import Lemma.WeierstrassCurve.GaloisRep
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 
 
-/-- ported from external source -/
+/--
+[WeierstrassCurve_Affine_Point_galoisRepIsIrreducible_iff_of_linearEquiv](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_WeierstrassCurve_Affine_Point_galoisRepIsIrreducible_iff_of_linearEquiv.lean)
+-/
 @[path]
 private lemma main
   [Field F] [Field K] [Algebra F K] [DecidableEq K]
@@ -57,3 +59,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

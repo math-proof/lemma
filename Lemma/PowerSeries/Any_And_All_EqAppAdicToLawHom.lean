@@ -6,7 +6,9 @@ import Definitions.Def_FormalGroup_PointTransport
 open FormalGroup IsLocalRing
 
 
-/-- ported from external source -/
+/--
+[FormalGroup_exists_lawIso_refl_appAdic_eq_of_mem](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_FormalGroup_exists_lawIso_refl_appAdic_eq_of_mem.lean)
+-/
 @[path]
 private lemma main
   [CommRing R]
@@ -42,3 +44,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

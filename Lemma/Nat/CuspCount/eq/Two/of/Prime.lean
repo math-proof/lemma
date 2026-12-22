@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.ZMod.GenusNumerics
+import Lemma.Nat.GenusNumerics
 import Theorem.Int.P2MUtil
 
 open ModularCurve ZMod

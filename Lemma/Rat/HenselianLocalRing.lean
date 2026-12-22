@@ -5,7 +5,9 @@ open scoped Polynomial
 open ValuationSubring
 
 
-/-- ported from external source -/
+/--
+[ValuationSubring_henselianLocalRing_of_isAlgClosed](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_ValuationSubring_henselianLocalRing_of_isAlgClosed.lean)
+-/
 
 private lemma mem_of_isRoot_map
   {L : Type*}
@@ -134,3 +136,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-22

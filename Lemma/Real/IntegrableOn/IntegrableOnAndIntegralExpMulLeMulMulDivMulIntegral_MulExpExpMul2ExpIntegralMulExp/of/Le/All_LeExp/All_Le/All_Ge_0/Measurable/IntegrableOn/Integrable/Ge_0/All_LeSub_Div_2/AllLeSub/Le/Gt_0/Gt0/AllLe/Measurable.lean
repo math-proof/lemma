@@ -3,7 +3,9 @@ import Initialize.Tactic.Attr.Basic
 open MeasureTheory Set
 
 
-/-- ported from external source -/
+/--
+[MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap.lean)
+-/
 
 private lemma  volume_abs_le (ρ : ℝ) (hρ : 0 ≤ ρ) : volume {v : ℝ | |v| ≤ ρ} = ENNReal.ofReal (2 * ρ) := by
   rw [show {v : ℝ | |v| ≤ ρ} = Icc (-ρ) ρ by ext v; simp [abs_le], Real.volume_Icc]
@@ -122,3 +124,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

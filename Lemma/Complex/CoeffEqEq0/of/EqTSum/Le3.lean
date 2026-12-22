@@ -8,7 +8,9 @@ open UpperHalfPlane hiding I
 open EisensteinSeries
 
 
-/-- ported from external source -/
+/--
+[EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand.lean)
+-/
 
 noncomputable def vert (n : ℕ) : ℍ := ⟨(((n : ℝ) + 1 : ℝ) : ℂ) * I, by
   have h : (0 : ℝ) < (n : ℝ) + 1 := by positivity
@@ -211,3 +213,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22
