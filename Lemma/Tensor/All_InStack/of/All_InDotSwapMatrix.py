@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.given.Any.All, index=-1)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Is.Cond.Any, index=-1)
 
     Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 

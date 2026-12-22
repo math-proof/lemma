@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(imply, index=-1):
     [*eqs], *limits = imply.of(Any[And])
     cond = eqs[index]

@@ -16,7 +16,7 @@ def prove(Eq):
     f, g = Function(integer=True)
     Eq << apply(f(x, y) > 0, All[y:B](Any[x:A]((g(x, y) > 0))))
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.given.Any.All, index=0)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Is.Cond.Any, index=0)
 
     Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
