@@ -43,7 +43,7 @@ def prove(Eq):
             Stack[i:n - l + 1](A[i + l - 1, i:i + l])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1]))))),
         Element(h[i], Range(-Min(i, l - 1), 1)))
 
-    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.log_sum_exp_tf.apply(Eq[1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle_tf.apply(Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 

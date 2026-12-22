@@ -114,7 +114,7 @@ def prove(Eq):
     Eq << Eq[-1].this.find(Zeros).shape[0].apply(Nat.Add.eq.Min)
     Eq << Eq.z_def.subs(Eq[-1].reversed, Eq.upper_part, Eq.lower_part.reversed)
 
-    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.log_sum_exp_tf.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle_tf.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Symbol).definition
 
