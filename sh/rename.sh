@@ -17,7 +17,7 @@
 #              Windows path for the repo root when it is accessed through a shorter
 #              subst drive (for example 'X:\' for `subst X: E:\github\py`).
 #   --path-limit N
-#              maximum Windows path characters (default: 259; use 32767 only when
+#              maximum Windows path length in UTF-16 units (default: 259; use 32767 only when
 #              Windows long paths are enabled).
 #
 # The script refuses to start if a file it would create or rewrite exceeds the
@@ -168,19 +168,23 @@ if [ -z "$WIN_ROOT" ] && { [ -n "${WSL_DISTRO_NAME:-}" ] || grep -qi microsoft /
 fi
 
 check_windows_path() { # $1 = path relative to repo root, $2 = description
-  local rel=$1 kind=$2 win
+  local rel=$1 kind=$2 win units bytes
   [ -n "$WIN_ROOT" ] || return 0
   rel=${rel#./}
   rel=${rel#/}
   win="$WIN_ROOT${rel//\//\\}"
+  # Windows counts supplementary letters as two UTF-16 code units.
+  bytes=$(printf '%s' "$win" | iconv -f UTF-8 -t UTF-16LE | wc -c) ||
+    die "cannot measure Windows path for $kind"
+  units=$((bytes / 2))
   PATH_CHECKED=$((PATH_CHECKED + 1))
-  if [ "${#win}" -gt "$PATH_MAX_LEN" ]; then
-    PATH_MAX_LEN=${#win}
+  if (( units > PATH_MAX_LEN )); then
+    PATH_MAX_LEN=$units
   fi
-  if [ "${#win}" -gt "$PATH_LIMIT" ]; then
+  if (( units > PATH_LIMIT )); then
     cat >&2 <<EOF
 error: Windows path too long for $kind:
-  ${#win} characters (limit $PATH_LIMIT)
+  $units UTF-16 code units (limit $PATH_LIMIT)
   $win
 No files or database rows were changed.
 Use a shorter Lean/py target path, or access the repo through a short subst drive:
@@ -517,14 +521,16 @@ if [ $DRY -eq 1 ]; then
   grep -v -F -x -f "$SCRATCH/after.list" "$SCRATCH/before.list" | sed 's#^\./#removed: Lemma/#'
   grep -v -F -x -f "$SCRATCH/before.list" "$SCRATCH/after.list" | grep -v -F -x -f "$SCRATCH/staged.list" | sed 's#^\./#added:   Lemma/#'
   echo "== content changes =="
+  # A diff status of 1 means the preview found changes, not an error.
+  preview_diff() { diff -u "$@" || { local status=$?; (( status == 1 )) || exit "$status"; }; }
   for rel in "${STAGED[@]}" $(grep -v -F -x -f "$SCRATCH/before.list" "$SCRATCH/after.list" | grep -v -F -x -f "$SCRATCH/staged.list" | sed 's#^\./##'); do
     if [ -f "$LEMMA/$rel" ]; then
-      if [ -f "$REAL_LEMMA/$rel" ]; then diff -u --label "Lemma/$rel" --label "Lemma/$rel" "$REAL_LEMMA/$rel" "$LEMMA/$rel"
-      else diff -u --label /dev/null --label "Lemma/$rel (new)" /dev/null "$LEMMA/$rel"; fi
+      if [ -f "$REAL_LEMMA/$rel" ]; then preview_diff --label "Lemma/$rel" --label "Lemma/$rel" "$REAL_LEMMA/$rel" "$LEMMA/$rel"
+      else preview_diff --label /dev/null --label "Lemma/$rel (new)" /dev/null "$LEMMA/$rel"; fi
     else
       echo "--- Lemma/$rel (removed or moved away)"
     fi
-  done | head -300
+  done | sed -n '1,300p'
 else
   echo "renamed $OLD -> $NEW"
 fi
