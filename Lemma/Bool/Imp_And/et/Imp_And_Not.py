@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply(simplify=False)
+@apply(given=True, simplify=False)
 def apply(given, *, cond=None):
     assert cond.is_bool
     return Imply(cond, given & cond), Imply(cond.invert(), given & cond.invert())

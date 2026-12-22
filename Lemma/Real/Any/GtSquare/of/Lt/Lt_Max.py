@@ -30,7 +30,7 @@ def prove(Eq):
         Eq[-2].this.lhs.apply(Nat.Lt.of.Le.Gt),\
         Bool.Function_And.apply(Eq[0] & Eq[1], cond=Eq[-1].lhs)
 
-    Eq <<= Eq[-3].this.rhs.apply(Bool.And.Imp.And.of.Cond.split, cond=M + m > 0), \
+    Eq <<= Eq[-3].this.rhs.apply(Bool.Imp_And.et.Imp_And_Not, cond=M + m > 0, split=False), \
         Eq[-1].this.rhs.args[::2].apply(Nat.EqMax.of.Le_0.Lt, simplify=None, ret=slice(None)), \
         Eq[-4].this.rhs.args[-1].apply(Nat.Ge.of.Gt), \
         Eq[-2].this.lhs.apply(Nat.Le.of.Lt)
