@@ -137,7 +137,7 @@ def prove(Eq):
 
     Eq << Eq.p_quote_definition.lhs.this.apply(Tensor.SEq_Append, n)
 
-    Eq << Bool.All_Any_And.of.All_Any.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.All_Any_And.All_Any.All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.expr.expr.apply(Bool.UFn.of.UFn.Eq, swap=True)
 

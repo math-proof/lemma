@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(cond, exists):
     (fn, *limits_e), *limits_f = exists.of(All[Any])
     return All(Any(cond & fn, *limits_e), *limits_f)
