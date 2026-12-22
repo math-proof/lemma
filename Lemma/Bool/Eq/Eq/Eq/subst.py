@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, f_eq, swap=False, reverse=False, simplify=True, assumptions={}):
     from Lemma.Bool.All.All.All_Eq import subs
     if swap:

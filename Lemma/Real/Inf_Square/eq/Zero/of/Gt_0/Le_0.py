@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Greater).apply(Real.Inf_Square.eq.Zero.of.Gt_0)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Eq.of.Eq.Eq.subst.lhs, reverse=True)
+    Eq << Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq.subst, reverse=True)
 
 
 
