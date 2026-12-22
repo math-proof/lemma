@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_V, eq_V_quote):
     ((w, (k, (r_relative, S[-k], S[k]))), j_limit, i_limit), V = eq_V.of(Equal[Stack[Indexed[Symbol, Add[clip]]]])
 
@@ -15,18 +15,18 @@ def apply(eq_V, eq_V_quote):
 
     assert n >= 2 and l >= 2 and l <= n
 
-    return All[i:l - 1](Equal(V[i, :i + 1], V_quote[i, :i + 1]))
+    return All[i:l](Equal(V[i, :i + 1], V_quote[i, :i + 1]))
 
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set
+    from Lemma import Tensor, Nat, Set, Bool
 
     n, k = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
     A = Symbol(shape=(n, n), real=True)
     V = Symbol(shape=(n, n), real=True)
-    z, V_quote = Symbol(shape=(n, Min(l, n)), real=True)
+    z, V_quote = Symbol(shape=(n, l), real=True)
     r = Symbol(shape=(n,), integer=True)
     w = Symbol(shape=(k * 2 + 1,), integer=True)
     i, j = Symbol(integer=True)
@@ -34,13 +34,37 @@ def prove(Eq):
         Equal(V, Stack[j:n, i:n]((w[k + clip(r[j] - r[i], -k, k)]))),
         Equal(V_quote, Stack[j:l, i:n](w[k + clip(r[Min(n - 1, relu(i - l + 1) + j)] - r[i], -k, k)])))
 
-    Eq << Tensor.All.Eq.of.Eq_Block.Eq_Block.relative_distance.lower_triangle.upper_part.apply(Eq[0], Eq[1])
+    Eq <<= Eq[0][i]
 
-    Eq << Set.AllSDiff.of.All.apply(Eq[-1], Range(l - 1))
+    Eq <<= Set.All.All.apply(Eq[-1], (i, 0, l), simplify=None)
+
+    Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(0, i + 1))
+
+    Eq << Eq[-1].this.find((~Indexed) - Indexed).args[1].apply(Nat.Expr.eq.IteGe, upper=n - 1)
+
+    Eq.V_upper = Eq[-1].this(i).expr.rhs(j).find(GreaterEqual).simplify()
+
+    Eq << Eq[1][i]
+
+    Eq << Set.All.All.apply(Eq[-1], (i, 0, l), simplify=None)
+
+    Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(0, i + 1))
+
+    Eq << Eq[-1].this.find(relu).apply(Tensor.Relu.eq.Add.Min)
+
+    Eq << Eq[-1].this(i).find(-~Min).simplify()
+
+    Eq <<= Eq.V_upper & Eq[-1]
+
+    Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq)
+
 
 
 
 
 if __name__ == '__main__':
     run()
-# created on 2022-03-30
+# created on 2022-03-17
+# updated on 2023-05-15
+
+from . import tf

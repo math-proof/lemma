@@ -54,7 +54,7 @@ def prove(Eq):
             Stack[i:l](BlockMatrix(-oo * Ones(l - i - 1), A[i, :i + 1] + V_quote[i, :i + 1])),
             V_quote[l:] + Stack[i:n - l](A[i + l, i + 1:i + l + 1])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1] + V_quote[i, :Min(i + 1, l)]))))))
 
-    Eq << Tensor.All.Eq.of.Eq_Block.Eq_Block.relative_distance.lower_triangle.upper_part.apply(Eq[0], Eq[1])
+    Eq << Matrix.All_EqGetS.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.Le.apply(Eq[0], Eq[1])
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed, Eq[2].find(Stack).expr)
 
