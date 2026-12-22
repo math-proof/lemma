@@ -4,7 +4,7 @@ from util import *
 def equate(*args):
     return And(*[Equal(args[i - 1], args[i]) for i in range(1, len(args))])
 
-@apply
+@apply(given=True)
 def apply(et_eq, model):
     eqs = et_eq.of(And[Equal[len(et_eq.args)]])
     args = And.connected_equations(eqs)

@@ -14,7 +14,7 @@ def apply(et_eq, model):
 def prove(Eq):
     from Lemma import Bool
 
-    from Lemma.Bool.And.Eq.of.And.just_intonation import equate
+    from Lemma.Bool.Eq.et.Eq.And_Eq import equate
     λ_1, λ_2, λ_4, λ_5, λ_6 = Symbol(real=True, zero=False)
     λ_1_sharp = Symbol(r"λ_{1^\#}", real=True)
     λ_2_sharp = Symbol(r"λ_{2^\#}", real=True)

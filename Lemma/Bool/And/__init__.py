@@ -1,7 +1,6 @@
 from . import given
 from . import invert
 from . import of
-from . import Eq
 from . import Is
 from . import All_Any
 from . import collect

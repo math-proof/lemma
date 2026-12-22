@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(et_eq_8, et_eq_5):
-    from Lemma.Bool.And.Eq.of.And.just_intonation import equate
+    from Lemma.Bool.Eq.et.Eq.And_Eq import equate
     (r_33, S[S.One / 2]), (r_77, r_11), (S[r_11], r_11_sharp), (r_22, r_22_sharp), (S[r_11_sharp], S[r_22]), (S[r_22_sharp], S[r_33]) = \
     et_eq_8.of(And[Equal[6]])
 
@@ -39,7 +39,7 @@ def apply(et_eq_8, et_eq_5):
 @prove
 def prove(Eq):
     from Lemma import Bool
-    from Lemma.Bool.And.Eq.of.And.just_intonation import equate
+    from Lemma.Bool.Eq.et.Eq.And_Eq import equate
     λ_7_low = Symbol(r"λ_{\underset{\mathbf{\Large{.}}}{7}}", real=True)
     λ_1, λ_2, λ_3, λ_4, λ_5, λ_6, λ_7 = Symbol(real=True)
     λ_1_sharp = Symbol(r"λ_{{^\#}1}", real=True)
@@ -61,12 +61,12 @@ def prove(Eq):
     Eq.d_1, Eq.d_2, Eq.d_3, Eq.d_4, Eq.d_5, Eq.d_6, Eq.d_7 = Bool.And.given.And.Eq.continued.apply(Eq.et_d7, Number(3) ** 5 / 2 ** 8)
 
     # eight degree of musical tones: h_*, huit
-    Eq.h_7, Eq.h_1, Eq.h_1_sharp, Eq.h_2, Eq.h_2_sharp, Eq.h_3 = Bool.And.Eq.of.And.just_intonation.apply(Eq.et_h, S.One / 2)
+    Eq.h_7, Eq.h_1, Eq.h_1_sharp, Eq.h_2, Eq.h_2_sharp, Eq.h_3 = Bool.Eq.et.Eq.And_Eq.apply(Eq.et_h, S.One / 2)
 
     Eq << Eq.et_c.subs(Eq.h_7.reversed * λ_7_low * 2, Eq.h_1 * λ_1, Eq.h_1_sharp * λ_1_sharp, Eq.h_2 * λ_2, Eq.h_2_sharp * λ_2_sharp, Eq.h_3 * λ_3)
 
     # five degree of musical tones: c_*, cinq
-    Eq.c_4_sharp, Eq.c_5, Eq.c_5_sharp, Eq.c_6, Eq.c_6_sharp, Eq.c_7, Eq.c_1, Eq.c_1_sharp, Eq.c_2, Eq.c_2_sharp, Eq.c_3 = Bool.And.Eq.of.And.just_intonation.apply(Eq[-1], Number(2) / 3)
+    Eq.c_4_sharp, Eq.c_5, Eq.c_5_sharp, Eq.c_6, Eq.c_6_sharp, Eq.c_7, Eq.c_1, Eq.c_1_sharp, Eq.c_2, Eq.c_2_sharp, Eq.c_3 = Bool.Eq.et.Eq.And_Eq.apply(Eq[-1], Number(2) / 3)
 
     Eq << Eq.c_5 * Eq.c_2 * 2
 

@@ -39,7 +39,7 @@ def apply(eq_1_high, et_eq):
 @prove
 def prove(Eq):
     from Lemma import Bool
-    from Lemma.Bool.And.Eq.of.And.just_intonation import equate
+    from Lemma.Bool.Eq.et.Eq.And_Eq import equate
 
     λ_1, λ_2, λ_3, λ_4, λ_5, λ_6, λ_7 = Symbol(real=True, positive=True)
     λ_1_sharp = Symbol(r"λ_{1^\#}", real=True, positive=True)
