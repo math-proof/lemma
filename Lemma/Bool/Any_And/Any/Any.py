@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(any_x, any_y):
-    from Lemma.Bool.Any.All.And.of.All.Any import limits_dependent
+    from Lemma.Set.Any_All_And.Any.All import limits_dependent
     fx, *limits_x = any_x.of(Any)
     fy, *limits_y = any_y.of(Any)
 

@@ -33,7 +33,7 @@ def limits_dependent(limits_x, limits_y, dir=None):
 
     return False
 
-@apply
+@apply(given=True)
 def apply(forall, exists):
     fx, *limits_f = forall.of(All)
     fy, *limits_e = exists.of(Any)

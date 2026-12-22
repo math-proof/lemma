@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.LeAdd.of.Le.In)
 
-    Eq << Bool.Any.All.And.of.All.Any.apply(Eq[-1], Eq.any_lt)
+    Eq << Set.Any_All_And.Any.All.apply(Eq[-1], Eq.any_lt)
 
     Eq << Eq[-1].this.expr.expr.apply(Nat.Lt.of.Lt.Le)
 

@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given):
-    from Lemma.Bool.Any.All.And.of.All.Any import limits_dependent
+    from Lemma.Set.Any_All_And.Any.All import limits_dependent
     fn, *limits = given.of(All)
     assert len(limits) == 2
     limit_x, limit_y = limits

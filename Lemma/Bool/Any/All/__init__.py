@@ -29,6 +29,4 @@ if __name__ == '__main__':
 
 # created on 2018-12-18
 # updated on 2023-11-10
-del And
-from . import And
 from . import of
