@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Matrix.Stack.eq.Dot.swapn.helper.apply(x[:n], b[:n], w)
 
-    Eq << Bool.All_Any_UFn.of.All_UFn.All_Any_Eq.apply(Eq[-2].reversed, Eq[-1])
+    Eq << Bool.All_Any.All.All_Any_Eq.apply(Eq[-2].reversed, Eq[-1])
 
     Eq << Set.AllSDiff.of.All.apply(Eq[-1], (x[:n], S))
 

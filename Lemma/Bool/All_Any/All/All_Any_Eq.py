@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(all_any, cond, reverse=False):
     assert not cond.is_Quantifier
     (fn, *limits_e), *limits_f = all_any.of(All[Any])

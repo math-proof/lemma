@@ -106,7 +106,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Tensor.Dot.eq.Sum_MulGetS)
 
-    Eq << Bool.All_Any_UFn.of.All_UFn.All_Any_Eq.apply(Eq.any_n, Eq[-1])
+    Eq << Bool.All_Any.All.All_Any_Eq.apply(Eq.any_n, Eq[-1])
 
     Eq << Eq[-1].this.expr().expr.rhs.simplify()
 

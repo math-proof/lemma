@@ -72,7 +72,6 @@ from . import AllOr
 from . import Any_All_And
 from . import All_Imp
 from . import AllInsert
-from . import All_Any_UFn
 from . import All_Any_And
 from . import EqToNatNot_0
 from . import EqToNat_0
