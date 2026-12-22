@@ -21,7 +21,7 @@ def prove(Eq):
     Eq << apply(Element(t, Range(m)), Sum[j:m](y(j)))
 
     Eq << Eq[1].this.lhs.apply(Finset.Sum.eq.AddSumS, cond={t})
-    Eq << Bool.Eq_Ite.of.Cond.apply(Eq[0], Eq[-1].lhs)
+    Eq << Bool.EqIte.apply(Eq[0], Eq[-1].lhs)
 
 
 if __name__ == '__main__':

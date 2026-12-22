@@ -38,7 +38,6 @@ from . import UFn
 from . import All_Or_Not
 from . import BoolAnd
 from . import Cond_Ite
-from . import Eq_Ite
 from . import OrAndOr
 from . import Any_Or
 from . import BFn_Ite
@@ -99,3 +98,4 @@ from . import FunctionAnd
 from . import Imp_Eq
 from . import ImpImp
 from . import Any_AndImpS
+from . import EqIte
