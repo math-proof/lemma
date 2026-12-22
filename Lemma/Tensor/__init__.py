@@ -85,7 +85,6 @@ from . import Le_0
 from . import Le_1
 from . import Le_Block
 from . import Log
-from . import LogSoftmax
 from . import LtBlock
 from . import LtStack
 from . import Lt_0
