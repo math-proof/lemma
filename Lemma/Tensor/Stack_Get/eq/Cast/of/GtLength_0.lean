@@ -1,5 +1,4 @@
 import Lemma.Tensor.SEqStack_Get.of.GtLength_0
-import Syntax.Data.Tensor.Stack
 open Bool List Tensor
 
 
@@ -14,5 +13,17 @@ private lemma main
   apply Eq_Cast.of.SEq
   apply SEqStack_Get.of.GtLength_0 h
 
+@[path]
+private lemma ndarray
+-- given
+  (h : s.length > 0)
+  (X : NDArray α s) :
+-- imply
+  [i : s[0]] X[i]'(GtLength.of.GtLength_0.ndarray h X i) = cast (by rw [EqCons_Tail.of.GtLength_0 h]) X := by
+-- proof
+  apply Eq_Cast.of.SEq
+  apply SEqStack_Get.of.GtLength_0.ndarray h
+
 
 -- created on 2025-11-11
+-- updated on 2026-12-22

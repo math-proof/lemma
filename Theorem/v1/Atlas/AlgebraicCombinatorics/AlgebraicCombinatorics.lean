@@ -8,7 +8,7 @@ public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.GroupActions
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.HasseWalkFormula
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.HasseWalks
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.InvariantPreserve
-public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.NormalOrderCoeff
+public import Lemma.Finset.Atlas.v1.AlgebraicCombinatorics.code.NormalOrderCoeff
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.OrbitBasis
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.OrderRaising
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.OrderRaisingLemma

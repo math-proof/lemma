@@ -2,7 +2,7 @@
 module
 
 public import Def.Geometry.Manifold.SubmersionComp
-public import Theorem.Set.Manifold.SubmersionComp
+public import Lemma.Set.Manifold.SubmersionComp
 open scoped ContDiff Manifold Topology
 open Manifold
 

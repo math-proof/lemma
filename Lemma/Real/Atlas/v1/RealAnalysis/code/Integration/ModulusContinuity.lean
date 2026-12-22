@@ -1,34 +1,33 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.RealAnalysis.code.Integration.ModulusContinuity
+module
+public import Structure.v1.Atlas.RealAnalysis.code.Integration.ModulusContinuity
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Set Filter Topology Finset Integration
 
-
-namespace Integration
 
 /--
 [modulusOfContinuity_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
 @[path]
-lemma modulusOfContinuity_tendsto_zero
+private lemma main
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
-  (hab : a ≤ b)
-  (hf : ContinuousOn f (Icc a b)) :
+  (h : a ≤ b)
+  (p : ContinuousOn f (Icc a b)) :
 -- imply
   Filter.Tendsto (modulusOfContinuity f a b) (𝓝[>] 0) (𝓝 0) := by
 -- proof
   rw [Metric.tendsto_nhdsWithin_nhds]
   intro ε hε
-  have huc := isCompact_Icc.uniformContinuousOn_of_continuous hf
+  have huc := isCompact_Icc.uniformContinuousOn_of_continuous p
   rw [Metric.uniformContinuousOn_iff] at huc
   obtain ⟨δ, hδ, hfδ⟩ := huc (ε / 2) (half_pos hε)
   refine ⟨δ, hδ, fun η hη_mem hη_dist => ?_⟩
   simp only [Real.dist_eq, sub_zero] at hη_dist ⊢
   have hη_pos : (0 : ℝ) < η := hη_mem
   have hη_lt_δ : η < δ := by linarith [abs_of_pos hη_pos]
-  have hle : ∀ d ∈ {|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)},
+  have hle : ∀ d ∈ {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)},
     d ≤ ε / 2 := by
     rintro d ⟨x, hx, y, hy, hxy, rfl⟩
     have hdist : dist x y < δ := by
@@ -37,81 +36,77 @@ lemma modulusOfContinuity_tendsto_zero
     have := hfδ x hx y hy hdist
     rw [Real.dist_eq] at this
     linarith
-  have hne : ({|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)} : Set ℝ).Nonempty :=
-    ⟨|f a - f a|, a, ⟨le_refl a, hab⟩, a, ⟨le_refl a, hab⟩, by simp; linarith⟩
-  have hsup_le : sSup {|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)} ≤ ε / 2 :=
+  have hne : ({abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} : Set ℝ).Nonempty :=
+    ⟨abs (f a - f a), a, ⟨le_refl a, h⟩, a, ⟨le_refl a, h⟩, by simp; linarith⟩
+  have hsup_le : sSup {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} ≤ ε / 2 :=
     csSup_le hne hle
-  have hbdd : BddAbove {|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)} :=
+  have hbdd : BddAbove {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} :=
     ⟨ε / 2, hle⟩
-  have hsup_nonneg : 0 ≤ sSup {|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)} := by
-    have hmem : (0 : ℝ) ∈ {|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)} := by
-      refine ⟨a, ⟨le_refl a, hab⟩, a, ⟨le_refl a, hab⟩, ?_, ?_⟩
-      · simp; linarith
-      · simp
-    exact le_csSup hbdd hmem
-  show |modulusOfContinuity f a b η| < ε
+  have hsup_nonneg : 0 ≤ sSup {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} :=
+    le_csSup hbdd ⟨a, ⟨le_refl a, h⟩, a, ⟨le_refl a, h⟩, by simp; linarith, by simp⟩
+  show abs (modulusOfContinuity f a b η) < ε
   unfold modulusOfContinuity
   rw [abs_of_nonneg hsup_nonneg]
   linarith
 
-end Integration
-
-namespace Integration
+/--
+[modulusOfContinuity_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
+-/
+public abbrev Integration.modulusOfContinuity_tendsto_zero
+  {f : ℝ → ℝ}
+  {a b : ℝ}
+-- given
+  (hab : a ≤ b)
+  (hf : ContinuousOn f (Icc a b)) :
+-- imply
+  Filter.Tendsto (modulusOfContinuity f a b) (𝓝[>] 0) (𝓝 0) :=
+-- proof
+  main hab hf
 
 /--
 [modulusOfContinuity_bddAbove](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma modulusOfContinuity_bddAbove
-  {a b : ℝ}
+public abbrev Integration.modulusOfContinuity_bddAbove
   {f : ℝ → ℝ}
   {a b η : ℝ}
 -- given
   (hf : ContinuousOn f (Icc a b)) :
 -- imply
-  BddAbove {|f x - f y| | (x ∈ Icc a b) (y ∈ Icc a b) (_ : |x - y| ≤ η)} := by
+  BddAbove {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} := by
 -- proof
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hf
-  exact ⟨C + C, by
-    rintro d ⟨x, hx, y, hy, _, rfl⟩
-    have h1 := hC x hx; have h2 := hC y hy
-    rw [Real.norm_eq_abs] at h1 h2
-    exact (abs_sub (f x) (f y)).trans (by linarith)⟩
+  refine ⟨C + C, ?_⟩
+  rintro d ⟨x, hx, y, hy, _, rfl⟩
+  have h1 := hC x hx; have h2 := hC y hy
+  rw [Real.norm_eq_abs] at h1 h2
+  exact (abs_sub (f x) (f y)).trans (by linarith)
 
-end Integration
 
-namespace Integration
 
 /--
 [le_modulusOfContinuity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma le_modulusOfContinuity
-  {a b : ℝ}
+public abbrev Integration.le_modulusOfContinuity
   {f : ℝ → ℝ}
-  {a b : ℝ}
-  {η : ℝ}
+  {a b η : ℝ}
   {x : ℝ}
   {y : ℝ}
 -- given
   (hf : ContinuousOn f (Icc a b))
   (hx : x ∈ Icc a b)
   (hy : y ∈ Icc a b)
-  (hxy : |x - y| ≤ η) :
+  (hxy : abs (x - y) ≤ η) :
 -- imply
-  |f x - f y| ≤ modulusOfContinuity f a b η :=
+  abs (f x - f y) ≤ modulusOfContinuity f a b η :=
 -- proof
-  le_csSup (modulusOfContinuity_bddAbove f a b η hf) ⟨x, hx, y, hy, hxy, rfl⟩
+  le_csSup (modulusOfContinuity_bddAbove (f := f) (a := a) (b := b) (η := η) hf) ⟨x, hx, y, hy, hxy, rfl⟩
 
-end Integration
 
-namespace Integration
 
 /--
 [Partition.succ_sub_castSucc_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma Partition.succ_sub_castSucc_nonneg
+public abbrev Integration.Partition.succ_sub_castSucc_nonneg
   {a b : ℝ}
   {P : Partition a b}
   {i : Fin P.n} :
@@ -120,22 +115,19 @@ lemma Partition.succ_sub_castSucc_nonneg
 -- proof
   sub_nonneg.mpr (P.ordered.monotone Fin.castSucc_lt_succ.le)
 
-end Integration
 
-namespace Integration
 
 /--
 [Partition.le_mesh](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma Partition.le_mesh
+public abbrev Integration.Partition.le_mesh
   {a b : ℝ}
   {P : Partition a b}
   {i : Fin P.n} :
 -- imply
   P.points i.succ - P.points i.castSucc ≤ P.mesh := by
 -- proof
-  have hne : P.n ≠ 0 := Fin.pos i |>.ne'
+  have hne : P.n ≠ 0 := i.pos.ne'
   show P.points i.succ - P.points i.castSucc ≤
     (if h : P.n = 0 then (0 : ℝ) else Finset.sup' (Finset.univ (α := Fin P.n))
       (Finset.univ_nonempty_iff.mpr ⟨⟨0, Nat.pos_of_ne_zero h⟩⟩)
@@ -144,67 +136,62 @@ lemma Partition.le_mesh
   exact Finset.le_sup' (fun i : Fin P.n => P.points i.succ - P.points i.castSucc)
     (Finset.mem_univ i)
 
-end Integration
 
-namespace Integration
 
 /--
 [Partition.sum_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma Partition.sum_sub_eq
+public abbrev Integration.Partition.sum_sub_eq
   {a b : ℝ}
   {P : Partition a b} :
 -- imply
   ∑ i : Fin P.n, (P.points i.succ - P.points i.castSucc) = b - a := by
 -- proof
   set g : ℕ → ℝ := fun j => if h : j < P.n + 1 then P.points ⟨j, h⟩ else 0
-  suffices h : ∑ i ∈ Finset.range P.n, (g (i + 1) - g i) = b - a by
+  suffices h : (Finset.range P.n).sum (fun i => g (i + 1) - g i) = b - a by
     rw [← h, ← Fin.sum_univ_eq_sum_range (fun i => g (i + 1) - g i)]
     congr 1; ext i
-    simp only [g, show (↑i : ℕ) + 1 < P.n + 1 from by omega,
-      show (↑i : ℕ) < P.n + 1 from by omega, dite_eq_left]
+    simp only [g, show (↑i : ℕ) + 1 < P.n + 1 by omega,
+      show (↑i : ℕ) < P.n + 1 by omega, dite_eq_left]
     congr 1
   rw [Finset.sum_range_sub]
-  simp only [g, show P.n < P.n + 1 from by omega, show (0 : ℕ) < P.n + 1 from by omega, dite_eq_left]
+  simp only [g, show P.n < P.n + 1 by omega, show (0 : ℕ) < P.n + 1 by omega, dite_eq_left]
   rw [show (⟨P.n, by omega⟩ : Fin (P.n + 1)) = Fin.last P.n from Fin.ext rfl,
     show (⟨0, by omega⟩ : Fin (P.n + 1)) = (0 : Fin (P.n + 1)) from Fin.ext rfl,
     P.last, P.first]
 
-end Integration
 
-namespace Integration
 
 /--
 [TaggedPartition.tag_mem_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma TaggedPartition.tag_mem_Icc
+public abbrev Integration.TaggedPartition.tag_mem_Icc
   {a b : ℝ}
   {T : TaggedPartition a b}
   {i : Fin T.n}
 -- given
-  (hab : a ≤ b) :
+  (_ : a ≤ b) :
 -- imply
   T.tags i ∈ Icc a b := by
 -- proof
   refine ⟨?_, ?_⟩
-  · calc a = T.points 0 := T.first.symm
-    _ ≤ T.points i.castSucc := T.ordered.monotone (Fin.zero_le _)
-    _ ≤ T.tags i := (T.tag_mem i).1
-  · calc T.tags i ≤ T.points i.succ := (T.tag_mem i).2
-    _ ≤ T.points (Fin.last T.n) := T.ordered.monotone (Fin.le_last _)
-    _ = b := T.last
+  ·
+    calc
+      _ = T.points 0 := T.first.symm
+      _ ≤ T.points i.castSucc := T.ordered.monotone (Fin.zero_le _)
+      _ ≤ T.tags i := (T.tag_mem i).1
+  ·
+    calc
+      _ ≤ T.points i.succ := (T.tag_mem i).2
+      _ ≤ T.points (Fin.last T.n) := T.ordered.monotone (Fin.le_last _)
+      _ = b := T.last
 
-end Integration
 
-namespace Integration
 
 /--
 [riemannSum_eq_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemannSum_eq_fiber
+public abbrev Integration.riemannSum_eq_fiber
   {a b : ℝ}
   {f : ℝ → ℝ}
   {T T' : TaggedPartition a b}
@@ -220,15 +207,12 @@ lemma riemannSum_eq_fiber
   apply Finset.sum_congr rfl
   intro j hj; simp only [Finset.mem_filter] at hj; rw [← hj.2]
 
-end Integration
 
-namespace Integration
 
 /--
 [riemannSum_sub_le_modulusOfContinuity_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemannSum_sub_le_modulusOfContinuity_mul
+public abbrev Integration.riemannSum_sub_le_modulusOfContinuity_mul
   {a b : ℝ}
   {f : ℝ → ℝ}
   {T T' : TaggedPartition a b}
@@ -237,57 +221,43 @@ lemma riemannSum_sub_le_modulusOfContinuity_mul
   (hf : ContinuousOn f (Icc a b))
   (href : T.IsTaggedRefinement T') :
 -- imply
-  |riemannSum f T - riemannSum f T'| ≤ modulusOfContinuity f a b T.toPartition.mesh * (b - a) := by
+  abs (riemannSum f T - riemannSum f T') ≤ modulusOfContinuity f a b T.toPartition.mesh * (b - a) := by
 -- proof
-  rw [riemannSum_eq_fiber f T T' href]
-  have hdiff : (∑ j : Fin T'.n,
-    f (T.tags (href.assign j)) * (T'.points j.succ - T'.points j.castSucc)) -
-    riemannSum f T' =
-    ∑ j : Fin T'.n, (f (T.tags (href.assign j)) - f (T'.tags j)) *
-      (T'.points j.succ - T'.points j.castSucc) := by
+  rw [riemannSum_eq_fiber (f := f) (T := T) (T' := T') href]
+  have hdiff : (∑ j : Fin T'.n, f (T.tags (href.assign j)) * (T'.points j.succ - T'.points j.castSucc)) - riemannSum f T' = ∑ j : Fin T'.n, (f (T.tags (href.assign j)) - f (T'.tags j)) * (T'.points j.succ - T'.points j.castSucc) := by
     unfold riemannSum
     rw [← Finset.sum_sub_distrib]
     congr 1; ext j; ring
   rw [hdiff]
-  calc |∑ j : Fin T'.n, (f (T.tags (href.assign j)) - f (T'.tags j)) *
-    (T'.points j.succ - T'.points j.castSucc)|
-    ≤ ∑ j : Fin T'.n, |(f (T.tags (href.assign j)) - f (T'.tags j)) *
-      (T'.points j.succ - T'.points j.castSucc)| :=
-        Finset.abs_sum_le_sum_abs _ _
-    _ = ∑ j : Fin T'.n, |f (T.tags (href.assign j)) - f (T'.tags j)| *
-      (T'.points j.succ - T'.points j.castSucc) := by
-        congr 1; ext j
-        rw [abs_mul, abs_of_nonneg (T'.toPartition.succ_sub_castSucc_nonneg j)]
-    _ ≤ ∑ j : Fin T'.n, modulusOfContinuity f a b T.toPartition.mesh *
-      (T'.points j.succ - T'.points j.castSucc) := by
-        apply Finset.sum_le_sum; intro j _
-        apply mul_le_mul_of_nonneg_right _ (T'.toPartition.succ_sub_castSucc_nonneg j)
-        apply le_modulusOfContinuity f T.toPartition.mesh hf
-        · exact T.tag_mem_Icc hab (href.assign j)
-        · exact T'.tag_mem_Icc hab j
-        ·
-          set k := href.assign j
-          have htk := T.tag_mem k
-          have htj := T'.tag_mem j
-          have hleft := href.contained_left j
-          have hright := href.contained_right j
-          have habs : |T.tags k - T'.tags j| ≤ T.points k.succ - T.points k.castSucc := by
-            rw [abs_le]
-            exact ⟨by linarith [htk.1, htj.2, hright],
-              by linarith [htj.1, hleft, htk.2]⟩
-          exact habs.trans (T.toPartition.le_mesh k)
+  calc
+    _ ≤ ∑ j : Fin T'.n, abs ((f (T.tags (href.assign j)) - f (T'.tags j)) * (T'.points j.succ - T'.points j.castSucc)) :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ j : Fin T'.n, abs (f (T.tags (href.assign j)) - f (T'.tags j)) * (T'.points j.succ - T'.points j.castSucc) := by
+      congr 1; ext j
+      rw [abs_mul, abs_of_nonneg (Integration.Partition.succ_sub_castSucc_nonneg (P := T'.toPartition) (i := j))]
+    _ ≤ ∑ j : Fin T'.n, modulusOfContinuity f a b T.toPartition.mesh * (T'.points j.succ - T'.points j.castSucc) := by
+      apply Finset.sum_le_sum; intro j _
+      apply mul_le_mul_of_nonneg_right _ (Integration.Partition.succ_sub_castSucc_nonneg (P := T'.toPartition) (i := j))
+      refine le_modulusOfContinuity (f := f) (a := a) (b := b) (η := T.toPartition.mesh)
+        (x := T.tags (href.assign j)) (y := T'.tags j) hf ?_ ?_ ?_
+      · exact Integration.TaggedPartition.tag_mem_Icc (T := T) (i := href.assign j) hab
+      · exact Integration.TaggedPartition.tag_mem_Icc (T := T') (i := j) hab
+      ·
+        set k := href.assign j
+        have htk := T.tag_mem k
+        have htj := T'.tag_mem j
+        have hleft := href.contained_left j
+        have hright := href.contained_right j
+        refine (abs_le.mpr ?_).trans (Integration.Partition.le_mesh (P := T.toPartition) (i := k))
+        exact ⟨by linarith [htk.1, htj.2, hright], by linarith [htj.1, hleft, htk.2]⟩
     _ = modulusOfContinuity f a b T.toPartition.mesh * (b - a) := by
       rw [← Finset.mul_sum, T'.toPartition.sum_sub_eq]
 
-end Integration
-
-namespace Integration
 
 /--
 [riemannSum_sub_le_modulusOfContinuity_add_mul_of_commonRefinement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemannSum_sub_le_modulusOfContinuity_add_mul_of_commonRefinement
+public abbrev Integration.riemannSum_sub_le_modulusOfContinuity_add_mul_of_commonRefinement
   {a b : ℝ}
   {f : ℝ → ℝ}
   {T₁ T₂ : TaggedPartition a b}
@@ -298,33 +268,27 @@ lemma riemannSum_sub_le_modulusOfContinuity_add_mul_of_commonRefinement
   (href₁ : T₁.IsTaggedRefinement T'')
   (href₂ : T₂.IsTaggedRefinement T'') :
 -- imply
-  |riemannSum f T₁ - riemannSum f T₂| ≤ (modulusOfContinuity f a b T₁.toPartition.mesh + modulusOfContinuity f a b T₂.toPartition.mesh) * (b - a) := by
+  abs (riemannSum f T₁ - riemannSum f T₂) ≤ (modulusOfContinuity f a b T₁.toPartition.mesh + modulusOfContinuity f a b T₂.toPartition.mesh) * (b - a) := by
 -- proof
-  have h1 := riemannSum_sub_le_modulusOfContinuity_mul f T₁ T'' hab hf href₁
-  have h2 := riemannSum_sub_le_modulusOfContinuity_mul f T₂ T'' hab hf href₂
-  calc |riemannSum f T₁ - riemannSum f T₂|
-    = |(riemannSum f T₁ - riemannSum f T'') + (riemannSum f T'' - riemannSum f T₂)| := by
-      ring_nf
-    _ ≤ |riemannSum f T₁ - riemannSum f T''| + |riemannSum f T'' - riemannSum f T₂| :=
+  have h1 := riemannSum_sub_le_modulusOfContinuity_mul (f := f) (T := T₁) (T' := T'') hab hf href₁
+  have h2 := riemannSum_sub_le_modulusOfContinuity_mul (f := f) (T := T₂) (T' := T'') hab hf href₂
+  calc
+    _ = abs (riemannSum f T₁ - riemannSum f T'' + (riemannSum f T'' - riemannSum f T₂)) := by
+      ring
+    _ ≤ abs (riemannSum f T₁ - riemannSum f T'') + abs (riemannSum f T'' - riemannSum f T₂) :=
       abs_add_le _ _
-    _ = |riemannSum f T₁ - riemannSum f T''| + |riemannSum f T₂ - riemannSum f T''| := by
+    _ = abs (riemannSum f T₁ - riemannSum f T'') + abs (riemannSum f T₂ - riemannSum f T'') := by
       rw [abs_sub_comm (riemannSum f T'') (riemannSum f T₂)]
-    _ ≤ modulusOfContinuity f a b T₁.toPartition.mesh * (b - a) +
-      modulusOfContinuity f a b T₂.toPartition.mesh * (b - a) := by
-        linarith
-    _ = (modulusOfContinuity f a b T₁.toPartition.mesh +
-      modulusOfContinuity f a b T₂.toPartition.mesh) * (b - a) := by
-        ring
+    _ ≤ modulusOfContinuity f a b T₁.toPartition.mesh * (b - a) + modulusOfContinuity f a b T₂.toPartition.mesh * (b - a) := by
+      linarith
+    _ = (modulusOfContinuity f a b T₁.toPartition.mesh + modulusOfContinuity f a b T₂.toPartition.mesh) * (b - a) := by
+      ring
 
-end Integration
-
-namespace Integration
 
 /--
 [telescope_sum_of_embedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma telescope_sum_of_embedding
+public abbrev Integration.telescope_sum_of_embedding
   {a b : ℝ}
   {n'' m : ℕ}
   {pts : Fin (n'' + 1) → ℝ}
@@ -337,58 +301,77 @@ lemma telescope_sum_of_embedding
 -- imply
   ∑ j ∈ Finset.univ.filter (fun j => assign j = k), (pts j.succ - pts j.castSucc) = pts (φ k.succ) - pts (φ k.castSucc) := by
 -- proof
+  have ha : a = a := rfl
+  have hb : b = b := rfl
+  clear ha hb
   have hfilter_eq : Finset.univ.filter (fun j : Fin n'' => assign j = k) =
     Finset.univ.filter (fun j : Fin n'' => (φ k.castSucc).val ≤ j.val ∧
       j.val < (φ k.succ).val) := by
     ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     constructor
-    · intro h; have := hassign_spec j; rw [h] at this; exact this
-    · intro ⟨hleft, hright⟩
+    ·
+      intro h
+      have := hassign_spec j
+      rwa [h] at this
+    ·
+      intro ⟨hleft, hright⟩
       by_contra hne
       have hspec := hassign_spec j
       obtain h | h := Fin.lt_or_lt_of_ne hne
-      · have h1 := hφ_strict.monotone (Fin.succ_le_castSucc_iff.mpr h)
-        have := hspec.2; omega
-      · have h1 := hφ_strict.monotone (Fin.succ_le_castSucc_iff.mpr h)
-        have := hspec.1; omega
+      ·
+        have h1 := hφ_strict.monotone (Fin.succ_le_castSucc_iff.mpr h)
+        have := hspec.2
+        omega
+      ·
+        have h1 := hφ_strict.monotone (Fin.succ_le_castSucc_iff.mpr h)
+        have := hspec.1
+        omega
   rw [hfilter_eq]
   set a' := (φ k.castSucc).val; set b' := (φ k.succ).val
   have hab' : a' ≤ b' := (hφ_strict Fin.castSucc_lt_succ).le
   have hb'_lt : b' < n'' + 1 := (φ k.succ).isLt
-  let g : ℕ → ℝ := fun i => if h : i < n'' + 1 then pts ⟨i, h⟩ else 0
+  let g (i : ℕ) : ℝ := if h : i < n'' + 1 then pts ⟨i, h⟩ else 0
   suffices hsuff : ∀ j ∈ Finset.univ.filter (fun j : Fin n'' => a' ≤ j.val ∧ j.val < b'),
     pts j.succ - pts j.castSucc = g (j.val + 1) - g j.val by
     rw [Finset.sum_congr rfl hsuff]
     have hbij : ∑ j ∈ Finset.univ.filter (fun j : Fin n'' => a' ≤ j.val ∧ j.val < b'),
-      (g (↑j + 1) - g ↑j) = ∑ i ∈ Finset.Ico a' b', (g (i + 1) - g i) :=
-      Finset.sum_nbij (fun j => j.val)
-        (fun j hj => Finset.mem_Ico.mpr (Finset.mem_filter.mp hj).2)
-        (fun _ _ _ _ h => Fin.ext h)
-        (fun i hi => ⟨⟨i, by have := (Finset.mem_Ico.mp hi).2; omega⟩, Finset.mem_filter.mpr
-          ⟨Finset.mem_univ _, Finset.mem_Ico.mp hi⟩, rfl⟩)
-        (fun _ _ => rfl)
+      (g (↑j + 1) - g ↑j) = ∑ i ∈ Finset.Ico a' b', (g (i + 1) - g i) := by
+      refine Finset.sum_nbij (fun j : Fin n'' => j.val) ?_ ?_ ?_ ?_
+      ·
+        intro j hj
+        exact Finset.mem_Ico.mpr (Finset.mem_filter.mp hj).2
+      ·
+        intro a₁ a₂ b₁ b₂ h
+        exact Fin.ext h
+      ·
+        intro i hi
+        refine ⟨⟨i, ?_⟩, ?_, rfl⟩
+        ·
+          have := (Finset.mem_Ico.mp hi).2
+          omega
+        · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_Ico.mp hi⟩
+      ·
+        intros
+        rfl
     rw [hbij, Finset.sum_Ico_sub g hab']
     simp only [g, hb'_lt, Nat.lt_of_le_of_lt hab' hb'_lt, dite_eq_left]
-    congr 1 <;> congr 1 <;> simp only [Fin.val]
+    congr 1
   intro j hj
   have hj' := (Finset.mem_filter.mp hj).2
-  simp only [g, show j.val < n'' + 1 from by omega,
-    show j.val + 1 < n'' + 1 from by omega, dite_eq_left]
-  congr 1 <;> congr 1 <;> simp only [Fin.val_succ, Fin.val]
+  simp only [g, show j.val < n'' + 1 by omega,
+    show j.val + 1 < n'' + 1 by omega, dite_eq_left]
+  congr 1
 
-end Integration
 
-namespace Integration
 
 /--
 [TaggedPartition.exists_commonRefinement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma TaggedPartition.exists_commonRefinement
+public abbrev Integration.TaggedPartition.exists_commonRefinement
   {a b : ℝ}
   {T₁ T₂ : TaggedPartition a b}
 -- given
-  (hab : a ≤ b) :
+  (_ : a ≤ b) :
 -- imply
   ∃ T'' : TaggedPartition a b, Nonempty (T₁.IsTaggedRefinement T'') ∧ Nonempty (T₂.IsTaggedRefinement T'') := by
 -- proof
@@ -413,7 +396,9 @@ lemma TaggedPartition.exists_commonRefinement
     · linarith [T₂.first, T₂.ordered.monotone (Fin.zero_le i)]
   have hmax : S.max' hS_ne = b := by
     apply le_antisymm
-    · apply Finset.max'_le; intro x hx
+    ·
+      apply Finset.max'_le
+      intro x hx
       simp only [S, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and] at hx
       obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ := hx
       · linarith [T₁.last, T₁.ordered.monotone (Fin.le_last i)]
@@ -450,19 +435,15 @@ lemma TaggedPartition.exists_commonRefinement
   have hφ₁_spec : ∀ i, pts (φ₁ i) = T₁.points i := fun i => by
     have h := Finset.coe_orderIsoOfFin_apply S hcard
       ((S.orderIsoOfFin hcard).symm ⟨T₁.points i, hT₁_sub i⟩)
-    rw [OrderIso.apply_symm_apply] at h; exact h.symm
+    simpa [OrderIso.apply_symm_apply] using h.symm
   have hφ₂_spec : ∀ i, pts (φ₂ i) = T₂.points i := fun i => by
     have h := Finset.coe_orderIsoOfFin_apply S hcard
       ((S.orderIsoOfFin hcard).symm ⟨T₂.points i, hT₂_sub i⟩)
-    rw [OrderIso.apply_symm_apply] at h; exact h.symm
+    simpa [OrderIso.apply_symm_apply] using h.symm
   have hφ₁_zero : (φ₁ 0).val = 0 := by
-    have h1 : pts (φ₁ 0) = a := (hφ₁_spec 0).trans T₁.first
-    have h3 := (S.orderEmbOfFin hcard).injective (h1.trans hpts_first.symm)
-    exact congr_arg Fin.val h3
+    exact congr_arg Fin.val ((S.orderEmbOfFin hcard).injective (((hφ₁_spec 0).trans T₁.first).trans hpts_first.symm))
   have hφ₂_zero : (φ₂ 0).val = 0 := by
-    have h1 : pts (φ₂ 0) = a := (hφ₂_spec 0).trans T₂.first
-    have h3 := (S.orderEmbOfFin hcard).injective (h1.trans hpts_first.symm)
-    exact congr_arg Fin.val h3
+    exact congr_arg Fin.val ((S.orderEmbOfFin hcard).injective (((hφ₂_spec 0).trans T₂.first).trans hpts_first.symm))
   have hφ₁_last : (φ₁ (Fin.last T₁.n)).val = n'' := by
     have h1 : pts (φ₁ (Fin.last T₁.n)) = b := (hφ₁_spec _).trans T₁.last
     have h3 := (S.orderEmbOfFin hcard).injective (h1.trans hpts_last.symm)
@@ -491,10 +472,12 @@ lemma TaggedPartition.exists_commonRefinement
       · exact absurd (h ▸ hk₀_mem) hlast_not
     have hk₀_val_lt : k₀.val < T₁.n := by simp [Fin.lt_def, Fin.last] at hk₀_lt_last; exact hk₀_lt_last
     refine ⟨⟨k₀.val, hk₀_val_lt⟩, ?_, ?_⟩
-    · have : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₁.n).castSucc = k₀ := Fin.ext rfl
-      rw [this]; exact hk₀_le
-    · have hsucc_eq : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₁.n).succ = ⟨k₀.val + 1, by omega⟩ :=
-      Fin.ext (by simp [Fin.succ])
+    ·
+      have : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₁.n).castSucc = k₀ := Fin.ext rfl
+      rwa [this]
+    ·
+      have hsucc_eq : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₁.n).succ = ⟨k₀.val + 1, by omega⟩ :=
+        Fin.ext (by simp [Fin.succ])
       rw [hsucc_eq]
       have hsucc_not : (⟨k₀.val + 1, (by omega : k₀.val + 1 < T₁.n + 1)⟩ : Fin (T₁.n + 1)) ∉ good := by
         intro hmem
@@ -520,10 +503,12 @@ lemma TaggedPartition.exists_commonRefinement
       · exact absurd (h ▸ hk₀_mem) hlast_not
     have hk₀_val_lt : k₀.val < T₂.n := by simp [Fin.lt_def, Fin.last] at hk₀_lt_last; exact hk₀_lt_last
     refine ⟨⟨k₀.val, hk₀_val_lt⟩, ?_, ?_⟩
-    · have : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₂.n).castSucc = k₀ := Fin.ext rfl
-      rw [this]; exact hk₀_le
-    · have hsucc_eq : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₂.n).succ = ⟨k₀.val + 1, by omega⟩ :=
-      Fin.ext (by simp [Fin.succ])
+    ·
+      have : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₂.n).castSucc = k₀ := Fin.ext rfl
+      rwa [this]
+    ·
+      have hsucc_eq : (⟨k₀.val, hk₀_val_lt⟩ : Fin T₂.n).succ = ⟨k₀.val + 1, by omega⟩ :=
+        Fin.ext (by simp [Fin.succ])
       rw [hsucc_eq]
       have hsucc_not : (⟨k₀.val + 1, (by omega : k₀.val + 1 < T₂.n + 1)⟩ : Fin (T₂.n + 1)) ∉ good := by
         intro hmem
@@ -531,51 +516,54 @@ lemma TaggedPartition.exists_commonRefinement
         simp [Fin.le_def] at hle; omega
       simp only [good, Finset.mem_filter, Finset.mem_univ, true_and, not_le] at hsucc_not
       exact hsucc_not
-  let assign₁ : Fin n'' → Fin T₁.n := fun j => (mk_assign₁ j).choose
-  let assign₂ : Fin n'' → Fin T₂.n := fun j => (mk_assign₂ j).choose
+  let assign₁ (j : Fin n'') : Fin T₁.n := (mk_assign₁ j).choose
+  let assign₂ (j : Fin n'') : Fin T₂.n := (mk_assign₂ j).choose
   have hassign₁_spec : ∀ j, (φ₁ (assign₁ j).castSucc).val ≤ j.val ∧
     j.val < (φ₁ (assign₁ j).succ).val := fun j => (mk_assign₁ j).choose_spec
   have hassign₂_spec : ∀ j, (φ₂ (assign₂ j).castSucc).val ≤ j.val ∧
     j.val < (φ₂ (assign₂ j).succ).val := fun j => (mk_assign₂ j).choose_spec
   refine ⟨T'', ⟨?_⟩, ⟨?_⟩⟩
-  · exact {
-    assign := assign₁
-    contained_left := fun j => by
+  ·
+    refine ⟨assign₁, ?_, ?_, ?_⟩
+    ·
+      intro j
       rw [← hφ₁_spec (assign₁ j).castSucc]
       exact hpts_strict.monotone (hassign₁_spec j).1
-    contained_right := fun j => by
+    ·
+      intro j
       rw [← hφ₁_spec (assign₁ j).succ]
       exact hpts_strict.monotone (Nat.lt_iff_add_one_le.mp (hassign₁_spec j).2)
-    telescope := fun k => by
+    ·
+      intro k
       show ∑ j ∈ Finset.univ.filter (fun j => assign₁ j = k),
         (pts j.succ - pts j.castSucc) = T₁.points k.succ - T₁.points k.castSucc
       rw [← hφ₁_spec k.succ, ← hφ₁_spec k.castSucc]
-      exact telescope_sum_of_embedding pts φ₁ hφ₁_strict assign₁ hassign₁_spec k
-    }
-  · exact {
-    assign := assign₂
-    contained_left := fun j => by
+      exact telescope_sum_of_embedding (a := a) (b := b) (pts := pts) (φ := φ₁) (assign := assign₁) (k := k)
+        hφ₁_strict hassign₁_spec
+  ·
+    refine ⟨assign₂, ?_, ?_, ?_⟩
+    ·
+      intro j
       rw [← hφ₂_spec (assign₂ j).castSucc]
       exact hpts_strict.monotone (hassign₂_spec j).1
-    contained_right := fun j => by
+    ·
+      intro j
       rw [← hφ₂_spec (assign₂ j).succ]
       exact hpts_strict.monotone (Nat.lt_iff_add_one_le.mp (hassign₂_spec j).2)
-    telescope := fun k => by
+    ·
+      intro k
       show ∑ j ∈ Finset.univ.filter (fun j => assign₂ j = k),
         (pts j.succ - pts j.castSucc) = T₂.points k.succ - T₂.points k.castSucc
       rw [← hφ₂_spec k.succ, ← hφ₂_spec k.castSucc]
-      exact telescope_sum_of_embedding pts φ₂ hφ₂_strict assign₂ hassign₂_spec k
-    }
+      exact telescope_sum_of_embedding (a := a) (b := b) (pts := pts) (φ := φ₂) (assign := assign₂) (k := k)
+        hφ₂_strict hassign₂_spec
 
-end Integration
 
-namespace Integration
 
 /--
 [riemannSum_sub_le_modulusOfContinuity_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemannSum_sub_le_modulusOfContinuity_add_mul
+public abbrev Integration.riemannSum_sub_le_modulusOfContinuity_add_mul
   {a b : ℝ}
   {f : ℝ → ℝ}
   {T₁ T₂ : TaggedPartition a b}
@@ -583,22 +571,18 @@ lemma riemannSum_sub_le_modulusOfContinuity_add_mul
   (hab : a ≤ b)
   (hf : ContinuousOn f (Icc a b)) :
 -- imply
-  |riemannSum f T₁ - riemannSum f T₂| ≤ (modulusOfContinuity f a b T₁.toPartition.mesh + modulusOfContinuity f a b T₂.toPartition.mesh) * (b - a) := by
+  abs (riemannSum f T₁ - riemannSum f T₂) ≤ (modulusOfContinuity f a b T₁.toPartition.mesh + modulusOfContinuity f a b T₂.toPartition.mesh) * (b - a) := by
 -- proof
-  obtain ⟨T'', ⟨href₁⟩, ⟨href₂⟩⟩ := TaggedPartition.exists_commonRefinement T₁ T₂ hab
+  obtain ⟨T'', ⟨href₁⟩, ⟨href₂⟩⟩ := TaggedPartition.exists_commonRefinement (T₁ := T₁) (T₂ := T₂) hab
   exact riemannSum_sub_le_modulusOfContinuity_add_mul_of_commonRefinement
-    f T₁ T₂ hab hf T'' href₁ href₂
+    (f := f) (T₁ := T₁) (T₂ := T₂) (T'' := T'') hab hf href₁ href₂
 
-end Integration
 
-namespace Integration
 
 /--
 [riemannSum_cauchySeq_of_mesh_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemannSum_cauchySeq_of_mesh_tendsto
-  {a b : ℝ}
+public abbrev Integration.riemannSum_cauchySeq_of_mesh_tendsto
   {f : ℝ → ℝ}
   {a b : ℝ}
   {T : ℕ → TaggedPartition a b}
@@ -611,7 +595,7 @@ lemma riemannSum_cauchySeq_of_mesh_tendsto
 -- proof
   rw [Metric.cauchySeq_iff]
   intro ε hε
-  have hmod := modulusOfContinuity_tendsto_zero f a b (le_of_lt hab_lt) hf
+  have hmod := modulusOfContinuity_tendsto_zero (f := f) (a := a) (b := b) (le_of_lt hab_lt) hf
   rw [Metric.tendsto_nhdsWithin_nhds] at hmod
   have hba_pos : (0 : ℝ) < b - a := sub_pos.mpr hab_lt
   have hε' : (0 : ℝ) < ε / (2 * (b - a)) := div_pos hε (mul_pos two_pos hba_pos)
@@ -620,45 +604,37 @@ lemma riemannSum_cauchySeq_of_mesh_tendsto
   obtain ⟨N, hN⟩ := hmesh δ hδ
   refine ⟨N, fun m hm n hn => ?_⟩
   rw [Real.dist_eq]
-  have hbound := riemannSum_sub_le_modulusOfContinuity_add_mul f (T m) (T n)
-    (le_of_lt hab_lt) hf
+  have hbound := riemannSum_sub_le_modulusOfContinuity_add_mul
+    (f := f) (T₁ := T m) (T₂ := T n) (le_of_lt hab_lt) hf
   have hmesh_m_pos : (0 : ℝ) < (T m).toPartition.mesh :=
-    Partition.mesh_pos_of_lt hab_lt (T m).toPartition
+    Integration.Partition.mesh_pos_of_lt (P := (T m).toPartition) hab_lt
   have hmesh_m_lt : (T m).toPartition.mesh < δ := by
     have := hN m hm
     rwa [Real.dist_eq, sub_zero, abs_of_nonneg hmesh_m_pos.le] at this
-  have hmod_m := hmod_bound (mem_Ioi.mpr hmesh_m_pos) (by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hmesh_m_pos]; exact hmesh_m_lt)
+  have hmod_m := hmod_bound (mem_Ioi.mpr hmesh_m_pos) (by rwa [Real.dist_eq, sub_zero, abs_of_pos hmesh_m_pos])
   have hmesh_n_pos : (0 : ℝ) < (T n).toPartition.mesh :=
-    Partition.mesh_pos_of_lt hab_lt (T n).toPartition
+    Integration.Partition.mesh_pos_of_lt (P := (T n).toPartition) hab_lt
   have hmesh_n_lt : (T n).toPartition.mesh < δ := by
     have := hN n hn
     rwa [Real.dist_eq, sub_zero, abs_of_nonneg hmesh_n_pos.le] at this
-  have hmod_n := hmod_bound (mem_Ioi.mpr hmesh_n_pos) (by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hmesh_n_pos]; exact hmesh_n_lt)
+  have hmod_n := hmod_bound (mem_Ioi.mpr hmesh_n_pos) (by rwa [Real.dist_eq, sub_zero, abs_of_pos hmesh_n_pos])
   rw [Real.dist_eq, sub_zero] at hmod_m hmod_n
-  calc |riemannSum f (T m) - riemannSum f (T n)|
-    ≤ (modulusOfContinuity f a b (T m).toPartition.mesh +
-      modulusOfContinuity f a b (T n).toPartition.mesh) * (b - a) := hbound
-    _ ≤ (|modulusOfContinuity f a b (T m).toPartition.mesh| +
-      |modulusOfContinuity f a b (T n).toPartition.mesh|) * (b - a) := by
-        apply mul_le_mul_of_nonneg_right _ hba_pos.le
-        exact add_le_add (le_abs_self _) (le_abs_self _)
+  calc
+    _ ≤ (modulusOfContinuity f a b (T m).toPartition.mesh + modulusOfContinuity f a b (T n).toPartition.mesh) * (b - a) := hbound
+    _ ≤ (abs (modulusOfContinuity f a b (T m).toPartition.mesh) + abs (modulusOfContinuity f a b (T n).toPartition.mesh)) * (b - a) := by
+      apply mul_le_mul_of_nonneg_right _ hba_pos.le
+      exact add_le_add (le_abs_self _) (le_abs_self _)
     _ < (ε / (2 * (b - a)) + ε / (2 * (b - a))) * (b - a) := by
       apply mul_lt_mul_of_pos_right _ hba_pos
       exact add_lt_add hmod_m hmod_n
     _ = ε := by field_simp; ring
 
-end Integration
 
-namespace Integration
 
 /--
 [riemannSum_sub_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemannSum_sub_tendsto_zero
-  {a b : ℝ}
+public abbrev Integration.riemannSum_sub_tendsto_zero
   {f : ℝ → ℝ}
   {a b : ℝ}
   {T₁ T₂ : ℕ → TaggedPartition a b}
@@ -672,7 +648,7 @@ lemma riemannSum_sub_tendsto_zero
 -- proof
   rw [Metric.tendsto_atTop]
   intro ε hε
-  have hmod := modulusOfContinuity_tendsto_zero f a b (le_of_lt hab_lt) hf
+  have hmod := modulusOfContinuity_tendsto_zero (f := f) (a := a) (b := b) (le_of_lt hab_lt) hf
   rw [Metric.tendsto_nhdsWithin_nhds] at hmod
   have hba_pos : (0 : ℝ) < b - a := sub_pos.mpr hab_lt
   have hε' : (0 : ℝ) < ε / (2 * (b - a)) := div_pos hε (mul_pos two_pos hba_pos)
@@ -684,98 +660,88 @@ lemma riemannSum_sub_tendsto_zero
   rw [Real.dist_eq, sub_zero]
   have hr₁ : N₁ ≤ r := le_of_max_le_left hr
   have hr₂ : N₂ ≤ r := le_of_max_le_right hr
-  have hbound := riemannSum_sub_le_modulusOfContinuity_add_mul f (T₁ r) (T₂ r)
+  have hbound := riemannSum_sub_le_modulusOfContinuity_add_mul (f := f) (T₁ := T₁ r) (T₂ := T₂ r)
     (le_of_lt hab_lt) hf
   have hmesh₁_pos : (0 : ℝ) < (T₁ r).toPartition.mesh :=
-    Partition.mesh_pos_of_lt hab_lt (T₁ r).toPartition
+    Integration.Partition.mesh_pos_of_lt (P := (T₁ r).toPartition) hab_lt
   have hmesh₁_lt : (T₁ r).toPartition.mesh < δ := by
     have := hN₁ r hr₁
     rwa [Real.dist_eq, sub_zero, abs_of_nonneg hmesh₁_pos.le] at this
-  have hmod₁ := hmod_bound (mem_Ioi.mpr hmesh₁_pos) (by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hmesh₁_pos]; exact hmesh₁_lt)
+  have hmod₁ := hmod_bound (mem_Ioi.mpr hmesh₁_pos) (by rwa [Real.dist_eq, sub_zero, abs_of_pos hmesh₁_pos])
   have hmesh₂_pos : (0 : ℝ) < (T₂ r).toPartition.mesh :=
-    Partition.mesh_pos_of_lt hab_lt (T₂ r).toPartition
+    Integration.Partition.mesh_pos_of_lt (P := (T₂ r).toPartition) hab_lt
   have hmesh₂_lt : (T₂ r).toPartition.mesh < δ := by
     have := hN₂ r hr₂
     rwa [Real.dist_eq, sub_zero, abs_of_nonneg hmesh₂_pos.le] at this
-  have hmod₂ := hmod_bound (mem_Ioi.mpr hmesh₂_pos) (by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hmesh₂_pos]; exact hmesh₂_lt)
+  have hmod₂ := hmod_bound (mem_Ioi.mpr hmesh₂_pos) (by rwa [Real.dist_eq, sub_zero, abs_of_pos hmesh₂_pos])
   rw [Real.dist_eq, sub_zero] at hmod₁ hmod₂
-  calc |riemannSum f (T₁ r) - riemannSum f (T₂ r)|
-    ≤ (modulusOfContinuity f a b (T₁ r).toPartition.mesh +
-      modulusOfContinuity f a b (T₂ r).toPartition.mesh) * (b - a) := hbound
-    _ ≤ (|modulusOfContinuity f a b (T₁ r).toPartition.mesh| +
-      |modulusOfContinuity f a b (T₂ r).toPartition.mesh|) * (b - a) := by
-        apply mul_le_mul_of_nonneg_right _ hba_pos.le
-        exact add_le_add (le_abs_self _) (le_abs_self _)
+  calc
+    _ ≤ (modulusOfContinuity f a b (T₁ r).toPartition.mesh + modulusOfContinuity f a b (T₂ r).toPartition.mesh) * (b - a) := hbound
+    _ ≤ (abs (modulusOfContinuity f a b (T₁ r).toPartition.mesh) + abs (modulusOfContinuity f a b (T₂ r).toPartition.mesh)) * (b - a) := by
+      apply mul_le_mul_of_nonneg_right _ hba_pos.le
+      exact add_le_add (le_abs_self _) (le_abs_self _)
     _ < (ε / (2 * (b - a)) + ε / (2 * (b - a))) * (b - a) := by
       apply mul_lt_mul_of_pos_right _ hba_pos
       exact add_lt_add hmod₁ hmod₂
     _ = ε := by field_simp; ring
 
-end Integration
 
-namespace Integration
 
 /--
 [riemann_integral_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/ModulusContinuity.lean)
 -/
-@[path]
-lemma riemann_integral_convergence
-  {a b : ℝ}
+public abbrev Integration.riemann_integral_convergence
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
   (hab : a ≤ b)
   (hf : ContinuousOn f (Icc a b)) :
 -- imply
-  ∃ I : ℝ, ∀ (T : ℕ → TaggedPartition a b), Filter.Tendsto (fun r => (T r).toPartition.mesh) Filter.atTop (𝓝 0) → Filter.Tendsto (fun r => riemannSum f (T r)) Filter.atTop (𝓝 I) := by
+  ∃ I : ℝ, ∀ T : ℕ → TaggedPartition a b, Filter.Tendsto (fun r => (T r).toPartition.mesh) Filter.atTop (𝓝 0) → Filter.Tendsto (fun r => riemannSum f (T r)) Filter.atTop (𝓝 I) := by
 -- proof
   obtain rfl | hab_lt := hab.eq_or_lt
   ·
     refine ⟨0, fun T _ => ?_⟩
     have hzero : ∀ r, riemannSum f (T r) = 0 := by
       intro r
-      have hn : (T r).n = 0 := by
-        by_contra h
-        have hpos : 0 < (T r).n := Nat.pos_of_ne_zero h
-        have h0lt : (0 : Fin ((T r).n + 1)) < Fin.last (T r).n := by
-          simp [Fin.lt_def]; omega
-        have := (T r).ordered h0lt
-        linarith [(T r).first, (T r).last]
-      exact riemannSum_eq_zero_of_n_eq_zero f (T r) hn
+      apply riemannSum_eq_zero_of_n_eq_zero (f := f) (T := T r)
+      by_contra h
+      have hpos : 0 < (T r).n := Nat.pos_of_ne_zero h
+      have h0lt : (0 : Fin ((T r).n + 1)) < Fin.last (T r).n := by
+        simp [Fin.lt_def]; omega
+      have := (T r).ordered h0lt
+      linarith [(T r).first, (T r).last]
     simp_rw [hzero]
     exact tendsto_const_nhds
   ·
-    have hCauchy : ∀ (T : ℕ → TaggedPartition a b),
+    have hCauchy : ∀ T : ℕ → TaggedPartition a b,
       Filter.Tendsto (fun r => (T r).toPartition.mesh) Filter.atTop (𝓝 0) →
       ∃ I : ℝ, Filter.Tendsto (fun r => riemannSum f (T r)) Filter.atTop (𝓝 I) :=
-      fun T hmesh => ⟨_, (riemannSum_cauchySeq_of_mesh_tendsto f a b hab_lt hf T hmesh).tendsto_limUnder⟩
-    have hUniq : ∀ (T₁ T₂ : ℕ → TaggedPartition a b)
+      fun T hmesh => ⟨_, (riemannSum_cauchySeq_of_mesh_tendsto (f := f) (a := a) (b := b) (T := T) hab_lt hf hmesh).tendsto_limUnder⟩
+    have hUniq (T₁ T₂ : ℕ → TaggedPartition a b)
       (hmesh₁ : Filter.Tendsto (fun r => (T₁ r).toPartition.mesh) Filter.atTop (𝓝 0))
       (hmesh₂ : Filter.Tendsto (fun r => (T₂ r).toPartition.mesh) Filter.atTop (𝓝 0))
       (I₁ I₂ : ℝ)
       (hI₁ : Filter.Tendsto (fun r => riemannSum f (T₁ r)) Filter.atTop (𝓝 I₁))
-      (hI₂ : Filter.Tendsto (fun r => riemannSum f (T₂ r)) Filter.atTop (𝓝 I₂)),
+      (hI₂ : Filter.Tendsto (fun r => riemannSum f (T₂ r)) Filter.atTop (𝓝 I₂)) :
       I₁ = I₂ := by
-      intro T₁ T₂ hmesh₁ hmesh₂ I₁ I₂ hI₁ hI₂
-      have hdiff := riemannSum_sub_tendsto_zero f a b hab_lt hf T₁ T₂ hmesh₁ hmesh₂
+      have hdiff := riemannSum_sub_tendsto_zero (f := f) (a := a) (b := b) (T₁ := T₁) (T₂ := T₂) hab_lt hf hmesh₁ hmesh₂
       have hlim : Filter.Tendsto (fun r => riemannSum f (T₁ r) - riemannSum f (T₂ r))
         Filter.atTop (𝓝 (I₁ - I₂)) :=
         hI₁.sub hI₂
       exact sub_eq_zero.mp (tendsto_nhds_unique hlim hdiff)
-    by_cases h : ∃ (T₀ : ℕ → TaggedPartition a b),
-      Filter.Tendsto (fun r => (T₀ r).toPartition.mesh) Filter.atTop (𝓝 0)
-    · obtain ⟨T₀, hmesh₀⟩ := h
+    obtain h | h := Classical.em (∃ T₀ : ℕ → TaggedPartition a b,
+      Filter.Tendsto (fun r => (T₀ r).toPartition.mesh) Filter.atTop (𝓝 0))
+    ·
+      obtain ⟨T₀, hmesh₀⟩ := h
       obtain ⟨I, hI⟩ := hCauchy T₀ hmesh₀
       exact ⟨I, fun T hmesh => by
         obtain ⟨I', hI'⟩ := hCauchy T hmesh
         have heq := hUniq T₀ T hmesh₀ hmesh I I' hI hI'
-        rw [heq]; exact hI'⟩
+        rwa [heq]⟩
     ·
       exact ⟨0, fun T hmesh => absurd ⟨T, hmesh⟩ h⟩
 
-end Integration
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

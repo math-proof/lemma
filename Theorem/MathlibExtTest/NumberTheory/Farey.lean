@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.Farey
-public import Theorem.Nat.Farey
+public import Lemma.Nat.Farey
 public import Mathlib.Tactic
 open Farey
 

@@ -1,8 +1,8 @@
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
-import Lemma.Finset.AbsAddMulInvLogInf'.le.DivMulCardAddAddLogDivLog2'1.of.All_GtToReal_0.Nonempty.All_EqSum.Gt_0
-open Asymptotics Filter Finset MeasureTheory Real
+import Lemma.Measure.AbsAddMulInv_LogToReal_Inf'.le.DivMulCard_AddAddLogAdd_1DivLog_2.All_ImpLtS0.Nonempty.All_EqSum.Lt0
+open Asymptotics Filter Finset MeasureTheory Real Measure
 
 
 private lemma tendsto_log_div : Tendsto (fun n : ℕ => log (n : ℝ) / n) atTop (nhds 0) :=
@@ -37,9 +37,10 @@ private lemma tendsto_rate [Fintype α] [DecidableEq α] [MeasurableSpace α] [M
   apply squeeze_zero (fun _ => abs_nonneg _)
   ·
     intro n
+    have : NeZero (n + 1) := ⟨Nat.succ_ne_zero n⟩
     simpa using
-      AbsAddMulInvLogInf'.le.DivMulCardAddAddLogDivLog2'1.of.All_GtToReal_0.Nonempty.All_EqSum.Gt_0
-        n.succ_pos (hs (n + 1) n.succ_pos) (hne (n + 1) n.succ_pos) (hμ (n + 1) n.succ_pos)
+      AbsAddMulInv_LogToReal_Inf'.le.DivMulCard_AddAddLogAdd_1DivLog_2.All_ImpLtS0.Nonempty.All_EqSum.Lt0
+        (hs (n + 1) n.succ_pos) (hne (n + 1) n.succ_pos) (hμ (n + 1) n.succ_pos)
   ·
     simpa [Nat.cast_add] using (tendsto_add_atTop_iff_nat 1).mpr tendsto_err
 

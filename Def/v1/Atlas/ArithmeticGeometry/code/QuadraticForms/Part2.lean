@@ -26,20 +26,15 @@ open LinearMap (BilinMap BilinForm)
 
 namespace QuadraticFormEquiv
 
-section BilinQuadEquiv
+noncomputable def toSquareClass (k : Type*) [Field k] : kˣ → SquareClassGroup k := QuotientGroup.mk
 
-variable {k : Type*} [Field k] [NeZero (2 : k)]
+noncomputable def discrUnit (k : Type*) [Field k] [NeZero (2 : k)] {n : Type*} [Fintype n] [DecidableEq n]
+    (Q : QuadraticMap k (n → k) k) (hQ : QuadraticForm.discr' Q ≠ 0) : kˣ :=
+  Units.mk0 (QuadraticForm.discr' Q) hQ
 
-variable {V : Type*} [AddCommGroup V] [Module k V]
-
-noncomputable def toSquareClass : kˣ → SquareClassGroup k := QuotientGroup.mk
-
-noncomputable def discrUnit (Q : QuadraticMap k (n → k) k) (hQ : Q.discr ≠ 0) : kˣ :=
-  Units.mk0 Q.discr hQ
-
-noncomputable def discriminant (Q : QuadraticMap k (n → k) k) (hQ : Q.discr ≠ 0) :
+noncomputable def discriminant (k : Type*) [Field k] [NeZero (2 : k)] {n : Type*} [Fintype n] [DecidableEq n]
+    (Q : QuadraticMap k (n → k) k) (hQ : QuadraticForm.discr' Q ≠ 0) :
     SquareClassGroup k :=
   toSquareClass k (discrUnit k Q hQ)
 
-end BilinQuadEquiv
 end QuadraticFormEquiv

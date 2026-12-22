@@ -18,7 +18,7 @@ public import Theorem.Real.Atlas.v1.RealAnalysis.code.FunctionSequences.Basic
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.FunctionSequences.PowerSeries
 public import Lemma.Real.Atlas.v1.RealAnalysis.code.Integration.Basic
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Integration.Fourier
-public import Theorem.Real.Atlas.v1.RealAnalysis.code.Integration.ModulusContinuity
+public import Lemma.Real.Atlas.v1.RealAnalysis.code.Integration.ModulusContinuity
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.RealNumbers.OrderedSetsFields
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Sequences.Basic
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Sequences.Subsequences

@@ -86,7 +86,7 @@ public import Def.v1.Atlas.LieGroups.code.CompositionSeries
 public import Def.v1.Atlas.LieGroups.code.ContinuousRep.Part3
 public import Theorem.Fin.All_AreNatIsoOnGenInfCharAndAll_Any_And_All_EqObjAndIsDirectSumDecompAndAll_Any_And_AreNatIsoTheta
 public import Lemma.RingHom.Any_EqLengthAndAsIdealLast.of.EqLength.Ker.eq.Bot
-public import Lemma.Fin.UFnSub.of.IsSemisimpleEnd
+public import Lemma.LinearMap.IsSemisimpleEndSub_SMul_Id.IsSemisimpleEnd
 public import Structure.v1.Atlas.LieGroups.code.Corollary30_20
 public import Structure.v1.Atlas.LieGroups.code.CoxeterTheory.Part2
 public import Structure.v1.Atlas.LieGroups.code.DModuleApplications.Part5

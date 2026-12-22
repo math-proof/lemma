@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.UniquenessBook
-public import Lemma.Finset.AgreeOnImage.of.AgreeOn
+public import Lemma.Finset.AgreeOnImage.AgreeOn
 
 public section
 

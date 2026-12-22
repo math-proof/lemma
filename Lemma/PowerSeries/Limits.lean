@@ -1290,20 +1290,6 @@ private lemma coeff_stabilizes_to_of_forall_coeff_stabilizes_is
 [Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
 -/
 @[path]
-private lemma xn_equiv_refl_is
-  [CommRing K]
--- given
-  (n : ℕ)
-  (f : PowerSeries K) :
--- imply
-  XnEquiv n f f := by
--- proof
-  apply PowerSeries.xnEquiv_refl n f
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
 private lemma xn_equiv_self_eq
   [CommRing K]
 -- given
@@ -1313,117 +1299,6 @@ private lemma xn_equiv_self_eq
   xnEquiv n f f := by
 -- proof
   apply PowerSeries.xnEquiv_self n f
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_symm_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f g : PowerSeries K}
-  (h : XnEquiv n f g) :
--- imply
-  XnEquiv n g f := by
--- proof
-  apply PowerSeries.xnEquiv_symm h
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_trans_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f g h : PowerSeries K}
-  (hfg : XnEquiv n f g)
-  (hgh : XnEquiv n g h) :
--- imply
-  XnEquiv n f h := by
--- proof
-  apply PowerSeries.xnEquiv_trans hfg hgh
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_add_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f1 f2 g1 g2 : PowerSeries K}
-  (hf : XnEquiv n f1 f2)
-  (hg : XnEquiv n g1 g2) :
--- imply
-  XnEquiv n (f1 + g1) (f2 + g2) := by
--- proof
-  apply PowerSeries.xnEquiv_add hf hg
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_sub_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f1 f2 g1 g2 : PowerSeries K}
-  (hf : XnEquiv n f1 f2)
-  (hg : XnEquiv n g1 g2) :
--- imply
-  XnEquiv n (f1 - g1) (f2 - g2) := by
--- proof
-  apply PowerSeries.xnEquiv_sub hf hg
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_smul_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f g : PowerSeries K}
-  (h : XnEquiv n f g)
-  (c : K) :
--- imply
-  XnEquiv n (c • f) (c • g) := by
--- proof
-  apply PowerSeries.xnEquiv_smul c h
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_mul_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f1 f2 g1 g2 : PowerSeries K}
-  (hf : XnEquiv n f1 f2)
-  (hg : XnEquiv n g1 g2) :
--- imply
-  XnEquiv n (f1 * g1) (f2 * g2) := by
--- proof
-  apply PowerSeries.xnEquiv_mul hf hg
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_pow_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f g : PowerSeries K}
-  (h : XnEquiv n f g)
-  (d : ℕ) :
--- imply
-  XnEquiv n (f ^ d) (g ^ d) := by
--- proof
-  apply PowerSeries.xnEquiv_pow h d
 
 /--
 [Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
@@ -1528,22 +1403,6 @@ private lemma pv_coeff_mul_eq_of_coeff_eq
 [Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
 -/
 @[path]
-private lemma xn_equiv_inv_of_unit_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {f g : PowerSeries K}
-  (h : XnEquiv n f g)
-  (u : Kˣ) :
--- imply
-  XnEquiv n (invOfUnit f u) (invOfUnit g u) := by
--- proof
-  apply PowerSeries.xnEquiv_invOfUnit u h
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
 private lemma xn_equiv_inv_of_unit_prime_is
   [CommRing K]
 -- given
@@ -1556,25 +1415,6 @@ private lemma xn_equiv_inv_of_unit_prime_is
   XnEquiv n (invOfUnit f u) (invOfUnit g v) := by
 -- proof
   apply PowerSeries.xnEquiv_invOfUnit' u v huv h
-
-/--
-[Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)
--/
-@[path]
-private lemma xn_equiv_div_is
-  [CommRing K]
--- given
-  {n : ℕ}
-  {a b c d : PowerSeries K}
-  (u v : Kˣ)
-  (hab : XnEquiv n a b)
-  (hcd : XnEquiv n c d)
-  (hu : constantCoeff c = u)
-  (hv : constantCoeff d = v) :
--- imply
-  XnEquiv n (a * invOfUnit c u) (b * invOfUnit d v) := by
--- proof
-  apply PowerSeries.xnEquiv_div hab hcd u hu v hv
 
 /--
 [Limits](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/Limits.lean)

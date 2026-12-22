@@ -1,60 +1,67 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Farey
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Farey
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open scoped Rat
 open Farey
 set_option maxHeartbeats 999999
 
 
-namespace Farey
-
 /--
 [fareySeq_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
 @[path]
-lemma fareySeq_sorted
-  {n : ℕ} :
+private lemma main
+-- given
+  (n : ℕ) :
 -- imply
   (fareySeq n).SortedLT :=
 -- proof
   Finset.sortedLT_sort _
 
-end Farey
+/--
+[fareySeq_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
+-/
+public abbrev Farey.fareySeq_sorted
+-- given
+  {n : ℕ} :
+-- imply
+  (fareySeq n).SortedLT :=
+-- proof
+  main n
 
-namespace Farey
+
 
 /--
 [fareySeq_nodup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma fareySeq_nodup
+public abbrev Farey.fareySeq_nodup
   {n : ℕ} :
 -- imply
   List.Nodup (fareySeq n) :=
 -- proof
   Finset.sort_nodup _ _
-@[simp] lemma mem_fareySeq_iff (n : ℕ) (q : ℚ) :
+@[simp] public abbrev Farey.mem_fareySeq_iff (n : ℕ) (q : ℚ) :
   q ∈ fareySeq n ↔ q ∈ fareyFinset n := by
   simp [fareySeq, Finset.mem_sort]
 /-- Membership characterization: `q ∈ F_n` iff `0 ≤ q ≤ 1` and `q.den ≤ n`. -/
-@[simp] theorem mem_fareyFinset_iff (n : ℕ) (q : ℚ) :
+@[simp] public abbrev Farey.mem_fareyFinset_iff (n : ℕ) (q : ℚ) :
   q ∈ fareyFinset n ↔ 0 ≤ q ∧ q ≤ 1 ∧ q.den ≤ n := by
   constructor
-  · intro h
+  ·
+    intro h
     simp only [fareyFinset, Finset.mem_biUnion, Finset.mem_Icc, Finset.mem_image] at h
     obtain ⟨d, ⟨hd1, hdn⟩, a, ⟨ha0, had⟩, rfl⟩ := h
-    have h0 : (0 : ℚ) ≤ ((a : ℤ) /. (d : ℤ) : ℚ) := by
+    have h0 : (0 : ℚ) ≤ (Rat.divInt (a : ℤ) (d : ℤ) : ℚ) := by
       rw [Rat.divInt_eq_div]
       positivity
-    have h1 : ((a : ℤ) /. (d : ℤ) : ℚ) ≤ 1 := by
-      rw [Rat.divInt_eq_div, div_le_one (by positivity)]
-      exact_mod_cast had
-    have hden_dvd : (((a : ℤ) /. (d : ℤ) : ℚ)).den ∣ d := by
-      exact_mod_cast Rat.den_dvd (a : ℤ) (d : ℤ)
-    have hden : (((a : ℤ) /. (d : ℤ) : ℚ)).den ≤ d :=
-      Nat.le_of_dvd (by omega) hden_dvd
-    exact ⟨h0, h1, hden.trans hdn⟩
-  · intro ⟨h0, h1, hden⟩
+    refine ⟨h0, ?_, (Nat.le_of_dvd (by omega)
+      (by exact_mod_cast Rat.den_dvd (a : ℤ) (d : ℤ))).trans hdn⟩
+    rw [Rat.divInt_eq_div, div_le_one (by positivity)]
+    exact_mod_cast had
+  ·
+    intro ⟨h0, h1, hden⟩
     simp only [fareyFinset, Finset.mem_biUnion, Finset.mem_Icc, Finset.mem_image]
     have hnum_nn : 0 ≤ q.num := Rat.num_nonneg.mpr h0
     have hnum_le : q.num.natAbs ≤ q.den := by
@@ -65,15 +72,12 @@ lemma fareySeq_nodup
     have h_cast : ((q.num.natAbs : ℕ) : ℤ) = q.num := by omega
     rw [h_cast, Rat.num_divInt_den]
 
-end Farey
 
-namespace Farey
 
 /--
 [fareyFinset_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma fareyFinset_mono
+public abbrev Farey.fareyFinset_mono
   {m n : ℕ}
 -- given
   (hmn : m ≤ n) :
@@ -84,53 +88,46 @@ lemma fareyFinset_mono
   rw [mem_fareyFinset_iff] at hq ⊢
   exact ⟨hq.1, hq.2.1, hq.2.2.trans hmn⟩
 
-end Farey
 
-namespace Farey
 
 /--
 [mediant_def](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma mediant_def
+public abbrev Farey.mediant_def
   {x y : ℚ} :
 -- imply
-  mediant x y = ((x.num + y.num) /. ((x.den + y.den : ℕ) : ℤ) : ℚ) :=
+  mediant x y = (Rat.divInt (x.num + y.num) ((x.den + y.den : ℕ) : ℤ) : ℚ) :=
 -- proof
   rfl
 
-end Farey
 
-namespace Farey
 
 /--
 [divInt_lt_divInt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-private lemma divInt_lt_divInt {a b c d : ℤ} (hb : 0 < b) (hd : 0 < d) :
-  (a /. b : ℚ) < c /. d ↔ a * d < c * b := by
+public abbrev Farey.divInt_lt_divInt {a b c d : ℤ} (hb : 0 < b) (hd : 0 < d) :
+  (Rat.divInt a b : ℚ) < Rat.divInt c d ↔ a * d < c * b := by
   constructor
-  · intro h
+  ·
+    intro h
     have hle := (Rat.divInt_le_divInt hb hd).mp h.le
-    have hnle : ¬ (c /. d : ℚ) ≤ a /. b := Rat.not_le.mpr h
+    have hnle : ¬ (Rat.divInt c d : ℚ) ≤ Rat.divInt a b := Rat.not_le.mpr h
     have hnle' : ¬ c * b ≤ a * d := by
       simpa only [Rat.divInt_le_divInt hd hb] using hnle
     omega
-  · intro h
+  ·
+    intro h
     apply Rat.not_le.mp
     intro hle
     have hcross := (Rat.divInt_le_divInt hd hb).mp hle
     omega
 
-end Farey
 
-namespace Farey
 
 /--
 [mediant_between](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma mediant_between
+public abbrev Farey.mediant_between
   {x y : ℚ}
 -- given
   (hxy : x < y) :
@@ -142,26 +139,25 @@ lemma mediant_between
   have hsum_pos : (0 : ℤ) < x.den + y.den := by omega
   have hcross : x.num * y.den < y.num * x.den := (Rat.lt_iff x y).mp hxy
   constructor
-  · calc
-    x = (x.num /. (x.den : ℤ) : ℚ) := (Rat.num_divInt_den x).symm
-    _ < mediant x y := by
-      apply (divInt_lt_divInt hx_den_pos hsum_pos).2
-      nlinarith
-  · calc
-    mediant x y < (y.num /. (y.den : ℤ) : ℚ) := by
-      apply (divInt_lt_divInt hsum_pos hy_den_pos).2
-      nlinarith
-    _ = y := Rat.num_divInt_den y
+  ·
+    calc
+      _ = (Rat.divInt x.num (x.den : ℤ) : ℚ) := (Rat.num_divInt_den x).symm
+      _ < mediant x y := by
+        apply (divInt_lt_divInt hx_den_pos hsum_pos).2
+        nlinarith
+  ·
+    calc
+      _ < (Rat.divInt y.num (y.den : ℤ) : ℚ) := by
+        apply (divInt_lt_divInt hsum_pos hy_den_pos).2
+        nlinarith
+      _ = y := Rat.num_divInt_den y
 
-end Farey
 
-namespace Farey
 
 /--
 [mediant_mem_next_of_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma mediant_mem_next_of_sum_eq
+public abbrev Farey.mediant_mem_next_of_sum_eq
   (n : ℕ)
   (x y : ℚ)
 -- given
@@ -182,11 +178,11 @@ lemma mediant_mem_next_of_sum_eq
     have hx1 : x ≤ 1 := (mem_fareyFinset_iff n x |>.mp hx).2.1
     have hy1 : y ≤ 1 := (mem_fareyFinset_iff n y |>.mp hy).2.1
     have hx_le : (x.num : ℚ) ≤ (x.den : ℚ) := by
-      have : (x.num /. (x.den : ℤ) : ℚ) ≤ 1 := by
+      have : (Rat.divInt x.num (x.den : ℤ) : ℚ) ≤ 1 := by
         simpa only [Rat.num_divInt_den] using hx1
       rwa [Rat.divInt_eq_div, div_le_one (by positivity)] at this
     have hy_le : (y.num : ℚ) ≤ (y.den : ℚ) := by
-      have : (y.num /. (y.den : ℤ) : ℚ) ≤ 1 := by
+      have : (Rat.divInt y.num (y.den : ℤ) : ℚ) ≤ 1 := by
         simpa only [Rat.num_divInt_den] using hy1
       rwa [Rat.divInt_eq_div, div_le_one (by positivity)] at this
     unfold mediant
@@ -194,24 +190,20 @@ lemma mediant_mem_next_of_sum_eq
     rw [div_le_one (by positivity)]
     push_cast
     linarith
-  have hden_le : (mediant x y).den ≤ n + 1 := by
-    have h_le_sum : (mediant x y).den ≤ x.den + y.den := by
-      unfold mediant
-      have h_dvd : (mediant x y).den ∣ x.den + y.den := by
-        exact_mod_cast Rat.den_dvd (x.num + y.num) ((x.den + y.den : ℕ) : ℤ)
-      exact Nat.le_of_dvd (Nat.add_pos_left x.pos _) h_dvd
-    omega
-  exact (mem_fareyFinset_iff (n + 1) _).mpr ⟨h0, h1, hden_le⟩
+  apply (mem_fareyFinset_iff (n + 1) _).mpr
+  refine ⟨h0, h1, ?_⟩
+  have h_le_sum : (mediant x y).den ≤ x.den + y.den := by
+    unfold mediant
+    exact Nat.le_of_dvd (Nat.add_pos_left x.pos _)
+      (by exact_mod_cast Rat.den_dvd (x.num + y.num) ((x.den + y.den : ℕ) : ℤ))
+  omega
 
-end Farey
 
-namespace Farey
 
 /--
 [mediant_strict_between_of_neighbor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma mediant_strict_between_of_neighbor
+public abbrev Farey.mediant_strict_between_of_neighbor
   {n : ℕ}
   {x y : ℚ}
 -- given
@@ -221,15 +213,12 @@ lemma mediant_strict_between_of_neighbor
 -- proof
   mediant_between h.2.2.1
 
-end Farey
 
-namespace Farey
 
 /--
 [neighbor_den_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma neighbor_den_le
+public abbrev Farey.neighbor_den_le
   {n : ℕ}
   {x y : ℚ}
 -- given
@@ -239,15 +228,12 @@ lemma neighbor_den_le
 -- proof
   ⟨(mem_fareyFinset_iff n x |>.mp h.1).2.2, (mem_fareyFinset_iff n y |>.mp h.2.1).2.2⟩
 
-end Farey
 
-namespace Farey
 
 /--
 [neighbor_den_sum_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma neighbor_den_sum_gt
+public abbrev Farey.neighbor_den_sum_gt
   (n : ℕ)
   (x y : ℚ)
 -- given
@@ -259,31 +245,22 @@ lemma neighbor_den_sum_gt
   have hle' : x.den + y.den ≤ n := by omega
   have hx := h.1
   have hy := h.2.1
-  have hmed_mem : mediant x y ∈ fareyFinset n := by
-    have h0 : 0 ≤ mediant x y :=
-      (mem_fareyFinset_iff n x).mp h.1 |>.1 |>.trans (mediant_between h.2.2.1).1.le
-    have h1 : mediant x y ≤ 1 :=
-      (mediant_between h.2.2.1).2.le.trans ((mem_fareyFinset_iff n y).mp h.2.1).2.1
-    have hden : (mediant x y).den ≤ n := by
-      have h_le_sum : (mediant x y).den ≤ x.den + y.den := by
-        unfold mediant
-        have h_dvd : (mediant x y).den ∣ x.den + y.den := by
-          exact_mod_cast Rat.den_dvd (x.num + y.num) ((x.den + y.den : ℕ) : ℤ)
-        exact Nat.le_of_dvd (Nat.add_pos_left x.pos _) h_dvd
-      omega
-    exact (mem_fareyFinset_iff n _).mpr ⟨by linarith [(mem_fareyFinset_iff n x |>.mp hx).1],
-      by linarith [(mem_fareyFinset_iff n y |>.mp hy).2.1], hden⟩
-  exact h.2.2.2 (mediant x y) hmed_mem (mediant_between h.2.2.1)
+  refine h.2.2.2 (mediant x y) ?_ (mediant_between h.2.2.1)
+  apply (mem_fareyFinset_iff n _).mpr
+  refine ⟨(mem_fareyFinset_iff n x |>.mp hx).1.trans (mediant_between h.2.2.1).1.le,
+    (mediant_between h.2.2.1).2.le.trans (mem_fareyFinset_iff n y |>.mp hy).2.1, ?_⟩
+  have h_le_sum : (mediant x y).den ≤ x.den + y.den := by
+    unfold mediant
+    exact Nat.le_of_dvd (Nat.add_pos_left x.pos _)
+      (by exact_mod_cast Rat.den_dvd (x.num + y.num) ((x.den + y.den : ℕ) : ℤ))
+  omega
 
-end Farey
 
-namespace Farey
 
 /--
 [det_one_and_sum_gt_imp_neighbor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma det_one_and_sum_gt_imp_neighbor
+public abbrev Farey.det_one_and_sum_gt_imp_neighbor
   (n : ℕ)
   (x y : ℚ)
 -- given
@@ -298,19 +275,16 @@ lemma det_one_and_sum_gt_imp_neighbor
   refine ⟨hx, hy, hxy, ?_⟩
   intro z hz ⟨hxz, hzy⟩
   have hxz' : x.num * (z.den : ℤ) < z.num * (x.den : ℤ) :=
-    (Rat.lt_iff x z).mp hxz
+    (x.lt_iff z).mp hxz
   have hzy' : z.num * (y.den : ℤ) < y.num * (z.den : ℤ) :=
     (Rat.lt_iff z y).mp hzy
   have hz_le : z.den ≤ n := (mem_fareyFinset_iff n z |>.mp hz).2.2
   have hleft : 1 ≤ z.num * (x.den : ℤ) - x.num * (z.den : ℤ) := by omega
   have hright : 1 ≤ y.num * (z.den : ℤ) - z.num * (y.den : ℤ) := by omega
-  have hid : (z.den : ℤ) =
-    (y.den : ℤ) * (z.num * x.den - x.num * z.den) +
-      (x.den : ℤ) * (y.num * z.den - z.num * y.den) := by
-    calc
-      (z.den : ℤ) = (z.den : ℤ) * 1 := by ring
-      _ = (z.den : ℤ) * (y.num * x.den - x.num * y.den) := by rw [hdet]; ring
-      _ = _ := by ring
+  have hid : (z.den : ℤ) = (y.den : ℤ) * (z.num * x.den - x.num * z.den) + (x.den : ℤ) * (y.num * z.den - z.num * y.den) := calc
+    _ = (z.den : ℤ) * 1 := by ring
+    _ = (z.den : ℤ) * (y.num * x.den - x.num * y.den) := by rw [hdet]; ring
+    _ = _ := by ring
   have h_ge_sum : (x.den + y.den : ℕ) ≤ z.den := by
     exact_mod_cast (show (x.den : ℤ) + y.den ≤ z.den by
       rw [hid]
@@ -318,15 +292,12 @@ lemma det_one_and_sum_gt_imp_neighbor
         show (0 : ℤ) < y.den by exact_mod_cast y.pos])
   omega
 
-end Farey
 
-namespace Farey
 
 /--
 [IsFareyNeighbor.det_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma IsFareyNeighbor.det_eq_one
+public abbrev Farey.IsFareyNeighbor.det_eq_one
   {n : ℕ}
   {x y : ℚ}
 -- given
@@ -346,14 +317,12 @@ lemma IsFareyNeighbor.det_eq_one
   have hc_nn : 0 ≤ y.num := Rat.num_nonneg.mpr ((mem_fareyFinset_iff n y).mp h.2.1 |>.1)
   have ha_eq : (a : ℤ) = x.num := by simp [a, Int.natAbs_of_nonneg ha_nn]
   have hc_eq : (c : ℤ) = y.num := by simp [c, Int.natAbs_of_nonneg hc_nn]
-  have hx_eq : x = ((a : ℤ) /. (b : ℤ) : ℚ) := by
-    calc
-      x = (x.num /. (x.den : ℤ) : ℚ) := (Rat.num_divInt_den x).symm
-      _ = ((a : ℤ) /. (b : ℤ) : ℚ) := by rw [ha_eq]
-  have hy_eq : y = ((c : ℤ) /. (d : ℤ) : ℚ) := by
-    calc
-      y = (y.num /. (y.den : ℤ) : ℚ) := (Rat.num_divInt_den y).symm
-      _ = ((c : ℤ) /. (d : ℤ) : ℚ) := by rw [hc_eq]
+  have hx_eq : x = (Rat.divInt (a : ℤ) (b : ℤ) : ℚ) := calc
+    _ = (Rat.divInt x.num (x.den : ℤ) : ℚ) := (Rat.num_divInt_den x).symm
+    _ = (Rat.divInt (a : ℤ) (b : ℤ) : ℚ) := by rw [ha_eq]
+  have hy_eq : y = (Rat.divInt (c : ℤ) (d : ℤ) : ℚ) := calc
+    _ = (Rat.divInt y.num (y.den : ℤ) : ℚ) := (Rat.num_divInt_den y).symm
+    _ = (Rat.divInt (c : ℤ) (d : ℤ) : ℚ) := by rw [hc_eq]
   have hab_lt : a < b := by
     have hxlt : x < 1 := h.2.2.1.trans_le ((mem_fareyFinset_iff n y).mp h.2.1).2.1
     have : x.num < (x.den : ℤ) := Rat.num_lt_denom_iff.mpr hxlt
@@ -364,11 +333,13 @@ lemma IsFareyNeighbor.det_eq_one
   obtain ⟨p0, q0, hq0_pos, hq0_le, hp0_eq⟩ :
     ∃ p0 q0 : ℕ, 1 ≤ q0 ∧ q0 ≤ b ∧
       (b : ℤ) * (p0 : ℤ) = (a : ℤ) * (q0 : ℤ) + 1 := by
-    by_cases hb1 : b = 1
-    · refine ⟨1, 1, by omega, by omega, ?_⟩
+    obtain hb1 | hb1 := Classical.em (b = 1)
+    ·
+      refine ⟨1, 1, by omega, by omega, ?_⟩
       have ha0 : a = 0 := by omega
       simp [ha0, hb1]
-    · have hb_gt : 1 < b := by omega
+    ·
+      have hb_gt : 1 < b := by omega
       obtain ⟨u, hu_lt, hu_eq⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop_ab hb_gt
       let q0 := b - u
       have hu_pos : 0 < u := by
@@ -384,15 +355,12 @@ lemma IsFareyNeighbor.det_eq_one
         have hsum : a * q0 + a * u = a * b := by
           simp only [q0]
           rw [← Nat.mul_add, Nat.sub_add_cancel (Nat.le_of_lt hu_lt)]
-        have hzero : a * q0 + a * u ≡ 0 [MOD b] := by
-          rw [hsum]
-          simpa [Nat.mul_comm] using (dvd_mul_right b a).modEq_zero_nat
-        exact Nat.modEq_zero_iff_dvd.mp ((Nat.ModEq.rfl.add hmod.symm).trans hzero)
+        refine Nat.modEq_zero_iff_dvd.mp ((Nat.ModEq.rfl.add hmod.symm).trans ?_)
+        rw [hsum]
+        simpa [Nat.mul_comm] using (dvd_mul_right b a).modEq_zero_nat
       let p0 := (a * q0 + 1) / b
-      have hp0_eq_nat : b * p0 = a * q0 + 1 := by
-        rw [Nat.mul_comm]
-        exact Nat.div_mul_cancel hdvd
-      exact ⟨p0, q0, hq0_pos, hq0_le, by exact_mod_cast hp0_eq_nat⟩
+      refine ⟨p0, q0, hq0_pos, hq0_le, ?_⟩
+      exact_mod_cast (Nat.mul_comm b p0).trans (Nat.div_mul_cancel hdvd)
   let k := (n - q0) / b
   let q := q0 + k * b
   let p := p0 + k * a
@@ -422,25 +390,22 @@ lemma IsFareyNeighbor.det_eq_one
       have hq_int : (1 : ℤ) ≤ q := by exact_mod_cast hq_pos
       nlinarith
     exact_mod_cast hp_int
-  have hab_lt_pq : ((a : ℤ) /. (b : ℤ) : ℚ) < ((p : ℤ) /. (q : ℤ) : ℚ) := by
+  have hab_lt_pq : (Rat.divInt (a : ℤ) (b : ℤ) : ℚ) < (Rat.divInt (p : ℤ) (q : ℤ) : ℚ) := by
     apply (divInt_lt_divInt (by exact_mod_cast hpos_b) (by exact_mod_cast hq_pos)).2
     nlinarith
-  have hpq_mem : ((p : ℤ) /. (q : ℤ) : ℚ) ∈ fareyFinset n := by
+  have hpq_mem : (Rat.divInt (p : ℤ) (q : ℤ) : ℚ) ∈ fareyFinset n := by
     rw [mem_fareyFinset_iff]
     refine ⟨Rat.divInt_nonneg (by omega) (by omega), ?_, ?_⟩
-    · have hle : ((p : ℤ) /. (q : ℤ) : ℚ) ≤ (1 /. 1 : ℚ) :=
+    ·
+      have hle : (Rat.divInt (p : ℤ) (q : ℤ) : ℚ) ≤ (Rat.divInt 1 1 : ℚ) :=
       (Rat.divInt_le_divInt (by exact_mod_cast hq_pos) (by norm_num)).2
-        (by
-          have : (p : ℤ) ≤ q := by exact_mod_cast hp_le_q
-          simpa using this)
+        (by simpa using (show (p : ℤ) ≤ q by exact_mod_cast hp_le_q))
       simpa using hle
-    · have h_dvd_int : ((((p : ℤ) /. (q : ℤ) : ℚ)).den : ℤ) ∣ (q : ℤ) :=
-      Rat.den_dvd (p : ℤ) (q : ℤ)
-      have h_dvd : (((p : ℤ) /. (q : ℤ) : ℚ)).den ∣ q := by exact_mod_cast h_dvd_int
-      exact (Nat.le_of_dvd hq_pos h_dvd).trans hq_le
-  have h_y_le_pq : ((c : ℤ) /. (d : ℤ) : ℚ) ≤ ((p : ℤ) /. (q : ℤ) : ℚ) := by
+    · exact (Nat.le_of_dvd hq_pos
+        (by exact_mod_cast Rat.den_dvd (p : ℤ) (q : ℤ))).trans hq_le
+  have h_y_le_pq : (Rat.divInt (c : ℤ) (d : ℤ) : ℚ) ≤ (Rat.divInt (p : ℤ) (q : ℤ) : ℚ) := by
     by_contra hlt
-    have hpq_lt_y : ((p : ℤ) /. (q : ℤ) : ℚ) < ((c : ℤ) /. (d : ℤ) : ℚ) :=
+    have hpq_lt_y : (Rat.divInt (p : ℤ) (q : ℤ) : ℚ) < (Rat.divInt (c : ℤ) (d : ℤ) : ℚ) :=
       Rat.not_le.mp hlt
     exact h.2.2.2 _ hpq_mem ⟨by rwa [hx_eq], by rwa [hy_eq]⟩
   have hDelta_pos : 1 ≤ (b : ℤ) * c - (a : ℤ) * d := by
@@ -472,7 +437,7 @@ lemma IsFareyNeighbor.det_eq_one
   have hcross_eq : (p : ℤ) * d = (c : ℤ) * q := by
     simp only [E] at hE_zero
     omega
-  have hpq_eq : ((p : ℤ) /. (q : ℤ) : ℚ) = ((c : ℤ) /. (d : ℤ) : ℚ) := by
+  have hpq_eq : (Rat.divInt (p : ℤ) (q : ℤ) : ℚ) = (Rat.divInt (c : ℤ) (d : ℤ) : ℚ) := by
     apply (Rat.divInt_eq_divInt_iff (by exact_mod_cast hq_pos.ne')
       (by exact_mod_cast hpos_d.ne')).2
     omega
@@ -487,24 +452,20 @@ lemma IsFareyNeighbor.det_eq_one
     have hmul : (d : ℤ) = (d : ℤ) * Delta := by simpa [hq_eq_d] using hd_eq
     have hzero : (d : ℤ) * (Delta - 1) = 0 := by nlinarith
     obtain hd | hdelta := mul_eq_zero.mp hzero
-    · have hdne : (d : ℤ) ≠ 0 := by exact_mod_cast hpos_d.ne'
-      exact False.elim (hdne hd)
+    · exact False.elim ((by exact_mod_cast hpos_d.ne' : (d : ℤ) ≠ 0) hd)
     · omega
   simp only [Delta] at hDelta_one
   calc
-    y.num * (x.den : ℤ) = (c : ℤ) * b := by simp [b, hc_eq]
+    _ = (c : ℤ) * b := by simp [b, hc_eq]
     _ = (a : ℤ) * d + 1 := by nlinarith
     _ = x.num * (y.den : ℤ) + 1 := by simp [d, ha_eq]
 
-end Farey
 
-namespace Farey
 
 /--
 [isFareyNeighbor_iff_det_and_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma isFareyNeighbor_iff_det_and_sum
+public abbrev Farey.isFareyNeighbor_iff_det_and_sum
   {n : ℕ}
   {x y : ℚ}
 -- given
@@ -515,20 +476,19 @@ lemma isFareyNeighbor_iff_det_and_sum
     y.num * (x.den : ℤ) = x.num * (y.den : ℤ) + 1 ∧ n < x.den + y.den := by
 -- proof
   constructor
-  · intro h
+  ·
+    intro h
     exact ⟨h.det_eq_one, neighbor_den_sum_gt n x y h⟩
-  · rintro ⟨hdet, hsum⟩
+  ·
+    rintro ⟨hdet, hsum⟩
     exact det_one_and_sum_gt_imp_neighbor n x y hx hy hdet hsum
 
-end Farey
 
-namespace Farey
 
 /--
 [IsFareyNeighbor.mediant_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma IsFareyNeighbor.mediant_not_mem
+public abbrev Farey.IsFareyNeighbor.mediant_not_mem
   {n : ℕ}
   {x y : ℚ}
 -- given
@@ -539,15 +499,12 @@ lemma IsFareyNeighbor.mediant_not_mem
   intro hmem
   exact h.2.2.2 _ hmem (mediant_between h.2.2.1)
 
-end Farey
 
-namespace Farey
 
 /--
 [IsFareyNeighbor.mediant_mem_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma IsFareyNeighbor.mediant_mem_succ
+public abbrev Farey.IsFareyNeighbor.mediant_mem_succ
   {n : ℕ}
   {x y : ℚ}
 -- given
@@ -558,15 +515,12 @@ lemma IsFareyNeighbor.mediant_mem_succ
 -- proof
   ⟨mediant_mem_next_of_sum_eq n x y h.1 h.2.1 hsum, h.mediant_not_mem⟩
 
-end Farey
 
-namespace Farey
 
 /--
 [farey_succ_generation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-lemma farey_succ_generation
+public abbrev Farey.farey_succ_generation
   {n : ℕ}
   {q : ℚ}
 -- given
@@ -577,10 +531,12 @@ lemma farey_succ_generation
     ∃ x y : ℚ, IsFareyNeighbor n x y ∧ x.den + y.den = n + 1 ∧ q = mediant x y := by
 -- proof
   constructor
-  · intro hq_succ
-    by_cases hq_n : q ∈ fareyFinset n
+  ·
+    intro hq_succ
+    obtain hq_n | hq_n := Classical.em (q ∈ fareyFinset n)
     · exact Or.inl hq_n
-    · right
+    ·
+      right
       have hq0 : 0 ≤ q := (mem_fareyFinset_iff (n + 1) q).mp hq_succ |>.1
       have hq1 : q ≤ 1 := (mem_fareyFinset_iff (n + 1) q).mp hq_succ |>.2.1
       have hqden_le : q.den ≤ n + 1 := (mem_fareyFinset_iff (n + 1) q).mp hq_succ |>.2.2
@@ -644,12 +600,10 @@ lemma farey_succ_generation
         have := (Rat.lt_iff x q).mp hx_lt_q
         omega
       have hB : 1 ≤ y.num * (q.den : ℤ) - q.num * (y.den : ℤ) := by
-        have := (Rat.lt_iff q y).mp hq_lt_y
+        have := (q.lt_iff y).mp hq_lt_y
         omega
-      have hid : (q.den : ℤ) *
-        (y.num * (x.den : ℤ) - x.num * (y.den : ℤ)) =
-        (y.den : ℤ) * (q.num * (x.den : ℤ) - x.num * (q.den : ℤ)) +
-          (x.den : ℤ) * (y.num * (q.den : ℤ) - q.num * (y.den : ℤ)) := by
+      have hid : (q.den : ℤ) * (y.num * (x.den : ℤ) - x.num * (y.den : ℤ)) =
+        (y.den : ℤ) * (q.num * (x.den : ℤ) - x.num * (q.den : ℤ)) + (x.den : ℤ) * (y.num * (q.den : ℤ) - q.num * (y.den : ℤ)) := by
         ring
       have hdet : y.num * (x.den : ℤ) - x.num * (y.den : ℤ) = 1 := by omega
       have hxden_pos : (0 : ℤ) < x.den := by exact_mod_cast x.pos
@@ -671,26 +625,25 @@ lemma farey_succ_generation
           nlinarith [hAeq, hdet]
         obtain hnum | hden := mul_eq_zero.mp hmul
         · omega
-        · have : (x.den : ℤ) ≠ 0 := by exact_mod_cast x.den_ne_zero
+        ·
+          have : (x.den : ℤ) ≠ 0 := by exact_mod_cast x.den_ne_zero
           exact False.elim (this hden)
-      have hq_eq_mediant : q = mediant x y := by
-        calc
-          q = (q.num /. (q.den : ℤ) : ℚ) := (Rat.num_divInt_den q).symm
-          _ = ((x.num + y.num) /. ((x.den + y.den : ℕ) : ℤ) : ℚ) := by
-              rw [hq_num_eq, hqden_eq, hsum_eq]
-          _ = mediant x y := rfl
-      exact ⟨x, y, hxy_neighbor, hsum_eq, hq_eq_mediant⟩
-  · rintro (hq | ⟨x, y, hxy, hsum, rfl⟩)
+      refine ⟨x, y, hxy_neighbor, hsum_eq, ?_⟩
+      calc
+        _ = (Rat.divInt q.num (q.den : ℤ) : ℚ) := (Rat.num_divInt_den q).symm
+        _ = (Rat.divInt (x.num + y.num) ((x.den + y.den : ℕ) : ℤ) : ℚ) := by
+          rw [hq_num_eq, hqden_eq, hsum_eq]
+        _ = mediant x y := rfl
+  ·
+    rintro (hq | ⟨x, y, hxy, hsum, rfl⟩)
     · exact fareyFinset_mono (Nat.le_succ n) hq
     · exact mediant_mem_next_of_sum_eq n x y hxy.1 hxy.2.1 hsum
 
-end Farey
 
 /--
 [mem_fareyFinset_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-private lemma mem_fareyFinset_iff_eq
+public abbrev mem_fareyFinset_iff_eq
   {n : ℕ}
   {q : ℚ} :
 -- imply
@@ -701,8 +654,7 @@ private lemma mem_fareyFinset_iff_eq
 /--
 [mem_fareySeq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Farey.lean)
 -/
-@[path]
-private lemma mem_fareySeq_iff_eq
+public abbrev mem_fareySeq_iff_eq
   {n : ℕ}
   {q : ℚ} :
 -- imply
@@ -712,4 +664,4 @@ private lemma mem_fareySeq_iff_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-22

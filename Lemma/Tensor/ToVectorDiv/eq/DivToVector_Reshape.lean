@@ -1,7 +1,6 @@
 import Lemma.Tensor.ToVector.eq.MapRange_Get
-import Def.Data.Tensor.Reshape
 import Lemma.Tensor.GetDiv.eq.DivGet
-import Lemma.Vector.GetDiv.eq.DivGet
+import Instance.HDiv.Function.Type.Function
 import Lemma.Tensor.Div.eq.Div_Reshape
 open Tensor Vector
 
@@ -22,5 +21,21 @@ private lemma main
   erw [GetDiv.eq.DivGet.fin (A := A)]
   erw [Div.eq.Div_Reshape]
 
+@[path]
+private lemma ndarray
+  [Div α]
+-- given
+  (X : NDArray α (n :: s))
+  (A : NDArray α []) :
+-- imply
+  (X / A).toVector = X.toVector / A.reshape (n :: s).tail (by simp) := by
+-- proof
+  funext i
+  apply congrArg NDArray.mk
+  funext j
+  simp only [NDArray.toVector, NDArray.reshape, HDiv.hDiv]
+  grind
+
 
 -- created on 2025-09-24
+-- updated on 2026-12-22

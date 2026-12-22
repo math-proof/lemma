@@ -20,7 +20,23 @@ private lemma scalar
   simp [GetElem.getElem] at this ⊢
   erw [this]
 
+@[path]
+private lemma ndarray_scalar
+  [Mul α]
+-- given
+  (X : NDArray α (n :: s))
+  (a : α)
+  (i : Fin n) :
+-- imply
+  (X * a)[i] = X[i] * a := by
+-- proof
+  rfl
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetMul.eq.MulGet)
+- [fin](?lemma=Tensor.GetMul.eq.MulGet.fin)
+-/
 @[path, fin]
 private lemma main
   [Mul α]
@@ -35,6 +51,20 @@ private lemma main
   rw [scalar]
   rw [← Mul.eq.Mul_GetData_0]
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (X : NDArray α (n :: s))
+  (A : NDArray α [])
+  (i : Fin n) :
+-- imply
+  (X * A)[i] = X[i] * A := by
+-- proof
+  rw [Mul.eq.Mul_GetData_0.ndarray]
+  rw [ndarray_scalar]
+  rw [← Mul.eq.Mul_GetData_0.ndarray]
+
 
 -- created on 2025-12-06
--- updated on 2026-08-15
+-- updated on 2026-12-22

@@ -18,3 +18,10 @@ def Tensor.hstack (A : Tensor α (d :: n :: s)) (B : Tensor α (d :: m :: s)) :
   let B : Tensor α ([d] ++ m :: s) := B
   A ++ B
 
+/-- Columns before `n` come from `A`; columns `n + j` come from `B`. -/
+def NDArray.hstack (A : NDArray α (d :: n :: s)) (B : NDArray α (d :: m :: s)) :
+    NDArray α (d :: (n + m) :: s) :=
+  let A : NDArray α ([d] ++ n :: s) := A
+  let B : NDArray α ([d] ++ m :: s) := B
+  A ++ B
+

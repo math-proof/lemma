@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.Buildings.code.ChamberComplex.UniquenessBook
-import Lemma.Finset.AgreeOnImage.of.AgreeOn
+import Lemma.Finset.AgreeOnImage.AgreeOn
 open ChamberComplex
 open scoped Classical
 

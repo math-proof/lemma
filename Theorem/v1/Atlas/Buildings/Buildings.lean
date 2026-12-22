@@ -72,7 +72,7 @@ public import Theorem.Fin.One.in.IwahoriGLn
 public import Lemma.Fin.Val.lt.Val.is.Eq_0AndEq_1
 public import Theorem.Finset.Sum_Mul.eq.Add_Sum_Mul.of.All_Eq_0.Eq_1
 public import Theorem.Matrix.Any_And_In_LowerUnipAndIn_DiagAndIn_UpperUnip.of.In_IwahoriGLn
-public import Lemma.Fin.ValElimMatrix.eq.Transvection.of.Ne
+public import Lemma.Fin.ValElimMatrix.eq.Transvection.Ne
 public import Lemma.Matrix.Eq_MulVal.In_DiagGLn
 public import Theorem.Finset.LabelMap_Image.eq.LabelMap.of.All_Eq.All_InImageFaces.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Faces.In_Apartments.In_Apartments
 public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
@@ -98,7 +98,7 @@ public import Lemma.List.All.of.All.IsChain.Ne
 public import Lemma.Fin.CoxeterHalfGroupMap_CoxeterHalfGroupMap.eq.CoxeterHalfGroupMap
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings
 public import Theorem.Set.EqSimpleDeletionImpliesCoxeterSystem.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
-public import Lemma.Finset.AgreeOnImage.of.AgreeOn
+public import Lemma.Finset.AgreeOnImage.AgreeOn
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
 public import Lemma.Nat.FormVal
 public import Theorem.Real.EqSigma.of.EqBilinForm_E_0
@@ -259,7 +259,7 @@ public import Theorem.Matrix.Det.eq.OneOrDet.eq.Neg1.of.EqMulMulTranspose.NeDet_
 public import Theorem.Int.IsNondegenerate'
 public import Theorem.Fin.Nondegenerate
 public import Lemma.Submodule.LeOrthogonal.of.Finrank.le.Mul2Finrank.All_All_Eq_0.Nondegenerate
-public import Lemma.Fin.WittCancellationProp.of.EqOrthogonalBilinFormTop_Bot.All_Eq
+public import Lemma.LinearMap.WittCancellationProp.EqOrthogonalBilinForm.All_Eq
 public import Lemma.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop
 public import Theorem.Int.All_EqMul_Basis1AndAll_EqMul_Basis1AndAll_Mul_MulAndAll_All_Eq_Mul
 public import Theorem.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop_Bot.All_Eq

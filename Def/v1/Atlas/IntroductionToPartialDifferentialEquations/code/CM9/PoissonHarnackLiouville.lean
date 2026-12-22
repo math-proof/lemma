@@ -16,7 +16,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Instance.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM8.RepresentationFormulas
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM8.RepresentationFormulas
-public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
+public import Lemma.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
 public import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM8.GreenExistence
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties.Part2
 

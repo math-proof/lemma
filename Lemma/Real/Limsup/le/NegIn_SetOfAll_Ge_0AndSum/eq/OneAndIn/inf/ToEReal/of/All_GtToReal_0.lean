@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.EReal.Inv
 public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
-public import Lemma.Finset.AbsAddMulInvLogInf'.le.DivMulCardAddAddLogDivLog2'1.of.All_GtToReal_0.Nonempty.All_EqSum.Gt_0
+public import Lemma.Measure.AbsAddMulInv_LogToReal_Inf'.le.DivMulCard_AddAddLogAdd_1DivLog_2.All_ImpLtS0.Nonempty.All_EqSum.Lt0
 public import Initialize.Tactic.Attr.Basic
 open Asymptotics Filter Fin Finset MeasureTheory Real Measure
 
@@ -96,9 +96,10 @@ private lemma rate_le [Fintype α] [DecidableEq α] [MeasurableSpace α] [Measur
     apply bot_le
   ·
     have hμs : ∀ c ∈ s, ∀ a, 0 < c a → 0 < (μ a).toReal := fun _ _ _ _ => hμ _
+    have : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
     have habs :=
-      AbsAddMulInvLogInf'.le.DivMulCardAddAddLogDivLog2'1.of.All_GtToReal_0.Nonempty.All_EqSum.Gt_0
-        hn hs hne hμs
+      AbsAddMulInv_LogToReal_Inf'.le.DivMulCard_AddAddLogAdd_1DivLog_2.All_ImpLtS0.Nonempty.All_EqSum.Lt0
+        hs hne hμs
     have hreal : ((n : ℝ)⁻¹) * log (((Measure.pi fun _ : Fin n => μ.toMeasure)
         (⋃ c ∈ s, (empiricalSet n c : Set (Fin n → α)))).toReal) ≤
         (Fintype.card α : ℝ) * (log ((n : ℝ) + 1) + log (n : ℝ) / 2 + 1) / n - s.inf' hne kl := by

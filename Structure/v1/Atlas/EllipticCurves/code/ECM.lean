@@ -12,7 +12,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.EllipticCurves.code.IntegerFactorization.Part4
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IntegerFactorization
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.IntegerFactorization
 public import Def.v1.Atlas.EllipticCurves.code.ECM
 
 

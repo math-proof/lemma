@@ -1,59 +1,84 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Geometry.Manifold.SubmersionComp
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Geometry.Manifold.SubmersionComp
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 999999
 open scoped Topology ContDiff
-open Manifold
-open MathlibExt.Geometry.Manifold.SubmersionCompWanted
+open Manifold MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
-
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompCoordChange_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
 @[path]
-private lemma submersionCompCoordChange_contDiffOn [J.Boundaryless]
+private lemma main
+  [NontriviallyNormedField 𝕜]
+  [TopologicalSpace G]
+  [TopologicalSpace N] [ChartedSpace G N]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {J : ModelWithCorners 𝕜 E'' G} [J.Boundaryless]
+  {n : ℕ∞ω}
+  {φ ψ : OpenPartialHomeomorph N G}
+-- given
+  (h : φ ∈ IsManifold.maximalAtlas J n N)
+  (h' : ψ ∈ IsManifold.maximalAtlas J n N) :
+-- imply
+  ContDiffOn 𝕜 n (submersionCompCoordChange (J := J) φ ψ)
+    (submersionCompCoordChange (J := J) φ ψ).source :=
+-- proof
+  J.contDiffOn_extendCoordChange h h'
+
+/--
+[submersionCompCoordChange_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
+-/
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompCoordChange_contDiffOn
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {G : Type*} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 E'' G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [J.Boundaryless]
   {φ ψ : OpenPartialHomeomorph N G}
   (hφ : φ ∈ IsManifold.maximalAtlas J n N)
   (hψ : ψ ∈ IsManifold.maximalAtlas J n N) :
   ContDiffOn 𝕜 n (submersionCompCoordChange (J := J) φ ψ)
     (submersionCompCoordChange (J := J) φ ψ).source :=
-J.contDiffOn_extendCoordChange hφ hψ
+  main hφ hψ
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
-
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
-
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompCoordChange_contDiffOn_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionCompCoordChange_contDiffOn_symm [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompCoordChange_contDiffOn_symm
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {G : Type*} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 E'' G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [J.Boundaryless]
   {φ ψ : OpenPartialHomeomorph N G}
   (hφ : φ ∈ IsManifold.maximalAtlas J n N)
   (hψ : ψ ∈ IsManifold.maximalAtlas J n N) :
   ContDiffOn 𝕜 n (submersionCompCoordChange (J := J) φ ψ).symm
     (submersionCompCoordChange (J := J) φ ψ).target :=
-J.contDiffOn_extendCoordChange_symm hφ hψ
+  J.contDiffOn_extendCoordChange_symm hφ hψ
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompLiftModel_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionCompLiftModel_contDiffOn [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompLiftModel_contDiffOn
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {G : Type*} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 E'' G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (e : E ≃L[𝕜] (E'' × F)) {φ ψ : OpenPartialHomeomorph N G}
   (hφ : φ ∈ IsManifold.maximalAtlas J n N)
@@ -69,18 +94,20 @@ private lemma submersionCompLiftModel_contDiffOn [J.Boundaryless]
   simpa [submersionCompLiftModel, θ, Function.comp_def, Prod.map,
     OpenPartialHomeomorph.trans_source] using h
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompLiftModel_contDiffOn_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionCompLiftModel_contDiffOn_symm [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompLiftModel_contDiffOn_symm
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {G : Type*} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 E'' G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (e : E ≃L[𝕜] (E'' × F)) {φ ψ : OpenPartialHomeomorph N G}
   (hφ : φ ∈ IsManifold.maximalAtlas J n N)
@@ -97,18 +124,22 @@ private lemma submersionCompLiftModel_contDiffOn_symm [J.Boundaryless]
   simpa [submersionCompLiftModel, θ, Function.comp_def, Prod.map,
     OpenPartialHomeomorph.trans_target] using h
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompLift_mem_contDiffGroupoid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionCompLift_mem_contDiffGroupoid [I.Boundaryless] [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompLift_mem_contDiffGroupoid
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [I.Boundaryless] [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (e : E ≃L[𝕜] (E'' × F)) {φ ψ : OpenPartialHomeomorph N G}
   (hφ : φ ∈ IsManifold.maximalAtlas J n N)
@@ -124,25 +155,32 @@ private lemma submersionCompLift_mem_contDiffGroupoid [I.Boundaryless] [J.Bounda
     change I.symm ⁻¹' I ⁻¹' s = s
     exact hpre s
   constructor
-  · simpa [submersionCompLift, Function.comp_def, I.range_eq_univ,
-    OpenPartialHomeomorph.trans_source, hpre'] using
-    submersionCompLiftModel_contDiffOn (J := J) e hφ hψ
-  · simpa [submersionCompLift, Function.comp_def, I.range_eq_univ,
-    OpenPartialHomeomorph.trans_target, hpre'] using
-    submersionCompLiftModel_contDiffOn_symm (J := J) e hφ hψ
+  ·
+    simpa [submersionCompLift, Function.comp_def, I.range_eq_univ,
+      OpenPartialHomeomorph.trans_source, hpre'] using
+      submersionCompLiftModel_contDiffOn (J := J) e hφ hψ
+  ·
+    simpa [submersionCompLift, Function.comp_def, I.range_eq_univ,
+      OpenPartialHomeomorph.trans_target, hpre'] using
+      submersionCompLiftModel_contDiffOn_symm (J := J) e hφ hψ
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompDomChart_mem_maximalAtlas](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionCompDomChart_mem_maximalAtlas [I.Boundaryless] [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompDomChart_mem_maximalAtlas
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [I.Boundaryless] [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f : M → N} {x : M} (hf : IsSubmersionAtOfComplement F I J n f x)
   {ψ : OpenPartialHomeomorph N G} (hψ : ψ ∈ IsManifold.maximalAtlas J n N) :
@@ -156,24 +194,31 @@ private lemma submersionCompDomChart_mem_maximalAtlas [I.Boundaryless] [J.Bounda
   have hL := submersionCompLift_mem_contDiffGroupoid
     (I := I) (J := J) hf.equiv hf.codChart_mem_maximalAtlas hψ
   constructor
-  · rw [submersionCompDomChart, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
-    OpenPartialHomeomorph.trans_assoc]
+  ·
+    rw [submersionCompDomChart, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+      OpenPartialHomeomorph.trans_assoc]
     exact (contDiffGroupoid n I).trans ((contDiffGroupoid n I).symm hL) hcompat.1
-  · rw [submersionCompDomChart, ← OpenPartialHomeomorph.trans_assoc]
+  ·
+    rw [submersionCompDomChart, ← OpenPartialHomeomorph.trans_assoc]
     exact (contDiffGroupoid n I).trans hcompat.2 hL
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionCompEquiv_fst_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionCompEquiv_fst_eq [I.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionCompEquiv_fst_eq
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [I.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f : M → N} {x y : M} (hf : IsSubmersionAtOfComplement F I J n f x)
   (hy : y ∈ hf.domChart.source) :
@@ -181,22 +226,25 @@ private lemma submersionCompEquiv_fst_eq [I.Boundaryless]
   have hz : hf.domChart.extend I y ∈ (hf.domChart.extend I).target :=
     (hf.domChart.extend I).map_source (by simpa using hy)
   have hw := hf.writtenInCharts hz
-  rw [Function.comp_apply, Function.comp_apply,
-    hf.domChart.extend_left_inv (I := I) hy] at hw
-  exact hw.symm
+  simpa only [Function.comp_apply, hf.domChart.extend_left_inv (I := I) hy] using hw.symm
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionComp_mem_domChart_source](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionComp_mem_domChart_source [I.Boundaryless] [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionComp_mem_domChart_source
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [I.Boundaryless] [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f : M → N} {x y : M} (hf : IsSubmersionAtOfComplement F I J n f x)
   (ψ : OpenPartialHomeomorph N G) :
@@ -230,18 +278,23 @@ private lemma submersionComp_mem_domChart_source [I.Boundaryless] [J.Boundaryles
   have hfy : f y ∈ hf.codChart.source := hf.source_subset_preimage_source hy
   simp [hf.codChart.map_source hfy, hf.codChart.left_inv hfy]
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [submersionComp_writtenInCharts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma submersionComp_writtenInCharts [I.Boundaryless] [J.Boundaryless]
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionComp_writtenInCharts
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
+  [I.Boundaryless] [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f : M → N} {x : M} (hf : IsSubmersionAtOfComplement F I J n f x)
   (ψ : OpenPartialHomeomorph N G) :
@@ -276,19 +329,24 @@ private lemma submersionComp_writtenInCharts [I.Boundaryless] [J.Boundaryless]
   rw [I.right_inv (by simp [I.range_eq_univ])]
   simp
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [exists_domChart_of_codChart](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
+
+containing the image point, after changing and shrinking its domain chart.
 -/
-@[path]
-containing the image point, after changing and shrinking its domain chart. -/
-lemma _root_.Manifold.IsSubmersionAtOfComplement.exists_domChart_of_codChart
+public abbrev Manifold.IsSubmersionAtOfComplement.exists_domChart_of_codChart
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {n : ℕ∞ω}
   [I.Boundaryless] [J.Boundaryless]
   {F : Type u} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f : M → N} {x : M} (hf : IsSubmersionAtOfComplement F I J n f x)
@@ -301,27 +359,35 @@ lemma _root_.Manifold.IsSubmersionAtOfComplement.exists_domChart_of_codChart
     Set.EqOn ((codChart.extend J) ∘ f ∘ (domChart.extend I).symm)
       (Prod.fst ∘ hf.equiv) (domChart.extend I).target := by
   refine ⟨submersionCompDomChart hf codChart, ?_, ?_, ?_, ?_⟩
-  · exact (submersionComp_mem_domChart_source hf codChart).2
-    ⟨hf.mem_domChart_source, hfx⟩
+  · exact (submersionComp_mem_domChart_source hf codChart).2 ⟨hf.mem_domChart_source, hfx⟩
   · exact submersionCompDomChart_mem_maximalAtlas hf hcodChart
-  · intro y hy
+  ·
+    intro y hy
     exact (submersionComp_mem_domChart_source hf codChart).1 hy |>.2
   · exact submersionComp_writtenInCharts hf codChart
-set_option maxHeartbeats 800000 in
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
+
+whose complement is the product of the two chosen complements.
 -/
-@[path]
-whose complement is the product of the two chosen complements. -/
-lemma _root_.Manifold.IsSubmersionAtOfComplement.comp
+public abbrev Manifold.IsSubmersionAtOfComplement.comp
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {E''' : Type*} [NormedAddCommGroup E'''] [NormedSpace 𝕜 E''']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {G' : Type*} [TopologicalSpace G']
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {J' : ModelWithCorners 𝕜 E''' G'}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
+  {n : ℕ∞ω}
   [I.Boundaryless] [J.Boundaryless]
   {F₁ F₂ : Type u}
   [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
@@ -335,9 +401,11 @@ lemma _root_.Manifold.IsSubmersionAtOfComplement.comp
       hg.domChart_mem_maximalAtlas
   apply IsSubmersionAtOfComplement.mk_of_charts (submersionCompEquiv hf.equiv hg.equiv)
     domChart hg.codChart hx hg.mem_codChart_source hdomChart hg.codChart_mem_maximalAtlas
-  · intro y hy
+  ·
+    intro y hy
     exact hg.source_subset_preimage_source (hsource hy)
-  · intro z hz
+  ·
+    intro z hz
     have hy : (domChart.extend I).symm z ∈ domChart.source := by
       have := (domChart.extend I).map_target hz
       simpa using this
@@ -355,18 +423,26 @@ lemma _root_.Manifold.IsSubmersionAtOfComplement.comp
       (hg.equiv (hf.equiv z).1).1
     exact hgw
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-lemma _root_.Manifold.IsSubmersionAt.comp
+public abbrev Manifold.IsSubmersionAt.comp
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {E''' : Type*} [NormedAddCommGroup E'''] [NormedSpace 𝕜 E''']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {G' : Type*} [TopologicalSpace G']
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {J' : ModelWithCorners 𝕜 E''' G'}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
+  {n : ℕ∞ω}
   [I.Boundaryless] [J.Boundaryless]
   {f : M → N} {g : N → N'} {x : M}
   (hg : IsSubmersionAt J J' n g (f x)) (hf : IsSubmersionAt I J n f x) :
@@ -374,19 +450,28 @@ lemma _root_.Manifold.IsSubmersionAt.comp
   exact (hg.isSubmersionAtOfComplement_complement.comp
     hf.isSubmersionAtOfComplement_complement).isSubmersionAt
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
+
+product complement.
 -/
-@[path]
-product complement. -/
-lemma _root_.Manifold.IsSubmersionOfComplement.comp
+public abbrev Manifold.IsSubmersionOfComplement.comp
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {E''' : Type*} [NormedAddCommGroup E'''] [NormedSpace 𝕜 E''']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {G' : Type*} [TopologicalSpace G']
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {J' : ModelWithCorners 𝕜 E''' G'}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
+  {n : ℕ∞ω}
   [I.Boundaryless] [J.Boundaryless]
   {F₁ F₂ : Type u}
   [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
@@ -395,20 +480,32 @@ lemma _root_.Manifold.IsSubmersionOfComplement.comp
   (hg : IsSubmersionOfComplement F₂ J J' n g)
   (hf : IsSubmersionOfComplement F₁ I J n f) :
   IsSubmersionOfComplement (F₂ × F₁) I J' n (g ∘ f) :=
-  fun x ↦ (hg (f x)).comp (hf x)
+  by
+  refine MathlibExt.Geometry.Manifold.SubmersionCompWanted.IsSubmersionOfComplement.mk_of_forall
+    (F := F₂ × F₁) (I := I) (J := J') (n := n) (f := g ∘ f) ?_
+  intro x
+  exact (hg.isSubmersionAt (f x)).comp (hf.isSubmersionAt x)
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {J' : ModelWithCorners 𝕜 E''' G'}
-variable {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
-variable {n : ℕ∞ω}
 /--
 [comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-lemma _root_.Manifold.IsSubmersion.comp
+public abbrev Manifold.IsSubmersion.comp
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {E'' : Type u} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {E''' : Type*} [NormedAddCommGroup E'''] [NormedSpace 𝕜 E''']
+  {H : Type*} [TopologicalSpace H]
+  {G : Type*} [TopologicalSpace G]
+  {G' : Type*} [TopologicalSpace G']
+  {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G}
+  {J' : ModelWithCorners 𝕜 E''' G'}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
+  {n : ℕ∞ω}
   [I.Boundaryless] [J.Boundaryless]
   {f : M → N} {g : N → N'}
   (hg : IsSubmersion J J' n g) (hf : IsSubmersion I J n f) :
@@ -416,15 +513,12 @@ lemma _root_.Manifold.IsSubmersion.comp
   (hg.isSubmersionOfComplement_complement.comp
     hf.isSubmersionOfComplement_complement).isSubmersion
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
 /--
 [submersionAt_comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-lemma submersionAt_comp
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersionAt_comp
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N'] [CompleteSpace E''']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [CompleteSpace E] [CompleteSpace E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -440,17 +534,14 @@ lemma submersionAt_comp
 -- imply
   IsSubmersionAt I J' n (g ∘ f) x :=
 -- proof
-hg.comp hf
+  hg.comp hf
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
-namespace MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
 /--
 [submersion_comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-lemma submersion_comp
+public abbrev MathlibExt.Geometry.Manifold.SubmersionCompWanted.submersion_comp
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N'] [CompleteSpace E''']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [CompleteSpace E] [CompleteSpace E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -467,13 +558,11 @@ lemma submersion_comp
 -- proof
   exact hg.comp hf
 
-end MathlibExt.Geometry.Manifold.SubmersionCompWanted
 
 /--
 [_root_.Manifold.IsSubmersionAtOfComplement.exists_domChart_of_codChart](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma Manifold_IsSubmersionAtOfComplement_exists_domChart_of_codChart_eq
+public abbrev Manifold_IsSubmersionAtOfComplement_exists_domChart_of_codChart_eq
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -500,8 +589,7 @@ private lemma Manifold_IsSubmersionAtOfComplement_exists_domChart_of_codChart_eq
 /--
 [_root_.Manifold.IsSubmersionAtOfComplement.comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma Manifold_IsSubmersionAtOfComplement_comp_eq
+public abbrev Manifold_IsSubmersionAtOfComplement_comp_eq
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -523,8 +611,7 @@ private lemma Manifold_IsSubmersionAtOfComplement_comp_eq
 /--
 [_root_.Manifold.IsSubmersionAt.comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma Manifold_IsSubmersionAt_comp_eq
+public abbrev Manifold_IsSubmersionAt_comp_eq
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -545,8 +632,7 @@ private lemma Manifold_IsSubmersionAt_comp_eq
 /--
 [_root_.Manifold.IsSubmersionOfComplement.comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma Manifold_IsSubmersionOfComplement_comp_eq
+public abbrev Manifold_IsSubmersionOfComplement_comp_eq
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -567,8 +653,7 @@ private lemma Manifold_IsSubmersionOfComplement_comp_eq
 /--
 [_root_.Manifold.IsSubmersion.comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionComp.lean)
 -/
-@[path]
-private lemma Manifold_IsSubmersion_comp_eq
+public abbrev Manifold_IsSubmersion_comp_eq
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G'] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {E E'' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -583,8 +668,8 @@ private lemma Manifold_IsSubmersion_comp_eq
 -- imply
   IsSubmersion I J' n (g ∘ f) := by
 -- proof
-  apply Manifold.IsSubmersion.comp hg hf
+  exact (hg.isSubmersionOfComplement_complement.comp hf.isSubmersionOfComplement_complement).isSubmersion
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-22

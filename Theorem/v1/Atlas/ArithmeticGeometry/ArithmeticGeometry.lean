@@ -40,7 +40,7 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertBilinear
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertFormulaOdd
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertPrimitiveSolutions
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertProductFormula
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol2Adic
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.IdealNorm
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Isogenies
@@ -63,7 +63,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProductVarieties
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveComplete
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveMorphisms
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.QuadraticForms
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.QuadraticForms
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularFunctions
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings

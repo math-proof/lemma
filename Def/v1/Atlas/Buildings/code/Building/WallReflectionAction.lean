@@ -2,7 +2,7 @@ module
 public import Def.v1.Atlas.Buildings.code.Building.TitsTheoremProof
 public import Theorem.Finset.Any_And_EqImageToFunMorph.of.AdjacentToSimplicialComplex.HasSufficientFoldings
 public import Lemma.Finset.Adjacent
-public import Lemma.Finset.AgreeOnImage.of.AgreeOn
+public import Lemma.Finset.AgreeOnImage.AgreeOn
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Uniqueness
 open ChamberComplex AptIsCoxeterProof

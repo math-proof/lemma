@@ -11,7 +11,6 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.TheoryOfComputation.code.ContextFree.Part4
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.ContextFree
 
 @[expose] public section
 
@@ -20,7 +19,7 @@ universe u_pda
 
 namespace CFGtoPDA
 
-open ContextFreeGrammar ContextFreeRule
+open ChomskyNormalForm ContextFreeGrammar ContextFreeRule
 
 variable {T : Type u_pda}
 

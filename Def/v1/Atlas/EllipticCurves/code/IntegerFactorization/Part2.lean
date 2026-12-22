@@ -30,15 +30,21 @@ def cepFilter (ε : ℝ) : Filter (ℝ × ℝ) :=
   (atTop ×ˢ atTop) ⊓
     Filter.principal {p : ℝ × ℝ | p.1 < (1 - ε) * Real.log p.2 / Real.log (Real.log p.2)}
 
-/-- Canfield–Erdős–Pomerance theorem: in the range `u < (1 - ε) log x / log log x`,
+/-
+Canfield–Erdős–Pomerance theorem: in the range `u < (1 - ε) log x / log log x`,
 `log(Ψ(x, x^{1/u}) / x) + u log u = o(u log u)`, i.e. the density of smooth
-numbers is governed by Dickman's function. -/
+numbers is governed by Dickman's function.
+-/
 
 end
 
 /-- The factor base of bound `B`: the finset of primes `q ≤ B`. -/
 def factorBase (B : ℕ) : Finset ℕ :=
   Nat.primesBelow (B + 1)
+
+variable {G : Type*} [CommGroup G]
+  {g : G} (hg : ∀ x : G, x ∈ Subgroup.zpowers g)
+  {n : ℕ} (hn : Nat.card G = n)
 
 /-- The discrete logarithm of `β ∈ G` to base `g` (where `g` generates the cyclic
 group of order `n`), valued in `ZMod n`. Built by transporting through the

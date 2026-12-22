@@ -1,77 +1,91 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialGeometry.code.SpaceCurves
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialGeometry.code.SpaceCurves
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 800000
 open InnerProductSpace Submodule Set SpaceCurves
 open scoped Matrix.Norms.Operator
 
-
-namespace SpaceCurves
 
 /--
 [gram_schmidt_orthonormalization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
 @[path]
-lemma gram_schmidt_orthonormalization
+private lemma main
   {n k : ℕ}
   {v : Fin k → EuclideanSpace ℝ (Fin n)}
 -- given
-  (_hk : k ≤ n)
-  (hli : LinearIndependent ℝ v) :
+  (h : LinearIndependent ℝ v) :
 -- imply
-  ∃ (e : Fin k → EuclideanSpace ℝ (Fin n)), Orthonormal ℝ e ∧ (∀ (i : Fin k), Submodule.span ℝ (Set.range (fun j : Fin (i.val + 1) => e ⟨j, by omega⟩)) = Submodule.span ℝ (Set.range (fun j : Fin (i.val + 1) => v ⟨j, by omega⟩))) ∧ (∀ i : Fin k, (0 : ℝ) < @inner ℝ _ _ (e i) (v i)) := by
+  ∃ e : Fin k → EuclideanSpace ℝ (Fin n), Orthonormal ℝ e ∧ (∀ i : Fin k, Submodule.span ℝ (Set.range (fun j : Fin (i.val + 1) => e ⟨j, by omega⟩)) = Submodule.span ℝ (Set.range (fun j : Fin (i.val + 1) => v ⟨j, by omega⟩))) ∧ (∀ i : Fin k, (0 : ℝ) < inner ℝ (e ⟨i.val, i.isLt⟩) (v ⟨i.val, i.isLt⟩)) := by
 -- proof
-  refine ⟨gramSchmidtNormed ℝ v, gramSchmidtNormed_orthonormal hli, fun i => ?_, fun i => ?_⟩
+  refine ⟨gramSchmidtNormed ℝ v, gramSchmidtNormed_orthonormal h, fun i => ?_, fun i => ?_⟩
   ·
     have heq_e : Set.range (fun j : Fin (i.val + 1) => gramSchmidtNormed ℝ v ⟨j, by omega⟩) =
       gramSchmidtNormed ℝ v '' Set.Iic i := by
       ext x
       simp only [Set.mem_range, Set.mem_image, Set.mem_Iic]
       constructor
-      · rintro ⟨j, rfl⟩
+      ·
+        rintro ⟨j, rfl⟩
         exact ⟨⟨j.val, by omega⟩, Fin.mk_le_mk.mpr (by omega), rfl⟩
-      · rintro ⟨j, hj, rfl⟩
+      ·
+        rintro ⟨j, hj, rfl⟩
         exact ⟨⟨j.val, by omega⟩, rfl⟩
     have heq_v : Set.range (fun j : Fin (i.val + 1) => v ⟨j, by omega⟩) =
       v '' Set.Iic i := by
       ext x
       simp only [Set.mem_range, Set.mem_image, Set.mem_Iic]
       constructor
-      · rintro ⟨j, rfl⟩
+      ·
+        rintro ⟨j, rfl⟩
         exact ⟨⟨j.val, by omega⟩, Fin.mk_le_mk.mpr (by omega), rfl⟩
-      · rintro ⟨j, hj, rfl⟩
+      ·
+        rintro ⟨j, hj, rfl⟩
         exact ⟨⟨j.val, by omega⟩, rfl⟩
     rw [heq_e, heq_v, span_gramSchmidtNormed, span_gramSchmidt_Iic]
   ·
     simp only [gramSchmidtNormed, inner_smul_left]
     apply mul_pos
-    · exact inv_pos.mpr (norm_pos_iff.mpr (gramSchmidt_ne_zero i hli))
-    · have key : @inner ℝ _ _ (gramSchmidt ℝ v i) (v i) = ‖gramSchmidt ℝ v i‖ ^ 2 := by
-      conv_rhs => rw [← real_inner_self_eq_norm_sq]
-      have hdef := gramSchmidt_def' ℝ v i
-      conv_lhs => rw [hdef]
-      rw [inner_add_right, inner_sum]
-      suffices h : ∑ x ∈ Finset.Iio i,
-        @inner ℝ _ _ (gramSchmidt ℝ v i) ((ℝ ∙ gramSchmidt ℝ v x).starProjection (v i)) = 0 by
-        linarith
-      apply Finset.sum_eq_zero
-      intro j hj
-      rw [starProjection_singleton, inner_smul_right]
-      have hne : (i : Fin k) ≠ j :=
-        Ne.symm (Finset.mem_Iio.mp hj).ne
-      rw [gramSchmidt_orthogonal ℝ v hne]
-      simp
+    · exact inv_pos.mpr (norm_pos_iff.mpr (gramSchmidt_ne_zero i h))
+    ·
+      have key : inner ℝ (gramSchmidt ℝ v i) (v ⟨i.val, i.isLt⟩) = ‖gramSchmidt ℝ v i‖ ^ 2 := by
+        conv_rhs => rw [← real_inner_self_eq_norm_sq]
+        have hdef := gramSchmidt_def' ℝ v i
+        conv_lhs => rw [hdef]
+        rw [inner_add_right, inner_sum]
+        suffices h : ∑ x ∈ Finset.Iio i,
+          inner ℝ (gramSchmidt ℝ v i) ((ℝ ∙ gramSchmidt ℝ v x).starProjection (v ⟨i.val, i.isLt⟩)) = 0 by
+          linarith
+        apply Finset.sum_eq_zero
+        intro j hj
+        rw [starProjection_singleton, inner_smul_right]
+        have hne : (i : Fin k) ≠ j :=
+          Ne.symm (Finset.mem_Iio.mp hj).ne
+        rw [gramSchmidt_orthogonal ℝ v hne]
+        simp
       rw [key]
-      exact pow_pos (norm_pos_iff.mpr (gramSchmidt_ne_zero i hli)) 2
+      exact pow_pos (norm_pos_iff.mpr (gramSchmidt_ne_zero i h)) 2
 
-end SpaceCurves
-
-namespace SpaceCurves
+/--
+[gram_schmidt_orthonormalization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
+-/
+public abbrev SpaceCurves.gram_schmidt_orthonormalization
+  {n k : ℕ}
+  {v : Fin k → EuclideanSpace ℝ (Fin n)}
+-- given
+  (_ : k ≤ n)
+  (hli : LinearIndependent ℝ v) :
+-- imply
+  ∃ e : Fin k → EuclideanSpace ℝ (Fin n), Orthonormal ℝ e ∧ (∀ i : Fin k, Submodule.span ℝ (Set.range (fun j : Fin (i.val + 1) => e ⟨j, by omega⟩)) = Submodule.span ℝ (Set.range (fun j : Fin (i.val + 1) => v ⟨j, by omega⟩))) ∧ (∀ i : Fin k, (0 : ℝ) < inner ℝ (e i) (v i)) := by
+-- proof
+  exact main hli
 
 /--
 [gram_schmidt_orthonormalization_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma gram_schmidt_orthonormalization_unique
+public abbrev SpaceCurves.gram_schmidt_orthonormalization_unique
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {k : ℕ}
@@ -82,8 +96,8 @@ lemma gram_schmidt_orthonormalization_unique
   (hon₂ : Orthonormal ℝ e₂)
   (hspan₁ : ∀ i : Fin k, span ℝ (e₁ '' Iic i) = span ℝ (v '' Iic i))
   (hspan₂ : ∀ i : Fin k, span ℝ (e₂ '' Iic i) = span ℝ (v '' Iic i))
-  (hpos₁ : ∀ i, (0 : ℝ) < @inner ℝ _ _ (e₁ i) (v i))
-  (hpos₂ : ∀ i, (0 : ℝ) < @inner ℝ _ _ (e₂ i) (v i)) :
+  (hpos₁ : ∀ i, (0 : ℝ) < inner ℝ (e₁ i) (v i))
+  (hpos₂ : ∀ i, (0 : ℝ) < inner ℝ (e₂ i) (v i)) :
 -- imply
   e₁ = e₂ := by
 -- proof
@@ -94,37 +108,46 @@ lemma gram_schmidt_orthonormalization_unique
   have hmem : e₂ i ∈ span ℝ (e₁ '' Iic i) := by
     rw [hspan₁, ← hspan₂]
     exact subset_span (Set.mem_image_of_mem e₂ (Set.mem_Iic.mpr le_rfl))
-  have hort : ∀ m : Fin k, m < i → @inner ℝ _ _ (e₁ m) (e₂ i) = 0 := by
+  have hort : ∀ m : Fin k, m < i → inner ℝ (e₁ m) (e₂ i) = 0 := by
     intro m hm
-    rw [ih m hm]
-    exact hon₂.2 (ne_of_lt hm)
-  set c := @inner ℝ _ _ (e₁ i) (e₂ i) with hc_def
+    simpa [ih m hm] using hon₂.2 (ne_of_lt hm)
+  set c := inner ℝ (e₁ i) (e₂ i) with hc_def
   have hd_zero : e₂ i - c • e₁ i = 0 := by
     have hd_in : e₂ i - c • e₁ i ∈ span ℝ (e₁ '' Iic i) :=
       sub_mem hmem (smul_mem _ _ (subset_span (Set.mem_image_of_mem e₁ (Set.mem_Iic.mpr le_rfl))))
-    have hd_ort : e₂ i - c • e₁ i ∈ (span ℝ (e₁ '' Iic i))ᗮ := by
-      rw [Submodule.mem_orthogonal']
-      intro u hu
-      refine Submodule.span_induction ?_ ?_ ?_ ?_ hu
-      · rintro x ⟨m, hm_le, rfl⟩
-        rw [Set.mem_Iic] at hm_le
-        simp only [inner_sub_left, inner_smul_left, RCLike.conj_to_real]
-        obtain heq_m | hlt := eq_or_lt_of_le hm_le
-        · have hmi : m = i := heq_m
-          rw [hmi]
-          have : @inner ℝ _ _ (e₂ i) (e₁ i) = c := by
-            rw [hc_def, real_inner_comm]
-          rw [this, show @inner ℝ _ _ (e₁ i) (e₁ i) = (1 : ℝ) from by
-            rw [real_inner_self_eq_norm_sq, hon₁.1 i, one_pow]]
-          ring
-        · rw [show @inner ℝ _ _ (e₂ i) (e₁ m) = (0 : ℝ) from by
-          rw [real_inner_comm]; exact hort m hlt]
-          rw [show @inner ℝ _ _ (e₁ i) (e₁ m) = (0 : ℝ) from hon₁.2 (ne_of_gt hlt)]
-          ring
-      · simp
-      · intro x y _ _ hx hy; rw [inner_add_right, hx, hy, add_zero]
-      · intro a x _ hx; rw [inner_smul_right, hx, mul_zero]
-    exact Submodule.disjoint_def.mp (Submodule.orthogonal_disjoint _) _ hd_in hd_ort
+    refine Submodule.disjoint_def.mp (Submodule.orthogonal_disjoint _) _ hd_in ?_
+    rw [Submodule.mem_orthogonal']
+    intro u hu
+    refine Submodule.span_induction ?_ ?_ ?_ ?_ hu
+    ·
+      rintro x ⟨m, hm_le, rfl⟩
+      rw [Set.mem_Iic] at hm_le
+      simp only [inner_sub_left, inner_smul_left, RCLike.conj_to_real]
+      obtain heq_m | hlt := eq_or_lt_of_le hm_le
+      ·
+        have hmi : m = i := heq_m
+        rw [hmi]
+        have h : inner ℝ (e₂ i) (e₁ i) = c := by
+          rw [hc_def, real_inner_comm]
+        have h1 : inner ℝ (e₁ i) (e₁ i) = (1 : ℝ) := by
+          rw [real_inner_self_eq_norm_sq, hon₁.1 i, one_pow]
+        rw [h, h1]
+        ring
+      ·
+        have h : inner ℝ (e₂ i) (e₁ m) = (0 : ℝ) := by
+          rw [real_inner_comm]
+          exact hort m hlt
+        have h1 : inner ℝ (e₁ i) (e₁ m) = (0 : ℝ) := hon₁.2 (ne_of_gt hlt)
+        rw [h, h1]
+        ring
+    ·
+      simp
+    ·
+      intro x y _ _ hx hy
+      rw [inner_add_right, hx, hy, add_zero]
+    ·
+      intro a x _ hx
+      rw [inner_smul_right, hx, mul_zero]
   have heq : e₂ i = c • e₁ i := sub_eq_zero.mp hd_zero
   have hc_one : c = 1 := by
     have hc_abs : |c| = 1 := by
@@ -137,18 +160,13 @@ lemma gram_schmidt_orthonormalization_unique
         (fun h => absurd h.2 (not_lt.mpr (le_of_lt (hpos₁ i))))
     linarith [abs_eq_self.mpr (le_of_lt hc_pos)]
   rw [heq, hc_one, one_smul]
-end SpaceCurves
-namespace SpaceCurves
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [OrderedFinpartition.partSize_eq_one_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma OrderedFinpartition.partSize_eq_one_of_length_eq
+public abbrev SpaceCurves.OrderedFinpartition.partSize_eq_one_of_length_eq
   {m : ℕ}
   {p : OrderedFinpartition m}
   {i : Fin p.length}
@@ -168,8 +186,9 @@ lemma OrderedFinpartition.partSize_eq_one_of_length_eq
   have hrest : p.length - 1 ≤ ∑ k ∈ Finset.univ.erase i, p.partSize k := by
     have hcard_erase : (Finset.univ.erase i).card = p.length - 1 := by
       simp [Finset.card_erase_of_mem (Finset.mem_univ i)]
-    calc (p.length - 1 : ℕ) = ∑ _k ∈ Finset.univ.erase i, 1 := by
-      simp [Finset.sum_const, hcard_erase]
+    calc
+      _ = (Finset.univ.erase i).card := hcard_erase.symm
+      _ = ∑ k ∈ Finset.univ.erase i, 1 := by simp
       _ ≤ ∑ k ∈ Finset.univ.erase i, p.partSize k :=
         Finset.sum_le_sum (fun k hk => hle k)
   have hpi := hle i
@@ -177,15 +196,12 @@ lemma OrderedFinpartition.partSize_eq_one_of_length_eq
     linarith [hcard, hdecomp]
   omega
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [span_iteratedDeriv_comp_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma span_iteratedDeriv_comp_ge
+public abbrev SpaceCurves.span_iteratedDeriv_comp_ge
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {φ : ℝ → ℝ}
@@ -201,89 +217,88 @@ lemma span_iteratedDeriv_comp_ge
 -- proof
   induction j using Nat.strongRecOn with
   | ind j ih =>
-  have hfdb : iteratedDeriv (j + 1) (c ∘ φ) t =
-    ∑ p : OrderedFinpartition (j + 1),
-      (∏ m : Fin p.length, iteratedDeriv (p.partSize m) φ t) •
-      iteratedDeriv p.length c (φ t) :=
-    iteratedDeriv_scomp_eq_sum_orderedFinpartition
-      (hc.contDiffAt) (hφ.contDiffAt) (by simp)
-  set S := Submodule.span ℝ (Set.range (fun k : Fin (j + 1) =>
-    iteratedDeriv (k.val + 1) (c ∘ φ) t))
-  have hcomp_in_S : iteratedDeriv (j + 1) (c ∘ φ) t ∈ S :=
-    Submodule.subset_span ⟨⟨j, by omega⟩, rfl⟩
-  set F := Finset.univ.filter (fun p : OrderedFinpartition (j + 1) => p.length = j + 1)
-  set L := Finset.univ.filter (fun p : OrderedFinpartition (j + 1) => p.length ≠ j + 1)
-  have hcoeff_eq : ∀ p : OrderedFinpartition (j + 1), p.length = j + 1 →
-    (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) = (deriv φ t) ^ (j + 1) := by
-    intro p hp
-    have hall := fun i => OrderedFinpartition.partSize_eq_one_of_length_eq p hp i
-    calc ∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t
-      = ∏ k : Fin p.length, iteratedDeriv 1 φ t := by
-        congr 1; ext k; rw [hall k]
-      _ = ∏ k : Fin p.length, deriv φ t := by simp [iteratedDeriv_one]
-      _ = (deriv φ t) ^ p.length := by rw [Finset.prod_const, Finset.card_fin]
-      _ = (deriv φ t) ^ (j + 1) := by rw [hp]
-  have hatomic_in_F : OrderedFinpartition.atomic (j + 1) ∈ F := by
-    simp [F, Finset.mem_filter, OrderedFinpartition.atomic_length]
-  have hF_sum : ∑ p ∈ F, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
-    iteratedDeriv p.length c (φ t) =
-    ((F.card : ℝ) * (deriv φ t) ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) := by
-    have heach : ∀ p ∈ F, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
+    have hfdb : iteratedDeriv (j + 1) (c ∘ φ) t =
+      ∑ p : OrderedFinpartition (j + 1),
+        (∏ m : Fin p.length, iteratedDeriv (p.partSize m) φ t) •
+        iteratedDeriv p.length c (φ t) :=
+      iteratedDeriv_scomp_eq_sum_orderedFinpartition
+        hc.contDiffAt hφ.contDiffAt (by simp)
+    set S := Submodule.span ℝ (Set.range (fun k : Fin (j + 1) =>
+      iteratedDeriv (k.val + 1) (c ∘ φ) t))
+    have hcomp_in_S : iteratedDeriv (j + 1) (c ∘ φ) t ∈ S :=
+      Submodule.subset_span ⟨⟨j, by omega⟩, rfl⟩
+    set F := Finset.univ.filter (fun p : OrderedFinpartition (j + 1) => p.length = j + 1)
+    set L := Finset.univ.filter (fun p : OrderedFinpartition (j + 1) => p.length ≠ j + 1)
+    have hcoeff_eq : ∀ p : OrderedFinpartition (j + 1), p.length = j + 1 →
+      (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) = deriv φ t ^ (j + 1) := by
+      intro p hp
+      have hall := fun i => OrderedFinpartition.partSize_eq_one_of_length_eq (p := p) (i := i) hp
+      have hprod : (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) =
+          ∏ k : Fin p.length, iteratedDeriv 1 φ t := by
+        apply Finset.prod_congr rfl
+        intro k _
+        rw [hall k]
+      rw [hprod, Finset.prod_const, Finset.card_fin]
+      simp only [iteratedDeriv_one, hp]
+    have hatomic_in_F : OrderedFinpartition.atomic (j + 1) ∈ F := by
+      simp [F, Finset.mem_filter, OrderedFinpartition.atomic_length]
+    have hF_sum : ∑ p ∈ F, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
       iteratedDeriv p.length c (φ t) =
-      (deriv φ t) ^ (j + 1) • iteratedDeriv (j + 1) c (φ t) := by
+      ((F.card : ℝ) * deriv φ t ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) := by
+      have heach : ∀ p ∈ F, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
+        iteratedDeriv p.length c (φ t) =
+        deriv φ t ^ (j + 1) • iteratedDeriv (j + 1) c (φ t) := by
+        intro p hp
+        rw [Finset.mem_filter] at hp
+        rw [hcoeff_eq p hp.2, hp.2]
+      rw [Finset.sum_congr rfl heach, Finset.sum_const]
+      rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
+    have hlower_in_S : ∑ p ∈ L, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
+      iteratedDeriv p.length c (φ t) ∈ S := by
+      apply Submodule.sum_mem
       intro p hp
       rw [Finset.mem_filter] at hp
-      rw [hcoeff_eq p hp.2, hp.2]
-    rw [Finset.sum_congr rfl heach, Finset.sum_const]
-    rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
-  have hlower_in_S : ∑ p ∈ L, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
-    iteratedDeriv p.length c (φ t) ∈ S := by
-    apply Submodule.sum_mem
-    intro p hp
-    rw [Finset.mem_filter] at hp
-    apply Submodule.smul_mem
-    have hlen_lt : p.length < j + 1 := by
-      have := p.length_le; omega
-    have hlen_pos : 0 < p.length :=
-      OrderedFinpartition.length_pos p (by omega : 0 < j + 1)
-    have hj' : p.length - 1 < j := by omega
-    have hj'_bound : p.length - 1 < n - 1 := by omega
-    have ih_applied := ih (p.length - 1) hj' hj'_bound
-    have hrw : p.length - 1 + 1 = p.length := Nat.sub_add_cancel hlen_pos
-    rw [hrw] at ih_applied
-    exact Submodule.span_le.mpr (fun x hx => by
-      obtain ⟨⟨k, hk⟩, rfl⟩ := hx
-      exact Submodule.subset_span ⟨⟨k, by omega⟩, rfl⟩) ih_applied
-  have hcoeff_ne : (F.card : ℝ) * (deriv φ t) ^ (j + 1) ≠ 0 := by
-    apply mul_ne_zero
-    · exact Nat.cast_ne_zero.mpr (Finset.card_pos.mpr ⟨_, hatomic_in_F⟩).ne'
-    · exact pow_ne_zero _ (ne_of_gt (hφ' t))
-  have hsplit : iteratedDeriv (j + 1) (c ∘ φ) t =
-    (∑ p ∈ L, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
-      iteratedDeriv p.length c (φ t)) +
-    ((F.card : ℝ) * (deriv φ t) ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) := by
-    rw [← hF_sum, ← Finset.sum_union, hfdb]
-    · congr 1
-      ext p; simp [F, L, Finset.mem_filter]; tauto
-    · exact Finset.disjoint_filter.mpr (fun p _ h1 h2 => h1 h2)
-  suffices h : ((F.card : ℝ) * (deriv φ t) ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) ∈ S by
-    exact (Submodule.smul_mem_iff S hcoeff_ne).mp h
-  have hkey : ((F.card : ℝ) * (deriv φ t) ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) =
-    iteratedDeriv (j + 1) (c ∘ φ) t -
-    ∑ p ∈ L, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
-      iteratedDeriv p.length c (φ t) := by
-    rw [hsplit, add_sub_cancel_left]
-  rw [hkey]
-  exact Submodule.sub_mem S hcomp_in_S hlower_in_S
-end SpaceCurves
-open scoped Matrix.Norms.Operator
+      apply Submodule.smul_mem
+      have hlen_lt : p.length < j + 1 := by
+        have := p.length_le; omega
+      have hlen_pos : 0 < p.length :=
+        OrderedFinpartition.length_pos p (by omega : 0 < j + 1)
+      have hj' : p.length - 1 < j := by omega
+      have hj'_bound : p.length - 1 < n - 1 := by omega
+      have ih_applied := ih (p.length - 1) hj' hj'_bound
+      have hrw : p.length - 1 + 1 = p.length := Nat.sub_add_cancel hlen_pos
+      rw [hrw] at ih_applied
+      refine Submodule.span_le.mpr ?_ ih_applied
+      rintro x ⟨⟨k, hk⟩, rfl⟩
+      exact Submodule.subset_span ⟨⟨k, by omega⟩, rfl⟩
+    have hcoeff_ne : (F.card : ℝ) * deriv φ t ^ (j + 1) ≠ 0 := by
+      apply mul_ne_zero
+      · exact Nat.cast_ne_zero.mpr (Finset.card_pos.mpr ⟨_, hatomic_in_F⟩).ne'
+      · exact pow_ne_zero _ (ne_of_gt (hφ' t))
+    have hsplit : iteratedDeriv (j + 1) (c ∘ φ) t =
+      (∑ p ∈ L, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
+        iteratedDeriv p.length c (φ t)) +
+      ((F.card : ℝ) * deriv φ t ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) := by
+      rw [← hF_sum, ← Finset.sum_union, hfdb]
+      ·
+        congr 1
+        ext p; simp [F, L, Finset.mem_filter]; tauto
+      · exact Finset.disjoint_filter.mpr (fun p _ h1 h2 => h1 h2)
+    suffices h : ((F.card : ℝ) * deriv φ t ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) ∈ S by
+      exact (Submodule.smul_mem_iff S hcoeff_ne).mp h
+    have hkey : ((F.card : ℝ) * deriv φ t ^ (j + 1)) • iteratedDeriv (j + 1) c (φ t) =
+      iteratedDeriv (j + 1) (c ∘ φ) t -
+      ∑ p ∈ L, (∏ k : Fin p.length, iteratedDeriv (p.partSize k) φ t) •
+        iteratedDeriv p.length c (φ t) := by
+      rw [hsplit, add_sub_cancel_left]
+    rw [hkey]
+    exact Submodule.sub_mem S hcomp_in_S hlower_in_S
 
 
 /--
 [orthogonal_deriv_skew](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma orthogonal_deriv_skew
+public abbrev orthogonal_deriv_skew
   {n : ℕ}
   {E : ℝ → Matrix (Fin n) (Fin n) ℝ}
   {A : ℝ → Matrix (Fin n) (Fin n) ℝ}
@@ -314,10 +329,12 @@ lemma orthogonal_deriv_skew
     deriv_mul hEdiff hEtdiff
   have hderiv_transpose : deriv (fun s => (E s).transpose) t = (deriv E t).transpose := by
     have hfun : (fun s => (E s).transpose) = L ∘ E := rfl
-    rw [hfun, fderiv_comp_deriv t L.differentiableAt hEdiff, ContinuousLinearMap.fderiv]
-    rfl
+    have h1 : deriv (L ∘ E) t = L (deriv E t) :=
+      (L.hasFDerivAt.comp_hasDerivAt t hEdiff.hasDerivAt).deriv
+    rw [hfun]
+    exact h1.trans rfl
   have key : deriv E t * (E t).transpose + E t * (deriv E t).transpose = 0 := by
-    rw [← hderiv_transpose, ← hprod]; exact hderiv_zero
+    rwa [← hderiv_transpose, ← hprod]
   rw [hA t] at key
   rw [Matrix.transpose_mul] at key
   rw [← Matrix.mul_assoc (E t) ((A t).transpose) _] at key
@@ -328,45 +345,41 @@ lemma orthogonal_deriv_skew
     apply hU.mul_left_cancel
     rwa [mul_zero, ← Matrix.mul_assoc]
   have h2 : A t + (A t).transpose = 0 :=
-    hUt.mul_right_cancel (c := 0) (by rw [zero_mul]; exact h1)
+    hUt.mul_right_cancel (c := 0) (by rwa [zero_mul])
   have : (A t).transpose = -A t + (A t + (A t).transpose) := by abel
   rwa [h2, add_zero] at this
 
-namespace SpaceCurves
 
 /--
 [frenetFrame_inner_deriv_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma frenetFrame_inner_deriv_sub
+public abbrev SpaceCurves.frenetFrame_inner_deriv_sub
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {t : ℝ}
   {k j : Fin n}
 -- given
   (hc : IsFrenetCurve c)
-  (hn : 2 ≤ n)
+  (_ : 2 ≤ n)
   (hc' : ‖deriv c t‖ ≠ 0)
-  (h0 : ¬(j.val = k.val + 1 ∧ k.val < n - 1))
+  (_ : ¬(j.val = k.val + 1 ∧ k.val < n - 1))
   (h : k.val = j.val + 1 ∧ j.val < n - 1) :
 -- imply
-  @inner ℝ _ _ (frenetFrame c hc t k) (deriv (fun s => frenetFrame c hc s j) t) = ‖deriv c t‖ * frenetCurvature c hc ⟨j.val, h.2⟩ t := by
+  inner ℝ (frenetFrame c hc t k) (deriv (fun s => frenetFrame c hc s j) t) = ‖deriv c t‖ * frenetCurvature c hc ⟨j.val, h.2⟩ t := by
 -- proof
   unfold frenetCurvature
   rw [mul_div_cancel₀ _ hc']
   congr 1
-  · congr 1
+  ·
+    congr 1
     exact Fin.ext h.1
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [frenetCurvature_eq_inner_div_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma frenetCurvature_eq_inner_div_norm
+public abbrev SpaceCurves.frenetCurvature_eq_inner_div_norm
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {i : Fin (n - 1)}
@@ -374,20 +387,16 @@ lemma frenetCurvature_eq_inner_div_norm
 -- given
   (hc : IsFrenetCurve c) :
 -- imply
-  frenetCurvature c hc i t = @inner ℝ _ _ (frenetFrame c hc t ⟨i.val + 1, by omega⟩) (deriv (fun s => frenetFrame c hc s ⟨i.val, by omega⟩) t) / ‖deriv c t‖ := by
+  frenetCurvature c hc i t = inner ℝ (frenetFrame c hc t ⟨i.val + 1, by omega⟩) (deriv (fun s => frenetFrame c hc s ⟨i.val, by omega⟩) t) / ‖deriv c t‖ := by
 -- proof
   rfl
-set_option maxHeartbeats 800000
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [frenet_diagonal_entry_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma frenet_diagonal_entry_zero
+public abbrev SpaceCurves.frenet_diagonal_entry_zero
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {t : ℝ}
@@ -396,13 +405,13 @@ lemma frenet_diagonal_entry_zero
   (hn : 2 ≤ n)
   (hc' : ‖deriv c t‖ ≠ 0) :
 -- imply
-  @inner ℝ _ _ (frenetFrame c hc t ⟨0, by omega⟩) (iteratedDeriv 1 c t) = ‖deriv c t‖ := by
+  inner ℝ (frenetFrame c hc t ⟨0, by omega⟩) (iteratedDeriv 1 c t) = ‖deriv c t‖ := by
 -- proof
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   set f : Fin n → EuclideanSpace ℝ (Fin n) := fun i =>
-    if _h : i.val < n - 1 then iteratedDeriv (i.val + 1) c t else 0 with hf_def
+    if _ : i.val < n - 1 then iteratedDeriv (i.val + 1) c t else 0 with hf_def
   have hf0 : f ⟨0, by omega⟩ = iteratedDeriv 1 c t := by
-    simp [f, show (0 : ℕ) < n - 1 from by omega]
+    simp [f, show (0 : ℕ) < n - 1 by omega]
   have hgs0 : gramSchmidt ℝ f ⟨0, by omega⟩ = f ⟨0, by omega⟩ := by
     have hempty : Finset.Iio (⟨0, by omega⟩ : Fin n) = ∅ := by
       rw [Finset.eq_empty_iff_forall_notMem]
@@ -428,24 +437,21 @@ lemma frenet_diagonal_entry_zero
   simp only [starRingEnd_apply, star_trivial]
   rw [sq, ← mul_assoc, inv_mul_cancel₀ hc', one_mul]
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [prod_fin_triangular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma prod_fin_triangular
+public abbrev SpaceCurves.prod_fin_triangular
   [CommMonoid M]
   {n : ℕ}
   {f : Fin (n - 1) → M} :
 -- imply
   ∏ i : Fin n, ∏ k : Fin i.val, f ⟨k.val, by omega⟩ = ∏ k : Fin (n - 1), f k ^ (n - 1 - k.val) := by
 -- proof
-  let g : ℕ → M := fun k => if h : k < n - 1 then f ⟨k, h⟩ else 1
+  let g (k : ℕ) : M := if h : k < n - 1 then f ⟨k, h⟩ else 1
   have hlhs : ∏ i : Fin n, ∏ k : Fin i.val, f ⟨k.val, by omega⟩ =
-    ∏ i ∈ Finset.range n, ∏ k ∈ Finset.range i, g k := by
+    Finset.prod (Finset.range n) (fun i => Finset.prod (Finset.range i) (fun k => g k)) := by
     rw [← Fin.prod_univ_eq_prod_range]
     congr 1; ext i
     rw [← Fin.prod_univ_eq_prod_range]
@@ -453,14 +459,14 @@ lemma prod_fin_triangular
     simp only [g]
     rw [dite_eq_left (by omega : k.val < n - 1)]
   have hrhs : ∏ k : Fin (n - 1), f k ^ (n - 1 - k.val) =
-    ∏ k ∈ Finset.range (n - 1), g k ^ (n - 1 - k) := by
+    Finset.prod (Finset.range (n - 1)) (fun k => g k ^ (n - 1 - k)) := by
     rw [← Fin.prod_univ_eq_prod_range]
     congr 1; ext k
     simp only [g]
     rw [dite_eq_left k.isLt]
   rw [hlhs, hrhs]
-  have swap : ∏ i ∈ Finset.range n, ∏ k ∈ Finset.range i, g k =
-    ∏ k ∈ Finset.range (n - 1), ∏ i ∈ (Finset.range n).filter (fun i => k < i), g k := by
+  have swap : Finset.prod (Finset.range n) (fun i => Finset.prod (Finset.range i) (fun k => g k)) =
+    Finset.prod (Finset.range (n - 1)) (fun k => Finset.prod ((Finset.range n).filter (fun i => k < i)) (fun i => g k)) := by
     apply Finset.prod_comm'
     intro x y
     simp only [Finset.mem_range, Finset.mem_filter]
@@ -476,15 +482,12 @@ lemma prod_fin_triangular
   rw [h, Nat.card_Ico]
   omega
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [frenet_product_reindex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma frenet_product_reindex
+public abbrev SpaceCurves.frenet_product_reindex
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {t : ℝ}
@@ -494,17 +497,14 @@ lemma frenet_product_reindex
 -- imply
   ∏ i : Fin n, ∏ k : Fin i.val, frenetCurvature c hc ⟨k.val, by omega⟩ t = ∏ i : Fin (n - 1), frenetCurvature c hc i t ^ (n - 1 - i.val) :=
 -- proof
-  prod_fin_triangular n (fun k => frenetCurvature c hc k t)
+  prod_fin_triangular (n := n) (f := fun k => frenetCurvature c hc k t)
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [linearIndependent_of_span_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma linearIndependent_of_span_eq
+public abbrev SpaceCurves.linearIndependent_of_span_eq
   [AddCommGroup V]
   [Module ℝ V]
   {k : ℕ}
@@ -522,38 +522,33 @@ lemma linearIndependent_of_span_eq
     have : w i ∈ Submodule.span ℝ (Set.range w) := Submodule.subset_span ⟨i, rfl⟩
     rwa [heq] at this
   set w' : Fin k → S := fun i => ⟨w i, hw_mem i⟩
-  have hspan_top : ⊤ ≤ Submodule.span ℝ (Set.range w') := by
-    suffices h : ∀ x : S, x ∈ Submodule.span ℝ (Set.range w') from fun x _ => h x
-    intro ⟨x, hx⟩
-    have hx_in_w : x ∈ Submodule.span ℝ (Set.range w) := heq ▸ hx
-    have hrange_le : Set.range w ⊆ S.subtype '' (Set.range w') := by
-      rintro y ⟨i, rfl⟩
-      exact ⟨w' i, Set.mem_range.mpr ⟨i, rfl⟩, rfl⟩
-    have hmono : Submodule.span ℝ (Set.range w) ≤
-      (Submodule.span ℝ (Set.range w')).map S.subtype := by
-      apply Submodule.span_le.mpr
-      intro y hy
-      obtain ⟨z, hz, rfl⟩ := hrange_le hy
-      exact Submodule.mem_map.mpr ⟨z, Submodule.subset_span hz, rfl⟩
-    have hx_mapped := hmono hx_in_w
-    rw [Submodule.mem_map] at hx_mapped
-    obtain ⟨z, hz, hze⟩ := hx_mapped
-    have : z = ⟨x, hx⟩ := Subtype.ext hze
-    rwa [← this]
-  have hli' : LinearIndependent ℝ w' :=
-    linearIndependent_of_top_le_span_of_card_eq_finrank hspan_top
-      (by rw [Fintype.card_fin, hfinrank_S])
-  exact hli'.map' S.subtype (Submodule.ker_subtype S)
+  suffices h : ⊤ ≤ Submodule.span ℝ (Set.range w') from
+    (linearIndependent_of_top_le_span_of_card_eq_finrank h
+      (by rw [Fintype.card_fin, hfinrank_S])).map' S.subtype (Submodule.ker_subtype S)
+  suffices h : ∀ x : S, x ∈ Submodule.span ℝ (Set.range w') from fun x _ => h x
+  intro ⟨x, hx⟩
+  have hx_in_w : x ∈ Submodule.span ℝ (Set.range w) := heq ▸ hx
+  have hrange_le : Set.range w ⊆ S.subtype '' (Set.range w') := by
+    rintro y ⟨i, rfl⟩
+    exact ⟨w' i, Set.mem_range.mpr ⟨i, rfl⟩, rfl⟩
+  have hmono : Submodule.span ℝ (Set.range w) ≤
+    (Submodule.span ℝ (Set.range w')).map S.subtype := by
+    apply Submodule.span_le.mpr
+    intro y hy
+    obtain ⟨z, hz, rfl⟩ := hrange_le hy
+    exact Submodule.mem_map.mpr ⟨z, Submodule.subset_span hz, rfl⟩
+  have hx_mapped := hmono hx_in_w
+  rw [Submodule.mem_map] at hx_mapped
+  obtain ⟨z, hz, hze⟩ := hx_mapped
+  have : z = ⟨x, hx⟩ := Subtype.ext hze
+  rwa [← this]
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [frenet_reparametrization_isFrenet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma frenet_reparametrization_isFrenet
+public abbrev SpaceCurves.frenet_reparametrization_isFrenet
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {φ : ℝ → ℝ}
@@ -577,7 +572,7 @@ lemma frenet_reparametrization_isFrenet
         (∏ m : Fin p.length, iteratedDeriv (p.partSize m) φ t) •
         iteratedDeriv p.length c (φ t) :=
       iteratedDeriv_scomp_eq_sum_orderedFinpartition
-        (hc.1.contDiffAt) (hφ.contDiffAt) (by simp)
+        (hc.1.contDiffAt) hφ.contDiffAt (by simp)
     rw [hfdb]
     apply Submodule.sum_mem
     intro p _
@@ -587,25 +582,20 @@ lemma frenet_reparametrization_isFrenet
     have hlen_le : p.length ≤ k + 1 := p.length_le
     exact Submodule.subset_span ⟨⟨p.length - 1, by omega⟩,
       by simp only [v, Nat.sub_one_add_one_eq_of_pos hlen_pos]⟩
-  have hge : Submodule.span ℝ (Set.range v) ≤ Submodule.span ℝ (Set.range w) := by
-    apply Submodule.span_le.mpr
-    rintro x ⟨⟨k, hk⟩, rfl⟩
-    show iteratedDeriv (k + 1) c (φ t) ∈ _
-    have h := span_iteratedDeriv_comp_ge c φ hc.1 hφ hφ' t k hk
-    exact Submodule.span_le.mpr (fun y hy => by
-      obtain ⟨⟨j, hj⟩, rfl⟩ := hy
-      exact Submodule.subset_span ⟨⟨j, by omega⟩, rfl⟩) h
-  exact linearIndependent_of_span_eq v w hv_li (le_antisymm hle hge)
+  refine linearIndependent_of_span_eq (v := v) (w := w) hv_li (le_antisymm hle ?_)
+  apply Submodule.span_le.mpr
+  rintro x ⟨⟨k, hk⟩, rfl⟩
+  show iteratedDeriv (k + 1) c (φ t) ∈ _
+  refine Submodule.span_le.mpr ?_ <| span_iteratedDeriv_comp_ge (c := c) (φ := φ) (t := t) (j := k) hc.1 hφ hφ' hk
+  rintro y ⟨⟨j, hj⟩, rfl⟩
+  exact Submodule.subset_span ⟨⟨j, by omega⟩, rfl⟩
 
-end SpaceCurves
 
-namespace SpaceCurves
 
 /--
 [span_iteratedDeriv_comp_eq_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SpaceCurves.lean)
 -/
-@[path]
-lemma span_iteratedDeriv_comp_eq_Iic
+public abbrev SpaceCurves.span_iteratedDeriv_comp_eq_Iic
   {n : ℕ}
   {c : ℝ → EuclideanSpace ℝ (Fin n)}
   {φ : ℝ → ℝ}
@@ -628,7 +618,7 @@ lemma span_iteratedDeriv_comp_eq_Iic
       ∑ p : OrderedFinpartition (k.val + 1),
         (∏ m : Fin p.length, iteratedDeriv (p.partSize m) φ t) •
         iteratedDeriv p.length c (φ t) :=
-      iteratedDeriv_scomp_eq_sum_orderedFinpartition (hc.contDiffAt) (hφ.contDiffAt) (by simp)
+      iteratedDeriv_scomp_eq_sum_orderedFinpartition hc.contDiffAt hφ.contDiffAt (by simp)
     rw [hfdb]
     apply Submodule.sum_mem
     intro p _
@@ -643,13 +633,11 @@ lemma span_iteratedDeriv_comp_eq_Iic
     rintro x ⟨k, hk, rfl⟩
     have hk_le := Fin.le_iff_val_le_val.mp (Set.mem_Iic.mp hk)
     show iteratedDeriv (k.val + 1) c (φ t) ∈ _
-    have h := span_iteratedDeriv_comp_ge c φ hc hφ hφ' t k.val k.isLt
-    exact Submodule.span_le.mpr (fun y hy => by
-      obtain ⟨⟨j, hj⟩, rfl⟩ := hy
-      apply Submodule.subset_span
-      exact ⟨⟨j, by omega⟩, Set.mem_Iic.mpr (Fin.mk_le_mk.mpr (by omega)), rfl⟩) h
-
-end SpaceCurves
+    refine Submodule.span_le.mpr ?_ <| span_iteratedDeriv_comp_ge (c := c) (φ := φ) (t := t) (j := k.val) hc hφ hφ' k.isLt
+    rintro y ⟨⟨j, hj⟩, rfl⟩
+    apply Submodule.subset_span
+    exact ⟨⟨j, by omega⟩, Set.mem_Iic.mpr (Fin.mk_le_mk.mpr (by omega)), rfl⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

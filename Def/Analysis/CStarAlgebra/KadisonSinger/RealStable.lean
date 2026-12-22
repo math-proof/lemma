@@ -8,7 +8,7 @@ module
 
 public import Def.Analysis.CStarAlgebra.KadisonSinger.MixedCharPoly
 public import Theorem.Real.CStarAlgebra.KadisonSinger.MixedCharPoly
-public import Theorem.MvPolynomial.Stable
+public import Lemma.MvPolynomial.Stable
 public import Def.Algebra.MvPolynomial.Stable
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv

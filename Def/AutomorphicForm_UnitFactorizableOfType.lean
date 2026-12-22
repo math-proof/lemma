@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Matrix.LocalOrbitalBase
+public import Lemma.Matrix.LocalOrbitalBase
 public import Theorem.Submodule.IsotypicCuspSpace
 
 @[expose] public section

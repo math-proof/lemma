@@ -16,7 +16,7 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Def.v1.Atlas.ArithmeticGeometry.code.HilbertSymbol.Part2
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol
 open Polynomial PadicInt HilbertSymbol
 
 public section

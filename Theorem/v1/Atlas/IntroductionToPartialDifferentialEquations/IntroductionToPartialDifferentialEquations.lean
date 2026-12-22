@@ -25,7 +25,7 @@ public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.c
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM6.HeatSymmetryEnergy
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM6.MeanValueStrongMax
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplacePoisson
-public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
+public import Lemma.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM8.GreenFunctions
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM8.RepresentationFormulas
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM9.PoissonHarnackLiouville

@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.NormalOrderCoeff.Part2
-public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.NormalOrderCoeff
+public import Lemma.Finset.Atlas.v1.AlgebraicCombinatorics.code.NormalOrderCoeff
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.HasseWalks
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkCountOps
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkCountBridge

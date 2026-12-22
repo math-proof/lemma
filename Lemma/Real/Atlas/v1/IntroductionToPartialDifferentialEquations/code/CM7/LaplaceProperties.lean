@@ -1,49 +1,48 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 800000
 open Set Metric MeasureTheory Topology Filter CM7
 
-
-namespace CM7
 
 /--
 [laplacian_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
 @[path]
-lemma laplacian_sub
+private lemma main
   {n : ℕ}
   {u v : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
   {x : Fin n → ℝ}
 -- given
-  (hΩ : IsOpen Ω)
-  (hu : ContDiffOn ℝ 2 u Ω)
-  (hv : ContDiffOn ℝ 2 v Ω)
-  (hx : x ∈ Ω) :
+  (h : IsOpen Ω)
+  (h₀ : ContDiffOn ℝ 2 u Ω)
+  (h₁ : ContDiffOn ℝ 2 v Ω)
+  (h₂ : x ∈ Ω) :
 -- imply
   Laplacian n (fun x => u x - v x) x = Laplacian n u x - Laplacian n v x := by
 -- proof
   have hu_diff : ∀ᶠ y in nhds x, DifferentiableAt ℝ u y := by
-    have : DifferentiableOn ℝ u Ω := hu.differentiableOn (by norm_num)
-    filter_upwards [hΩ.mem_nhds hx] with y hy
-    exact this.differentiableAt (hΩ.mem_nhds hy)
+    have : DifferentiableOn ℝ u Ω := h₀.differentiableOn (by norm_num)
+    filter_upwards [h.mem_nhds h₂] with y hy
+    exact this.differentiableAt (h.mem_nhds hy)
   have hv_diff : ∀ᶠ y in nhds x, DifferentiableAt ℝ v y := by
-    have : DifferentiableOn ℝ v Ω := hv.differentiableOn (by norm_num)
-    filter_upwards [hΩ.mem_nhds hx] with y hy
-    exact this.differentiableAt (hΩ.mem_nhds hy)
+    have : DifferentiableOn ℝ v Ω := h₁.differentiableOn (by norm_num)
+    filter_upwards [h.mem_nhds h₂] with y hy
+    exact this.differentiableAt (h.mem_nhds hy)
   have hu2 : ∀ i : Fin n, DifferentiableAt ℝ (fun y => fderiv ℝ u y (Pi.single i 1)) x := by
     intro i
-    have : ContDiffOn ℝ (1 + 1) u Ω := by exact_mod_cast hu
-    have h_fderiv_diff : DifferentiableOn ℝ (fderiv ℝ u) Ω :=
-      ((contDiffOn_succ_iff_fderiv_of_isOpen hΩ).mp this).2.2.differentiableOn (by norm_num)
-    exact (h_fderiv_diff.differentiableAt (hΩ.mem_nhds hx)).clm_apply (differentiableAt_const _)
+    have : ContDiffOn ℝ (1 + 1) u Ω := by exact_mod_cast h₀
+    exact (((contDiffOn_succ_iff_fderiv_of_isOpen h).mp this).2.2.differentiableOn
+      (by norm_num)).differentiableAt (h.mem_nhds h₂) |>.clm_apply (differentiableAt_const _)
   have hv2 : ∀ i : Fin n, DifferentiableAt ℝ (fun y => fderiv ℝ v y (Pi.single i 1)) x := by
     intro i
-    have : ContDiffOn ℝ (1 + 1) v Ω := by exact_mod_cast hv
-    have h_fderiv_diff : DifferentiableOn ℝ (fderiv ℝ v) Ω :=
-      ((contDiffOn_succ_iff_fderiv_of_isOpen hΩ).mp this).2.2.differentiableOn (by norm_num)
-    exact (h_fderiv_diff.differentiableAt (hΩ.mem_nhds hx)).clm_apply (differentiableAt_const _)
-  simp only [Laplacian]
+    have : ContDiffOn ℝ (1 + 1) v Ω := by exact_mod_cast h₁
+    exact (((contDiffOn_succ_iff_fderiv_of_isOpen h).mp this).2.2.differentiableOn
+      (by norm_num)).differentiableAt (h.mem_nhds h₂) |>.clm_apply (differentiableAt_const _)
+  simp only [CM7.Laplacian]
   rw [← Finset.sum_sub_distrib]
   congr 1; ext i
   have h_inner : ∀ᶠ y in nhds x, fderiv ℝ (fun z => u z - v z) y (Pi.single i 1) =
@@ -54,45 +53,55 @@ lemma laplacian_sub
   rw [fderiv_fun_sub (hu2 i) (hv2 i)]
   simp [sub_apply]
 
-end CM7
-
-namespace CM7
+/--
+[laplacian_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
+-/
+public abbrev CM7.laplacian_sub
+  {n : ℕ}
+  {u v : (Fin n → ℝ) → ℝ}
+  {Ω : Set (Fin n → ℝ)}
+  {x : Fin n → ℝ}
+-- given
+  (hΩ : IsOpen Ω)
+  (hu : ContDiffOn ℝ 2 u Ω)
+  (hv : ContDiffOn ℝ 2 v Ω)
+  (hx : x ∈ Ω) :
+-- imply
+  Laplacian n (fun x => u x - v x) x = Laplacian n u x - Laplacian n v x :=
+-- proof
+  main hΩ hu hv hx
 
 /--
 [laplacian_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma laplacian_neg
+public abbrev CM7.laplacian_neg
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ} :
 -- imply
   Laplacian n (fun x => -u x) = fun x => -Laplacian n u x := by
 -- proof
   ext x
-  simp only [Laplacian, ← Finset.sum_neg_distrib]
+  simp only [CM7.Laplacian, ← Finset.sum_neg_distrib]
   congr 1
   ext i
   have h1 : ∀ y, fderiv ℝ (fun x => -u x) y = -fderiv ℝ u y := fun y => fderiv_fun_neg
-  simp_rw [h1, ContinuousLinearMap.neg_apply]
+  simp_rw [h1, neg_apply]
   rw [fderiv_fun_neg]
   simp
 
-end CM7
 
-namespace CM7
 
 /--
 [laplacian_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma laplacian_const
+public abbrev CM7.laplacian_const
   {n : ℕ}
   {c : ℝ} :
 -- imply
   Laplacian n (fun _ : Fin n → ℝ => c) = fun _ => 0 := by
 -- proof
   ext x
-  simp only [Laplacian]
+  simp only [CM7.Laplacian]
   apply Finset.sum_eq_zero
   intro i _
   have h1 : ∀ y : Fin n → ℝ, fderiv ℝ (fun _ : Fin n → ℝ => c) y = 0 :=
@@ -100,15 +109,12 @@ lemma laplacian_const
   simp_rw [h1]
   simp [fderiv_const_apply]
 
-end CM7
 
-namespace CM7
 
 /--
 [harmonic_is_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma harmonic_is_contDiffOn
+public abbrev CM7.harmonic_is_contDiffOn
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
@@ -119,15 +125,12 @@ lemma harmonic_is_contDiffOn
 -- proof
   hu.contDiffOn
 
-end CM7
 
-namespace CM7
 
 /--
 [IsHarmonic.sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma IsHarmonic.sub
+public abbrev CM7.IsHarmonic.sub
   {n : ℕ}
   {u v : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
@@ -143,37 +146,30 @@ lemma IsHarmonic.sub
       rw [laplacian_sub hΩ hu.contDiffOn hv.contDiffOn hx]
       rw [hu.laplacian_eq_zero x hx, hv.laplacian_eq_zero x hx, sub_self]
 
-end CM7
 
-namespace CM7
 
 /--
 [IsHarmonic.neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma IsHarmonic.neg
+public abbrev CM7.IsHarmonic.neg
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
 -- given
   (hu : IsHarmonic u Ω) :
 -- imply
-  IsHarmonic (fun x => -u x) Ω where contDiffOn :=
--- proof
-  hu.contDiffOn.neg
+  IsHarmonic (fun x => -u x) Ω where
+    contDiffOn := hu.contDiffOn.neg
     laplacian_eq_zero := by
       intro x hx
       simp [laplacian_neg, hu.laplacian_eq_zero x hx]
 
-end CM7
 
-namespace CM7
 
 /--
 [gradNormSquaredIntegral_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma gradNormSquaredIntegral_nonneg
+public abbrev CM7.gradNormSquaredIntegral_nonneg
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)} :
@@ -184,20 +180,17 @@ lemma gradNormSquaredIntegral_nonneg
   apply integral_nonneg
   intro x; positivity
 
-end CM7
 
-namespace CM7
 
 /--
 [gradNormSquared_integrableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma gradNormSquared_integrableOn
+public abbrev CM7.gradNormSquared_integrableOn
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
 -- given
-  (_hΩo : IsOpen Ω)
+  (_ : IsOpen Ω)
   (hΩb : Bornology.IsBounded Ω)
   (hcont_fderiv : ContinuousOn (fun x => fderiv ℝ w x) (closure Ω)) :
 -- imply
@@ -205,18 +198,15 @@ lemma gradNormSquared_integrableOn
 -- proof
   have hK : IsCompact (closure Ω) := hΩb.isCompact_closure
   have hf_cont : ContinuousOn (fun x => ‖fderiv ℝ w x‖ ^ 2) (closure Ω) :=
-    (ContinuousOn.norm hcont_fderiv).pow 2
+    hcont_fderiv.norm.pow 2
   exact (hf_cont.integrableOn_compact hK).mono_set subset_closure
 
-end CM7
 
-namespace CM7
 
 /--
 [fderiv_continuousOn_of_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma fderiv_continuousOn_of_contDiffOn
+public abbrev CM7.fderiv_continuousOn_of_contDiffOn
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
@@ -228,21 +218,18 @@ lemma fderiv_continuousOn_of_contDiffOn
 -- proof
   hw_c1.continuousOn_fderiv_of_isOpen hΩo le_rfl
 
-end CM7
 
-namespace CM7
 
 /--
 [grad_zero_of_gradNormSquaredIntegral_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma grad_zero_of_gradNormSquaredIntegral_zero
+public abbrev CM7.grad_zero_of_gradNormSquaredIntegral_zero
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
 -- given
   (hΩo : IsOpen Ω)
-  (_hw_diff : DifferentiableOn ℝ w Ω)
+  (_ : DifferentiableOn ℝ w Ω)
   (hw_c1 : ContDiffOn ℝ 1 w Ω)
   (hΩb : Bornology.IsBounded Ω)
   (hcont_fderiv : ContinuousOn (fun x => fderiv ℝ w x) (closure Ω))
@@ -251,8 +238,8 @@ lemma grad_zero_of_gradNormSquaredIntegral_zero
   ∀ x ∈ Ω, fderiv ℝ w x = 0 := by
 -- proof
   set g : (Fin n → ℝ) → ℝ := fun x => ‖fderiv ℝ w x‖ ^ 2 with hg_def
-  have hg_int := gradNormSquared_integrableOn w Ω hΩo hΩb hcont_fderiv
-  have hfderiv_cont := fderiv_continuousOn_of_contDiffOn w Ω hΩo hw_c1
+  have hg_int := gradNormSquared_integrableOn (w := w) (Ω := Ω) hΩo hΩb hcont_fderiv
+  have hfderiv_cont := fderiv_continuousOn_of_contDiffOn (w := w) (Ω := Ω) hΩo hw_c1
   have hg_cont : ContinuousOn g Ω := (ContinuousOn.norm hfderiv_cont).pow 2
   have hg_nonneg_ae : (0 : (Fin n → ℝ) → ℝ) ≤ᵐ[MeasureTheory.MeasureSpace.volume.restrict Ω] g := by
     rw [Filter.EventuallyLE, ae_restrict_iff' hΩo.measurableSet]
@@ -266,15 +253,12 @@ lemma grad_zero_of_gradNormSquaredIntegral_zero
   simp [hg_def] at h
   exact h
 
-end CM7
 
-namespace CM7
 
 /--
 [gradNormSquared_zero_implies_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma gradNormSquared_zero_implies_constant
+public abbrev CM7.gradNormSquared_zero_implies_constant
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
@@ -291,7 +275,7 @@ lemma gradNormSquared_zero_implies_constant
   ∃ c : ℝ, ∀ x ∈ closure Ω, w x = c := by
 -- proof
   have h_fderiv_zero : Set.EqOn (fderiv ℝ w) 0 Ω :=
-    fun x hx => grad_zero_of_gradNormSquaredIntegral_zero w Ω hΩo hw_diff hw_c1 hΩb hcont_fderiv hw x hx
+    fun x hx => grad_zero_of_gradNormSquaredIntegral_zero (w := w) (Ω := Ω) hΩo hw_diff hw_c1 hΩb hcont_fderiv hw x hx
   obtain ⟨c, hc_Ω⟩ := hΩo.exists_is_const_of_fderiv_eq_zero hΩc.isPreconnected hw_diff h_fderiv_zero
   have hc_closure : Set.EqOn w (fun _ => c) (closure Ω) :=
     Set.EqOn.of_subset_closure
@@ -302,15 +286,12 @@ lemma gradNormSquared_zero_implies_constant
       le_rfl
   exact ⟨c, fun x hx => hc_closure hx⟩
 
-end CM7
 
-namespace CM7
 
 /--
 [not_isBounded_univ_fin_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma not_isBounded_univ_fin_real
+public abbrev CM7.not_isBounded_univ_fin_real
   {n : ℕ}
 -- given
   (hn : 0 < n) :
@@ -331,21 +312,18 @@ lemma not_isBounded_univ_fin_real
   have h4 : |r| + 1 ≤ r := by linarith
   linarith [abs_nonneg r, le_abs_self r]
 
-end CM7
 
-namespace CM7
 
 /--
 [frontier_nonempty_of_bounded_open_connected](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma frontier_nonempty_of_bounded_open_connected
+public abbrev CM7.frontier_nonempty_of_bounded_open_connected
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
 -- given
   (hn : 0 < n)
-  (_hΩo : IsOpen Ω)
-  (_hΩc : IsConnected Ω)
+  (_ : IsOpen Ω)
+  (_ : IsConnected Ω)
   (hΩb : Bornology.IsBounded Ω)
   (hΩne : Ω.Nonempty) :
 -- imply
@@ -358,15 +336,12 @@ lemma frontier_nonempty_of_bounded_open_connected
   rw [hΩ_univ] at hΩb
   exact absurd hΩb (not_isBounded_univ_fin_real hn)
 
-end CM7
 
-namespace CM7
 
 /--
 [normalDerivative_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma normalDerivative_sub
+public abbrev CM7.normalDerivative_sub
   {n : ℕ}
   {u v : (Fin n → ℝ) → ℝ}
   {x : Fin n → ℝ}
@@ -381,23 +356,20 @@ lemma normalDerivative_sub
   rw [h, fderiv_sub hu hv]
   rfl
 
-end CM7
 
-namespace CM7
 
 /--
 [differentiableAt_of_contDiffOn_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma differentiableAt_of_contDiffOn_closure
+public abbrev CM7.differentiableAt_of_contDiffOn_closure
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
   {x : Fin n → ℝ}
 -- given
-  (_hΩo : IsOpen Ω)
-  (_hu_reg : ContDiffOn ℝ 2 u Ω)
-  (_hu_cont : ContinuousOn u (closure Ω))
+  (_ : IsOpen Ω)
+  (_ : ContDiffOn ℝ 2 u Ω)
+  (_ : ContinuousOn u (closure Ω))
   (hu_diff_closure : ∀ x ∈ closure Ω, DifferentiableAt ℝ u x)
   (hx : x ∈ closure Ω) :
 -- imply
@@ -405,21 +377,18 @@ lemma differentiableAt_of_contDiffOn_closure
 -- proof
   hu_diff_closure x hx
 
-end CM7
 
-namespace CM7
 
 /--
 [fderiv_zero_on_frontier_of_zero_on_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma fderiv_zero_on_frontier_of_zero_on_open
+public abbrev CM7.fderiv_zero_on_frontier_of_zero_on_open
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
   {x : Fin n → ℝ}
 -- given
-  (_hΩo : IsOpen Ω)
+  (_ : IsOpen Ω)
   (h_zero : ∀ y ∈ Ω, fderiv ℝ w y = 0)
   (hcont_fderiv : ContinuousOn (fun x => fderiv ℝ w x) (closure Ω))
   (hx : x ∈ frontier Ω) :
@@ -431,15 +400,12 @@ lemma fderiv_zero_on_frontier_of_zero_on_open
     Set.EqOn.of_subset_closure h_zero hcont_fderiv continuousOn_const subset_closure le_rfl
   exact h_eq hx_cl
 
-end CM7
 
-namespace CM7
 
 /--
 [gradNormSquared_zero_implies_normalDerivative_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma gradNormSquared_zero_implies_normalDerivative_zero
+public abbrev CM7.gradNormSquared_zero_implies_normalDerivative_zero
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
@@ -456,27 +422,24 @@ lemma gradNormSquared_zero_implies_normalDerivative_zero
   NormalDerivative n w x = 0 := by
 -- proof
   have h_fderiv_zero : ∀ y ∈ Ω, fderiv ℝ w y = 0 :=
-    grad_zero_of_gradNormSquaredIntegral_zero w Ω hΩo hw_diff hw_c1 hΩb hcont_fderiv hw
+    grad_zero_of_gradNormSquaredIntegral_zero (w := w) (Ω := Ω) hΩo hw_diff hw_c1 hΩb hcont_fderiv hw
   have h_fderiv_frontier : fderiv ℝ w x = 0 :=
-    fderiv_zero_on_frontier_of_zero_on_open w Ω hΩo h_fderiv_zero hcont_fderiv x hx
+    fderiv_zero_on_frontier_of_zero_on_open (w := w) (Ω := Ω) hΩo h_fderiv_zero hcont_fderiv hx
   simp [NormalDerivative, h_fderiv_frontier]
 
-end CM7
 
-namespace CM7
 
 /--
 [boundary_energy_nonpos_robin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma boundary_energy_nonpos_robin
+public abbrev CM7.boundary_energy_nonpos_robin
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
   {α : ℝ}
 -- given
-  (_hΩo : IsOpen Ω)
-  (_hΩb : Bornology.IsBounded Ω)
+  (_ : IsOpen Ω)
+  (_ : Bornology.IsBounded Ω)
   (hα : 0 < α)
   (hbc : ∀ x ∈ frontier Ω, NormalDerivative n w x + α * w x = 0) :
 -- imply
@@ -484,7 +447,7 @@ lemma boundary_energy_nonpos_robin
 -- proof
   simp only [boundaryEnergyIntegral]
   have h_eq : Set.EqOn (fun x => w x * NormalDerivative n w x)
-    (fun x => -(α * (w x) ^ 2)) (frontier Ω) := by
+    (fun x => -(α * (w x * w x))) (frontier Ω) := by
     intro x hx
     simp only
     have hnd : NormalDerivative n w x = -(α * w x) := by linarith [hbc x hx]
@@ -494,21 +457,18 @@ lemma boundary_energy_nonpos_robin
   intro x _
   nlinarith [sq_nonneg (w x)]
 
-end CM7
 
-namespace CM7
 
 /--
 [boundary_energy_zero_neumann](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma boundary_energy_zero_neumann
+public abbrev CM7.boundary_energy_zero_neumann
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
 -- given
-  (_hΩo : IsOpen Ω)
-  (_hΩb : Bornology.IsBounded Ω)
+  (_ : IsOpen Ω)
+  (_ : Bornology.IsBounded Ω)
   (hbc : ∀ x ∈ frontier Ω, NormalDerivative n w x = 0) :
 -- imply
   boundaryEnergyIntegral w Ω = 0 := by
@@ -518,24 +478,21 @@ lemma boundary_energy_zero_neumann
     fun x hx => by simp [hbc x hx]
   rw [setIntegral_congr_fun measurableSet_frontier h, setIntegral_const, smul_zero]
 
-end CM7
 
-namespace CM7
 
 /--
 [boundary_energy_zero_mixed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma boundary_energy_zero_mixed
+public abbrev CM7.boundary_energy_zero_mixed
   {n : ℕ}
   {w : (Fin n → ℝ) → ℝ}
   {Ω : Set (Fin n → ℝ)}
   {S_D S_N : Set (Fin n → ℝ)}
 -- given
-  (_hΩo : IsOpen Ω)
-  (_hΩb : Bornology.IsBounded Ω)
+  (_ : IsOpen Ω)
+  (_ : Bornology.IsBounded Ω)
   (hcover : frontier Ω = S_D ∪ S_N)
-  (_hdisjoint : Disjoint S_D S_N)
+  (_ : Disjoint S_D S_N)
   (hbc_D : ∀ x ∈ S_D, w x = 0)
   (hbc_N : ∀ x ∈ S_N, NormalDerivative n w x = 0) :
 -- imply
@@ -550,41 +507,38 @@ lemma boundary_energy_zero_mixed
     · simp [hbc_N x hx]
   rw [setIntegral_congr_fun measurableSet_frontier h, setIntegral_const, smul_zero]
 
-end CM7
 
-namespace CM7
 
 /--
 [sphericalAvgFun_differentiableOn_Ioo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma sphericalAvgFun_differentiableOn_Ioo
+public abbrev CM7.sphericalAvgFun_differentiableOn_Ioo
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
   {x : Fin n → ℝ}
   {R : ℝ}
 -- given
-  (hR : 0 < R)
+  (_ : 0 < R)
   (hu : IsHarmonic u (Metric.ball x R)) :
 -- imply
   DifferentiableOn ℝ (sphericalAvgFun u x) (Set.Ioo 0 R) := by
 -- proof
   have huc := hu.contDiffOn
   set μ := (Measure.hausdorffMeasure (↑(n - 1) : ℝ) : Measure (Fin n → ℝ))
-  by_cases hfin : μ (Metric.sphere (0 : Fin n → ℝ) 1) = ⊤
+  obtain hfin | hfin := eq_or_ne (μ (Metric.sphere (0 : Fin n → ℝ) 1)) ⊤
   ·
     have heq : sphericalAvgFun u x = fun _ => 0 := by
       ext r
-      show ⨍ ω in Metric.sphere (0 : Fin n → ℝ) 1, u (x + r • ω) ∂μ = 0
+      show MeasureTheory.average (μ.restrict (Metric.sphere (0 : Fin n → ℝ) 1)) (fun ω => u (x + r • ω)) = 0
       rw [setAverage_eq]
       have : (μ.real (Metric.sphere (0 : Fin n → ℝ) 1)) = 0 := by
         simp [Measure.real, hfin]
       rw [this, inv_zero, zero_smul]
-    rw [heq]; exact differentiableOn_const 0
+    simp [heq]
   ·
     have hfin' : μ (Metric.sphere (0 : Fin n → ℝ) 1) < ⊤ := lt_top_iff_ne_top.mpr hfin
     set ν := μ.restrict (Metric.sphere (0 : Fin n → ℝ) 1)
-    haveI hν_fin : IsFiniteMeasure ν := ⟨by rwa [Measure.restrict_apply_univ]⟩
+    have hν_fin : IsFiniteMeasure ν := ⟨by rwa [Measure.restrict_apply_univ]⟩
     set c : ℝ := (μ.real (Metric.sphere (0 : Fin n → ℝ) 1))⁻¹
     have heq_fn : sphericalAvgFun u x = c • (fun r => ∫ ω, u (x + r • ω) ∂ν) := by
       ext r; exact setAverage_eq μ _ _
@@ -613,8 +567,10 @@ lemma sphericalAvgFun_differentiableOn_Ioo
     have hF_cont : ∀ r ∈ s, ContinuousOn (fun ω => u (x + r • ω))
       (Metric.sphere (0 : Fin n → ℝ) 1) := by
       intro r hr
-      exact huc.continuousOn.comp
-        ((continuous_const.add (continuous_const.smul continuous_id)).continuousOn)
+      have hcont_aff : Continuous (fun ω : Fin n → ℝ => x + r • ω) :=
+        (continuous_const : Continuous (fun _ : Fin n → ℝ => x)).add
+          ((continuous_const : Continuous (fun _ : Fin n → ℝ => r)).smul continuous_id)
+      exact huc.continuousOn.comp hcont_aff.continuousOn
         (fun ω hω => hmem_ball r hr ω hω)
     set K := Metric.closedBall x ((r₀ + R) / 2)
     have hK_compact : IsCompact K := isCompact_closedBall x _
@@ -622,7 +578,7 @@ lemma sphericalAvgFun_differentiableOn_Ioo
       Metric.closedBall_subset_ball (by linarith [hr₀.2])
     have hfderiv_cont : ContinuousOn (fderiv ℝ u) (Metric.ball x R) := by
       exact ((contDiffOn_succ_iff_fderiv_of_isOpen isOpen_ball).mp
-        (show ContDiffOn ℝ (1 + 1) u (Metric.ball x R) from by exact_mod_cast huc)).2.2.continuousOn
+        (show ContDiffOn ℝ (1 + 1) u (Metric.ball x R) by exact_mod_cast huc)).2.2.continuousOn
     have hbdd_fderiv : ∃ M : ℝ, ∀ y ∈ K, ‖fderiv ℝ u y‖ ≤ M := by
       have := hK_compact.bddAbove_image (hfderiv_cont.norm.mono hK_sub)
       obtain ⟨M, hM⟩ := this
@@ -633,45 +589,48 @@ lemma sphericalAvgFun_differentiableOn_Ioo
       Measure.restrict_restrict_of_subset (fun _ h => h)
     have norm_of_mem_sphere : ∀ ω ∈ Metric.sphere (0 : Fin n → ℝ) 1, ‖ω‖ = 1 :=
       fun ω hω => by rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at hω
-    set_option maxHeartbeats 400000 in
     refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (𝕜 := ℝ)
       (F := fun r ω => u (x + r • ω))
       (F' := fun r ω => fderiv ℝ u (x + r • ω) ω)
       (bound := fun _ => M + 1)
       hs_nhds ?_ ?_ ?_ ?_ ?_ ?_).2
-    · filter_upwards [hs_nhds] with r hr
+    ·
+      filter_upwards [hs_nhds] with r hr
       exact (hF_cont r hr).aestronglyMeasurable isClosed_sphere.measurableSet
-    · have hint : IntegrableOn (fun ω => u (x + r₀ • ω))
-      (Metric.sphere (0 : Fin n → ℝ) 1) ν :=
-      (hF_cont r₀ hr₀s).integrableOn_compact (μ := ν) (isCompact_sphere _ _)
+    ·
+      have hint : IntegrableOn (fun ω => u (x + r₀ • ω)) (Metric.sphere (0 : Fin n → ℝ) 1) ν :=
+        (hF_cont r₀ hr₀s).integrableOn_compact (μ := ν) (isCompact_sphere _ _)
       exact hν_eq ▸ hint
-    · have : ContinuousOn (fun ω => fderiv ℝ u (x + r₀ • ω) ω)
-      (Metric.sphere (0 : Fin n → ℝ) 1) := by
-      intro ω hω
-      apply ContinuousWithinAt.clm_apply
-      · exact (hfderiv_cont.comp
-        ((continuous_const.add (continuous_const.smul continuous_id)).continuousOn)
-        (fun ω' hω' => hmem_ball r₀ hr₀s ω' hω')).continuousWithinAt hω
-      · exact continuousWithinAt_id
-      exact this.aestronglyMeasurable isClosed_sphere.measurableSet
-    · apply ae_restrict_of_forall_mem isClosed_sphere.measurableSet
+    ·
+      have hcont_deriv : ContinuousOn (fun ω => fderiv ℝ u (x + r₀ • ω) ω) (Metric.sphere (0 : Fin n → ℝ) 1) := by
+        intro ω hω
+        apply ContinuousWithinAt.clm_apply
+        ·
+          have hcont_aff : Continuous (fun ω' : Fin n → ℝ => x + r₀ • ω') :=
+            (continuous_const : Continuous (fun _ : Fin n → ℝ => x)).add
+              ((continuous_const : Continuous (fun _ : Fin n → ℝ => r₀)).smul continuous_id)
+          exact (hfderiv_cont.comp hcont_aff.continuousOn
+            (fun ω' hω' => hmem_ball r₀ hr₀s ω' hω')).continuousWithinAt hω
+        · exact continuousWithinAt_id
+      exact hcont_deriv.aestronglyMeasurable isClosed_sphere.measurableSet
+    ·
+      apply ae_restrict_of_forall_mem isClosed_sphere.measurableSet
       intro ω hω r hr
-      dsimp only
       have hω1 := norm_of_mem_sphere ω hω
       have hpt : x + r • ω ∈ K := by
         rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul,
           Real.norm_of_nonneg (hs_pos r hr).le, hω1, mul_one]
         linarith [hr.2]
-      calc ‖fderiv ℝ u (x + r • ω) ω‖
-        ≤ ‖fderiv ℝ u (x + r • ω)‖ * ‖ω‖ := ContinuousLinearMap.le_opNorm _ _
+      calc
+        _ ≤ ‖fderiv ℝ u (x + r • ω)‖ * ‖ω‖ := ContinuousLinearMap.le_opNorm _ _
         _ ≤ M * 1 := by
           rw [hω1]
           exact mul_le_mul_of_nonneg_right (hM _ hpt) zero_le_one
         _ ≤ M + 1 := by linarith
     · exact integrable_const _
-    · apply ae_restrict_of_forall_mem isClosed_sphere.measurableSet
+    ·
+      apply ae_restrict_of_forall_mem isClosed_sphere.measurableSet
       intro ω hω r hr
-      dsimp only
       have hu_da := hu_diff_at r hr ω hω
       have h_aff : HasDerivAt (fun t => x + t • ω) ω r := by
         have h1 : HasDerivAt (fun t => t • ω) ((1 : ℝ) • ω) r :=
@@ -681,36 +640,30 @@ lemma sphericalAvgFun_differentiableOn_Ioo
         simp only [one_smul, zero_add] at h3; exact h3
       exact hu_da.hasFDerivAt.comp_hasDerivAt r h_aff
 
-end CM7
 
-namespace CM7
 
 /--
 [sphericalMean_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma sphericalMean_at_zero
+public abbrev CM7.sphericalMean_at_zero
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
   {x : Fin n → ℝ}
   {R : ℝ}
 -- given
-  (_hR : 0 < R)
-  (_hu : IsHarmonic u (Metric.ball x R)) :
+  (_ : 0 < R)
+  (_ : IsHarmonic u (Metric.ball x R)) :
 -- imply
   sphericalMean u x 0 = u x := by
 -- proof
   simp [sphericalMean]
 
-end CM7
 
-namespace CM7
 
 /--
 [mvp_max_const_on_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma mvp_max_const_on_ball
+public abbrev CM7.mvp_max_const_on_ball
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
   {q : Fin n → ℝ}
@@ -721,7 +674,7 @@ lemma mvp_max_const_on_ball
   (hr : 0 < r)
   (hball : Metric.closedBall q r ⊆ Ω)
   (hcont : ContinuousOn u Ω)
-  (hmvp_q : u q = ⨍ y in Metric.ball q r, u y)
+  (hmvp_q : u q = MeasureTheory.average (volume.restrict (Metric.ball q r)) (fun y => u y))
   (hle : ∀ y ∈ Metric.ball q r, u y ≤ M)
   (hqM : u q = M) :
 -- imply
@@ -738,7 +691,7 @@ lemma mvp_max_const_on_ball
   have hle_ae : u ≤ᶠ[ae (volume.restrict (Metric.ball q r))] (fun _ => M) := by
     filter_upwards [ae_restrict_mem measurableSet_ball] with y hy
     exact hle y hy
-  have havg_eq : ⨍ y in Metric.ball q r, u y = M := by linarith [hmvp_q, hqM]
+  have havg_eq : MeasureTheory.average (volume.restrict (Metric.ball q r)) (fun y => u y) = M := by linarith [hmvp_q, hqM]
   have hint_eq : ∫ y in Metric.ball q r, u y = ∫ y in Metric.ball q r, (fun _ => M) y := by
     rw [setAverage_eq] at havg_eq
     simp only [setIntegral_const, smul_eq_mul]
@@ -755,15 +708,12 @@ lemma mvp_max_const_on_ball
   intro y hy
   exact heq_on hy
 
-end CM7
 
-namespace CM7
 
 /--
 [strong_max_principle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma strong_max_principle
+public abbrev CM7.strong_max_principle
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
   {u : (Fin n → ℝ) → ℝ}
@@ -783,9 +733,7 @@ lemma strong_max_principle
   suffices h : Ω ⊆ A by
     intro x hx; exact (h hx).2
   have hB_open : IsOpen B := by
-    show IsOpen (Ω ∩ (u ⁻¹' {M})ᶜ)
-    rw [show (u ⁻¹' {M})ᶜ = u ⁻¹' {M}ᶜ from rfl]
-    exact hmvp.1.isOpen_inter_preimage hΩo isOpen_compl_singleton
+    simpa using hmvp.1.isOpen_inter_preimage hΩo isOpen_compl_singleton
   have hA_open : IsOpen A := by
     rw [Metric.isOpen_iff]
     intro q ⟨hqΩ, hqM⟩
@@ -797,12 +745,12 @@ lemma strong_max_principle
       exact hball (lt_of_le_of_lt (mem_closedBall.mp hz) (half_lt_self hr))
     constructor
     · exact hcball (Metric.ball_subset_closedBall hy)
-    · have hmvp_q : u q = ⨍ z in Metric.ball q (r / 2), u z :=
-      hmvp.2 q (r / 2) hqΩ (half_pos hr) hcball
-      have hle : ∀ z ∈ Metric.ball q (r / 2), u z ≤ M := by
-        intro z hz
-        exact hmax z (hcball (Metric.ball_subset_closedBall hz))
-      exact mvp_max_const_on_ball (half_pos hr) Ω hcball hmvp.1 hmvp_q hle hqM y hy
+    ·
+      have hmvp_q : u q = MeasureTheory.average (volume.restrict (Metric.ball q (r / 2))) (fun z => u z) :=
+        hmvp.2 q (r / 2) hqΩ (half_pos hr) hcball
+      exact mvp_max_const_on_ball (u := u) (q := q) (r := r / 2) (M := M) (Ω := Ω)
+        (half_pos hr) hcball hmvp.1 hmvp_q
+        (fun z hz => hmax z (hcball (Metric.ball_subset_closedBall hz))) hqM y hy
   by_contra h_not_sub
   obtain ⟨x, hx, hxnA⟩ := not_subset.mp h_not_sub
   have hxB : x ∈ B := ⟨hx, fun hxM => hxnA ⟨hx, hxM⟩⟩
@@ -810,23 +758,24 @@ lemma strong_max_principle
   have hΩB : (Ω ∩ B).Nonempty := ⟨x, hx, hxB⟩
   have hcover : Ω ⊆ A ∪ B := by
     intro z hz
-    by_cases h : u z = M
-    · left; exact ⟨hz, h⟩
-    · right; exact ⟨hz, h⟩
+    obtain h | h := eq_or_ne (u z) M
+    ·
+      left
+      exact ⟨hz, h⟩
+    ·
+      right
+      exact ⟨hz, h⟩
   have hpc : IsPreconnected Ω := hΩc.isPreconnected
   have hΩAB := hpc A B hA_open hB_open hcover hΩA hΩB
   obtain ⟨z, _, hzA, hzB⟩ := hΩAB
   exact hzB.2 hzA.2
 
-end CM7
 
-namespace CM7
 
 /--
 [strong_min_principle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM7/LaplaceProperties.lean)
 -/
-@[path]
-lemma strong_min_principle
+public abbrev CM7.strong_min_principle
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
   {u : (Fin n → ℝ) → ℝ}
@@ -844,12 +793,15 @@ lemma strong_min_principle
   have hmvp_neg : HasVolumeMVP v Ω := by
     constructor
     · exact hmvp.1.neg
-    · intro x R hx hR hball
+    ·
+      intro x R hx hR hball
       have huv := hmvp.2 x R hx hR hball
-      show v x = ⨍ y in Metric.ball x R, v y
+      show v x = MeasureTheory.average (volume.restrict (Metric.ball x R)) (fun y => v y)
       simp only [v]
-      rw [show (⨍ y in Metric.ball x R, -u y) = -(⨍ y in Metric.ball x R, u y) from by
-        simp [MeasureTheory.average, integral_neg]]
+      have hneg_avg : MeasureTheory.average (volume.restrict (Metric.ball x R)) (fun y => -u y) =
+        -MeasureTheory.average (volume.restrict (Metric.ball x R)) (fun y => u y) := by
+        simp [MeasureTheory.average, integral_neg]
+      rw [hneg_avg]
       linarith
   have hmax_neg : ∀ x ∈ Ω, v x ≤ v p := fun x hx => by
     simp only [v]; linarith [hmin x hx]
@@ -858,12 +810,10 @@ lemma strong_min_principle
   have := h x hx
   simp only [v] at this
   linarith
-set_option maxHeartbeats 800000 in
 -- Weak maximum principle for harmonic functions: if $u$ is harmonic on a bounded connected open
 -- set $\Omega$ and continuous on $\overline{\Omega}$, then for every $x \in \overline{\Omega}$ there
 -- is a point $q \in \partial \Omega$ with $u(x) \leq u(q)$.
 
-end CM7
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

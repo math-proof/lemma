@@ -16,7 +16,7 @@ universe u_pda
 
 namespace CFGtoPDA
 
-open ContextFreeGrammar ContextFreeRule
+open ChomskyNormalForm ContextFreeGrammar ContextFreeRule
 
 variable {T : Type u_pda}
 

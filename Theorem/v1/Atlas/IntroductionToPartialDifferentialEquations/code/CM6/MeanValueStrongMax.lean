@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties.Part2
-public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
+public import Lemma.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 open Set Metric MeasureTheory
 

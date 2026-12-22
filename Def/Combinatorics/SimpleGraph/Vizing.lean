@@ -9,7 +9,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Def.Combinatorics.SimpleGraph.EdgeColoring
-public import Theorem.Finset.SimpleGraph.EdgeColoring
+public import Lemma.Finset.SimpleGraph.EdgeColoring
 public import Mathlib.Algebra.BigOperators.Ring.Nat
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic

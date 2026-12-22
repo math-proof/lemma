@@ -2,7 +2,7 @@
 module
 
 public import Def.Algebra.MvPolynomial.Stable
-public import Theorem.MvPolynomial.Stable
+public import Lemma.MvPolynomial.Stable
 open scoped ComplexOrder
 
 open MvPolynomial

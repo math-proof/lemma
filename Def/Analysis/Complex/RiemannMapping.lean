@@ -22,7 +22,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Theorem.Analysis.Complex.Hurwitz
 public import Theorem.Complex.Hurwitz
-public import Theorem.Set.IsLocallyUniformlyBoundedOn.of.All_All_LeNorm.Ge_0.IsOpen
+public import Lemma.Set.IsLocallyUniformlyBoundedOn.of.All_All_LeNorm.Ge_0.IsOpen
 public import Def.Analysis.Complex.NormalFamilies
 
 @[expose] public section

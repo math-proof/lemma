@@ -51,6 +51,8 @@ def ecmSmoothExponent (ℓ M : ℕ) : ℕ :=
 def ecmSmoothScalar (B M : ℕ) : ℕ :=
   ∏ ℓ ∈ (Finset.range B).filter Nat.Prime, ℓ ^ ecmSmoothExponent ℓ M
 
+variable {k : Type*} [Field k]
+
 /-- The Montgomery form equation `B y² = x³ + A x² + x` over a field `k`. -/
 def MontgomeryOnCurve (A B x y : k) : Prop :=
   B * y ^ 2 = x ^ 3 + A * x ^ 2 + x

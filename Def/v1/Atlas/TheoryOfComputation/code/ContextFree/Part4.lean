@@ -27,20 +27,20 @@ namespace CNFParseTree
 
 /-- The *yield* of a parse tree: the list of terminals at its leaves, read
 left-to-right. -/
-def yield : CNFParseTree g A → List T
+def yield : CNFParseTree (T := T) g A → List T
   | .leaf _ a _ => [a]
   | .node _ _ _ _ l r => l.yield ++ r.yield
 
 /-- The *height* of a parse tree: leaves have height `0`, and an internal node
 has height `1 + max(height(left), height(right))`. -/
-def height : CNFParseTree g A → ℕ
+def height : CNFParseTree (T := T) g A → ℕ
   | .leaf _ _ _ => 0
   | .node _ _ _ _ l r => max l.height r.height + 1
 
 /-- The nonterminal label appearing at depth `d` along the *tallest path* of `t`
 (breaking ties by descending into the left subtree). The pumping argument inspects
 this sequence of labels to find a repeat by pigeonhole. -/
-def ntAtDepth : {A : g.NT} → (t : CNFParseTree g A) → (d : ℕ) → (hd : d ≤ t.height) → g.NT
+def ntAtDepth : {A : g.NT} → (t : CNFParseTree (T := T) g A) → (d : ℕ) → (hd : d ≤ t.height) → g.NT
   | A, _, 0, _ => A
   | _, .node _ _ _ _ l r, d + 1, hd =>
     if h : l.height ≥ r.height then

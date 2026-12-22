@@ -1,24 +1,27 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.EdgeColoring
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.EdgeColoring
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 999999
 open MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
 
-
-namespace MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
 
 /--
 [multigraph_regular_color](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeColoring.lean)
 -/
 @[path]
-private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
-  [Finite A] [DecidableEq A] [Finite B] [DecidableEq B]
-  [Fintype E]
-  (l : E → A) (r : E → B)
-  (hL : ∀ a, (Finset.univ.filter (fun e => l e = a)).card = d)
-  (hR : ∀ b, (Finset.univ.filter (fun e => r e = b)).card = d) :
+private lemma main
+  {A B E : Type u} [Finite A] [DecidableEq A] [Finite B] [DecidableEq B] [Fintype E]
+  {d : ℕ} {l : E → A} {r : E → B}
+-- given
+  (h_a : ∀ a, (Finset.univ.filter (fun e => l e = a)).card = d)
+  (h_b : ∀ b, (Finset.univ.filter (fun e => r e = b)).card = d) :
+-- imply
   ∃ C : E → Fin d,
     (∀ e₁ e₂, l e₁ = l e₂ → C e₁ = C e₂ → e₁ = e₂) ∧
     (∀ e₁ e₂, r e₁ = r e₂ → C e₁ = C e₂ → e₁ = e₂) := by
+-- proof
   classical
   induction d generalizing A B E l r with
   | zero =>
@@ -28,7 +31,7 @@ private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
       have hmem : e ∈ Finset.univ.filter (fun e' : E => l e' = l e) :=
         Finset.mem_filter.mpr ⟨Finset.mem_univ e, rfl⟩
       have hempty : Finset.univ.filter (fun e' : E => l e' = l e) = ∅ :=
-        Finset.card_eq_zero.mp (hL (l e))
+        Finset.card_eq_zero.mp (h_a (l e))
       rw [hempty] at hmem
       exact Finset.notMem_empty e hmem
     exact ⟨fun e => (hEmpty.false e).elim, fun e₁ => (hEmpty.false e₁).elim,
@@ -49,24 +52,26 @@ private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
           exact (Finset.mem_filter.mp heF).2
         have hfib := Finset.card_eq_sum_card_fiberwise (f := l)
           (s := Finset.univ.filter (fun e : E => l e ∈ S)) (t := S) hmaps
-        have hterm : ∀ a ∈ S, ({e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | l e = a}).card = d +
-          1 := by
+        have hterm : ∀ a ∈ S, ({e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | l e = a}).card = d + 1 := by
           intro a ha
           have hset_eq : {e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | l e = a} =
             Finset.univ.filter (fun e : E => l e = a) := by
             ext e
             simp only [Finset.mem_filter, Finset.mem_univ, true_and]
             constructor
-            · intro h; exact h.2
-            · intro h; exact ⟨h ▸ ha, h⟩
-          rw [hset_eq, hL]
-        calc (Finset.univ.filter (fun e : E => l e ∈ S)).card
-          = ∑ a ∈ S, ({e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | l e = a}).card := hfib
+            ·
+              intro h
+              exact h.2
+            ·
+              intro h
+              exact ⟨h ▸ ha, h⟩
+          rw [hset_eq, h_a]
+        calc
+          _ = ∑ a ∈ S, ({e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | l e = a}).card := hfib
           _ = ∑ _ ∈ S, (d + 1) := Finset.sum_congr rfl hterm
           _ = S.card * (d + 1) := by simp [Finset.sum_const, smul_eq_mul]
       have hES_le : (Finset.univ.filter (fun e : E => l e ∈ S)).card ≤
-        (S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r)).card *
-          (d + 1) := by
+        (S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r)).card * (d + 1) := by
         have hmaps2 : Set.MapsTo r (↑(Finset.univ.filter (fun e : E => l e ∈ S)) : Set E)
           (↑(S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r)) : Set
             B) := by
@@ -91,17 +96,16 @@ private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
             intro e he
             simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he ⊢
             exact he.2
-          calc ({e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | r e = b}).card ≤
-            (Finset.univ.filter (fun e : E => r e = b)).card := Finset.card_le_card hsub
-            _ = d + 1 := hR b
-        calc (Finset.univ.filter (fun e : E => l e ∈ S)).card
-          = ∑ b ∈ S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r),
+          calc
+            _ ≤ (Finset.univ.filter (fun e : E => r e = b)).card := Finset.card_le_card hsub
+            _ = d + 1 := h_b b
+        calc
+          _ = ∑ b ∈ S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r),
             ({e ∈ Finset.univ.filter (fun e : E => l e ∈ S) | r e = b}).card := hfib2
           _ ≤ ∑ _ ∈ S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r),
             (d + 1) :=
             Finset.sum_le_sum hterm2
-          _ = (S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r)).card *
-            (d + 1) := by
+          _ = (S.biUnion (fun a => (Finset.univ.filter (fun e : E => l e = a)).image r)).card * (d + 1) := by
             simp [Finset.sum_const, smul_eq_mul]
       exact Nat.le_of_mul_le_mul_right (hES_eq ▸ hES_le) (Nat.succ_pos d)
     -- matching
@@ -130,13 +134,13 @@ private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
         have hfib := Finset.card_eq_sum_card_fiberwise (f := l) (s := Finset.univ)
           (t := Finset.univ) hmaps
         simp only [Finset.card_univ] at hfib
-        have hterm : ∀ a ∈ (Finset.univ : Finset A), ({e ∈ (Finset.univ : Finset E) | l e = a}).card
-          = d + 1 := by
+        have hterm : ∀ a ∈ (Finset.univ : Finset A), ({e ∈ (Finset.univ : Finset E) | l e = a}).card = d + 1 := by
           intro a _
           have hset_eq : {e ∈ (Finset.univ : Finset E) | l e = a} =
             Finset.univ.filter (fun e : E => l e = a) := by ext e; simp
-          rw [hset_eq, hL]
-        calc Fintype.card E = ∑ a ∈ (Finset.univ : Finset A),
+          rw [hset_eq, h_a]
+        calc
+          _ = ∑ a ∈ (Finset.univ : Finset A),
           ({e ∈ (Finset.univ : Finset E) | l e = a}).card := hfib
           _ = ∑ _ ∈ (Finset.univ : Finset A), (d + 1) := Finset.sum_congr rfl hterm
           _ = Fintype.card A * (d + 1) := by simp [Finset.sum_const, smul_eq_mul]
@@ -147,57 +151,64 @@ private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
         have hfib := Finset.card_eq_sum_card_fiberwise (f := r) (s := Finset.univ)
           (t := Finset.univ) hmaps
         simp only [Finset.card_univ] at hfib
-        have hterm : ∀ b ∈ (Finset.univ : Finset B), ({e ∈ (Finset.univ : Finset E) | r e = b}).card
-          = d + 1 := by
+        have hterm : ∀ b ∈ (Finset.univ : Finset B), ({e ∈ (Finset.univ : Finset E) | r e = b}).card = d + 1 := by
           intro b _
           have hset_eq : {e ∈ (Finset.univ : Finset E) | r e = b} =
             Finset.univ.filter (fun e : E => r e = b) := by ext e; simp
-          rw [hset_eq, hR]
-        calc Fintype.card E = ∑ b ∈ (Finset.univ : Finset B),
+          rw [hset_eq, h_b]
+        calc
+          _ = ∑ b ∈ (Finset.univ : Finset B),
           ({e ∈ (Finset.univ : Finset E) | r e = b}).card := hfib
           _ = ∑ _ ∈ (Finset.univ : Finset B), (d + 1) := Finset.sum_congr rfl hterm
           _ = Fintype.card B * (d + 1) := by simp [Finset.sum_const, smul_eq_mul]
-      have h : Fintype.card A * (d + 1) = Fintype.card B * (d + 1) := hE_A.symm.trans hE_B
-      exact Nat.mul_right_cancel (Nat.succ_pos d) h
+      apply Nat.mul_right_cancel (Nat.succ_pos d)
+      rw [← hE_A, hE_B]
     have hf_bij : Function.Bijective f :=
       (Fintype.bijective_iff_injective_and_card f).mpr ⟨hf_inj, hcard_eq⟩
     let fEquiv := Equiv.ofBijective f hf_bij
     have hfEq : ∀ a, fEquiv a = f a := fun a => rfl
     -- remainder type
     let E' := {e : E // e ∉ Set.range pick}
-    let l' : E' → A := fun e' => l e'.val
-    let r' : E' → B := fun e' => r e'.val
-    have hL' : ∀ a, (Finset.univ.filter (fun e' : E' => l' e' = a)).card = d := by
+    let l' (e' : E') : A := l e'.val
+    let r' (e' : E') : B := r e'.val
+    have h_a' : ∀ a, (Finset.univ.filter (fun e' : E' => l' e' = a)).card = d := by
       intro a
       have hmem : pick a ∈ Finset.univ.filter (fun e : E => l e = a) :=
         Finset.mem_filter.mpr ⟨Finset.mem_univ _, hpickL a⟩
       have herase : ((Finset.univ.filter (fun e : E => l e = a)).erase (pick a)).card = d := by
-        rw [Finset.card_erase_of_mem hmem, hL a, Nat.add_sub_cancel]
+        rw [Finset.card_erase_of_mem hmem, h_a a, Nat.add_sub_cancel]
+      have hmaps : ∀ e' ∈ Finset.univ.filter (fun e' : E' => l' e' = a),
+          e'.val ∈ (Finset.univ.filter (fun e : E => l e = a)).erase (pick a) := by
+        intro e' he'
+        have hla : l e'.val = a := (Finset.mem_filter.mp he').2
+        have hne : e'.val ≠ pick a := fun hcon => e'.prop ⟨a, hcon.symm⟩
+        rw [Finset.mem_erase]
+        exact ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hla⟩⟩
+      have hinj : ∀ e₁ ∈ Finset.univ.filter (fun e' : E' => l' e' = a),
+          ∀ e₂ ∈ Finset.univ.filter (fun e' : E' => l' e' = a),
+          e₁.val = e₂.val → e₁ = e₂ := by
+        intro e₁ _ e₂ _ h
+        exact Subtype.ext h
+      have hsurj : ∀ e ∈ (Finset.univ.filter (fun e : E => l e = a)).erase (pick a),
+          ∃ e' : E', ∃ _ : e' ∈ Finset.univ.filter (fun e' : E' => l' e' = a),
+            e'.val = e := by
+        intro e he
+        rw [Finset.mem_erase] at he
+        obtain ⟨hne, hmemF⟩ := he
+        have hla : l e = a := (Finset.mem_filter.mp hmemF).2
+        refine ⟨⟨e, ?_⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hla⟩, rfl⟩
+        rintro ⟨a', ha'⟩
+        have haa2 : a' = a := by rw [← hpickL a', ha', hla]
+        subst haa2
+        exact hne ha'.symm
       have hbij := Finset.card_bij (s := Finset.univ.filter (fun e' : E' => l' e' = a))
         (t := (Finset.univ.filter (fun e : E => l e = a)).erase (pick a))
         (i := fun (e' : E') _ => e'.val)
-        (by
-          intro e' he'
-          have hla : l e'.val = a := (Finset.mem_filter.mp he').2
-          have hne : e'.val ≠ pick a := fun hcon => e'.prop ⟨a, hcon.symm⟩
-          rw [Finset.mem_erase]
-          exact ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hla⟩⟩)
-        (by intro e₁ _ e₂ _ h; exact Subtype.ext h)
-        (by
-          intro e he
-          rw [Finset.mem_erase] at he
-          obtain ⟨hne, hmemF⟩ := he
-          have hla : l e = a := (Finset.mem_filter.mp hmemF).2
-          have hnr : e ∉ Set.range pick := by
-            rintro ⟨a', ha'⟩
-            have haa2 : a' = a := by rw [← hpickL a', ha', hla]
-            subst haa2
-            exact hne ha'.symm
-          exact ⟨⟨e, hnr⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hla⟩, rfl⟩)
-      calc (Finset.univ.filter (fun e' : E' => l' e' = a)).card
-        = ((Finset.univ.filter (fun e : E => l e = a)).erase (pick a)).card := hbij
+        hmaps hinj hsurj
+      calc
+        _ = ((Finset.univ.filter (fun e : E => l e = a)).erase (pick a)).card := hbij
         _ = d := herase
-    have hR' : ∀ b, (Finset.univ.filter (fun e' : E' => r' e' = b)).card = d := by
+    have h_b' : ∀ b, (Finset.univ.filter (fun e' : E' => r' e' = b)).card = d := by
       intro b
       let a₀ := fEquiv.symm b
       have hf0 : f a₀ = b := by simp [a₀, ← hfEq, Equiv.apply_symm_apply fEquiv b]
@@ -205,85 +216,107 @@ private lemma multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
         rw [Finset.mem_filter]
         exact ⟨Finset.mem_univ _, (hpickR a₀).trans hf0⟩
       have herase : ((Finset.univ.filter (fun e : E => r e = b)).erase (pick a₀)).card = d := by
-        rw [Finset.card_erase_of_mem hmem, hR b, Nat.add_sub_cancel]
+        rw [Finset.card_erase_of_mem hmem, h_b b, Nat.add_sub_cancel]
+      have hmaps : ∀ e' ∈ Finset.univ.filter (fun e' : E' => r' e' = b),
+          e'.val ∈ (Finset.univ.filter (fun e : E => r e = b)).erase (pick a₀) := by
+        intro e' he'
+        have hrb : r e'.val = b := (Finset.mem_filter.mp he').2
+        have hne : e'.val ≠ pick a₀ := fun hcon => e'.prop ⟨a₀, hcon.symm⟩
+        rw [Finset.mem_erase]
+        exact ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hrb⟩⟩
+      have hinj : ∀ e₁ ∈ Finset.univ.filter (fun e' : E' => r' e' = b),
+          ∀ e₂ ∈ Finset.univ.filter (fun e' : E' => r' e' = b),
+          e₁.val = e₂.val → e₁ = e₂ := by
+        intro e₁ _ e₂ _ h
+        exact Subtype.ext h
+      have hsurj : ∀ e ∈ (Finset.univ.filter (fun e : E => r e = b)).erase (pick a₀),
+          ∃ e' : E', ∃ _ : e' ∈ Finset.univ.filter (fun e' : E' => r' e' = b),
+            e'.val = e := by
+        intro e he
+        rw [Finset.mem_erase] at he
+        obtain ⟨hne, hmemF⟩ := he
+        have hrb : r e = b := (Finset.mem_filter.mp hmemF).2
+        refine ⟨⟨e, ?_⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hrb⟩, rfl⟩
+        rintro ⟨a', ha'⟩
+        have hfa : f a' = b := by rw [← hpickR a', ha', hrb]
+        have haa : a' = a₀ := hf_inj (hfa.trans hf0.symm)
+        subst haa
+        exact hne ha'.symm
       have hbij := Finset.card_bij (s := Finset.univ.filter (fun e' : E' => r' e' = b))
         (t := (Finset.univ.filter (fun e : E => r e = b)).erase (pick a₀))
         (i := fun (e' : E') _ => e'.val)
-        (by
-          intro e' he'
-          have hrb : r e'.val = b := (Finset.mem_filter.mp he').2
-          have hne : e'.val ≠ pick a₀ := fun hcon => e'.prop ⟨a₀, hcon.symm⟩
-          rw [Finset.mem_erase]
-          exact ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hrb⟩⟩)
-        (by intro e₁ _ e₂ _ h; exact Subtype.ext h)
-        (by
-          intro e he
-          rw [Finset.mem_erase] at he
-          obtain ⟨hne, hmemF⟩ := he
-          have hrb : r e = b := (Finset.mem_filter.mp hmemF).2
-          have hnr : e ∉ Set.range pick := by
-            rintro ⟨a', ha'⟩
-            have hfa : f a' = b := by rw [← hpickR a', ha', hrb]
-            have haa : a' = a₀ := hf_inj (hfa.trans hf0.symm)
-            subst haa
-            exact hne ha'.symm
-          exact ⟨⟨e, hnr⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hrb⟩, rfl⟩)
-      calc (Finset.univ.filter (fun e' : E' => r' e' = b)).card
-        = ((Finset.univ.filter (fun e : E => r e = b)).erase (pick a₀)).card := hbij
+        hmaps hinj hsurj
+      calc
+        _ = ((Finset.univ.filter (fun e : E => r e = b)).erase (pick a₀)).card := hbij
         _ = d := herase
-    obtain ⟨C', hC'L, hC'R⟩ := ih A B E' l' r' hL' hR'
+    obtain ⟨C', hC'L, hC'R⟩ := ih h_a' h_b'
     -- assemble colors
     have hdec : ∀ e : E, Decidable (e ∈ Set.range pick) := fun e => Classical.dec _
-    let C : E → Fin (d + 1) := fun e =>
+    let C (e : E) : Fin (d + 1) :=
       if h : e ∈ Set.range pick then 0 else (C' ⟨e, h⟩).succ
     refine ⟨C, ?_, ?_⟩
-    · intro e₁ e₂ hle hce
+    ·
+      intro e₁ e₂ hle hce
       simp only [C] at hce
-      by_cases h1 : e₁ ∈ Set.range pick <;> by_cases h2 : e₂ ∈ Set.range pick
-      · obtain ⟨a₁, ha₁⟩ := h1
-        obtain ⟨a₂, ha₂⟩ := h2
-        have hll : l (pick a₁) = l (pick a₂) := by rw [ha₁, ha₂, hle]
-        rw [hpickL a₁, hpickL a₂] at hll
-        rw [hll] at ha₁
-        exact ha₁.symm.trans ha₂
-      · rw [dite_eq_left h1, dite_eq_right h2] at hce
-        exact (Fin.succ_ne_zero _ hce.symm).elim
-      · rw [dite_eq_right h1, dite_eq_left h2] at hce
-        exact (Fin.succ_ne_zero _ hce).elim
-      · rw [dite_eq_right h1, dite_eq_right h2] at hce
-        have hcs : C' ⟨e₁, h1⟩ = C' ⟨e₂, h2⟩ := Fin.succ_inj.mp hce
-        have hl' : l' ⟨e₁, h1⟩ = l' ⟨e₂, h2⟩ := hle
-        have hsub := hC'L _ _ hl' hcs
-        exact congrArg Subtype.val hsub
-    · intro e₁ e₂ hre hce
+      if h1 : e₁ ∈ Set.range pick then
+        if h2 : e₂ ∈ Set.range pick then
+          obtain ⟨a₁, ha₁⟩ := h1
+          obtain ⟨a₂, ha₂⟩ := h2
+          have hll : l (pick a₁) = l (pick a₂) := by rw [ha₁, ha₂, hle]
+          rw [hpickL a₁, hpickL a₂] at hll
+          rw [hll] at ha₁
+          exact ha₁.symm.trans ha₂
+        else
+          rw [dite_eq_left h1, dite_eq_right h2] at hce
+          exact (Fin.succ_ne_zero _ hce.symm).elim
+      else
+        if h2 : e₂ ∈ Set.range pick then
+          rw [dite_eq_right h1, dite_eq_left h2] at hce
+          exact (Fin.succ_ne_zero _ hce).elim
+        else
+          rw [dite_eq_right h1, dite_eq_right h2] at hce
+          exact congrArg Subtype.val (hC'L _ _ hle (Fin.succ_inj.mp hce))
+    ·
+      intro e₁ e₂ hre hce
       simp only [C] at hce
-      by_cases h1 : e₁ ∈ Set.range pick <;> by_cases h2 : e₂ ∈ Set.range pick
-      · obtain ⟨a₁, ha₁⟩ := h1
-        obtain ⟨a₂, ha₂⟩ := h2
-        have hrr : r (pick a₁) = r (pick a₂) := by rw [ha₁, ha₂, hre]
-        rw [hpickR a₁, hpickR a₂] at hrr
-        have haa : a₁ = a₂ := hf_inj hrr
-        rw [haa] at ha₁
-        exact ha₁.symm.trans ha₂
-      · rw [dite_eq_left h1, dite_eq_right h2] at hce
-        exact (Fin.succ_ne_zero _ hce.symm).elim
-      · rw [dite_eq_right h1, dite_eq_left h2] at hce
-        exact (Fin.succ_ne_zero _ hce).elim
-      · rw [dite_eq_right h1, dite_eq_right h2] at hce
-        have hcs : C' ⟨e₁, h1⟩ = C' ⟨e₂, h2⟩ := Fin.succ_inj.mp hce
-        have hr' : r' ⟨e₁, h1⟩ = r' ⟨e₂, h2⟩ := hre
-        have hsub := hC'R _ _ hr' hcs
-        exact congrArg Subtype.val hsub
+      if h1 : e₁ ∈ Set.range pick then
+        if h2 : e₂ ∈ Set.range pick then
+          obtain ⟨a₁, ha₁⟩ := h1
+          obtain ⟨a₂, ha₂⟩ := h2
+          have hrr : r (pick a₁) = r (pick a₂) := by rw [ha₁, ha₂, hre]
+          rw [hpickR a₁, hpickR a₂] at hrr
+          have haa : a₁ = a₂ := hf_inj hrr
+          rw [haa] at ha₁
+          exact ha₁.symm.trans ha₂
+        else
+          rw [dite_eq_left h1, dite_eq_right h2] at hce
+          exact (Fin.succ_ne_zero _ hce.symm).elim
+      else
+        if h2 : e₂ ∈ Set.range pick then
+          rw [dite_eq_right h1, dite_eq_left h2] at hce
+          exact (Fin.succ_ne_zero _ hce).elim
+        else
+          rw [dite_eq_right h1, dite_eq_right h2] at hce
+          exact congrArg Subtype.val (hC'R _ _ hre (Fin.succ_inj.mp hce))
 
-end MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
-
-namespace MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
+/--
+[multigraph_regular_color](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeColoring.lean)
+-/
+public abbrev MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted.multigraph_regular_color.{u} (d : ℕ) (A B E : Type u)
+  [Finite A] [DecidableEq A] [Finite B] [DecidableEq B]
+  [Fintype E]
+  (l : E → A) (r : E → B)
+  (hL : ∀ a, (Finset.univ.filter (fun e => l e = a)).card = d)
+  (hR : ∀ b, (Finset.univ.filter (fun e => r e = b)).card = d) :
+  ∃ C : E → Fin d,
+    (∀ e₁ e₂, l e₁ = l e₂ → C e₁ = C e₂ → e₁ = e₂) ∧
+    (∀ e₁ e₂, r e₁ = r e₂ → C e₁ = C e₂ → e₁ = e₂) :=
+  main (A := A) (B := B) (E := E) (d := d) (l := l) (r := r) hL hR
 
 /--
 [multigraph_bounded_color](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeColoring.lean)
 -/
-@[path]
-private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
+public abbrev MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted.multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
   [Finite A] [DecidableEq A] [Finite B] [DecidableEq B]
   [Fintype E]
   (l : E → A) (r : E → B)
@@ -297,8 +330,8 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
   have := Fintype.ofFinite B
   let lEmb : E → A ⊕ B := Sum.inl ∘ l
   let rEmb : E → B ⊕ A := Sum.inl ∘ r
-  let degL : A ⊕ B → ℕ := fun x => (Finset.univ.filter (fun e : E => lEmb e = x)).card
-  let degR : B ⊕ A → ℕ := fun y => (Finset.univ.filter (fun e : E => rEmb e = y)).card
+  let degL (x : A ⊕ B) : ℕ := (Finset.univ.filter (fun e : E => lEmb e = x)).card
+  let degR (y : B ⊕ A) : ℕ := (Finset.univ.filter (fun e : E => rEmb e = y)).card
   have hdegL_le : ∀ x, degL x ≤ d := by
     intro x
     cases x with
@@ -351,8 +384,8 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
       have hset_eq : {e ∈ (Finset.univ : Finset E) | lEmb e = x} =
         Finset.univ.filter (fun e : E => lEmb e = x) := by ext e; simp
       exact congrArg Finset.card hset_eq
-    calc ∑ x : A ⊕ B, degL x
-      = ∑ x ∈ (Finset.univ : Finset (A ⊕ B)),
+    calc
+      _ = ∑ x ∈ (Finset.univ : Finset (A ⊕ B)),
         ({e ∈ (Finset.univ : Finset E) | lEmb e = x}).card := by
           apply Finset.sum_congr rfl
           intro x hx
@@ -372,8 +405,8 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
       have hset_eq : {e ∈ (Finset.univ : Finset E) | rEmb e = y} =
         Finset.univ.filter (fun e : E => rEmb e = y) := by ext e; simp
       exact congrArg Finset.card hset_eq
-    calc ∑ y : B ⊕ A, degR y
-      = ∑ y ∈ (Finset.univ : Finset (B ⊕ A)),
+    calc
+      _ = ∑ y ∈ (Finset.univ : Finset (B ⊕ A)),
         ({e ∈ (Finset.univ : Finset E) | rEmb e = y}).card := by
           apply Finset.sum_congr rfl
           intro y hy
@@ -419,10 +452,9 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
     intro x
     have hconv : (Finset.univ.filter (fun e' : E2 => l2 e' = x)).card =
       Fintype.card {e' : E2 // l2 e' = x} := by
-      have h := Fintype.card_ofFinset
+      exact (Fintype.card_ofFinset
         (s := Finset.univ.filter (fun e' : E2 => l2 e' = x))
-        (p := {e' | l2 e' = x}) (by intro e'; simp)
-      exact h.symm
+        (p := {e' | l2 e' = x}) (by intro e'; simp)).symm
     rw [hconv]
     have hequiv : {e' : E2 // l2 e' = x} ≃ {e : E // lEmb e = x} ⊕ {s : Lstub // s.1 = x} :=
       Equiv.subtypeSum
@@ -436,8 +468,8 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
     have hright : Fintype.card {s : Lstub // s.1 = x} = d - degL x := by
       have he2 : {s : Lstub // s.1 = x} ≃ Fin (d - degL x) := Equiv.sigmaSubtype x
       rw [Fintype.card_congr he2, Fintype.card_fin]
-    calc Fintype.card {e' : E2 // l2 e' = x}
-      = Fintype.card ({e : E // lEmb e = x} ⊕ {s : Lstub // s.1 = x}) :=
+    calc
+      _ = Fintype.card ({e : E // lEmb e = x} ⊕ {s : Lstub // s.1 = x}) :=
         Fintype.card_congr hequiv
       _ = Fintype.card {e : E // lEmb e = x} + Fintype.card {s : Lstub // s.1 = x} :=
         Fintype.card_sum
@@ -447,10 +479,9 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
     intro y
     have hconv : (Finset.univ.filter (fun e' : E2 => r2 e' = y)).card =
       Fintype.card {e' : E2 // r2 e' = y} := by
-      have h := Fintype.card_ofFinset
+      exact (Fintype.card_ofFinset
         (s := Finset.univ.filter (fun e' : E2 => r2 e' = y))
-        (p := {e' | r2 e' = y}) (by intro e'; simp)
-      exact h.symm
+        (p := {e' | r2 e' = y}) (by intro e'; simp)).symm
     rw [hconv]
     have hequiv : {e' : E2 // r2 e' = y} ≃ {e : E // rEmb e = y} ⊕ {s : Lstub // (equiv s).1 = y} :=
       Equiv.subtypeSum
@@ -466,8 +497,8 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
         equiv.subtypeEquiv (fun s => Iff.rfl)
       have he3 : {t : Rstub // t.1 = y} ≃ Fin (d - degR y) := Equiv.sigmaSubtype y
       rw [Fintype.card_congr he2, Fintype.card_congr he3, Fintype.card_fin]
-    calc Fintype.card {e' : E2 // r2 e' = y}
-      = Fintype.card ({e : E // rEmb e = y} ⊕ {s : Lstub // (equiv s).1 = y}) :=
+    calc
+      _ = Fintype.card ({e : E // rEmb e = y} ⊕ {s : Lstub // (equiv s).1 = y}) :=
         Fintype.card_congr hequiv
       _ = Fintype.card {e : E // rEmb e = y} + Fintype.card {s : Lstub // (equiv s).1 = y} :=
         Fintype.card_sum
@@ -475,29 +506,23 @@ private lemma multigraph_bounded_color.{u} (d : ℕ) (A B E : Type u)
       _ = d := Nat.add_sub_cancel' (hdegR_le y)
   obtain ⟨C2, hC2L, hC2R⟩ := multigraph_regular_color d (A ⊕ B) (B ⊕ A) E2 l2 r2 hregL hregR
   refine ⟨fun e => C2 (Sum.inl e), ?_, ?_⟩
-  · intro e₁ e₂ hle hce
-    have hll : l2 (Sum.inl e₁ : E2) = l2 (Sum.inl e₂ : E2) := by
-      change lEmb e₁ = lEmb e₂
-      simp [lEmb, hle]
-    have hsub := hC2L _ _ hll hce
-    exact Sum.inl_injective hsub
-  · intro e₁ e₂ hre hce
-    have hrr : r2 (Sum.inl e₁ : E2) = r2 (Sum.inl e₂ : E2) := by
-      change rEmb e₁ = rEmb e₂
-      simp [rEmb, hre]
-    have hsub := hC2R _ _ hrr hce
-    exact Sum.inl_injective hsub
+  ·
+    intro e₁ e₂ hle hce
+    refine Sum.inl_injective (hC2L _ _ ?_ hce)
+    change lEmb e₁ = lEmb e₂
+    simp [lEmb, hle]
+  ·
+    intro e₁ e₂ hre hce
+    refine Sum.inl_injective (hC2R _ _ ?_ hce)
+    change rEmb e₁ = rEmb e₂
+    simp [rEmb, hre]
 
-end MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
 
-namespace MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
 
 /--
 [konig_line_coloring](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeColoring.lean)
 -/
-@[path]
-lemma konig_line_coloring
-  :
+public abbrev MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted.konig_line_coloring :
 -- imply
   ∀ {V : Type*} (G : _root_.SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
     G.IsBipartite → ∃ C : G.EdgeLabeling (Fin G.maxDegree), IsProperEdgeColoring C := by
@@ -517,8 +542,7 @@ lemma konig_line_coloring
   choose l r hls hrt hsym using hor
   have hadj_lr : ∀ e : ↥G.edgeSet, G.Adj (l e) (r e) := by
     intro e
-    have hmem : Sym2.mk (l e) (r e) ∈ G.edgeSet := hsym e ▸ e.prop
-    exact G.mem_edgeSet.mp hmem
+    exact G.mem_edgeSet.mp (hsym e ▸ e.prop)
   have hor_inj_pair : ∀ e₁ e₂ : ↥G.edgeSet, l e₁ = l e₂ → r e₁ = r e₂ → e₁ = e₂ := by
     intro e₁ e₂ hl hr
     apply Subtype.ext
@@ -526,173 +550,131 @@ lemma konig_line_coloring
     rw [← hsym e₁, ← hsym e₂, hl, hr]
   have hLb : ∀ a : V, (Finset.univ.filter (fun e : ↥G.edgeSet => l e = a)).card ≤ G.maxDegree := by
     intro a
-    by_cases ha : a ∈ s
-    · have hle : (Finset.univ.filter (fun e : ↥G.edgeSet => l e = a)).card ≤
-      (G.neighborFinset a).card := by
-      apply Finset.card_le_card_of_injOn (fun e => r e)
-      · intro e he
-        have heF : e ∈ Finset.univ.filter (fun e : ↥G.edgeSet => l e = a) := he
-        have hla : l e = a := (Finset.mem_filter.mp heF).2
-        have hadj : G.Adj a (r e) := hla ▸ hadj_lr e
-        exact Finset.mem_coe.mpr ((SimpleGraph.mem_neighborFinset G a _).mpr hadj)
-      · intro e₁ he₁ e₂ he₂ hrr
-        have heF₁ : e₁ ∈ Finset.univ.filter (fun e : ↥G.edgeSet => l e = a) := he₁
-        have heF₂ : e₂ ∈ Finset.univ.filter (fun e : ↥G.edgeSet => l e = a) := he₂
-        have hl₁ : l e₁ = a := (Finset.mem_filter.mp heF₁).2
-        have hl₂ : l e₂ = a := (Finset.mem_filter.mp heF₂).2
-        have hl : l e₁ = l e₂ := hl₁.trans hl₂.symm
-        exact hor_inj_pair e₁ e₂ hl hrr
-      calc (Finset.univ.filter (fun e : ↥G.edgeSet => l e = a)).card
-        ≤ (G.neighborFinset a).card := hle
+    obtain ha | ha := Classical.em (a ∈ s)
+    ·
+      have hle : (Finset.univ.filter (fun e : ↥G.edgeSet => l e = a)).card ≤
+          (G.neighborFinset a).card := by
+        apply Finset.card_le_card_of_injOn (fun e => r e)
+        ·
+          intro e he
+          exact Finset.mem_coe.mpr ((SimpleGraph.mem_neighborFinset G a _).mpr
+            ((Finset.mem_filter.mp he).2 ▸ hadj_lr e))
+        ·
+          intro e₁ he₁ e₂ he₂ hrr
+          exact hor_inj_pair e₁ e₂
+            ((Finset.mem_filter.mp he₁).2.trans (Finset.mem_filter.mp he₂).2.symm) hrr
+      calc
+        _ ≤ (G.neighborFinset a).card := hle
         _ = G.degree a := SimpleGraph.card_neighborFinset_eq_degree G a
         _ ≤ G.maxDegree := SimpleGraph.degree_le_maxDegree G a
-    · have hempty : Finset.univ.filter (fun e : ↥G.edgeSet => l e = a) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
-      intro e _ hcon
-      exact ha (hcon ▸ hls e)
+    ·
+      have hempty : Finset.univ.filter (fun e : ↥G.edgeSet => l e = a) = ∅ := by
+        rw [Finset.filter_eq_empty_iff]
+        intro e _ hcon
+        exact ha (hcon ▸ hls e)
       rw [hempty]
       simp
   have hRb : ∀ b : V, (Finset.univ.filter (fun e : ↥G.edgeSet => r e = b)).card ≤ G.maxDegree := by
     intro b
-    by_cases hb : b ∈ t
-    · have hle : (Finset.univ.filter (fun e : ↥G.edgeSet => r e = b)).card ≤
-      (G.neighborFinset b).card := by
-      apply Finset.card_le_card_of_injOn (fun e => l e)
-      · intro e he
-        have heF : e ∈ Finset.univ.filter (fun e : ↥G.edgeSet => r e = b) := he
-        have hrb : r e = b := (Finset.mem_filter.mp heF).2
-        have hadj : G.Adj (l e) b := hrb ▸ hadj_lr e
-        have hadj2 : G.Adj b (l e) := G.adj_symm hadj
-        exact Finset.mem_coe.mpr ((SimpleGraph.mem_neighborFinset G b _).mpr hadj2)
-      · intro e₁ he₁ e₂ he₂ hll
-        have heF₁ : e₁ ∈ Finset.univ.filter (fun e : ↥G.edgeSet => r e = b) := he₁
-        have heF₂ : e₂ ∈ Finset.univ.filter (fun e : ↥G.edgeSet => r e = b) := he₂
-        have hr₁ : r e₁ = b := (Finset.mem_filter.mp heF₁).2
-        have hr₂ : r e₂ = b := (Finset.mem_filter.mp heF₂).2
-        have hr : r e₁ = r e₂ := hr₁.trans hr₂.symm
-        exact hor_inj_pair e₁ e₂ hll hr
-      calc (Finset.univ.filter (fun e : ↥G.edgeSet => r e = b)).card
-        ≤ (G.neighborFinset b).card := hle
+    obtain hb' | hb' := Classical.em (b ∈ t)
+    ·
+      have hle : (Finset.univ.filter (fun e : ↥G.edgeSet => r e = b)).card ≤
+          (G.neighborFinset b).card := by
+        apply Finset.card_le_card_of_injOn (fun e => l e)
+        ·
+          intro e he
+          exact Finset.mem_coe.mpr ((SimpleGraph.mem_neighborFinset G b _).mpr
+            (G.adj_symm ((Finset.mem_filter.mp he).2 ▸ hadj_lr e)))
+        ·
+          intro e₁ he₁ e₂ he₂ hll
+          exact hor_inj_pair e₁ e₂ hll
+            ((Finset.mem_filter.mp he₁).2.trans (Finset.mem_filter.mp he₂).2.symm)
+      calc
+        _ ≤ (G.neighborFinset b).card := hle
         _ = G.degree b := SimpleGraph.card_neighborFinset_eq_degree G b
         _ ≤ G.maxDegree := SimpleGraph.degree_le_maxDegree G b
-    · have hempty : Finset.univ.filter (fun e : ↥G.edgeSet => r e = b) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
-      intro e _ hcon
-      exact hb (hcon ▸ hrt e)
+    ·
+      have hempty : Finset.univ.filter (fun e : ↥G.edgeSet => r e = b) = ∅ := by
+        rw [Finset.filter_eq_empty_iff]
+        intro e _ hcon
+        exact hb' (hcon ▸ hrt e)
       rw [hempty]
       simp
   obtain ⟨C, hCL, hCR⟩ := multigraph_bounded_color G.maxDegree V V ↥G.edgeSet l r hLb hRb
   refine ⟨fun e => C ⟨e.val, e.prop⟩, ?_⟩
+  have hcases : ∀ (e : ↥G.edgeSet) (v w : V),
+      Sym2.mk (l e) (r e) = Sym2.mk v w →
+      (l e = v ∧ r e = w) ∨ (l e = w ∧ r e = v) := by
+    intro e v w h
+    have hpair := (Sym2.mk_eq_mk_iff (p := (l e, r e)) (q := (v, w))).mp (by simpa using h)
+    obtain hp | hp := hpair
+    ·
+      refine Or.inl ⟨?_, ?_⟩
+      · simpa using congrArg Prod.fst hp
+      · simpa using congrArg Prod.snd hp
+    ·
+      refine Or.inr ⟨?_, ?_⟩
+      · simpa using congrArg Prod.fst hp
+      · simpa using congrArg Prod.snd hp
   intro v w₁ w₂ h₁ h₂ hne hcon
   let e1 : ↥G.edgeSet := ⟨Sym2.mk v w₁, G.mem_edgeSet.mpr h₁⟩
   let e2 : ↥G.edgeSet := ⟨Sym2.mk v w₂, G.mem_edgeSet.mpr h₂⟩
   have hCe : C e1 = C e2 := hcon
-  have hmem1 : Sym2.mk (l e1) (r e1) = Sym2.mk v w₁ := by
-    have h := hsym e1
-    change Sym2.mk (l e1) (r e1) = Sym2.mk v w₁
-    exact h.trans rfl
-  have hmem2 : Sym2.mk (l e2) (r e2) = Sym2.mk v w₂ := by
-    have h := hsym e2
-    change Sym2.mk (l e2) (r e2) = Sym2.mk v w₂
-    exact h.trans rfl
+  have hmem1 : Sym2.mk (l e1) (r e1) = Sym2.mk v w₁ := hsym e1
+  have hmem2 : Sym2.mk (l e2) (r e2) = Sym2.mk v w₂ := hsym e2
   have hvst : v ∈ s ∨ v ∈ t := by
     obtain ⟨hvs, _⟩ | ⟨hvt, _⟩ := hst.mem_of_adj h₁
     · exact Or.inl hvs
     · exact Or.inr hvt
+  apply hne
   obtain hvs | hvt := hvst
-  · have hl1 : l e1 = v := by
-    have hiff := Sym2.mk_eq_mk_iff (p := (l e1, r e1)) (q := (v, w₁))
-    simp only at hiff
-    have heq : (Sym2.mk (l e1) (r e1) : Sym2 V) = Sym2.mk v w₁ := hmem1
-    -- rewrite via Prod.mk eta to apply iff
-    have heq2 : (s((l e1, r e1).1, (l e1, r e1).2) : Sym2 V) = s((v, w₁).1, (v, w₁).2) := heq
-    obtain h | h := hiff.mp heq2
-    · have := congrArg Prod.fst h
-      simpa using this
-    · have hr_eq : r e1 = v := by
-      have := congrArg Prod.snd h
-      simpa using this
-      exfalso
-      have hvt : v ∈ t := hr_eq ▸ hrt e1
-      exact (Disjoint.ne_of_mem hst.disjoint hvs hvt) rfl
-    have hl2 : l e2 = v := by
-      have hiff := Sym2.mk_eq_mk_iff (p := (l e2, r e2)) (q := (v, w₂))
-      simp only at hiff
-      have heq : (Sym2.mk (l e2) (r e2) : Sym2 V) = Sym2.mk v w₂ := hmem2
-      have heq2 : (s((l e2, r e2).1, (l e2, r e2).2) : Sym2 V) = s((v, w₂).1, (v, w₂).2) := heq
-      obtain h | h := hiff.mp heq2
-      · have := congrArg Prod.fst h
-        simpa using this
-      · have hr_eq : r e2 = v := by
-        have := congrArg Prod.snd h
-        simpa using this
+  ·
+    have hl1 : l e1 = v := by
+      obtain ⟨hl, _⟩ | ⟨_, hr⟩ := hcases e1 v w₁ hmem1
+      · exact hl
+      ·
         exfalso
-        have hvt : v ∈ t := hr_eq ▸ hrt e2
-        exact (Disjoint.ne_of_mem hst.disjoint hvs hvt) rfl
+        exact (Disjoint.ne_of_mem hst.disjoint hvs (hr ▸ hrt e1)) rfl
+    have hl2 : l e2 = v := by
+      obtain ⟨hl, _⟩ | ⟨_, hr⟩ := hcases e2 v w₂ hmem2
+      · exact hl
+      ·
+        exfalso
+        exact (Disjoint.ne_of_mem hst.disjoint hvs (hr ▸ hrt e2)) rfl
     have heq : e1 = e2 := hCL e1 e2 (hl1.trans hl2.symm) hCe
     have hS : (Sym2.mk v w₁ : Sym2 V) = Sym2.mk v w₂ := congrArg Subtype.val heq
-    have hiff := Sym2.mk_eq_mk_iff (p := (v, w₁)) (q := (v, w₂))
-    simp only at hiff
-    have heq2 : (s((v, w₁).1, (v, w₁).2) : Sym2 V) = s((v, w₂).1, (v, w₂).2) := hS
-    obtain h | h := hiff.mp heq2
-    · have hw : w₁ = w₂ := by
-      have := congrArg Prod.snd h
-      simpa using this
-      exact hne hw
-    · have hvw2 : v = w₂ := by
-      have := congrArg Prod.fst h
-      simpa using this
-      have hvw1 : w₁ = v := by
-        have := congrArg Prod.snd h
-        simpa using this
-      have hloop : G.Adj v v := hvw2 ▸ h₂
-      exact (G.loopless.irrefl v) hloop
-  · have hr1 : r e1 = v := by
-    have hiff := Sym2.mk_eq_mk_iff (p := (l e1, r e1)) (q := (v, w₁))
-    simp only at hiff
-    have heq : (Sym2.mk (l e1) (r e1) : Sym2 V) = Sym2.mk v w₁ := hmem1
-    have heq2 : (s((l e1, r e1).1, (l e1, r e1).2) : Sym2 V) = s((v, w₁).1, (v, w₁).2) := heq
-    obtain h | h := hiff.mp heq2
-    · have hl_eq : l e1 = v := by
-      have := congrArg Prod.fst h
-      simpa using this
+    have hpair := (Sym2.mk_eq_mk_iff (p := (v, w₁)) (q := (v, w₂))).mp (by simpa using hS)
+    obtain hp | hp := hpair
+    · exact congrArg Prod.snd hp
+    ·
       exfalso
-      have hvs2 : v ∈ s := hl_eq ▸ hls e1
-      exact (Disjoint.ne_of_mem hst.disjoint hvs2 hvt) rfl
-    · have := congrArg Prod.snd h
-      simpa using this
-    have hr2 : r e2 = v := by
-      have hiff := Sym2.mk_eq_mk_iff (p := (l e2, r e2)) (q := (v, w₂))
-      simp only at hiff
-      have heq : (Sym2.mk (l e2) (r e2) : Sym2 V) = Sym2.mk v w₂ := hmem2
-      have heq2 : (s((l e2, r e2).1, (l e2, r e2).2) : Sym2 V) = s((v, w₂).1, (v, w₂).2) := heq
-      obtain h | h := hiff.mp heq2
-      · have hl_eq : l e2 = v := by
-        have := congrArg Prod.fst h
-        simpa using this
+      have hvw2 : v = w₂ := by simpa using congrArg Prod.fst hp
+      subst w₂
+      exact G.loopless.irrefl v h₂
+  ·
+    have hr1 : r e1 = v := by
+      obtain ⟨hl, _⟩ | ⟨_, hr⟩ := hcases e1 v w₁ hmem1
+      ·
         exfalso
-        have hvs3 : v ∈ s := hl_eq ▸ hls e2
-        exact (Disjoint.ne_of_mem hst.disjoint hvs3 hvt) rfl
-      · have := congrArg Prod.snd h
-        simpa using this
+        exact (Disjoint.ne_of_mem hst.disjoint (hl ▸ hls e1) hvt) rfl
+      · exact hr
+    have hr2 : r e2 = v := by
+      obtain ⟨hl, _⟩ | ⟨_, hr⟩ := hcases e2 v w₂ hmem2
+      ·
+        exfalso
+        exact (Disjoint.ne_of_mem hst.disjoint (hl ▸ hls e2) hvt) rfl
+      · exact hr
     have heq : e1 = e2 := hCR e1 e2 (hr1.trans hr2.symm) hCe
     have hS : (Sym2.mk v w₁ : Sym2 V) = Sym2.mk v w₂ := congrArg Subtype.val heq
-    have hiff := Sym2.mk_eq_mk_iff (p := (v, w₁)) (q := (v, w₂))
-    simp only at hiff
-    have heq2 : (s((v, w₁).1, (v, w₁).2) : Sym2 V) = s((v, w₂).1, (v, w₂).2) := hS
-    obtain h | h := hiff.mp heq2
-    · have hw : w₁ = w₂ := by
-      have := congrArg Prod.snd h
-      simpa using this
-      exact hne hw
-    · have hvw2 : v = w₂ := by
-      have := congrArg Prod.fst h
-      simpa using this
-      have hloop : G.Adj v v := hvw2 ▸ h₂
-      exact (G.loopless.irrefl v) hloop
-
-end MathlibExt.Combinatorics.SimpleGraph.EdgeColoringWanted
+    have hpair := (Sym2.mk_eq_mk_iff (p := (v, w₁)) (q := (v, w₂))).mp (by simpa using hS)
+    obtain hp | hp := hpair
+    · exact congrArg Prod.snd hp
+    ·
+      exfalso
+      have hvw2 : v = w₂ := by simpa using congrArg Prod.fst hp
+      subst w₂
+      exact G.loopless.irrefl v h₂
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-22

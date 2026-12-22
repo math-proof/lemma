@@ -1,18 +1,33 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.QuadraticForms.Part2
-open LinearMap (BilinMap BilinForm) QuadraticFormEquiv QuadraticMap QuadraticFormDef93 QuadraticFormDef94
-open QuadraticMap
-open Module
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.QuadraticForms.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+open LinearMap (BilinMap BilinForm)
+open QuadraticFormEquiv QuadraticMap Module
 
-
-namespace QuadraticFormEquiv
 
 /--
 [associated_bilinForm_isSymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
 @[path]
-lemma associated_bilinForm_isSymm
+private lemma main
+  [Field k]
+  [NeZero (2 : k)]
+  [AddCommGroup V]
+  [Module k V]
+-- given
+  (Q : QuadraticForm k V) :
+-- imply
+  (QuadraticMap.associated (R := k) Q).IsSymm :=
+-- proof
+  QuadraticForm.associated_isSymm k Q
+
+/--
+[associated_bilinForm_isSymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
+-/
+public abbrev QuadraticFormEquiv.associated_bilinForm_isSymm
+-- given
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -21,17 +36,14 @@ lemma associated_bilinForm_isSymm
 -- imply
   (QuadraticMap.associated (R := k) Q).IsSymm :=
 -- proof
-  QuadraticForm.associated_isSymm k Q
+  main Q
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [quadForm_eq_associated_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma quadForm_eq_associated_self
+public abbrev QuadraticFormEquiv.quadForm_eq_associated_self
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -43,15 +55,12 @@ lemma quadForm_eq_associated_self
 -- proof
   (QuadraticMap.associated_eq_self_apply k Q x).symm
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [associated_eq_half_polar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma associated_eq_half_polar
+public abbrev QuadraticFormEquiv.associated_eq_half_polar
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -64,15 +73,12 @@ lemma associated_eq_half_polar
   rw [QuadraticMap.associated_apply]
   simp only [Module.End.smul_def, QuadraticMap.half_moduleEnd_apply_eq_half_smul, smul_eq_mul]
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [associated_toQuadraticMap_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma associated_toQuadraticMap_eq
+public abbrev QuadraticFormEquiv.associated_toQuadraticMap_eq
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -83,15 +89,12 @@ lemma associated_toQuadraticMap_eq
 -- proof
   QuadraticMap.toQuadraticMap_associated k Q
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [associated_of_symm_bilinForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma associated_of_symm_bilinForm
+public abbrev QuadraticFormEquiv.associated_of_symm_bilinForm
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -104,15 +107,12 @@ lemma associated_of_symm_bilinForm
 -- proof
   QuadraticMap.associated_left_inverse k hB.eq
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [quadForm_add_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma quadForm_add_expansion
+public abbrev QuadraticFormEquiv.quadForm_add_expansion
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -120,23 +120,21 @@ lemma quadForm_add_expansion
   {Q : QuadraticForm k V}
   {x y : V} :
 -- imply
-  Q (x + y) = Q x + Q y + 2 * (QuadraticMap.associated (R := k) Q x y) := by
+  Q (x + y) = Q x + Q y + 2 * QuadraticMap.associated (R := k) Q x y := by
 -- proof
   rw [QuadraticMap.associated_apply]
   simp only [Module.End.smul_def, QuadraticMap.half_moduleEnd_apply_eq_half_smul, smul_eq_mul]
-  rw [show (2 : k) * (⅟(2 : k) * (Q (x + y) - Q x - Q y)) = Q (x + y) - Q x - Q y from by
-    rw [← mul_assoc, mul_invOf_self', one_mul]]
+  have h2 : (2 : k) * (⅟(2 : k) * (Q (x + y) - Q x - Q y)) = Q (x + y) - Q x - Q y := by
+    rw [← mul_assoc, mul_invOf_self', one_mul]
+  rw [h2]
   ring
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [matrix_to_bilinForm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma matrix_to_bilinForm_apply
+public abbrev QuadraticFormEquiv.matrix_to_bilinForm_apply
   [Field k]
   [Fintype n]
   [DecidableEq n]
@@ -145,45 +143,34 @@ lemma matrix_to_bilinForm_apply
 -- imply
   matrixBilinEquiv A x y = dotProduct x (A.mulVec y) :=
 -- proof
-  Matrix.toLinearMap₂'_apply' A x y
+  A.toLinearMap₂'_apply' x y
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
-variable [Field k]
-variable [Fintype n] [DecidableEq n]
 /--
 [toMatrix_toLinearMap₂](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma toMatrix_toLinearMap₂ (A : Matrix n n k) :
+public abbrev QuadraticFormEquiv.toMatrix_toLinearMap₂ {k : Type*} [Field k] {n : Type*} [Fintype n] [DecidableEq n]
+  (A : Matrix n n k) :
   bilinFormToMatrix (matrixBilinEquiv A) = A :=
   bilinFormToMatrix.apply_symm_apply A
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
-variable [Field k]
-variable [Fintype n] [DecidableEq n]
 /--
 [toLinearMap₂_toMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma toLinearMap₂_toMatrix (B : BilinMap k (n → k) k) :
+public abbrev QuadraticFormEquiv.toLinearMap₂_toMatrix {k : Type*} [Field k] {n : Type*} [Fintype n] [DecidableEq n]
+  (B : BilinMap k (n → k) k) :
   matrixBilinEquiv (bilinFormToMatrix B) = B :=
   matrixBilinEquiv.apply_symm_apply B
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [quadraticFormToMatrix_isSymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma quadraticFormToMatrix_isSymm
+public abbrev QuadraticFormEquiv.quadraticFormToMatrix_isSymm
   [Field k]
   [NeZero (2 : k)]
   [Fintype n]
@@ -192,17 +179,14 @@ lemma quadraticFormToMatrix_isSymm
 -- imply
   Q.toMatrix'.IsSymm :=
 -- proof
-  QuadraticMap.isSymm_toMatrix' Q
+  Q.isSymm_toMatrix'
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [bilinForm_symm_to_matrix_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma bilinForm_symm_to_matrix_symm
+public abbrev QuadraticFormEquiv.bilinForm_symm_to_matrix_symm
   [Field k]
   [Fintype n]
   [DecidableEq n]
@@ -216,15 +200,12 @@ lemma bilinForm_symm_to_matrix_symm
   simp only [Matrix.transpose_apply, LinearMap.toMatrix₂'_apply]
   exact (hB.eq (Pi.single i 1) (Pi.single j 1)).symm
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [matrix_symm_to_bilinForm_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma matrix_symm_to_bilinForm_symm
+public abbrev QuadraticFormEquiv.matrix_symm_to_bilinForm_symm
   [Field k]
   [Fintype n]
   [DecidableEq n]
@@ -245,18 +226,13 @@ lemma matrix_symm_to_bilinForm_symm
     simp only [Matrix.transpose_apply] at h
     exact h.symm
   rw [hij]; ring
-section EquivalentQuadraticForms
-open QuadraticMap
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_def
+public abbrev QuadraticFormEquiv.equivalent_def
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -266,15 +242,12 @@ lemma equivalent_def
 -- proof
   Iff.rfl
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_iff_exists_linearEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_iff_exists_linearEquiv
+public abbrev QuadraticFormEquiv.equivalent_iff_exists_linearEquiv
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -283,20 +256,19 @@ lemma equivalent_iff_exists_linearEquiv
   f.Equivalent g ↔ ∃ T : V ≃ₗ[k] V, ∀ v, g (T v) = f v := by
 -- proof
   constructor
-  · rintro ⟨e⟩
+  ·
+    rintro ⟨e⟩
     exact ⟨e.toLinearEquiv, e.map_app⟩
-  · rintro ⟨T, hT⟩
+  ·
+    rintro ⟨T, hT⟩
     exact ⟨⟨T, hT⟩⟩
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [isometryEquiv_map_app](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma isometryEquiv_map_app
+public abbrev QuadraticFormEquiv.isometryEquiv_map_app
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -308,15 +280,12 @@ lemma isometryEquiv_map_app
 -- proof
   e.map_app v
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_refl
+public abbrev QuadraticFormEquiv.equivalent_refl
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -326,15 +295,12 @@ lemma equivalent_refl
 -- proof
   Equivalent.refl f
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_symm
+public abbrev QuadraticFormEquiv.equivalent_symm
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -346,15 +312,12 @@ lemma equivalent_symm
 -- proof
   h.symm
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_comm
+public abbrev QuadraticFormEquiv.equivalent_comm
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -364,15 +327,12 @@ lemma equivalent_comm
 -- proof
   ⟨Equivalent.symm, Equivalent.symm⟩
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_trans
+public abbrev QuadraticFormEquiv.equivalent_trans
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V]
@@ -385,15 +345,12 @@ lemma equivalent_trans
 -- proof
   hfg.trans hgh
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [equivalent_isEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma equivalent_isEquiv
+public abbrev QuadraticFormEquiv.equivalent_isEquiv
   [CommSemiring k]
   [AddCommMonoid V]
   [Module k V] :
@@ -402,15 +359,12 @@ lemma equivalent_isEquiv
 -- proof
   ⟨Equivalent.refl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [weightedSumSquares_is_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma weightedSumSquares_is_diagonal
+public abbrev QuadraticFormEquiv.weightedSumSquares_is_diagonal
   [Field k]
   {n : ℕ}
   {w : Fin n → k}
@@ -419,18 +373,13 @@ lemma weightedSumSquares_is_diagonal
   QuadraticMap.weightedSumSquares k w v = ∑ i, w i * (v i * v i) := by
 -- proof
   simp [QuadraticMap.weightedSumSquares_apply, smul_eq_mul]
-section DiagonalizationConstructive
-open Module
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [diagonalization_via_orthogonal_basis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma diagonalization_via_orthogonal_basis
+public abbrev QuadraticFormEquiv.diagonalization_via_orthogonal_basis
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -443,18 +392,13 @@ lemma diagonalization_via_orthogonal_basis
   Q.Equivalent (QuadraticMap.weightedSumSquares k (fun i => Q (v i))) :=
 -- proof
   ⟨Q.isometryEquivWeightedSumSquares v hv⟩
-section Diagonalization
-open Module
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [diagonalization_of_quadratic_forms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma diagonalization_of_quadratic_forms
+public abbrev QuadraticFormEquiv.diagonalization_of_quadratic_forms
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -466,15 +410,12 @@ lemma diagonalization_of_quadratic_forms
 -- proof
   Q.equivalent_weightedSumSquares
 
-end QuadraticFormEquiv
 
-namespace QuadraticFormEquiv
 
 /--
 [exists_orthogonal_basis_for_quadForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma exists_orthogonal_basis_for_quadForm
+public abbrev QuadraticFormEquiv.exists_orthogonal_basis_for_quadForm
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -485,16 +426,13 @@ lemma exists_orthogonal_basis_for_quadForm
   ∃ v : Basis (Fin (finrank k V)) k V, (QuadraticMap.associated (R := k) Q).IsOrthoᵢ v :=
 -- proof
   LinearMap.BilinForm.exists_orthogonal_basis (QuadraticForm.associated_isSymm k Q)
-end QuadraticFormEquiv
 
 
-namespace QuadraticMap
 
 /--
 [Represents.of_isometryEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma Represents.of_isometryEquiv
+public abbrev QuadraticMap.Represents.of_isometryEquiv
   [CommSemiring R]
   [AddCommMonoid M₁]
   [AddCommMonoid M₂]
@@ -505,24 +443,21 @@ lemma Represents.of_isometryEquiv
   {e : Q₁.IsometryEquiv Q₂}
   {a : R}
 -- given
-  (h : Q₁.Represents a) :
+  (h : QuadraticFormEquiv.Represents Q₁ a) :
 -- imply
-  Q₂.Represents a := by
+  QuadraticFormEquiv.Represents Q₂ a := by
 -- proof
   obtain ⟨v, hv_ne, hv⟩ := h
   refine ⟨e v, ?_, by rw [e.map_app, hv]⟩
   intro h_eq
   exact hv_ne (e.toLinearEquiv.injective (by simp [h_eq]))
 
-end QuadraticMap
 
-namespace QuadraticMap
 
 /--
 [represents_iff_of_isometryEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma represents_iff_of_isometryEquiv
+public abbrev QuadraticMap.represents_iff_of_isometryEquiv
   [CommSemiring R]
   [AddCommMonoid M₁]
   [AddCommMonoid M₂]
@@ -533,19 +468,17 @@ lemma represents_iff_of_isometryEquiv
   {e : Q₁.IsometryEquiv Q₂}
   {a : R} :
 -- imply
-  Q₁.Represents a ↔ Q₂.Represents a :=
+  QuadraticFormEquiv.Represents Q₁ a ↔ QuadraticFormEquiv.Represents Q₂ a :=
 -- proof
-  ⟨Represents.of_isometryEquiv e, Represents.of_isometryEquiv e.symm⟩
+  ⟨fun h => QuadraticMap.Represents.of_isometryEquiv (e := e) h,
+    fun h => QuadraticMap.Represents.of_isometryEquiv (e := e.symm) h⟩
 
-end QuadraticMap
 
-namespace QuadraticMap
 
 /--
 [eval_smul_isotropic_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma eval_smul_isotropic_add
+public abbrev QuadraticMap.eval_smul_isotropic_add
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -558,28 +491,24 @@ lemma eval_smul_isotropic_add
   Q (x • v + w) = Q w + x * QuadraticMap.polar (↑Q) v w := by
 -- proof
   have h1 := QuadraticMap.map_add (↑Q) (x • v) w
-  rw [QuadraticMap.map_smul, hv, smul_zero, zero_add,
+  rwa [QuadraticMap.map_smul, hv, smul_zero, zero_add,
     QuadraticMap.polar_smul_left, smul_eq_mul] at h1
-  exact h1
 
-end QuadraticMap
 
-namespace QuadraticMap
 
 /--
 [nondegenerate_represents_zero_represents_all](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma nondegenerate_represents_zero_represents_all
+public abbrev QuadraticMap.nondegenerate_represents_zero_represents_all
   [Field k]
   [AddCommGroup V]
   [Module k V]
   {Q : QuadraticForm k V}
 -- given
   (hnd : Q.Nondegenerate)
-  (hiso : Q.Represents 0) :
+  (hiso : QuadraticFormEquiv.Represents Q 0) :
 -- imply
-  ∀ c : k, Q.Represents c := by
+  ∀ c : k, QuadraticFormEquiv.Represents Q c := by
 -- proof
   intro c
   obtain ⟨v, hv_ne, hv_zero⟩ := hiso
@@ -593,30 +522,23 @@ lemma nondegenerate_represents_zero_represents_all
   push Not at hpol_ne
   obtain ⟨w, hw⟩ := hpol_ne
   rw [LinearMap.zero_apply, QuadraticMap.polarBilin_apply_apply] at hw
-  by_cases hc : c = 0
+  obtain hc | hc := Classical.em (c = 0)
   · exact hc ▸ ⟨v, hv_ne, hv_zero⟩
   ·
     let x := (c - Q w) * (QuadraticMap.polar (↑Q) v w)⁻¹
     have heval : Q (x • v + w) = c := by
-      rw [eval_smul_isotropic_add Q v w x hv_zero]
-      show Q w + (c - Q w) * (QuadraticMap.polar (↑Q) v w)⁻¹ *
-        QuadraticMap.polar (↑Q) v w = c
+      rw [eval_smul_isotropic_add (Q := Q) (v := v) (w := w) (x := x) hv_zero]
+      show Q w + (c - Q w) * (QuadraticMap.polar (↑Q) v w)⁻¹ * QuadraticMap.polar (↑Q) v w = c
       rw [mul_assoc, inv_mul_cancel₀ hw, mul_one]
       ring
     exact ⟨x • v + w, fun h_eq => hc (by rw [← heval, h_eq, QuadraticMap.map_zero]), heval⟩
-end QuadraticMap
-namespace QuadraticFormDef93
-open LinearMap (BilinMap BilinForm)
-section MatrixRank
 
 
-namespace QuadraticFormDef93
 
 /--
 [matrix_fullRank_iff_det_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma matrix_fullRank_iff_det_ne_zero
+public abbrev QuadraticFormDef93.matrix_fullRank_iff_det_ne_zero
   [Field k]
   [Fintype n]
   [DecidableEq n]
@@ -626,7 +548,8 @@ lemma matrix_fullRank_iff_det_ne_zero
   A.rank = Fintype.card n ↔ A.det ≠ 0 := by
 -- proof
   constructor
-  · intro hA hdet
+  ·
+    intro hA hdet
     rw [← Matrix.exists_mulVec_eq_zero_iff] at hdet
     obtain ⟨v, hv, hAv⟩ := hdet
     have hrange : A.mulVecLin.range = ⊤ := by
@@ -636,19 +559,17 @@ lemma matrix_fullRank_iff_det_ne_zero
     rw [LinearMap.range_eq_top] at hrange
     exact hv ((LinearMap.injective_iff_surjective.mpr hrange)
       (show A.mulVecLin v = A.mulVecLin 0 by simp [hAv]))
-  · intro h
-    exact Matrix.rank_of_isUnit A
-      ((Matrix.isUnit_iff_isUnit_det A).mpr (isUnit_iff_ne_zero.mpr h))
+  ·
+    intro h
+    exact A.rank_of_isUnit
+      (A.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr h))
 
-end QuadraticFormDef93
 
-namespace QuadraticFormDef93
 
 /--
 [symmetric_dotProduct_zero_implies_mulVec_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma symmetric_dotProduct_zero_implies_mulVec_zero
+public abbrev QuadraticFormDef93.symmetric_dotProduct_zero_implies_mulVec_zero
   [Field k]
   [Fintype n]
   {M : Matrix n n k}
@@ -659,20 +580,17 @@ lemma symmetric_dotProduct_zero_implies_mulVec_zero
 -- imply
   M.mulVec x = 0 := by
 -- proof
-  have h1 : ∀ y, (Matrix.vecMul x M) ⬝ᵥ y = 0 := by
+  have h1 : ∀ y, (M.vecMul x) ⬝ᵥ y = 0 := by
     intro y; rw [← Matrix.dotProduct_mulVec]; exact h y
-  have h2 : Matrix.vecMul x M = 0 := dotProduct_eq_zero_iff.mp h1
-  rwa [← Matrix.vecMul_transpose M x, hM.eq]
+  have h2 : M.vecMul x = 0 := dotProduct_eq_zero_iff.mp h1
+  rwa [← M.vecMul_transpose x, hM.eq]
 
-end QuadraticFormDef93
 
-namespace QuadraticFormDef93
 
 /--
 [quadraticForm_nondegenerate_iff_det_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma quadraticForm_nondegenerate_iff_det_ne_zero
+public abbrev QuadraticFormDef93.quadraticForm_nondegenerate_iff_det_ne_zero
   [Field k]
   [NeZero (2 : k)]
   [Fintype n]
@@ -680,35 +598,34 @@ lemma quadraticForm_nondegenerate_iff_det_ne_zero
   [Nonempty n]
   {Q : QuadraticForm k (n → k)} :
 -- imply
-  quadraticFormIsNondegenerate Q ↔ Q.toMatrix'.det ≠ 0 :=
+  quadraticFormIsNondegenerate Q ↔ Q.toMatrix'.det ≠ 0 := by
 -- proof
-  matrix_fullRank_iff_det_ne_zero Q.toMatrix'
+  change Q.toMatrix'.rank = Fintype.card n ↔ Q.toMatrix'.det ≠ 0
+  exact matrix_fullRank_iff_det_ne_zero
 
-end QuadraticFormDef93
 
-namespace QuadraticFormDef93
 
-variable [Field k] [NeZero (2 : k)]
-variable [Fintype n] [DecidableEq n]
 /--
 [toLinearMap₂'_toMatrix'_eq_associated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma toLinearMap₂'_toMatrix'_eq_associated
+public abbrev QuadraticFormDef93.toLinearMap₂'_toMatrix'_eq_associated
+  {k : Type*}
+  [Field k]
+  [NeZero (2 : k)]
+  {n : Type*}
+  [Fintype n]
+  [DecidableEq n]
   (Q : QuadraticForm k (n → k)) :
   (Matrix.toLinearMap₂' k) Q.toMatrix' = QuadraticMap.associated (R := k) Q := by
-  unfold QuadraticMap.toMatrix'
+  unfold QuadraticForm.toMatrix'
   exact (Matrix.toLinearMap₂' k).apply_symm_apply _
 
-end QuadraticFormDef93
 
-namespace QuadraticFormDef93
 
 /--
 [matrix_eq_associated_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma matrix_eq_associated_apply
+public abbrev QuadraticFormDef93.matrix_eq_associated_apply
   [Field k]
   [NeZero (2 : k)]
   [Fintype n]
@@ -720,15 +637,12 @@ lemma matrix_eq_associated_apply
 -- proof
   rw [toLinearMap₂'_toMatrix'_eq_associated]
 
-end QuadraticFormDef93
 
-namespace QuadraticFormDef93
 
 /--
 [nondegenerate_associated_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma nondegenerate_associated_ne_zero
+public abbrev QuadraticFormDef93.nondegenerate_associated_ne_zero
   [Field k]
   [NeZero (2 : k)]
   [Fintype n]
@@ -750,39 +664,33 @@ lemma nondegenerate_associated_ne_zero
     rw [← matrix_eq_associated_apply] at this
     rwa [Matrix.toLinearMap₂'_apply'] at this
   have hAx : Q.toMatrix'.mulVec x = 0 :=
-    symmetric_dotProduct_zero_implies_mulVec_zero Q.toMatrix'
-      (QuadraticMap.isSymm_toMatrix' Q) x hmat
+    symmetric_dotProduct_zero_implies_mulVec_zero (M := Q.toMatrix') (x := x)
+      (Q.isSymm_toMatrix') hmat
   rw [quadraticForm_nondegenerate_iff_det_ne_zero] at hQ
   exact hx (Matrix.eq_zero_of_mulVec_eq_zero hQ hAx)
-end QuadraticFormDef93
 
 
-namespace QuadraticFormDef94
 
 /--
 [toSquareClass_sq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma toSquareClass_sq_mul
+public abbrev QuadraticFormDef94.toSquareClass_sq_mul
   {k : Type*}
   [Field k]
   {c a : kˣ} :
 -- imply
-  toSquareClass k (c ^ 2 * a) = toSquareClass k a := by
+  toSquareClass k (c * c * a) = toSquareClass k a := by
 -- proof
   show QuotientGroup.mk _ = QuotientGroup.mk _
-  rw [show c ^ 2 * a = a * c ^ 2 from mul_comm _ _]
-  exact QuotientGroup.mk_mul_of_mem a ⟨c, rfl⟩
+  rw [show c * c * a = a * (c * c) from mul_comm _ _]
+  exact QuotientGroup.mk_mul_of_mem a ⟨c, by simp [sqMonoidHom, pow_two]⟩
 
-end QuadraticFormDef94
 
-namespace QuadraticFormDef94
 
 /--
 [linearEquiv_toMatrix'_det_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma linearEquiv_toMatrix'_det_ne_zero
+public abbrev QuadraticFormDef94.linearEquiv_toMatrix'_det_ne_zero
   {k : Type*}
   [Field k]
   [NeZero (2 : k)]
@@ -795,21 +703,18 @@ lemma linearEquiv_toMatrix'_det_ne_zero
 -- imply
   (LinearMap.toMatrix' T.toLinearMap).det ≠ 0 := by
 -- proof
-  have h : (LinearMap.toMatrix' T.toLinearMap) *
-    (LinearMap.toMatrix' T.symm.toLinearMap) = 1 := by
+  refine left_ne_zero_of_mul (b := (LinearMap.toMatrix' T.symm.toLinearMap).det) ?_
+  have h : LinearMap.toMatrix' T.toLinearMap * LinearMap.toMatrix' T.symm.toLinearMap = 1 := by
     rw [← LinearMap.toMatrix'_comp]; simp
-  exact left_ne_zero_of_mul
-    (by rw [← Matrix.det_mul, h, Matrix.det_one]; exact one_ne_zero)
+  rw [← Matrix.det_mul, h, Matrix.det_one]
+  simp
 
-end QuadraticFormDef94
 
-namespace QuadraticFormDef94
 
 /--
 [discr_isometryEquiv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma discr_isometryEquiv_eq
+public abbrev QuadraticFormDef94.discr_isometryEquiv_eq
   {k : Type*}
   [Field k]
   [NeZero (2 : k)]
@@ -818,22 +723,19 @@ lemma discr_isometryEquiv_eq
   {Q₁ Q₂ : QuadraticMap k (n → k) k}
   {e : Q₁.IsometryEquiv Q₂} :
 -- imply
-  Q₁.discr = (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det * (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det * Q₂.discr := by
+  QuadraticForm.discr' Q₁ = (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det * (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det * QuadraticForm.discr' Q₂ := by
 -- proof
   have h : Q₁ = Q₂.comp e.toLinearEquiv.toLinearMap := by
     ext v; simp [QuadraticMap.comp_apply, e.map_app v]
   conv_lhs => rw [h]
-  exact QuadraticMap.discr_comp _
+  exact QuadraticForm.discr'_comp _
 
-end QuadraticFormDef94
 
-namespace QuadraticFormDef94
 
 /--
 [discriminant_preserved_by_isometryEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-lemma discriminant_preserved_by_isometryEquiv
+public abbrev QuadraticFormDef94.discriminant_preserved_by_isometryEquiv
   {k : Type*}
   [Field k]
   [NeZero (2 : k)]
@@ -842,28 +744,27 @@ lemma discriminant_preserved_by_isometryEquiv
   {Q₁ Q₂ : QuadraticMap k (n → k) k}
   {e : Q₁.IsometryEquiv Q₂}
 -- given
-  (hQ₁ : Q₁.discr ≠ 0)
-  (hQ₂ : Q₂.discr ≠ 0) :
+  (hQ₁ : QuadraticForm.discr' Q₁ ≠ 0)
+  (hQ₂ : QuadraticForm.discr' Q₂ ≠ 0) :
 -- imply
   discriminant k Q₁ hQ₁ = discriminant k Q₂ hQ₂ := by
 -- proof
   unfold discriminant discrUnit
-  have hdet := linearEquiv_toMatrix'_det_ne_zero e.toLinearEquiv
-  have heq := discr_isometryEquiv_eq k e
-  have : Units.mk0 Q₁.discr hQ₁ =
-    (Units.mk0 ((LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det) hdet) ^ 2 *
-    Units.mk0 Q₂.discr hQ₂ := by
-    ext; simp [heq, sq]
-  rw [this]
-  exact toSquareClass_sq_mul k _ _
+  have hdet : (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det ≠ 0 :=
+    linearEquiv_toMatrix'_det_ne_zero (k := k) (n := n) (T := e.toLinearEquiv)
+  have heq := discr_isometryEquiv_eq (Q₁ := Q₁) (Q₂ := Q₂) (e := e)
+  have : Units.mk0 (QuadraticForm.discr' Q₁) hQ₁ =
+    Units.mk0 (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det hdet *
+    Units.mk0 (LinearMap.toMatrix' e.toLinearEquiv.toLinearMap).det hdet *
+    Units.mk0 (QuadraticForm.discr' Q₂) hQ₂ := by
+    ext; simpa using heq
+  simpa [this] using toSquareClass_sq_mul
 
-end QuadraticFormDef94
 
 /--
 [toMatrix_toLinearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-private lemma toMatrix_toLinearMap_eq
+public abbrev toMatrix_toLinearMap_eq
   [Field k]
   [Fintype n]
   [DecidableEq n]
@@ -871,13 +772,12 @@ private lemma toMatrix_toLinearMap_eq
 -- imply
   bilinFormToMatrix (matrixBilinEquiv A) = A := by
 -- proof
-  apply QuadraticFormEquiv.toMatrix_toLinearMap A
+  exact QuadraticFormEquiv.toMatrix_toLinearMap₂ A
 
 /--
 [toLinearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-private lemma toLinearMap_eq
+public abbrev toLinearMap_eq
   [Field k]
   [Fintype n]
   [DecidableEq n]
@@ -885,13 +785,12 @@ private lemma toLinearMap_eq
 -- imply
   matrixBilinEquiv (bilinFormToMatrix B) = B := by
 -- proof
-  apply QuadraticFormEquiv.toLinearMap B
+  exact QuadraticFormEquiv.toLinearMap₂_toMatrix B
 
 /--
 [toLinearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/QuadraticForms.lean)
 -/
-@[path]
-private lemma toLinearMap_eq_2
+public abbrev toLinearMap_eq_2
   [Field k]
   [NeZero (2 : k)]
   [Fintype n]
@@ -900,7 +799,8 @@ private lemma toLinearMap_eq_2
 -- imply
   (Matrix.toLinearMap₂' k) Q.toMatrix' = QuadraticMap.associated (R := k) Q := by
 -- proof
-  apply QuadraticFormDef93.toLinearMap Q
+  exact QuadraticFormDef93.toLinearMap₂'_toMatrix'_eq_associated Q
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22

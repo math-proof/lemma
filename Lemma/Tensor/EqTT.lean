@@ -1,4 +1,3 @@
-import Notation.Data.Tensor.Permute
 import Lemma.Tensor.EqGetT
 open Tensor
 
@@ -18,5 +17,21 @@ private lemma main
   conv_lhs => erw [EqGetT.fin]
   rfl
 
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α [m, n]) :
+-- imply
+  X.T.T = X := by
+-- proof
+  apply Eq.of.All_EqGetS.ndarray
+  intro i
+  apply Eq.of.All_EqGetS.ndarray
+  intro j
+  conv_lhs => erw [EqGetT.ndarray]
+  conv_lhs => erw [EqGetT.ndarray]
+  rfl
+
 
 -- created on 2026-07-21
+-- updated on 2026-12-22

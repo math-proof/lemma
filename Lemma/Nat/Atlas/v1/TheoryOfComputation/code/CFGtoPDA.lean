@@ -1,102 +1,96 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
-open CFGtoPDA
-open ContextFreeGrammar ContextFreeRule
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 4096
+open ChomskyNormalForm CFGtoPDA ContextFreeGrammar ContextFreeRule
 
-
-namespace CFGtoPDA
 
 /--
 [toPDA_push_list](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_push_list
+private lemma toPDA_push_list
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {L : List (Symbol T g.NT)}
-  {input : List T}
-  {stack : List (Option (Symbol T g.NT))} :
+  {i_input : List T}
+  {s_stack : List (Option (Symbol T g.NT))} :
 -- imply
-  (toPDA g).Reaches (QState.pushing L, input, stack) (QState.loop, input, L.reverse.map some ++ stack) := by
+  (toPDA g).Reaches (QState.pushing L, i_input, s_stack) (QState.loop, i_input, L.reverse.map some ++ s_stack) := by
 -- proof
-  induction L generalizing stack with
+  induction L generalizing s_stack with
   | nil =>
     simp only [List.reverse_nil, List.map_nil, List.nil_append]
     apply Relation.ReflTransGen.single
     have h := PDA.Step.mk (M := toPDA g) (QState.pushing []) QState.loop
-      (none : Option T) (none : Option (Option (Symbol T g.NT))) none input stack
+      (none : Option T) (none : Option (Option (Symbol T g.NT))) none i_input s_stack
       (by simp [toPDA])
     simpa [Option.toList] using h
   | cons s rest ih =>
     apply Relation.ReflTransGen.head
-    · have h := PDA.Step.mk (M := toPDA g) (QState.pushing (s :: rest)) (QState.pushing rest)
-      (none : Option T) (none : Option (Option (Symbol T g.NT))) (some (some s)) input stack
-      (by simp [toPDA])
+    ·
+      have h := PDA.Step.mk (M := toPDA g) (QState.pushing (s :: rest)) (QState.pushing rest)
+        (none : Option T) (none : Option (Option (Symbol T g.NT))) (some (some s)) i_input s_stack
+        (by simp [toPDA])
       simpa [Option.toList] using h
-    · simp only [List.reverse_cons, List.map_append, List.map_cons, List.map_nil,
-      List.append_assoc, List.singleton_append] at *
-      exact ih _
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+    ·
+      simp only [List.reverse_cons, List.map_append, List.map_cons, List.map_nil,
+        List.append_assoc, List.singleton_append] at *
+      exact ih
 
 /--
 [toPDA_pop_terminal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_pop_terminal
+private lemma toPDA_pop_terminal
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {t : T}
-  {input : List T}
-  {stack : List (Option (Symbol T g.NT))} :
+  {i_input : List T}
+  {s_stack : List (Option (Symbol T g.NT))} :
 -- imply
-  (toPDA g).Reaches (QState.loop, t :: input, some (Symbol.terminal t) :: stack) (QState.loop, input, stack) := by
+  (toPDA g).Reaches (QState.loop, t :: i_input, some (Symbol.terminal t) :: s_stack) (QState.loop, i_input, s_stack) := by
 -- proof
   apply Relation.ReflTransGen.single
   have h := PDA.Step.mk (M := toPDA g) QState.loop QState.loop
-    (some t) (some (some (Symbol.terminal t))) none input stack (by simp [toPDA])
+    (some t) (some (some (Symbol.terminal t))) none i_input s_stack (by simp [toPDA])
   simpa [Option.toList] using h
-
-end CFGtoPDA
-
-namespace CFGtoPDA
 
 /--
 [toPDA_apply_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_apply_rule
+private lemma toPDA_apply_rule
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {r : ContextFreeRule T g.NT}
-  {input : List T}
-  {stack : List (Option (Symbol T g.NT))}
+  {i_input : List T}
+  {s_stack : List (Option (Symbol T g.NT))}
 -- given
-  (hr : r ∈ g.rules) :
+  (h_r : r ∈ g.rules) :
 -- imply
-  (toPDA g).Reaches (QState.loop, input, some (Symbol.nonterminal r.input) :: stack) (QState.loop, input, r.output.map some ++ stack) := by
+  (toPDA g).Reaches (QState.loop, i_input, some (Symbol.nonterminal r.input) :: s_stack) (QState.loop, i_input, r.output.map some ++ s_stack) := by
 -- proof
   apply Relation.ReflTransGen.head
-  · have h := PDA.Step.mk (M := toPDA g) QState.loop (QState.pushing r.output.reverse)
-    (none : Option T) (some (some (Symbol.nonterminal r.input))) none input stack
-    (show _ ∈ _ from ⟨r, hr, rfl, rfl⟩)
+  ·
+    have h := PDA.Step.mk (M := toPDA g) QState.loop (QState.pushing r.output.reverse)
+      (none : Option T) (some (some (Symbol.nonterminal r.input))) none i_input s_stack
+      (show _ ∈ _ from ⟨r, h_r, rfl, rfl⟩)
     simpa [Option.toList] using h
-  · have h := toPDA_push_list r.output.reverse input stack
+  ·
+    have h := toPDA_push_list (L := r.output.reverse) (i_input := i_input) (s_stack := s_stack)
     simp only [List.reverse_reverse] at h
-    convert h using 2
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+    exact h
 
 /--
 [derivesIn'_zero_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma derivesIn'_zero_eq
+private lemma derivesIn'_zero_eq
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {γ δ : List (Symbol T g.NT)}
@@ -105,40 +99,37 @@ lemma derivesIn'_zero_eq
 -- imply
   γ = δ := by
 -- proof
-cases h; rfl
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+  have h' := h
+  clear h'
+  cases h
+  rfl
 
 /--
 [derivesIn'_snoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma derivesIn'_snoc
+private lemma derivesIn'_snoc
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {n : ℕ}
-  {γ mid δ : List (Symbol T g.NT)}
+  {γ m_mid δ : List (Symbol T g.NT)}
 -- given
-  (h : DerivesIn' g n γ mid)
-  (hp : g.Produces mid δ) :
+  (h : DerivesIn' g n γ m_mid)
+  (h_p : g.Produces m_mid δ) :
 -- imply
   DerivesIn' g (n + 1) γ δ := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
-  | refl => exact DerivesIn'.step hp (DerivesIn'.refl _)
-  | step hprod _ ih => exact DerivesIn'.step hprod (ih hp)
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+  | refl => exact DerivesIn'.step h_p (DerivesIn'.refl _)
+  | step hprod _ ih => exact DerivesIn'.step hprod (ih h_p)
 
 /--
 [derives_to_derivesIn'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma derives_to_derivesIn'
+private lemma derives_to_derivesIn'
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {γ δ : List (Symbol T g.NT)}
@@ -147,19 +138,17 @@ lemma derives_to_derivesIn'
 -- imply
   ∃ n, DerivesIn' g n γ δ := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
   | refl => exact ⟨0, DerivesIn'.refl _⟩
   | tail _ hprod ih => obtain ⟨n, hn⟩ := ih; exact ⟨n + 1, derivesIn'_snoc hn hprod⟩
-
-end CFGtoPDA
-
-namespace CFGtoPDA
 
 /--
 [produces_cons_terminal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma produces_cons_terminal
+private lemma produces_cons_terminal
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {t : T}
@@ -178,17 +167,15 @@ lemma produces_cons_terminal
     simp at hpq1; obtain ⟨rfl, rfl⟩ := hpq1
     refine ⟨p' ++ r.output ++ q, ?_, ⟨r, hr_mem, ?_⟩⟩
     · simp [hpq2]
-    · convert ContextFreeRule.rewrites_of_exists_parts r p' q using 1; simp
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+    ·
+      convert ContextFreeRule.rewrites_of_exists_parts r p' q using 1
+      simp
 
 /--
 [derivesIn'_cons_terminal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma derivesIn'_cons_terminal
+private lemma derivesIn'_cons_terminal
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {n : ℕ}
@@ -200,23 +187,24 @@ lemma derivesIn'_cons_terminal
   ∃ δ', δ = Symbol.terminal t :: δ' ∧ DerivesIn' g n γ' δ' := by
 -- proof
   induction n generalizing γ' δ with
-  | zero => cases h with | refl => exact ⟨γ', rfl, DerivesIn'.refl _⟩
+  | zero =>
+    have h' := h
+    clear h'
+    cases h with | refl => exact ⟨γ', rfl, DerivesIn'.refl _⟩
   | succ n ih =>
+    have h' := h
+    clear h'
     cases h with
     | step hprod hrest =>
       obtain ⟨v', rfl, hprod'⟩ := produces_cons_terminal hprod
       obtain ⟨δ', rfl, hδ'⟩ := ih hrest
       exact ⟨δ', rfl, DerivesIn'.step hprod' hδ'⟩
 
-end CFGtoPDA
-
-namespace CFGtoPDA
-
 /--
 [derivesIn'_nil_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma derivesIn'_nil_inv
+private lemma derivesIn'_nil_inv
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {n : ℕ}
@@ -227,35 +215,38 @@ lemma derivesIn'_nil_inv
   n = 0 ∧ δ = [] := by
 -- proof
   cases n with
-  | zero => cases h with | refl => exact ⟨rfl, rfl⟩
+  | zero =>
+    have h' := h
+    clear h'
+    cases h with | refl => exact ⟨rfl, rfl⟩
   | succ n =>
+    have h' := h
+    clear h'
     cases h with | step hprod _ =>
       obtain ⟨r, _, hr_rew⟩ := hprod
       rw [ContextFreeRule.rewrites_iff] at hr_rew
       obtain ⟨p, _, hpq, _⟩ := hr_rew; simp at hpq
 
-end CFGtoPDA
-
-namespace CFGtoPDA
-
 /--
 [leftmost_step_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma leftmost_step_n
+private lemma leftmost_step_n
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {n : ℕ}
   {A : g.NT}
-  {γ' target : List (Symbol T g.NT)}
+  {γ' t_target : List (Symbol T g.NT)}
 -- given
-  (h : DerivesIn' g (n + 1) (Symbol.nonterminal A :: γ') target)
-  (h_target : ∀ s ∈ target, ∃ t, s = Symbol.terminal t) :
+  (h : DerivesIn' g (n + 1) (Symbol.nonterminal A :: γ') t_target)
+  (h_target : ∀ s ∈ t_target, ∃ t, s = Symbol.terminal t) :
 -- imply
-  ∃ r ∈ g.rules, r.input = A ∧ ∃ m, m ≤ n ∧ DerivesIn' g m (r.output ++ γ') target := by
+  ∃ r ∈ g.rules, r.input = A ∧ ∃ m, m ≤ n ∧ DerivesIn' g m (r.output ++ γ') t_target := by
 -- proof
-  induction n generalizing A γ' target with
+  induction n generalizing A γ' t_target with
   | zero =>
+    have h' := h
+    clear h'
     cases h with | step hprod hrest =>
     have hv_eq := derivesIn'_zero_eq hrest; subst hv_eq
     obtain ⟨r, hr_mem, hr_rew⟩ := hprod
@@ -270,6 +261,8 @@ lemma leftmost_step_n
       have := h_target x (by rw [hv_eq]; simp)
       rw [← hx] at this; obtain ⟨t, ht⟩ := this; simp at ht
   | succ n' ih =>
+    have h' := h
+    clear h'
     cases h with | step hprod hrest =>
     obtain ⟨r, hr_mem, hr_rew⟩ := hprod
     rw [ContextFreeRule.rewrites_iff] at hr_rew
@@ -277,29 +270,27 @@ lemma leftmost_step_n
     cases p with
     | nil =>
       simp at hu_eq; obtain ⟨hA, hq⟩ := hu_eq; subst hq; subst hA
-      exact ⟨r, hr_mem, rfl, n' + 1, by omega, by simp at hv_eq; rw [hv_eq] at hrest; exact hrest⟩
+      exact ⟨r, hr_mem, rfl, n' + 1, by omega, by simp at hv_eq; rwa [hv_eq] at hrest⟩
     | cons x p' =>
       simp at hu_eq; obtain ⟨hx, hγ'⟩ := hu_eq
       have hrest' : DerivesIn' g (n' + 1)
-        (Symbol.nonterminal A :: (p' ++ r.output ++ q)) target := by
+        (Symbol.nonterminal A :: (p' ++ r.output ++ q)) t_target := by
         rw [hv_eq, ← hx] at hrest; simpa using hrest
       obtain ⟨r', hr'_mem, hr'_input, m, hm, hm_deriv⟩ :=
-        ih A (p' ++ r.output ++ q) target hrest' h_target
+        ih hrest' h_target
       refine ⟨r', hr'_mem, hr'_input, m + 1, by omega, ?_⟩
-      have hprod_γ' : g.Produces γ' (p' ++ r.output ++ q) := by
-        rw [hγ']; refine ⟨r, hr_mem, ?_⟩
-        convert ContextFreeRule.rewrites_of_exists_parts r p' q using 1; simp
-      exact DerivesIn'.step (hprod_γ'.append_left r'.output) hm_deriv
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+      refine DerivesIn'.step ?_ hm_deriv
+      rw [hγ']
+      refine (?_ : g.Produces (p' ++ Symbol.nonterminal r.input :: q) (p' ++ r.output ++ q)).append_left r'.output
+      refine ⟨r, hr_mem, ?_⟩
+      convert ContextFreeRule.rewrites_of_exists_parts r p' q using 1
+      simp
 
 /--
 [toPDA_simulates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_simulates
+private lemma toPDA_simulates
   {T : Type u_pda}
   {g : ContextFreeGrammar T} :
 -- imply
@@ -318,46 +309,45 @@ lemma toPDA_simulates
       | cons _ _ => simp at hw
     | cons s γ' ih_γ =>
       intro w extra h
-      match s with
-      | Symbol.terminal t =>
+      cases s with
+      | terminal t =>
         obtain ⟨w', hw_eq, hw'_deriv⟩ := derivesIn'_cons_terminal h
-        match w with
-        | [] => simp at hw_eq
-        | t' :: w'' =>
+        cases w with
+        | nil => simp at hw_eq
+        | cons t' w'' =>
           simp at hw_eq; obtain ⟨ht, hw'⟩ := hw_eq; subst ht
           rw [← hw'] at hw'_deriv
           simp only [List.map_cons]
-          exact (toPDA_pop_terminal t' w'' (γ'.map some ++ extra)).trans
-            (ih_γ w'' extra hw'_deriv)
-      | Symbol.nonterminal A =>
-        match n with
-        | 0 =>
+          exact (toPDA_pop_terminal (T := T) (g := g) (t := t') (i_input := w'')
+            (s_stack := γ'.map some ++ extra)).trans (ih_γ w'' extra hw'_deriv)
+      | nonterminal A =>
+        cases n with
+        | zero =>
           exfalso; have := derivesIn'_zero_eq h
           cases w with | nil => simp at this | cons _ _ => simp at this
-        | n' + 1 =>
+        | succ n' =>
           have h_target : ∀ s ∈ (w.map (Symbol.terminal (N := g.NT))),
             ∃ t, s = Symbol.terminal t := by simp
           obtain ⟨r, hr_mem, hr_input, m, hm, hm_deriv⟩ :=
-            leftmost_step_n n' A γ' (w.map Symbol.terminal) h h_target
+            leftmost_step_n (n := n') h h_target
           simp only [List.map_cons]
           apply Relation.ReflTransGen.trans
-          · subst hr_input
-            exact toPDA_apply_rule r hr_mem w (γ'.map some ++ extra)
-          · have : (r.output.map some ++ (List.map some γ' ++ extra)) =
-            ((r.output ++ γ').map some ++ extra) := by
-            simp [List.map_append]
-            rw [this]
+          ·
+            subst hr_input
+            exact toPDA_apply_rule (r := r) (i_input := w)
+              (s_stack := γ'.map some ++ extra) (h_r := hr_mem)
+          ·
+            have hmap : (r.output.map some ++ (List.map some γ' ++ extra)) =
+                ((r.output ++ γ').map some ++ extra) := by
+              simp [List.map_append]
+            rw [hmap]
             exact ih_n m (by omega) (r.output ++ γ') w extra hm_deriv
-
-end CFGtoPDA
-
-namespace CFGtoPDA
 
 /--
 [derives_cons_same](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma derives_cons_same
+private lemma derives_cons_same
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {s : Symbol T g.NT}
@@ -367,31 +357,29 @@ lemma derives_cons_same
 -- imply
   g.Derives (s :: γ) (s :: δ) := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
   | refl => exact Relation.ReflTransGen.refl
   | tail _ hstep ih =>
     exact ih.trans (Relation.ReflTransGen.single (hstep.append_left [s]))
 
-end CFGtoPDA
-
-namespace CFGtoPDA
-
 /--
 [no_step_from_accept](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma no_step_from_accept
+private lemma no_step_from_accept
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {w' : List T}
-  {stk' : List (Option (Symbol T g.NT))}
+  {s_stk' : List (Option (Symbol T g.NT))}
   {cfg'}
 -- given
-  (h : (toPDA g).Step (QState.accept, w', stk') cfg') :
+  (h : (toPDA g).Step (QState.accept, w', s_stk') cfg') :
 -- imply
   False := by
 -- proof
-  generalize hc : (QState.accept, w', stk') = c at h
+  generalize hc : (QState.accept, w', s_stk') = c at h
   cases h with
   | mk q q' a pop push inp stk'' hmem =>
     simp only [Prod.mk.injEq] at hc
@@ -400,147 +388,128 @@ lemma no_step_from_accept
     | some _ => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
     | none => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
 
-end CFGtoPDA
-
-namespace CFGtoPDA
-
 /--
 [reaches_from_accept](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma reaches_from_accept
+private lemma reaches_from_accept
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {w' : List T}
-  {stk' : List (Option (Symbol T g.NT))}
+  {s_stk' : List (Option (Symbol T g.NT))}
   {cfg'}
 -- given
-  (h : (toPDA g).Reaches (QState.accept, w', stk') cfg') :
+  (h : (toPDA g).Reaches (QState.accept, w', s_stk') cfg') :
 -- imply
-  cfg' = (QState.accept, w', stk') := by
+  cfg' = (QState.accept, w', s_stk') := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
   | refl => rfl
   | tail _ hs ih => subst ih; exact absurd hs no_step_from_accept
-
-end CFGtoPDA
-
-namespace CFGtoPDA
 
 /--
 [StepCount.to_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma StepCount.to_reaches
+private lemma StepCount_to_reaches_path
   {T : Type u_pda}
-  {g : ContextFreeGrammar T}
   {M : PDA T σ γ₁}
-  {n c1 c2}
+  {n c_1 c_2}
 -- given
-  (h : StepCount M n c1 c2) :
+  (h : StepCount M n c_1 c_2) :
 -- imply
-  M.Reaches c1 c2 := by
+  M.Reaches c_1 c_2 := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
   | refl => exact Relation.ReflTransGen.refl
   | step hs _ ih => exact Relation.ReflTransGen.head hs ih
-
-end CFGtoPDA
-
-namespace CFGtoPDA
 
 /--
 [StepCount.snoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma StepCount.snoc
+private lemma StepCount_snoc_path
   {T : Type u_pda}
-  {g : ContextFreeGrammar T}
   {M : PDA T σ γ₁}
   {n : ℕ}
-  {c1 c2 c3 : PDA.Config (α := T) (σ := σ) (γ := γ₁)}
+  {c_1 c_2 c_3 : PDA.Config (α := T) (σ := σ) (γ := γ₁)}
 -- given
-  (h0 : StepCount M n c1 c2)
-  (h1 : M.Step c2 c3) :
+  (h_0 : StepCount M n c_1 c_2)
+  (h_1 : M.Step c_2 c_3) :
 -- imply
-  StepCount M (n + 1) c1 c3 := by
+  StepCount M (n + 1) c_1 c_3 := by
 -- proof
-  induction h1 with
-  | refl => exact StepCount.step h2 (StepCount.refl _)
-  | step hs _ ih => rw [Nat.add_right_comm]; exact StepCount.step hs (ih h2)
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+  have h' := h_0
+  clear h'
+  induction h_0 with
+  | refl => exact StepCount.step h_1 (StepCount.refl _)
+  | step hs _ ih => rw [Nat.add_right_comm]; exact StepCount.step hs (ih h_1)
 
 /--
 [stepCount_of_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma stepCount_of_reaches
+private lemma stepCount_of_reaches
   {T : Type u_pda}
-  {g : ContextFreeGrammar T}
   {M : PDA T σ γ₁}
-  {c1 c2 : PDA.Config (α := T) (σ := σ) (γ := γ₁)}
+  {c_1 c_2 : PDA.Config (α := T) (σ := σ) (γ := γ₁)}
 -- given
-  (h : M.Reaches c1 c2) :
+  (h : M.Reaches c_1 c_2) :
 -- imply
-  ∃ n, StepCount M n c1 c2 := by
+  ∃ n, StepCount M n c_1 c_2 := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
   | refl => exact ⟨0, StepCount.refl _⟩
-  | tail _ hs ih => obtain ⟨n, hn⟩ := ih; exact ⟨n + 1, hn.snoc hs⟩
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+  | tail _ hs ih => obtain ⟨n, hn⟩ := ih; exact ⟨n + 1, StepCount_snoc_path hn hs⟩
 
 /--
 [step_inv_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma step_inv_aux
+private lemma step_inv_aux
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {q_src : QState T g.NT}
   {w_src : List T}
-  {stk_src : List (Option (Symbol T g.NT))}
+  {s_stk_src : List (Option (Symbol T g.NT))}
   {cfg'}
 -- given
-  (h : (toPDA g).Step (q_src, w_src, stk_src) cfg') :
+  (h : (toPDA g).Step (q_src, w_src, s_stk_src) cfg') :
 -- imply
-  ∃ (q' : QState T g.NT) (a : Option T) (pop push : Option (Option (Symbol T g.NT))) (inp : List T) (stk : List (Option (Symbol T g.NT))), w_src = a.toList ++ inp ∧ stk_src = pop.toList ++ stk ∧ cfg' = (q', inp, push.toList ++ stk) ∧ (q', push) ∈ (toPDA g).step q_src a pop := by
+  ∃ (q' : QState T g.NT) (a : Option T) (pop push : Option (Option (Symbol T g.NT))) (inp : List T) (stk : List (Option (Symbol T g.NT))), w_src = a.toList ++ inp ∧ s_stk_src = pop.toList ++ stk ∧ cfg' = (q', inp, push.toList ++ stk) ∧ (q', push) ∈ (toPDA g).step q_src a pop := by
 -- proof
-  generalize hc : (q_src, w_src, stk_src) = c at h
+  generalize hc : (q_src, w_src, s_stk_src) = c at h
   cases h with
   | mk q q' a pop push inp stk hmem =>
     simp only [Prod.mk.injEq] at hc
-    obtain ⟨hq, hinp, hstk⟩ := hc; subst hq
-    exact ⟨q', a, pop, push, inp, stk, hinp, hstk, rfl, hmem⟩
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+    obtain ⟨hq, hinp, h_stk⟩ := hc; subst hq
+    exact ⟨q', a, pop, push, inp, stk, hinp, h_stk, rfl, hmem⟩
 
 /--
 [pushing_stepCount_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma pushing_stepCount_split
+private lemma pushing_stepCount_split
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {n : ℕ}
   {L : List (Symbol T g.NT)}
   {w_arg : List T}
-  {stk_arg : List (Option (Symbol T g.NT))}
+  {s_stk_arg : List (Option (Symbol T g.NT))}
   {cfg'}
 -- given
-  (h : StepCount (toPDA g) n (QState.pushing L, w_arg, stk_arg) cfg')
-  (hn : n ≥ L.length + 1) :
+  (h : StepCount (toPDA g) n (QState.pushing L, w_arg, s_stk_arg) cfg')
+  (h_n : n ≥ L.length + 1) :
 -- imply
-  StepCount (toPDA g) (n - (L.length + 1)) (QState.loop, w_arg, L.reverse.map some ++ stk_arg) cfg' := by
+  StepCount (toPDA g) (n - (L.length + 1)) (QState.loop, w_arg, L.reverse.map some ++ s_stk_arg) cfg' := by
 -- proof
-  induction L generalizing n stk_arg with
+  induction L generalizing n s_stk_arg with
   | nil =>
     simp only [List.length_nil, Nat.zero_add, List.reverse_nil, List.map_nil, List.nil_append]
     cases h with
@@ -561,66 +530,69 @@ lemma pushing_stepCount_split
           simp [toPDA] at hmem
           obtain ⟨hq', hpush⟩ := hmem; subst hq'
           cases push with
-          | none => simp [Option.toList] at hcfg; rw [hcfg] at hrest; exact hrest
+          | none => simp [Option.toList] at hcfg; rwa [hcfg] at hrest
           | some _ => simp at hpush
   | cons s rest ih =>
-    match n, h, hn with
-    | 0, .refl _, hn => omega
-    | n' + 1, .step hs hrest, hn =>
-      obtain ⟨q', a, pop, push, inp, stk, hw, hs_stk, hcfg, hmem⟩ := step_inv_aux hs
-      cases pop with
-      | some _ =>
-        simp [Option.toList] at hs_stk
-        obtain ⟨_, _⟩ := hs_stk
-        cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
-      | none =>
-        simp [Option.toList] at hs_stk hw; subst hs_stk; subst hw
-        cases a with
-        | some _ => simp [toPDA] at hmem
+    cases n with
+    | zero => simp at h_n
+    | succ n' =>
+      cases h with
+      | step hs hrest =>
+        obtain ⟨q', a, pop, push, inp, stk, hw, hs_stk, hcfg, hmem⟩ := step_inv_aux hs
+        cases pop with
+        | some _ =>
+          simp [Option.toList] at hs_stk
+          obtain ⟨_, _⟩ := hs_stk
+          cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
         | none =>
-          simp [toPDA] at hmem
-          obtain ⟨hq', hpush⟩ := hmem; subst hq'
-          cases push with
-          | none => simp at hpush
-          | some p =>
-            simp at hpush; subst hpush
-            simp [Option.toList] at hcfg
-            rw [hcfg] at hrest
-            have hnn : n' ≥ rest.length + 1 := by simp [List.length_cons] at hn; omega
-            have := ih (n := n') (stk_arg := some s :: stk_arg) hrest hnn
-            simp only [List.length_cons, List.reverse_cons, List.map_append,
-              List.map_cons, List.map_nil, List.append_assoc, List.singleton_append]
-            convert this using 1; omega
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+          simp [Option.toList] at hs_stk hw; subst hs_stk; subst hw
+          cases a with
+          | some _ => simp [toPDA] at hmem
+          | none =>
+            simp [toPDA] at hmem
+            obtain ⟨hq', hpush⟩ := hmem; subst hq'
+            cases push with
+            | none => simp at hpush
+            | some p =>
+              simp at hpush; subst hpush
+              simp [Option.toList] at hcfg
+              rw [hcfg] at hrest
+              have hnn : n' ≥ rest.length + 1 := by simp [List.length_cons] at h_n; omega
+              have := ih (n := n') (s_stk_arg := some s :: s_stk_arg) hrest hnn
+              simp only [List.length_cons, List.reverse_cons, List.map_append,
+                List.map_cons, List.map_nil, List.append_assoc, List.singleton_append]
+              convert this using 1; omega
 
 /--
 [pushing_needs_steps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma pushing_needs_steps
+private lemma pushing_needs_steps
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {k : ℕ}
   {L : List (Symbol T g.NT)}
   {w_arg : List T}
-  {stk_arg : List (Option (Symbol T g.NT))}
+  {s_stk_arg : List (Option (Symbol T g.NT))}
   {cfg'}
 -- given
-  (h : StepCount (toPDA g) k (QState.pushing L, w_arg, stk_arg) cfg')
-  (hk : k < L.length + 1) :
+  (h : StepCount (toPDA g) k (QState.pushing L, w_arg, s_stk_arg) cfg')
+  (h_k : k < L.length + 1) :
 -- imply
   ∃ L', cfg'.1 = QState.pushing L' := by
 -- proof
-  induction k generalizing L w_arg stk_arg with
-  | zero => cases h with | refl => exact ⟨L, rfl⟩
-  | succ k' ihk =>
+  induction k generalizing L w_arg s_stk_arg with
+  | zero =>
+    have h' := h
+    clear h'
+    cases h with | refl => exact ⟨L, rfl⟩
+  | succ k' ih_k =>
+    have h' := h
+    clear h'
     cases h with
     | step hs hrest =>
       cases L with
-      | nil => simp at hk
+      | nil => simp at h_k
       | cons s rest_L =>
         obtain ⟨q', a, pop, push, inp, stk, hw, hs_stk, hcfg, hmem⟩ := step_inv_aux hs
         cases pop with
@@ -641,18 +613,13 @@ lemma pushing_needs_steps
               simp at hpush; subst hpush
               simp [Option.toList] at hcfg
               rw [hcfg] at hrest
-              exact ihk (L := rest_L) hrest (by simp at hk ⊢; omega)
-set_option maxRecDepth 4096 in
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+              exact ih_k (L := rest_L) hrest (by simp at h_k ⊢; omega)
 
 /--
 [backward_sim_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma backward_sim_n
+private lemma backward_sim_n
   {T : Type u_pda}
   {g : ContextFreeGrammar T} :
 -- imply
@@ -678,7 +645,7 @@ lemma backward_sim_n
           | none => simp [toPDA] at hmem
         | some p =>
           simp [Option.toList] at hs_stk
-          obtain ⟨hp, hstk_eq⟩ := hs_stk; subst hp; subst hstk_eq
+          obtain ⟨hp, h_stk_eq⟩ := hs_stk; subst hp; subst h_stk_eq
           simp [Option.toList] at hw; subst hw
           cases a with
           | some _ => simp [toPDA] at hmem
@@ -689,13 +656,13 @@ lemma backward_sim_n
             | some _ => simp at hpush
             | none =>
               simp [Option.toList] at hcfg; rw [hcfg] at hrest
-              have := hrest.to_reaches
+              have := StepCount_to_reaches_path hrest
               have := reaches_from_accept this
-              simp [QState.loop, QState.accept] at this
+              simp at this
     | cons sym γ' =>
       simp only [List.map_cons, List.cons_append] at h
-      match n, h with
-      | n' + 1, .step hs hrest =>
+      cases h with
+      | @step n' _ _ _ hs hrest =>
         obtain ⟨q', a, pop, push, inp, stk, hw, hs_stk, hcfg, hmem⟩ := step_inv_aux hs
         cases pop with
         | none =>
@@ -705,7 +672,7 @@ lemma backward_sim_n
           | none => simp [toPDA] at hmem
         | some p =>
           simp [Option.toList] at hs_stk
-          obtain ⟨hp, hstk_eq⟩ := hs_stk; subst hp; subst hstk_eq
+          obtain ⟨hp, h_stk_eq⟩ := hs_stk; subst hp; subst h_stk_eq
           cases sym with
           | terminal t =>
             simp [Option.toList] at hw
@@ -721,7 +688,7 @@ lemma backward_sim_n
                 rw [hcfg] at hrest; subst hw
                 have ih_result := ih _ (by omega) γ' _ hrest
                 simp only [List.map_cons]
-                exact derives_cons_same (Symbol.terminal a_val) ih_result
+                exact derives_cons_same (s := Symbol.terminal a_val) ih_result
           | nonterminal A =>
             simp [Option.toList] at hw
             cases a with
@@ -735,71 +702,60 @@ lemma backward_sim_n
               | none =>
                 simp [Option.toList] at hcfg hw; subst hw
                 rw [hcfg] at hrest
-                by_cases hn1 : n' ≥ r.output.reverse.length + 1
-                · have hsplit := pushing_stepCount_split n'
-                  (L := r.output.reverse) (w_arg := w)
-                  (stk_arg := γ'.map some ++ [none])
-                  (cfg' := (QState.loop, [], [none]))
-                  hrest hn1
-                  simp only [List.reverse_reverse] at hsplit
-                  have hmap : r.output.map some ++ (γ'.map some ++ [none]) =
-                    (r.output ++ γ').map some ++ [none] := by simp [List.map_append]
-                  rw [hmap] at hsplit
-                  have ih_result := ih _ (Nat.lt_of_lt_of_le (by omega) (Nat.le_refl (n' + 1))) (r.output ++ γ') w hsplit
-                  have hprod : g.Produces (Symbol.nonterminal r.input :: γ') (r.output ++ γ') :=
-                    ⟨r, hr_mem, ContextFreeRule.Rewrites.head γ'⟩
-                  exact hprod.single.trans ih_result
-                · exfalso; push_neg at hn1
-                  have := pushing_needs_steps n'
+                obtain h_lt | h_le := lt_or_ge n' (r.output.reverse.length + 1)
+                ·
+                  exfalso
+                  have := pushing_needs_steps (k := n')
                     (L := r.output.reverse) (w_arg := w)
-                    (stk_arg := γ'.map some ++ [none])
+                    (s_stk_arg := γ'.map some ++ [none])
                     (cfg' := (QState.loop, [], [none]))
-                    hrest (by simp [List.length_reverse] at hn1 ⊢; exact hn1)
+                    hrest h_lt
                   obtain ⟨L', hL'⟩ := this
                   simp at hL'
-end CFGtoPDA
-namespace CFGtoPDA
-open ContextFreeGrammar ContextFreeRule
-variable {T : Type u_pda}
-variable {g : ContextFreeGrammar T}
-set_option maxRecDepth 4096 in
-
-end CFGtoPDA
-
-namespace CFGtoPDA
-
+                ·
+                  have hsplit := pushing_stepCount_split (n := n')
+                    (L := r.output.reverse) (w_arg := w)
+                    (s_stk_arg := γ'.map some ++ [none])
+                    (cfg' := (QState.loop, [], [none]))
+                    hrest h_le
+                  simp only [List.reverse_reverse] at hsplit
+                  have hmap : r.output.map some ++ (γ'.map some ++ [none]) =
+                      (r.output ++ γ').map some ++ [none] := by simp [List.map_append]
+                  rw [hmap] at hsplit
+                  have ih_result := ih _ (Nat.lt_of_lt_of_le (by omega) (Nat.le_refl (n' + 1))) (r.output ++ γ') w hsplit
+                  refine Relation.ReflTransGen.trans ?_ ih_result
+                  exact Relation.ReflTransGen.single ⟨r, hr_mem, ContextFreeRule.Rewrites.head γ'⟩
 /--
 [stack_invariant_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma stack_invariant_step
+private lemma stack_invariant_step
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
-  {c1 c2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
+  {c_1 c_2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
   {L : List (Symbol T g.NT)}
 -- given
-  (hs : (toPDA g).Step c1 c2)
-  (hstk : c1.2.2 = L.map some ++ [none])
-  (hna1 : c1.1 ≠ QState.accept)
-  (hna2 : c2.1 ≠ QState.accept)
-  (hns1 : c1.1 ≠ QState.start) :
+  (h_s : (toPDA g).Step c_1 c_2)
+  (h_stk : c_1.2.2 = L.map some ++ [none])
+  (h_na1 : c_1.1 ≠ QState.accept)
+  (h_na2 : c_2.1 ≠ QState.accept)
+  (h_ns1 : c_1.1 ≠ QState.start) :
 -- imply
-  ∃ L' : List (Symbol T g.NT), c2.2.2 = L'.map some ++ [none] := by
+  ∃ L' : List (Symbol T g.NT), c_2.2.2 = L'.map some ++ [none] := by
 -- proof
-  generalize hc : c1 = cc at hs
-  cases hs with
+  generalize hc : c_1 = cc at h_s
+  cases h_s with
   | mk q q' a pop push inp stk hmem =>
     subst hc
-    simp only [Prod.fst, Prod.snd] at hna1 hna2 hns1 hstk ⊢
     cases pop with
     | none =>
-      simp [Option.toList] at hstk
+      simp [Option.toList] at h_stk
       cases push with
-      | none => exact ⟨L, by simp [Option.toList, hstk]⟩
+      | none => exact ⟨L, by simp [Option.toList, h_stk]⟩
       | some pv =>
         simp [Option.toList]
         cases q with
-        | start => exact absurd rfl hns1
+        | start => exact absurd rfl h_ns1
         | loop => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
         | pushing Lp =>
           cases Lp with
@@ -810,24 +766,24 @@ lemma stack_invariant_step
             | none =>
               simp [toPDA] at hmem
               obtain ⟨_, hpv⟩ := hmem; subst hpv
-              exact ⟨sp :: L, by simp [hstk, List.map_cons, List.cons_append]⟩
-        | accept => exact absurd rfl hna1
+              exact ⟨sp :: L, by simp [h_stk, List.map_cons, List.cons_append]⟩
+        | accept => exact absurd rfl h_na1
     | some p =>
-      simp [Option.toList] at hstk
+      simp [Option.toList] at h_stk
       cases L with
       | nil =>
-        simp at hstk; obtain ⟨hp, hs⟩ := hstk; subst hp; subst hs
+        simp at h_stk; obtain ⟨hp, hs⟩ := h_stk; subst hp; subst hs
         cases q with
         | loop => cases a with
           | some _ => simp [toPDA] at hmem
-          | none => simp [toPDA] at hmem; obtain ⟨hq', _⟩ := hmem; subst hq'; exact absurd rfl hna2
-        | start => exact absurd rfl hns1
+          | none => simp [toPDA] at hmem; obtain ⟨hq', _⟩ := hmem; subst hq'; exact absurd rfl h_na2
+        | start => exact absurd rfl h_ns1
         | pushing Lp => cases Lp with
           | nil => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
           | cons _ _ => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
-        | accept => exact absurd rfl hna1
+        | accept => exact absurd rfl h_na1
       | cons sL L' =>
-        simp at hstk; obtain ⟨hp, hs⟩ := hstk; subst hp
+        simp at h_stk; obtain ⟨hp, hs⟩ := h_stk; subst hp
         cases push with
         | none => exact ⟨L', by simp [Option.toList, hs]⟩
         | some pv =>
@@ -841,118 +797,116 @@ lemma stack_invariant_step
             | nonterminal B => cases a with
               | some _ => simp [toPDA] at hmem
               | none => simp [toPDA] at hmem
-          | start => exact absurd rfl hns1
+          | start => exact absurd rfl h_ns1
           | pushing Lp => cases Lp with
             | nil => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
             | cons _ _ => cases a with | some _ => simp [toPDA] at hmem | none => simp [toPDA] at hmem
-          | accept => exact absurd rfl hna1
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+          | accept => exact absurd rfl h_na1
 
 /--
 [no_target_start](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma no_target_start
+private lemma no_target_start
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
-  {c1 c2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
+  {c_1 c_2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
 -- given
-  (h : (toPDA g).Step c1 c2) :
+  (h : (toPDA g).Step c_1 c_2) :
 -- imply
-  c2.1 ≠ QState.start := by
+  c_2.1 ≠ QState.start := by
 -- proof
-  generalize hc : c1 = cc at h
-  cases h with
-  | mk q q' a pop push inp stk hmem =>
-    subst hc; simp only [Prod.fst]
-    cases q with
-    | start => cases pop <;> cases a <;> simp [toPDA] at hmem <;>
-      (obtain ⟨hq, _⟩ := hmem; simp [hq, QState.start, QState.pushing])
-    | accept => cases pop <;> cases a <;> simp [toPDA] at hmem
-    | loop =>
+  intro hq'
+  obtain ⟨q_src, w_src, stk_src⟩ := c_1
+  obtain ⟨q', a, pop, push, inp, stk, hw, hs_stk, hcfg, hmem⟩ := step_inv_aux h
+  rw [hcfg] at hq'
+  simp at hq'
+  subst hq'
+  cases q_src with
+  | start =>
+    cases a <;> cases pop <;> simp [toPDA] at hmem
+  | accept =>
+    cases a <;> cases pop <;> simp [toPDA] at hmem
+  | loop =>
+    cases a with
+    | none =>
       cases pop with
-      | none => cases a <;> simp [toPDA] at hmem
-      | some val =>
-        cases val with
-        | none => cases a <;> simp [toPDA] at hmem <;>
-          (obtain ⟨hq, _⟩ := hmem; simp [hq, QState.start, QState.accept])
+      | none => simp [toPDA] at hmem
+      | some pv =>
+        cases pv with
+        | none => simp [toPDA] at hmem
         | some sym =>
           cases sym with
-          | terminal t => cases a <;> simp [toPDA] at hmem <;>
-            (obtain ⟨_, hq, _⟩ := hmem; simp [hq, QState.start, QState.loop])
-          | nonterminal A => cases a <;> simp [toPDA] at hmem <;>
-            (obtain ⟨_, _, _, hp⟩ := hmem; simp [hp.1, QState.start, QState.pushing])
-    | pushing Lp =>
-      cases Lp with
-      | nil => cases pop <;> cases a <;> simp [toPDA] at hmem <;>
-        (obtain ⟨hq, _⟩ := hmem; simp [hq, QState.start, QState.loop])
-      | cons s rest => cases pop <;> cases a <;> simp [toPDA] at hmem <;>
-        (obtain ⟨hq, _⟩ := hmem; simp [hq, QState.start, QState.pushing])
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+          | terminal t => simp [toPDA] at hmem
+          | nonterminal A => simp [toPDA] at hmem
+    | some t =>
+      cases pop with
+      | none => simp [toPDA] at hmem
+      | some pv =>
+        cases pv with
+        | none => simp [toPDA] at hmem
+        | some sym =>
+          cases sym with
+          | terminal t2 => simp [toPDA] at hmem
+          | nonterminal A2 => simp [toPDA] at hmem
+  | pushing Lp =>
+    cases Lp with
+    | nil =>
+      cases a <;> cases pop <;> simp [toPDA] at hmem
+    | cons s rest =>
+      cases a <;> cases pop <;> simp [toPDA] at hmem
 
 /--
 [stack_invariant_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma stack_invariant_reaches
+private lemma stack_invariant_reaches
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
-  {c1 c2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
+  {c_1 c_2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
   {L : List (Symbol T g.NT)}
 -- given
-  (h : (toPDA g).Reaches c1 c2)
-  (hstk : c1.2.2 = L.map some ++ [none])
-  (hna1 : c1.1 ≠ QState.accept)
-  (hna2 : c2.1 ≠ QState.accept)
-  (hns1 : c1.1 ≠ QState.start) :
+  (h : (toPDA g).Reaches c_1 c_2)
+  (h_stk : c_1.2.2 = L.map some ++ [none])
+  (h_na2 : c_2.1 ≠ QState.accept)
+  (h_ns1 : c_1.1 ≠ QState.start) :
 -- imply
-  ∃ L' : List (Symbol T g.NT), c2.2.2 = L'.map some ++ [none] := by
+  ∃ L' : List (Symbol T g.NT), c_2.2.2 = L'.map some ++ [none] := by
 -- proof
+  have h' := h
+  clear h'
   induction h with
-  | refl => exact ⟨L, hstk⟩
+  | refl => exact ⟨L, h_stk⟩
   | @tail a_cfg b_cfg hs_prefix hs_last ih_step =>
-    by_cases ha_acc : a_cfg.1 = QState.accept
+    obtain ha_acc | h_not := Classical.em (a_cfg.1 = QState.accept)
     ·
       obtain ⟨q_a, w_a, stk_a⟩ := a_cfg; simp at ha_acc; subst ha_acc
       exact absurd hs_last no_step_from_accept
-    · obtain ⟨L', hL'⟩ := ih_step ha_acc
-      have hns_a : a_cfg.1 ≠ QState.start := by
-        intro heq
-        cases Relation.ReflTransGen.cases_tail hs_prefix with
-        | inl h_eq => rw [h_eq] at heq; exact hns1 heq
-        | inr h_ex =>
-          obtain ⟨mid, _, hmid_step⟩ := h_ex
-          exact no_target_start hmid_step heq
-      exact stack_invariant_step hs_last hL' ha_acc hna2 hns_a
-set_option maxRecDepth 4096 in
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+    ·
+      obtain ⟨L', hL'⟩ := ih_step h_not
+      refine stack_invariant_step hs_last hL' h_not h_na2 ?_
+      intro heq
+      cases Relation.ReflTransGen.cases_tail hs_prefix with
+      | inl h_eq => rw [h_eq] at heq; exact h_ns1 heq
+      | inr h_ex =>
+        obtain ⟨mid, _, hmid_step⟩ := h_ex
+        exact no_target_start hmid_step heq
 
 /--
 [toPDA_language_backward_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_language_backward_aux
-  {T : Type u_pda}
-  {g : ContextFreeGrammar T}
+private lemma toPDA_language_backward_aux
   {T : Type u_pda}
   {g : ContextFreeGrammar T}
   {w : List T}
-  {stk : List (Option (Symbol T g.NT))} :
+  {s_stk : List (Option (Symbol T g.NT))} :
 -- imply
-  (CFGtoPDA.toPDA g).Reaches (CFGtoPDA.QState.start, w, []) (CFGtoPDA.QState.accept, [], stk) → g.Derives [Symbol.nonterminal g.initial] (w.map Symbol.terminal) := by
+  (CFGtoPDA.toPDA g).Reaches (CFGtoPDA.QState.start, w, []) (CFGtoPDA.QState.accept, [], s_stk) → g.Derives [Symbol.nonterminal g.initial] (w.map Symbol.terminal) := by
 -- proof
   intro hreach
   cases Relation.ReflTransGen.cases_head hreach with
-  | inl heq => simp [QState.start, QState.accept] at heq
+  | inl heq => simp at heq
   | inr hex =>
     obtain ⟨mid1, hstep1, hrest1⟩ := hex
     obtain ⟨q1', a1, pop1, push1, inp1, stk1, hw1, hs1, hcfg1, hmem1⟩ := step_inv_aux hstep1
@@ -972,25 +926,25 @@ lemma toPDA_language_backward_aux
           simp [Option.toList] at hcfg1
           rw [hcfg1] at hrest1
           cases Relation.ReflTransGen.cases_tail hrest1 with
-          | inl heq => simp [QState.pushing, QState.accept] at heq
+          | inl heq => simp at heq
           | inr hex2 =>
             obtain ⟨mid2, hrest2, hstep2⟩ := hex2
-            generalize hc_acc : (QState.accept, ([] : List T), stk) = cfg_acc at hstep2
+            generalize hc_acc : (QState.accept, ([] : List T), s_stk) = cfg_acc at hstep2
             cases hstep2 with
             | mk q2 q2' a2 pop2 push2 inp2 stk2 hmem2 =>
               simp only [Prod.mk.injEq] at hc_acc
-              obtain ⟨hq2_acc, hinp2, hstk2_eq⟩ := hc_acc; subst hq2_acc
+              obtain ⟨hq2_acc, hinp2, h_stk2_eq⟩ := hc_acc; subst hq2_acc
               cases pop2 with
               | none =>
                 simp [Option.toList] at *
                 cases q2 with
-                | start => cases a2 <;> simp [toPDA] at hmem2 <;> (obtain ⟨h1, _⟩ := hmem2; simp [QState.accept, QState.pushing] at h1)
+                | start => cases a2 <;> simp [toPDA] at hmem2
                 | accept => cases a2 <;> simp [toPDA] at hmem2
                 | loop => cases a2 <;> simp [toPDA] at hmem2
                 | pushing Lp =>
                   cases Lp with
-                  | nil => cases a2 <;> simp [toPDA] at hmem2 <;> (obtain ⟨h1, _⟩ := hmem2; simp [QState.accept, QState.loop] at h1)
-                  | cons _ _ => cases a2 <;> simp [toPDA] at hmem2 <;> (obtain ⟨h1, _⟩ := hmem2; simp [QState.accept, QState.pushing] at h1)
+                  | nil => cases a2 <;> simp [toPDA] at hmem2
+                  | cons _ _ => cases a2 <;> simp [toPDA] at hmem2
               | some p2 =>
                 simp [Option.toList] at *
                 cases q2 with
@@ -998,10 +952,8 @@ lemma toPDA_language_backward_aux
                 | accept => cases a2 <;> simp [toPDA] at hmem2
                 | pushing Lp2 =>
                   cases Lp2 with
-                  | nil => cases a2 <;> simp [toPDA] at hmem2 <;>
-                    (try obtain ⟨h1, _⟩ := hmem2; simp [QState.accept, QState.loop, QState.pushing] at h1)
-                  | cons _ _ => cases a2 <;> simp [toPDA] at hmem2 <;>
-                    (try obtain ⟨h1, _⟩ := hmem2; simp [QState.accept, QState.loop, QState.pushing] at h1)
+                  | nil => cases a2 <;> simp [toPDA] at hmem2
+                  | cons _ _ => cases a2 <;> simp [toPDA] at hmem2
                 | loop =>
                   cases p2 with
                   | some ss2 =>
@@ -1018,13 +970,12 @@ lemma toPDA_language_backward_aux
                     | none =>
                       simp [toPDA] at hmem2
                       subst hmem2
-                      simp [Option.toList] at hinp2 hstk2_eq hrest2
-                      subst hinp2; subst hstk2_eq
-                      have hgood := stack_invariant_reaches hrest2
-                        (L := []) (by simp)
-                        (by simp [QState.pushing, QState.accept])
-                        (by simp [QState.loop, QState.accept])
-                        (by simp [QState.pushing, QState.start])
+                      simp at hinp2 h_stk2_eq hrest2
+                      subst hinp2; subst h_stk2_eq
+                      have hgood := stack_invariant_reaches (L := []) (h := hrest2)
+                        (h_stk := by simp)
+                        (h_na2 := by simp)
+                        (h_ns1 := by simp)
                       obtain ⟨L', hL'⟩ := hgood
                       simp at hL'
                       cases L' with
@@ -1032,15 +983,17 @@ lemma toPDA_language_backward_aux
                         simp at hL'; subst hL'
                         obtain ⟨m, hm⟩ := stepCount_of_reaches hrest2
                         have hm_ge : m ≥ 2 := by
-                          by_contra hlt; push_neg at hlt
-                          have := pushing_needs_steps m (L := [Symbol.nonterminal g.initial])
-                            (w_arg := inp1) (stk_arg := [none]) (cfg' := (QState.loop, [], [none]))
-                            hm (by simpa using hlt)
+                          by_contra hlt
+                          have hlt' : m < 2 := by omega
+                          have := pushing_needs_steps (k := m)
+                            (L := [Symbol.nonterminal g.initial])
+                            (w_arg := inp1) (s_stk_arg := [none]) (cfg' := (QState.loop, [], [none]))
+                            hm hlt'
                           obtain ⟨L', hL''⟩ := this
                           simp at hL''
-                        have hsplit := pushing_stepCount_split m
+                        have hsplit := pushing_stepCount_split (n := m)
                           (L := [Symbol.nonterminal g.initial]) (w_arg := inp1)
-                          (stk_arg := [none])
+                          (s_stk_arg := [none])
                           (cfg' := (QState.loop, [], [none]))
                           hm hm_ge
                         simp only [List.length_cons, List.length_nil, List.reverse_cons,
@@ -1049,17 +1002,12 @@ lemma toPDA_language_backward_aux
                         exact backward_sim_n (m - 2) [Symbol.nonterminal g.initial] inp1 hsplit
                       | cons _ _ => simp at hL'
 
-end CFGtoPDA
-
-namespace CFGtoPDA
-
 /--
 [toPDA_language_backward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_language_backward
+private lemma toPDA_language_backward
   {T : Type u_pda}
-  {g : ContextFreeGrammar T}
   {g : ContextFreeGrammar T}
   {w : List T} :
 -- imply
@@ -1067,19 +1015,14 @@ lemma toPDA_language_backward
 -- proof
   intro ⟨q, hq, stk, hreach⟩
   simp [toPDA] at hq; subst hq
-  exact toPDA_language_backward_aux g w stk hreach
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+  exact toPDA_language_backward_aux (T := T) (g := g) (w := w) (s_stk := stk) hreach
 
 /--
 [toPDA_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma toPDA_language
+private lemma toPDA_language
   {T : Type u_pda}
-  {g : ContextFreeGrammar T}
   {g : ContextFreeGrammar T} :
 -- imply
   (CFGtoPDA.toPDA g).language = g.language := by
@@ -1087,40 +1030,40 @@ lemma toPDA_language
   ext w
   simp only [PDA.language, PDA.Accepts, ContextFreeGrammar.mem_language_iff]
   constructor
-  · exact toPDA_language_backward g w
-  · intro hderiv
+  ·
+    exact toPDA_language_backward (g := g) (w := w)
+  ·
+    intro hderiv
     obtain ⟨n, hn⟩ := derives_to_derivesIn' hderiv
     refine ⟨QState.accept, Set.mem_singleton _, [], ?_⟩
     apply Relation.ReflTransGen.head
-    · have h := PDA.Step.mk (M := toPDA g) QState.start
-      (QState.pushing [Symbol.nonterminal g.initial])
-      (none : Option T) (none : Option (Option (Symbol T g.NT)))
-      (some none) w [] (by simp [toPDA])
-      simpa [Option.toList] using h
+    ·
+      have h := PDA.Step.mk (M := toPDA g) QState.start
+        (QState.pushing [Symbol.nonterminal g.initial])
+        (none : Option T) (none : Option (Option (Symbol T g.NT)))
+        (some none) w [] (by simp [toPDA])
+      simpa [toPDA, Option.toList] using h
     apply Relation.ReflTransGen.trans
-    · exact toPDA_push_list [Symbol.nonterminal g.initial] w [none]
+    · exact toPDA_push_list (L := [Symbol.nonterminal g.initial]) (i_input := w) (s_stack := [none])
     simp only [List.reverse_cons, List.reverse_nil, List.nil_append, List.map_cons,
       List.map_nil, List.singleton_append]
     apply Relation.ReflTransGen.trans
-    · have := @toPDA_simulates T g n [Symbol.nonterminal g.initial] w [none] hn
-      simpa [List.map] using this
+    ·
+      have := @toPDA_simulates T g n [Symbol.nonterminal g.initial] w [none] hn
+      simpa [List.map, PDA.Reaches] using this
     apply Relation.ReflTransGen.single
-    · have h := PDA.Step.mk (M := toPDA g) QState.loop QState.accept
-      (none : Option T) (some (none : Option (Symbol T g.NT))) none [] []
-      (by simp [toPDA])
-      simpa [Option.toList] using h
-
-end CFGtoPDA
-
-namespace CFGtoPDA
+    ·
+      have h := PDA.Step.mk (M := toPDA g) QState.loop QState.accept
+        (none : Option T) (some (none : Option (Symbol T g.NT))) none [] []
+        (by simp [toPDA])
+      simpa [toPDA, Option.toList] using h
 
 /--
 [cfg_to_pda](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
 -/
 @[path]
-lemma cfg_to_pda
+private lemma main
   {T : Type u_pda}
-  {g : ContextFreeGrammar T}
   {A : Language T}
 -- given
   (h : ContextFree.IsContextFree A) :
@@ -1128,9 +1071,435 @@ lemma cfg_to_pda
   IsPDARecognizable A := by
 -- proof
   obtain ⟨g, rfl⟩ := h
-  exact ⟨_, _, toPDA g, toPDA_language g⟩
+  exact ⟨_, _, toPDA g, toPDA_language (g := g)⟩
 
-end CFGtoPDA
+
+/--
+[toPDA_push_list](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_push_list
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {L : List (Symbol T g.NT)}
+  {input : List T}
+  {stack : List (Option (Symbol T g.NT))} :
+-- imply
+  (toPDA g).Reaches (QState.pushing L, input, stack) (QState.loop, input, L.reverse.map some ++ stack) :=
+-- proof
+  _root_.toPDA_push_list (T := T) (g := g) (L := L) (i_input := input) (s_stack := stack)
+
+/--
+[toPDA_pop_terminal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_pop_terminal
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {t : T}
+  {input : List T}
+  {stack : List (Option (Symbol T g.NT))} :
+-- imply
+  (toPDA g).Reaches (QState.loop, t :: input, some (Symbol.terminal t) :: stack) (QState.loop, input, stack) :=
+-- proof
+  _root_.toPDA_pop_terminal (T := T) (g := g) (t := t) (i_input := input) (s_stack := stack)
+
+/--
+[toPDA_apply_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_apply_rule
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {r : ContextFreeRule T g.NT}
+  {input : List T}
+  {stack : List (Option (Symbol T g.NT))}
+-- given
+  (hr : r ∈ g.rules) :
+-- imply
+  (toPDA g).Reaches (QState.loop, input, some (Symbol.nonterminal r.input) :: stack) (QState.loop, input, r.output.map some ++ stack) :=
+-- proof
+  _root_.toPDA_apply_rule (T := T) (g := g) (r := r) (i_input := input) (s_stack := stack) (h_r := hr)
+
+/--
+[derivesIn'_zero_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.derivesIn'_zero_eq
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {γ δ : List (Symbol T g.NT)}
+-- given
+  (h : DerivesIn' g 0 γ δ) :
+-- imply
+  γ = δ :=
+-- proof
+  _root_.derivesIn'_zero_eq (T := T) (g := g) (γ := γ) (δ := δ) (h := h)
+
+/--
+[derivesIn'_snoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.derivesIn'_snoc
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {n : ℕ}
+  {γ mid δ : List (Symbol T g.NT)}
+-- given
+  (h : DerivesIn' g n γ mid)
+  (hp : g.Produces mid δ) :
+-- imply
+  DerivesIn' g (n + 1) γ δ :=
+-- proof
+  _root_.derivesIn'_snoc (T := T) (g := g) (n := n) (γ := γ) (m_mid := mid) (δ := δ) (h := h) (h_p := hp)
+
+/--
+[derives_to_derivesIn'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.derives_to_derivesIn'
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {γ δ : List (Symbol T g.NT)}
+-- given
+  (h : g.Derives γ δ) :
+-- imply
+  ∃ n, DerivesIn' g n γ δ :=
+-- proof
+  _root_.derives_to_derivesIn' (T := T) (g := g) (γ := γ) (δ := δ) (h := h)
+
+/--
+[produces_cons_terminal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.produces_cons_terminal
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {t : T}
+  {γ' δ : List (Symbol T g.NT)}
+-- given
+  (h : g.Produces (Symbol.terminal t :: γ') δ) :
+-- imply
+  ∃ δ', δ = Symbol.terminal t :: δ' ∧ g.Produces γ' δ' :=
+-- proof
+  _root_.produces_cons_terminal (T := T) (g := g) (t := t) (γ' := γ') (δ := δ) (h := h)
+
+
+/--
+[derivesIn'_cons_terminal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.derivesIn'_cons_terminal
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {n : ℕ}
+  {t : T}
+  {γ' δ : List (Symbol T g.NT)}
+-- given
+  (h : DerivesIn' g n (Symbol.terminal t :: γ') δ) :
+-- imply
+  ∃ δ', δ = Symbol.terminal t :: δ' ∧ DerivesIn' g n γ' δ' :=
+-- proof
+  _root_.derivesIn'_cons_terminal (T := T) (g := g) (n := n) (t := t) (γ' := γ') (δ := δ) (h := h)
+
+/--
+[derivesIn'_nil_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.derivesIn'_nil_inv
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {n : ℕ}
+  {δ : List (Symbol T g.NT)}
+-- given
+  (h : DerivesIn' g n ([] : List (Symbol T g.NT)) δ) :
+-- imply
+  n = 0 ∧ δ = [] :=
+-- proof
+  _root_.derivesIn'_nil_inv (T := T) (g := g) (n := n) (δ := δ) (h := h)
+
+/--
+[leftmost_step_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.leftmost_step_n
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {n : ℕ}
+  {A : g.NT}
+  {γ' target : List (Symbol T g.NT)}
+-- given
+  (h : DerivesIn' g (n + 1) (Symbol.nonterminal A :: γ') target)
+  (h_target : ∀ s ∈ target, ∃ t, s = Symbol.terminal t) :
+-- imply
+  ∃ r ∈ g.rules, r.input = A ∧ ∃ m, m ≤ n ∧ DerivesIn' g m (r.output ++ γ') target :=
+-- proof
+  _root_.leftmost_step_n (T := T) (g := g) (n := n) (A := A) (γ' := γ') (t_target := target) (h := h) (h_target := h_target)
+
+/--
+[toPDA_simulates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_simulates
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T} :
+-- imply
+  ∀ (n : ℕ) (γ : List (Symbol T g.NT)) (w : List T) (extra : List (Option (Symbol T g.NT))), DerivesIn' g n γ (w.map Symbol.terminal) → (toPDA g).Reaches (QState.loop, w, γ.map some ++ extra) (QState.loop, [], extra) :=
+-- proof
+  _root_.toPDA_simulates (T := T) (g := g)
+
+/--
+[derives_cons_same](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.derives_cons_same
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {s : Symbol T g.NT}
+  {γ δ : List (Symbol T g.NT)}
+-- given
+  (h : g.Derives γ δ) :
+-- imply
+  g.Derives (s :: γ) (s :: δ) :=
+-- proof
+  _root_.derives_cons_same (T := T) (g := g) (s := s) (γ := γ) (δ := δ) (h := h)
+
+/--
+[no_step_from_accept](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.no_step_from_accept
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {w' : List T}
+  {stk' : List (Option (Symbol T g.NT))}
+  {cfg'}
+-- given
+  (h : (toPDA g).Step (QState.accept, w', stk') cfg') :
+-- imply
+  False :=
+-- proof
+  _root_.no_step_from_accept (T := T) (g := g) (w' := w') (s_stk' := stk') (cfg' := cfg') (h := h)
+
+/--
+[reaches_from_accept](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.reaches_from_accept
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {w' : List T}
+  {stk' : List (Option (Symbol T g.NT))}
+  {cfg'}
+-- given
+  (h : (toPDA g).Reaches (QState.accept, w', stk') cfg') :
+-- imply
+  cfg' = (QState.accept, w', stk') :=
+-- proof
+  _root_.reaches_from_accept (T := T) (g := g) (w' := w') (s_stk' := stk') (cfg' := cfg') (h := h)
+
+
+/--
+[StepCount.to_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.StepCount.to_reaches
+  {T : Type u_pda}
+  {_ : ContextFreeGrammar T}
+  {M : PDA T σ γ₁}
+  {n c_1 c_2}
+-- given
+  (h : StepCount M n c_1 c_2) :
+-- imply
+  M.Reaches c_1 c_2 :=
+-- proof
+  _root_.StepCount_to_reaches_path (T := T) (M := M) (n := n) (c_1 := c_1) (c_2 := c_2) (h := h)
+
+/--
+[StepCount.snoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.StepCount.snoc
+  {T : Type u_pda}
+  {_ : ContextFreeGrammar T}
+  {M : PDA T σ γ₁}
+  {n : ℕ}
+  {c_1 c_2 c_3 : PDA.Config (α := T) (σ := σ) (γ := γ₁)}
+-- given
+  (h_0 : StepCount M n c_1 c_2)
+  (h1 : M.Step c_2 c_3) :
+-- imply
+  StepCount M (n + 1) c_1 c_3 :=
+-- proof
+  _root_.StepCount_snoc_path (T := T) (M := M) (n := n) (c_1 := c_1) (c_2 := c_2) (c_3 := c_3) (h_0 := h_0) (h_1 := h1)
+
+/--
+[stepCount_of_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.stepCount_of_reaches
+  {T : Type u_pda}
+  {_ : ContextFreeGrammar T}
+  {M : PDA T σ γ₁}
+  {c_1 c_2 : PDA.Config (α := T) (σ := σ) (γ := γ₁)}
+-- given
+  (h : M.Reaches c_1 c_2) :
+-- imply
+  ∃ n, StepCount M n c_1 c_2 :=
+-- proof
+  _root_.stepCount_of_reaches (T := T) (M := M) (c_1 := c_1) (c_2 := c_2) (h := h)
+
+/--
+[step_inv_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.step_inv_aux
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {q_src : QState T g.NT}
+  {w_src : List T}
+  {s_stk_src : List (Option (Symbol T g.NT))}
+  {cfg'}
+-- given
+  (h : (toPDA g).Step (q_src, w_src, s_stk_src) cfg') :
+-- imply
+  ∃ (q' : QState T g.NT) (a : Option T) (pop push : Option (Option (Symbol T g.NT))) (inp : List T) (stk : List (Option (Symbol T g.NT))), w_src = a.toList ++ inp ∧ s_stk_src = pop.toList ++ stk ∧ cfg' = (q', inp, push.toList ++ stk) ∧ (q', push) ∈ (toPDA g).step q_src a pop :=
+-- proof
+  _root_.step_inv_aux (T := T) (g := g) (q_src := q_src) (w_src := w_src) (s_stk_src := s_stk_src) (cfg' := cfg') (h := h)
+
+/--
+[pushing_stepCount_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.pushing_stepCount_split
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {n : ℕ}
+  {L : List (Symbol T g.NT)}
+  {w_arg : List T}
+  {stk_arg : List (Option (Symbol T g.NT))}
+  {cfg'}
+-- given
+  (h : StepCount (toPDA g) n (QState.pushing L, w_arg, stk_arg) cfg')
+  (hn : n ≥ L.length + 1) :
+-- imply
+  StepCount (toPDA g) (n - (L.length + 1)) (QState.loop, w_arg, L.reverse.map some ++ stk_arg) cfg' :=
+-- proof
+  _root_.pushing_stepCount_split (T := T) (g := g) (n := n) (L := L) (w_arg := w_arg) (s_stk_arg := stk_arg) (cfg' := cfg') (h := h) (h_n := hn)
+
+/--
+[pushing_needs_steps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.pushing_needs_steps
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {k : ℕ}
+  {L : List (Symbol T g.NT)}
+  {w_arg : List T}
+  {stk_arg : List (Option (Symbol T g.NT))}
+  {cfg'}
+-- given
+  (h : StepCount (toPDA g) k (QState.pushing L, w_arg, stk_arg) cfg')
+  (h_k : k < L.length + 1) :
+-- imply
+  ∃ L', cfg'.1 = QState.pushing L' :=
+-- proof
+  _root_.pushing_needs_steps (T := T) (g := g) (k := k) (L := L) (w_arg := w_arg) (s_stk_arg := stk_arg) (cfg' := cfg') (h := h) (h_k := h_k)
+
+/--
+[backward_sim_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.backward_sim_n
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T} :
+-- imply
+  ∀ (n : ℕ) (γ : List (Symbol T g.NT)) (w : List T), StepCount (toPDA g) n (QState.loop, w, γ.map some ++ [none]) (QState.loop, [], [none]) → g.Derives γ (w.map Symbol.terminal) :=
+-- proof
+  _root_.backward_sim_n (T := T) (g := g)
+
+
+/--
+[stack_invariant_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.stack_invariant_step
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {c_1 c_2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
+  {L : List (Symbol T g.NT)}
+-- given
+  (hs : (toPDA g).Step c_1 c_2)
+  (h_stk : c_1.2.2 = L.map some ++ [none])
+  (h_na1 : c_1.1 ≠ QState.accept)
+  (h_na2 : c_2.1 ≠ QState.accept)
+  (h_ns1 : c_1.1 ≠ QState.start) :
+-- imply
+  ∃ L' : List (Symbol T g.NT), c_2.2.2 = L'.map some ++ [none] :=
+-- proof
+  _root_.stack_invariant_step (T := T) (g := g) (c_1 := c_1) (c_2 := c_2) (L := L) (h_s := hs) (h_stk := h_stk) (h_na1 := h_na1) (h_na2 := h_na2) (h_ns1 := h_ns1)
+
+/--
+[no_target_start](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.no_target_start
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {c_1 c_2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
+-- given
+  (h : (toPDA g).Step c_1 c_2) :
+-- imply
+  c_2.1 ≠ QState.start :=
+-- proof
+  _root_.no_target_start (T := T) (g := g) (c_1 := c_1) (c_2 := c_2) (h := h)
+
+/--
+[stack_invariant_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.stack_invariant_reaches
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {c_1 c_2 : PDA.Config (α := T) (σ := QState T g.NT) (γ := Option (Symbol T g.NT))}
+  {L : List (Symbol T g.NT)}
+-- given
+  (h : (toPDA g).Reaches c_1 c_2)
+  (h_stk : c_1.2.2 = L.map some ++ [none])
+  (h_na1 : c_1.1 ≠ QState.accept)
+  (h_na2 : c_2.1 ≠ QState.accept)
+  (h_ns1 : c_1.1 ≠ QState.start) :
+-- imply
+  ∃ L' : List (Symbol T g.NT), c_2.2.2 = L'.map some ++ [none] :=
+-- proof
+  (fun _ : c_1.1 ≠ QState.accept => _root_.stack_invariant_reaches (T := T) (g := g) (c_1 := c_1) (c_2 := c_2) (L := L) (h := h) (h_stk := h_stk) (h_na2 := h_na2) (h_ns1 := h_ns1)) h_na1
+
+/--
+[toPDA_language_backward_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_language_backward_aux
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {w : List T}
+  {stk : List (Option (Symbol T g.NT))} :
+-- imply
+  (CFGtoPDA.toPDA g).Reaches (CFGtoPDA.QState.start, w, []) (CFGtoPDA.QState.accept, [], stk) → g.Derives [Symbol.nonterminal g.initial] (w.map Symbol.terminal) :=
+-- proof
+  _root_.toPDA_language_backward_aux (T := T) (g := g) (w := w) (s_stk := stk)
+
+/--
+[toPDA_language_backward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_language_backward
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T}
+  {w : List T} :
+-- imply
+  (toPDA g).Accepts w → g.Derives [Symbol.nonterminal g.initial] (w.map Symbol.terminal) :=
+-- proof
+  _root_.toPDA_language_backward (T := T) (g := g) (w := w)
+
+/--
+[toPDA_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.toPDA_language
+  {T : Type u_pda}
+  {g : ContextFreeGrammar T} :
+-- imply
+  (CFGtoPDA.toPDA g).language = g.language :=
+-- proof
+  _root_.toPDA_language (T := T) (g := g)
+
+/--
+[cfg_to_pda](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFGtoPDA.lean)
+-/
+public abbrev CFGtoPDA.cfg_to_pda
+  {T : Type u_pda}
+  {_ : ContextFreeGrammar T}
+  {A : Language T}
+-- given
+  (h : ContextFree.IsContextFree A) :
+-- imply
+  IsPDARecognizable A :=
+-- proof
+  _root_.main (T := T) (A := A) (h := h)
 
 
 -- created on 2026-10-23

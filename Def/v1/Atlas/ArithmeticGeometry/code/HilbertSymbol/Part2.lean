@@ -48,7 +48,9 @@ namespace realHilbertSymbol
 /-- Helper: when $\|a\| \le \|b\|$, the quotient $a/b$ lies in $\mathbb{Z}_p$
 (has $p$-adic norm $\le 1$). -/
 noncomputable def toZpDiv {a b : ℚ_[p]} (h : ‖a‖ ≤ ‖b‖) : ℤ_[p] :=
-  ⟨a / b, by rw [norm_div]; exact div_le_one_of_le₀ h (norm_nonneg _)⟩
+  ⟨a / b, by
+    rw [PadicInt.mem_subring_iff, norm_div]
+    exact div_le_one_of_le₀ h (norm_nonneg _)⟩
 
 /-- Inclusion of $p$-adic integer units into $p$-adic field units: $\mathbb{Z}_p^\times
 \hookrightarrow \mathbb{Q}_p^\times$. -/

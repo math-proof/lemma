@@ -7,7 +7,7 @@ Authors: Adam Kiezun, Muse Spark 1.3, Codex
 module
 
 public import Mathlib.Geometry.Manifold.Submersion
-public import all Mathlib.Geometry.Manifold.Submersion
+import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
 
@@ -90,4 +90,20 @@ def submersionCompDomChart [I.Boundaryless] [J.Boundaryless]
   hf.domChart.trans <| submersionCompLift (I := I) (J := J) hf.equiv hf.codChart ψ
 
 end MathlibExt.Geometry.Manifold.SubmersionCompWanted
+
+universe v1 v2 v3 v4 v5 v6 v7 v8
+public theorem MathlibExt.Geometry.Manifold.SubmersionCompWanted.IsSubmersionOfComplement.mk_of_forall
+    {𝕜 : Type v1} [NontriviallyNormedField 𝕜]
+    {E : Type v2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {E'' : Type v3} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+    {H : Type v4} [TopologicalSpace H]
+    {G : Type v5} [TopologicalSpace G]
+    {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G}
+    {M : Type v6} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type v7} [TopologicalSpace N] [ChartedSpace G N]
+    {n : ℕ∞ω}
+    {F : Type v8} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    {f : M → N}
+    (h : ∀ x : M, IsSubmersionAtOfComplement F I J n f x) :
+    IsSubmersionOfComplement F I J n f := h
 end

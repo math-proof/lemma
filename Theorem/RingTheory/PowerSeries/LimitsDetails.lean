@@ -11,7 +11,7 @@ module
 public import Mathlib
 public import Def.RingTheory.PowerSeries.Limits.Part2
 public import Theorem.PowerSeries.Limits
-public import Theorem.PowerSeries.XnEquivalence
+public import Lemma.PowerSeries.XnEquivalence
 open scoped Polynomial
 
 /-!

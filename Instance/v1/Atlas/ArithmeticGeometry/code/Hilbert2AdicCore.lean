@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.ArithmeticGeometry.code.HilbertSymbol.Part2
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol
 public import Def.v1.Atlas.ArithmeticGeometry.code.Hilbert2AdicCore
 @[expose] public section
 

@@ -1,356 +1,236 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.HilbertSymbol.Part2
-open hilbertSymbol padicHilbertSymbol realHilbertSymbol HilbertSymbol
+module
+public import Initialize.Tactic.Attr.Basic
+public import Notation.Algebra.Power
+public import Def.v1.Atlas.ArithmeticGeometry.code.HilbertSymbol.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 999999
+open hilbertSymbol padicHilbertSymbol realHilbertSymbol HilbertSymbol Polynomial
 open scoped Classical
 
-
-namespace hilbertSymbol
 
 /--
 [eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_or_neg_one
-  {F : Type*}
+private lemma main
   [Field F]
-  [Field F]
-  {a b : Fˣ} :
+-- given
+  (a b : Fˣ) :
 -- imply
   hilbertSymbol F a b = 1 ∨ hilbertSymbol F a b = -1 := by
 -- proof
   unfold hilbertSymbol; split_ifs <;> simp
 
-end hilbertSymbol
-
-namespace hilbertSymbol
-
 /--
 [sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma sq
-  {F : Type*}
+private lemma hilbertSymbol_sq_path
   [Field F]
-  [Field F]
-  {a b : Fˣ} :
+-- given
+  (a b : Fˣ) :
 -- imply
   hilbertSymbol F a b ^ 2 = 1 := by
 -- proof
-  obtain h | h <;> simp [h] := eq_one_or_neg_one a b
-
-end hilbertSymbol
-
-namespace hilbertSymbol
+  obtain h | h := main a b <;> simp [h]
 
 /--
 [ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma ne_zero
-  {F : Type*}
+private lemma hilbertSymbol_ne_zero_path
   [Field F]
-  [Field F]
-  {a b : Fˣ} :
+-- given
+  (a b : Fˣ) :
 -- imply
   hilbertSymbol F a b ≠ 0 := by
 -- proof
-  obtain h | h <;> simp [h] := eq_one_or_neg_one a b
-
-end hilbertSymbol
-
-namespace padicHilbertSymbol
-
-/--
-[eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
--/
-@[path]
-lemma eq_one_iff
-  {F : Type*}
-  [Field F]
-  [Field F]
-  {a b : Fˣ} :
--- imply
-  hilbertSymbol F a b = 1 ↔ HilbertSymbol.IsSolvable F a b :=
--- proof
-  hilbertSymbol.eq_one_iff
-
-end padicHilbertSymbol
-
-namespace padicHilbertSymbol
-
-/--
-[eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
--/
-@[path]
-lemma eq_neg_one_iff
-  {F : Type*}
-  [Field F]
-  [Field F]
-  {a b : Fˣ} :
--- imply
-  hilbertSymbol F a b = -1 ↔ ¬HilbertSymbol.IsSolvable F a b :=
--- proof
-  hilbertSymbol.eq_neg_one_iff
-
-end padicHilbertSymbol
-
-namespace padicHilbertSymbol
+  obtain h | h := main a b <;> simp [h]
 
 /--
 [eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_or_neg_one
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma padicHilbertSymbol_eq_one_or_neg_one_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p a b = 1 ∨ padicHilbertSymbol p a b = -1 :=
 -- proof
-  hilbertSymbol.eq_one_or_neg_one a b
-
-end padicHilbertSymbol
-
-namespace padicHilbertSymbol
+  main a b
 
 /--
 [sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma sq
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma padicHilbertSymbol_sq_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p a b ^ 2 = 1 :=
 -- proof
-  hilbertSymbol.sq a b
-
-end padicHilbertSymbol
-
-namespace padicHilbertSymbol
+  hilbertSymbol_sq_path a b
 
 /--
 [ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma ne_zero
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma padicHilbertSymbol_ne_zero_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p a b ≠ 0 :=
 -- proof
-  hilbertSymbol.ne_zero a b
-
-end padicHilbertSymbol
-
-namespace realHilbertSymbol
+  hilbertSymbol_ne_zero_path a b
 
 /--
 [eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_iff
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma padicHilbertSymbol_eq_one_iff_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
 -- imply
-  padicHilbertSymbol p a b = 1 ↔ ∃ x y : ℚ_[p], (a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2 = 1 :=
+  padicHilbertSymbol p a b = 1 ↔ ∃ x y : ℚ_[p], (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y² = 1 :=
 -- proof
   hilbertSymbol.eq_one_iff
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
 
 /--
 [eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_neg_one_iff
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma padicHilbertSymbol_eq_neg_one_iff_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
 -- imply
-  padicHilbertSymbol p a b = -1 ↔ ¬∃ x y : ℚ_[p], (a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2 = 1 :=
+  padicHilbertSymbol p a b = -1 ↔ ¬∃ x y : ℚ_[p], (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y² = 1 :=
 -- proof
   hilbertSymbol.eq_neg_one_iff
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
 
 /--
 [eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_or_neg_one
-  {F : Type*}
-  [Field F]
-  {a b : ℝˣ} :
+private lemma realHilbertSymbol_eq_one_or_neg_one_path
+-- given
+  (a b : ℝˣ) :
 -- imply
   realHilbertSymbol a b = 1 ∨ realHilbertSymbol a b = -1 :=
 -- proof
-  hilbertSymbol.eq_one_or_neg_one a b
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
+  main a b
 
 /--
 [sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma sq
-  {F : Type*}
-  [Field F]
-  {a b : ℝˣ} :
+private lemma realHilbertSymbol_sq_path
+-- given
+  (a b : ℝˣ) :
 -- imply
   realHilbertSymbol a b ^ 2 = 1 :=
 -- proof
-  hilbertSymbol.sq a b
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
+  hilbertSymbol_sq_path a b
 
 /--
 [ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma ne_zero
-  {F : Type*}
-  [Field F]
-  {a b : ℝˣ} :
+private lemma realHilbertSymbol_ne_zero_path
+-- given
+  (a b : ℝˣ) :
 -- imply
   realHilbertSymbol a b ≠ 0 :=
 -- proof
-  hilbertSymbol.ne_zero a b
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
+  hilbertSymbol_ne_zero_path a b
 
 /--
 [isSolvable_of_pos_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_of_pos_left
-  {F : Type*}
-  [Field F]
+private lemma realHilbertSymbol_isSolvable_of_pos_left_path
   {a b : ℝˣ}
 -- given
-  (ha : (0 : ℝ) < (a : ℝ)) :
+  (h_a : (0 : ℝ) < (a : ℝ)) :
 -- imply
-  HilbertSymbol.IsSolvable ℝ a b :=
+  HilbertSymbol.IsSolvable ℝ a b := by
 -- proof
-  ⟨√((a : ℝ)⁻¹), 0, by
-    simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, add_zero]
-    rw [_root_.sq, ← Real.sqrt_mul (inv_nonneg.mpr (le_of_lt ha)),
-      Real.sqrt_mul_self (inv_nonneg.mpr (le_of_lt ha))]
-    exact mul_inv_cancel₀ (ne_of_gt ha)⟩
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
+  refine ⟨√((a : ℝ)⁻¹), 0, ?_⟩
+  simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, add_zero]
+  rw [_root_.sq, ← Real.sqrt_mul (inv_nonneg.mpr (le_of_lt h_a)),
+    Real.sqrt_mul_self (inv_nonneg.mpr (le_of_lt h_a))]
+  exact mul_inv_cancel₀ (ne_of_gt h_a)
 
 /--
 [isSolvable_of_pos_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_of_pos_right
-  {F : Type*}
-  [Field F]
+private lemma realHilbertSymbol_isSolvable_of_pos_right_path
   {a b : ℝˣ}
 -- given
-  (hb : (0 : ℝ) < (b : ℝ)) :
+  (h_b : (0 : ℝ) < (b : ℝ)) :
 -- imply
-  HilbertSymbol.IsSolvable ℝ a b :=
+  HilbertSymbol.IsSolvable ℝ a b := by
 -- proof
-  ⟨0, √((b : ℝ)⁻¹), by
-    simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_add]
-    rw [_root_.sq, ← Real.sqrt_mul (inv_nonneg.mpr (le_of_lt hb)),
-      Real.sqrt_mul_self (inv_nonneg.mpr (le_of_lt hb))]
-    exact mul_inv_cancel₀ (ne_of_gt hb)⟩
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
+  refine ⟨0, √((b : ℝ)⁻¹), ?_⟩
+  simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_add]
+  rw [_root_.sq, ← Real.sqrt_mul (inv_nonneg.mpr (le_of_lt h_b)),
+    Real.sqrt_mul_self (inv_nonneg.mpr (le_of_lt h_b))]
+  exact mul_inv_cancel₀ (ne_of_gt h_b)
 
 /--
 [not_isSolvable_of_both_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma not_isSolvable_of_both_neg
-  {F : Type*}
-  [Field F]
+private lemma realHilbertSymbol_not_isSolvable_of_both_neg_path
   {a b : ℝˣ}
 -- given
-  (ha : (a : ℝ) < 0)
-  (hb : (b : ℝ) < 0) :
+  (h_a : (a : ℝ) < 0)
+  (h_b : (b : ℝ) < 0) :
 -- imply
   ¬HilbertSymbol.IsSolvable ℝ a b := by
 -- proof
-  rintro ⟨x, y, hxy⟩
-  have h1 : (a : ℝ) * x ^ 2 ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (le_of_lt ha) (sq_nonneg x)
-  have h2 : (b : ℝ) * y ^ 2 ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (le_of_lt hb) (sq_nonneg y)
+  rintro ⟨x, y, h_xy⟩
+  have h1 : (a : ℝ) * x² ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (le_of_lt h_a) (sq_nonneg x)
+  have h2 : (b : ℝ) * y² ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (le_of_lt h_b) (sq_nonneg y)
   linarith
-
-end realHilbertSymbol
-
-namespace realHilbertSymbol
 
 /--
 [eq_neg_one_iff_both_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_neg_one_iff_both_neg
-  {F : Type*}
-  [Field F]
+private lemma realHilbertSymbol_eq_neg_one_iff_both_neg_path
   {a b : ℝˣ} :
 -- imply
   realHilbertSymbol a b = -1 ↔ (a : ℝ) < 0 ∧ (b : ℝ) < 0 := by
 -- proof
   rw [realHilbertSymbol, hilbertSymbol.eq_neg_one_iff]
   constructor
-  · intro hns
+  ·
+    intro hns
     constructor
-    · by_contra ha
-      push Not at ha
-      exact hns (isSolvable_of_pos_left (lt_of_le_of_ne ha (Ne.symm a.ne_zero)))
-    · by_contra hb
-      push Not at hb
-      exact hns (isSolvable_of_pos_right (lt_of_le_of_ne hb (Ne.symm b.ne_zero)))
-  · rintro ⟨ha, hb⟩
-    exact not_isSolvable_of_both_neg ha hb
-end realHilbertSymbol
-namespace HilbertSymbol
-section SolvableRepresentsZero
-
-
-namespace HilbertSymbol
+    ·
+      by_contra h_a
+      push Not at h_a
+      exact hns (realHilbertSymbol_isSolvable_of_pos_left_path (lt_of_le_of_ne h_a (Ne.symm a.ne_zero)))
+    ·
+      by_contra h_b
+      push Not at h_b
+      exact hns (realHilbertSymbol_isSolvable_of_pos_right_path (lt_of_le_of_ne h_b (Ne.symm b.ne_zero)))
+  ·
+    rintro ⟨h_a, h_b⟩
+    exact realHilbertSymbol_not_isSolvable_of_both_neg_path h_a h_b
 
 /--
 [IsSolvable.representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma IsSolvable.representsZero
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_IsSolvable_representsZero_path
   [Field F]
   [CharZero F]
   {a b : Fˣ}
@@ -359,80 +239,61 @@ lemma IsSolvable.representsZero
 -- imply
   RepresentsZero F a b := by
 -- proof
-  obtain ⟨x₀, y₀, hxy⟩ := h
-  exact ⟨x₀, y₀, 1, Or.inr (Or.inr one_ne_zero), by rw [one_pow]; exact hxy.symm⟩
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  obtain ⟨x₀, y₀, h_xy⟩ := h
+  exact ⟨x₀, y₀, 1, Or.inr (Or.inr one_ne_zero), by rwa [one_pow, eq_comm]⟩
 
 /--
 [y_ne_zero_of_binary_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma y_ne_zero_of_binary_zero
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_y_ne_zero_of_binary_zero_path
   [Field F]
   [CharZero F]
   {a b : Fˣ}
   {x₀ y₀ : F}
 -- given
-  (hx₀ : x₀ ≠ 0)
-  (h0 : (a : F) * x₀ ^ 2 + (b : F) * y₀ ^ 2 = 0) :
+  (h_x0 : x₀ ≠ 0)
+  (h_0 : (a : F) * x₀² + (b : F) * y₀² = 0) :
 -- imply
   y₀ ≠ 0 := by
 -- proof
-  intro hy
-  rw [hy, zero_pow (by norm_num : 2 ≠ 0), mul_zero, add_zero] at h0
-  obtain ha | hx := mul_eq_zero.mp h0
-  · exact a.ne_zero ha
-  · exact hx₀ (pow_eq_zero_iff two_ne_zero |>.mp hx)
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  intro h_y
+  rw [h_y, zero_pow (by norm_num : 2 ≠ 0), mul_zero, add_zero] at h_0
+  obtain h_a | h_x := mul_eq_zero.mp h_0
+  · exact a.ne_zero h_a
+  · exact h_x0 (pow_eq_zero_iff two_ne_zero |>.mp h_x)
 
 /--
 [binary_form_represents_all](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma binary_form_represents_all
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_binary_form_represents_all_path
   [Field F]
   [CharZero F]
   {a b : Fˣ}
-  {x₀ y₀ : F}
-  {c : F}
+  {x₀ y₀ c : F}
 -- given
-  (hx₀ : x₀ ≠ 0)
-  (h0 : (a : F) * x₀ ^ 2 + (b : F) * y₀ ^ 2 = 0) :
+  (h_x0 : x₀ ≠ 0)
+  (h_0 : (a : F) * x₀² + (b : F) * y₀² = 0) :
 -- imply
-  ∃ x y : F, (a : F) * x ^ 2 + (b : F) * y ^ 2 = c := by
+  ∃ x y : F, (a : F) * x² + (b : F) * y² = c := by
 -- proof
   set α := y₀ / x₀
-  have hα : α ≠ 0 := div_ne_zero (y_ne_zero_of_binary_zero hx₀ h0) hx₀
-  have ha : (a : F) = -(b : F) * α ^ 2 := by
-    have hx₀2 : x₀ ^ 2 ≠ 0 := pow_ne_zero 2 hx₀
+  have hα : α ≠ 0 := div_ne_zero (HilbertSymbol_y_ne_zero_of_binary_zero_path h_x0 h_0) h_x0
+  have h_a : (a : F) = -(b : F) * α² := by
+    have h_x02 : x₀² ≠ 0 := pow_ne_zero 2 h_x0
     rw [div_pow,
-      show -(b : F) * (y₀ ^ 2 / x₀ ^ 2) = -(b : F) * y₀ ^ 2 / x₀ ^ 2 from by ring,
-      eq_div_iff hx₀2]
-    linear_combination h0
+      show -(b : F) * (y₀² / x₀²) = -(b : F) * y₀² / x₀² by ring,
+      eq_div_iff h_x02]
+    linear_combination h_0
   refine ⟨(c / (b : F) - 1) / (2 * α), (1 + c / (b : F)) / 2, ?_⟩
-  rw [ha]; field_simp; ring
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [h_a]; field_simp; ring
 
 /--
 [RepresentsZero.isSolvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma RepresentsZero.isSolvable
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_RepresentsZero_isSolvable_path
   [Field F]
   [CharZero F]
   {a b : Fˣ}
@@ -441,61 +302,46 @@ lemma RepresentsZero.isSolvable
 -- imply
   IsSolvable F a b := by
 -- proof
-  obtain ⟨x, y, z, hne, heq⟩ := h
-  by_cases hz : z ≠ 0
-  ·
+  obtain ⟨x, y, z, h_ne, h_eq⟩ := h
+  if h_z : z ≠ 0 then
     refine ⟨x / z, y / z, ?_⟩
-    have hz2 : z ^ 2 ≠ 0 := pow_ne_zero 2 hz
+    have hz2 : z² ≠ 0 := pow_ne_zero 2 h_z
     rw [div_pow, div_pow, ← mul_div_assoc, ← mul_div_assoc, ← add_div,
       div_eq_one_iff_eq hz2]
-    exact heq.symm
-  ·
-    push Not at hz; subst hz
-    rw [zero_pow (by norm_num : 2 ≠ 0)] at heq
-    have h0 : (a : F) * x ^ 2 + (b : F) * y ^ 2 = 0 := heq.symm
-    have hx : x ≠ 0 := by
-      obtain hx | hy | hz' := hne
-      · exact hx
-      · intro hx_eq
-        rw [hx_eq, zero_pow (by norm_num : 2 ≠ 0), mul_zero, zero_add] at h0
-        obtain hb | hy2 := mul_eq_zero.mp h0
-        · exact b.ne_zero hb
-        · exact hy (pow_eq_zero_iff two_ne_zero |>.mp hy2)
-      · exact absurd rfl hz'
-    exact binary_form_represents_all hx h0 1
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+    simpa using h_eq.symm
+  else
+    push Not at h_z; subst h_z
+    rw [zero_pow (by norm_num : 2 ≠ 0)] at h_eq
+    have h_0 : (a : F) * x² + (b : F) * y² = 0 := h_eq.symm
+    refine HilbertSymbol_binary_form_represents_all_path ?_ h_0
+    obtain h_x | h_y | hz' := h_ne
+    · exact h_x
+    ·
+      intro hx_eq
+      rw [hx_eq, zero_pow (by norm_num : 2 ≠ 0), mul_zero, zero_add] at h_0
+      obtain h_b | hy2 := mul_eq_zero.mp h_0
+      · exact b.ne_zero h_b
+      · exact h_y (pow_eq_zero_iff two_ne_zero |>.mp hy2)
+    · exact absurd rfl hz'
 
 /--
 [isSolvable_iff_representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_iff_representsZero
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_isSolvable_iff_representsZero_path
   [Field F]
   [CharZero F]
   {a b : Fˣ} :
 -- imply
   IsSolvable F a b ↔ RepresentsZero F a b :=
 -- proof
-  ⟨IsSolvable.representsZero, RepresentsZero.isSolvable⟩
-end SolvableRepresentsZero
-section RepresentsZeroNorm
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  ⟨HilbertSymbol_IsSolvable_representsZero_path, HilbertSymbol_RepresentsZero_isSolvable_path⟩
 
 /--
 [IsNormFromSqrtExt.representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma IsNormFromSqrtExt.representsZero
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_IsNormFromSqrtExt_representsZero_path
   [Field F]
   [CharZero F]
   {a b : Fˣ}
@@ -504,21 +350,15 @@ lemma IsNormFromSqrtExt.representsZero
 -- imply
   RepresentsZero F a b := by
 -- proof
-  obtain ⟨z, y, hzy⟩ := h
+  obtain ⟨z, y, h_zy⟩ := h
   refine ⟨1, y, z, Or.inl one_ne_zero, ?_⟩
-  rw [one_pow, mul_one]; linear_combination hzy
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [one_pow, mul_one]; linear_combination h_zy
 
 /--
 [RepresentsZero.isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma RepresentsZero.isNormFromSqrtExt
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_RepresentsZero_isNormFromSqrtExt_path
   [Field F]
   [CharZero F]
   {a b : Fˣ}
@@ -527,65 +367,54 @@ lemma RepresentsZero.isNormFromSqrtExt
 -- imply
   IsNormFromSqrtExt F a b := by
 -- proof
-  obtain ⟨x, y, z, hne, heq⟩ := h
-  by_cases hx : x ≠ 0
-  ·
+  obtain ⟨x, y, z, h_ne, h_eq⟩ := h
+  if h_x : x ≠ 0 then
     refine ⟨z / x, y / x, ?_⟩
-    have hx2 : x ^ 2 ≠ 0 := pow_ne_zero 2 hx
-    field_simp; linear_combination heq
-  ·
-    push Not at hx; subst hx
-    simp only [zero_pow (by norm_num : 2 ≠ 0), mul_zero, zero_add] at heq
-    have hy : y ≠ 0 := by
-      obtain h1 | h2 | h3 := hne
+    have hx2 : x² ≠ 0 := pow_ne_zero 2 h_x
+    field_simp; linear_combination h_eq
+  else
+    push Not at h_x; subst h_x
+    simp only [zero_pow (by norm_num : 2 ≠ 0), mul_zero, zero_add] at h_eq
+    have h_y : y ≠ 0 := by
+      obtain h1 | h2 | h3 := h_ne
       · exact absurd rfl h1
       · exact h2
-      · intro hy_eq; rw [hy_eq, zero_pow (by norm_num : 2 ≠ 0), mul_zero] at heq
-        exact h3 (pow_eq_zero_iff two_ne_zero |>.mp heq)
-    have hz : z ≠ 0 := by
-      intro hz_eq; rw [hz_eq, zero_pow (by norm_num : 2 ≠ 0)] at heq
-      obtain hb | hy2 := mul_eq_zero.mp heq.symm
-      · exact b.ne_zero hb
-      · exact hy (pow_eq_zero_iff two_ne_zero |>.mp hy2)
+      ·
+        intro hy_eq
+        rw [hy_eq, zero_pow (by norm_num : 2 ≠ 0), mul_zero] at h_eq
+        exact h3 (pow_eq_zero_iff two_ne_zero |>.mp h_eq)
+    have h_z : z ≠ 0 := by
+      intro hz_eq; rw [hz_eq, zero_pow (by norm_num : 2 ≠ 0)] at h_eq
+      obtain h_b | hy2 := mul_eq_zero.mp h_eq.symm
+      · exact b.ne_zero h_b
+      · exact h_y (pow_eq_zero_iff two_ne_zero |>.mp hy2)
     set γ := z / y
-    have hγ : γ ≠ 0 := div_ne_zero hz hy
-    have hb_eq : (b : F) = γ ^ 2 := by
-      rw [div_pow, eq_div_iff (pow_ne_zero 2 hy)]; exact heq.symm
+    have hγ : γ ≠ 0 := div_ne_zero h_z h_y
+    have hb_eq : (b : F) = γ² := by
+      rw [div_pow, eq_div_iff (pow_ne_zero 2 h_y)]
+      simpa using h_eq.symm
     refine ⟨((a : F) + 1) / 2, ((a : F) - 1) / (2 * γ), ?_⟩
     rw [hb_eq]; field_simp; ring
-
-end HilbertSymbol
-
-namespace HilbertSymbol
 
 /--
 [representsZero_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma representsZero_iff_isNormFromSqrtExt
-  {F : Type*}
-  [Field F]
+private lemma HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path
   [Field F]
   [CharZero F]
   {a b : Fˣ} :
 -- imply
   RepresentsZero F a b ↔ IsNormFromSqrtExt F a b :=
 -- proof
-  ⟨RepresentsZero.isNormFromSqrtExt, IsNormFromSqrtExt.representsZero⟩
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  ⟨HilbertSymbol_RepresentsZero_isNormFromSqrtExt_path, HilbertSymbol_IsNormFromSqrtExt_representsZero_path⟩
 
 /--
 [toZpDiv_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma toZpDiv_coe
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_toZpDiv_coe_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]}
 -- given
   (h : ‖a‖ ≤ ‖b‖) :
@@ -594,377 +423,286 @@ lemma toZpDiv_coe
 -- proof
   rfl
 
-end HilbertSymbol
-
-namespace HilbertSymbol
-
 /--
 [ne_zero_of_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma ne_zero_of_norm_le
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_ne_zero_of_norm_le_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]}
 -- given
-  (ha : a ≠ 0)
+  (h_a : a ≠ 0)
   (h : ‖a‖ ≤ ‖b‖) :
 -- imply
   b ≠ 0 := by
 -- proof
-  intro hb; rw [hb, norm_zero] at h
-  exact absurd h (not_le.mpr (norm_pos_iff.mpr ha))
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  intro h_b; rw [h_b, norm_zero] at h
+  exact absurd h (not_le.mpr (norm_pos_iff.mpr h_a))
 
 /--
 [exists_max_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma exists_max_norm
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_exists_max_norm_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {x y z : ℚ_[p]}
 -- given
-  (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
+  (h_ne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
 -- imply
   (‖y‖ ≤ ‖x‖ ∧ ‖z‖ ≤ ‖x‖ ∧ x ≠ 0) ∨ (‖x‖ ≤ ‖y‖ ∧ ‖z‖ ≤ ‖y‖ ∧ y ≠ 0) ∨ (‖x‖ ≤ ‖z‖ ∧ ‖y‖ ≤ ‖z‖ ∧ z ≠ 0) := by
 -- proof
-  by_cases hxy : ‖x‖ ≤ ‖y‖
-  · by_cases hyz : ‖y‖ ≤ ‖z‖
-    · right; right
-      exact ⟨le_trans hxy hyz, hyz,
-        hne.elim (ne_zero_of_norm_le · (le_trans hxy hyz))
-          (·.elim (ne_zero_of_norm_le · hyz) id)⟩
-    · right; left
-      push Not at hyz
-      exact ⟨hxy, le_of_lt hyz,
-        hne.elim (ne_zero_of_norm_le · hxy)
-          (·.elim id (ne_zero_of_norm_le · (le_of_lt hyz)))⟩
-  · push Not at hxy
-    by_cases hxz : ‖x‖ ≤ ‖z‖
-    · right; right
-      exact ⟨hxz, le_trans (le_of_lt hxy) hxz,
-        hne.elim (ne_zero_of_norm_le · hxz)
-          (·.elim (ne_zero_of_norm_le · (le_trans (le_of_lt hxy) hxz)) id)⟩
-    · left
-      push Not at hxz
-      exact ⟨le_of_lt hxy, le_of_lt hxz,
-        hne.elim id
-          (·.elim (ne_zero_of_norm_le · (le_of_lt hxy))
-            (ne_zero_of_norm_le · (le_of_lt hxz)))⟩
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  obtain h_xy | h_xy := le_or_gt ‖x‖ ‖y‖
+  ·
+    obtain h_yz | h_yz := le_or_gt ‖y‖ ‖z‖
+    ·
+      right; right
+      exact ⟨le_trans h_xy h_yz, h_yz,
+        h_ne.elim (HilbertSymbol_ne_zero_of_norm_le_path · (le_trans h_xy h_yz))
+          (·.elim (HilbertSymbol_ne_zero_of_norm_le_path · h_yz) id)⟩
+    ·
+      right; left
+      exact ⟨h_xy, le_of_lt h_yz,
+        h_ne.elim (HilbertSymbol_ne_zero_of_norm_le_path · h_xy)
+          (·.elim id (HilbertSymbol_ne_zero_of_norm_le_path · (le_of_lt h_yz)))⟩
+  ·
+    obtain h_xz | h_xz := le_or_gt ‖x‖ ‖z‖
+    ·
+      right; right
+      exact ⟨h_xz, le_trans (le_of_lt h_xy) h_xz,
+        h_ne.elim (HilbertSymbol_ne_zero_of_norm_le_path · h_xz)
+          (·.elim (HilbertSymbol_ne_zero_of_norm_le_path · (le_trans (le_of_lt h_xy) h_xz)) id)⟩
+    ·
+      left
+      exact ⟨le_of_lt h_xy, le_of_lt h_xz,
+        h_ne.elim id
+          (·.elim (HilbertSymbol_ne_zero_of_norm_le_path · (le_of_lt h_xy))
+            (HilbertSymbol_ne_zero_of_norm_le_path · (le_of_lt h_xz)))⟩
 
 /--
 [primitive_of_x_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma primitive_of_x_max
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_primitive_of_x_max_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ}
   {x y z : ℚ_[p]}
 -- given
-  (hx : x ≠ 0)
-  (hyx : ‖y‖ ≤ ‖x‖)
-  (hzx : ‖z‖ ≤ ‖x‖)
-  (heq : z ^ 2 = (a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2) :
+  (h_x : x ≠ 0)
+  (h_yx : ‖y‖ ≤ ‖x‖)
+  (h_zx : ‖z‖ ≤ ‖x‖)
+  (h_eq : z² = (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) :
 -- imply
   HasPrimitiveSolution a b := by
 -- proof
-  refine ⟨1, toZpDiv hyx, toZpDiv hzx, Or.inl isUnit_one, ?_⟩
-  simp only [toZpDiv_coe, PadicInt.coe_one, one_pow, mul_one, div_pow]
-  rw [show (a : ℚ_[p]) + (b : ℚ_[p]) * (y ^ 2 / x ^ 2) =
-    ((a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2) / x ^ 2 from by field_simp, heq]
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  refine ⟨1, toZpDiv h_yx, toZpDiv h_zx, Or.inl isUnit_one, ?_⟩
+  simp only [HilbertSymbol_toZpDiv_coe_path, PadicInt.coe_one, one_pow, mul_one, div_pow]
+  have hsplit : (a : ℚ_[p]) + (b : ℚ_[p]) * (y² / x²) =
+    ((a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) / x² := by
+    field_simp [h_x]
+  rw [hsplit, h_eq]
 
 /--
 [primitive_of_y_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma primitive_of_y_max
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_primitive_of_y_max_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ}
   {x y z : ℚ_[p]}
 -- given
-  (hy : y ≠ 0)
-  (hxy : ‖x‖ ≤ ‖y‖)
-  (hzy : ‖z‖ ≤ ‖y‖)
-  (heq : z ^ 2 = (a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2) :
+  (h_y : y ≠ 0)
+  (h_xy : ‖x‖ ≤ ‖y‖)
+  (h_zy : ‖z‖ ≤ ‖y‖)
+  (h_eq : z² = (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) :
 -- imply
   HasPrimitiveSolution a b := by
 -- proof
-  refine ⟨toZpDiv hxy, 1, toZpDiv hzy, Or.inr (Or.inl isUnit_one), ?_⟩
-  simp only [toZpDiv_coe, PadicInt.coe_one, one_pow, mul_one, div_pow]
-  rw [show (a : ℚ_[p]) * (x ^ 2 / y ^ 2) + (b : ℚ_[p]) =
-    ((a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2) / y ^ 2 from by field_simp, heq]
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  refine ⟨toZpDiv h_xy, 1, toZpDiv h_zy, Or.inr (Or.inl isUnit_one), ?_⟩
+  simp only [HilbertSymbol_toZpDiv_coe_path, PadicInt.coe_one, one_pow, mul_one, div_pow]
+  have hsplit : (a : ℚ_[p]) * (x² / y²) + (b : ℚ_[p]) =
+    ((a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) / y² := by
+    field_simp [h_y]
+  rw [hsplit, h_eq]
 
 /--
 [primitive_of_z_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma primitive_of_z_max
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_primitive_of_z_max_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ}
   {x y z : ℚ_[p]}
 -- given
-  (hz : z ≠ 0)
-  (hxz : ‖x‖ ≤ ‖z‖)
-  (hyz : ‖y‖ ≤ ‖z‖)
-  (heq : z ^ 2 = (a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2) :
+  (h_z : z ≠ 0)
+  (h_xz : ‖x‖ ≤ ‖z‖)
+  (h_yz : ‖y‖ ≤ ‖z‖)
+  (h_eq : z² = (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) :
 -- imply
   HasPrimitiveSolution a b := by
 -- proof
-  refine ⟨toZpDiv hxz, toZpDiv hyz, 1, Or.inr (Or.inr isUnit_one), ?_⟩
-  simp only [toZpDiv_coe, PadicInt.coe_one, one_pow, div_pow]
-  rw [show (a : ℚ_[p]) * (x ^ 2 / z ^ 2) + (b : ℚ_[p]) * (y ^ 2 / z ^ 2) =
-    ((a : ℚ_[p]) * x ^ 2 + (b : ℚ_[p]) * y ^ 2) / z ^ 2 from by field_simp,
-    ← heq, div_self (pow_ne_zero 2 hz)]
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  refine ⟨toZpDiv h_xz, toZpDiv h_yz, 1, Or.inr (Or.inr isUnit_one), ?_⟩
+  simp only [HilbertSymbol_toZpDiv_coe_path, PadicInt.coe_one, one_pow, div_pow]
+  have hsplit : (a : ℚ_[p]) * (x² / z²) + (b : ℚ_[p]) * (y² / z²) =
+    ((a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) / z² := by field_simp
+  rw [hsplit, ← h_eq, div_self (pow_ne_zero 2 h_z)]
 
 /--
 [RepresentsZero.hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma RepresentsZero.hasPrimitiveSolution
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_RepresentsZero_hasPrimitiveSolution_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ}
 -- given
   (h : RepresentsZero ℚ_[p] a b) :
 -- imply
   HasPrimitiveSolution a b := by
 -- proof
-  obtain ⟨x, y, z, hne, heq⟩ := h
-  obtain ⟨hyx, hzx, hx⟩ | ⟨hxy, hzy, hy⟩ | ⟨hxz, hyz, hz⟩ := exists_max_norm hne
-  · exact primitive_of_x_max hx hyx hzx heq
-  · exact primitive_of_y_max hy hxy hzy heq
-  · exact primitive_of_z_max hz hxz hyz heq
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  obtain ⟨x, y, z, h_ne, h_eq⟩ := h
+  obtain ⟨h_yx, h_zx, h_x⟩ | ⟨h_xy, h_zy, h_y⟩ | ⟨h_xz, h_yz, h_z⟩ := HilbertSymbol_exists_max_norm_path h_ne
+  · exact HilbertSymbol_primitive_of_x_max_path h_x h_yx h_zx h_eq
+  · exact HilbertSymbol_primitive_of_y_max_path h_y h_xy h_zy h_eq
+  · exact HilbertSymbol_primitive_of_z_max_path h_z h_xz h_yz h_eq
 
 /--
 [HasPrimitiveSolution.representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma HasPrimitiveSolution.representsZero
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_HasPrimitiveSolution_representsZero_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ}
 -- given
   (h : HasPrimitiveSolution a b) :
 -- imply
   RepresentsZero ℚ_[p] a b := by
 -- proof
-  obtain ⟨x, y, z, hunit, heq⟩ := h
-  refine ⟨↑x, ↑y, ↑z, ?_, heq.symm⟩
+  obtain ⟨x, y, z, hunit, h_eq⟩ := h
+  refine ⟨↑x, ↑y, ↑z, ?_, h_eq.symm⟩
   obtain hu | hu | hu := hunit
-  · left; exact PadicInt.coe_ne_zero.mpr hu.ne_zero
-  · right; left; exact PadicInt.coe_ne_zero.mpr hu.ne_zero
-  · right; right; exact PadicInt.coe_ne_zero.mpr hu.ne_zero
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  ·
+    left
+    exact PadicInt.coe_ne_zero.mpr hu.ne_zero
+  ·
+    right
+    left
+    exact PadicInt.coe_ne_zero.mpr hu.ne_zero
+  ·
+    right
+    right
+    exact PadicInt.coe_ne_zero.mpr hu.ne_zero
 
 /--
 [representsZero_iff_hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma representsZero_iff_hasPrimitiveSolution
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_representsZero_iff_hasPrimitiveSolution_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
 -- imply
   RepresentsZero ℚ_[p] a b ↔ HasPrimitiveSolution a b :=
 -- proof
-  ⟨RepresentsZero.hasPrimitiveSolution, HasPrimitiveSolution.representsZero⟩
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  ⟨HilbertSymbol_RepresentsZero_hasPrimitiveSolution_path, HilbertSymbol_HasPrimitiveSolution_representsZero_path⟩
 
 /--
 [lemma_10_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma lemma_10_2
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_lemma_10_2_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
 -- imply
   IsSolvable ℚ_[p] a b ↔ RepresentsZero ℚ_[p] a b :=
 -- proof
-  isSolvable_iff_representsZero
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  HilbertSymbol_isSolvable_iff_representsZero_path
 
 /--
 [isSolvable_iff_hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_iff_hasPrimitiveSolution
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma HilbertSymbol_isSolvable_iff_hasPrimitiveSolution_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   IsSolvable ℚ_[p] a b ↔ HasPrimitiveSolution a b := by
 -- proof
-  rw [isSolvable_iff_representsZero, representsZero_iff_hasPrimitiveSolution]
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [HilbertSymbol_isSolvable_iff_representsZero_path, HilbertSymbol_representsZero_iff_hasPrimitiveSolution_path]
 
 /--
 [isSolvable_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_iff_isNormFromSqrtExt
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma HilbertSymbol_isSolvable_iff_isNormFromSqrtExt_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   IsSolvable ℚ_[p] a b ↔ IsNormFromSqrtExt ℚ_[p] a b := by
 -- proof
-  rw [isSolvable_iff_representsZero, representsZero_iff_isNormFromSqrtExt]
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [HilbertSymbol_isSolvable_iff_representsZero_path, HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path]
 
 /--
 [hasPrimitiveSolution_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hasPrimitiveSolution_iff_isNormFromSqrtExt
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
+private lemma HilbertSymbol_hasPrimitiveSolution_iff_isNormFromSqrtExt_path
+  {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
 -- imply
   HasPrimitiveSolution a b ↔ IsNormFromSqrtExt ℚ_[p] a b := by
 -- proof
-  rw [← representsZero_iff_hasPrimitiveSolution, representsZero_iff_isNormFromSqrtExt]
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [← HilbertSymbol_representsZero_iff_hasPrimitiveSolution_path, HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path]
 
 /--
 [hilbert_eq_one_iff_representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_eq_one_iff_representsZero
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma HilbertSymbol_hilbert_eq_one_iff_representsZero_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p a b = 1 ↔ RepresentsZero ℚ_[p] a b := by
 -- proof
-  rw [padicHilbertSymbol.eq_one_iff]; exact isSolvable_iff_representsZero
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [padicHilbertSymbol_eq_one_iff_path]
+  change HilbertSymbol.IsSolvable ℚ_[p] a b ↔ RepresentsZero ℚ_[p] a b
+  exact HilbertSymbol_isSolvable_iff_representsZero_path
 
 /--
 [hilbert_eq_one_iff_hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_eq_one_iff_hasPrimitiveSolution
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma HilbertSymbol_hilbert_eq_one_iff_hasPrimitiveSolution_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p a b = 1 ↔ HasPrimitiveSolution a b := by
 -- proof
-  rw [padicHilbertSymbol.eq_one_iff]; exact isSolvable_iff_hasPrimitiveSolution a b
-
-end HilbertSymbol
-
-namespace HilbertSymbol
+  rw [padicHilbertSymbol_eq_one_iff_path]; exact HilbertSymbol_isSolvable_iff_hasPrimitiveSolution_path a b
 
 /--
 [hilbert_eq_one_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_eq_one_iff_isNormFromSqrtExt
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {a b : ℚ_[p]ˣ} :
+private lemma HilbertSymbol_hilbert_eq_one_iff_isNormFromSqrtExt_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (a b : ℚ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p a b = 1 ↔ IsNormFromSqrtExt ℚ_[p] a b := by
 -- proof
-  rw [padicHilbertSymbol.eq_one_iff]; exact isSolvable_iff_isNormFromSqrtExt a b
-end HilbertSymbol
-namespace hilbertSymbol
-variable {F : Type*} [Field F]
-section Cor103
-
-
-namespace hilbertSymbol
+  rw [padicHilbertSymbol_eq_one_iff_path]; exact HilbertSymbol_isSolvable_iff_isNormFromSqrtExt_path a b
 
 /--
 [hilbert_neg_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_neg_self
-  {F : Type*}
-  [Field F]
+private lemma hilbertSymbol_hilbert_neg_self_path
   [Field F]
   [CharZero F]
-  {c : Fˣ} :
+-- given
+  (c : Fˣ) :
 -- imply
   hilbertSymbol F (-c) c = 1 := by
 -- proof
@@ -975,71 +713,53 @@ lemma hilbert_neg_self
   field_simp
   ring
 
-end hilbertSymbol
-
-namespace hilbertSymbol
-
 /--
 [isNormFromSqrtExt_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isNormFromSqrtExt_mul
-  {F : Type*}
-  [Field F]
+private lemma hilbertSymbol_isNormFromSqrtExt_mul_path
   [Field F]
   [CharZero F]
   {a b c : Fˣ}
 -- given
-  (ha : HilbertSymbol.IsNormFromSqrtExt F a c)
-  (hb : HilbertSymbol.IsNormFromSqrtExt F b c) :
+  (h_a : HilbertSymbol.IsNormFromSqrtExt F a c)
+  (h_b : HilbertSymbol.IsNormFromSqrtExt F b c) :
 -- imply
   HilbertSymbol.IsNormFromSqrtExt F (a * b) c := by
 -- proof
-  obtain ⟨z₀, w₀, h₀⟩ := ha
-  obtain ⟨z₁, w₁, h₁⟩ := hb
+  obtain ⟨z₀, w₀, h₀⟩ := h_a
+  obtain ⟨z₁, w₁, h₁⟩ := h_b
   refine ⟨z₀ * z₁ + (c : F) * w₀ * w₁, z₀ * w₁ + z₁ * w₀, ?_⟩
   simp only [Units.val_mul]
-  linear_combination (z₁ ^ 2 - ↑c * w₁ ^ 2) * h₀ + (↑a : F) * h₁
-
-end hilbertSymbol
-
-namespace hilbertSymbol
+  linear_combination (z₁² - ↑c * w₁²) * h₀ + (↑a : F) * h₁
 
 /--
 [isSolvable_mul_of_isSolvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_mul_of_isSolvable
-  {F : Type*}
-  [Field F]
+private lemma hilbertSymbol_isSolvable_mul_of_isSolvable_path
   [Field F]
   [CharZero F]
   {a b c : Fˣ}
 -- given
-  (ha : HilbertSymbol.IsSolvable F a c)
-  (hb : HilbertSymbol.IsSolvable F b c) :
+  (h_a : HilbertSymbol.IsSolvable F a c)
+  (h_b : HilbertSymbol.IsSolvable F b c) :
 -- imply
   HilbertSymbol.IsSolvable F (a * b) c := by
 -- proof
-  rw [HilbertSymbol.isSolvable_iff_representsZero,
-    HilbertSymbol.representsZero_iff_isNormFromSqrtExt]
-  exact isNormFromSqrtExt_mul
-    ((HilbertSymbol.isSolvable_iff_representsZero.mp ha |>
-      HilbertSymbol.representsZero_iff_isNormFromSqrtExt.mp))
-    ((HilbertSymbol.isSolvable_iff_representsZero.mp hb |>
-      HilbertSymbol.representsZero_iff_isNormFromSqrtExt.mp))
-
-end hilbertSymbol
-
-namespace hilbertSymbol
+  rw [HilbertSymbol_isSolvable_iff_representsZero_path,
+    HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path]
+  apply hilbertSymbol_isNormFromSqrtExt_mul_path
+  · exact (HilbertSymbol_isSolvable_iff_representsZero_path.mp h_a |>
+      HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path.mp)
+  · exact (HilbertSymbol_isSolvable_iff_representsZero_path.mp h_b |>
+      HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path.mp)
 
 /--
 [isSolvable_inv_of_isSolvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma isSolvable_inv_of_isSolvable
-  {F : Type*}
-  [Field F]
+private lemma hilbertSymbol_isSolvable_inv_of_isSolvable_path
   [Field F]
   [CharZero F]
   {a c : Fˣ}
@@ -1048,106 +768,84 @@ lemma isSolvable_inv_of_isSolvable
 -- imply
   HilbertSymbol.IsSolvable F a⁻¹ c := by
 -- proof
-  obtain ⟨x₀, y₀, hxy⟩ := h
+  obtain ⟨x₀, y₀, h_xy⟩ := h
   refine ⟨(a : F) * x₀, y₀, ?_⟩
   simp only [Units.val_inv_eq_inv_val, mul_pow]
-  have : (↑a : F)⁻¹ * ((↑a : F) ^ 2 * x₀ ^ 2) = ↑a * x₀ ^ 2 := by field_simp
-  rw [this]; exact hxy
-
-end hilbertSymbol
-
-namespace hilbertSymbol
+  have : (↑a : F)⁻¹ * ((↑a : F)² * x₀²) = ↑a * x₀² := by field_simp
+  rwa [this]
 
 /--
 [hilbert_mul_of_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_mul_of_eq_one
-  {F : Type*}
-  [Field F]
+private lemma hilbertSymbol_hilbert_mul_of_eq_one_path
   [Field F]
   [CharZero F]
-  {a b c : Fˣ}
+  {a c : Fˣ}
 -- given
+  (b : Fˣ)
   (h : hilbertSymbol F a c = 1) :
 -- imply
   hilbertSymbol F a c * hilbertSymbol F b c = hilbertSymbol F (a * b) c := by
 -- proof
   rw [h, one_mul]
-  have ha : HilbertSymbol.IsSolvable F a c := eq_one_iff.mp h
-  obtain hb | hb <;> := eq_one_or_neg_one b c
-    obtain hab | hab := eq_one_or_neg_one (a * b) c
-  · rw [hb, hab]
-  · exfalso
-    exact eq_neg_one_iff.mp hab (isSolvable_mul_of_isSolvable ha (eq_one_iff.mp hb))
-  · exfalso
+  have h_a : HilbertSymbol.IsSolvable F a c := eq_one_iff.mp h
+  obtain h_b | h_b := main b c <;> obtain hab | hab := main (a * b) c
+  · rw [h_b, hab]
+  ·
+    exfalso
+    exact eq_neg_one_iff.mp hab (hilbertSymbol_isSolvable_mul_of_isSolvable_path h_a (eq_one_iff.mp h_b))
+  ·
+    exfalso
     have habs := eq_one_iff.mp hab
-    have hbs := isSolvable_mul_of_isSolvable (isSolvable_inv_of_isSolvable ha) habs
-    rw [show (a⁻¹ * (a * b) : Fˣ) = b from by simp] at hbs
-    exact eq_neg_one_iff.mp hb hbs
-  · rw [hb, hab]
-
-end hilbertSymbol
-
-namespace hilbertSymbol
+    have hbs := hilbertSymbol_isSolvable_mul_of_isSolvable_path (hilbertSymbol_isSolvable_inv_of_isSolvable_path h_a) habs
+    rw [show (a⁻¹ * (a * b) : Fˣ) = b by simp] at hbs
+    exact eq_neg_one_iff.mp h_b hbs
+  · rw [h_b, hab]
 
 /--
 [hilbert_self_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_self_eq_neg_one
-  {F : Type*}
-  [Field F]
+private lemma hilbertSymbol_hilbert_self_eq_neg_one_path
   [Field F]
   [CharZero F]
-  {c : Fˣ} :
+-- given
+  (c : Fˣ) :
 -- imply
   hilbertSymbol F c c = hilbertSymbol F (-1) c := by
 -- proof
-  have h_neg_c : hilbertSymbol F (-c) c = 1 := hilbert_neg_self c
-  have key := hilbert_mul_of_eq_one (-c) (-1) c h_neg_c
+  have h_neg_c : hilbertSymbol F (-c) c = 1 := hilbertSymbol_hilbert_neg_self_path c
+  have key := hilbertSymbol_hilbert_mul_of_eq_one_path (a := -c) (b := -1) (c := c) (h := h_neg_c)
   simp only [h_neg_c, one_mul] at key
-  rwa [show ((-c) * (-1) : Fˣ) = c from by ext; simp] at key
-end Cor103
-end hilbertSymbol
-
-
-namespace HilbertSymbol
+  simp only [show (-c * -1 : Fˣ) = c by ext; simp] at key
+  exact key.symm
 
 /--
 [unitZpToQp_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma unitZpToQp_coe
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact (Nat.Prime p)]
-  {u : ℤ_[p]ˣ} :
+private lemma HilbertSymbol_unitZpToQp_coe_path
+  {p : ℕ} [Fact (Nat.Prime p)]
+-- given
+  (u : ℤ_[p]ˣ) :
 -- imply
   (unitZpToQp u : ℚ_[p]) = ((u : ℤ_[p]) : ℚ_[p]) := by
 -- proof
   simp [unitZpToQp, Units.coe_map]
 set_option maxHeartbeats 800000 in
 
-end HilbertSymbol
-
-namespace HilbertSymbol
-
 /--
 [chevalley_warning_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma chevalley_warning_hensel_lift
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact p.Prime]
-  {u v : ℤ_[p]ˣ}
+private lemma HilbertSymbol_chevalley_warning_hensel_lift_path
+  {p : ℕ} [Fact p.Prime]
 -- given
-  (hp_odd : p ≠ 2) :
+  (h_odd : p ≠ 2)
+  (u v : ℤ_[p]ˣ) :
 -- imply
-  ∃ (x₀ y₀ : ℤ_[p]) (z₀ : ℤ_[p]ˣ), (z₀ : ℤ_[p]) ^ 2 = (u : ℤ_[p]) * x₀ ^ 2 + (v : ℤ_[p]) * y₀ ^ 2 := by
+  ∃ (x₀ y₀ : ℤ_[p]) (z₀ : ℤ_[p]ˣ), (z₀ : ℤ_[p])² = (u : ℤ_[p]) * x₀² + (v : ℤ_[p]) * y₀² := by
 -- proof
   have hp := Fact.out (p := Nat.Prime p)
   have hu_unit : IsUnit (PadicInt.toZMod (u : ℤ_[p])) :=
@@ -1160,31 +858,28 @@ lemma chevalley_warning_hensel_lift
     simp [u_bar, IsUnit.unit_spec]
   have hv_bar_val : (v_bar : ZMod p) = PadicInt.toZMod (v : ℤ_[p]) := by
     simp [v_bar, IsUnit.unit_spec]
-  open Polynomial in
   have hcard : Fintype.card (ZMod p) % 2 = 1 := by
     rw [ZMod.card p]
-    exact Nat.odd_iff.mp (Nat.Prime.odd_of_ne_two hp hp_odd)
+    exact Nat.odd_iff.mp (Nat.Prime.odd_of_ne_two hp h_odd)
   have hu_ne : (u_bar : ZMod p) ≠ 0 := Units.ne_zero _
   have hv_ne : (v_bar : ZMod p) ≠ 0 := Units.ne_zero _
-  open Polynomial in
-  have hf : (C (u_bar : ZMod p) * X ^ 2 - C 1).degree = 2 := by
+  have hf : (C (u_bar : ZMod p) * X² - C 1).degree = 2 := by
     rw [degree_sub_eq_left_of_degree_lt]
     · simp [degree_C_mul_X_pow 2 hu_ne]
-    · rw [degree_C_mul_X_pow 2 hu_ne]; simp
-  open Polynomial in
-  have hg : (C (v_bar : ZMod p) * X ^ 2).degree = 2 := by
+    ·
+      rw [degree_C_mul_X_pow 2 hu_ne]
+      simp
+  have hg : (C (v_bar : ZMod p) * X²).degree = 2 := by
     simp [degree_C_mul_X_pow 2 hv_ne]
-  open Polynomial in
   obtain ⟨a, b, hab⟩ := FiniteField.exists_root_sum_quadratic hf hg hcard
-  open Polynomial in
-  have hab' : (u_bar : ZMod p) * a ^ 2 + (v_bar : ZMod p) * b ^ 2 = 1 := by
-    have : (u_bar : ZMod p) * a ^ 2 - 1 + (v_bar : ZMod p) * b ^ 2 = 0 := by
+  have hab' : (u_bar : ZMod p) * a² + (v_bar : ZMod p) * b² = 1 := by
+    have : (u_bar : ZMod p) * a² - 1 + (v_bar : ZMod p) * b² = 0 := by
       convert hab using 1
       simp [eval_sub, eval_mul, eval_pow, eval_C, eval_X]
     linear_combination this
   obtain ⟨a_lift, ha_lift⟩ := ZMod.ringHom_surjective PadicInt.toZMod a
   obtain ⟨b_lift, hb_lift⟩ := ZMod.ringHom_surjective PadicInt.toZMod b
-  set c := (u : ℤ_[p]) * a_lift ^ 2 + (v : ℤ_[p]) * b_lift ^ 2 with hc_def
+  set c := (u : ℤ_[p]) * a_lift² + (v : ℤ_[p]) * b_lift² with hc_def
   have hc_mod : PadicInt.toZMod c = 1 := by
     simp only [hc_def, map_add, map_mul, map_pow, ha_lift, hb_lift,
       ← hu_bar_val, ← hv_bar_val]
@@ -1198,7 +893,7 @@ lemma chevalley_warning_hensel_lift
   have hnorm_two : ‖(2 : ℤ_[p])‖ = 1 := by
     have h1 : ‖(2 : ℤ_[p])‖ ≤ 1 := PadicInt.norm_le_one _
     have h2 : ¬ (‖(2 : ℤ_[p])‖ < 1) := by
-      rw [show (2 : ℤ_[p]) = ((2 : ℤ) : ℤ_[p]) from by push_cast; ring]
+      rw [show (2 : ℤ_[p]) = ((2 : ℤ) : ℤ_[p]) by push_cast; ring]
       rw [PadicInt.norm_int_lt_one_iff_dvd]
       intro hdvd
       have h3 : p ∣ 2 := by exact_mod_cast hdvd
@@ -1206,101 +901,708 @@ lemma chevalley_warning_hensel_lift
       have h5 := hp.two_le
       omega
     linarith
-  open Polynomial in
-  have h_aeval : Polynomial.aeval (1 : ℤ_[p]) (X ^ 2 - C c : Polynomial ℤ_[p]) = 1 - c := by
+  have h_aeval : Polynomial.aeval (1 : ℤ_[p]) (X² - C c : Polynomial ℤ_[p]) = 1 - c := by
     simp [aeval_def]
-  open Polynomial in
   have h_deriv : Polynomial.aeval (1 : ℤ_[p])
-    (Polynomial.derivative (X ^ 2 - C c : Polynomial ℤ_[p])) = 2 := by
+    (Polynomial.derivative (X² - C c : Polynomial ℤ_[p])) = 2 := by
     simp [derivative_sub, derivative_pow, derivative_C, derivative_X, aeval_def]
-  open Polynomial in
-  have hensel_hyp : ‖Polynomial.aeval (1 : ℤ_[p]) (X ^ 2 - C c : Polynomial ℤ_[p])‖ <
+  have hensel_hyp : ‖Polynomial.aeval (1 : ℤ_[p]) (X² - C c : Polynomial ℤ_[p])‖ <
     ‖Polynomial.aeval (1 : ℤ_[p])
-      (Polynomial.derivative (X ^ 2 - C c : Polynomial ℤ_[p]))‖ ^ 2 := by
+      (Polynomial.derivative (X² - C c : Polynomial ℤ_[p]))‖² := by
     rwa [h_aeval, h_deriv, hnorm_two, one_pow]
-  open Polynomial in
   obtain ⟨z₀, hz₀_eval, hz₀_close, _, _⟩ := hensels_lemma hensel_hyp
-  open Polynomial in
-  have hz₀_sq : z₀ ^ 2 = c := by
+  have hz₀_sq : z₀² = c := by
     simp [aeval_def] at hz₀_eval
     linear_combination hz₀_eval
-  open Polynomial in
   have hz₀_close' : ‖z₀ - 1‖ < 1 := by
     have : ‖z₀ - 1‖ < ‖Polynomial.aeval (1 : ℤ_[p])
-      (Polynomial.derivative (X ^ 2 - C c : Polynomial ℤ_[p]))‖ := hz₀_close
+      (Polynomial.derivative (X² - C c : Polynomial ℤ_[p]))‖ := hz₀_close
     rwa [h_deriv, hnorm_two] at this
   have hz₀_unit : IsUnit z₀ := by
     rw [PadicInt.isUnit_iff]
     have h1 : ‖(1 : ℤ_[p])‖ = 1 := by simp
-    have hne : ‖z₀ - 1‖ ≠ ‖(1 : ℤ_[p])‖ := by
+    have h_ne : ‖z₀ - 1‖ ≠ ‖(1 : ℤ_[p])‖ := by
       rw [h1]; exact ne_of_lt hz₀_close'
-    have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm hne
+    have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h_ne
     rw [sub_add_cancel] at this
     rw [this, h1, max_eq_right (le_of_lt hz₀_close')]
   refine ⟨a_lift, b_lift, hz₀_unit.unit, ?_⟩
   rw [IsUnit.unit_spec, hz₀_sq]
 
-end HilbertSymbol
-
-namespace HilbertSymbol
-
 /--
 [hilbert_symbol_units_eq_one_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-lemma hilbert_symbol_units_eq_one_of_odd
-  {F : Type*}
-  [Field F]
-  {p : ℕ}
-  [Fact p.Prime]
-  {u v : ℤ_[p]ˣ}
+private lemma HilbertSymbol_hilbert_symbol_units_eq_one_of_odd_path
+  {p : ℕ} [Fact p.Prime]
 -- given
-  (hp_odd : p ≠ 2) :
+  (h_odd : p ≠ 2)
+  (u v : ℤ_[p]ˣ) :
 -- imply
   padicHilbertSymbol p (unitZpToQp u) (unitZpToQp v) = 1 := by
 -- proof
-  rw [padicHilbertSymbol.eq_one_iff]
-  obtain ⟨x₀, y₀, z₀, hz⟩ := chevalley_warning_hensel_lift p hp_odd u v
-  have hz_qp : ((z₀ : ℤ_[p]) : ℚ_[p]) ^ 2 =
-    ((u : ℤ_[p]) : ℚ_[p]) * ((x₀ : ℚ_[p])) ^ 2 +
-    ((v : ℤ_[p]) : ℚ_[p]) * ((y₀ : ℚ_[p])) ^ 2 := by
-    have := congrArg (PadicInt.Coe.ringHom (p := p)) hz
+  rw [padicHilbertSymbol_eq_one_iff_path]
+  obtain ⟨x₀, y₀, z₀, h_z⟩ := HilbertSymbol_chevalley_warning_hensel_lift_path (p := p) (h_odd := h_odd) (u := u) (v := v)
+  have hz_qp : ((z₀ : ℤ_[p]) : ℚ_[p])² =
+    ((u : ℤ_[p]) : ℚ_[p]) * (x₀ : ℚ_[p])² +
+    ((v : ℤ_[p]) : ℚ_[p]) * (y₀ : ℚ_[p])² := by
+    have := congrArg (PadicInt.Coe.ringHom (p := p)) h_z
     simp only [map_pow, map_mul, map_add] at this
     exact this
   have hz_ne : ((z₀ : ℤ_[p]) : ℚ_[p]) ≠ 0 := by simp [z₀.ne_zero]
   refine ⟨↑x₀ / ↑(z₀ : ℤ_[p]), ↑y₀ / ↑(z₀ : ℤ_[p]), ?_⟩
-  rw [unitZpToQp_coe, unitZpToQp_coe,
+  rw [HilbertSymbol_unitZpToQp_coe_path, HilbertSymbol_unitZpToQp_coe_path,
     div_pow, div_pow, ← mul_div_assoc, ← mul_div_assoc, ← add_div,
     div_eq_one_iff_eq (pow_ne_zero 2 hz_ne)]
-  exact hz_qp.symm
-
-end HilbertSymbol
+  simpa using hz_qp.symm
 
 /--
 [eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-private lemma eq_one_iff_eq_3
-  {F : Type*}
-  [Field F]
+private lemma realHilbertSymbol_eq_one_iff_path
   {a b : ℝˣ} :
 -- imply
-  realHilbertSymbol a b = 1 ↔ ∃ x y : ℝ, (a : ℝ) * x ^ 2 + (b : ℝ) * y ^ 2 = 1 := by
+  realHilbertSymbol a b = 1 ↔ ∃ x y : ℝ, (a : ℝ) * x² + (b : ℝ) * y² = 1 := by
 -- proof
-  apply realHilbertSymbol.eq_one_iff F
+  rw [realHilbertSymbol, hilbertSymbol.eq_one_iff]
+  rfl
 
 /--
 [eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
 -/
 @[path]
-private lemma eq_neg_one_iff_eq_3
-  {F : Type*}
-  [Field F]
+private lemma realHilbertSymbol_eq_neg_one_iff_path
   {a b : ℝˣ} :
 -- imply
-  realHilbertSymbol a b = -1 ↔ ¬∃ x y : ℝ, (a : ℝ) * x ^ 2 + (b : ℝ) * y ^ 2 = 1 := by
+  realHilbertSymbol a b = -1 ↔ ¬∃ x y : ℝ, (a : ℝ) * x² + (b : ℝ) * y² = 1 := by
 -- proof
-  apply realHilbertSymbol.eq_neg_one_iff F
+  rw [realHilbertSymbol, hilbertSymbol.eq_neg_one_iff]
+  rfl
+
+/--
+[eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.eq_one_or_neg_one
+  [Field F]
+  (a b : Fˣ) :
+-- imply
+  hilbertSymbol F a b = 1 ∨ hilbertSymbol F a b = -1 :=
+  main (a := a) (b := b)
+
+/--
+[sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.sq
+  [Field F]
+  (a b : Fˣ) :
+-- imply
+  hilbertSymbol F a b ^ 2 = 1 :=
+  hilbertSymbol_sq_path (a := a) (b := b)
+
+/--
+[ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.ne_zero
+  [Field F]
+  (a b : Fˣ) :
+-- imply
+  hilbertSymbol F a b ≠ 0 :=
+  hilbertSymbol_ne_zero_path (a := a) (b := b)
+
+/--
+[eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev padicHilbertSymbol.eq_one_or_neg_one
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p a b = 1 ∨ padicHilbertSymbol p a b = -1 :=
+  padicHilbertSymbol_eq_one_or_neg_one_path (p := p) (a := a) (b := b)
+
+/--
+[sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev padicHilbertSymbol.sq
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p a b ^ 2 = 1 :=
+  padicHilbertSymbol_sq_path (p := p) (a := a) (b := b)
+
+/--
+[ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev padicHilbertSymbol.ne_zero
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p a b ≠ 0 :=
+  padicHilbertSymbol_ne_zero_path (p := p) (a := a) (b := b)
+
+/--
+[eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev padicHilbertSymbol.eq_one_iff
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ} :
+-- imply
+  padicHilbertSymbol p a b = 1 ↔ ∃ x y : ℚ_[p], (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y² = 1 :=
+  padicHilbertSymbol_eq_one_iff_path (p := p) (a := a) (b := b)
+
+/--
+[eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev padicHilbertSymbol.eq_neg_one_iff
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ} :
+-- imply
+  padicHilbertSymbol p a b = -1 ↔ ¬∃ x y : ℚ_[p], (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y² = 1 :=
+  padicHilbertSymbol_eq_neg_one_iff_path (p := p) (a := a) (b := b)
+
+/--
+[eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.eq_one_or_neg_one
+  (a b : ℝˣ) :
+-- imply
+  realHilbertSymbol a b = 1 ∨ realHilbertSymbol a b = -1 :=
+  realHilbertSymbol_eq_one_or_neg_one_path (a := a) (b := b)
+
+/--
+[sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.sq
+  (a b : ℝˣ) :
+-- imply
+  realHilbertSymbol a b ^ 2 = 1 :=
+  realHilbertSymbol_sq_path (a := a) (b := b)
+
+/--
+[ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.ne_zero
+  (a b : ℝˣ) :
+-- imply
+  realHilbertSymbol a b ≠ 0 :=
+  realHilbertSymbol_ne_zero_path (a := a) (b := b)
+
+/--
+[isSolvable_of_pos_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.isSolvable_of_pos_left
+  {a b : ℝˣ}
+-- given
+  (h_a : (0 : ℝ) < (a : ℝ)) :
+-- imply
+  HilbertSymbol.IsSolvable ℝ a b :=
+  realHilbertSymbol_isSolvable_of_pos_left_path (a := a) (b := b) (h_a := h_a)
+
+/--
+[isSolvable_of_pos_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.isSolvable_of_pos_right
+  {a b : ℝˣ}
+-- given
+  (h_b : (0 : ℝ) < (b : ℝ)) :
+-- imply
+  HilbertSymbol.IsSolvable ℝ a b :=
+  realHilbertSymbol_isSolvable_of_pos_right_path (a := a) (b := b) (h_b := h_b)
+
+/--
+[not_isSolvable_of_both_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.not_isSolvable_of_both_neg
+  {a b : ℝˣ}
+-- given
+  (h_a : (a : ℝ) < 0)
+  (h_b : (b : ℝ) < 0) :
+-- imply
+  ¬HilbertSymbol.IsSolvable ℝ a b :=
+  realHilbertSymbol_not_isSolvable_of_both_neg_path (a := a) (b := b) (h_a := h_a) (h_b := h_b)
+
+/--
+[eq_neg_one_iff_both_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.eq_neg_one_iff_both_neg
+  {a b : ℝˣ} :
+-- imply
+  realHilbertSymbol a b = -1 ↔ (a : ℝ) < 0 ∧ (b : ℝ) < 0 :=
+  realHilbertSymbol_eq_neg_one_iff_both_neg_path (a := a) (b := b)
+
+/--
+[IsSolvable.representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.IsSolvable.representsZero
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ}
+-- given
+  (h : IsSolvable F a b) :
+-- imply
+  RepresentsZero F a b :=
+  HilbertSymbol_IsSolvable_representsZero_path (a := a) (b := b) (h := h)
+
+/--
+[y_ne_zero_of_binary_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.y_ne_zero_of_binary_zero
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ}
+  {x₀ y₀ : F}
+-- given
+  (h_x0 : x₀ ≠ 0)
+  (h_0 : (a : F) * x₀² + (b : F) * y₀² = 0) :
+-- imply
+  y₀ ≠ 0 :=
+  HilbertSymbol_y_ne_zero_of_binary_zero_path (a := a) (b := b) (x₀ := x₀) (y₀ := y₀) (h_x0 := h_x0) (h_0 := h_0)
+
+/--
+[binary_form_represents_all](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.binary_form_represents_all
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ}
+  {x₀ y₀ c : F}
+-- given
+  (h_x0 : x₀ ≠ 0)
+  (h_0 : (a : F) * x₀² + (b : F) * y₀² = 0) :
+-- imply
+  ∃ x y : F, (a : F) * x² + (b : F) * y² = c :=
+  HilbertSymbol_binary_form_represents_all_path (a := a) (b := b) (x₀ := x₀) (y₀ := y₀) (c := c) (h_x0 := h_x0) (h_0 := h_0)
+
+/--
+[RepresentsZero.isSolvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.RepresentsZero.isSolvable
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ}
+-- given
+  (h : RepresentsZero F a b) :
+-- imply
+  IsSolvable F a b :=
+  HilbertSymbol_RepresentsZero_isSolvable_path (a := a) (b := b) (h := h)
+
+/--
+[isSolvable_iff_representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.isSolvable_iff_representsZero
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ} :
+-- imply
+  IsSolvable F a b ↔ RepresentsZero F a b :=
+  HilbertSymbol_isSolvable_iff_representsZero_path (a := a) (b := b)
+
+/--
+[IsNormFromSqrtExt.representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.IsNormFromSqrtExt.representsZero
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ}
+-- given
+  (h : IsNormFromSqrtExt F a b) :
+-- imply
+  RepresentsZero F a b :=
+  HilbertSymbol_IsNormFromSqrtExt_representsZero_path (a := a) (b := b) (h := h)
+
+/--
+[RepresentsZero.isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.RepresentsZero.isNormFromSqrtExt
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ}
+-- given
+  (h : RepresentsZero F a b) :
+-- imply
+  IsNormFromSqrtExt F a b :=
+  HilbertSymbol_RepresentsZero_isNormFromSqrtExt_path (a := a) (b := b) (h := h)
+
+/--
+[representsZero_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.representsZero_iff_isNormFromSqrtExt
+  [Field F]
+  [CharZero F]
+  {a b : Fˣ} :
+-- imply
+  RepresentsZero F a b ↔ IsNormFromSqrtExt F a b :=
+  HilbertSymbol_representsZero_iff_isNormFromSqrtExt_path (a := a) (b := b)
+
+/--
+[toZpDiv_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.toZpDiv_coe
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]}
+-- given
+  (h : ‖a‖ ≤ ‖b‖) :
+-- imply
+  (↑(toZpDiv h) : ℚ_[p]) = a / b :=
+  HilbertSymbol_toZpDiv_coe_path (p := p) (a := a) (b := b) (h := h)
+
+/--
+[ne_zero_of_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.ne_zero_of_norm_le
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]}
+-- given
+  (h_a : a ≠ 0)
+  (h : ‖a‖ ≤ ‖b‖) :
+-- imply
+  b ≠ 0 :=
+  HilbertSymbol_ne_zero_of_norm_le_path (p := p) (a := a) (b := b) (h_a := h_a) (h := h)
+
+/--
+[exists_max_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.exists_max_norm
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {x y z : ℚ_[p]}
+-- given
+  (h_ne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
+-- imply
+  (‖y‖ ≤ ‖x‖ ∧ ‖z‖ ≤ ‖x‖ ∧ x ≠ 0) ∨ (‖x‖ ≤ ‖y‖ ∧ ‖z‖ ≤ ‖y‖ ∧ y ≠ 0) ∨ (‖x‖ ≤ ‖z‖ ∧ ‖y‖ ≤ ‖z‖ ∧ z ≠ 0) :=
+  HilbertSymbol_exists_max_norm_path (p := p) (x := x) (y := y) (z := z) (h_ne := h_ne)
+
+/--
+[primitive_of_x_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.primitive_of_x_max
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ}
+  {x y z : ℚ_[p]}
+-- given
+  (h_x : x ≠ 0)
+  (h_yx : ‖y‖ ≤ ‖x‖)
+  (h_zx : ‖z‖ ≤ ‖x‖)
+  (h_eq : z² = (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) :
+-- imply
+  HasPrimitiveSolution a b :=
+  HilbertSymbol_primitive_of_x_max_path (p := p) (a := a) (b := b) (x := x) (y := y) (z := z) (h_x := h_x) (h_yx := h_yx) (h_zx := h_zx) (h_eq := h_eq)
+
+/--
+[primitive_of_y_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.primitive_of_y_max
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ}
+  {x y z : ℚ_[p]}
+-- given
+  (h_y : y ≠ 0)
+  (h_xy : ‖x‖ ≤ ‖y‖)
+  (h_zy : ‖z‖ ≤ ‖y‖)
+  (h_eq : z² = (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) :
+-- imply
+  HasPrimitiveSolution a b :=
+  HilbertSymbol_primitive_of_y_max_path (p := p) (a := a) (b := b) (x := x) (y := y) (z := z) (h_y := h_y) (h_xy := h_xy) (h_zy := h_zy) (h_eq := h_eq)
+
+/--
+[primitive_of_z_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.primitive_of_z_max
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ}
+  {x y z : ℚ_[p]}
+-- given
+  (h_z : z ≠ 0)
+  (h_xz : ‖x‖ ≤ ‖z‖)
+  (h_yz : ‖y‖ ≤ ‖z‖)
+  (h_eq : z² = (a : ℚ_[p]) * x² + (b : ℚ_[p]) * y²) :
+-- imply
+  HasPrimitiveSolution a b :=
+  HilbertSymbol_primitive_of_z_max_path (p := p) (a := a) (b := b) (x := x) (y := y) (z := z) (h_z := h_z) (h_xz := h_xz) (h_yz := h_yz) (h_eq := h_eq)
+
+/--
+[RepresentsZero.hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.RepresentsZero.hasPrimitiveSolution
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ}
+-- given
+  (h : RepresentsZero ℚ_[p] a b) :
+-- imply
+  HasPrimitiveSolution a b :=
+  HilbertSymbol_RepresentsZero_hasPrimitiveSolution_path (p := p) (a := a) (b := b) (h := h)
+
+/--
+[HasPrimitiveSolution.representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.HasPrimitiveSolution.representsZero
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ}
+-- given
+  (h : HasPrimitiveSolution a b) :
+-- imply
+  RepresentsZero ℚ_[p] a b :=
+  HilbertSymbol_HasPrimitiveSolution_representsZero_path (p := p) (a := a) (b := b) (h := h)
+
+/--
+[representsZero_iff_hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.representsZero_iff_hasPrimitiveSolution
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ} :
+-- imply
+  RepresentsZero ℚ_[p] a b ↔ HasPrimitiveSolution a b :=
+  HilbertSymbol_representsZero_iff_hasPrimitiveSolution_path (p := p) (a := a) (b := b)
+
+/--
+[lemma_10_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.lemma_10_2
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ} :
+-- imply
+  IsSolvable ℚ_[p] a b ↔ RepresentsZero ℚ_[p] a b :=
+  HilbertSymbol_lemma_10_2_path (p := p) (a := a) (b := b)
+
+/--
+[isSolvable_iff_hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.isSolvable_iff_hasPrimitiveSolution
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  IsSolvable ℚ_[p] a b ↔ HasPrimitiveSolution a b :=
+  HilbertSymbol_isSolvable_iff_hasPrimitiveSolution_path (p := p) (a := a) (b := b)
+
+/--
+[isSolvable_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.isSolvable_iff_isNormFromSqrtExt
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  IsSolvable ℚ_[p] a b ↔ IsNormFromSqrtExt ℚ_[p] a b :=
+  HilbertSymbol_isSolvable_iff_isNormFromSqrtExt_path (p := p) (a := a) (b := b)
+
+/--
+[hasPrimitiveSolution_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.hasPrimitiveSolution_iff_isNormFromSqrtExt
+  {p : ℕ} [Fact (Nat.Prime p)]
+  {a b : ℚ_[p]ˣ} :
+-- imply
+  HasPrimitiveSolution a b ↔ IsNormFromSqrtExt ℚ_[p] a b :=
+  HilbertSymbol_hasPrimitiveSolution_iff_isNormFromSqrtExt_path (p := p) (a := a) (b := b)
+
+/--
+[hilbert_eq_one_iff_representsZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.hilbert_eq_one_iff_representsZero
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p a b = 1 ↔ RepresentsZero ℚ_[p] a b :=
+  HilbertSymbol_hilbert_eq_one_iff_representsZero_path (p := p) (a := a) (b := b)
+
+/--
+[hilbert_eq_one_iff_hasPrimitiveSolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.hilbert_eq_one_iff_hasPrimitiveSolution
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p a b = 1 ↔ HasPrimitiveSolution a b :=
+  HilbertSymbol_hilbert_eq_one_iff_hasPrimitiveSolution_path (p := p) (a := a) (b := b)
+
+/--
+[hilbert_eq_one_iff_isNormFromSqrtExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.hilbert_eq_one_iff_isNormFromSqrtExt
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a b : ℚ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p a b = 1 ↔ IsNormFromSqrtExt ℚ_[p] a b :=
+  HilbertSymbol_hilbert_eq_one_iff_isNormFromSqrtExt_path (p := p) (a := a) (b := b)
+
+/--
+[hilbert_neg_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.hilbert_neg_self
+  [Field F]
+  [CharZero F]
+  (c : Fˣ) :
+-- imply
+  hilbertSymbol F (-c) c = 1 :=
+  hilbertSymbol_hilbert_neg_self_path (c := c)
+
+/--
+[isNormFromSqrtExt_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.isNormFromSqrtExt_mul
+  [Field F]
+  [CharZero F]
+  {a b c : Fˣ}
+-- given
+  (h_a : HilbertSymbol.IsNormFromSqrtExt F a c)
+  (h_b : HilbertSymbol.IsNormFromSqrtExt F b c) :
+-- imply
+  HilbertSymbol.IsNormFromSqrtExt F (a * b) c :=
+  hilbertSymbol_isNormFromSqrtExt_mul_path (a := a) (b := b) (c := c) (h_a := h_a) (h_b := h_b)
+
+/--
+[isSolvable_mul_of_isSolvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.isSolvable_mul_of_isSolvable
+  [Field F]
+  [CharZero F]
+  {a b c : Fˣ}
+-- given
+  (h_a : HilbertSymbol.IsSolvable F a c)
+  (h_b : HilbertSymbol.IsSolvable F b c) :
+-- imply
+  HilbertSymbol.IsSolvable F (a * b) c :=
+  hilbertSymbol_isSolvable_mul_of_isSolvable_path (a := a) (b := b) (c := c) (h_a := h_a) (h_b := h_b)
+
+/--
+[isSolvable_inv_of_isSolvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.isSolvable_inv_of_isSolvable
+  [Field F]
+  [CharZero F]
+  {a c : Fˣ}
+-- given
+  (h : HilbertSymbol.IsSolvable F a c) :
+-- imply
+  HilbertSymbol.IsSolvable F a⁻¹ c :=
+  hilbertSymbol_isSolvable_inv_of_isSolvable_path (a := a) (c := c) (h := h)
+
+/--
+[hilbert_mul_of_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.hilbert_mul_of_eq_one
+  [Field F]
+  [CharZero F]
+-- given
+  (a b c : Fˣ)
+  (h : hilbertSymbol F a c = 1) :
+-- imply
+  hilbertSymbol F a c * hilbertSymbol F b c = hilbertSymbol F (a * b) c :=
+  hilbertSymbol_hilbert_mul_of_eq_one_path (a := a) (b := b) (c := c) (h := h)
+
+/--
+[hilbert_self_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev hilbertSymbol.hilbert_self_eq_neg_one
+  [Field F]
+  [CharZero F]
+  (c : Fˣ) :
+-- imply
+  hilbertSymbol F c c = hilbertSymbol F (-1) c :=
+  hilbertSymbol_hilbert_self_eq_neg_one_path (c := c)
+
+/--
+[unitZpToQp_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.unitZpToQp_coe
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (u : ℤ_[p]ˣ) :
+-- imply
+  (unitZpToQp u : ℚ_[p]) = ((u : ℤ_[p]) : ℚ_[p]) :=
+  HilbertSymbol_unitZpToQp_coe_path (p := p) (u := u)
+
+/--
+[chevalley_warning_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.chevalley_warning_hensel_lift
+  (p : ℕ)
+  [Fact p.Prime]
+-- given
+  (h_odd : p ≠ 2)
+  (u v : ℤ_[p]ˣ) :
+-- imply
+  ∃ (x₀ y₀ : ℤ_[p]) (z₀ : ℤ_[p]ˣ), (z₀ : ℤ_[p])² = (u : ℤ_[p]) * x₀² + (v : ℤ_[p]) * y₀² :=
+  HilbertSymbol_chevalley_warning_hensel_lift_path (p := p) (h_odd := h_odd) (u := u) (v := v)
+
+/--
+[hilbert_symbol_units_eq_one_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev HilbertSymbol.hilbert_symbol_units_eq_one_of_odd
+  (p : ℕ)
+  [Fact p.Prime]
+-- given
+  (h_odd : p ≠ 2)
+  (u v : ℤ_[p]ˣ) :
+-- imply
+  padicHilbertSymbol p (unitZpToQp u) (unitZpToQp v) = 1 :=
+  HilbertSymbol_hilbert_symbol_units_eq_one_of_odd_path (p := p) (h_odd := h_odd) (u := u) (v := v)
+
+/--
+[eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.eq_one_iff
+  {a b : ℝˣ} :
+-- imply
+  realHilbertSymbol a b = 1 ↔ ∃ x y : ℝ, (a : ℝ) * x² + (b : ℝ) * y² = 1 :=
+  realHilbertSymbol_eq_one_iff_path (a := a) (b := b)
+
+/--
+[eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/HilbertSymbol.lean)
+-/
+
+public abbrev realHilbertSymbol.eq_neg_one_iff
+  {a b : ℝˣ} :
+-- imply
+  realHilbertSymbol a b = -1 ↔ ¬∃ x y : ℝ, (a : ℝ) * x² + (b : ℝ) * y² = 1 :=
+  realHilbertSymbol_eq_neg_one_iff_path (a := a) (b := b)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-22
