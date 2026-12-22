@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed)
 
-    Eq << Tensor.Eq.of.Eq_Block.Eq_Block.relative_distance.lower_triangle.apply(Eq[1], Eq[2])
+    Eq << Matrix.Get.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.apply(Eq[1], Eq[2])
 
     Eq.z_def = Eq[3].subs(Eq[-1].reversed, Eq[-2], Eq[-4])
 
