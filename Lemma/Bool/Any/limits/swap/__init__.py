@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Set.Any_And.Any_And_Any, simplify=None)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any.given.Any.limits.swap, simplify=None)
+    Eq << Eq[-1].this.rhs.apply(Set.Any_And_Any.Any_And, simplify=None)
 
 
 

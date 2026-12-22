@@ -1,8 +1,9 @@
 from util import *
+from util.utility import given
 
 
 
-@apply
+@given
 def apply(self):
     function, *limits = self.of(Any)
     assert len(limits) == 2
