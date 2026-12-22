@@ -18,7 +18,6 @@ from . import Grad_Softmax
 from . import XEqExpAdd_MulSub_Get1_InftyOdotExp
 from . import XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp
 from . import MulT_Rotary
-from . import DotSoftmaxAdd_Mul_Infty
 from . import MulSoftmaxDivMul_T_Sqrt
 from . import MulTRotary
 from . import BandPart
@@ -50,3 +49,4 @@ from . import All_XEq_Stack_VecMulSoftmaxVecMul_T_Get
 from . import GetDotGetSoftmaxGetDotGet_Slice_AddTS
 from . import MulSoftmax
 from . import SubArgmax1SoftmaxAdd_MulSubBandPart_Sub_10_InftyId
+from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
