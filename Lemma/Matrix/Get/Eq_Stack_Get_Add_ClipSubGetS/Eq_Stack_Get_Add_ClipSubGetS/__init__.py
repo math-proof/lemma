@@ -62,3 +62,4 @@ if __name__ == '__main__':
     run()
 # created on 2022-03-17
 # updated on 2023-05-15
+from . import upper_triangle
