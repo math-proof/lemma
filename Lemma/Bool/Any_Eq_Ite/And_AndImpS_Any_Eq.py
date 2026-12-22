@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(self):
     cond, *limits = self.of(Any)
     from Lemma.Bool.Cond_Ite.Is.And.Imp import piecewise_to_et

@@ -23,7 +23,7 @@ def prove(Eq):
     L_quote = Symbol(super_real=True, shape=(n, n))
     Eq << Exists[L_quote](Eq[2].find(Equal[Indexed])._subs(L, L_quote), plausible=True)
 
-    Eq << Bool.Any_Ite.given.And.Imp.apply(Eq[-1])
+    Eq << Bool.Any_Eq_Ite.And_AndImpS_Any_Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.simplify()
 

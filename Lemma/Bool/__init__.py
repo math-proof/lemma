@@ -2,7 +2,6 @@ from . import All
 from . import And
 from . import Any_And
 from . import EqToNat_1
-from . import Any_Ite
 from . import Bool
 from . import BoolOr
 from . import Cond
@@ -99,3 +98,4 @@ from . import Imp_Eq
 from . import ImpImp
 from . import Any_AndImpS
 from . import EqIte
+from . import Any_Eq_Ite
