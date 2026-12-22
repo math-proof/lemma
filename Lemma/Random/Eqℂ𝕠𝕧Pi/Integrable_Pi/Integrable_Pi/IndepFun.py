@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_conditioned, swap=False):
     (y, x), S[y] = eq_conditioned.of(Equal[Conditioned])
     x, x_var = x.of(Equal)

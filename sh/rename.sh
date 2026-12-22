@@ -108,7 +108,9 @@ NEW=$(to_py_module "$NEW_RAW")
 if [ "$OLD" != "$OLD_RAW" ] || [ "$NEW" != "$NEW_RAW" ]; then
   log "py keyword path conversion: $OLD_RAW -> $OLD ; $NEW_RAW -> $NEW"
 fi
-IDENT='[A-Za-z_][A-Za-z0-9_]*'
+# Lean module names may contain Unicode letters (e.g. Eqℂ𝕠𝕧Pi, EqΑ...), which are
+# valid Python identifiers; POSIX character classes match them under UTF-8 locales.
+IDENT='[[:alpha:]_][[:alnum:]_]*'
 for m in "$OLD" "$NEW"; do
   [[ $m =~ ^$IDENT(\.$IDENT)+$ ]] || die "'$m' is not a dotted module name with a package (e.g. Bool.Eq)"
 done

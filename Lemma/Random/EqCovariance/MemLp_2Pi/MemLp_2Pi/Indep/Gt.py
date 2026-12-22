@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Random.All_EqGetPiCond.All_Ne_0.All_Eq_Mul.All_MeasurableSet.apply(Eq[0], i)
 
-    Eq << Eq[-1].this.expr.apply(Random.Eq_0.Cov.of.Eq_Conditioned, swap=True)
+    Eq << Eq[-1].this.expr.apply(Random.Eqℂ𝕠𝕧Pi.Integrable_Pi.Integrable_Pi.IndepFun, swap=True)
 
     Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[1], i)
 

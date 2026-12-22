@@ -19,7 +19,6 @@ from . import ExpectConditioned_Gt
 from . import KL
 from . import Sum
 from . import Var
-from . import Eq_0
 from . import Grad
 from . import ReducedSum
 from . import Dot
@@ -119,3 +118,5 @@ from . import EqLim_Prob_BraceLtAbsSubDivSum_Get
 from . import Expect_DivSum_SquareSub_DivSum_Get
 from . import All_ImpLtAdd_1_Eq_AddLogSum
 from . import All_All_All_Imp_EqProbS_Cond
+import importlib as _importlib
+globals()['EqCovPi'] = _importlib.import_module('Lemma.Random.Eqℂ𝕠𝕧Pi')
