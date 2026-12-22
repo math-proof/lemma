@@ -3,20 +3,20 @@ from util import *
 
 @apply
 def apply(self):
-    from Lemma.Bool.All.of.All.limits.Neg import negate
+    from Lemma.Set.All.All.main import negate
     expr, (i, *ab) = self.of(All)
     return All(expr._subs(i, -i), negate(i, *ab))
 
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     i, a, b = Symbol(integer=True)
     f = Function(real=True)
     Eq << apply(All[i:a:b](f(i) >= 0))
 
-    Eq << Bool.All.of.All.limits.Neg.apply(Eq[1])
+    Eq << Set.All.All.main.apply(Eq[1])
 
 
 if __name__ == '__main__':

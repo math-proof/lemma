@@ -4,7 +4,7 @@ from util import *
 @apply
 def apply(self):
     expr, (i, *ab) = self.of(Any)
-    from Lemma.Bool.All.of.All.limits.Neg import negate
+    from Lemma.Set.All.All.main import negate
     return Any(expr._subs(i, -i), negate(i, *ab))
 
 

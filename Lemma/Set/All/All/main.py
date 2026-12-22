@@ -14,7 +14,7 @@ def negate(i, *ab):
     else:
         return (i,)
 
-@apply
+@apply(given=True)
 def apply(self):
     expr, (i, *ab) = self.of(All)
     return All(expr._subs(i, -i), negate(i, *ab))
