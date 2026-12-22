@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.expr.apply(Bool.BFn_Ite.given.Imp.Imp)
 
-    Eq << Bool.Any_And.given.And.Imp.apply(Eq[-1])
+    Eq << Bool.Any_AndImpS.AndImpS_Any.apply(Eq[-1])
 
 
 if __name__ == '__main__':

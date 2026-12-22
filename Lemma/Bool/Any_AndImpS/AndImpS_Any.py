@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(imply):
     eqs, *limits = imply.of(Any[And])
     ps, qs = zip(*(eq.of(Imply) for eq in eqs))
