@@ -7,6 +7,24 @@ if ($input != null) {
 
 $numOfReturnsFromApply = $lengths[$indexOfYield];
 
+// Prefer an exact Lean name. Restore subscript digits only for a unique match.
+$leanModule = null;
+if (preg_match('/^[A-Za-z0-9_.]+$/D', $module) && preg_match('/[0-9]/', $module)) {
+    $key = str_replace('.given.', '.of.', $module);
+    $pattern = preg_replace('/[0-9_]/', '_', $key);
+    $matchesLean = [];
+    foreach (mysql\execute("select module from axiom.lemma where module like '$pattern'") as [$candidate]) {
+        if ($candidate === $key) {
+            $matchesLean = [];
+            break;
+        }
+        if (strtr($candidate, $subscriptDigits) === $key)
+            $matchesLean[] = $candidate;
+    }
+    if (count($matchesLean) === 1)
+        $leanModule = $matchesLean[0];
+}
+
 $latex = [];
 $i = 0;
 $statements = '';
@@ -191,6 +209,7 @@ createApp('render', {
     logs : logs,
     prove : <?php echo std\encode($prove)?>,
     unused : <?php echo std\encode($unused)?>,
+    leanModule: <?php echo json_encode($leanModule)?>,
     module: <?php echo std\encode($module)?>,
     given: <?php echo std\encode($given)?>,
     imply: <?php echo std\encode($imply)?>,

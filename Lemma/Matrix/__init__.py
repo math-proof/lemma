@@ -50,3 +50,4 @@ from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceAdd_1
 from . import All_XEq_Stack_VecMulSoftmaxVecMul_T_Get
 from . import GetDotGetSoftmaxGetDotGet_Slice_AddTS
 from . import MulSoftmax
+from . import SubArgmax1SoftmaxAdd_MulSubBandPart_Sub_10_InftyStack

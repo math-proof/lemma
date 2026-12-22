@@ -82,7 +82,7 @@ import renderApply from "./renderApply.vue"
 
 export default {
     components: {renderProve, renderApply},
-    props : [ 'prove', 'logs', 'error', 'given', 'imply', 'module', 'unused', 'where', 'createdTime', 'updatedTime'],
+    props : [ 'prove', 'logs', 'error', 'given', 'imply', 'leanModule', 'module', 'unused', 'where', 'createdTime', 'updatedTime'],
     
     async created(){
     	if (this.hash)
@@ -152,6 +152,11 @@ export default {
             if (pathname.match(/\/py\/(index\.php)?/)) {
                 pathname = '/lean/';
                 search = search.replace(/(?<=[.\/\\])(given)(?=[.\/\\])/g, 'of');
+                if (this.leanModule) {
+                    const params = new URLSearchParams(search);
+                    params.set(params.has('lemma') ? 'lemma' : 'module', this.leanModule);
+                    search = '?' + params.toString();
+                }
                 host = host.replace(/:\d+$/, '');
             }
 			return `${protocol}\/\/${host}${pathname}${search}${hash}`;
