@@ -58,7 +58,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Eq.of.Eq.Eq.Imp.induct.apply(Eq[1], Eq[2], Eq[-1], n=n, start=1)
+    Eq << Nat.All.All_ImpAnd.induct.apply(Eq[1], Eq[2], Eq[-1], n=n, start=1)
 
 
 

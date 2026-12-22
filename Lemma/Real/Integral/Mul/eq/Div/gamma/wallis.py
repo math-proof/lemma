@@ -12,7 +12,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Bool, Nat
 
     # m is the inductive variable
     m = Symbol(integer=True, positive=True, given=False)
@@ -41,7 +41,7 @@ def prove(Eq):
     Eq << Eq[-1].this.lhs.apply(Real.Integral.Pow.eq.Mul)
     Eq << Eq[-1].this.rhs.expand(func=True)
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
-    Eq << Bool.Eq.of.Eq.Eq.Imp.induct.apply(Eq.one, Eq.two, Eq[-1], n=m, start=1)
+    Eq << Nat.All.All_ImpAnd.induct.apply(Eq.one, Eq.two, Eq[-1], n=m, start=1)
 
 
 
