@@ -62,7 +62,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed, Eq[3].find(Stack).expr)
 
-    Eq << Tensor.All.Eq.of.Eq_Block.Eq_Block.relative_distance.lower_triangle.lower_part.apply(Eq[1], Eq[2])
+    Eq << Matrix.All_EqGetS.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.apply(Eq[1], Eq[2])
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed)
 
