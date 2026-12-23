@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Eq[-2].subs(t, n - 1)
 
-    Eq << Bool.Imp.And.of.Imp.domain_defined.apply(Eq[-1], t)
+    Eq << Bool.Imp_And.Imp.domain_defined.apply(Eq[-1], t)
 
     Eq << Eq[-1].this.find(Element).apply(Set.In_Ico.given.Ge.Le_Sub_1)
 

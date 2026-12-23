@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply(simplify=False)
+@apply(given=True, simplify=False)
 def apply(given, t):
     lhs, rhs = given.of(Imply)
     domain = given.domain_defined(t)
