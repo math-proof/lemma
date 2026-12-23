@@ -11,18 +11,23 @@ $numOfReturnsFromApply = $lengths[$indexOfYield];
 $leanModule = null;
 if (preg_match('/^[A-Za-z0-9_.]+$/D', $module) && preg_match('/[0-9]/', $module)) {
     $key = str_replace('.given.', '.of.', $module);
-    $pattern = preg_replace('/[0-9_]/', '_', $key);
-    $matchesLean = [];
-    foreach (mysql\execute("select module from axiom.lemma where module like '$pattern'") as [$candidate]) {
-        if ($candidate === $key) {
-            $matchesLean = [];
+    // A Python variant such as .tf can share the indexed Lean file.
+    foreach (array_unique([$key, preg_replace('/\.[a-z_0-9]+$/D', '', $key)]) as $key) {
+        $pattern = preg_replace('/[0-9_]/', '_', $key);
+        $matchesLean = [];
+        foreach (mysql\execute("select module from axiom.lemma where module like '$pattern'") as [$candidate]) {
+            if ($candidate === $key) {
+                break 2;
+            }
+            if (strtr($candidate, $subscriptDigits) === $key)
+                $matchesLean[] = $candidate;
+        }
+        if ($matchesLean) {
+            if (count($matchesLean) === 1)
+                $leanModule = $matchesLean[0];
             break;
         }
-        if (strtr($candidate, $subscriptDigits) === $key)
-            $matchesLean[] = $candidate;
     }
-    if (count($matchesLean) === 1)
-        $leanModule = $matchesLean[0];
 }
 
 $latex = [];

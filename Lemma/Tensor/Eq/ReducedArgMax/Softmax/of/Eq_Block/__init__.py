@@ -174,4 +174,3 @@ if __name__ == '__main__':
 
 from . import lower_triangle
 from . import tf
-from . import upper_triangle

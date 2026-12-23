@@ -1,23 +1,19 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
-    (((((A, i), (S[i], (S[i], u))), (S[i], S[0], (n,  S[u]))), (((S[A], S[i + n - u]), (S[i + n - u], S[n])), (S[i], S[0], S[u]))), (A[i, i:Min(n, i + u)], (S[i], S[0], S[n]))), z = \
+    (((((A, i), (S[i], (S[i], (n, u)))), (S[i], S[0], (S[1], S[n],  S[-Min(n, u)]))), (((S[A], S[i + n - Min(n, u) + 1]), (S[i + n - Min(n, u) + 1], S[n])), (S[i], S[0], (n, u)))), (S[A[i][i:Min(n, i + u)]], (S[i], S[0], S[n]))), z = \
     eq.of(Equal[
         BlockMatrix[
-            Stack[
-                Sliced[Indexed, Tuple[Add]],
-                Tuple[Expr - Expr]
-            ],
+            Stack[Sliced[Indexed, Tuple[Add[Min]]], Tuple[Add]],
             Stack[
                 BlockMatrix[
                     Sliced[Indexed],
                     NegativeInfinity * Ones],
-            ]
-        ] - Stack[Ones * Log[ReducedSum[Exp]]]])
+                Tuple[Min - 1]]] - Stack[Ones * Log[ReducedSum[Exp]]]])
 
-    assert n >= 2 and u >= 2 and u <= n
+    assert n >= 2 and u >= 2
     return Equal(ReducedArgMax(softmax(A + (BandPart[0, u - 1](Ones(n, n)) - 1) * oo)) - Stack[i:n](i), ReducedArgMax(z))
 
 
@@ -25,16 +21,15 @@ def apply(eq):
 def prove(Eq):
     from Lemma import Tensor, Int, Nat, Matrix
 
-    n = Symbol(domain=Range(2, oo))
-    u = Symbol(domain=Range(2, n + 1))
+    n, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
     i = Symbol(integer=True)
-    z = Symbol(shape=(n, u), extended_real=True)
+    z = Symbol(shape=(n, Min(u, n)), extended_real=True)
     Eq << apply(Equal(z, BlockMatrix(
-            Stack[i:n - u](A[i, i:i + u]),
-            Stack[i:u](BlockMatrix(A[i + n - u, n - u + i:], -oo * Ones(i)))) - Stack[i:n](Ones(u) * Log(ReducedSum(Exp(A[i, i:Min(n, i + u)]))))))
+            Stack[i:n - Min(u, n) + 1](A[i, i:i + Min(u, n)]),
+            Stack[i:Min(u, n) - 1](BlockMatrix(A[i + n - Min(u, n) + 1, n - Min(u, n) + i + 1:], -oo * Ones(i + 1)))) - Stack[i:n](Ones(Min(u, n)) * Log(ReducedSum(Exp(A[i, i:Min(n, i + u)]))))))
 
-    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle.apply(Eq[0])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle_tf.apply(Eq[0])
 
     z_quote = Symbol(Eq[-1].lhs)
     Eq << Eq[-1].subs(z_quote.this.definition.reversed)
@@ -66,11 +61,11 @@ def prove(Eq):
     Eq.eq_reducedArgMax = Eq[-1].this.find(Stack[Piecewise]).apply(Tensor.Stack_Ite.eq.Append)
 
     Eq.eq_lamda = Equal(
-        Stack[i:Min(u, n)](z[i + n - Min(n, u)]),
-        Stack[i:Min(u, n)](BlockMatrix(z[i + n - Min(n, u), :Min(u, n) - i], -oo * Ones(i))),
+        Stack[i:Min(u, n) - 1](z[i + n + 1 - Min(n, u)]),
+        Stack[i:Min(u, n) - 1](BlockMatrix(z[i + n + 1 - Min(n, u), :Min(u, n) - i - 1], -oo * Ones(i + 1))),
         plausible=True)
 
-    i_ = Symbol("i", domain=Range(Min(u, n)))
+    i_ = Symbol("i", domain=Range(Min(u, n) - 1))
     Eq << Tensor.Eq.given.All_EqGetS.apply(Eq.eq_lamda, i_)
 
     j_ = Symbol("j", domain=Range(Min(u, n)))
@@ -78,14 +73,14 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq[0])
 
-    Eq << Eq[-1].this.apply(Int.EqAdd.Is.Eq_Sub, lhs=0)
+    Eq << Eq[-1].this.apply(Int.EqAdd.Is.Eq_Sub, 0)
 
     j = Symbol(integer=True)
-    Eq << Eq[0][i + n - Min(n, u), j - i]
+    Eq << Eq[0][i + n + 1 - Min(n, u), j - i]
 
-    Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (j, i, Min(u, n)))
+    Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (j, i, Min(u, n) - 1))
 
-    Eq.zi_min_def = Eq[-1].this(i).find(Stack)(j).find(Add < Symbol).simplify()
+    Eq.zi_min_def = Eq[-1].this(i).find(Stack)(j).find(Add < Min - 1).simplify()
 
     Eq << Eq.eq_lamda.subs(Eq.zi_min_def)
 
@@ -116,6 +111,4 @@ def prove(Eq):
 if __name__ == '__main__':
     run()
 # created on 2022-01-03
-# updated on 2023-05-20
-
-from . import tf
+# updated on 2023-05-18
