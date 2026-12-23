@@ -20,7 +20,6 @@ if __name__ == '__main__':
     run()
 # created on 2022-01-27
 from . import Is
-from . import of
 from . import contraposition
 from . import Eq_ToNat
 del Iff
