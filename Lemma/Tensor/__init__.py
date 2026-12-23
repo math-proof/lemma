@@ -53,7 +53,6 @@ from . import EqRelu
 from . import EqSigmoid
 from . import EqSlice
 from . import EqSoftmax
-from . import EqSoftmaxAdd_MulInfity
 from . import EqSqrt
 from . import EqSum
 from . import EqTranspose
