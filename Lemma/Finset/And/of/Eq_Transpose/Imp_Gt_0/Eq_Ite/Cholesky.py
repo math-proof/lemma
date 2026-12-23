@@ -3,13 +3,13 @@ from util import *
 
 @apply
 def apply(eq, infer, eq_piece):
-    from Lemma.Finset.All.And.of.Eq_Transpose.Imp_Gt_0.Eq_Ite.Cholesky import extract
+    from Lemma.Matrix.All_Imp_AndLt0_AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul.All_Eq_Ite_DivSub_Sum_Mul.All_ImpNe_0Lt_Dot_MulVec.EqT import extract
     A, L, *_ = extract(eq, infer, eq_piece)
     return Element(L, CartesianSpace(Reals, *A.shape)), Equal(A, L @ L.T)
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Set, Bool, Tensor, Nat
+    from Lemma import Set, Bool, Tensor, Nat, Matrix
 
     n = Symbol(integer=True, positive=True)
     n = Symbol(domain=Range(10, oo))
@@ -22,7 +22,7 @@ def prove(Eq):
                Equal(L[i, j], Piecewise(((A[i, j] - L[i, :j] @ L[j, :j]) / L[j, j], j < i), (sqrt(A[i, i] - Norm(L[i, :i]) ** 2), Equal(j, i)), (0, True))))
 
     t = Symbol(positive=True, integer=True)
-    Eq << Finset.All.And.of.Eq_Transpose.Imp_Gt_0.Eq_Ite.Cholesky.apply(*Eq[:3], t)
+    Eq << Matrix.All_Imp_AndLt0_AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul.All_Eq_Ite_DivSub_Sum_Mul.All_ImpNe_0Lt_Dot_MulVec.EqT.apply(*Eq[:3], t)
 
     Eq << Eq[-1].subs(t, n)
 
