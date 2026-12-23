@@ -61,7 +61,6 @@ from . import LtAlpha
 from . import Cup_Ioc
 from . import SetOf
 from . import SumIco
-from . import AddSumS_SquareSub
 from . import MapRange
 from . import Sum_MulBoolAnd
 from . import SumSetOf
