@@ -30,4 +30,3 @@ if __name__ == '__main__':
 
 # created on 2019-02-26
 del given
-from . import given
