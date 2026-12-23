@@ -27,14 +27,12 @@ from . import BFn_Ite__Ite
 from . import Ite__Ite
 from . import OrAnyS
 from . import Any_AndEq
-from . import EqSum
 from . import IffImpSAndEq
 from . import Or_AndNot
 from . import All_Any_All_And
 from . import Any
 from . import ImpOrS
 from . import UFn
-from . import All_Or_Not
 from . import BoolAnd
 from . import Cond_Ite
 from . import OrAndOr

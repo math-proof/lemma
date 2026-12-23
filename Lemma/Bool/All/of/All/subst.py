@@ -31,7 +31,7 @@ def apply(given, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x, i, m = Symbol(integer=True)
     n = Function(integer=True, nonnegative=True)
@@ -39,7 +39,7 @@ def prove(Eq):
     s = Symbol(etype=dtype.integer)
     Eq << apply(All[x:n(i) + 1, i:m](Element(f(x), s)), x, n(i))
 
-    Eq << Bool.All_Or_Not.of.All.apply(Eq[0], 1)
+    Eq << Set.All_OrNotIn.All.apply(Eq[0], 1)
 
     Eq << Eq[-1].this.find(All).apply(Bool.Cond.of.All.subst, x, n(i))
 

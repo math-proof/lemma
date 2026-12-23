@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=0):
     from sympy.concrete.limits import limits_dict
     function, *limits = given.of(All)
