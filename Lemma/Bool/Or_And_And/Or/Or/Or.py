@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(*eqs, cond=None):
     matched = []
     unmatch = []
