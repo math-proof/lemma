@@ -11,7 +11,7 @@ def apply(given, var=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Vector, Tensor
 
     n = Symbol(integer=True, positive=True)
     M = Symbol(integer=True)
@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.rhs.apply(Tensor.ReducedArgMin.eq.ReducedArgMax.Neg)
 
-    Eq << Tensor.All.Gt.of.Eq_ReducedArgMax.apply(Eq[-1])
+    Eq << Vector.All_Imp_GtGetS.Eq_Argmax.apply(Eq[-1])
 
     Eq << Eq[-1].this.expr.reversed
 

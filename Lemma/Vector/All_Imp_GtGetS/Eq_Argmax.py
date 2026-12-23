@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, var=None):
     arg, m = given.of(Equal[ReducedArgMax])
     k = arg.generate_var(integer=True, var=var)

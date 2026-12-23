@@ -10,7 +10,7 @@ def apply(eq_A):
 
 @prove
 def prove(Eq):
-    from Lemma import Nat, Finset, Tensor, Bool
+    from Lemma import Nat, Finset, Bool, Vector
 
     k = Symbol(integer=True)
     n = Symbol(integer=True, positive=True) # seq_length
@@ -21,7 +21,7 @@ def prove(Eq):
     m = Symbol(Eq[-1].find(ReducedArgMax))
     Eq.m_def = m.this.definition
 
-    Eq << Tensor.All.Gt.of.Eq_ReducedArgMax.apply(Eq.m_def, k)
+    Eq << Vector.All_Imp_GtGetS.Eq_Argmax.apply(Eq.m_def, k)
 
     Eq << Eq[0][m]
 
