@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(Any_All, all):
     from sympy.concrete.limits import limits_union
     forall0, *limits_e = Any_All.of(Any)

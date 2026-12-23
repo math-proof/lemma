@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.expr.apply(Nat.Le.of.Ge.Le, Eq[-1])
 
-    Eq.any = Bool.Any.All.of.Any_All.All.apply(Eq.less_than, Eq[-1])
+    Eq.any = Int.Any_All_Le.All_Le.Any_All_Le.apply(Eq.less_than, Eq[-1])
 
     Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[1], Eq[1].variable, M)
 
