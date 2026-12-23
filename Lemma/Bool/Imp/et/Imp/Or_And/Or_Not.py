@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(ou, ou_f):
     p0, p1 = ou.of(Not | Not)
     (p0, q0), (p1, q1) = ou_f.of(And | And)
