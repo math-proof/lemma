@@ -56,3 +56,4 @@ from . import SubArgmax1SoftmaxAdd_MulSubBandPart_Sub_1_Get
 from . import XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1_Get
 from . import XEqSoftmaxSAdd_MulSub_Get1
 from . import XEqExpSub_Mul_InftyOdotExp
+from . import XEqSoftmaxAddStack_Add_Mul_Add_1Mul_InftyVstackStackS_Append_0
