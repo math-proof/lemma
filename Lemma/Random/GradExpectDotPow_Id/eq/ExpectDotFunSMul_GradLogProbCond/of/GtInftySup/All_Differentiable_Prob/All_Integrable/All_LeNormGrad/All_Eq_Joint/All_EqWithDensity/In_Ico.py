@@ -95,7 +95,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Derivative).apply(Real.Grad.Dot.eq.Dot.Grad)
 
-    Eq << Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico.apply(Eq[0], Eq[-1])
+    Eq << Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob.All_DifferentiableRealFun_Prob.IsConditionalProbability.In_Ico01.apply(Eq[0], Eq[-1])
 
     Eq << Eq[-1].this.rhs.find(Expectation).simplify()
 
