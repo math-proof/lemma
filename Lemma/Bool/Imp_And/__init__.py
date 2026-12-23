@@ -24,8 +24,6 @@ if __name__ == '__main__':
 
 
 
-del given
-from . import given
 from . import Is
 from . import ImpAnd
 from . import Imp

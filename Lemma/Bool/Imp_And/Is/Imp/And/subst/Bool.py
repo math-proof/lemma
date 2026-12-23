@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Bool.FunctionAnd.FunctionAnd, index=1)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.given.Imp.And.subst.Bool, index=1)
+    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.Imp.And.subst.Bool, index=1)
 
 
 if __name__ == '__main__':
