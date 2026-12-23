@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given, wrt=None, reverse=True):
     from Lemma.Bool.BFnIte.of.OrAndS import expr_cond_pair
     or_eqs = given.of(Or)
