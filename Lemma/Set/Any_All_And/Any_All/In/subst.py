@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, old, new):
     new = sympify(new)
     from sympy.concrete.limits import limits_dict

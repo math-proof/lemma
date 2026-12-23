@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Bool, Set
 
     x = Symbol(real=True)
     n = Symbol(integer=True, nonnegative=True)
@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(-~Symbol).definition
 
-    Eq << Bool.Any.And.of.Any_All.subst.apply(Eq[-1], x, 0)
+    Eq << Set.Any_All_And.Any_All.In.subst.apply(Eq[-1], x, 0)
 
     Eq << Eq[-1].this.expr.expr.args[1].lhs.doit()
 
