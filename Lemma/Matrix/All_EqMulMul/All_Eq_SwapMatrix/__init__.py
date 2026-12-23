@@ -11,7 +11,7 @@ def apply(eq_w):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Matrix
+    from Lemma import Matrix
 
     n = Symbol(domain=Range(2, oo))
     w = Symbol(integer=True, shape=(n, n, n, n))
