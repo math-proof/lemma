@@ -1,9 +1,9 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_z, eq_z_quote, el):
-    (((((A, i), (S[0], S[i + 1])), (S[i], S[0], l)), (A[i + l, i + 1:i + l + 1], (S[i], S[0], (n, S[l])))), (A[i, relu(i - l + 1):i + 1], (S[i], S[0], S[n]))), z_quote = \
+    (((((A, i), (S[0], S[i + 1])), (S[i], S[0], l)), (A[i + l - 1, i:i + l], (S[i], S[0], (n, S[l])))), (A[i, relu(i - l + 1):i + 1], (S[i], S[0], S[n]))), z_quote = \
     eq_z_quote.of(Equal[
         BlockMatrix[
             Stack[
@@ -11,8 +11,9 @@ def apply(eq_z, eq_z_quote, el):
                     NegativeInfinity * Ones,
                     Sliced[Indexed]
                 ],
+                Tuple[Expr - 1]
             ],
-            Stack[Tuple[Expr - Expr]]
+            Stack[Tuple[Expr + 1 - Expr]]
         ] - Stack[Ones * Log[ReducedSum[Exp]]]])
 
     (S[A], (([S[l - 1]], [S[0]]), S[oo])), z = eq_z.of(Equal[Softmax[Add[Mul[BandPart[Ones] - 1]]]])
@@ -38,11 +39,11 @@ def prove(Eq):
     Eq << apply(
         Equal(z, softmax(A + (BandPart[l - 1, 0](Ones(n, n)) - 1) * oo)),
         Equal(z_quote, BlockMatrix(
-            Stack[i:l](BlockMatrix(-oo * Ones(l - i - 1), A[i, :i + 1])),
-            Stack[i:n - l](A[i + l, i + 1:i + l + 1])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1]))))),
+            Stack[i:l - 1](BlockMatrix(-oo * Ones(l - i - 1), A[i, :i + 1])),
+            Stack[i:n - l + 1](A[i + l - 1, i:i + l])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1]))))),
         Element(h[i], Range(-Min(i, l - 1), 1)))
 
-    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle.apply(Eq[1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle_tf.apply(Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 
@@ -59,7 +60,7 @@ def prove(Eq):
 
     Eq << -Eq[-1]
 
-    Eq.ge = -Nat.Le.of.Le.relax.apply(Eq[-1], upper=Min(l - 1, n - 1))
+    Eq.ge = -Nat.Le.of.Le.relax.apply(Eq[-1], upper=l - 1)
 
     Eq << Bool.BFn.of.BFnIte.Cond.apply(Eq.ge, Eq.eq, invert=True)
 
@@ -72,9 +73,5 @@ def prove(Eq):
 
 if __name__ == '__main__':
     run()
-# created on 2022-01-05
-
+# created on 2021-12-17
 # updated on 2022-03-30
-
-
-from . import tf
