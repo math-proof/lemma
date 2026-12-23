@@ -31,7 +31,7 @@ def prove(Eq):
                 Equal((Q[π] ^ γ)(s[t].bvar, a[t].bvar), γ ** Stack[t](t) @ Expectation[r[t:], a:π](r[t:] | s[t] & a[t])),
                 Equal((V[π] ^ γ)(s[t].bvar), γ ** Stack[t](t) @ Expectation[r[t:], a:π](r[t:] | s[t])), n)
 
-    Eq.recursion = Random.GradVkd.eq.AddIntegral_SMul_Integral_SMul.of.All_EqWithDensity.All_Ge_0.All_Measurable.All_Measurable_Prob.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.In_Ico.apply(*Eq[:3])
+    Eq.recursion = Random.Grad_V0.eq.Add_SMul_Integral_SMulProb.All_IntegrableFun_SSupRangeFun_NormGrad_Prob.All_LtSup_NormGrad_Prob.LtSup_Integral_SSupRangeFun_Norm_DerivMeasure_Infty.All_DifferentiableRealFun_Prob.In_Ico01.apply(*Eq[:3])
 
     Eq.induct = Eq.hypothesis.subs(n,  n + 1)
 

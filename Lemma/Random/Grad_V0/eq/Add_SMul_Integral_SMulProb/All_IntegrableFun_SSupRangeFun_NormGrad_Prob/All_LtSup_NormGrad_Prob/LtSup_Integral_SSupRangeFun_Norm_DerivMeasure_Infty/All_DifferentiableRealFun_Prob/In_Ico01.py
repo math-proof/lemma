@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, Q_def, V_def):
     from Lemma.Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico import extract_QVA
     s, a, r, [π], γ, t, Q_st_var, V_st_var = extract_QVA(eq, Q_def, V_def)

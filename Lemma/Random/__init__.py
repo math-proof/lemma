@@ -64,7 +64,6 @@ from . import MulProbS_Cond
 from . import Prob_Cond
 from . import Prod_Prob_Cond_Joint
 from . import Prob_GetSlice
-from . import GradVkd
 from . import GradV
 from . import Prob_JointGetS_SliceAdd_1
 from . import Add_Expect
@@ -120,3 +119,4 @@ from . import All_ImpLtAdd_1_Eq_AddLogSum
 from . import All_All_All_Imp_EqProbS_Cond
 import importlib as _importlib
 globals()['EqCovPi'] = _importlib.import_module('Lemma.Random.Eqℂ𝕠𝕧Pi')
+from . import Grad_V0
