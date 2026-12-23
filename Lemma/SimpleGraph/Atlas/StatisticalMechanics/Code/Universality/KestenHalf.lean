@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Universality.KestenHalf
 open MeasureTheory Set Filter Topology StatMech StatMech.Universality
@@ -88,8 +89,9 @@ private lemma percolationProbability_congr_eq
 private lemma subcriticalDensities_bddAbove_eq
   {d : ℕ} :
 -- imply
-  BddAbove (subcriticalDensities d) := by
+  sup[x | x ∈ subcriticalDensities d] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Universality.subcriticalDensities_bddAbove d
 
 /--
@@ -174,3 +176,4 @@ private lemma kesten_no_percolation_at_pc_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

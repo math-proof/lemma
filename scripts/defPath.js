@@ -51,6 +51,7 @@ import { REPO_ROOT } from "../server/lean/modulePath.js";
 import { cls, unwrapParen } from "./lemmaSection.js";
 import { json2dag, dag2suggession, json2pathPatterns } from "../server/parser/lean/json2regex.js";
 import { isMathVariable } from "../server/parser/lean/utility.js";
+import { binderCommand, blankLeanComments } from "./lint/scan.js";
 
 function isGroup(n) {
   const c = cls(n);
@@ -191,7 +192,15 @@ function structToken(node, binders) {
   if (!n) return "";
   const kind = cls(n);
   if (kind === "LeanToken") return isElidedTypeVariable(n.text) ? "" : tokenClassName(n.text);
-  // Dotted name: the last segment is the head (`Lean.Expr` ⇒ `Expr`).
+  // A dotted identifier rooted in a namespace contributes only its final
+  // segment. For x.method or (expr).method keep the receiver in the same
+  // fingerprint as a prefix application, including chained projections.
+  if (kind === "LeanProperty") {
+    let root = n.lhs;
+    while (cls(root) === "LeanProperty") root = root.lhs;
+    if (cls(root) !== "LeanToken" || isMathVariable(root.text) || !/^[\p{L}_«]/u.test(root.text))
+      return fingerprintToken(n, binders);
+  }
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
     return structToken(args[args.length - 1], binders);
@@ -476,7 +485,7 @@ function isNonDeclarationCommand(node) {
   if (c === "LeanArgsSpaceSeparated") {
     const first = (node.args || []).find((a) => a && !isNamespaceTrivia(a));
     const head = cls(first) === "LeanToken" ? first.text : "";
-    return head === "variable" || head === "universe";
+    return !!binderCommand(head);
   }
   return false;
 }
@@ -704,7 +713,7 @@ function inferReturnNodes(source, requests) {
  *
  * @param {string} filePath
  * @param {{ source?: string, def?: string, root?: string }} [options]
- * @returns {{ defs: object[], ok: boolean }}
+ * @returns {{ defs: object[], ok: boolean, warnings?: string[] }}
  */
 export function defPaths(filePath, options = {}) {
   const abs = path.resolve(filePath);
@@ -767,7 +776,20 @@ export function defPaths(filePath, options = {}) {
       ok: !!expected && expected === actual,
     };
   });
-  return { defs, ok: defs.every((def) => def.ok) };
+  // Report file commands once, even when several declarations share them.
+  const warnings = [];
+  if (/^(?:variables?|universe)\b/m.test(source)) {
+    const lines = blankLeanComments(source).split(/\r?\n/);
+    for (const [i, line] of lines.entries()) {
+      const kind = binderCommand(line);
+      if (!kind) continue;
+      const advice = kind === "universe"
+        ? "declare universe parameters on the declaration"
+        : "write the binders directly in the declaration signature";
+      warnings.push(`warning:${i + 1}: [def-binder-command] \`${line.trim()}\`: ${advice}`);
+    }
+  }
+  return { defs, ok: defs.every((def) => def.ok), ...(warnings.length ? { warnings } : {}) };
 }
 
 /** Prescribed path for one declaration (by full or short name). */
@@ -816,11 +838,13 @@ function cli() {
         "Usage: node scripts/defPath.js [--json|--table] [--def <name>] <file.lean>",
       );
     }
-    const { defs, ok } = defPaths(file, { def: options.get("--def") });
+    const result = defPaths(file, { def: options.get("--def") });
+    const { defs, ok } = result;
     if (!options.has("--json")) {
+      for (const warning of result.warnings || []) console.warn(warning);
       for (const def of defs) for (const warning of def.warnings || []) console.warn(warning);
     }
-    if (options.has("--json")) console.log(JSON.stringify({ defs, ok }, null, 2));
+    if (options.has("--json")) console.log(JSON.stringify(result, null, 2));
     else if (options.has("--table")) console.log(renderTable(defs));
     else console.log(renderLines(defs));
     if (!ok) process.exitCode = 1;

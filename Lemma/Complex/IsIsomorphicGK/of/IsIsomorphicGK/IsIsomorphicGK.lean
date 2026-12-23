@@ -1,5 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.SL2Representations.Part2
+public import Syntax.Order.Sup
 @[expose] public section
 
 open Complex Module
@@ -72,11 +73,11 @@ private lemma bddAbove_and_bddBelow_of_boundedBoth
   (hadm : M.IsAdmissible)
   (hbdd : sl2_gk_ktype_boundedness 𝔤 K 𝔨 Ad V M M_sl2 hirr hadm = .boundedBoth) :
 -- imply
-  BddAbove M_sl2.ktypeSet ∧ BddBelow M_sl2.ktypeSet := by
+  (sup[n | n ∈ M_sl2.ktypeSet] n < ∞) ∧ BddBelow M_sl2.ktypeSet := by
 -- proof
   unfold sl2_gk_ktype_boundedness at hbdd
   split_ifs at hbdd with h1 h2
-  · exact ⟨h1, h2⟩
+  · exact ⟨by simpa only [Set.image_id', Set.ofPred_mem_eq] using h1, h2⟩
 
 /--
 [ktypeSet_uniform_parity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SL2Representations.lean)

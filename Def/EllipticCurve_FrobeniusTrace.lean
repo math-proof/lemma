@@ -1,10 +1,7 @@
 module
 
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.RingTheory.Valuation.RamificationGroup
-public import Instance.FLTPrelim_GaloisRep
-public import Def.FLTPrelim_Ramification
 public import Instance.EllipticCurve_FrobeniusTrace
+public import Mathlib.RingTheory.Valuation.RamificationGroup
 
 @[expose] public section
 

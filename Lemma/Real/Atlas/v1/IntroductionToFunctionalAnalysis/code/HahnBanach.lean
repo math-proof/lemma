@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 open Submodule
@@ -9,11 +10,12 @@ open Submodule
 lemma zorns_lemma
   [Preorder α]
 -- given
-  (h : ∀ c : Set α, IsChain (· ≤ ·) c → BddAbove c) :
+  (h : ∀ c : Set α, IsChain (· ≤ ·) c → (sup[z | z ∈ c] z < ∞)) :
 -- imply
-  ∃ m : α, IsMax m :=
+  ∃ m : α, IsMax m := by
 -- proof
-  zorn_le h
+  simp only [Set.image_id'] at h
+  exact zorn_le h
 
 /--
 [hahn_banach_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)

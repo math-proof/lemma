@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Exact3D.FiniteCurrentToExponent.Part16
 open StatMech StatMech.Exact3D StatMech.Exact3D.FiniteCurrentActualScheduleProjectionInputs StatMech.Exact3D.FiniteCurrentThresholdCandidateEmbeddingProjectionInputs StatMech.Exact3D.FiniteCurrentExpandedDemandProjectionInputs StatMech.Exact3D.Ising3DTransitionAssemblyInputs StatMech.Exact3D.FiniteCurrentMassBridgeInputs
@@ -2221,12 +2222,13 @@ private lemma ising3D_positiveMagnetizationSet_bddBelow_of_vanish_below_tildeBet
 private lemma ising3D_tildeBetaCIsing_pos_of_positive_mem_eq
   {β0 : ℝ}
 -- given
-  (hbdd : BddAbove (Sharpness.tildeBetaCIsingSet 3))
+  (hbdd : sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞)
   (hβ0 : 0 < β0)
   (hmem : β0 ∈ Sharpness.tildeBetaCIsingSet 3) :
 -- imply
   0 < Sharpness.tildeBetaCIsing 3 := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Exact3D.ising3D_tildeBetaCIsing_pos_of_positive_mem hbdd hβ0 hmem
 
 /--
@@ -2237,13 +2239,14 @@ private lemma ising3D_tildeBetaCIsing_pos_of_positive_phi_witness_eq
   {β0 : ℝ}
   {S : Finset (StatMech.Lattice.Site 3)}
 -- given
-  (hbdd : BddAbove (Sharpness.tildeBetaCIsingSet 3))
+  (hbdd : sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞)
   (hβ0 : 0 < β0)
   (hS : StatMech.Percolation.origin 3 ∈ S)
   (hphi : Sharpness.phiIsing 3 β0 S < 1) :
 -- imply
   0 < Sharpness.tildeBetaCIsing 3 := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Exact3D.ising3D_tildeBetaCIsing_pos_of_positive_phi_witness hbdd hβ0 S hS hphi
 
 /--
@@ -2322,10 +2325,11 @@ private lemma ising3D_tildeBetaCIsingSet_positive_singleton_mem_eq :
 @[path]
 private lemma ising3D_tildeBetaCIsing_pos_of_bddAbove_eq
 -- given
-  (hbdd : BddAbove (Sharpness.tildeBetaCIsingSet 3)) :
+  (hbdd : sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞) :
 -- imply
   0 < Sharpness.tildeBetaCIsing 3 := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Exact3D.ising3D_tildeBetaCIsing_pos_of_bddAbove hbdd
 
 /--
@@ -2337,8 +2341,9 @@ private lemma tildeBetaCIsingSet_bddAbove_of_phi_barrier_eq
 -- given
   (hbarrier : ∀ β, B < β → ∀ S : Finset (StatMech.Lattice.Site 3), StatMech.Percolation.origin 3 ∈ S → 1 ≤ Sharpness.phiIsing 3 β S) :
 -- imply
-  BddAbove (Sharpness.tildeBetaCIsingSet 3) := by
+  sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Exact3D.tildeBetaCIsingSet_bddAbove_of_phi_barrier hbarrier
 
 /--
@@ -2363,8 +2368,9 @@ private lemma tildeBetaCIsingSet_bddAbove_of_zero_on_set_and_eventual_pos_eq
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β) :
 -- imply
-  BddAbove (Sharpness.tildeBetaCIsingSet 3) := by
+  sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Exact3D.tildeBetaCIsingSet_bddAbove_of_zero_on_set_and_eventual_pos hzeroSet heventual
 
 /--
@@ -2423,8 +2429,9 @@ private lemma tildeBetaCIsingSet_bddAbove_of_zero_on_set_and_transition_regime_e
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (hregime : Ising3DTransitionRegime) :
 -- imply
-  BddAbove (Sharpness.tildeBetaCIsingSet 3) := by
+  sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Exact3D.tildeBetaCIsingSet_bddAbove_of_zero_on_set_and_transition_regime hzeroSet hregime
 
 /--
@@ -2576,12 +2583,13 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_no_side_conditions_eq
 @[path]
 private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_tilde_bddAbove_eq
 -- given
-  (hbddTilde : BddAbove (Sharpness.tildeBetaCIsingSet 3))
+  (hbddTilde : sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞)
   (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
 -- proof
+  rw [Set.image_id'] at hbddTilde
   apply StatMech.Exact3D.ising3D_betaC_pos_of_sharpness_bc_eq_inputs_tilde_bddAbove hbddTilde hsqrt hzero
 
 /--
@@ -6037,7 +6045,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hboundary : BoundaryCrossingCapSourceSectorMultiplicitySquareBoxRatioAggregateEnvelopeActualBoundaryBoundaryPairActualSchedulePaymentPositiveSubcritical)
   (hcmp : BoundaryCrossingCapBoxRatioEmptyBoundaryEmptyCollapsedSourcePairRatioComparisonPositiveSubcritical boundaryCrossingCapBoxRatioEmptyBoundaryAllowedSourcePairBudget)
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
-  (hbddTilde : BddAbove (Sharpness.tildeBetaCIsingSet 3))
+  (hbddTilde : sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞)
   (hβ0 : 0 < β0)
   (hβ0mem : β0 ∈ Sharpness.tildeBetaCIsingSet 3)
   (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
@@ -6047,6 +6055,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
 -- imply
   HasCriticalNu Ising3DModel (fun β : ℝ => liminfCorrelationLength Ising3DModel β ising3DOrigin ising3DXAxisRay) (Real.log C.scale.toReal / Real.log C.thermalEigenvalue) := by
 -- proof
+  rw [Set.image_id'] at hbddTilde
   apply StatMech.Exact3D.ising3D_liminfCorrelationLength_hasCriticalNu_from_actualSchedulePayments_allowedEmptyComparison_projection_tildeWitnessSharpnessLowerBoundExistsNoWindowUpperExists C hagree hlim hfixed hone hboundary hcmp hprojection hbddTilde hβ0 hβ0mem hsqrt hzero hlower hupper
 
 /--
@@ -6063,7 +6072,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hboundary : BoundaryCrossingCapSourceSectorMultiplicitySquareBoxRatioAggregateEnvelopeActualBoundaryBoundaryPairActualSchedulePaymentPositiveSubcritical)
   (hcmp : BoundaryCrossingCapBoxRatioEmptyBoundaryEmptyCollapsedSourcePairRatioComparisonPositiveSubcritical boundaryCrossingCapBoxRatioEmptyBoundaryAllowedSourcePairBudget)
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
-  (hbddTilde : BddAbove (Sharpness.tildeBetaCIsingSet 3))
+  (hbddTilde : sup[x | x ∈ Sharpness.tildeBetaCIsingSet 3] x < ∞)
   (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
@@ -6071,6 +6080,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
 -- imply
   HasCriticalNu Ising3DModel (fun β : ℝ => liminfCorrelationLength Ising3DModel β ising3DOrigin ising3DXAxisRay) (Real.log C.scale.toReal / Real.log C.thermalEigenvalue) := by
 -- proof
+  rw [Set.image_id'] at hbddTilde
   apply StatMech.Exact3D.ising3D_liminfCorrelationLength_hasCriticalNu_from_actualSchedulePayments_allowedEmptyComparison_projection_tildeBddSharpnessLowerBoundExistsNoWindowUpperExists C hagree hlim hfixed hone hboundary hcmp hprojection hbddTilde hsqrt hzero hlower hupper
 
 /--
@@ -6755,3 +6765,4 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_of_fkPCFKMassPowerLa
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

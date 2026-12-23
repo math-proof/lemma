@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM4.WeakMaximumPrinciple
@@ -401,7 +402,7 @@ lemma strict_max_on_ParabolicBoundary
   obtain ⟨t₀, x₀⟩ := p₀
   simp only [ClosedCylinder, mem_prod, mem_Icc] at hp₀_mem
   obtain ⟨⟨h0t₀, ht₀T⟩, ⟨hax₀, hx₀b⟩⟩ := hp₀_mem
-  have hbdd : BddAbove (u '' ParabolicBoundary T a b) :=
+  have hbdd : (sup[z | z ∈ ParabolicBoundary T a b] u z < ∞) :=
     (ClosedCylinder_isCompact.image_of_continuousOn hu_cont).bddAbove.mono
       (image_mono (ParabolicBoundary_subset_ClosedCylinder hT hab.le))
   suffices hp₀_pb : (t₀, x₀) ∈ ParabolicBoundary T a b by
@@ -469,7 +470,7 @@ lemma weak_maximum_principle
   have hw_eq : w p = u p + ε * p.1 := by simp [hu_def]
   have hp1 : p.1 ≤ T := by
     simp only [ClosedCylinder, mem_prod, mem_Icc] at hp; exact hp.1.2
-  have hbdd_w : BddAbove (w '' ParabolicBoundary T a b) :=
+  have hbdd_w : (sup[z | z ∈ ParabolicBoundary T a b] w z < ∞) :=
     (ClosedCylinder_isCompact.image_of_continuousOn hw_cont).bddAbove.mono
       (image_mono (ParabolicBoundary_subset_ClosedCylinder hT hab.le))
   have hu_le_w : sSup (u '' ParabolicBoundary T a b) ≤
@@ -569,7 +570,7 @@ lemma stability_estimate
     obtain ⟨h1, _⟩ | ⟨ht, _⟩ := hq
     · linarith
     · linarith
-  have hbdd_abs : BddAbove ((fun q => |v q - w q|) '' ParabolicBoundary T a b) := by
+  have hbdd_abs : (sup[z | z ∈ ParabolicBoundary T a b] |v z - w z| < ∞) := by
     exact (ClosedCylinder_isCompact.image_of_continuousOn
       (ContinuousOn.abs (hv_cont.sub hw_cont))).bddAbove.mono
       (image_mono (ParabolicBoundary_subset_ClosedCylinder hT hab.le))

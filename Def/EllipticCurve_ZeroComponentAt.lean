@@ -1,10 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-public import Mathlib.RingTheory.Valuation.ValuationSubring
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Instance.FLTPrelim_GaloisRep
+public import Mathlib.Tactic
 
 @[expose] public section
 

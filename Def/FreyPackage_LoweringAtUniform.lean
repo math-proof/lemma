@@ -1,17 +1,10 @@
 module
 
-public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
-public import Instance.FLTPrelim_Modularity
-public import Def.FLTPrelim_ModularRep
-public import Def.FLTPrelim_Ramification
-public import Def.FreyPackage_LevelRaising
-public import Def.RibetLevelLowering_CharacterGroupApparatusV2
+public import Mathlib.RingTheory.Ideal.Basic
+public import Def.FreyPackage_GaloisRep
+public import Def.FreyPackage.Prop.Nat
 public import Def.GaloisRep_GlobalUnramifiedAt
-public import Instance.FreyPackage_GaloisRep
-public import Instance.FreyPackage_ExchangeCase
-public import Def.FreyPackage_LoweringAt
-public import Def.FreyPackage_AtPNewLowering
+public import Def.RibetLevelLowering_CharacterGroupApparatusV2
 public import Def.WeierstrassCurve_PeuRamifiee
 public import Def.WeierstrassCurve_Semistability
 

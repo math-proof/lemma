@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
 open BoundedInterval
@@ -11,7 +12,7 @@ open BoundedInterval
 private lemma main
   {X : Set ℝ}
   {x b : ℝ}
-  {hBddAbove : BddAbove X}
+  {hBddAbove : sup[x : ℝ | x ∈ X] x < ∞}
 -- given
   (hb : b = sSup X)
   (hb_notin : b ∉ X)
@@ -20,7 +21,7 @@ private lemma main
 -- imply
   x < b :=
 -- proof
-  lt_sSup_of_ne_sSup hBddAbove hb hb_notin hx hx_le_b
+  lt_sSup_of_ne_sSup (by simpa only [Set.image_id', Set.ofPred_mem_eq] using hBddAbove) hb hb_notin hx hx_le_b
 
 
 -- created on 2026-10-22

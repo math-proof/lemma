@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Instance.FreyPackage_GaloisRep
+public import Instance.SMul.Simeq.TorsionByIntPointFracslash
 
 public section
 

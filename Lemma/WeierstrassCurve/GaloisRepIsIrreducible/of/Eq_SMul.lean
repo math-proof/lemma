@@ -2,6 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Lemma.WeierstrassCurve.GaloisRep
 import Theorem.Int.P2MUtil
+import Def.FLTPrelim_GaloisRep
 open Int
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 
@@ -24,7 +25,7 @@ private lemma main
   · intro h
     obtain ⟨hnt, hirr⟩ := h
     refine ⟨φ.injective.nontrivial, fun N hN => ?_⟩
-    have hst : IsGaloisStable F (N.comap φ.toLinearMap) := fun σ x hx => by
+    have hst : Submodule.IsGaloisStable F (N.comap φ.toLinearMap) := fun σ x hx => by
       simp only [Submodule.mem_comap, LinearEquiv.coe_coe] at hx ⊢
       rw [hφ]
       exact hN σ _ hx
@@ -45,7 +46,7 @@ private lemma main
       rw [LinearEquiv.apply_symm_apply, hφ, LinearEquiv.apply_symm_apply]
     obtain ⟨hnt, hirr⟩ := h
     refine ⟨φ.symm.injective.nontrivial, fun N hN => ?_⟩
-    have hst : IsGaloisStable F (N.comap φ.symm.toLinearMap) := fun σ x hx => by
+    have hst : Submodule.IsGaloisStable F (N.comap φ.symm.toLinearMap) := fun σ x hx => by
       simp only [Submodule.mem_comap, LinearEquiv.coe_coe] at hx ⊢
       rw [hφ']
       exact hN σ _ hx

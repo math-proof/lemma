@@ -1,13 +1,6 @@
 module
 
-public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-public import Mathlib.RingTheory.Ideal.Maximal
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
-public import Theorem.WeierstrassCurve.GaloisRep
-public import Def.FLTPrelim_Modularity
+import all Structure.FLTPrelim_Modularity
 public import Def.FLTPrelim_ModularRep
 
 public noncomputable section
@@ -84,7 +77,8 @@ public theorem IsNormalizedEigenform.ne_zero {N : ℕ}
   rintro rfl
   have h0 : qCoeff (0 : CuspForm (CongruenceSubgroup.Gamma0 N) 2) 1 = 0 := by
     have hcoe : ((0 : CuspForm (CongruenceSubgroup.Gamma0 N) 2) : ℍ → ℂ) = (0 : ℍ → ℂ) := rfl
-    rw [qCoeff, hcoe, qExpansion_zero]
+    unfold ModularFormClass.qCoeff
+    rw [hcoe, qExpansion_zero]
     simp
   exact zero_ne_one (h0 ▸ hf.qCoeff_one)
 

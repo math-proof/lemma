@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Lemma.Real.All_GeSup
 
 
@@ -6,7 +7,7 @@ private lemma main
   {S : Set α}
   {f : α → ℝ}
 -- given
-  (h : BddAbove (f '' S)) :
+  (h : sup[z | z ∈ S] f z < ∞) :
 -- imply
   ∀ x ∈ S, f x ≤ sSup (f '' S) := by
 -- proof

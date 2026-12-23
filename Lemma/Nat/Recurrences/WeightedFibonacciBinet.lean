@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 
 
@@ -273,7 +274,7 @@ private lemma key_convergence
     refine ⟨mn 0, ?_⟩
     rintro _ ⟨W0, rfl⟩
     exact le_trans (hfut_ge 0 W0 (Nat.zero_le _)) (hleMx W0 W0 le_rfl (by omega))
-  have hm_bdd : BddAbove (Set.range mn) := by
+  have hm_bdd : sup[n] mn n < ∞ := by
     refine ⟨Mx 0, ?_⟩
     rintro _ ⟨W0, rfl⟩
     exact le_trans (hmnle W0 W0 le_rfl (by omega)) (hfut_le 0 W0 (Nat.zero_le _))

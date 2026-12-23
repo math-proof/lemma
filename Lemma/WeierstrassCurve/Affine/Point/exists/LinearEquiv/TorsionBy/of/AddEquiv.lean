@@ -2,6 +2,8 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Lemma.WeierstrassCurve.GaloisRep
 import Theorem.Int.P2MUtil
+import Instance.Module.ZMod.TorsionByIntPointFracslash
+import Instance.SMul.Simeq.TorsionByIntPointFracslash
 open Int
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 

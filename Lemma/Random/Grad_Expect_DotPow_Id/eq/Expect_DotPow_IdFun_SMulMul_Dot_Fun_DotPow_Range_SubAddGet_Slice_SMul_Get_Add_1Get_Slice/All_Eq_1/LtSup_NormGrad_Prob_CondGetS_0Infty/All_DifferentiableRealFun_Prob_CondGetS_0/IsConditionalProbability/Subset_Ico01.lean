@@ -75,17 +75,16 @@ private lemma main
         Finset.sum_le_sum fun u _ => hle u
       _ = C * (Fintype.card 𝒜 : ℝ) := by
         simp [Finset.sum_const, nsmul_eq_mul, mul_comm]
-  -- dens CM score bound; finite 𝒮×𝒜 ⇒ BddAbove automatically
+  -- The score depends only on the initial state and action, so it has finite range.
   have hMs : sup[«\sf{s}» : ℕ → 𝒮, «\sf{a}» : ℕ → 𝒜]
     ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞ := by
-    have hfin : BddAbove (Set.range fun z : 𝒮 × 𝒜 =>
-        ‖∇[θ] (ℙ[M θ](a[0] = z.2 | s[0] = z.1) : ℝ).log‖) :=
+    have hfin : sup[z : 𝒮 × 𝒜] ‖∇[θ] (ℙ[M θ](a[0] = z.2 | s[0] = z.1) : ℝ).log‖ < ∞ :=
       Set.Finite.bddAbove (Set.finite_range _)
     obtain ⟨Ms, hUB⟩ := hfin
     refine ⟨Ms, ?_⟩
     rintro _ ⟨⟨sb, ab⟩, rfl⟩
     exact hUB ⟨(sb[0], ab[0]), rfl⟩
-  have hBdd : ∀ x u, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖) := by
+  have hBdd : ∀ x u, sup[θ] ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖ < ∞ := by
     intro x u
     obtain ⟨C, hC⟩ := h₂
     refine ⟨C, ?_⟩
@@ -96,4 +95,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-13
+-- updated on 2026-12-23

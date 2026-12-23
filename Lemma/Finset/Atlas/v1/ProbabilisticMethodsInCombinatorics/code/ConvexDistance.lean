@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.ConvexDistance
 open Finset ConvexDistance
@@ -118,7 +119,7 @@ lemma talagrandDist_bddAbove
 -- given
   (hAne : A.Nonempty) :
 -- imply
-  BddAbove ((fun α => weightedHammingDistSet α x A) '' {α | ‖α‖ = 1}) := by
+  sup[α : EuclideanSpace ℝ (Fin n) | ‖α‖ = 1] weightedHammingDistSet α x A < ∞ := by
 -- proof
   refine ⟨↑n, ?_⟩
   rintro r ⟨α, (hα : ‖α‖ = 1), rfl⟩
@@ -203,9 +204,10 @@ lemma convex_dist_upper_bounds_euclidean_dist
     have hle_whdSet : ‖x - v‖ ≤ weightedHammingDistSet α x A := by
       unfold weightedHammingDistSet
       exact le_csInf (hAne.image _) (fun b ⟨y, hy, hb⟩ => hb ▸ hbound y hy)
-    exact le_csSup_of_le (talagrandDist_bddAbove x A hAne) ⟨α, hα_norm, rfl⟩ hle_whdSet
+    exact le_csSup_of_le (talagrandDist_bddAbove (x := x) hAne) ⟨α, hα_norm, rfl⟩ hle_whdSet
 
 end ConvexDistance
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

@@ -1,11 +1,6 @@
 module
 
-public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
-public import Instance.FLTPrelim_Modularity
-public import Def.FLTPrelim_ModularRep
 public import Def.FreyPackage_LevelRaising
-public import Def.FLTPrelim_Ramification
 
 @[expose] public section
 

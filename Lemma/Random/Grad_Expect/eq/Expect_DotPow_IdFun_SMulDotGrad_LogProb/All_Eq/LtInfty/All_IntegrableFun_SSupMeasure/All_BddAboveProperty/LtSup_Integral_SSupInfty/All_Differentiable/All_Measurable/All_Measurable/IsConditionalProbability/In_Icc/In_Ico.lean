@@ -152,7 +152,7 @@ private lemma main
   (h₂ : ∀ (t : ℕ) («\sf{s}» : ℕ → 𝒮) («\sf{a}» : ℕ → 𝒜),
     Differentiable ℝ (fun θ => (ℙ[M θ](a[t] = «\sf{a}»[t] | s[t] = «\sf{s}»[t]) : ℝ)))
   (h₃ : sup[x] (∫ u, sSup (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖) ∂μ.measure) < ∞)
-  (hBdd : ∀ x u, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖))
+  (hBdd : ∀ x u, sup[θ] ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖ < ∞)
   (hIntg : ∀ x, Integrable (fun u => sSup (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖)) μ.measure)
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => ∇[θ] Real.log (M.prob θ z.1 z.2)))
@@ -205,7 +205,7 @@ private lemma main
         congrArg (fun f => ∫ aₜ, f aₜ ∂μ.measure)
           (funext fun aₜ => congrArg (fun f => sSup (Set.range f)) (hnorm sₜ aₜ))
     simpa [hf] using h₃
-  have hBddπ : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) := by
+  have hBddπ : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞ := by
     intro sₜ aₜ
     simpa [hnorm sₜ aₜ] using hBdd sₜ aₜ
   have hIntgπ : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure := by
@@ -415,4 +415,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-19
+-- updated on 2026-12-23

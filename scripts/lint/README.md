@@ -1,5 +1,7 @@
 # Lemma linter (`scripts/lint/`)
 
+`lemma-public-alias` flags `public alias` in Lemma files. Migrate callers to the canonical `@[path]` export before removing the alias. This rule only warns.
+
 Under `-- given`, `binder-explicit-fact` suggests `(h : P)` for `(h : Fact P)`. The existing `inst-under-given` rule makes the same suggestion for `[Fact P]` and `[h : Fact P]`. Instances above `-- given` stay unchanged. These rules only warn because uses of `h.out` may need updating.
 
 The mechanically checkable style rules of `AGENTS.md`, reported as **warnings** (never errors) by the compiler:

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+public import Syntax.Order.Sup
 public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained
 open Filter Set Complex
 
@@ -15,7 +16,7 @@ private lemma main
 -- given
   (hf : Differentiable ℂ f) :
 -- imply
-  BddAbove (range (wimanTerm f r)) := by
+  sup[n] wimanTerm f r n < ∞ := by
 -- proof
   refine ⟨wimanMajorant f r, ?_⟩
   rintro _ ⟨n, rfl⟩

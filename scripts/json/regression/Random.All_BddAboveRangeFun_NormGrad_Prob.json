@@ -1,0 +1,45 @@
+{
+  "lean": "∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)",
+  "regex": [
+    "All_(BddAbove(Range(Fun_(Norm(Grad_(Prob____))))))"
+  ],
+  "suggestion": [
+    "All_BddAboveRangeFun_NormGrad_Prob"
+  ],
+  "json": {
+    "All": [
+      "_",
+      {
+        "BddAbove": [
+          {
+            "Range": [
+              {
+                "Fun": [
+                  "?0",
+                  {
+                    "Norm": [
+                      {
+                        "Grad": [
+                          "?0",
+                          {
+                            "Prob": [
+                              "$1",
+                              "?0",
+                              "?1",
+                              "$2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "∀ _, BddAbove (Range (fun b₀ ↦ ‖∇[b₀] (Prob f₁ b₀ b₁ f₂)‖))"
+}

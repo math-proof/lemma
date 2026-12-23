@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Analysis.Complex.RiemannMapping
@@ -742,7 +743,7 @@ namespace MathlibExt.Analysis.Complex.RiemannMappingWanted
 @[path]
 private lemma rmap_sup_facts {U : Set ℂ} (hUo : IsOpen U)
   (hUc : IsSimplyConnected U) (hU : U ≠ univ) {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
-  BddAbove ((fun f => ‖deriv f z₀‖) '' rmap_Fam U z₀) ∧
+  (sup[z | z ∈ rmap_Fam U z₀] ‖deriv z z₀‖ < ∞) ∧
     0 < sSup ((fun f => ‖deriv f z₀‖) '' rmap_Fam U z₀) ∧
     (∀ f ∈ rmap_Fam U z₀,
       ‖deriv f z₀‖ ≤ sSup ((fun f => ‖deriv f z₀‖) '' rmap_Fam U z₀)) ∧
@@ -757,10 +758,12 @@ private lemma rmap_sup_facts {U : Set ℂ} (hUo : IsOpen U)
   have hne : S.Nonempty := by
     rw [hSdef]
     exact hfam.image _
-  have hbdd : BddAbove S := by
+  have hbdd : (sup[z | z ∈ S] z < ∞) := by
+    simp only [Set.image_id']
     refine ⟨1 / ρ, fun x hx => ?_⟩
     obtain ⟨f, hf, rfl⟩ := hx
     exact hbound f hf
+  simp only [Set.image_id'] at hbdd
   have hle : ∀ f ∈ rmap_Fam U z₀, ‖deriv f z₀‖ ≤ M := by
     intro f hf
     apply le_csSup hbdd

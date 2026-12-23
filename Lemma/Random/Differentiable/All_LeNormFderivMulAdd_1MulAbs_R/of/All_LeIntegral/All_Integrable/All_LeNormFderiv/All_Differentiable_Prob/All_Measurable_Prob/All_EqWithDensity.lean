@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Syntax.Order.Sup
 import Lemma.Random.Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity
 import Lemma.Random.DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
@@ -28,7 +29,7 @@ private lemma main
   (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
   (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₂ : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure ≤ Cg)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
   (t : ℕ) :
 -- imply
@@ -73,4 +74,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-19
+-- updated on 2026-12-23

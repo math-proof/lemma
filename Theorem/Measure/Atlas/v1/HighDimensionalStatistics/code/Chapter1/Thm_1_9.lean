@@ -112,7 +112,7 @@ public theorem hoeffding_sum_upper_tail
     convert key using 1
   have h_prod_bound : ∏ i, ∫ ω, exp (s_opt * X i ω) ∂μ ≤
     ∏ i, exp (s_opt ^ 2 * (b i - a i) ^ 2 / 8) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _; exact integral_nonneg (fun ω => le_of_lt (exp_pos _))
     · intro i _; exact hMGF i s_opt
   have h_prod_exp : ∏ i, exp (s_opt ^ 2 * (b i - a i) ^ 2 / 8) =
@@ -209,7 +209,7 @@ public theorem hoeffding_sum_lower_tail
     convert key using 1
   have h_prod_bound : ∏ i, ∫ ω, exp (s_opt * X i ω) ∂μ ≤
     ∏ i, exp (s_opt ^ 2 * (b i - a i) ^ 2 / 8) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _; exact integral_nonneg (fun ω => le_of_lt (exp_pos _))
     · intro i _; exact hMGF i s_opt
   have h_prod_exp : ∏ i, exp (s_opt ^ 2 * (b i - a i) ^ 2 / 8) =
@@ -286,7 +286,7 @@ public theorem hoeffding_sample_mean_upper_tail
     apply Finset.sum_congr rfl; intro i _; ring_nf
   rw [← h_range_eq]
   exact hoeffding_sum_upper_tail hab' hYm hYi hYa hYb hYmean hY_indep
-    (↑n * t) (mul_pos hn_pos ht)
+    (t := ↑n * t) (mul_pos hn_pos ht)
 
 /--
 [hoeffding_sample_mean_lower_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_9.lean)
@@ -347,7 +347,7 @@ public theorem hoeffding_sample_mean_lower_tail
     apply Finset.sum_congr rfl; intro i _; ring_nf
   rw [← h_range_eq]
   exact hoeffding_sum_lower_tail hab' hYm hYi hYa hYb hYmean hY_indep
-    (↑n * t) (mul_pos hn_pos ht)
+    (t := ↑n * t) (mul_pos hn_pos ht)
 
 /--
 [theorem_1_9_sample_mean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_9.lean)
@@ -372,8 +372,8 @@ public theorem theorem_1_9_sample_mean
 -- imply
   μ {ω | (∑ i, X i ω) / ↑n - (∑ i, ∫ ω', X i ω' ∂μ) / ↑n > t} ≤ ENNReal.ofReal (exp (-(2 * ↑n ^ 2 * t ^ 2 / ∑ i, (b i - a i) ^ 2))) ∧ μ {ω | (∑ i, X i ω) / ↑n - (∑ i, ∫ ω', X i ω' ∂μ) / ↑n < -t} ≤ ENNReal.ofReal (exp (-(2 * ↑n ^ 2 * t ^ 2 / ∑ i, (b i - a i) ^ 2))) :=
 -- proof
-  ⟨hoeffding_sample_mean_upper_tail hn hab hXm hXi hXa hXb hX_indep t ht,
-    hoeffding_sample_mean_lower_tail hn hab hXm hXi hXa hXb hX_indep t ht⟩
+  ⟨hoeffding_sample_mean_upper_tail hn hab hXm hXi hXa hXb hX_indep (t := t) ht,
+    hoeffding_sample_mean_lower_tail hn hab hXm hXi hXa hXb hX_indep (t := t) ht⟩
 
 
 -- created on 2026-10-23

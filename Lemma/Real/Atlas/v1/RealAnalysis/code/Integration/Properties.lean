@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory Set Filter Topology intervalIntegral
@@ -49,7 +50,7 @@ lemma integral_bounds
     ContinuousOn.intervalIntegrable_of_Icc hab hf
   have hcompact : IsCompact (f '' Set.Icc a b) :=
     isCompact_Icc.image_of_continuousOn hf
-  have hbdd_above : BddAbove (f '' Set.Icc a b) := hcompact.bddAbove
+  have hbdd_above : (sup[z | z ∈ Set.Icc a b] f z < ∞) := hcompact.bddAbove
   have hbdd_below : BddBelow (f '' Set.Icc a b) := hcompact.bddBelow
   constructor
   · calc sInf (f '' Set.Icc a b) * (b - a)

@@ -1,8 +1,8 @@
 -- Carved from Lemma/Definitions/Def_CuspForm_Newforms.lean: instance decls only.
 module
 
-public import Def.FreyPackage_LevelRaising
-public import Instance.FLTPrelim_GaloisRep
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 @[expose] public section
 
 set_option autoImplicit false

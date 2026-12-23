@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Syntax.Order.ExprWithLimits
 import Initialize.Tactic.Attr.Basic
@@ -10,7 +11,7 @@ private lemma main
   {m : ℝ}
 -- given
   (h₀ : S.Nonempty)
-  (h₁ : BddAbove (f '' S))
+  (h₁ : sup[z | z ∈ S] f z < ∞)
   (h₂ : ∀ x ∈ S, m < f x) :
 -- imply
   m < Maxima S f := by

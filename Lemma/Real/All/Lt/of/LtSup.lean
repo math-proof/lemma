@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
 
@@ -8,7 +9,7 @@ private lemma main
   {f : ℝ → ℝ}
   {M : ℝ}
 -- given
-  (h₁ : BddAbove (f '' S))
+  (h₁ : sup[z | z ∈ S] f z < ∞)
   (h : sSup (f '' S) < M) :
 -- imply
   ∀ x ∈ S, f x < M := by

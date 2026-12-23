@@ -180,6 +180,7 @@ export {
     Lean_otimes,
     Lean_oplus,
     LeanDiv,
+    Lean_fracslash,
     LeanFDiv,
     LeanBitAnd,
     LeanBitwiseAnd,

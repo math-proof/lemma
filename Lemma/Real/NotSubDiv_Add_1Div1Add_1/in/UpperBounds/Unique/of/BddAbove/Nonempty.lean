@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Section_5_5.Part5
@@ -14,13 +15,14 @@ private lemma main
   {E: Set Chapter5.Real}
 -- given
   (hE: Set.Nonempty E)
-  (hbound: BddAbove E) :
+  (hbound: (sup[z | z ∈ E] z < ∞)) :
 -- imply
   ∃! m:ℤ,
         (((m:ℚ) / (n+1):ℚ):Chapter5.Real) ∈ upperBounds E
-        ∧ ¬ (((m:ℚ) / (n+1) - 1 / (n+1):ℚ):Chapter5.Real) ∈ upperBounds E :=
+        ∧ ¬ (((m:ℚ) / (n+1) - 1 / (n+1):ℚ):Chapter5.Real) ∈ upperBounds E := by
 -- proof
-  Chapter5.Real.LUB_claim1 n hE hbound
+  simp only [Set.image_id'] at *
+  exact Chapter5.Real.LUB_claim1 n hE hbound
 
 
 -- created on 2026-10-22

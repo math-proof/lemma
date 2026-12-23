@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.IsingExponentialPlus.Part3
 open MeasureTheory Filter Topology BoundedContinuousFunction StatMech StatMech.Sharpness
@@ -169,8 +170,9 @@ private lemma plusCorrTailSet_bddAbove_eq
   {beta : ℝ}
   {n : ℕ} :
 -- imply
-  BddAbove (plusCorrTailSet d beta n) := by
+  sup[x | x ∈ plusCorrTailSet d beta n] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Sharpness.plusCorrTailSet_bddAbove beta n
 
 /--
@@ -369,3 +371,4 @@ private lemma exponential_decay_of_lt_tildeBetaCIsing_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

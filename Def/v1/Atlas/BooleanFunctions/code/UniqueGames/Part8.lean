@@ -24,7 +24,7 @@ public import Structure.v1.Atlas.BooleanFunctions.code.UniqueGames.Part4
 
 @[expose] public section
 
-namespace UniqueGames
+namespace MaxCut
 
 variable {X : Type*} [DecidableEq X] [Fintype X] {k : ℕ}
 

@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 open Filter
@@ -12,7 +13,7 @@ namespace Sequences
 lemma limsup_eq_lim_sup_tail
   {x : ℕ → ℝ}
 -- given
-  (hb : BddAbove (Set.range x))
+  (hb : (sup[i] x i < ∞))
   (hb' : BddBelow (Set.range x)) :
 -- imply
   Filter.limsup x Filter.atTop = ⨅ n : ℕ, ⨆ i : ℕ, x (i + n) := by
@@ -25,7 +26,7 @@ lemma limsup_eq_lim_sup_tail
       rw [eventually_map, eventually_atTop] at ha
       obtain ⟨N, hN⟩ := ha
       exact le_trans (hc (Set.mem_range_self N)) (hN N le_rfl)⟩
-  have hbdd_tail : ∀ n, BddAbove (Set.range (fun i => x (i + n))) := by
+  have hbdd_tail : ∀ n, (sup[i] x (i + n) < ∞) := by
     intro n
     obtain ⟨M, hM⟩ := hb
     exact ⟨M, by intro y ⟨i, hi⟩; rw [← hi]; exact hM (Set.mem_range_self (i + n))⟩
@@ -63,7 +64,7 @@ namespace Sequences
 lemma convergent_iff_limsup_eq_liminf
   {x : ℕ → ℝ}
 -- given
-  (hbdd : BddAbove (Set.range x) ∧ BddBelow (Set.range x)) :
+  (hbdd : (sup[i] x i < ∞) ∧ BddBelow (Set.range x)) :
 -- imply
   (∃ L, Filter.Tendsto x Filter.atTop (nhds L)) ↔ Filter.limsup x Filter.atTop = Filter.liminf x Filter.atTop := by
 -- proof

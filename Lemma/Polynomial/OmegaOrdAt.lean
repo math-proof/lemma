@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Theorem.Polynomial.DrinfeldHolomorphic
 
 set_option autoImplicit false
@@ -50,8 +51,8 @@ theorem ordAt_le_of_forall_le (F : ↥(holRing ϖ)) (z : ↥(upperHalfPlane K₀
   csSup_le ⟨0, zero_mem_setOf_pow_dvd ϖ F z⟩ (fun n hn => h n hn)
 
 theorem le_ordAt_of_pow_dvd (F : ↥(holRing ϖ)) (z : ↥(upperHalfPlane K₀ K)) {n : ℕ}
-    (hn : coordSub ϖ z ^ n ∣ F) (hb : BddAbove {n : ℕ | coordSub ϖ z ^ n ∣ F}) : n ≤ ordAt ϖ F z :=
-  le_csSup hb hn
+    (hn : coordSub ϖ z ^ n ∣ F) (hb : sup[m : ℕ | coordSub ϖ z ^ m ∣ F] m < ∞) : n ≤ ordAt ϖ F z :=
+  le_csSup (by simpa only [Set.image_id'] using hb) hn
 
 end CerednikDrinfeld.Omega
 

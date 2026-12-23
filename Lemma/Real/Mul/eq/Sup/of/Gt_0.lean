@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Topology.Order.Monotone
 import Mathlib.Topology.Algebra.Order.Field
 import Initialize.Tactic.Attr.Basic
@@ -11,7 +12,7 @@ private lemma main
 -- given
   (h₀ : 0 < a)
   (h₁ : S.Nonempty)
-  (h₂ : BddAbove (f '' S)) :
+  (h₂ : sup[z | z ∈ S] f z < ∞) :
 -- imply
   a * sSup (f '' S) = sSup ((fun x => a * f x) '' S) := by
 -- proof

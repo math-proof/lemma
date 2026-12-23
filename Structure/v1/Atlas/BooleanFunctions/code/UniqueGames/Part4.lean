@@ -25,7 +25,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part7
 
 public section
 
-namespace UniqueGames
+namespace MaxCut
 
 variable {X : Type*} [DecidableEq X] [Fintype X] {k : ℕ}
 
@@ -33,4 +33,4 @@ structure MaxCutInstance (V : Type*) [Fintype V] [DecidableEq V] where
   edges : Finset (V × V)
   symm : ∀ e ∈ edges, (e.2, e.1) ∈ edges
 
-end UniqueGames
+end MaxCut

@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Order.Bounds.Basic
@@ -15,7 +16,7 @@ private lemma main
   {m M : α}
 -- given
   (hm : m < M)
-  (hb : BddAbove (f '' Set.Ioo m M)) :
+  (hb : sup[z | z ∈ Set.Ioo m M] f z < ∞) :
 -- imply
   sSup (f '' Set.Ioo m M) = sInf (upperBounds (f '' Set.Ioo m M)) :=
 -- proof

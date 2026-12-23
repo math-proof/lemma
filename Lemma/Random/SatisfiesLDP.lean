@@ -81,7 +81,7 @@ private lemma tight
       rw [ofReal_le_ofReal_iff (exp_pos _).le, exp_le_exp]
     rw [hge]
     have hη0 : η ≠ 0 := by simp [η, ofReal_eq_zero, not_le, exp_pos]
-    have hηtop : η ≠ ∞ := ofReal_ne_top
+    have hηtop : η ≠ ⊤ := ofReal_ne_top
     have hφ : AEMeasurable φ (Measure.pi fun _ : Fin n => μ) := by
       refine Measurable.aemeasurable ?_
       refine measurable_ofReal.comp ?_
@@ -565,7 +565,7 @@ private lemma main
 
 
 -- created on 2026-11-03
--- updated on 2026-11-17
+-- updated on 2026-12-23
 
 
 

@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Syntax.Order.ExprWithLimits
 import Initialize.Tactic.Attr.Basic
@@ -10,12 +11,12 @@ private lemma main
   {c : ℝ}
 -- given
   (h₀ : S.Nonempty)
-  (h₁ : BddAbove (f '' S))
+  (h₁ : sup[z | z ∈ S] f z < ∞)
   (h₂ : c ≤ Maxima S f) :
 -- imply
   sSup (insert c (f '' S)) = Maxima S f := by
 -- proof
-  rw [csSup_insert h₁ (h₀.image f)]
+  rw [csSup_insert (s := f '' S) h₁ (h₀.image f)]
   apply max_eq_right h₂
 
 

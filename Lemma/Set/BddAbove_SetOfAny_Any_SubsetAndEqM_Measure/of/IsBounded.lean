@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part4
 
@@ -13,10 +14,10 @@ private lemma main
 -- given
   (hE: Bornology.IsBounded E) :
 -- imply
-  BddAbove { m:ℝ | ∃ (A: Set (EuclideanSpace' d)), ∃ hA: IsElementary A,
-        A ⊆ E ∧ m = hA.measure } :=
+  sup[m : ℝ | ∃ (A : Set (EuclideanSpace' d)), ∃ hA : IsElementary A,
+        A ⊆ E ∧ m = hA.measure] m < ∞ := by
 -- proof
-  Jordan_inner_bddAbove hE
+  simpa only [Set.image_id'] using Jordan_inner_bddAbove hE
 
 
 -- created on 2026-10-22

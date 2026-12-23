@@ -145,7 +145,7 @@ theorem volume_cuspNeighbourhood_pos (T : ℝ) :
       _ ≤ z.re ^ 2 + z.im ^ 2 := by nlinarith [sq_nonneg z.re]
       _ = Complex.normSq (z : ℂ) := by
           rw [Complex.normSq_apply, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im]; ring
-  exact lt_of_lt_of_le (FLT.HyperbolicMeasure.volume_pos_of_isOpen hUopen hUne)
+  exact lt_of_lt_of_le (hUopen.measure_pos (volume : Measure ℍ) hUne)
     (measure_mono hUsub)
 
 def unipotentDiagonalSum (k : ℍ → ℍ → ENNReal) (z : ℍ) : ENNReal :=

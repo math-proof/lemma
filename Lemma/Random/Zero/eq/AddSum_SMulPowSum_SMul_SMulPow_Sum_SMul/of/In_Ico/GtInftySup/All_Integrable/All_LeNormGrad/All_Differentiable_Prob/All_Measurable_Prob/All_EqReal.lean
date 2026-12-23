@@ -5,56 +5,51 @@ open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
 
 
 /--
-Unrolled policy-gradient recursion for the closed-form value `V0` of a `Model`
-with a finite state space: for every initial state `x`,
-∇V0(x) = ∑ t < n, γ ^ t • ∑ y, ℙ(s[t] = y | s[0] = x) • ∫ u, (rkd + γ * ∫ V0)(y, u) • ∇π(u | y) du
-  + γ ^ n • ∑ y, ℙ(s[n] = y | s[0] = x) • ∇V0(y).
-The n-step occupancy is the continuous-action kernel `Pnkd`, and the one-step Bellman
-gradient is `GradVkd.eq.AddIntegral_SMul_Sum_SMul`.
+Iterating the finite-state Bellman gradient recursion gives a discounted sum
+of expected policy-gradient contributions and a remaining value gradient
+weighted by the state distribution after the last step.
 -/
 @[path]
 private lemma main
   [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [FiniteDimensional ℝ Θ]
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮] [Fintype 𝒮]
   [ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜] [DecidableEq 𝒮]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
   {γ : ℝ}
   {p : 𝒮 → 𝒜 → 𝒮 → ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
-  (h₂ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂ReferenceMeasure.measure) < ∞)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
-  (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
-  (h₅ : ∀ θ x, Measurable (M.prob θ x))
-  (h₆ : ∀ x u y, (M.trans (x, u)).toMeasure.real {y} = p x u y)
-  (R : ℝ)
+  (h₂ : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
+  (h₃ : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
+  (h₄ : ∀ x u y, (M.trans (x, u)).toMeasure.real {y} = p x u y)
   (n : ℕ)
   (sₜ : 𝒮) :
 -- imply
+  let R := Classical.choose M.toStochasticMDP.reward_bdd
   let S :=
-    ∑ t ∈ Finset.range n,
+    ∑ t < n,
       γ ^ t • ∑ y, M.Pnkd θ t sₜ y •
-        (∫ u, ((M.rkd R y u + γ * ∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) •
-          ∇[θ] M.prob θ y u) ∂ReferenceMeasure.measure)
+        ∫ u, ((M.rkd R y u + γ * ∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) •
+          ∇[θ] M.prob θ y u) ∂ReferenceMeasure.measure
   ∇[θ] M.V0 R θ γ sₜ = S + γ ^ n • ∑ y, M.Pnkd θ n sₜ y • ∇[θ] M.V0 R θ γ y := by
 -- proof
+  intro R
   induction n with
   | zero =>
     dsimp only
     simp [Pnkd0.eq.Eq, pow_zero, one_smul]
   | succ n ih =>
-    dsimp only at ih ⊢
+    simp only [Nat.Iio_eq_range] at ih ⊢
     have hBell : ∀ y,
         ∇[θ] M.V0 R θ γ y =
-          (∫ u, ((M.rkd R y u + γ * ∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) •
-              ∇[θ] M.prob θ y u) ∂ReferenceMeasure.measure) +
-            γ • ∑ z, M.P1kd θ p y z • ∇[θ] M.V0 R θ γ z := by
+          ∫ u, ((M.rkd R y u + γ * ∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) •
+              ∇[θ] M.prob θ y u) ∂ReferenceMeasure.measure + γ • ∑ z, M.P1kd θ p y z • ∇[θ] M.V0 R θ γ z := by
       intro y
       exact
         Grad_V0.eq.Add_SMul_Sum_SMulGrad.All_EqRealBrace.All_Measurable.All_IntegrableFun_SSupPropertySetRangeFun_Measure.All_BddAbovePropertySetRangeFun_Norm.LtSup_Integral_SSupPropertySetRangeFun_Deriv_Infty.All_DifferentiableFun.In_Ico
-          (M := M) (θ := θ) (t := 0) («\sf{s}» := fun _ => y) h₀ h₁ h₂ hBdd hIntg h₅ h₆ R
+          (M := M) (θ := θ) (t := 0) («\sf{s}» := fun _ => y) h₀ h₁ h₂ h₃ h₄
     rw [ih, Finset.sum_range_succ, add_assoc]
     congr 1
     rw [Finset.sum_congr rfl fun y _ => congrArg (fun v => M.Pnkd θ n sₜ y • v) (hBell y)]
@@ -82,8 +77,8 @@ private lemma main
         rw [← Finset.sum_smul]
       _ = γ ^ (n + 1) • ∑ z, M.Pnkd θ (n + 1) sₜ z • ∇[θ] M.V0 R θ γ z := by
         refine congrArg _ (Finset.sum_congr rfl fun z _ => ?_)
-        rw [← Pnkd.eq.Sum_Mul_P1kd.All_EqRealToMeasure_Brace (M := M) h₆ θ n sₜ z]
+        rw [← Pnkd.eq.Sum_Mul_P1kd.All_EqRealToMeasure_Brace (M := M) h₄ θ n sₜ z]
 
 
 -- created on 2023-03-30
--- updated on 2026-12-12
+-- updated on 2026-12-23

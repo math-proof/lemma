@@ -1,14 +1,9 @@
 -- Carved from Lemma/Definitions/Def_FreyPackage_ExchangeCase.lean: instance decls only.
 module
 
-public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
-public import Theorem.CuspForm.ModularRep
-public import Instance.FLTPrelim_Modularity
-public import Def.FLTPrelim_Ramification
-public import Instance.FreyPackage_GaloisRep
-public import Def.FreyPackage_LevelRaising
-public import Theorem.ValuationSubring.GlobalUnramifiedAt
+public import Def.FreyPackage.Prop.Nat
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 @[expose] public section
 
 set_option autoImplicit false

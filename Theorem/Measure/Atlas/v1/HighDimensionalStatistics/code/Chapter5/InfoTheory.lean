@@ -1,11 +1,9 @@
 module
-
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
+public import Syntax.Order.Sup
+public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Lemma_5_14
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheory.Part3
-
 public section
-
 open MeasureTheory InformationTheory Real InfoTheory
 
 
@@ -14,8 +12,7 @@ namespace InfoTheory
 /--
 [klFun_ge_sq_sqrt_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klFun_ge_sq_sqrt_sub_one
+theorem klFun_ge_sq_sqrt_sub_one
   {t : ℝ}
 -- given
   (ht : 0 ≤ t) :
@@ -49,8 +46,7 @@ namespace InfoTheory
 /--
 [kl_ge_two_sub_two_bc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma kl_ge_two_sub_two_bc
+theorem kl_ge_two_sub_two_bc
   [MeasurableSpace Ω]
   {P Q : Measure Ω}
   [IsProbabilityMeasure P]
@@ -124,8 +120,7 @@ namespace InfoTheory
 /--
 [bhattacharyyaCoeff_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma bhattacharyyaCoeff_nonneg
+theorem bhattacharyyaCoeff_nonneg
   [MeasurableSpace Ω]
   {P Q : Measure Ω} :
 -- imply
@@ -143,8 +138,7 @@ namespace InfoTheory
 /--
 [cauchy_schwarz_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma cauchy_schwarz_integral_sq
+theorem cauchy_schwarz_integral_sq
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {f g : Ω → ℝ}
@@ -190,8 +184,7 @@ namespace InfoTheory
 /--
 [integral_min_max_rnDeriv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma integral_min_max_rnDeriv_eq
+theorem integral_min_max_rnDeriv_eq
   [MeasurableSpace Ω]
   {P Q : Measure Ω}
   [IsProbabilityMeasure P]
@@ -236,9 +229,8 @@ lemma integral_min_max_rnDeriv_eq
     rw [integral_sub (integrable_const 1).integrableOn hf_int.integrableOn]
     have h1 := Measure.setIntegral_toReal_rnDeriv hac S
     simp [Measure.real] at h1; rw [h1]; simp [Measure.real]
-  have h_bdd : BddAbove {x : ℝ | ∃ S : Set Ω, MeasurableSet S ∧
-    x = |(P S).toReal - (Q S).toReal|} := by
-    use 1; rintro x ⟨S, _, hx⟩; rw [hx]
+  have h_bdd : sup[S : Set Ω | MeasurableSet S] |(P S).toReal - (Q S).toReal| < ∞ := by
+    use 1; rintro _ ⟨S, _, rfl⟩
     have h1 : (P S).toReal ≤ 1 := ENNReal.toReal_mono (by simp) prob_le_one
     have h2 : (Q S).toReal ≤ 1 := ENNReal.toReal_mono (by simp) prob_le_one
     rw [abs_le]; constructor <;>
@@ -284,6 +276,9 @@ lemma integral_min_max_rnDeriv_eq
       rintro x ⟨S, _, hx⟩; rw [hx, abs_le]
       exact ⟨by linarith [h_rev_le S], h_fwd_le S⟩
     · rw [ht_eq_PA]
+      unfold tvDist
+      rw [show {x | ∃ S : Set Ω, MeasurableSet S ∧ x = |(P S).toReal - (Q S).toReal|} =
+        (fun S => |(P S).toReal - (Q S).toReal|) '' {S | MeasurableSet S} by ext; simp [eq_comm]]
       exact le_trans (le_abs_self _) (le_csSup h_bdd ⟨A, hA_meas, rfl⟩)
   have h_min : ∫ ω, min (f ω) 1 ∂Q = 1 - t := by
     have h_pw : ∀ ω, min (f ω) 1 = f ω - max (f ω - 1) 0 := by
@@ -309,8 +304,7 @@ namespace InfoTheory
 /--
 [bc_sq_le_one_sub_tv_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma bc_sq_le_one_sub_tv_sq
+theorem bc_sq_le_one_sub_tv_sq
   [MeasurableSpace Ω]
   {P Q : Measure Ω}
   [IsProbabilityMeasure P]
@@ -375,13 +369,13 @@ lemma bc_sq_le_one_sub_tv_sq
         have := Real.mul_self_sqrt (ENNReal.toReal_nonneg (a := P.rnDeriv Q ω))
         nlinarith [Real.sqrt_nonneg (P.rnDeriv Q ω).toReal,
           sq_nonneg (Real.sqrt (P.rnDeriv Q ω).toReal - 1)])
-  have h_cs := cauchy_schwarz_integral_sq Q
-    (fun ω => Real.sqrt (min ((P.rnDeriv Q ω).toReal) 1))
-    (fun ω => Real.sqrt (max ((P.rnDeriv Q ω).toReal) 1))
+  have h_cs := cauchy_schwarz_integral_sq (μ := Q)
+    (f := fun ω => Real.sqrt (min ((P.rnDeriv Q ω).toReal) 1))
+    (g := fun ω => Real.sqrt (max ((P.rnDeriv Q ω).toReal) 1))
     (fun ω => Real.sqrt_nonneg _) (fun ω => Real.sqrt_nonneg _)
     h_int_sq_min h_int_sq_max h_int_prod
   rw [h_sq_min, h_sq_max] at h_cs
-  rwa [← integral_min_max_rnDeriv_eq P Q hac]
+  rwa [← integral_min_max_rnDeriv_eq hac]
 
 end InfoTheory
 
@@ -390,8 +384,7 @@ namespace InfoTheory
 /--
 [bc_le_sqrt_one_sub_tv_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma bc_le_sqrt_one_sub_tv_sq
+theorem bc_le_sqrt_one_sub_tv_sq
   [MeasurableSpace Ω]
   {P Q : Measure Ω}
   [IsProbabilityMeasure P]
@@ -401,8 +394,8 @@ lemma bc_le_sqrt_one_sub_tv_sq
 -- imply
   bhattacharyyaCoeff P Q ≤ Real.sqrt (1 - tvDist P Q ^ 2) := by
 -- proof
-  have hbc_nn := bhattacharyyaCoeff_nonneg P Q
-  have hsq := bc_sq_le_one_sub_tv_sq P Q hac
+  have hbc_nn := bhattacharyyaCoeff_nonneg (P := P) (Q := Q)
+  have hsq := bc_sq_le_one_sub_tv_sq hac
   rw [← Real.sqrt_sq hbc_nn]
   exact Real.sqrt_le_sqrt hsq
 
@@ -413,8 +406,7 @@ namespace InfoTheory
 /--
 [kl_ge_two_sub_two_sqrt_one_sub_tv_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma kl_ge_two_sub_two_sqrt_one_sub_tv_sq
+theorem kl_ge_two_sub_two_sqrt_one_sub_tv_sq
   [MeasurableSpace Ω]
   {P Q : Measure Ω}
   [IsProbabilityMeasure P]
@@ -425,8 +417,8 @@ lemma kl_ge_two_sub_two_sqrt_one_sub_tv_sq
 -- imply
   klDiv_real P Q ≥ 2 - 2 * Real.sqrt (1 - tvDist P Q ^ 2) := by
 -- proof
-  have h1 := kl_ge_two_sub_two_bc P Q hac hfin
-  have h2 := bc_le_sqrt_one_sub_tv_sq P Q hac
+  have h1 := kl_ge_two_sub_two_bc hac hfin
+  have h2 := bc_le_sqrt_one_sub_tv_sq hac
   linarith
 
 end InfoTheory
@@ -436,8 +428,7 @@ namespace InfoTheory
 /--
 [rnDeriv_prod_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma rnDeriv_prod_eq
+theorem rnDeriv_prod_eq
   [MeasurableSpace α]
   [MeasurableSpace β]
   {P1 Q1 : Measure α}
@@ -472,8 +463,7 @@ namespace InfoTheory
 /--
 [klDiv_prod_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_prod_eq
+theorem klDiv_prod_eq
   [MeasurableSpace α]
   [MeasurableSpace β]
   {P1 Q1 : Measure α}
@@ -561,8 +551,7 @@ namespace InfoTheory
 /--
 [fano_pointwise_entropy_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fano_pointwise_entropy_bound
+theorem fano_pointwise_entropy_bound
   {M : ℕ}
   {p : Fin M → ℝ}
   {i_max : Fin M}
@@ -631,8 +620,7 @@ namespace InfoTheory
 /--
 [posterior_entropy_le_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma posterior_entropy_le_error_bound
+theorem posterior_entropy_le_error_bound
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -664,7 +652,7 @@ lemma posterior_entropy_le_error_bound
     rw [this]
     simp only [Finset.mem_univ, Set.iUnion_true]
     rw [hUnion, measure_univ, ENNReal.toReal_one]
-  have hFano := fano_pointwise_entropy_bound M hM p hp_nn hp_sum j
+  have hFano := fano_pointwise_entropy_bound (i_max := j) hM hp_nn hp_sum
   have hcompl : 1 - p j = (P j {ω | ψ ω ≠ j}).toReal := by
     simp only [hp_def]
     have hMeasJ : MeasurableSet {ω | ψ ω = j} := hMeas j
@@ -681,8 +669,7 @@ namespace InfoTheory
 /--
 [rnDeriv_restrict_ae_eq_kl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma rnDeriv_restrict_ae_eq_kl
+theorem rnDeriv_restrict_ae_eq_kl
   [MeasurableSpace Ω]
   {μ ν : Measure Ω}
   [SigmaFinite ν]
@@ -705,8 +692,7 @@ namespace InfoTheory
 /--
 [klDiv_restrict_eq_set_lintegral_kl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_restrict_eq_set_lintegral_kl
+theorem klDiv_restrict_eq_set_lintegral_kl
   [MeasurableSpace Ω]
   {μ ν : Measure Ω}
   [IsFiniteMeasure μ]
@@ -729,8 +715,7 @@ namespace InfoTheory
 /--
 [klDiv_restrict_le_kl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_restrict_le_kl
+theorem klDiv_restrict_le_kl
   [MeasurableSpace Ω]
   {μ ν : Measure Ω}
   [IsFiniteMeasure μ]
@@ -752,8 +737,7 @@ namespace InfoTheory
 /--
 [klDiv_eq_sum_restrict_kl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_eq_sum_restrict_kl
+theorem klDiv_eq_sum_restrict_kl
   [MeasurableSpace Ω]
   {μ ν : Measure Ω}
   [IsFiniteMeasure μ]
@@ -786,8 +770,7 @@ namespace InfoTheory
 /--
 [partition_sum_eq_one_kl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma partition_sum_eq_one_kl
+theorem partition_sum_eq_one_kl
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -816,8 +799,7 @@ namespace InfoTheory
 /--
 [klDiv_ge_partition_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_ge_partition_sum
+theorem klDiv_ge_partition_sum
   [MeasurableSpace Ω]
   {μ ν : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -856,7 +838,7 @@ lemma klDiv_ge_partition_sum
         (μ (ψ ⁻¹' {k})).toReal * Real.log ((μ (ψ ⁻¹' {k})).toReal / (ν (ψ ⁻¹' {k})).toReal)
           + ((ν (ψ ⁻¹' {k})).toReal - (μ (ψ ⁻¹' {k})).toReal) from fun k => by ring]
       rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-        partition_sum_eq_one_kl ν ψ hψ, partition_sum_eq_one_kl μ ψ hψ, sub_self, add_zero]
+        partition_sum_eq_one_kl (μ := ν) hψ, partition_sum_eq_one_kl (μ := μ) hψ, sub_self, add_zero]
     linarith [hsimp ▸ h]
   calc ∑ k : Fin M,
     ((μ (ψ ⁻¹' {k})).toReal * Real.log ((μ (ψ ⁻¹' {k})).toReal / (ν (ψ ⁻¹' {k})).toReal)
@@ -866,7 +848,7 @@ lemma klDiv_ge_partition_sum
     _ ≤ (∑ k : Fin M, klDiv (μ.restrict (ψ ⁻¹' {k})) (ν.restrict (ψ ⁻¹' {k}))).toReal := by
       rw [ENNReal.toReal_sum
         (fun k _ => ne_top_of_le_ne_top hfin (klDiv_restrict_le_kl hac (hm_k k)))]
-    _ = (klDiv μ ν).toReal := by rw [klDiv_eq_sum_restrict_kl hac ψ hψ]
+    _ = (klDiv μ ν).toReal := by rw [klDiv_eq_sum_restrict_kl hac hψ]
 
 end InfoTheory
 
@@ -875,8 +857,7 @@ namespace InfoTheory
 /--
 [klFun_le_sq_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klFun_le_sq_sub
+theorem klFun_le_sq_sub
   {x : ℝ}
 -- given
   (hx : 0 ≤ x) :
@@ -889,17 +870,16 @@ lemma klFun_le_sq_sub
     · simp
     · exact mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hx_pos) hx_pos.le
   nlinarith
-set_option maxHeartbeats 4000000 in
-
 end InfoTheory
 
 namespace InfoTheory
 
+set_option maxHeartbeats 4000000 in
+
 /--
 [klDiv_mixture_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_mixture_ne_top
+theorem klDiv_mixture_ne_top
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -940,7 +920,7 @@ lemma klDiv_mixture_ne_top
   have hle : P j ≤ S := by
     intro s
     simp only [hS_def, Measure.coe_finset_sum, Finset.sum_apply]
-    exact Finset.single_le_sum (f := fun k => P k s) (fun _ _ => zero_le _) (Finset.mem_univ j)
+    exact Finset.single_le_sum (f := fun k => P k s) (fun _ _ => bot_le) (Finset.mem_univ j)
   have h_rn_S_le : (P j).rnDeriv S ≤ᵐ[S] 1 := Measure.rnDeriv_le_one_of_le hle
   have h1M_ne_top : (1 / (M : ENNReal)) ≠ ⊤ := by
     rw [one_div]; exact ENNReal.inv_ne_top.mpr hM_ennreal_ne
@@ -952,7 +932,7 @@ lemma klDiv_mixture_ne_top
     show (P j).rnDeriv ((1 / (M : ENNReal)) • S) x ≤ (M : ENNReal)
     rw [hx_eq]
     simp only [Pi.smul_apply, smul_eq_mul, one_div, inv_inv]
-    exact (mul_le_mul_of_nonneg_left hx_le (zero_le _)).trans_eq (mul_one _)
+    exact (mul_le_mul_of_nonneg_left hx_le (bot_le)).trans_eq (mul_one _)
   have h_rn_le_M : ∀ᵐ x ∂(mixtureMeasure M P),
     (P j).rnDeriv (mixtureMeasure M P) x ≤ (M : ENNReal) := by
     show ∀ᵐ x ∂((1 / (M : ENNReal)) • S), _
@@ -968,7 +948,7 @@ lemma klDiv_mixture_ne_top
       rw [← ENNReal.toReal_natCast (n := M)]
       exact (ENNReal.toReal_le_toReal hx_lt.ne hM_ne_top).mpr hx_le
     calc klFun ((P j).rnDeriv (mixtureMeasure M P) x).toReal
-      ≤ (((P j).rnDeriv (mixtureMeasure M P) x).toReal - 1) ^ 2 := klFun_le_sq_sub _ h_nn
+      ≤ (((P j).rnDeriv (mixtureMeasure M P) x).toReal - 1) ^ 2 := klFun_le_sq_sub h_nn
       _ ≤ ((M : ℝ) - 1) ^ 2 := by
         have : (1 : ℝ) ≤ (M : ℝ) - 1 := by
           have : (2 : ℝ) ≤ M := Nat.ofNat_le_cast.mpr _hM; linarith
@@ -986,8 +966,7 @@ namespace InfoTheory
 /--
 [negMulLog_term_identity_dpi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma negMulLog_term_identity_dpi
+theorem negMulLog_term_identity_dpi
   {a b : ℝ}
   {M : ℕ}
 -- given
@@ -1018,8 +997,7 @@ namespace InfoTheory
 /--
 [algebraic_identity_for_dpi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma algebraic_identity_for_dpi
+theorem algebraic_identity_for_dpi
   {M : ℕ}
   {a : Fin M → Fin M → ℝ}
   {b : Fin M → ℝ}
@@ -1040,7 +1018,7 @@ lemma algebraic_identity_for_dpi
   have step1 : ∀ k, b k * ∑ j, negMulLog (a j k / (↑M * b k)) =
     ∑ j, (-(1 / ↑M) * a j k * Real.log (a j k / b k) + a j k * Real.log ↑M / ↑M) := by
     intro k; rw [Finset.mul_sum]; congr 1; ext j
-    exact negMulLog_term_identity_dpi (a j k) (b k) M hM (ha j k) (hb k) (hab j k)
+    exact negMulLog_term_identity_dpi hM (ha j k) (hb k) (hab j k)
   simp_rw [step1]
   trans (∑ k, ∑ j, -(1 / ↑M) * a j k * Real.log (a j k / b k)) +
     (∑ k, ∑ j, a j k * Real.log ↑M / ↑M)
@@ -1066,8 +1044,7 @@ namespace InfoTheory
 /--
 [partition_sum_eq_one_dpi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma partition_sum_eq_one_dpi
+theorem partition_sum_eq_one_dpi
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -1100,8 +1077,7 @@ namespace InfoTheory
 /--
 [data_processing_kl_partition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma data_processing_kl_partition
+theorem data_processing_kl_partition
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1144,14 +1120,14 @@ lemma data_processing_kl_partition
     have := hac j hmix_zero
     exact (ENNReal.toReal_eq_zero_iff _).mpr (Or.inl this)
   have prob_sum : ∀ j, ∑ k, a j k = 1 :=
-    fun j => partition_sum_eq_one_dpi (P j) M ψ hψ
+    fun j => partition_sum_eq_one_dpi (μ := P j) hψ
   have sum_b : ∑ k, b k = 1 :=
-    partition_sum_eq_one_dpi (mixtureMeasure M P) M ψ hψ
-  have alg_id := algebraic_identity_for_dpi M hM a b ha_nn hb_nn hab prob_sum sum_b
+    partition_sum_eq_one_dpi (μ := mixtureMeasure M P) hψ
+  have alg_id := algebraic_identity_for_dpi hM ha_nn hb_nn hab prob_sum sum_b
   have dpi : ∀ j, (klDiv (P j) (mixtureMeasure M P)).toReal ≥
     ∑ k, a j k * Real.log (a j k / b k) := by
     intro j
-    exact klDiv_ge_partition_sum (P j) (mixtureMeasure M P) (hac j) (hfin_kl j) M ψ hψ
+    exact klDiv_ge_partition_sum (hac j) (hfin_kl j) hψ
   rw [← alg_id]
   apply sub_le_sub_left
   apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -1164,8 +1140,7 @@ namespace InfoTheory
 /--
 [weighted_fano_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma weighted_fano_bound
+theorem weighted_fano_bound
   {M : ℕ}
   {w : Fin M → ℝ}
   {e : Fin M → ℝ}
@@ -1200,8 +1175,7 @@ namespace InfoTheory
 /--
 [cond_entropy_fano_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma cond_entropy_fano_bound
+theorem cond_entropy_fano_bound
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1305,8 +1279,8 @@ lemma cond_entropy_fano_bound
           ENNReal.toReal_natCast]
         rw [ENNReal.toReal_sum (fun i _ => measure_ne_top (P i) _)]
         field_simp
-      exact fano_pointwise_entropy_bound M hM post hpost_nn hpost_sum k
-  have hweighted := weighted_fano_bound w hw_nn hw_sum h_fn e_fn hbound
+      exact fano_pointwise_entropy_bound (i_max := k) hM hpost_nn hpost_sum
+  have hweighted := weighted_fano_bound (e := e_fn) hw_nn hw_sum h_fn hbound
   suffices herr : ∑ k, w k * e_fn k =
     (1 / (M : ℝ)) * ∑ j : Fin M, (P j {ω | ψ ω ≠ j}).toReal by
     rwa [← hLHS, herr] at hweighted
@@ -1346,8 +1320,7 @@ namespace InfoTheory
 /--
 [fano_conditional_entropy_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fano_conditional_entropy_bound
+theorem fano_conditional_entropy_bound
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1360,7 +1333,7 @@ lemma fano_conditional_entropy_bound
 -- imply
   Real.log (M : ℝ) - (1 / (M : ℝ)) * ∑ j : Fin M, (klDiv (P j) (mixtureMeasure M P)).toReal ≤ Real.log 2 + ((1 / (M : ℝ)) * ∑ j : Fin M, (P j {ω | ψ ω ≠ j}).toReal) * Real.log ((M : ℝ) - 1) :=
 -- proof
-  le_trans (data_processing_kl_partition M hM P hfin_kl ψ hψ) (cond_entropy_fano_bound M hM P ψ hψ)
+  le_trans (data_processing_kl_partition hM hfin_kl hψ) (cond_entropy_fano_bound (P := P) hM hψ)
 
 end InfoTheory
 
@@ -1369,8 +1342,7 @@ namespace InfoTheory
 /--
 [fano_avg_posterior_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fano_avg_posterior_bound
+theorem fano_avg_posterior_bound
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1383,7 +1355,7 @@ lemma fano_avg_posterior_bound
 -- imply
   Real.log (M : ℝ) - (1 / (M : ℝ)) * ∑ j : Fin M, (klDiv (P j) (mixtureMeasure M P)).toReal ≤ (1 / (M : ℝ)) * ∑ j : Fin M, (Real.log 2 + (P j {ω | ψ ω ≠ j}).toReal * Real.log ((M : ℝ) - 1)) := by
 -- proof
-  have h := fano_conditional_entropy_bound M hM P hfin_kl ψ hψ
+  have h := fano_conditional_entropy_bound hM hfin_kl hψ
   have hM_ne : (M : ℝ) ≠ 0 := by positivity
   have heq : (1 / (M : ℝ)) * ∑ j : Fin M,
     (Real.log 2 + (P j {ω | ψ ω ≠ j}).toReal * Real.log ((M : ℝ) - 1)) =
@@ -1401,8 +1373,7 @@ namespace InfoTheory
 /--
 [fano_entropy_core_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fano_entropy_core_bound
+theorem fano_entropy_core_bound
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1415,7 +1386,7 @@ lemma fano_entropy_core_bound
 -- imply
   ((1 / (M : ℝ)) * ∑ j : Fin M, (P j {ω | ψ ω ≠ j}).toReal) * Real.log ((M : ℝ) - 1) + Real.log 2 ≥ Real.log (M : ℝ) - (1 / (M : ℝ)) * ∑ j : Fin M, (klDiv (P j) (mixtureMeasure M P)).toReal :=
 -- proof
-  le_of_le_of_eq (fano_conditional_entropy_bound M hM P hfin_kl ψ hψ) (by ring)
+  le_of_le_of_eq (fano_conditional_entropy_bound hM hfin_kl hψ) (by ring)
 
 end InfoTheory
 
@@ -1424,8 +1395,7 @@ namespace InfoTheory
 /--
 [fano_avg_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fano_avg_error_bound
+theorem fano_avg_error_bound
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1443,7 +1413,7 @@ lemma fano_avg_error_bound
     (klDiv (P j) (mixtureMeasure M P)).toReal
   have hM2 : 2 ≤ M := by omega
   have h_core : pe * Real.log ((M : ℝ) - 1) + Real.log 2 ≥
-    Real.log (M : ℝ) - I := fano_entropy_core_bound M hM2 P hfin_kl ψ hψ
+    Real.log (M : ℝ) - I := fano_entropy_core_bound hM2 hfin_kl hψ
   have hM_real : (M : ℝ) ≥ 3 := by exact_mod_cast hM
   have hlog_pos : Real.log ((M : ℝ) - 1) > 0 := by
     apply Real.log_pos; linarith
@@ -1459,8 +1429,7 @@ namespace InfoTheory
 /--
 [fano_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fano_lemma
+theorem fano_lemma
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1476,7 +1445,7 @@ lemma fano_lemma
   set bound := 1 - ((1 / (M : ℝ)) * ∑ j : Fin M,
     (klDiv (P j) (mixtureMeasure M P)).toReal
     + Real.log 2) / Real.log ((M : ℝ) - 1) with hbound_def
-  have h_avg := fano_avg_error_bound M hM P hfin_kl ψ hψ
+  have h_avg := fano_avg_error_bound hM hfin_kl hψ
   by_contra h_none
   push Not at h_none
   have hM_pos : (0 : ℝ) < M := by positivity
@@ -1500,8 +1469,7 @@ namespace InfoTheory
 /--
 [neg_log_mean_le_mean_neg_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma neg_log_mean_le_mean_neg_log
+theorem neg_log_mean_le_mean_neg_log
   {M : ℕ}
   {a : Fin M → ℝ}
 -- given
@@ -1537,8 +1505,7 @@ namespace InfoTheory
 /--
 [rnDeriv_finset_sum_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma rnDeriv_finset_sum_prob
+theorem rnDeriv_finset_sum_prob
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1567,8 +1534,7 @@ namespace InfoTheory
 /--
 [integral_llr_mixture_le_avg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma integral_llr_mixture_le_avg
+theorem integral_llr_mixture_le_avg
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1600,7 +1566,7 @@ lemma integral_llr_mixture_le_avg
     rw [Measure.le_iff]; intro s _
     rw [Measure.finset_sum_apply]
     exact Finset.single_le_sum (f := fun k => (P k) s)
-      (fun k _ => zero_le _) (Finset.mem_univ j)
+      (fun k _ => bot_le) (Finset.mem_univ j)
   have hac_j_sum : P j ≪ Psum := Measure.absolutelyContinuous_of_le hle
   have hac_j_bar : P j ≪ Pbar := by
     intro s hs
@@ -1618,7 +1584,7 @@ lemma integral_llr_mixture_le_avg
       exact Measure.rnDeriv_smul_left_of_ne_top Psum (P j) h1M_ne_top
     have h_rnDeriv_sum : Psum.rnDeriv (P j) =ᵐ[P j]
       ∑ k : Fin M, (P k).rnDeriv (P j) :=
-      rnDeriv_finset_sum_prob P (P j)
+      rnDeriv_finset_sum_prob (P := P) (μ := P j)
     have h_all_pos : ∀ᵐ x ∂(P j), ∀ k : Fin M, 0 < (P k).rnDeriv (P j) x := by
       rw [Filter.eventually_all]; intro k
       exact (hac j k).ae_le (Measure.rnDeriv_pos (hac k j))
@@ -1660,7 +1626,7 @@ lemma integral_llr_mixture_le_avg
       show -llr (P k) (P j) x = -Real.log (a k)
       simp only [llr, ha_def]
     rw [h_rhs_eq]
-    exact neg_log_mean_le_mean_neg_log (by omega : 0 < M) a ha_pos
+    exact neg_log_mean_le_mean_neg_log (by omega : 0 < M) ha_pos
   have h_int_rhs : Integrable (fun x => (1 / (M : ℝ)) * ∑ k : Fin M,
     llr (P j) (P k) x) (P j) := by
     apply Integrable.const_mul
@@ -1680,8 +1646,7 @@ namespace InfoTheory
 /--
 [kl_convex_in_second_arg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma kl_convex_in_second_arg
+theorem kl_convex_in_second_arg
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1716,7 +1681,7 @@ lemma kl_convex_in_second_arg
     congr 1; apply Finset.sum_congr rfl; intro k _
     exact toReal_klDiv_of_measure_eq (klDiv_ne_top_iff.mp (hfin k)).1 (h_prob_eq (P k))
   rw [h_rhs_eq]
-  exact integral_llr_mixture_le_avg M hM P hac j hfin h_top
+  exact integral_llr_mixture_le_avg (j := j) hM hac hfin h_top
 
 end InfoTheory
 
@@ -1725,8 +1690,7 @@ namespace InfoTheory
 /--
 [kl_mixture_le_avg_pairwise](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma kl_mixture_le_avg_pairwise
+theorem kl_mixture_le_avg_pairwise
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1741,7 +1705,7 @@ lemma kl_mixture_le_avg_pairwise
   have h_pw : ∀ j : Fin M,
     (klDiv (P j) (mixtureMeasure M P)).toReal ≤
     (1 / (M : ℝ)) * ∑ k : Fin M, (klDiv (P j) (P k)).toReal :=
-    fun j => kl_convex_in_second_arg M hM P hac j (hfin j)
+    fun j => kl_convex_in_second_arg (j := j) hM hac (hfin j)
   have h_sum : ∑ j : Fin M, (klDiv (P j) (mixtureMeasure M P)).toReal ≤
     ∑ j : Fin M, ((1 / (M : ℝ)) * ∑ k : Fin M, (klDiv (P j) (P k)).toReal) :=
     Finset.sum_le_sum (fun j _ => h_pw j)
@@ -1765,8 +1729,7 @@ namespace InfoTheory
 /--
 [klDiv_component_le_log_M](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma klDiv_component_le_log_M
+theorem klDiv_component_le_log_M
   [MeasurableSpace Ω]
   {M : ℕ}
   {P : Fin M → Measure Ω}
@@ -1790,7 +1753,7 @@ lemma klDiv_component_le_log_M
   have hle : P j ≤ Psum := by
     rw [Measure.le_iff]; intro s _
     rw [Measure.finset_sum_apply]
-    exact Finset.single_le_sum (f := fun k => (P k) s) (fun k _ => zero_le _) (Finset.mem_univ j)
+    exact Finset.single_le_sum (f := fun k => (P k) s) (fun k _ => bot_le) (Finset.mem_univ j)
   have hac_j_sum : P j ≪ Psum := Measure.absolutelyContinuous_of_le hle
   have hac : P j ≪ Pbar := by
     intro s hs
@@ -1814,7 +1777,7 @@ lemma klDiv_component_le_log_M
       rw [show Pbar = (1 / (M : ENNReal)) • Psum from rfl, hx1]
       simp only [one_div, Pi.smul_apply, smul_eq_mul, Pi.one_apply] at hx2 ⊢
       rw [inv_inv]
-      exact mul_le_of_le_one_right (zero_le _) hx2
+      exact mul_le_of_le_one_right (bot_le) hx2
     have h_llr_bound : ∀ᵐ x ∂(P j), llr (P j) Pbar x ≤ Real.log (M : ℝ) := by
       filter_upwards [h_rnDeriv_bound_j] with x hx
       show Real.log ((P j).rnDeriv Pbar x).toReal ≤ Real.log (M : ℝ)
@@ -1841,8 +1804,7 @@ namespace InfoTheory
 /--
 [sqDist_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma sqDist_symm
+theorem sqDist_symm
   {d : ℕ}
   {a b : Fin d → ℝ} :
 -- imply
@@ -1857,8 +1819,7 @@ namespace InfoTheory
 /--
 [sqDist_quasi_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma sqDist_quasi_triangle
+theorem sqDist_quasi_triangle
   {d : ℕ}
   {a b c : Fin d → ℝ} :
 -- imply
@@ -1877,8 +1838,7 @@ namespace InfoTheory
 /--
 [nnArgmin_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma nnArgmin_spec
+theorem nnArgmin_spec
   {M : ℕ}
   {f : Fin M → ℝ}
   {k : Fin M}
@@ -1896,8 +1856,7 @@ namespace InfoTheory
 /--
 [measurable_sqDist_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma measurable_sqDist_apply
+theorem measurable_sqDist_apply
   {d : ℕ}
   {θhat : (Fin d → ℝ) → Fin d → ℝ}
   {c : Fin d → ℝ}
@@ -1917,8 +1876,7 @@ namespace InfoTheory
 /--
 [nn_classifier_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma nn_classifier_measurable
+theorem nn_classifier_measurable
   {d M : ℕ}
   {θ : Fin M → Fin d → ℝ}
   {θhat : (Fin d → ℝ) → Fin d → ℝ}
@@ -1943,12 +1901,12 @@ lemma nn_classifier_measurable
     · have : {x | ∃ h : k < M, ∀ (k_1 : Fin M),
       sqDist (θhat x) (θ ⟨k, h⟩) ≤ sqDist (θhat x) (θ k_1)}
       = ⋂ j : Fin M, {x | sqDist (θhat x) (θ ⟨k, hk⟩) ≤ sqDist (θhat x) (θ j)} := by
-      ext x; constructor
-      · rintro ⟨_, h⟩; exact Set.mem_iInter.mpr h
-      · intro h; exact ⟨hk, Set.mem_iInter.mp h⟩
+        ext x; constructor
+        · rintro ⟨_, h⟩; exact Set.mem_iInter.mpr h
+        · intro h; exact ⟨hk, Set.mem_iInter.mp h⟩
       rw [this]
       exact .iInter fun j =>
-        measurableSet_le (measurable_sqDist_apply hθhat _) (measurable_sqDist_apply hθhat _)
+        measurableSet_le (measurable_sqDist_apply hθhat) (measurable_sqDist_apply hθhat)
     · convert MeasurableSet.empty; ext x; simp [hk]
   exact hmeas (measurableSet_singleton _)
 
@@ -1959,8 +1917,7 @@ namespace InfoTheory
 /--
 [reduction_to_testing_fano](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma reduction_to_testing_fano
+theorem reduction_to_testing_fano
   {d : ℕ}
   {M : ℕ}
   {P : (Fin d → ℝ) → Measure (Fin d → ℝ)}
@@ -1988,13 +1945,13 @@ lemma reduction_to_testing_fano
     nnArgmin (fun j => sqDist (θhat Y) (θ j)) hM_pos
   have hψ_spec : ∀ Y j, sqDist (θhat Y) (θ (ψ Y)) ≤ sqDist (θhat Y) (θ j) := by
     intro Y j
-    exact nnArgmin_spec (fun j => sqDist (θhat Y) (θ j)) hM_pos j
-  have hψ_meas : Measurable ψ := nn_classifier_measurable θ θhat hθhat hM_pos
+    exact nnArgmin_spec (f := fun j => sqDist (θhat Y) (θ j)) (k := j) hM_pos
+  have hψ_meas : Measurable ψ := nn_classifier_measurable (θ := θ) hθhat hM_pos
   have hfin_kl : ∀ j, klDiv (P' j) (mixtureMeasure M P') ≠ ⊤ :=
-    fun j => klDiv_mixture_ne_top M (by omega) P' hac hfin j
-  obtain ⟨j₀, hj₀⟩ := fano_lemma M hM P' hfin_kl ψ hψ_meas
+    fun j => klDiv_mixture_ne_top (P := P') (j := j) (by omega) hac hfin
+  obtain ⟨j₀, hj₀⟩ := fano_lemma (P := P') hM hfin_kl hψ_meas
   have hM2 : 2 ≤ M := by omega
-  have hkl := kl_mixture_le_avg_pairwise M hM2 P' hac hfin
+  have hkl := kl_mixture_le_avg_pairwise (P := P') hM2 hac hfin
   have hA_le_κ : (1 / (M : ℝ)) * ∑ j : Fin M,
     (klDiv (P' j) (mixtureMeasure M P')).toReal ≤ κ := le_trans hkl hκ
   have hlog_nonneg : 0 ≤ Real.log ((M : ℝ) - 1) := by
@@ -2017,8 +1974,8 @@ lemma reduction_to_testing_fano
     intro Y hY
     simp only [Set.mem_setOf_eq] at hY ⊢
     have hsep_jk := hsep j₀ (ψ Y) (Ne.symm hY)
-    have htri := sqDist_quasi_triangle (θ j₀) (θhat Y) (θ (ψ Y))
-    rw [sqDist_symm (θ j₀) (θhat Y)] at htri
+    have htri := sqDist_quasi_triangle (a := θ j₀) (b := θhat Y) (c := θ (ψ Y))
+    rw [sqDist_symm (a := θ j₀) (b := θhat Y)] at htri
     linarith [hψ_spec Y j₀]
   have h_chain : 1 - (κ + Real.log 2) / Real.log ((M : ℝ) - 1) ≤
     (P (θ j₀) {Y | sqDist (θhat Y) (θ j₀) ≥ ϕ}).toReal := by
@@ -2030,8 +1987,7 @@ lemma reduction_to_testing_fano
       _ = (P (θ j₀) {Y | ψ Y ≠ j₀}).toReal := rfl
       _ ≤ (P (θ j₀) {Y | sqDist (θhat Y) (θ j₀) ≥ ϕ}).toReal :=
         ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono h_incl)
-  have h_bdd : BddAbove (Set.range
-    (fun j => (P (θ j) {Y | sqDist (θhat Y) (θ j) ≥ ϕ}).toReal)) := by
+  have h_bdd : sup[j] (P (θ j) {Y | sqDist (θhat Y) (θ j) ≥ ϕ}).toReal < ∞ := by
     use 1
     rintro _ ⟨j, rfl⟩
     have h1 : P (θ j) {Y | sqDist (θhat Y) (θ j) ≥ ϕ} ≤ 1 := prob_le_one
@@ -2046,8 +2002,7 @@ namespace InfoTheory
 /--
 [gaussian_family_withDensity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_withDensity
+theorem gaussian_family_withDensity
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2071,8 +2026,7 @@ namespace InfoTheory
 /--
 [gaussian_family_ac](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_ac
+theorem gaussian_family_ac
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2087,7 +2041,7 @@ lemma gaussian_family_ac
 -- imply
   (P θ₁).AbsolutelyContinuous (P θ₂) := by
 -- proof
-  rw [gaussian_family_withDensity σ hσ n hn P hGSM hDensity θ₁ θ₂]
+  rw [gaussian_family_withDensity hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity]
   exact withDensity_absolutelyContinuous (P θ₂) _
 
 end InfoTheory
@@ -2097,8 +2051,7 @@ namespace InfoTheory
 /--
 [gaussian_family_coord_mean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_coord_mean
+theorem gaussian_family_coord_mean
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2123,8 +2076,7 @@ namespace InfoTheory
 /--
 [gaussian_family_mean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_mean
+theorem gaussian_family_mean
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2154,7 +2106,7 @@ lemma gaussian_family_mean
     have : (fun Y : Fin d → ℝ => Y i) = (fun Y => (Y i - θ i) + θ i) := by ext; ring
     rw [this]
     exact hInt.add (integrable_const _)
-  have hMean := gaussian_family_coord_mean σ hσ n hn P hGSM hCoordMean θ i
+  have hMean := gaussian_family_coord_mean hσ hn hGSM (θ := θ) (i := i) hCoordMean
   rw [integral_sub hIntYi (integrable_const _), hMean, integral_const]
   simp
 
@@ -2165,8 +2117,7 @@ namespace InfoTheory
 /--
 [gaussian_family_rnDeriv_ae](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_rnDeriv_ae
+theorem gaussian_family_rnDeriv_ae
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2181,7 +2132,7 @@ lemma gaussian_family_rnDeriv_ae
 -- imply
   (P θ₁).rnDeriv (P θ₂) =ᵐ[P θ₁] fun Y => ENNReal.ofReal (exp ((↑n / (2 * σ ^ 2)) * ∑ i : Fin d, ((Y i - θ₂ i) ^ 2 - (Y i - θ₁ i) ^ 2))) := by
 -- proof
-  have hwd := gaussian_family_withDensity σ hσ n hn P hGSM hDensity θ₁ θ₂
+  have hwd := gaussian_family_withDensity hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity
   have hf_meas : Measurable (fun Y : Fin d → ℝ => ENNReal.ofReal (exp ((↑n / (2 * σ ^ 2)) *
     ∑ i : Fin d, ((Y i - θ₂ i) ^ 2 - (Y i - θ₁ i) ^ 2)))) := by
     apply Measurable.ennreal_ofReal
@@ -2196,7 +2147,7 @@ lemma gaussian_family_rnDeriv_ae
       ∑ i : Fin d, ((Y i - θ₂ i) ^ 2 - (Y i - θ₁ i) ^ 2))) := by
     rw [hwd]
     exact Measure.rnDeriv_withDensity (P θ₂) hf_meas
-  exact (gaussian_family_ac σ hσ n hn P hGSM hDensity θ₁ θ₂).ae_eq h_ae_ν
+  exact (gaussian_family_ac hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity).ae_eq h_ae_ν
 
 end InfoTheory
 
@@ -2205,8 +2156,7 @@ namespace InfoTheory
 /--
 [gaussian_family_llr_ae](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_llr_ae
+theorem gaussian_family_llr_ae
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2221,7 +2171,7 @@ lemma gaussian_family_llr_ae
 -- imply
   llr (P θ₁) (P θ₂) =ᵐ[P θ₁] fun Y => (↑n / (2 * σ ^ 2)) * ∑ i : Fin d, ((Y i - θ₂ i) ^ 2 - (Y i - θ₁ i) ^ 2) := by
 -- proof
-  have hrnDeriv := gaussian_family_rnDeriv_ae σ hσ n hn P hGSM hDensity θ₁ θ₂
+  have hrnDeriv := gaussian_family_rnDeriv_ae hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity
   filter_upwards [hrnDeriv] with Y hY
   simp only [llr, hY]
   rw [ENNReal.toReal_ofReal (le_of_lt (exp_pos _))]
@@ -2234,8 +2184,7 @@ namespace InfoTheory
 /--
 [gaussian_family_coord_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_coord_integrable
+theorem gaussian_family_coord_integrable
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2267,8 +2216,7 @@ namespace InfoTheory
 /--
 [gaussian_family_quad_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_quad_integrable
+theorem gaussian_family_quad_integrable
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2290,7 +2238,7 @@ lemma gaussian_family_quad_integrable
     have : σ ^ 2 / ↑n > 0 := div_pos (sq_pos_of_pos hσ) (Nat.cast_pos.mpr hn)
     linarith
   have hIntCoord1 : Integrable (fun Y => Y i - θ₁ i) (P θ₁) :=
-    gaussian_family_coord_integrable σ hσ n hn P hGSM θ₁ i
+    gaussian_family_coord_integrable hσ hn (θ := θ₁) (i := i) hGSM
   have hIntSq2 : Integrable (fun Y => (Y i - θ₂ i) ^ 2) (P θ₁) := by
     have : (fun Y : Fin d → ℝ => (Y i - θ₂ i) ^ 2) =
       (fun Y => (Y i - θ₁ i) ^ 2 + 2 * (θ₁ i - θ₂ i) * (Y i - θ₁ i) + (θ₁ i - θ₂ i) ^ 2) := by
@@ -2306,8 +2254,7 @@ namespace InfoTheory
 /--
 [gaussian_family_llr_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_llr_integrable
+theorem gaussian_family_llr_integrable
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2325,19 +2272,18 @@ lemma gaussian_family_llr_integrable
   have hQuadInt : Integrable (fun Y => (↑n / (2 * σ ^ 2)) *
     ∑ i : Fin d, ((Y i - θ₂ i) ^ 2 - (Y i - θ₁ i) ^ 2)) (P θ₁) :=
     (integrable_finset_sum _ (fun i _ =>
-      gaussian_family_quad_integrable σ hσ n hn P hGSM θ₁ θ₂ i)).const_mul _
-  exact hQuadInt.congr (gaussian_family_llr_ae σ hσ n hn P hGSM hDensity θ₁ θ₂).symm
-set_option maxHeartbeats 400000 in
-
+      gaussian_family_quad_integrable hσ hn (θ₁ := θ₁) (θ₂ := θ₂) (i := i) hGSM)).const_mul _
+  exact hQuadInt.congr (gaussian_family_llr_ae hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity).symm
 end InfoTheory
 
 namespace InfoTheory
 
+set_option maxHeartbeats 400000 in
+
 /--
 [gaussian_family_llr_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_family_llr_integral
+theorem gaussian_family_llr_integral
   {d : ℕ}
   {σ : ℝ}
   {n : ℕ}
@@ -2353,12 +2299,12 @@ lemma gaussian_family_llr_integral
   ∀ (θ₁ θ₂ : Fin d → ℝ), (P θ₁).AbsolutelyContinuous (P θ₂) ∧ Integrable (llr (P θ₁) (P θ₂)) (P θ₁) ∧ ∫ Y, llr (P θ₁) (P θ₂) Y ∂(P θ₁) = ↑n * sqDist θ₁ θ₂ / (2 * σ ^ 2) := by
 -- proof
   intro θ₁ θ₂
-  refine ⟨gaussian_family_ac σ hσ n hn P hGSM hDensity θ₁ θ₂,
-    gaussian_family_llr_integrable σ hσ n hn P hGSM hDensity θ₁ θ₂, ?_⟩
-  rw [integral_congr_ae (gaussian_family_llr_ae σ hσ n hn P hGSM hDensity θ₁ θ₂)]
+  refine ⟨gaussian_family_ac hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity,
+    gaussian_family_llr_integrable hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity, ?_⟩
+  rw [integral_congr_ae (gaussian_family_llr_ae hσ hn hGSM (θ₁ := θ₁) (θ₂ := θ₂) hDensity)]
   rw [integral_const_mul]
   rw [integral_finset_sum _
-    (fun i _ => gaussian_family_quad_integrable σ hσ n hn P hGSM θ₁ θ₂ i)]
+    (fun i _ => gaussian_family_quad_integrable hσ hn (θ₁ := θ₁) (θ₂ := θ₂) (i := i) hGSM)]
   have hcoord : ∀ i : Fin d,
     ∫ Y, ((Y i - θ₂ i) ^ 2 - (Y i - θ₁ i) ^ 2) ∂(P θ₁) = (θ₁ i - θ₂ i) ^ 2 := by
     intro i
@@ -2367,9 +2313,9 @@ lemma gaussian_family_llr_integral
       (fun Y => 2 * (θ₁ i - θ₂ i) * (Y i - θ₁ i) + (θ₁ i - θ₂ i) ^ 2) := by
       ext Y; ring
     rw [hconv]
-    have hIntC := gaussian_family_coord_integrable σ hσ n hn P hGSM θ₁ i
+    have hIntC := gaussian_family_coord_integrable hσ hn (θ := θ₁) (i := i) hGSM
     rw [integral_add (hIntC.const_mul _) (integrable_const _)]
-    rw [integral_const_mul, gaussian_family_mean σ hσ n hn P hGSM hCoordMean θ₁ i, integral_const]
+    rw [integral_const_mul, gaussian_family_mean hσ hn hGSM (θ := θ₁) (i := i) hCoordMean, integral_const]
     simp
   simp_rw [hcoord]
   unfold sqDist
@@ -2382,8 +2328,7 @@ namespace InfoTheory
 /--
 [gaussian_kl_divergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma gaussian_kl_divergence
+theorem gaussian_kl_divergence
   {d : ℕ}
   {θ₁ θ₂ : Fin d → ℝ}
   {σ : ℝ}
@@ -2399,7 +2344,7 @@ lemma gaussian_kl_divergence
 -- imply
   (klDiv (P θ₁) (P θ₂)).toReal = ↑n * sqDist θ₁ θ₂ / (2 * σ ^ 2) := by
 -- proof
-  obtain ⟨hac, hint, hllr⟩ := gaussian_family_llr_integral σ hσ n hn P hGSM hDensity hCoordMean θ₁ θ₂
+  obtain ⟨hac, hint, hllr⟩ := gaussian_family_llr_integral hσ hn hGSM hDensity hCoordMean θ₁ θ₂
   rw [klDiv_of_ac_of_integrable hac hint]
   simp only [measureReal_def, IsProbabilityMeasure.measure_univ, ENNReal.toReal_one]
   rw [hllr]
@@ -2420,8 +2365,7 @@ namespace InfoTheory
 /--
 [hammingDist_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hammingDist_symm
+theorem hammingDist_symm
   {d : ℕ}
   {ω₁ ω₂ : Fin d → Bool} :
 -- imply
@@ -2436,8 +2380,7 @@ namespace InfoTheory
 /--
 [fiberEquiv_fst](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma fiberEquiv_fst
+theorem fiberEquiv_fst
   {M : ℕ}
   {j k : Fin M}
   {α : Type*}
@@ -2457,11 +2400,8 @@ namespace InfoTheory
 /--
 [μ_Bool_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma μ_Bool_singleton (b : Bool) : μ_Bool {b} = 1 / 2 := by
-  show (PMF.uniformOfFintype Bool).toMeasure {b} = 1 / 2
-  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-  simp [PMF.uniformOfFintype_apply, Fintype.card_bool]
+theorem μ_Bool_singleton (b : Bool) : μ_Bool {b} = 1 / 2 := by
+  simp [μ_Bool, Measure.uniformOfFinset_apply_singleton, one_div]
 
 end InfoTheory
 
@@ -2470,8 +2410,7 @@ namespace InfoTheory
 /--
 [integral_boolCenter_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma integral_boolCenter_zero
+theorem integral_boolCenter_zero :
 -- imply
   ∫ b, boolCenter b ∂μ_Bool = 0 := by
 -- proof
@@ -2490,14 +2429,14 @@ namespace InfoTheory
 /--
 [mean_boolCenter_coord_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma mean_boolCenter_coord_zero
+theorem mean_boolCenter_coord_zero
   {d : ℕ}
   {i : Fin d} :
 -- imply
   ∫ ω, boolCenter (ω i) ∂(Measure.pi (fun (_ : Fin d) => μ_Bool)) = 0 := by
 -- proof
-  rwa [integral_comp_eval (hf := AEStronglyMeasurable.of_discrete)]
+  rw [integral_comp_eval (hf := AEStronglyMeasurable.of_discrete)]
+  exact integral_boolCenter_zero
 
 end InfoTheory
 
@@ -2506,8 +2445,7 @@ namespace InfoTheory
 /--
 [indep_boolCenter_coords](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma indep_boolCenter_coords
+theorem indep_boolCenter_coords
   {d : ℕ} :
 -- imply
   ProbabilityTheory.iIndepFun (fun (i : Fin d) (ω : Fin d → Bool) => boolCenter (ω i)) (Measure.pi (fun (_ : Fin d) => μ_Bool)) :=
@@ -2525,8 +2463,7 @@ namespace InfoTheory
 /--
 [boolCenter_sum_eq_weight](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma boolCenter_sum_eq_weight
+theorem boolCenter_sum_eq_weight
   {d : ℕ}
   {c : Fin d → Bool} :
 -- imply
@@ -2543,8 +2480,7 @@ namespace InfoTheory
 /--
 [hammingDist_cast_eq'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hammingDist_cast_eq'
+theorem hammingDist_cast_eq'
   {d : ℕ}
   {a b : Fin d → Bool} :
 -- imply
@@ -2560,8 +2496,7 @@ namespace InfoTheory
 /--
 [hammingDist_lt_iff_boolCenter_xor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hammingDist_lt_iff_boolCenter_xor
+theorem hammingDist_lt_iff_boolCenter_xor
   {d : ℕ}
   {γ : ℝ}
   {a b : Fin d → Bool} :
@@ -2580,8 +2515,7 @@ namespace InfoTheory
 /--
 [hoeffding_pair_level_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hoeffding_pair_level_bound
+theorem hoeffding_pair_level_bound
   {d : ℕ}
   {γ : ℝ}
 -- given
@@ -2603,9 +2537,9 @@ lemma hoeffding_pair_level_bound
       simp only [X_def, boolCenter]; split <;> norm_num)
     (fun _ => Filter.Eventually.of_forall fun ω => by
       simp only [X_def, boolCenter]; split <;> norm_num)
-    (fun i => mean_boolCenter_coord_zero d i)
-    (indep_boolCenter_coords d)
-    (γ * ↑d) hγd_pos
+    (fun i => mean_boolCenter_coord_zero (d := d) (i := i))
+    (indep_boolCenter_coords (d := d))
+    hγd_pos
   have exp_eq : -(2 * (γ * ↑d) ^ 2 / ∑ _ : Fin d, ((1 : ℝ) / 2 - -(1 : ℝ) / 2) ^ 2)
     = -(2 * γ ^ 2 * ↑d) := by
     simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
@@ -2667,13 +2601,13 @@ lemma hoeffding_pair_level_bound
       simp only [badPairs, Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_univ, true_and] at hx
       simp only [prod, Finset.mem_coe, Finset.mem_product, Finset.mem_univ, and_true]
       exact Finset.mem_filter.mpr
-        ⟨Finset.mem_univ _, (hammingDist_lt_iff_boolCenter_xor a b).mp hx⟩
+        ⟨Finset.mem_univ _, (hammingDist_lt_iff_boolCenter_xor (a := a) (b := b)).mp hx⟩
     have hf_inj : Set.InjOn f ↑badPairs := by
       intro ⟨a₁, b₁⟩ _ ⟨a₂, b₂⟩ _ h
       simp only [f, Prod.mk.injEq] at h
       obtain ⟨hxor, ha⟩ := h
       exact Prod.ext ha (funext fun i => by
-        have := congr_fun hxor i; simp only at this; subst ha; cases a₁ i <;> simp_all)
+        have := congr_fun hxor i; subst ha; cases h : a₁ i <;> simpa [h] using this)
     have h_card := Finset.card_le_card_of_injOn f hf_maps hf_inj
     have h_prod_card : prod.card = badStrFin.card * Fintype.card (Fin d → Bool) := by
       simp only [prod, Finset.card_product, Finset.card_univ]
@@ -2696,8 +2630,7 @@ namespace InfoTheory
 /--
 [hoeffding_pair_count_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hoeffding_pair_count_bound
+theorem hoeffding_pair_count_bound
   {d : ℕ}
   {γ : ℝ}
   {M : ℕ}
@@ -2723,7 +2656,7 @@ lemma hoeffding_pair_count_bound
     have eq1 : Fintype.card {ω : Fin M → α // P (ω j, ω k)} =
       Fintype.card {q : (α × α) × R // P q.1} :=
       Fintype.card_congr ((Equiv.subtypeEquiv e) fun ω => by
-        have h := fiberEquiv_fst j k hjk α ω
+        have h := fiberEquiv_fst (α := α) (ω := ω) hjk
         constructor <;> intro hh <;> [rwa [h]; rwa [← h]])
     rw [eq1, Fintype.card_congr (Equiv.prodSubtypeFstEquivSubtypeProd (p := P)),
       Fintype.card_prod]
@@ -2751,8 +2684,7 @@ namespace InfoTheory
 /--
 [two_mul_card_lt_pairs_le_offDiag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma two_mul_card_lt_pairs_le_offDiag
+theorem two_mul_card_lt_pairs_le_offDiag
   {M : ℕ} :
 -- imply
   2 * ((Finset.univ : Finset (Fin M × Fin M)).filter (fun p => p.1 < p.2)).card ≤ (Finset.univ : Finset (Fin M)).offDiag.card := by
@@ -2786,8 +2718,7 @@ namespace InfoTheory
 /--
 [hoeffding_union_bound_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hoeffding_union_bound_count
+theorem hoeffding_union_bound_count
   {d : ℕ}
   {γ : ℝ}
   {M : ℕ}
@@ -2826,13 +2757,13 @@ lemma hoeffding_union_bound_count
   have h_per : ∀ p ∈ ltPairs, ((perPair p).card : ℝ) ≤ Real.exp (-(2 * γ ^ 2 * ↑d)) * ↑T := by
     intro ⟨j, k⟩ hp
     simp only [ltPairs, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-    exact hoeffding_pair_count_bound hd hγ_pos hγ_lt j k (Fin.ne_of_lt hp)
+    exact hoeffding_pair_count_bound hd hγ_pos hγ_lt (Fin.ne_of_lt hp)
   have h_sum : ∑ p ∈ ltPairs, ((perPair p).card : ℝ) ≤
     ↑ltPairs.card * (Real.exp (-(2 * γ ^ 2 * ↑d)) * ↑T) := by
     have := Finset.sum_le_card_nsmul _ _ _ h_per
     simp only [nsmul_eq_mul] at this; exact this
   have h_card_real : (ltPairs.card : ℝ) * 2 ≤ (M : ℝ) * ((M : ℝ) - 1) := by
-    have h_nat := two_mul_card_lt_pairs_le_offDiag M
+    have h_nat := two_mul_card_lt_pairs_le_offDiag (M := M)
     have h_off : (Finset.univ : Finset (Fin M)).offDiag.card = M * M - M := by
       rw [Finset.offDiag_card, Finset.card_univ, Fintype.card_fin]
     rw [h_off] at h_nat
@@ -2858,8 +2789,7 @@ namespace InfoTheory
 /--
 [probabilistic_method_separated_vectors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma probabilistic_method_separated_vectors
+theorem probabilistic_method_separated_vectors
   {d : ℕ}
   {γ : ℝ}
   {M : ℕ}
@@ -2876,7 +2806,7 @@ lemma probabilistic_method_separated_vectors
   · subst hM1
     exact ⟨fun _ _ => false, fun j k hjk => absurd (Fin.ext (by omega)) hjk⟩
   have hM2 : 1 < M := by omega
-  have h_bad := hoeffding_union_bound_count d hd γ hγ_pos hγ_lt M hM2 hM_bound
+  have h_bad := hoeffding_union_bound_count hd hγ_pos hγ_lt hM2 hM_bound
   have h_ne_univ : (Finset.univ : Finset (Fin M → (Fin d → Bool))).filter
     (fun ω => ∃ j k : Fin M, j ≠ k ∧ (hammingDist (ω j) (ω k) : ℝ) < (1/2 - γ) * ↑d) ≠
     Finset.univ := by
@@ -2897,8 +2827,7 @@ namespace InfoTheory
 /--
 [varshamov_gilbert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma varshamov_gilbert
+theorem varshamov_gilbert
   {d : ℕ}
   {γ : ℝ}
 -- given
@@ -2933,7 +2862,7 @@ lemma varshamov_gilbert
       le_of_lt (Real.exp_strictMono step4)
     rw [← hs_eq]
     linarith
-  obtain ⟨ω, hω⟩ := probabilistic_method_separated_vectors d hd γ hγ_pos hγ_lt M hM_pos hM_bound
+  obtain ⟨ω, hω⟩ := probabilistic_method_separated_vectors hd hγ_pos hγ_lt hM_pos hM_bound
   exact ⟨M, hM_pos, ω, hM_ge_real, hω⟩
 
 end InfoTheory
@@ -2943,8 +2872,7 @@ namespace InfoTheory
 /--
 [sparse_varshamov_gilbert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma sparse_varshamov_gilbert
+theorem sparse_varshamov_gilbert
   {d k : ℕ}
 -- given
   (hk : 1 ≤ k)
@@ -2953,7 +2881,7 @@ lemma sparse_varshamov_gilbert
   ∃ (M : ℕ) (hM : 0 < M) (ω : Fin M → (Fin d → Bool)), Real.log M ≥ (k : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * k)) ∧ 5 ≤ M ∧ (∀ j : Fin M, l0norm_bool (ω j) = k) ∧ ∀ j k' : Fin M, j ≠ k' → (hammingDist (ω j) (ω k') : ℝ) ≥ (k : ℝ) / 2 := by
 -- proof
   obtain ⟨M, hM_pos, ω, hM8, hlog, hweight, hdist⟩ :=
-    SparseVarshamovGilbert.sparse_vg_card_bound d k hk hkd
+    SparseVarshamovGilbert.sparse_vg_card_bound hk hkd
   refine ⟨M, hM_pos, ω, hlog, by omega, ?_, ?_⟩
   ·
     intro j; exact hweight j
@@ -2972,8 +2900,7 @@ namespace InfoTheory
 /--
 [sqDist_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma sqDist_nonneg
+theorem sqDist_nonneg
   {d : ℕ}
   {x y : Fin d → ℝ} :
 -- imply
@@ -2991,8 +2918,7 @@ namespace InfoTheory
 /--
 [markov_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma markov_step
+theorem markov_step
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {f : Ω → ℝ}
@@ -3020,8 +2946,7 @@ namespace InfoTheory
 /--
 [markov_bridge_strong](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma markov_bridge_strong
+theorem markov_bridge_strong
   {d : ℕ}
   {P : (Fin d → ℝ) → Measure (Fin d → ℝ)}
   {Θ : Set (Fin d → ℝ)}
@@ -3031,7 +2956,7 @@ lemma markov_bridge_strong
   (hp : 0 < p)
   (hint : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)) (θ : Fin d → ℝ), θ ∈ Θ → Integrable (fun Y => sqDist (θhat Y) θ) (P θ))
   (hmeas : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)) (θ : Fin d → ℝ), θ ∈ Θ → AEStronglyMeasurable (fun Y => sqDist (θhat Y) θ) (P θ))
-  (hbdd : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), BddAbove (Set.range fun θ => ⨆ (_ : θ ∈ Θ), ∫ Y, sqDist (θhat Y) θ ∂(P θ)))
+  (hbdd : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), sup[θ] (⨆ (_ : θ ∈ Θ), ∫ Y, sqDist (θhat Y) θ ∂(P θ)) < ∞)
   (hprob : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), ∃ θ ∈ Θ, (P θ {Y | sqDist (θhat Y) θ ≥ ϕ}).toReal ≥ p) :
 -- imply
   ⨅ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), ⨆ θ ∈ Θ, ∫ Y, sqDist (θhat Y) θ ∂(P θ) ≥ p * ϕ := by
@@ -3041,14 +2966,13 @@ lemma markov_bridge_strong
   intro θhat
   obtain ⟨θ₀, hθ₀mem, hθ₀prob⟩ := hprob θhat
   have h_integral : p * ϕ ≤ ∫ Y, sqDist (θhat Y) θ₀ ∂(P θ₀) :=
-    markov_step (P θ₀) (fun Y => sqDist (θhat Y) θ₀) ϕ p hϕ hp
-      (fun Y => sqDist_nonneg (θhat Y) θ₀) (hint θhat θ₀ hθ₀mem) hθ₀prob
+    markov_step (μ := P θ₀) (f := fun Y => sqDist (θhat Y) θ₀) hϕ hp
+      (fun Y => sqDist_nonneg (x := θhat Y) (y := θ₀)) (hint θhat θ₀ hθ₀mem) hθ₀prob
   calc p * ϕ
     ≤ ∫ Y, sqDist (θhat Y) θ₀ ∂(P θ₀) := h_integral
     _ ≤ ⨆ θ ∈ Θ, ∫ Y, sqDist (θhat Y) θ ∂(P θ) := by
       apply le_ciSup_of_le (hbdd θhat) θ₀
-      have hbdd_inner : BddAbove (Set.range fun (_ : θ₀ ∈ Θ) =>
-        ∫ Y, sqDist (θhat Y) θ₀ ∂(P θ₀)) :=
+      have hbdd_inner : sup[_h : θ₀ ∈ Θ] (∫ Y, sqDist (θhat Y) θ₀ ∂(P θ₀)) < ∞ :=
         ⟨∫ Y, sqDist (θhat Y) θ₀ ∂(P θ₀), by rintro _ ⟨_, rfl⟩; exact le_refl _⟩
       exact le_ciSup hbdd_inner hθ₀mem
 
@@ -3059,8 +2983,7 @@ namespace InfoTheory
 /--
 [markov_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma markov_bridge
+theorem markov_bridge
   {d : ℕ}
   {P : (Fin d → ℝ) → Measure (Fin d → ℝ)}
   {Θ : Set (Fin d → ℝ)}
@@ -3070,12 +2993,12 @@ lemma markov_bridge
   (hp : 0 < p)
   (hint : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)) (θ : Fin d → ℝ), θ ∈ Θ → Integrable (fun Y => sqDist (θhat Y) θ) (P θ))
   (hmeas : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)) (θ : Fin d → ℝ), θ ∈ Θ → AEStronglyMeasurable (fun Y => sqDist (θhat Y) θ) (P θ))
-  (hbdd : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), BddAbove (Set.range fun θ => ⨆ (_ : θ ∈ Θ), ∫ Y, sqDist (θhat Y) θ ∂(P θ)))
+  (hbdd : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), sup[θ] (⨆ (_ : θ ∈ Θ), ∫ Y, sqDist (θhat Y) θ ∂(P θ)) < ∞)
   (hprob : ∀ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), ∃ θ ∈ Θ, (P θ {Y | sqDist (θhat Y) θ ≥ ϕ}).toReal ≥ p) :
 -- imply
   ⨅ (θhat : (Fin d → ℝ) → (Fin d → ℝ)), ⨆ θ ∈ Θ, ∫ Y, sqDist (θhat Y) θ ∂(P θ) ≥ p * ϕ :=
 -- proof
-  markov_bridge_strong P Θ ϕ p hϕ hp hint hmeas hbdd hprob
+  markov_bridge_strong (P := P) (Θ := Θ) hϕ hp hint hmeas hbdd hprob
 
 end InfoTheory
 
@@ -3084,8 +3007,7 @@ namespace InfoTheory
 /--
 [hammingDist_xor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hammingDist_xor_eq
+theorem hammingDist_xor_eq
   {d : ℕ}
   {ω₀ ω : Fin d → Bool} :
 -- imply
@@ -3103,8 +3025,7 @@ namespace InfoTheory
 /--
 [xor_self_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma xor_self_cancel
+theorem xor_self_cancel
   {d : ℕ}
   {ω₀ ω : Fin d → Bool} :
 -- imply
@@ -3119,8 +3040,7 @@ namespace InfoTheory
 /--
 [hamming_ball_card_eq_zero_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hamming_ball_card_eq_zero_center
+theorem hamming_ball_card_eq_zero_center
   {d : ℕ}
   {ω₀ : Fin d → Bool} :
 -- imply
@@ -3133,10 +3053,10 @@ lemma hamming_ball_card_eq_zero_center
   · intro ω hω
     simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hω ⊢
     have : hammingDist ω₀ (fun i => ω₀ i ^^ ω i) = hammingDist (fun _ => false) ω := by
-      rw [hammingDist_xor_eq]; congr 1; exact xor_self_cancel ω₀ ω
+      rw [hammingDist_xor_eq]; congr 1; exact xor_self_cancel (ω₀ := ω₀) (ω := ω)
     rwa [this]
-  · intro ω _; exact xor_self_cancel ω₀ ω
-  · intro ω _; exact xor_self_cancel ω₀ ω
+  · intro ω _; exact xor_self_cancel (ω₀ := ω₀) (ω := ω)
+  · intro ω _; exact xor_self_cancel (ω₀ := ω₀) (ω := ω)
 
 end InfoTheory
 
@@ -3145,8 +3065,7 @@ namespace InfoTheory
 /--
 [tilting_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma tilting_identity
+theorem tilting_identity
   {d : ℕ} :
 -- imply
   ∑ ω : Fin d → Bool, 3 ^ (d - hammingDist (fun _ => false) ω) = 4 ^ d := by
@@ -3174,8 +3093,7 @@ namespace InfoTheory
 /--
 [_exp_one_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_one_lt
+theorem _exp_one_lt :
 -- imply
   Real.exp (1 : ℝ) < 87/32 := by
 -- proof
@@ -3189,8 +3107,7 @@ namespace InfoTheory
 /--
 [_exp_half_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_half_lt
+theorem _exp_half_lt :
 -- imply
   Real.exp (1/2 : ℝ) < 27/16 := by
 -- proof
@@ -3204,8 +3121,7 @@ namespace InfoTheory
 /--
 [_exp_two_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_two_lt
+theorem _exp_two_lt :
 -- imply
   Real.exp (2 : ℝ) < 7569/1024 := by
 -- proof
@@ -3220,8 +3136,7 @@ namespace InfoTheory
 /--
 [_exp_three_eighths_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_three_eighths_lt
+theorem _exp_three_eighths_lt :
 -- imply
   Real.exp (3/8 : ℝ) < 3/2 := by
 -- proof
@@ -3235,8 +3150,7 @@ namespace InfoTheory
 /--
 [_exp_five_eighths_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_five_eighths_lt
+theorem _exp_five_eighths_lt :
 -- imply
   Real.exp (5/8 : ℝ) < 15/8 := by
 -- proof
@@ -3250,8 +3164,7 @@ namespace InfoTheory
 /--
 [_exp_three_quarters_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_three_quarters_lt
+theorem _exp_three_quarters_lt :
 -- imply
   Real.exp (3/4 : ℝ) < 17/8 := by
 -- proof
@@ -3265,8 +3178,7 @@ namespace InfoTheory
 /--
 [_exp_quarter_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _exp_quarter_lt
+theorem _exp_quarter_lt :
 -- imply
   Real.exp ((1:ℝ)/4) < 13/10 := by
 -- proof
@@ -3280,8 +3192,7 @@ namespace InfoTheory
 /--
 [_real_ineq_base_19](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _real_ineq_base_19
+theorem _real_ineq_base_19 :
 -- imply
   (2:ℝ)^19 * (Real.exp (19/8) + 1) < (3:ℝ)^15 := by
 -- proof
@@ -3297,8 +3208,7 @@ namespace InfoTheory
 /--
 [_real_ineq_base_20](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _real_ineq_base_20
+theorem _real_ineq_base_20 :
 -- imply
   (2:ℝ)^20 * (Real.exp (20/8) + 1) < (3:ℝ)^15 := by
 -- proof
@@ -3314,8 +3224,7 @@ namespace InfoTheory
 /--
 [_real_ineq_base_21](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _real_ineq_base_21
+theorem _real_ineq_base_21 :
 -- imply
   (2:ℝ)^21 * (Real.exp (21/8) + 1) < (3:ℝ)^16 := by
 -- proof
@@ -3331,8 +3240,7 @@ namespace InfoTheory
 /--
 [_real_ineq_base_22](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _real_ineq_base_22
+theorem _real_ineq_base_22 :
 -- imply
   (2:ℝ)^22 * (Real.exp (22/8) + 1) < (3:ℝ)^17 := by
 -- proof
@@ -3348,8 +3256,7 @@ namespace InfoTheory
 /--
 [_real_ineq_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _real_ineq_step
+theorem _real_ineq_step
   {d : ℕ}
 -- given
   (hd : 19 ≤ d)
@@ -3377,8 +3284,7 @@ namespace InfoTheory
 /--
 [_real_ineq_large](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _real_ineq_large
+theorem _real_ineq_large
   {d : ℕ}
 -- given
   (hd : 19 ≤ d) :
@@ -3396,7 +3302,7 @@ lemma _real_ineq_large
     · push Not at hd22
       have ihm := ih (d - 4) (by omega) (by omega : 19 ≤ d - 4)
       rw [← show d - 4 + 4 = d from by omega]
-      exact _real_ineq_step (d - 4) (by omega) ihm
+      exact _real_ineq_step (d := d - 4) (by omega) ihm
 
 end InfoTheory
 
@@ -3405,15 +3311,14 @@ namespace InfoTheory
 /--
 [_nat_ineq_large](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _nat_ineq_large
+theorem _nat_ineq_large
   {d : ℕ}
 -- given
   (hd : 19 ≤ d) :
 -- imply
   2^d * ⌈Real.exp (↑d / 8)⌉₊ < 3^(d - d/4) := by
 -- proof
-  have hreal := _real_ineq_large d hd
+  have hreal := _real_ineq_large hd
   have hceil : (⌈Real.exp (↑d / 8)⌉₊ : ℝ) ≤ Real.exp (↑d / 8) + 1 :=
     le_of_lt (Nat.ceil_lt_add_one (Real.exp_pos (↑d / 8 : ℝ)).le)
   suffices h : (2:ℝ)^d * ↑⌈Real.exp (↑d / 8)⌉₊ < (3:ℝ)^(d - d/4) by exact_mod_cast h
@@ -3428,18 +3333,17 @@ namespace InfoTheory
 /--
 [_tilting_real_ball_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _tilting_real_ball_bound
+theorem _tilting_real_ball_bound
   {d : ℕ} :
 -- imply
   (Finset.univ.filter fun ω : Fin d → Bool => (hammingDist (fun _ => false) ω : ℝ) < (1/2 - 1/4) * ↑d).card * 3^(d - d/4) ≤ 4^d := by
 -- proof
   set S := Finset.univ.filter fun ω : Fin d → Bool =>
     (hammingDist (fun _ => false) ω : ℝ) < (1/2 - 1/4) * ↑d
-  have htilt := tilting_identity d
+  have htilt := tilting_identity (d := d)
   rw [show S.card * 3^(d - d/4) = ∑ _ω ∈ S, 3^(d - d/4) from by rw [Finset.sum_const, smul_eq_mul]]
-  calc ∑ _ω ∈ S, 3^(d - d/4)
-    ≤ ∑ ω ∈ S, 3^(d - hammingDist (fun _ => false) ω) := by
+  calc
+    ∑ _ω ∈ S, 3^(d - d/4) ≤ ∑ ω ∈ S, 3^(d - hammingDist (fun _ => false) ω) := by
       apply Finset.sum_le_sum; intro ω hω
       apply Nat.pow_le_pow_right (by omega : 0 < 3)
       have hωS : (hammingDist (fun _ => false) ω : ℝ) < (1/2 - 1/4) * ↑d := by
@@ -3458,8 +3362,7 @@ namespace InfoTheory
 /--
 [_ceil_exp_ge_three](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _ceil_exp_ge_three
+theorem _ceil_exp_ge_three
   {d : ℕ}
 -- given
   (hd : 19 ≤ d) :
@@ -3480,8 +3383,7 @@ namespace InfoTheory
 /--
 [_large_d_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _large_d_bound
+theorem _large_d_bound
   {d : ℕ}
 -- given
   (hd : 19 ≤ d) :
@@ -3491,8 +3393,8 @@ lemma _large_d_bound
   set B := (Finset.univ.filter fun ω : Fin d → Bool =>
     (hammingDist (fun _ => false) ω : ℝ) < (1/2 - 1/4) * ↑d).card
   set M := ⌈Real.exp (↑d / 8)⌉₊
-  have htilt : B * 3^(d - d/4) ≤ 4^d := _tilting_real_ball_bound d
-  have hnat : 2^d * M < 3^(d - d/4) := _nat_ineq_large d hd
+  have htilt : B * 3^(d - d/4) ≤ 4^d := _tilting_real_ball_bound (d := d)
+  have hnat : 2^d * M < 3^(d - d/4) := _nat_ineq_large hd
   by_contra h; push Not at h
   have h4d : 4^d = 2^d * 2^d := by rw [show (4:ℕ) = 2*2 from by norm_num, mul_pow]
   have h_BP : B * 3^(d - d/4) ≤ 2^d * 2^d := by linarith
@@ -3510,8 +3412,7 @@ namespace InfoTheory
 /--
 [_ball_filter_decidable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _ball_filter_decidable
+theorem _ball_filter_decidable
   {d : ℕ} :
 -- imply
   (Finset.univ.filter fun ω : Fin d → Bool => (hammingDist (fun _ => false) ω : ℝ) < (1/2 - 1/4) * ↑d) = (Finset.univ.filter fun ω : Fin d → Bool => 4 * hammingDist (fun _ => false) ω < d) := by
@@ -3529,8 +3430,7 @@ namespace InfoTheory
 /--
 [_ceil_exp_le_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _ceil_exp_le_3
+theorem _ceil_exp_le_3
   {d : ℕ}
 -- given
   (hd : d ≤ 8) :
@@ -3550,8 +3450,7 @@ namespace InfoTheory
 /--
 [_ceil_exp_le_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma _ceil_exp_le_10
+theorem _ceil_exp_le_10
   {d : ℕ}
 -- given
   (hd : d ≤ 18) :
@@ -3574,8 +3473,7 @@ namespace InfoTheory
 /--
 [chernoff_hammingDist_false_eq_true_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_hammingDist_false_eq_true_count
+theorem chernoff_hammingDist_false_eq_true_count
   {d : ℕ}
   {ω : Fin d → Bool} :
 -- imply
@@ -3590,8 +3488,7 @@ namespace InfoTheory
 /--
 [chernoff_prod_ite_eq_pow_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_prod_ite_eq_pow_sub
+theorem chernoff_prod_ite_eq_pow_sub
   {d : ℕ}
   {ω : Fin d → Bool} :
 -- imply
@@ -3609,8 +3506,7 @@ namespace InfoTheory
 /--
 [chernoff_tilting_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_tilting_identity
+theorem chernoff_tilting_identity
   {d : ℕ} :
 -- imply
   ∑ ω : Fin d → Bool, 3 ^ (d - hammingDist (fun _ => false) ω) = 4 ^ d := by
@@ -3629,8 +3525,7 @@ namespace InfoTheory
 /--
 [chernoff_tilting_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_tilting_bound
+theorem chernoff_tilting_bound
   {d : ℕ} :
 -- imply
   (Finset.univ.filter fun ω : Fin d → Bool => 4 * hammingDist (fun _ => false) ω < d).card * 3 ^ (d - (d - 1) / 4) ≤ 4 ^ d := by
@@ -3648,7 +3543,7 @@ lemma chernoff_tilting_bound
     omega
   have step2 : ∑ ω ∈ ball, 3 ^ (d - hammingDist (fun _ => false) ω) ≤ 4 ^ d :=
     le_trans (Finset.sum_le_univ_sum_of_nonneg (fun _ => Nat.zero_le _))
-      (le_of_eq (chernoff_tilting_identity d))
+      (le_of_eq (chernoff_tilting_identity (d := d)))
   linarith
 
 end InfoTheory
@@ -3658,8 +3553,7 @@ namespace InfoTheory
 /--
 [chernoff_filter_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_filter_eq
+theorem chernoff_filter_eq
   {d : ℕ} :
 -- imply
   (Finset.univ.filter fun ω : Fin d → Bool => (hammingDist (fun _ => false) ω : ℝ) < (1/2 - 1/4) * ↑d) = (Finset.univ.filter fun ω : Fin d → Bool => 4 * hammingDist (fun _ => false) ω < d) := by
@@ -3681,8 +3575,7 @@ namespace InfoTheory
 /--
 [chernoff_exp_five_eighths_lt_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_exp_five_eighths_lt_two
+theorem chernoff_exp_five_eighths_lt_two :
 -- imply
   exp (5/8 : ℝ) < 2 := by
 -- proof
@@ -3697,8 +3590,7 @@ namespace InfoTheory
 /--
 [chernoff_exp_half_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_exp_half_lt
+theorem chernoff_exp_half_lt :
 -- imply
   exp (1/2 : ℝ) < 27/16 := by
 -- proof
@@ -3713,8 +3605,7 @@ namespace InfoTheory
 /--
 [chernoff_induction_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_induction_step
+theorem chernoff_induction_step
   {x : ℝ}
 -- given
   (hx : 0 < x) :
@@ -3730,8 +3621,7 @@ namespace InfoTheory
 /--
 [chernoff_base6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_base6
+theorem chernoff_base6 :
 -- imply
   (2:ℝ)^6 * (exp (6/8 : ℝ) + 1) < (3:ℝ)^(6 - (6-1)/4) := by
 -- proof
@@ -3746,8 +3636,7 @@ namespace InfoTheory
 /--
 [chernoff_base7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_base7
+theorem chernoff_base7 :
 -- imply
   (2:ℝ)^7 * (exp (7/8 : ℝ) + 1) < (3:ℝ)^(7 - (7-1)/4) := by
 -- proof
@@ -3762,8 +3651,7 @@ namespace InfoTheory
 /--
 [chernoff_base8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_base8
+theorem chernoff_base8 :
 -- imply
   (2:ℝ)^8 * (exp (8/8 : ℝ) + 1) < (3:ℝ)^(8 - (8-1)/4) := by
 -- proof
@@ -3778,8 +3666,7 @@ namespace InfoTheory
 /--
 [chernoff_base9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_base9
+theorem chernoff_base9 :
 -- imply
   (2:ℝ)^9 * (exp (9/8 : ℝ) + 1) < (3:ℝ)^(9 - (9-1)/4) := by
 -- proof
@@ -3791,17 +3678,16 @@ lemma chernoff_base9
   rw [abs_le] at h2; simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h2
   norm_num at h2
   nlinarith [exp_pos (1 : ℝ), exp_pos (1/8 : ℝ), h1.1, h1.2, h2.1, h2.2]
-set_option maxHeartbeats 800000 in
-
 end InfoTheory
 
 namespace InfoTheory
 
+set_option maxHeartbeats 800000 in
+
 /--
 [chernoff_real_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_real_ineq
+theorem chernoff_real_ineq
   {d : ℕ}
 -- given
   (hd : 6 ≤ d) :
@@ -3810,20 +3696,18 @@ lemma chernoff_real_ineq
 -- proof
   induction d using Nat.strongRecOn with
   | ind n ih =>
-  by_cases h10 : n < 10
-  · interval_cases n <;>
-    first | exact chernoff_base6 | exact chernoff_base7
-      | exact chernoff_base8 | exact chernoff_base9
-  · push_neg at h10
-    have ih_prev := ih (n - 4) (by omega) (by omega)
-    rw [show n - (n-1)/4 = ((n-4) - ((n-4)-1)/4) + 3 from by omega,
-      pow_add, show (3:ℝ)^3 = 27 from by norm_num]
-    rw [show exp (↑n / 8 : ℝ) = exp (↑(n-4) / 8 : ℝ) * exp (1/2 : ℝ) from by
-      rw [← exp_add]; congr 1; rw [Nat.cast_sub (by omega : 4 ≤ n)]; ring]
-    rw [show (2:ℝ)^n = 16 * (2:ℝ)^(n-4) from by
-      rw [show n = (n-4) + 4 from by omega, pow_add]; norm_num; ring]
-    nlinarith [ih_prev, chernoff_induction_step (exp (↑(n-4) / 8 : ℝ)) (by positivity),
-      (by positivity : (0:ℝ) < (2:ℝ)^(n-4))]
+    by_cases h10 : n < 10
+    · interval_cases n <;> first | exact chernoff_base6 | exact chernoff_base7 | exact chernoff_base8 | exact chernoff_base9
+    · push_neg at h10
+      have ih_prev := ih (n - 4) (by omega) (by omega)
+      rw [show n - (n-1)/4 = ((n-4) - ((n-4)-1)/4) + 3 from by omega,
+        pow_add, show (3:ℝ)^3 = 27 from by norm_num]
+      rw [show exp (↑n / 8 : ℝ) = exp (↑(n-4) / 8 : ℝ) * exp (1/2 : ℝ) from by
+        rw [← exp_add]; congr 1; rw [Nat.cast_sub (by omega : 4 ≤ n)]; ring]
+      rw [show (2:ℝ)^n = 16 * (2:ℝ)^(n-4) from by
+        rw [show n = (n-4) + 4 from by omega, pow_add]; norm_num; ring]
+      nlinarith [ih_prev, chernoff_induction_step (x := exp (↑(n-4) / 8 : ℝ)) (by positivity),
+        (by positivity : (0:ℝ) < (2:ℝ)^(n-4))]
 
 end InfoTheory
 
@@ -3832,8 +3716,7 @@ namespace InfoTheory
 /--
 [chernoff_exp34_gt_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_exp34_gt_two
+theorem chernoff_exp34_gt_two :
 -- imply
   (2 : ℝ) < exp (3/4 : ℝ) := by
 -- proof
@@ -3848,8 +3731,7 @@ namespace InfoTheory
 /--
 [chernoff_max_bound_large](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma chernoff_max_bound_large
+theorem chernoff_max_bound_large
   {d : ℕ}
 -- given
   (hd : 6 ≤ d) :
@@ -3862,17 +3744,16 @@ lemma chernoff_max_bound_large
   · linarith [chernoff_exp34_gt_two,
     exp_le_exp_of_le (show (3/4 : ℝ) ≤ ↑d / 8 from by
       linarith [show (6:ℝ) ≤ ↑d from Nat.cast_le.mpr hd])]
-set_option maxHeartbeats 800000 in
-
 end InfoTheory
 
 namespace InfoTheory
 
+set_option maxHeartbeats 800000 in
+
 /--
 [hamming_ball_volume_chernoff_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hamming_ball_volume_chernoff_bound
+theorem hamming_ball_volume_chernoff_bound
   {d : ℕ}
 -- given
   (hd : 2 ≤ d) :
@@ -3898,9 +3779,9 @@ lemma hamming_ball_volume_chernoff_bound
     set c := (Finset.univ.filter fun ω : Fin d → Bool =>
       4 * hammingDist (fun _ => false) ω < d).card
     set M := max (⌈exp (↑d / 8)⌉₊) 3
-    have h_tilt := chernoff_tilting_bound d
-    have h_real := chernoff_real_ineq d hd6
-    have h_max := chernoff_max_bound_large d hd6
+    have h_tilt := chernoff_tilting_bound (d := d)
+    have h_real := chernoff_real_ineq hd6
+    have h_max := chernoff_max_bound_large hd6
     suffices h : (↑(c * M) : ℝ) < ↑(2 ^ d) by exact_mod_cast h
     push_cast
     have hc_nn : (0 : ℝ) ≤ ↑c := Nat.cast_nonneg c
@@ -3928,8 +3809,7 @@ namespace InfoTheory
 /--
 [hamming_ball_volume_times_M_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hamming_ball_volume_times_M_lt
+theorem hamming_ball_volume_times_M_lt
   {d : ℕ}
   {ω₀ : Fin d → Bool}
 -- given
@@ -3937,19 +3817,18 @@ lemma hamming_ball_volume_times_M_lt
 -- imply
   (Finset.univ.filter fun ω : Fin d → Bool => (hammingDist ω₀ ω : ℝ) < (1/2 - 1/4) * ↑d).card * max (⌈Real.exp (↑d / 8)⌉₊) 3 < 2 ^ d := by
 -- proof
-  rw [hamming_ball_card_eq_zero_center ω₀]
-  exact hamming_ball_volume_chernoff_bound d hd
-set_option maxHeartbeats 800000 in
-
+  rw [hamming_ball_card_eq_zero_center (ω₀ := ω₀)]
+  exact hamming_ball_volume_chernoff_bound hd
 end InfoTheory
 
 namespace InfoTheory
 
+set_option maxHeartbeats 800000 in
+
 /--
 [hamming_greedy_excluded_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma hamming_greedy_excluded_bound
+theorem hamming_greedy_excluded_bound
   {d : ℕ}
   {S : Finset (Fin d → Bool)}
 -- given
@@ -3965,7 +3844,7 @@ lemma hamming_greedy_excluded_bound
     Finset.univ.filter fun ω : Fin d → Bool =>
       (hammingDist ω₀ ω : ℝ) < (1/2 - 1/4) * ↑d
   have hball_bound : ∀ ω₀ : Fin d → Bool, (f ω₀).card * M < 2 ^ d :=
-    fun ω₀ => hamming_ball_volume_times_M_lt d hd ω₀
+    fun ω₀ => hamming_ball_volume_times_M_lt (ω₀ := ω₀) hd
   have hd_pos : 0 < 2 ^ d := Nat.pos_of_ne_zero (by positivity)
   have hball_le : ∀ ω₀ : Fin d → Bool, (f ω₀).card ≤ (2 ^ d - 1) / M := by
     intro ω₀
@@ -3989,8 +3868,7 @@ namespace InfoTheory
 /--
 [greedy_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma greedy_step
+theorem greedy_step
   {d : ℕ}
   {S : Finset (Fin d → Bool)}
 -- given
@@ -3999,7 +3877,7 @@ lemma greedy_step
 -- imply
   ∃ v : Fin d → Bool, ∀ ω₀ ∈ S, (hammingDist ω₀ v : ℝ) ≥ (1/2 - 1/4) * ↑d := by
 -- proof
-  have hexcl := hamming_greedy_excluded_bound d hd S hS
+  have hexcl := hamming_greedy_excluded_bound (S := S) hd hS
   have hexcl_lt : (S.biUnion (fun ω₀ =>
     Finset.univ.filter fun ω : Fin d → Bool =>
       (hammingDist ω₀ ω : ℝ) < (1/2 - 1/4) * ↑d)).card < Fintype.card (Fin d → Bool) := by
@@ -4016,17 +3894,16 @@ lemma greedy_step
   rw [ge_iff_le, ← not_lt]
   intro hlt
   exact hv (Finset.mem_biUnion.mpr ⟨ω₀, hω₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt⟩⟩)
-set_option maxHeartbeats 400000 in
-
 end InfoTheory
 
 namespace InfoTheory
 
+set_option maxHeartbeats 400000 in
+
 /--
 [exists_separated_vectors_greedy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma exists_separated_vectors_greedy
+theorem exists_separated_vectors_greedy
   {d : ℕ}
   {n : ℕ}
 -- given
@@ -4045,7 +3922,7 @@ lemma exists_separated_vectors_greedy
     have hS_card_le : S.card ≤ (Finset.univ : Finset (Fin n)).card := Finset.card_image_le
     rw [Finset.card_fin] at hS_card_le
     have hS_bound : S.card + 1 ≤ max (⌈Real.exp (↑d / 8)⌉₊ + 1) 4 := by omega
-    obtain ⟨v, hv_far⟩ := greedy_step d hd S hS_bound
+    obtain ⟨v, hv_far⟩ := greedy_step (S := S) hd hS_bound
     refine ⟨fun i => if h : i.val < n then f ⟨i.val, h⟩ else v, ?_⟩
     intro i j hij
     simp only
@@ -4068,16 +3945,16 @@ namespace InfoTheory
 /--
 [greedy_separated_vectors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma greedy_separated_vectors
+theorem greedy_separated_vectors
   {d : ℕ}
 -- given
   (hd : 2 ≤ d) :
 -- imply
-  let M := max (⌈Real.exp (↑d / 8)⌉₊ + 1) 4 ∃ (ω : Fin M → (Fin d → Bool)), ∀ j k : Fin M, j ≠ k → (hammingDist (ω j) (ω k) : ℝ) ≥ (1/2 - 1/4) * ↑d := by
+  let M := max (⌈Real.exp (↑d / 8)⌉₊ + 1) 4
+  ∃ (ω : Fin M → (Fin d → Bool)), ∀ j k : Fin M, j ≠ k → (hammingDist (ω j) (ω k) : ℝ) ≥ (1/2 - 1/4) * ↑d := by
 -- proof
   intro M
-  exact exists_separated_vectors_greedy d hd M le_rfl
+  exact exists_separated_vectors_greedy (n := M) hd le_rfl
 
 end InfoTheory
 
@@ -4086,8 +3963,7 @@ namespace InfoTheory
 /--
 [vg_strong_construction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma vg_strong_construction
+theorem vg_strong_construction
   {d : ℕ}
 -- given
   (hd : 2 ≤ d) :
@@ -4095,7 +3971,7 @@ lemma vg_strong_construction
   ∃ (M : ℕ) (_ : 0 < M) (ω : Fin M → (Fin d → Bool)), (M : ℝ) ≥ Real.exp (↑d / 8) + 1 ∧ 4 ≤ M ∧ ∀ j k : Fin M, j ≠ k → (hammingDist (ω j) (ω k) : ℝ) ≥ (1/2 - 1/4) * ↑d := by
 -- proof
   set M := max (⌈Real.exp (↑d / 8)⌉₊ + 1) 4 with hM_def
-  obtain ⟨ω, hω⟩ := greedy_separated_vectors d hd
+  obtain ⟨ω, hω⟩ := greedy_separated_vectors hd
   refine ⟨M, ?_, ω, ?_, ?_, hω⟩
   ·
     exact Nat.lt_of_lt_of_le (by norm_num : 0 < 4) (le_max_right _ _)
@@ -4115,15 +3991,14 @@ namespace InfoTheory
 /--
 [varshamov_gilbert_for_cor513](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-lemma varshamov_gilbert_for_cor513
+theorem varshamov_gilbert_for_cor513
   {d : ℕ}
 -- given
   (hd : 2 ≤ d) :
 -- imply
   ∃ (M : ℕ) (_ : 0 < M) (ω : Fin M → (Fin d → Bool)), (M : ℝ) ≥ Real.exp ((1/4 : ℝ) ^ 2 * ↑d / 2) ∧ 4 ≤ M ∧ Real.log ((M : ℝ) - 1) ≥ ↑d / 8 ∧ ∀ j k : Fin M, j ≠ k → (hammingDist (ω j) (ω k) : ℝ) ≥ (1/2 - 1/4) * ↑d := by
 -- proof
-  obtain ⟨M, hM_pos, ω, hM_large, hM4, hω_sep⟩ := vg_strong_construction d hd
+  obtain ⟨M, hM_pos, ω, hM_large, hM4, hω_sep⟩ := vg_strong_construction hd
   refine ⟨M, hM_pos, ω, ?_, hM4, ?_, hω_sep⟩
   ·
     calc (M : ℝ) ≥ Real.exp (↑d / 8) + 1 := hM_large
@@ -4146,8 +4021,7 @@ end InfoTheory
 /--
 [exists_isMinIdx](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean)
 -/
-@[path]
-private lemma exists_isMinIdx_eq
+private theorem exists_isMinIdx_eq
   {M : ℕ}
   {f : Fin M → ℝ}
 -- given
@@ -4159,4 +4033,4 @@ private lemma exists_isMinIdx_eq
 
 
 -- created on 2026-10-23
-end
+-- updated on 2026-12-23

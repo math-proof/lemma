@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingIntegrated.Part5
 open MeasureTheory Real Set Filter Topology StatMech StatMech.Sharpness
@@ -207,12 +208,13 @@ private lemma sctMeanfieldGDeriv_le_integratedError_eq
 -- given
   (beta h : ℝ)
   (hn : 1 ≤ n)
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (habove : tildeBetaCIsing d < beta)
   (hh : 0 < h) :
 -- imply
   sctMeanfieldGDeriv d n h beta ≤ sctMeanfieldIntegratedError d n h beta := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sctMeanfieldGDeriv_le_integratedError beta h hn hbdd habove hh
 
 /--
@@ -227,11 +229,12 @@ private lemma sctMeanfieldG_sub_le_integral_error_eq
   (hab : a ≤ b)
   (ha : 0 < a)
   (hh : 0 < h)
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hcrit : tildeBetaCIsing d < a) :
 -- imply
   sctMeanfieldG d n h b - sctMeanfieldG d n h a ≤ ∫ gamma in a..b, sctMeanfieldIntegratedError d n h gamma := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sctMeanfieldG_sub_le_integral_error hn hab ha hh hbdd hcrit
 
 /--
@@ -325,11 +328,12 @@ private lemma sctInfiniteMeanfieldG_antitone_above_eq
   (hab : a ≤ b)
   (ha : 0 < a)
   (hh : 0 < h)
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hcrit : tildeBetaCIsing d < a) :
 -- imply
   sctInfiniteMeanfieldG d h b ≤ sctInfiniteMeanfieldG d h a := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sctInfiniteMeanfieldG_antitone_above d hab ha hh hbdd hcrit
 
 /--
@@ -340,13 +344,14 @@ private lemma sctInfiniteFieldMag_meanfield_lower_bound_integrated_eq
   {d : ℕ}
   {beta h : ℝ}
 -- given
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hcrit : 0 < tildeBetaCIsing d)
   (hbeta : tildeBetaCIsing d ≤ beta)
   (hh : 0 < h) :
 -- imply
   √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctInfiniteFieldMag d beta h := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sctInfiniteFieldMag_meanfield_lower_bound_integrated d hbdd hcrit hbeta hh
 
 /--
@@ -357,13 +362,15 @@ private lemma sctZeroPlus_meanfield_lower_bound_integrated_eq
   {d : ℕ}
   {beta : ℝ}
 -- given
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hcrit : 0 < tildeBetaCIsing d)
   (hbeta : tildeBetaCIsing d ≤ beta) :
 -- imply
   √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctZeroPlusMag d beta := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sctZeroPlus_meanfield_lower_bound_integrated d hbdd hcrit hbeta
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

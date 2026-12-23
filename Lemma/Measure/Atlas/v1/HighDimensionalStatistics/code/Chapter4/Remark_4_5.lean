@@ -1,5 +1,5 @@
 import Mathlib
-import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
 import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Remark_4_5
 open Chapter4
 open Matrix Finset
@@ -10,7 +10,6 @@ namespace Chapter4
 /--
 [frobeniusNormSq_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Remark_4_5.lean)
 -/
-@[path]
 lemma frobeniusNormSq_nonneg
   {m p : ℕ}
   {A : Matrix (Fin m) (Fin p) ℝ} :
@@ -27,7 +26,6 @@ namespace Chapter4
 /--
 [frobeniusNormSq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Remark_4_5.lean)
 -/
-@[path]
 lemma frobeniusNormSq_zero
   {m p : ℕ} :
 -- imply
@@ -43,7 +41,6 @@ namespace Chapter4
 /--
 [rectOpNorm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Remark_4_5.lean)
 -/
-@[path]
 lemma rectOpNorm_zero
   {m p : ℕ} :
 -- imply
@@ -58,7 +55,6 @@ namespace Chapter4
 /--
 [nuclearNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Remark_4_5.lean)
 -/
-@[path]
 lemma nuclearNorm_nonneg
   {d T : ℕ}
   {Θ : Matrix (Fin d) (Fin T) ℝ} :
@@ -66,16 +62,18 @@ lemma nuclearNorm_nonneg
   0 ≤ nuclearNorm Θ := by
 -- proof
   unfold nuclearNorm
-  by_cases h : BddAbove { t : ℝ | ∃ B : Matrix (Fin d) (Fin T) ℝ, rectOpNorm B ≤ 1 ∧
-    t = ∑ i, ∑ j, B i j * Θ i j }
-  · apply le_csSup_of_le h
-    · show ∃ B : Matrix (Fin d) (Fin T) ℝ, rectOpNorm B ≤ 1 ∧
-      (0 : ℝ) = ∑ i, ∑ j, B i j * Θ i j
-      exact ⟨0, by rw [rectOpNorm_zero]; exact zero_le_one, by simp⟩
-    · exact le_refl 0
-  · simp [csSup_of_not_bddAbove h, Real.sSup_empty]
+  let f := fun B : Matrix (Fin d) (Fin T) ℝ => ∑ i, ∑ j, B i j * Θ i j
+  have hImage : {t | ∃ B, rectOpNorm B ≤ 1 ∧ t = f B} = f '' {B | rectOpNorm B ≤ 1} := by
+    ext t
+    simp [eq_comm]
+  rw [hImage]
+  if h : sup[B | rectOpNorm B ≤ 1] f B < ∞ then
+    exact le_csSup h ⟨0, by simp [rectOpNorm_zero], by simp [f]⟩
+  else
+    simp [csSup_of_not_bddAbove h, Real.sSup_empty]
 
 end Chapter4
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

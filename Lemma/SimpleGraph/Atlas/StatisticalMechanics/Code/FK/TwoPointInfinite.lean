@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FK.TwoPointInfinite.Part5
 open MeasureTheory Filter Topology SimpleGraph StatMech StatMech.FK
@@ -13,7 +14,7 @@ private lemma bddAbove_range_apply_eq
   {μ : ℕ → ProbabilityMeasure (ConfigSpace E)}
   {A : Set (ConfigSpace E)} :
 -- imply
-  BddAbove (Set.range (fun n => (μ n) A)) := by
+  sup[n] μ n A < ∞ := by
 -- proof
   apply StatMech.FK.bddAbove_range_apply μ A
 
@@ -396,3 +397,4 @@ private lemma wiredIvTwoPoint_isLimit_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

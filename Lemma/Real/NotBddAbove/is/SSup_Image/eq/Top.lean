@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Section_9_10
@@ -11,9 +12,10 @@ open Chapter9
 private lemma main
   {X:Set ℝ} :
 -- imply
-  ¬ BddAbove X ↔ sSup ((fun x:ℝ ↦ (x:EReal)) '' X) = ⊤ :=
+  ¬ (sup[z | z ∈ X] z < ∞) ↔ sSup ((fun x:ℝ ↦ (x:EReal)) '' X) = ⊤ := by
 -- proof
-  Chapter9.BddAbove.unbounded_iff' X
+  simp only [Set.image_id'] at *
+  exact Chapter9.BddAbove.unbounded_iff' X
 
 
 -- created on 2026-10-20

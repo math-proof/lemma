@@ -52,11 +52,15 @@ const sorted = values => [...values].sort((a, b) => Buffer.compare(Buffer.from(a
 const placeholders = values => values.map(() => '?').join(', ');
 const render = (prefix, imports, rest) => prefix + imports.map(([, line]) => line).join('') + rest;
 
-function parseImports(content) {
+export function parseImports(content) {
   const lines = content.match(/[^\n\v\f\x1c-\x1e\x85\u2028\u2029]*(?:[\n\v\f\x1c-\x1e\x85\u2028\u2029]|$)/gu)
     .filter(Boolean);
   let i = 0;
-  while (i < lines.length && ['', 'module'].includes(lines[i].trim())) i++;
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (line && line !== 'module' && !line.startsWith('--')) break;
+    i++;
+  }
   const prefix = lines.slice(0, i).join('');
   const imports = [];
   while (i < lines.length) {

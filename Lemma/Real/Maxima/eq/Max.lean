@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Syntax.Order.ExprWithLimits
 import Initialize.Tactic.Attr.Basic
 
@@ -15,9 +16,9 @@ private lemma main
   simp only [Maxima]
   have hS : (Finset.range n : Set ℕ).Nonempty := ⟨0, by simpa using h⟩
   have hfin : (Finset.range n : Set ℕ).Finite := Set.toFinite _
-  have hA : BddAbove (f '' (Finset.range n : Set ℕ)) := hfin.image f |>.bddAbove
-  have hB : BddAbove (g '' (Finset.range n : Set ℕ)) := hfin.image g |>.bddAbove
-  have hC : BddAbove ((fun i => max (f i) (g i)) '' (Finset.range n : Set ℕ)) :=
+  have hA : (sup[z | z ∈ (Finset.range n : Set ℕ)] f z < ∞) := hfin.image f |>.bddAbove
+  have hB : (sup[z | z ∈ (Finset.range n : Set ℕ)] g z < ∞) := hfin.image g |>.bddAbove
+  have hC : (sup[z | z ∈ (Finset.range n : Set ℕ)] max (f z) (g z) < ∞) :=
     hfin.image _ |>.bddAbove
   apply le_antisymm
   ·

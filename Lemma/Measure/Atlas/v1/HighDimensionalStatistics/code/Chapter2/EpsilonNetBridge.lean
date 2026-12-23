@@ -1,5 +1,4 @@
 import Mathlib
-import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter2.EpsilonNetBridge
 open Metric Finset
 open scoped Matrix
@@ -8,7 +7,6 @@ open scoped Matrix
 /--
 [dotProduct_eq_euclideanNorm_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/EpsilonNetBridge.lean)
 -/
-@[path]
 lemma dotProduct_eq_euclideanNorm_sq
   {d : ℕ}
   {v : Fin d → ℝ} :
@@ -25,7 +23,6 @@ lemma dotProduct_eq_euclideanNorm_sq
 /--
 [epsilon_net_dotProduct_of_euclidean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/EpsilonNetBridge.lean)
 -/
-@[path]
 lemma epsilon_net_dotProduct_of_euclidean
   {d : ℕ}
 -- given
@@ -34,13 +31,12 @@ lemma epsilon_net_dotProduct_of_euclidean
   ∃ (N : Finset (Fin d → ℝ)), N.card ≤ 6 ^ d ∧ (∀ z ∈ N, dotProduct z z ≤ 1) ∧ (∀ v, dotProduct v v ≤ 1 → ∃ z ∈ N, dotProduct (v - z) (v - z) ≤ 1/4) := by
 -- proof
   obtain ⟨N₀, ⟨hN₀_sub, hN₀_cov⟩, hN₀_card⟩ :=
-    lemma_1_18_covering_number_euclidean_ball hd (1/2) (by norm_num) (by norm_num)
+    lemma_1_18_covering_number_euclidean_ball (ε := 1/2) hd (by norm_num) (by norm_num)
   let e := WithLp.equiv 2 (Fin d → ℝ)
   let N : Finset (Fin d → ℝ) := N₀.image e
   refine ⟨N, ?_, ?_, ?_⟩
-  · have hcard_eq : N.card = N₀.card := by
-    exact Finset.card_image_of_injective N₀ e.injective
-    rw [hcard_eq]
+  ·
+    rw [show N.card = N₀.card from Finset.card_image_of_injective N₀ e.injective]
     calc N₀.card ≤ Nat.ceil ((3 / (1/2 : ℝ)) ^ d) := hN₀_card
       _ = Nat.ceil ((6 : ℝ) ^ d) := by norm_num
       _ = 6 ^ d := by
@@ -73,3 +69,4 @@ lemma epsilon_net_dotProduct_of_euclidean
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

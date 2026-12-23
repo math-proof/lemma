@@ -1,16 +1,16 @@
 import Lemma.Random.SatisfiesLDP_EmpiricalMeanLawPi_CramerRateFromSanov.of.All_BddAbove.HasFiniteMGF
+import Syntax.Order.Sup
 open MeasureTheory ProbabilityMeasure Random Set
 open scoped ENNReal Topology InnerProductSpace
 
 
 /--
-Cramér's theorem for product empirical means under vector MGF + global FY
-`BddAbove` (`ForallBddAbove` — the intentional public gate beyond bare
-`HasFiniteMGF`; compact / lattice / degenerate laws can have MGF with
-`Λ* = ∞` off `conv(supp)`).
-
-Wiring: Sanov-contracted mean LDP (`cramerRateFromSanov`) → rate ID to
-`cramerRateFunction` (`TiltCover`, CRF lsc).
+Cramér's theorem for empirical means of independent, identically distributed vectors.
+The proof identifies the rate obtained from Sanov's theorem with the convex
+conjugate of the log moment-generating function. Finiteness of this conjugate
+at every point is an additional hypothesis. For example, a point mass has a
+finite moment-generating function everywhere, but its rate is infinite away
+from its support.
 -/
 @[path]
 private lemma main
@@ -19,8 +19,7 @@ private lemma main
 -- given
   (hMGF : HasFiniteMGF μ₀)
   (hbdd : ∀ y : EuclideanSpace ℝ (Fin d),
-    BddAbove (Set.range fun t : EuclideanSpace ℝ (Fin d) =>
-      ⟪t, y⟫_ℝ - logMGFVec (fun x : EuclideanSpace ℝ (Fin d) => x) μ₀ t)) :
+    sup[t : EuclideanSpace ℝ (Fin d)] ⟪t, y⟫_ℝ - logMGFVec (fun x : EuclideanSpace ℝ (Fin d) => x) μ₀ t < ∞) :
 -- imply
   SatisfiesLDP (fun n => empiricalMeanLawPi μ₀ n)
     (cramerRateFunction (fun x : EuclideanSpace ℝ (Fin d) => x) μ₀) := by
@@ -34,4 +33,4 @@ private lemma main
 
 
 -- created on 2026-11-03
--- updated on 2026-12-12
+-- updated on 2026-12-23

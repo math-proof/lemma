@@ -961,6 +961,15 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         markBinderRed(index);
     }
 
+    isBinomialChoose() {
+        const [func] = this.args;
+        if (!(func instanceof L.LeanProperty) || func.fieldName !== 'choose') return false;
+        // Nat.choose n k and n.choose k are binomials. Classical.choose h is a function call.
+        if (L.LeanProperty.isNamespace(func.lhs))
+            return func.lhs.text === 'Nat' && this.args.length === 3;
+        return this.args.length === 2;
+    }
+
     latexArgs(syntax = null) {
         this.markProbBinderColors();
         this.markExpectBinderColors();
@@ -1118,12 +1127,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             return [stripped[1].toLatex(syntax)];
         } else if (this.is_Sum() || this.is_Prod()) {
             return this.args[0].lhs.arg.latexArgs();
-        } else if (
-            func instanceof L.LeanProperty &&
-            func.rhs instanceof L.LeanToken &&
-            func.rhs.text === 'choose' &&
-            (args.length === 2 || args.length === 3)
-        ) {
+        } else if (this.isBinomialChoose()) {
             const n = args.length === 2 ? func.lhs : args[1];
             const k = args.length === 2 ? args[1] : args[2];
             // `(i : ℕ).choose j` / `Nat.choose (i : ℕ) j` — drop Fin→ℕ (or any simple
@@ -1321,7 +1325,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             if (func.rhs.text === 'fmod' && args.length === 2) return '{%s}{%s}';
             if (func.rhs.text === 'gcd' && args.length === 2 && !L.LeanProperty.isNamespace(func.lhs))
                 return '\\gcd {%s}\\ {%s}';
-            if (func.rhs.text === 'choose' && (args.length === 2 || args.length === 3))
+            if (this.isBinomialChoose())
                 return '\\binom{%s}{%s}';
             // `Finset.card {…}` / `Matrix.det M` — bars around the arg, not the namespace.
             if ((func.rhs.text === 'card' || func.rhs.text === 'det') && args.length === 2)

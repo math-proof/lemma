@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part3
 open Filter Topology Asymptotics Set MeasureTheory NumberField NNReal Complex NumberField.InfinitePlace NumberField.Units Section19
@@ -1489,14 +1490,14 @@ lemma riemannZeta_meromorphicAt_one :
   have hf_diff : ∀ z : ℂ, z ≠ 1 → DifferentiableAt ℂ f z :=
     fun z hz ↦ (differentiableAt_id.sub (differentiableAt_const _)).mul
       (differentiableAt_riemannZeta hz)
-  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), BddAbove (norm ∘ f '' (s \ {1})) := by
+  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), sup[z | z ∈ s \ {1}] ‖f z‖ < ∞ := by
     rw [Metric.tendsto_nhdsWithin_nhds] at hf_tendsto
     obtain ⟨δ, hδ_pos, hδ⟩ := hf_tendsto 1 one_pos
     refine ⟨Metric.ball 1 δ, Metric.ball_mem_nhds 1 hδ_pos, ?_⟩
     rw [bddAbove_def]
     refine ⟨‖(1 : ℂ)‖ + 1, ?_⟩
     intro x hx
-    simp only [mem_image, mem_diff, mem_singleton_iff, Function.comp_apply] at hx
+    simp only [mem_image, mem_ofPred_eq, Set.mem_sdiff, mem_singleton_iff] at hx
     obtain ⟨z, ⟨hz_ball, hz_ne⟩, rfl⟩ := hx
     have hne : z ∈ ({1} : Set ℂ)ᶜ := mem_compl_singleton_iff.mpr hz_ne
     have hdist := hδ hne (Metric.mem_ball.mp hz_ball)
@@ -1587,14 +1588,14 @@ lemma riemannZeta_order_witness :
   have hf_diff : ∀ z : ℂ, z ≠ 1 → DifferentiableAt ℂ f z :=
     fun z hz ↦ (differentiableAt_id.sub (differentiableAt_const _)).mul
       (differentiableAt_riemannZeta hz)
-  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), BddAbove (norm ∘ f '' (s \ {1})) := by
+  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), sup[z | z ∈ s \ {1}] ‖f z‖ < ∞ := by
     rw [Metric.tendsto_nhdsWithin_nhds] at hf_tendsto
     obtain ⟨δ, hδ_pos, hδ⟩ := hf_tendsto 1 one_pos
     refine ⟨Metric.ball 1 δ, Metric.ball_mem_nhds 1 hδ_pos, ?_⟩
     rw [bddAbove_def]
     refine ⟨‖(1 : ℂ)‖ + 1, ?_⟩
     intro x hx
-    simp only [mem_image, mem_diff, mem_singleton_iff, Function.comp_apply] at hx
+    simp only [mem_image, mem_ofPred_eq, Set.mem_sdiff, mem_singleton_iff] at hx
     obtain ⟨z, ⟨hz_ball, hz_ne⟩, rfl⟩ := hx
     have hne : z ∈ ({1} : Set ℂ)ᶜ := mem_compl_singleton_iff.mpr hz_ne
     have hdist := hδ hne (Metric.mem_ball.mp hz_ball)

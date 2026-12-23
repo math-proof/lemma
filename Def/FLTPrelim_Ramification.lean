@@ -1,9 +1,9 @@
 module
 
 public import Mathlib.RingTheory.Valuation.RamificationGroup
-public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
+public import Instance.SMul.Simeq.TorsionByIntPointFracslash
+public import Instance.DecidableEq.AlgebraicClosureRat
 
 @[expose] public section
 

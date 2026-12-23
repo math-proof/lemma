@@ -91,7 +91,7 @@ function splitTopConjunction(node, flattenRight = false) {
   return [...(leftParts || [left]), ...(rightParts || [right])];
 }
 
-function hasMainAttr(lemma) {
+function hasPathAttr(lemma) {
   return (lemma.args || []).some((a) => {
     if (cls(a) !== "LeanDecorator") return false;
     const walk = (n) => {
@@ -119,8 +119,8 @@ function extractLemma(ast, lemmaName) {
 
 /**
  * The declaration the conclusion fingerprint is taken from, and its zero-based
- * position among the file's `lemma` / `theorem` declarations: the declaration
- * carrying the `main` attribute wins, otherwise the first one. That position is
+ * position among the file's `lemma` / `theorem` declarations: the first
+ * declaration carrying `@[path]` wins, otherwise the first one. That position is
  * `inverted.lemma_id` — `main` is not necessarily declaration 0.
  */
 function selectLemma(ast, lemmaName, lemmaId) {
@@ -132,7 +132,7 @@ function selectLemma(ast, lemmaName, lemmaId) {
     const named = lemmas.find((l) => getLemmaName(l) === lemmaName);
     if (named) return { lemma: named, index: lemmas.indexOf(named) };
   }
-  const lemma = lemmas.find(hasMainAttr) || lemmas[0];
+  const lemma = lemmas.find(hasPathAttr) || lemmas[0];
   return { lemma, index: lemma ? lemmas.indexOf(lemma) : -1 };
 }
 
@@ -166,28 +166,39 @@ function extractSignature(lemma) {
     });
     if (bare) implyStmts = bare;
   }
-  const nls = (indented?.args || []).find((a) => cls(a) === "LeanArgsNewLineSeparated");
-  return { colon, indented, nls, implyStmts };
+  return { colon, indented, implyStmts };
 }
 
-function extractGivens(nls) {
-  const args = nls?.args || [];
+function extractGivens(sig) {
+  // Inline binders can end with an indented continuation attached to the
+  // last binder. Descend through layout only, never into a binder's type.
+  const args = [];
+  function collect(node) {
+    switch (cls(node)) {
+      case "LeanArgsSpaceSeparated":
+      case "LeanArgsIndented":
+      case "LeanArgsNewLineSeparated":
+        for (const child of node.args) collect(child);
+        break;
+      case "LeanParenthesis":
+      case "LeanLineComment":
+        args.push(node);
+    }
+  }
+  collect(sig.colon.args[0]);
   const isGivenMarker = (a) => cls(a) === "LeanLineComment" && /given/i.test(a.text || "");
   let pastGiven = !args.some(isGivenMarker);
   const hyps = [];
-  for (const a of args) {
-    if (isGivenMarker(a)) { pastGiven = true; continue; }
-    if (!pastGiven) continue;
-    const items = cls(a) === "LeanArgsSpaceSeparated" && (a.args || []).every((x) => cls(x) === "LeanParenthesis") ? a.args : [a];
-    for (const p of items) {
-      if (cls(p) !== "LeanParenthesis") continue;
-      const colon = p.args?.[0];
-      if (cls(colon) !== "LeanColon") continue;
-      const binder = colon.args?.[0];
-      const typeNode = colon.args?.[1];
-      const names = cls(binder) === "LeanArgsSpaceSeparated" ? (binder.args || []).map((x) => x.text).filter(Boolean) : [binder?.text || ""];
-      hyps.push({ name: binder?.text || names[0] || "", names, typeNode, prop: isPropHyp(typeNode) });
-    }
+  for (const p of args) {
+    if (isGivenMarker(p)) { pastGiven = true; continue; }
+    if (!pastGiven || cls(p) !== "LeanParenthesis") continue;
+    const colon = p.args?.[0];
+    if (cls(colon) !== "LeanColon") continue;
+    const [binder, typeNode] = colon.args;
+    const prop = isPropHyp(typeNode);
+    if (!prop && !expressionRelation(typeNode)) continue;
+    const names = cls(binder) === "LeanArgsSpaceSeparated" ? (binder.args || []).map((x) => x.text).filter(Boolean) : [binder?.text || ""];
+    hyps.push({ name: binder?.text || names[0] || "", names, typeNode, prop });
   }
   return hyps;
 }
@@ -274,7 +285,7 @@ function readPathSignature(filePath, lemmaName, options) {
   if (!lemma) throw new Error("No LeanLemma found");
   const sig = extractSignature(lemma);
   if (!sig) throw new Error("Could not find lemma signature");
-  for (const r of new Set([sig.indented, sig.nls, sig.implyStmts])) reassociateDotProduct(r);
+  for (const r of [sig.colon.args[0], sig.implyStmts]) reassociateDotProduct(r);
   const sections = existingSections();
   const curTop = path.relative(LEMMA_ROOT, abs).replace(/\\/g, "/").split("/")[0];
   const dataSections = sections.filter((s) => {
@@ -282,8 +293,7 @@ function readPathSignature(filePath, lemmaName, options) {
     if (refusedSectionFolder(s)) return sectionKindMap().get(s) === "type class" && s === curTop;
     return true;
   });
-  const givens = extractGivens(sig.nls ?? sig.colon.args[0])
-    .filter((h) => h.prop || expressionRelation(h.typeNode));
+  const givens = extractGivens(sig);
   const givenTypeNodes = givens.map((h) => h.typeNode);
   const currentCustom = nonDataFolder(curTop) ? customSection(sections, sig.implyStmts, givenTypeNodes, importSections(source, sections), sig.indented) : null;
   const keepCurrentCustom = !!currentCustom && nonDataFolder(currentCustom) && curTop === currentCustom;
@@ -942,6 +952,38 @@ export function suggestedPathCollision(filePath, suggested, options = {}) {
 }
 
 /**
+ * Report `@[path]` sublemmas whose own suggested path differs from the file's
+ * suggested `path`. Returns an object mapping each offending sublemma name to
+ * its divergent canonical path; `main` and declarations without `@[path]` are
+ * excluded. A sublemma whose suggestion throws gets `null` instead of aborting.
+ */
+export function pathInconsistencies(filePath, lemmaName, options = {}) {
+  const abs = options.file ? path.resolve(options.file) : path.resolve(filePath);
+  const source = options.source != null
+    ? String(options.source).replace(/\r\n/g, "\n")
+    : fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
+  const ast = options.ast ?? compileLemmaSource(source);
+  const base = options.basePath != null
+    ? { path: options.basePath }
+    : suggestExpressionPath(filePath, lemmaName, { ...options, source, ast });
+  const inconsistencies = {};
+  for (const lemma of extractLemmas(ast)) {
+    if (!hasPathAttr(lemma)) continue;
+    const name = getLemmaName(lemma);
+    if (!name || name === "main") continue;
+    let lemmaPath;
+    try {
+      lemmaPath = suggestExpressionPath(filePath, name, { ...options, source, ast }).path;
+    } catch {
+      inconsistencies[name] = null;
+      continue;
+    }
+    if (lemmaPath !== base.path) inconsistencies[name] = lemmaPath;
+  }
+  return inconsistencies;
+}
+
+/**
  * Parse a lemma file offline and return its conclusion as a `toJSON()` tree.
  *
  * Much cheaper than `suggestExpressionPath`: it skips the section bookkeeping
@@ -1088,8 +1130,7 @@ function documentsForLemma(lemma, lemmaId, withProof = true) {
   if (!conclusion) throw new Error("Could not find the lemma conclusion");
 
   const documents = [];
-  const givens = extractGivens(sig.nls ?? sig.colon.args[0])
-    .filter((h) => h.prop || expressionRelation(h.typeNode));
+  const givens = extractGivens(sig);
   givens.forEach(({ typeNode }, latexId) => {
     documents.push({ json: typeNode.toJSON(searchContext()), lemmaId, section: "given", latexId });
   });
@@ -1166,8 +1207,7 @@ export function sectionFormulaNodes(filePath, section, latexId, lemmaId) {
     }
   };
   if (section === "given") {
-    const givens = extractGivens(sig.nls ?? sig.colon.args[0])
-      .filter((h) => h.prop || expressionRelation(h.typeNode));
+    const givens = extractGivens(sig);
     return nodeItem(givens[latexId]?.typeNode);
   }
   const conclusion = conclusionNode(sig.colon);
@@ -1380,9 +1420,12 @@ async function cli() {
       return;
     }
     if (options.has("--from")) throw new Error("--from requires --table");
-    const { section, imply, givens, path: suggested } = suggestExpressionPath(file, lemmaName);
+    const source = fs.readFileSync(path.resolve(file), "utf8").replace(/\r\n/g, "\n");
+    const ast = compileLemmaSource(source);
+    const { section, imply, givens, path: suggested } = suggestExpressionPath(file, lemmaName, { source, ast });
     const collision = suggestedPathCollision(file, suggested);
-    console.log(json ? JSON.stringify({ section, imply, givens, path: suggested, collision }, null, 2) : suggested);
+    const inconsistency = pathInconsistencies(file, lemmaName, { source, ast, basePath: suggested });
+    console.log(json ? JSON.stringify({ section, imply, givens, path: suggested, collision, inconsistency }, null, 2) : suggested);
   } catch (e) {
     console.error(e.message || e);
     process.exitCode = 1;

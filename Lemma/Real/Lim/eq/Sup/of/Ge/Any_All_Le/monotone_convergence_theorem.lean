@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Topology.Order.MonotoneConvergence
 import Def.Analysis.Real.Limits.Basic
 import Theorem.Data.Set.Sets
@@ -15,7 +16,7 @@ private lemma main
 -- proof
   have hmono : Monotone a := monotone_nat_of_le_succ hge
   obtain ⟨M, hM⟩ := hM
-  have hbdd : BddAbove (Set.range a) :=
+  have hbdd : (sup[i] a i < ∞) :=
     ⟨M, fun z hz => by
       obtain ⟨n, rfl⟩ := hz
       exact hM n⟩

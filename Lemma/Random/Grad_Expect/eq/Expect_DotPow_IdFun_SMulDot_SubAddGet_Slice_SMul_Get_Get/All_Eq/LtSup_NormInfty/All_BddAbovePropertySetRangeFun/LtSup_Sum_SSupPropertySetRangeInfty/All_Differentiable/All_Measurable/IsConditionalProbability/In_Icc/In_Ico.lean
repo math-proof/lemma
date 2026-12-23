@@ -84,7 +84,7 @@ private lemma main
       (g := fun sₜ aₜ => sSup (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = aₜ | s[0] = sₜ) : ℝ)‖)) h₃sum
   have hIntg := hpack.1
   have h₃int := hpack.2
-  have hBddP : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = aₜ | s[0] = sₜ) : ℝ)‖) := by
+  have hBddP : ∀ sₜ aₜ, sup[θ] ‖∇[θ] (ℙ[M θ](a[0] = aₜ | s[0] = sₜ) : ℝ)‖ < ∞ := by
     intro sₜ aₜ
     simpa [hnorm sₜ aₜ] using hBdd sₜ aₜ
   apply Grad_Expect.eq.Expect_DotPow_IdFun_SMulDotGrad_LogProb.All_Eq.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.All_Measurable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico
@@ -100,4 +100,4 @@ private lemma main
 
 
 -- created on 2026-11-01
--- updated on 2026-12-12
+-- updated on 2026-12-23

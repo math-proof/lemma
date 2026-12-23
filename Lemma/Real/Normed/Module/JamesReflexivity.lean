@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Analysis.Normed.Module.JamesReflexivity
@@ -114,7 +115,7 @@ private lemma james_refine_clusterHull
   (φ : WeakDual ℝ E → ℝ)
   (hclosed : ∀ r, IsClosed {x | φ x ≤ r})
   (hconvex : ∀ r, Convex ℝ {x | φ x ≤ r})
-  (hbounded : BddAbove (φ '' jamesClusterHull u))
+  (hbounded : (sup[z | z ∈ jamesClusterHull u] φ z < ∞))
   {ε : ℝ} (hε : 0 < ε) :
   ∃ σ : ℕ → ℕ, StrictMono σ ∧
     ∀ x ∈ jamesClusterHull (u ∘ σ), ∀ y ∈ jamesClusterHull (u ∘ σ),
@@ -182,7 +183,7 @@ private lemma james_diagonal_clusterHull
   (φ : ℕ → WeakDual ℝ E → ℝ)
   (hclosed : ∀ m r, IsClosed {x | φ m x ≤ r})
   (hconvex : ∀ m r, Convex ℝ {x | φ m x ≤ r})
-  (hbounded : ∀ m, BddAbove (φ m '' jamesDualBall E)) :
+  (hbounded : ∀ m, (sup[z | z ∈ jamesDualBall E] φ m z < ∞)) :
   ∃ δ : ℕ → ℕ, StrictMono δ ∧
     ∀ m, ∀ x ∈ jamesClusterHull (u ∘ δ), ∀ y ∈ jamesClusterHull (u ∘ δ),
       φ m x = φ m y := by
@@ -194,8 +195,7 @@ private lemma james_diagonal_clusterHull
         ∀ y ∈ jamesClusterHull ((u ∘ s.1) ∘ ρ),
           |φ (Nat.unpair n).1 x - φ (Nat.unpair n).1 y| <
             1 / ((Nat.unpair n).2 + 1 : ℝ) := by
-    have hboundK : BddAbove
-      (φ (Nat.unpair n).1 '' jamesClusterHull (u ∘ s.1)) := by
+    have hboundK : sup[z | z ∈ jamesClusterHull (u ∘ s.1)] φ (Nat.unpair n).1 z < ∞ := by
       apply (hbounded (Nat.unpair n).1).mono
       rintro _ ⟨x, hx, rfl⟩
       exact ⟨x, james_clusterHull_subset_dualBall (u ∘ s.1) (fun k ↦ hu _) hx, rfl⟩
@@ -324,8 +324,7 @@ namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 private lemma james_bddAbove_norm_sub_smul
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (y : StrongDual ℝ E) (a : ℝ) :
-  BddAbove ((fun x : WeakDual ℝ E ↦ ‖y - a • WeakDual.toStrongDual x‖) ''
-    jamesDualBall E) := by
+  (sup[x | x ∈ jamesDualBall E] ‖y - a • WeakDual.toStrongDual x‖ < ∞) := by
   refine ⟨‖y‖ + |a|, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   have hxnorm : ‖WeakDual.toStrongDual x‖ ≤ 1 := mem_closedBall_zero_iff.mp hx

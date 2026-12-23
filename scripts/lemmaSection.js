@@ -893,18 +893,32 @@ function pickSection(sigNode, sections, extra = {}) {
     add(sec, x);
   }
   if (hasNode(sigNode, (n) => cls(n) === "LeanNorm" || cls(n) === "Lean_sqrt" || (cls(n) === "LeanToken" && n.text === "π"))) add("Real", 1);
+  const concl = conclusionNode(sigNode);
   {
     const integerReceivers = new Map();
     const bundles = bundleVars(sigNode, false, integerReceivers);
     // A method's receiver identifies the subject even when a natural
     // exponent also appears in the signature. Count each section once.
+    // A scalar field named in the conclusion is the subject instead: an
+    // index-typed receiver there is only a parameter (e.g. the prime `p`
+    // in `GaloisRepIsIrreducible ... ℚ (p.freyCurve a b) p`).
+    const conclusionScalars = new Set();
+    (function walkConclusion(n) {
+      if (!n || typeof n !== "object") return;
+      if (cls(n) === "LeanToken") {
+        const sec = TYPE_TO_SECTION[n.text];
+        if (sec === "Rat" || sec === "Real" || sec === "Complex") conclusionScalars.add(sec);
+      }
+      for (const a of n.args || []) walkConclusion(a);
+    })(concl);
     const receiverSections = new Set();
-    for (const operand of conclusionNode(sigNode)?.args || []) {
+    for (const operand of concl?.args || []) {
       const term = unwrapParen(operand);
       const head = cls(term) === "LeanArgsSpaceSeparated" ? term.args[0] : term;
       if (cls(head) !== "LeanProperty" || cls(head.args[0]) !== "LeanToken") continue;
       const section = integerReceivers.get(head.args[0].text);
-      if (section) receiverSections.add(section);
+      const index = section === "Nat" || section === "Int" || section === "Fin";
+      if (section && !(index && conclusionScalars.size)) receiverSections.add(section);
     }
     for (const section of receiverSections) add(section, 0.5);
     const projSecs = new Set();
@@ -931,7 +945,6 @@ function pickSection(sigNode, sections, extra = {}) {
     add(s, 1.5);
     importAdded.set(s, (importAdded.get(s) ?? 0) + 1.5);
   }
-  const concl = conclusionNode(sigNode);
   if (concl && (cls(concl) === "LeanEq" || cls(concl) === "Lean_le") && concl.superscript === "ᶠ") add("Filter", 3);
   if (concl && CLASS_TOKEN[cls(concl)] && (concl.args || []).length === 2 &&
       concl.args.every((a) => { const u = unwrapParen(a); return isBigOp(u) && (u.args || []).some((b) => cls(b) === "Lean_in"); })) {

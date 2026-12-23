@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalAssembly
 open MeasureTheory Set SimpleGraph StatMech StatMech.FK StatMech.FK.PeriodicPlanar
@@ -34,8 +35,9 @@ private lemma subcriticalSet_bddAbove_eq
   {P : PeriodicGraph V}
   {q : Real} :
 -- imply
-  BddAbove (P.subcriticalSet q) := by
+  sup[x | x ∈ P.subcriticalSet q] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.FK.PeriodicPlanar.PeriodicGraph.subcriticalSet_bddAbove P q
 
 /--
@@ -203,3 +205,4 @@ private lemma dualCritical_relation_of_monotonicity_noCoexistence_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Lemma.Real.Eq_0.Lim.of.In_Icc.GtInftySup
 import Lemma.Real.PowMul.eq.MulPowS
 open Topology Real
@@ -22,7 +23,7 @@ private lemma main
     calc
       _ = (-1) ^ n * (-1) ^ n * x n := by simp only [h]; ring
       _ = x n := by rw [e, one_mul]
-  have h₂ : BddAbove (Set.range fun n => |h n|) := by
+  have h₂ : sup[n] |h n| < ∞ := by
     simpa [h, abs_mul] using h₁
   apply (Eq_0.Lim.of.In_Icc.GtInftySup
     (show -γ ∈ Ioo 0 1 from ⟨by linarith [h₀.2], by linarith [h₀.1]⟩) h₂).congr

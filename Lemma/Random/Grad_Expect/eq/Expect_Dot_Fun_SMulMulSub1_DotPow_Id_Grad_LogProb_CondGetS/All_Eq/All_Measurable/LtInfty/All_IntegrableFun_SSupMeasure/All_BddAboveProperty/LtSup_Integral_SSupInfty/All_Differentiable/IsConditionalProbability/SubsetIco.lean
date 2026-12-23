@@ -33,7 +33,7 @@ private lemma main
   (h₁ : ∀ (t : ℕ) («\sf{s}» : ℕ → 𝒮) («\sf{a}» : ℕ → 𝒜),
     Differentiable ℝ (fun θ => (ℙ[M θ](a[t] = «\sf{a}»[t] | s[t] = «\sf{s}»[t]) : ℝ)))
   (h₂ : sup[x] (∫ u, sSup (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖) ∂μ.measure) < ∞)
-  (hBdd : ∀ x u, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖))
+  (hBdd : ∀ x u, sup[θ] ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖ < ∞)
   (hIntg : ∀ x, Integrable (fun u => sSup (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖)) μ.measure)
   (hφ : StronglyMeasurable
     (fun ((s0, a0) : 𝒮 × 𝒜) => ∇[θ] (ℙ[M θ](a[0] = a0 | s[0] = s0) : ℝ).log))
@@ -200,8 +200,7 @@ private lemma main
     rw [heq n]
     exact hnorm n
   have hbdd : ∀ᵐ ω ∂(M θ),
-      BddAbove (Set.range fun j =>
-        |r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)|) := by
+      sup[j] |r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)| < ∞ := by
     filter_upwards [hr_bd, hVbd] with ω hr hV
     refine ⟨2 / (1 - γ) * |R|, ?_⟩
     rintro _ ⟨j, rfl⟩
@@ -354,4 +353,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-19
+-- updated on 2026-12-23

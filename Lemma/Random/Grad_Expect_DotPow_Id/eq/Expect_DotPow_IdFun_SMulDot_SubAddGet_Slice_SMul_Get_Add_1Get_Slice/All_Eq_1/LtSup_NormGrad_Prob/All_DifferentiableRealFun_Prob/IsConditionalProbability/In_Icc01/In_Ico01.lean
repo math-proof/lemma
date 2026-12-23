@@ -52,7 +52,7 @@ private lemma main
   have hmeas : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
     (inferInstance : StochasticPolicy M.toPolicy).measurable_π
   obtain ⟨C, hC⟩ := h₃
-  have hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) := by
+  have hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞ := by
     intro sₜ aₜ
     refine ⟨C, ?_⟩
     rintro _ ⟨κ, rfl⟩
@@ -74,8 +74,7 @@ private lemma main
     (fun z : 𝒮 × 𝒜 => ∇[θ] Real.log (M.prob θ z.1 z.2)) :=
     StronglyMeasurable.of_discrete
   have hMsEx : ∃ Ms, ∀ y u, ‖∇[θ] Real.log (M.prob θ y u)‖ ≤ Ms := by
-    have hfin : BddAbove (Set.range fun z : 𝒮 × 𝒜 =>
-        ‖∇[θ] Real.log (M.prob θ z.1 z.2)‖) :=
+    have hfin : sup[z : 𝒮 × 𝒜] ‖∇[θ] Real.log (M.prob θ z.1 z.2)‖ < ∞ :=
       Set.Finite.bddAbove (Set.finite_range _)
     obtain ⟨Ms, hUB⟩ := hfin
     exact ⟨Ms, fun y u => hUB ⟨(y, u), rfl⟩⟩
@@ -86,4 +85,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-13
+-- updated on 2026-12-23

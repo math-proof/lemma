@@ -3,9 +3,10 @@
 To formalize a mathematical statement described in natural language, handle the informal content to [Lemma](Lemma/AGENTS.md) agent who will create a lemma path for this statement, visualize it with latex rendering via [client](client/AGENTS.md) agent and deploy via [server](server/AGENTS.md) agent.
 Below are guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in this repository.
 
-## AGENTS.md hierarchy
+## AGENTS.md Rules
 - Each agent is assigned a folder containing AGENTS.md, with agent name = folder name, e.g. Nat → `Lemma/Nat`.
 - A child AGENTS.md inherits the rules of the parent AGENTS.md.
+- If the task session of the required agent $AgentName is not present in the Agents-window session list, notify @[root](./AGENTS.md) to create a new task session titled $AgentName under the current working directory, with initial prompt: You're $AgentName, read AGENTS.md.
 
 ## Assignment Rule
 If $Assigner wants to edit files beyond his scoped folder, how does he determine $Assignee for a task?
@@ -15,24 +16,45 @@ If $Assigner wants to edit files beyond his scoped folder, how does he determine
   - determine the each AGENTS.md for each file using previous step
   - determine the common parent folder (containing AGENTS.md) for multiple AGENTS.md discovered in previous step
 
-## Inter-agent Protocol
-Inter-agent communication should forward necessary context to avoid misunderstanding. Check if the session-messaging tool is enabled:
+## Inter-session Protocol
+Inter-session communication should forward necessary context to avoid misunderstanding. Check if the session-messaging tool is enabled:
 - √. Coding agents like Codex, Qoder, CodeBuddy and Grok Bot deliver messages themselves, so the programmer is not a courier.
-- ×. Coding agents like Trae and Cursor can't deliver messages between chat agents, either
+- ×. Coding agents like Trae and Cursor can't deliver messages between task agents, either
   - spawn sub coding agents who will take charge of the target folder and abide by its AGENTS.md within it, or
   - tell the programmer as a courier to paste the prompt prepared by the assigner agent to the assignee agent
 
 ### Instruction Protocol ($Assigner → $Assignee)
-$Assigner hands a one-shot instruction to $Assignee. Write a self-contained prompt as a clickable to copy:
-- `To: $Assignee; From $Assigner.`
-- `## Goal`: describe $Assigner's issues and the final goal.
+$Assigner hands a one-shot instruction as a self-contained prompt to $Assignee.
+```markdown
+From: $Assigner
+To: $Assignee
+
+## Goal
+describe $Assigner's issues, tasks assigned to $Assignee and the expected outcome.
+```
 
 ### Conversation Protocol ($Assigner ⇄ $Assignee)
-$Assigner handshakes with $Assignee in a conversation. It's same with Instruction Protocol, plus a Report section from both sides:
-- for $Assigner, append `## Report requested`: list items needed for further/subsequent instructions
-- for $Assignee, the Report is also a clickable to copy
-  - `To: $Assigner; From $Assignee.`
-  - `## Report delivered`: report the results of $Assignee's task.
+$Assigner handshakes with $Assignee in a conversation, requesting results from $Assignee as inputs to subsequent work.
+#### Assigner side
+```markdown
+From: $Assigner
+To: $Assignee
+
+## Goal
+describe $Assigner's issues, tasks assigned to $Assignee and the expected outcome.
+
+## Report requested
+list items needed as inputs to subsequent work on $Assigner's side
+```
+
+#### Assignee side
+```markdown
+From: $Assignee
+To: $Assigner
+
+## Report delivered
+report the results of $Assignee's task as inputs to $Assigner's subsequent work.
+```
 
 ## Edit Privilege
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
@@ -40,5 +62,5 @@ $Assigner handshakes with $Assignee in a conversation. It's same with Instructio
 - Never edit lean-toolchain, lakefile.toml, .lake/ manually.
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
-  - coordinate with the agent that owns that scope (via inter-agent protocol above), or
+  - coordinate with the agent that owns that scope (via inter-session protocol above), or
   - run a prebuilt `scripts/` tool that applies the change algorithmically.

@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.Basic
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Instance.FLTPrelim_GaloisRep
+public import Def.SubmoduleZMod_TorsionByIntPoint.Prop.Type
 
 @[expose] public section
 
@@ -28,16 +28,10 @@ variable {R : Type r} {S : Type s} {K : Type v} [CommRing R] [CommRing S] [Field
   [DecidableEq K] {W' : Affine R} [Algebra R S] [Algebra R K] [Algebra S K]
   [IsScalarTower R S K]
 
-
-variable (S) in
-def IsGaloisStable {n : ℕ}
-    (N : Submodule (ZMod n) (Submodule.torsionBy ℤ (W'⁄K).Point n)) : Prop :=
-  ∀ (σ : K ≃ₐ[S] K), ∀ x ∈ N, σ • x ∈ N
-
 variable (S) in
 def GaloisRepIsIrreducible (W' : Affine R) (n : ℕ) : Prop :=
   Nontrivial (Submodule.torsionBy ℤ (W'⁄K).Point n) ∧
     ∀ N : Submodule (ZMod n) (Submodule.torsionBy ℤ (W'⁄K).Point n),
-      IsGaloisStable S N → N = ⊥ ∨ N = ⊤
+      N.IsGaloisStable S → N = ⊥ ∨ N = ⊤
 
 end WeierstrassCurve.Affine.Point

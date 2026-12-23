@@ -612,7 +612,7 @@ private lemma main
   (h₃ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₄ : ∀ sₜ aₜ, M.prob θ' sₜ aₜ ≠ 0 ∨ M.prob θ sₜ aₜ = 0)
   (hg : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure) < ∞)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
   (hφ : StronglyMeasurable (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun κ => Real.log (M.prob κ z.1 z.2)) θ))
   (hMs : sup[y, u] ‖fderiv ℝ (fun κ => Real.log (M.prob κ y u)) θ‖ < ∞)
@@ -1615,4 +1615,4 @@ end
 
 
 -- created on 2026-11-11
--- updated on 2026-12-19
+-- updated on 2026-12-23

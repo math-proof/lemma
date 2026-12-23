@@ -53,7 +53,7 @@ private lemma main
   obtain ⟨C, hC⟩ := h₂
   have hμ : (ReferenceMeasure.measure : Measure 𝒜) = Measure.count :=
     CountableMeasure.measure_eq_count
-  have hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) := by
+  have hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞ := by
     intro sₜ aₜ
     refine ⟨C, ?_⟩
     rintro _ ⟨κ, rfl⟩
@@ -82,8 +82,7 @@ private lemma main
     StronglyMeasurable.of_discrete
   have hMsEx : ∃ Ms, ∀ y u,
       ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ Ms := by
-    have hfin : BddAbove (Set.range fun z : 𝒮 × 𝒜 =>
-        ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ‖) :=
+    have hfin : sup[z : 𝒮 × 𝒜] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ‖ < ∞ :=
       Set.Finite.bddAbove (Set.finite_range _)
     obtain ⟨Ms, hUB⟩ := hfin
     exact ⟨Ms, fun y u => hUB ⟨(y, u), rfl⟩⟩
@@ -95,4 +94,4 @@ private lemma main
 
 
 -- created on 2023-04-07
--- updated on 2026-12-13
+-- updated on 2026-12-23

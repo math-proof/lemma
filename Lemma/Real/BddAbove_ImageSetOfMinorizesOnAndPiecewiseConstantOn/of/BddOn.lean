@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Abbrev.Analysis.Section_11_3.Part5
@@ -15,7 +16,8 @@ private lemma main
 -- given
   (h: BddOn f I) :
 -- imply
-  BddAbove ((PiecewiseConstantOn.integ · I) '' {g | MinorizesOn g f I ∧ PiecewiseConstantOn g I}) :=
+  (sup[g | MinorizesOn g f I ∧ PiecewiseConstantOn g I]
+    PiecewiseConstantOn.integ g I < ∞) :=
 -- proof
   Chapter11.integral_bound_above h
 

@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.MeasureTheory.Section_1_1_3.Part7
 open BoundedInterval
@@ -16,9 +17,9 @@ private lemma main
 -- given
   (hM: ∀ x ∈ I, |f x| ≤ M) :
 -- imply
-  BddAbove ({ R | ∃ g: PiecewiseConstantFunction I, g.integral = R ∧ ∀ x ∈ I.toSet, g.f x ≤ f x } : Set ℝ) :=
+  sup[R : ℝ | ∃ g : PiecewiseConstantFunction I, g.integral = R ∧ ∀ x ∈ I.toSet, g.f x ≤ f x] R < ∞ := by
 -- proof
-  LowerDarbouxIntegral.bddAbove M hM
+  simpa only [Set.image_id'] using LowerDarbouxIntegral.bddAbove M hM
 
 
 -- created on 2026-10-22

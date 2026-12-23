@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FK.FreePercolationFull
 open MeasureTheory StatMech StatMech.FK
@@ -12,8 +13,9 @@ private lemma frp_fkSubcriticalSet_bddAbove_eq
   {d : ℕ}
   {q : ℝ} :
 -- imply
-  BddAbove (fkSubcriticalSet d q) := by
+  sup[x | x ∈ fkSubcriticalSet d q] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.FK.frp_fkSubcriticalSet_bddAbove d q
 
 /--
@@ -99,3 +101,4 @@ private lemma frp_free_percolation_above_pc_of_countable_agreement_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

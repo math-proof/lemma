@@ -38,6 +38,7 @@ export const token2classname = Object.freeze({
     '-': 'LeanSub',
     '*': 'LeanMul',
     '/': 'LeanDiv',
+    '⁄': 'Lean_fracslash',
     '÷': 'LeanEDiv',
     '//': 'LeanFDiv',
     '%': 'LeanModular',
@@ -105,6 +106,7 @@ export const leanInfixContinue = Object.freeze({
     '+': 'LeanAdd',
     '-': 'LeanSub',
     '/': 'LeanDiv',
+    '⁄': token2classname['⁄'],
     // `term\n    | cond` is one conditional. A caret for that line has no
     // non-whitespace span, so the line check anchors it to the term.
     '|': 'LeanCond',

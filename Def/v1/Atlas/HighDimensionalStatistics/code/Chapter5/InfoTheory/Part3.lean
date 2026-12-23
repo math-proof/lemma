@@ -23,7 +23,7 @@ public import Instance.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheo
 open MeasureTheory InformationTheory Real
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean -/
 /-

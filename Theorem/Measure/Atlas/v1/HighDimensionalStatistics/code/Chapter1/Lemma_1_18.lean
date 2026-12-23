@@ -80,7 +80,7 @@ public theorem exists_maximal_separated_net
     ∀ x ∈ N ∪ {z}, ∀ y ∈ N ∪ {z}, x ≠ y → ε < dist x y := by
     refine ⟨Set.union_subset hN.1 (Set.singleton_subset_iff.mpr hz), ?_⟩
     intro x hx y hy hxy
-    obtain hx | hx <;> rcases hy with hy | hy := hx
+    rcases hx with hx | hx <;> rcases hy with hy | hy
     · exact hN.2 x hx y hy hxy
     · rw [Set.mem_singleton_iff] at hy; subst hy; exact h x hx
     · rw [Set.mem_singleton_iff] at hx; subst hx; rw [dist_comm]; exact h y hy
@@ -181,7 +181,7 @@ public theorem lemma_1_18_covering_number_euclidean_ball
   ∃ (N : Finset (EuclideanSpace ℝ (Fin d))), IsEpsilonNet (Metric.closedBall 0 1) (N : Set (EuclideanSpace ℝ (Fin d))) ε ∧ N.card ≤ Nat.ceil ((3 / ε) ^ d) := by
 -- proof
   obtain ⟨N₀, hN₀_sub, hN₀_sep, hN₀_cov⟩ :=
-    exists_maximal_separated_net (closedBall (0 : EuclideanSpace ℝ (Fin d)) 1) ε hε_pos
+    exists_maximal_separated_net (K := closedBall (0 : EuclideanSpace ℝ (Fin d)) 1) hε_pos
   have hN₀_fin : N₀.Finite :=
     separated_finite_of_compact (isCompact_closedBall _ _) hε_pos hN₀_sub hN₀_sep
   refine ⟨hN₀_fin.toFinset, ⟨?_, ?_⟩, ?_⟩
@@ -190,10 +190,10 @@ public theorem lemma_1_18_covering_number_euclidean_ball
     obtain ⟨x, hxN, hdist⟩ := hN₀_cov z hz
     exact ⟨x, hN₀_fin.mem_toFinset.mpr hxN, hdist⟩
   · have hcard_real : (hN₀_fin.toFinset.card : ℝ) ≤ (3 / ε) ^ d := by
-    apply packing_card_le_real ε hε_pos hε_lt.le
-    · intro x hx; exact hN₀_sub (hN₀_fin.mem_toFinset.mp hx)
-    · intro x hx y hy hxy
-      exact hN₀_sep x (hN₀_fin.mem_toFinset.mp hx) y (hN₀_fin.mem_toFinset.mp hy) hxy
+      apply packing_card_le_real hε_pos hε_lt.le
+      · intro x hx; exact hN₀_sub (hN₀_fin.mem_toFinset.mp hx)
+      · intro x hx y hy hxy
+        exact hN₀_sep x (hN₀_fin.mem_toFinset.mp hx) y (hN₀_fin.mem_toFinset.mp hy) hxy
     exact Nat.cast_le.mp (le_trans hcard_real (Nat.le_ceil _))
 
 

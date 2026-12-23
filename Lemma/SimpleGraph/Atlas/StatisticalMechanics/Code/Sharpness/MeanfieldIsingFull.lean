@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFull.Part2
 open MeasureTheory Real Set Filter Topology StatMech StatMech.Sharpness
@@ -14,11 +15,12 @@ private lemma si4_phiIsing_ge_one_above_tildeBc_eq
   {β : ℝ}
 -- given
   (hβ0 : 0 ≤ β)
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hβ : tildeBetaCIsing d < β) :
 -- imply
   ∀ S : Finset (Site d), origin d ∈ S → 1 ≤ phiIsing d β S := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.si4_phiIsing_ge_one_above_tildeBc d β hβ0 hbdd hβ
 
 /--
@@ -121,14 +123,16 @@ private lemma sct_infiniteField_meanfield_inequality_of_deriv_tendsto_eq
   {d : ℕ}
 -- given
   (beta h : ℝ)
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (habove : tildeBetaCIsing d < beta)
   (hh : 0 < h)
   (hderiv : Tendsto (fun n : ℕ => deriv (fun b => (sctOriginMag d b h (n + 1)) ^ 2) beta) atTop (nhds (deriv (fun b => (sctInfiniteFieldMag d b h) ^ 2) beta))) :
 -- imply
   (2 / beta) * (1 - (sctInfiniteFieldMag d beta h) ^ 2) ≤ deriv (fun b => (sctInfiniteFieldMag d b h) ^ 2) beta := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sct_infiniteField_meanfield_inequality_of_deriv_tendsto d beta h hbdd habove hh hderiv
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

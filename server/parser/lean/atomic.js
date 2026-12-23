@@ -259,7 +259,11 @@ export class LeanToken extends Lean {
             if (Ctor && this.parent) {
                 const c = new LeanCaret(this.indent, this.level);
                 const node = new Ctor(c, this.indent, this.level);
-                this.parent.replace(this, new L.LeanArgsSpaceSeparated([this, node], this.indent, this.level));
+                // In `Set.range fun x => …` the lambda applies to the whole
+                // dotted head, just as it does for a parenthesized argument.
+                const head = $new === 'Lean_fun' && this.parent instanceof L.LeanProperty &&
+                    this.parent.rhs === this ? this.parent : this;
+                head.parent.replace(head, new L.LeanArgsSpaceSeparated([head, node], head.indent, head.level));
                 return c;
             }
         }

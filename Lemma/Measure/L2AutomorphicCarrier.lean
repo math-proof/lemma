@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Abbrev.AutomorphicForm_L2AutomorphicCarrier
 
 open MeasureTheory UpperHalfPlane Set
@@ -18,17 +19,19 @@ example (D : Set ℍ) : InnerProductSpace ℂ (AutomorphicL2 D) := inferInstance
 
 example (D : Set ℍ) : CompleteSpace (AutomorphicL2 D) := inferInstance
 
-theorem memLp_two_restrict_of_bound {D : Set ℍ} (hD : volume D < ∞) {f : ℍ → ℂ}
-    (hf : AEStronglyMeasurable f ((volume : Measure ℍ).restrict D)) (C : ℝ)
-    (hC : ∀ z : ℍ, ‖f z‖ ≤ C) :
+theorem memLp_two_restrict_of_bound
+  {D : Set ℍ} (hD : volume D < ∞) {f : ℍ → ℂ}
+  (hf : AEStronglyMeasurable f ((volume : Measure ℍ).restrict D)) (C : ℝ)
+  (hC : ∀ z : ℍ, ‖f z‖ ≤ C) :
     MemLp f 2 ((volume : Measure ℍ).restrict D) :=
   haveI : IsFiniteMeasure ((volume : Measure ℍ).restrict D) :=
     isFiniteMeasure_restrict_of_lt_top hD
   MemLp.of_bound hf C (Filter.Eventually.of_forall hC)
 
-theorem memLp_two_restrict_of_bound_on {D : Set ℍ} (hD : volume D < ∞)
-    (hDm : MeasurableSet D) {f : ℍ → ℂ} (hf : Continuous f) (C : ℝ)
-    (hC : ∀ z ∈ D, ‖f z‖ ≤ C) :
+theorem memLp_two_restrict_of_bound_on
+  {D : Set ℍ} (hD : volume D < ∞)
+  (hDm : MeasurableSet D) {f : ℍ → ℂ} (hf : Continuous f) (C : ℝ)
+  (hC : ∀ z ∈ D, ‖f z‖ ≤ C) :
     MemLp f 2 ((volume : Measure ℍ).restrict D) := by
   haveI : IsFiniteMeasure ((volume : Measure ℍ).restrict D) :=
     isFiniteMeasure_restrict_of_lt_top hD
@@ -40,29 +43,32 @@ def boundedToL2 {D : Set ℍ} (hD : volume D < ∞) (hDm : MeasurableSet D) (f :
     (hf : Continuous f) (C : ℝ) (hC : ∀ z ∈ D, ‖f z‖ ≤ C) : AutomorphicL2 D :=
   (memLp_two_restrict_of_bound_on hD hDm hf C hC).toLp f
 
-theorem boundedToL2_coeFn {D : Set ℍ} (hD : volume D < ∞) (hDm : MeasurableSet D)
-    (f : ℍ → ℂ) (hf : Continuous f) (C : ℝ) (hC : ∀ z ∈ D, ‖f z‖ ≤ C) :
-    (boundedToL2 hD hDm f hf C hC : ℍ → ℂ) =ᵐ[(volume : Measure ℍ).restrict D] f :=
+theorem boundedToL2_coeFn
+  {D : Set ℍ} (hD : volume D < ∞) (hDm : MeasurableSet D)
+  (f : ℍ → ℂ) (hf : Continuous f) (C : ℝ) (hC : ∀ z ∈ D, ‖f z‖ ≤ C) :
+  (boundedToL2 hD hDm f hf C hC : ℍ → ℂ) =ᵐ[(volume : Measure ℍ).restrict D] f :=
   MemLp.coeFn_toLp _
 
-theorem boundedToL2_add {D : Set ℍ} (hD : volume D < ∞) (hDm : MeasurableSet D)
-    (f g : ℍ → ℂ) (hf : Continuous f) (hg : Continuous g) (C C' : ℝ)
-    (hC : ∀ z ∈ D, ‖f z‖ ≤ C) (hC' : ∀ z ∈ D, ‖g z‖ ≤ C') :
+theorem boundedToL2_add
+  {D : Set ℍ} (hD : volume D < ∞) (hDm : MeasurableSet D)
+  (f g : ℍ → ℂ) (hf : Continuous f) (hg : Continuous g) (C C' : ℝ)
+  (hC : ∀ z ∈ D, ‖f z‖ ≤ C) (hC' : ∀ z ∈ D, ‖g z‖ ≤ C') :
     boundedToL2 hD hDm (f + g) (hf.add hg) (C + C')
         (fun z hz => (norm_add_le _ _).trans (add_le_add (hC z hz) (hC' z hz))) =
       boundedToL2 hD hDm f hf C hC + boundedToL2 hD hDm g hg C' hC' := by
   simp only [boundedToL2]
   exact MemLp.toLp_add _ _
 
-theorem exists_bound_on_fd_of_isZeroAtImInfty {f : ℍ → ℂ} (hf : Continuous f)
-    (hinf : IsZeroAtImInfty f) :
+theorem exists_bound_on_fd_of_isZeroAtImInfty
+  {f : ℍ → ℂ} (hf : Continuous f)
+  (hinf : IsZeroAtImInfty f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ ModularGroup.fd, ‖f z‖ ≤ C := by
 
   obtain ⟨A, hA⟩ := (isZeroAtImInfty_iff.mp hinf) 1 one_pos
 
   have hcpt : IsCompact (ModularGroup.truncatedFundamentalDomain A) :=
     ModularGroup.isCompact_truncatedFundamentalDomain A
-  have hbdd : BddAbove ((fun z => ‖f z‖) '' ModularGroup.truncatedFundamentalDomain A) :=
+  have hbdd : sup[z | z ∈ ModularGroup.truncatedFundamentalDomain A] ‖f z‖ < ∞ :=
     (hcpt.image (by fun_prop)).bddAbove
   obtain ⟨B, hB⟩ := hbdd
   refine ⟨max B 1, le_trans zero_le_one (le_max_right _ _), fun z hz => ?_⟩
@@ -72,9 +78,10 @@ theorem exists_bound_on_fd_of_isZeroAtImInfty {f : ℍ → ℂ} (hf : Continuous
   ·
     exact le_trans (hA z him) (le_max_right _ _)
 
-theorem memLp_two_fd_of_isZeroAtImInfty (hvol : volume ModularGroup.fd < ∞)
-    (hmeas : MeasurableSet ModularGroup.fd) {f : ℍ → ℂ} (hf : Continuous f)
-    (hinf : IsZeroAtImInfty f) :
+theorem memLp_two_fd_of_isZeroAtImInfty
+  (hvol : volume ModularGroup.fd < ∞)
+  (hmeas : MeasurableSet ModularGroup.fd) {f : ℍ → ℂ} (hf : Continuous f)
+  (hinf : IsZeroAtImInfty f) :
     MemLp f 2 ((volume : Measure ℍ).restrict ModularGroup.fd) := by
   obtain ⟨C, _, hC⟩ := exists_bound_on_fd_of_isZeroAtImInfty hf hinf
   exact memLp_two_restrict_of_bound_on hvol hmeas hf C hC
@@ -109,8 +116,9 @@ theorem rightRegular_mul (g h : GL (Fin 2) ℝ) (f : Lp ℂ 2 (volume : Measure 
 def FundamentalDomainFiniteVolume : Prop :=
   volume ModularGroup.fd < ∞ ∧ MeasurableSet ModularGroup.fd
 
-theorem cuspFormMemL2_of_finiteVolume (h : FundamentalDomainFiniteVolume)
-    {f : ℍ → ℂ} (hf : Continuous f) (hinf : IsZeroAtImInfty f) :
+theorem cuspFormMemL2_of_finiteVolume
+  (h : FundamentalDomainFiniteVolume)
+  {f : ℍ → ℂ} (hf : Continuous f) (hinf : IsZeroAtImInfty f) :
     MemLp f 2 ((volume : Measure ℍ).restrict ModularGroup.fd) :=
   memLp_two_fd_of_isZeroAtImInfty h.1 h.2 hf hinf
 

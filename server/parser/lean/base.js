@@ -1845,6 +1845,15 @@ export class Lean extends IndentedNode {
                 }
                 return caret;
             }
+            case '⁄': {
+                const caret = this.push_arithmetic(token);
+                const op = caret.parent;
+                if (op instanceof L.Lean_fracslash) {
+                    op.leftSpace = tokens[self.start_idx - 1]?.match(/^[ \t]+$/)?.[0] ?? '';
+                    op.rightSpace = tokens[self.start_idx + 1]?.match(/^[ \t]+$/)?.[0] ?? '';
+                }
+                return caret;
+            }
             case '⊗': {
                 // `a ⊗ᵒ b` — outer product matrix `(i,j) ↦ a i * b j` (LeanMatMul). Distinct from Mathlib `⊗ₜ`.
                 // A space before `ᵒ` is not that operator.

@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Topology.Order.Basic
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
@@ -49,10 +50,16 @@ private lemma main
     · have : (1 - t) * f m + t * f M ≤ f m := by nlinarith
       rw [max_eq_left (by linarith)]
       linarith
-  have hbA : BddAbove A := ⟨max (f m) (f M), by
-    rintro _ ⟨x, hx, rfl⟩; exact hup x ⟨hx.1.le, hx.2.le⟩⟩
-  have hbC : BddAbove C := ⟨max (f m) (f M), by
-    rintro _ ⟨x, hx, rfl⟩; exact hup x hx⟩
+  have hbA : (sup[z | z ∈ A] z < ∞) := by
+    simp only [Set.image_id']
+    exact ⟨max (f m) (f M), by
+      rintro _ ⟨x, hx, rfl⟩; exact hup x ⟨hx.1.le, hx.2.le⟩⟩
+  simp only [Set.image_id'] at hbA
+  have hbC : (sup[z | z ∈ C] z < ∞) := by
+    simp only [Set.image_id']
+    exact ⟨max (f m) (f M), by
+      rintro _ ⟨x, hx, rfl⟩; exact hup x hx⟩
+  simp only [Set.image_id'] at hbC
   have hcl : closure (Set.Ioo m M) = Set.Icc m M :=
     closure_Ioo h.ne
   have hsub : C ⊆ closure A := by
@@ -60,7 +67,10 @@ private lemma main
     exact image_closure_subset_closure_image (by fun_prop)
   have hIic : closure A ⊆ Set.Iic (sSup A) :=
     closure_minimal (fun _ hz => le_csSup hbA hz) isClosed_Iic
-  have hbcl : BddAbove (closure A) := ⟨sSup A, hIic⟩
+  have hbcl : (sup[z | z ∈ (closure A)] z < ∞) := by
+    simp only [Set.image_id']
+    exact ⟨sSup A, hIic⟩
+  simp only [Set.image_id'] at hbcl
   have hcs : sSup (closure A) = sSup A := by
     apply le_antisymm
     · exact csSup_le hneA.closure fun z hz => hIic hz

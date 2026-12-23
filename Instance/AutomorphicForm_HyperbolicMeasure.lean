@@ -43,9 +43,11 @@ instance : Measure.IsOpenPosMeasure (volume : Measure ℍ) := by
   have hpos : 0 < volume (UpperHalfPlane.coe '' U) :=
     himage_open.measure_pos volume himage_ne
 
-  refine ((MeasureTheory.setLIntegral_pos_iff measurable_density).mpr ?_).ne'
+  refine ((MeasureTheory.setLIntegral_pos_iff (by fun_prop)).mpr ?_).ne'
   refine hpos.trans_le (measure_mono fun w hw => ?_)
-  exact ⟨density_ne_zero (Set.image_subset_range _ _ hw), hw⟩
+  refine ⟨?_, hw⟩
+  obtain ⟨τ, _, rfl⟩ := hw
+  simp [Function.mem_support, (UpperHalfPlane.im_pos τ).ne']
 
 
 end FLT.HyperbolicMeasure

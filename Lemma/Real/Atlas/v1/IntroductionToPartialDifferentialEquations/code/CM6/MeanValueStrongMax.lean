@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM6.MeanValueStrongMax
@@ -251,7 +252,7 @@ lemma strong_max_principle_boundary_bounds
     strong_max_principle_bounded hΩo hΩc hΩb hmvp huc hnc hx
   have hfr_compact : IsCompact (frontier Ω) :=
     hΩb.isCompact_closure.of_isClosed_subset isClosed_frontier frontier_subset_closure
-  have hfr_img_bdd : BddAbove (u '' frontier Ω) :=
+  have hfr_img_bdd : (sup[z | z ∈ frontier Ω] u z < ∞) :=
     (hfr_compact.image_of_continuousOn (huc.mono frontier_subset_closure)).isBounded.bddAbove
   have hfr_img_bdd_below : BddBelow (u '' frontier Ω) :=
     (hfr_compact.image_of_continuousOn (huc.mono frontier_subset_closure)).isBounded.bddBelow

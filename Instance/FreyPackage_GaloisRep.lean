@@ -1,9 +1,8 @@
 -- Carved from Lemma/Definitions/Def_FreyPackage_GaloisRep.lean: instance decls only.
 module
 
-public import Instance.FLTPrelim_GaloisRep
-public import Instance.EllipticCurve_FrobeniusTrace
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Tactic
 @[expose] public section
 
 set_option autoImplicit false

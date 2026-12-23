@@ -368,9 +368,7 @@ theorem IsElementary.isBounded {d:ℕ} {E: Set (EuclideanSpace' d)} (hE: IsEleme
   have hcoord (i : Fin d) : |x i| ≤ max |(B.side i).a| |(B.side i).b| := by
     have hxi : x i ∈ ((B.side i : BoundedInterval) : Set ℝ) := hx i
     have hsub := (B.side i).subset_Icc
-    rw [BoundedInterval.subset_iff] at hsub
     have hmem := hsub hxi
-    simp only [BoundedInterval.set_Icc, Set.mem_Icc] at hmem
     rcases abs_cases (x i) with ⟨h, -⟩ | ⟨h, -⟩
     · calc |x i| = x i := h
         _ ≤ (B.side i).b := hmem.2

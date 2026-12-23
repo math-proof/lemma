@@ -1,9 +1,8 @@
 module
 
 public import Mathlib
-public import Instance.AutomorphicForm_Gamma0FundamentalSet
+public import Def.AutomorphicForm_Gamma0FundamentalSet
 public import Abbrev.AutomorphicForm_L2AutomorphicCarrier
-public import Theorem.UpperHalfPlane.TruncatedDomainPartition
 
 set_option autoImplicit false
 

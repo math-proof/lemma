@@ -1,5 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
 open MvPolynomial
 
 
@@ -24,10 +25,9 @@ private lemma main
     rw [ringKrullDim_quotient, h_zeroLocus, ← Order.coheight_eq_krullDim_Ici]
   have h_ht : p.height = Order.height pp := by
     change pp.asIdeal.height = Order.height pp
-    exact PrimeSpectrum.height_eq_orderHeight pp
+    exact pp.height_eq_orderHeight
   have : Nonempty (PrimeSpectrum Rp) := ⟨pp⟩
-  have hbdd : BddAbove (Set.range fun a : PrimeSpectrum Rp =>
-      Order.height a + Order.coheight a) :=
+  have hbdd : sup[a : PrimeSpectrum Rp] (Order.height a + Order.coheight a) < ∞ :=
     OrderTop.bddAbove _
   have hsum : ↑(Order.height pp + Order.coheight pp) ≤
       Order.krullDim (PrimeSpectrum Rp) := by
@@ -42,3 +42,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-23

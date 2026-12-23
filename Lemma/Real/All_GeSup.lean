@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Data.Set.Sets
 
@@ -8,7 +9,7 @@ private lemma main
   {S : Set α}
   {f : α → ℝ}
 -- given
-  (hbdd : BddAbove (f '' S)) :
+  (hbdd : sup[z | z ∈ S] f z < ∞) :
 -- imply
   ∀ x ∈ S, sSup (f '' S) ≥ f x := by
 -- proof

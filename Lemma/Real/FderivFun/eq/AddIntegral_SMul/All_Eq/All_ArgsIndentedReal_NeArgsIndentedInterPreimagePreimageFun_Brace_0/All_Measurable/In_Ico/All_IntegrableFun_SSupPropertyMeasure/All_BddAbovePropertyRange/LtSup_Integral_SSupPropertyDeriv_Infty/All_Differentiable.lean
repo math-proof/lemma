@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Lemma.Random.V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Real.DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable
 import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
@@ -24,7 +25,7 @@ private lemma main
 -- given
   (h₀ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₁ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure) < ∞)
-  (h₂ : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (h₂ : ∀ sₜ aₜ, (sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞))
   (h₃ : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
   (h₄ : γ ∈ Set.Ico 0 1)
   (h₅ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
@@ -126,7 +127,7 @@ lemma bellmanFderivClosed
   {γ R : ℝ}
   (h₀ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₁ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂ReferenceMeasure.measure) < ∞)
-  (h₂ : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (h₂ : ∀ sₜ aₜ, (sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞))
   (h₃ : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
   (h₄ : γ ∈ Set.Ico 0 1)
   (h₅ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))

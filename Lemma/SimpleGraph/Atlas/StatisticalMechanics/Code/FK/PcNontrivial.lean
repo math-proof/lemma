@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 open MeasureTheory Filter Topology Set SimpleGraph StatMech StatMech.FK
@@ -515,8 +516,9 @@ private lemma fkSubcriticalSet_bddAbove_eq
 -- given
   (bdry : V → Prop) :
 -- imply
-  BddAbove (fkSubcriticalSet d q) := by
+  sup[x | x ∈ fkSubcriticalSet d q] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.FK.fkSubcriticalSet_bddAbove G bdry d q
 
 /--
@@ -584,3 +586,4 @@ private lemma fkPc_pos_of_two_le_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

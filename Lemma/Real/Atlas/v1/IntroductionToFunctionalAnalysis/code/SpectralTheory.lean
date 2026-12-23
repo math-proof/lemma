@@ -1,4 +1,5 @@
 module
+public import Syntax.Order.Sup
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Notation.Data.PNat
@@ -337,7 +338,7 @@ private lemma selfAdjoint_spectrum_subset_Icc
 -- proof
   have hsym : (T : H →ₗ[𝕜] H).IsSymmetric :=
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hT
-  have hrq_bdd : BddAbove (Set.range T.rayleighQuotient) :=
+  have hrq_bdd : (sup[x] T.rayleighQuotient x < ∞) :=
     ⟨‖T‖, by rintro _ ⟨x, rfl⟩; exact (abs_le.mp (T.rayleighQuotient_le_norm x)).2⟩
   have hrq_bdd_below : BddBelow (Set.range T.rayleighQuotient) :=
     ⟨-‖T‖, by rintro _ ⟨x, rfl⟩; exact (abs_le.mp (T.rayleighQuotient_le_norm x)).1⟩
@@ -402,7 +403,7 @@ private lemma positive_iff_spectrum_nonneg
 -- proof
   have hsym : (T : H →ₗ[𝕜] H).IsSymmetric :=
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hT
-  have hrq_bdd : BddAbove (Set.range T.rayleighQuotient) :=
+  have hrq_bdd : (sup[x] T.rayleighQuotient x < ∞) :=
     ⟨‖T‖, by rintro _ ⟨x, rfl⟩; exact (abs_le.mp (T.rayleighQuotient_le_norm x)).2⟩
   have hrq_bdd_below : BddBelow (Set.range T.rayleighQuotient) :=
     ⟨-‖T‖, by rintro _ ⟨x, rfl⟩; exact (abs_le.mp (T.rayleighQuotient_le_norm x)).1⟩

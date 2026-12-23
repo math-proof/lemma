@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Syntax.Order.ExprWithLimits
 import Initialize.Tactic.Attr.Basic
@@ -9,7 +10,7 @@ private lemma main
   {S : Set α}
 -- given
   (h₀ : S.Nonempty)
-  (h₁ : BddAbove (f '' S))
+  (h₁ : sup[z | z ∈ S] f z < ∞)
   (h₂ : ∀ x ∈ S, g x ≤ f x) :
 -- imply
   sSup (g '' S) ≤ sSup (f '' S) := by

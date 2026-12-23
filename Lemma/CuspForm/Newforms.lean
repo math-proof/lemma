@@ -1,6 +1,4 @@
-import Def.FreyPackage_LevelRaising
-import Instance.FLTPrelim_GaloisRep
-import Instance.CuspForm_Newforms
+import Lemma.CuspForm.ModularRep
 import Def.CuspForm_Newforms
 
 set_option autoImplicit false

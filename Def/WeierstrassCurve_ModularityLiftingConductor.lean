@@ -1,6 +1,8 @@
 module
-public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
+public import Instance.SMul.Simeq.TorsionByIntPointFracslash
+public import Instance.DistribMulAction.Simeq.TorsionByIntPointFracslash
+public import Instance.Module.ZMod.TorsionByIntPointFracslash
+public import Instance.DecidableEq.AlgebraicClosureRat
 public import Def.FLTPrelim_ModularRep
 public import Instance.FLTPrelim_Modularity
 public import Def.WeierstrassCurve_Mlc1RowStatement

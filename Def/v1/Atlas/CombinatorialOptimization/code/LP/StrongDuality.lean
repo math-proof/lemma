@@ -10,6 +10,10 @@ LICENSE file in the root directory of this source tree.
 
 module
 
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+
 @[expose] public section
 
 open Matrix Finset

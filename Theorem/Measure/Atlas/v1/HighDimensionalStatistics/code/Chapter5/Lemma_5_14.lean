@@ -2,6 +2,9 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Lemma_5_14.Part5
+import all Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Lemma_5_14
+import all Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Lemma_5_14.Part4
+import all Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Lemma_5_14.Part5
 open Finset Real SparseVarshamovGilbert
 
 
@@ -12,7 +15,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparsevec_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparsevec_card
   {d k : ℕ} :
 -- imply
@@ -40,7 +42,6 @@ namespace SparseVarshamovGilbert
 /--
 [hammingDist_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem hammingDist_comm
   {d : ℕ}
   {f g : Fin d → Bool} :
@@ -57,7 +58,6 @@ namespace SparseVarshamovGilbert
 /--
 [greedy_packing_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem greedy_packing_bound
   {α : Type}
   [Fintype α]
@@ -110,7 +110,6 @@ namespace SparseVarshamovGilbert
 /--
 [self_mem_sparseBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem self_mem_sparseBall
   {d k : ℕ}
   {x : SparseVec d k}
@@ -119,7 +118,8 @@ theorem self_mem_sparseBall
 -- imply
   x ∈ sparseBall d k x := by
 -- proof
-  simp only [sparseBall, Finset.mem_filter, Finset.mem_univ, true_and, hammingDist]
+  rw [sparseBall, Finset.mem_filter]
+  simp only [Finset.mem_univ, true_and, hammingDist]
   have : (Finset.univ.filter fun i => x.val i ≠ x.val i) = ∅ := by ext i; simp
   rw [this, Finset.card_empty]; omega
 
@@ -130,7 +130,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparseBall_subset_sparseBallCeil](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparseBall_subset_sparseBallCeil
   {d k : ℕ}
   {x : SparseVec d k} :
@@ -148,7 +147,6 @@ namespace SparseVarshamovGilbert
 /--
 [eq_of_supp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem eq_of_supp_eq
   {d : ℕ}
   {f g : Fin d → Bool}
@@ -173,7 +171,6 @@ namespace SparseVarshamovGilbert
 /--
 [hammingDist_eq_sdiff_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem hammingDist_eq_sdiff_sum
   {d : ℕ}
   {f g : Fin d → Bool} :
@@ -195,7 +192,6 @@ namespace SparseVarshamovGilbert
 /--
 [card_sdiff_eq_of_card_eq'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem card_sdiff_eq_of_card_eq'
   [DecidableEq α]
   {A B : Finset α}
@@ -215,7 +211,6 @@ namespace SparseVarshamovGilbert
 /--
 [sdiff_supp_subset_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sdiff_supp_subset_compl
   {d : ℕ}
   {f g : Fin d → Bool} :
@@ -234,7 +229,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparseBallCeil_card_le_tight](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparseBallCeil_card_le_tight
   {d k : ℕ}
   {x : SparseVec d k}
@@ -281,12 +275,12 @@ theorem sparseBallCeil_card_le_tight
     have hj_eq : (supp y.val \ S).card = j :=
       (card_sdiff_eq_of_card_eq' (by rw [hScard]; exact y.property.symm)).symm
     have hdist_eq : hammingDist x.val y.val = j + j := by
-      rw [hammingDist_eq_sdiff_sum x.val y.val, ← hS_def]; omega
+      rw [hammingDist_eq_sdiff_sum, ← hS_def]; omega
     have hj_bound : j < (k + 3) / 4 := by omega
     simp only [f, target, Finset.mem_biUnion, Finset.mem_range, Finset.mem_product,
       Finset.mem_powersetCard]
     exact ⟨j, hj_bound, ⟨⟨Finset.sdiff_subset, rfl⟩,
-      ⟨sdiff_supp_subset_compl y.val x.val, hj_eq⟩⟩⟩
+      ⟨sdiff_supp_subset_compl (f := y.val) (g := x.val), hj_eq⟩⟩⟩
   calc (sparseBallCeil d k x).card
     = ((sparseBallCeil d k x).image f).card := hf_card.symm
     _ ≤ target.card := Finset.card_le_card hf_sub
@@ -305,7 +299,6 @@ namespace SparseVarshamovGilbert
 /--
 [nat_div_cast_gt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem nat_div_cast_gt
   {a b : ℕ}
 -- given
@@ -328,7 +321,6 @@ namespace SparseVarshamovGilbert
 /--
 [ceil_exp_choose_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem ceil_exp_choose_le
   {d k j : ℕ}
 -- given
@@ -345,7 +337,7 @@ theorem ceil_exp_choose_le
   set m := k - 2 * j with hm_def
   have hm_pos : 0 < m := by omega
   have hkm_pos : 0 < k ^ m := Nat.pos_of_ne_zero (by positivity)
-  have h_ratio := ChernoffHelpers.choose_ratio_bound (d - k) k j h2j hkd'
+  have h_ratio := ChernoffHelpers.choose_ratio_bound h2j hkd'
   set N := ⌈Real.exp ((↑k : ℝ) / 8 * Real.log (1 + (↑d : ℝ) / (2 * ↑k)))⌉₊
   suffices hN : N * k ^ m ≤ (d - k - k + 1) ^ m by
     have h1 : k ^ m * (Nat.choose (d - k) j * N)
@@ -359,7 +351,7 @@ theorem ceil_exp_choose_le
   set dkk1 := d - k - k + 1
   have hk_pos_r : (0 : ℝ) < ↑k := Nat.cast_pos.mpr (by omega)
   have hkm_pos_r : (0 : ℝ) < ↑(k ^ m) := Nat.cast_pos.mpr hkm_pos
-  have h6k := ChernoffHelpers.base_ratio_ge_six d k hk1 h8kd
+  have h6k := ChernoffHelpers.base_ratio_ge_six hk1 h8kd
   have hdkk1_eq : (dkk1 : ℕ) = d - 2 * k + 1 := by omega
   have hdkk1_ge_6k : 6 * k ≤ dkk1 := by omega
   set ratio : ℝ := ↑dkk1 / ↑k
@@ -368,7 +360,7 @@ theorem ceil_exp_choose_le
     rw [ge_iff_le, le_div_iff₀ hk_pos_r]; exact_mod_cast hdkk1_ge_6k
   have hratio_ge1 : 1 ≤ ratio := by linarith
   have hE_le_rpow : E ≤ ratio ^ ((↑k : ℝ) / 2) := by
-    have h_exp := ChernoffHelpers.exp_le_ratio_pow (↑d : ℝ) (↑k : ℝ)
+    have h_exp := ChernoffHelpers.exp_le_ratio_pow
       (by exact_mod_cast hk1 : (↑k : ℝ) ≥ 1)
       (by exact_mod_cast h8kd : (↑d : ℝ) ≥ 8 * ↑k)
     suffices h : ((↑d : ℝ) - 2 * ↑k + 1) / ↑k = ratio from by rwa [h] at h_exp
@@ -414,7 +406,7 @@ theorem ceil_exp_choose_le
     have : ratio ^ m = ↑(dkk1 ^ m) / ↑(k ^ m) := by
       simp [ratio, div_pow, Nat.cast_pow]
     rw [this]
-    exact nat_div_cast_gt (dkk1 ^ m) (k ^ m) hkm_pos
+    exact nat_div_cast_gt hkm_pos
   have hN_le : N ≤ dkk1 ^ m / k ^ m := by
     rw [Nat.ceil_le]; linarith
   exact (Nat.le_div_iff_mul_le hkm_pos).mp hN_le
@@ -426,7 +418,6 @@ namespace SparseVarshamovGilbert
 /--
 [chernoff_counting_bound_ceil](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem chernoff_counting_bound_ceil
   {d k : ℕ}
   {x : SparseVec d k}
@@ -439,7 +430,7 @@ theorem chernoff_counting_bound_ceil
   rw [sparsevec_card]
   set E := Real.exp ((k : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * ↑k)))
   set N := ⌈E⌉₊
-  have hball := sparseBallCeil_card_le_tight d k hk hkd x
+  have hball := sparseBallCeil_card_le_tight (x := x) hk hkd
   have hkd' : k ≤ d := by omega
   calc (sparseBallCeil d k x).card * N
     ≤ (∑ j ∈ Finset.range ((k + 3) / 4),
@@ -453,15 +444,15 @@ theorem chernoff_counting_bound_ceil
       intro j hj
       rw [Finset.mem_range] at hj
       rw [mul_assoc]
-      exact Nat.mul_le_mul_left _ (ceil_exp_choose_le d k j hk hkd hj)
+      exact Nat.mul_le_mul_left _ (ceil_exp_choose_le hk hkd hj)
     _ ≤ Nat.choose d k := by
       have hdk : d = k + (d - k) := by omega
       have hvand : Nat.choose d k =
         ∑ j ∈ Finset.range (k + 1),
           Nat.choose k j * Nat.choose (d - k) (k - j) := by
         conv_lhs => rw [hdk]
-        rwa [Nat.add_choose_eq, ← Nat.succ_eq_add_one]
-          (fun i j => Nat.choose k i * Nat.choose (d - k) j) k
+        rw [Nat.add_choose_eq]
+        exact Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => k.choose i * (d - k).choose j) k
       rw [hvand]
       apply Finset.sum_le_sum_of_subset
       apply Finset.range_mono
@@ -474,7 +465,6 @@ namespace SparseVarshamovGilbert
 /--
 [chernoff_counting_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem chernoff_counting_bound
   {d k : ℕ}
   {x : SparseVec d k}
@@ -485,8 +475,8 @@ theorem chernoff_counting_bound
   (sparseBall d k x).card * ⌈Real.exp ((k : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * k)))⌉₊ ≤ Fintype.card (SparseVec d k) :=
 -- proof
   calc (sparseBall d k x).card * _ ≤ (sparseBallCeil d k x).card * _ :=
-    Nat.mul_le_mul_right _ (Finset.card_le_card (sparseBall_subset_sparseBallCeil d k x))
-    _ ≤ _ := chernoff_counting_bound_ceil d k hk hkd x
+      Nat.mul_le_mul_right _ (Finset.card_le_card (sparseBall_subset_sparseBallCeil (x := x)))
+    _ ≤ _ := chernoff_counting_bound_ceil (x := x) hk hkd
 
 end SparseVarshamovGilbert
 
@@ -495,7 +485,6 @@ namespace SparseVarshamovGilbert
 /--
 [chernoff_ball_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem chernoff_ball_bound
   {d k : ℕ}
 -- given
@@ -507,13 +496,13 @@ theorem chernoff_ball_bound
   let N := ⌈Real.exp ((k : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * k)))⌉₊
   have hkd' : k ≤ d := by omega
   let x₀ := mkSparseVec d k hkd'
-  have hbound := chernoff_counting_bound d k hk hkd x₀
-  have hself := self_mem_sparseBall d k hk x₀
+  have hbound := chernoff_counting_bound (x := x₀) hk hkd
+  have hself := self_mem_sparseBall (x := x₀) hk
   have hball_pos : 0 < (sparseBall d k x₀).card := Finset.card_pos.mpr ⟨x₀, hself⟩
   have hN_pos : 0 < N := Nat.one_le_ceil_iff.mpr (Real.exp_pos _)
   have hN_le : N ≤ Fintype.card (SparseVec d k) :=
     le_trans (Nat.le_mul_of_pos_left N hball_pos) hbound
-  exact ⟨N, hN_pos, Nat.le_ceil _, hN_le, fun x => chernoff_counting_bound d k hk hkd x⟩
+  exact ⟨N, hN_pos, Nat.le_ceil _, hN_le, fun x => chernoff_counting_bound (x := x) hk hkd⟩
 
 end SparseVarshamovGilbert
 
@@ -522,7 +511,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparseVecOfFin_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparseVecOfFin_injective
   {d : ℕ} :
 -- imply
@@ -541,7 +529,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparse_vec_k1_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparse_vec_k1_count
   {d : ℕ}
 -- given
@@ -555,15 +542,15 @@ theorem sparse_vec_k1_count
     have hd2_pos : (0 : ℝ) < 1 + (d : ℝ) / 2 := by positivity
     calc Real.exp ((1 : ℝ) / 8 * Real.log (1 + (d : ℝ) / 2))
       ≤ Real.exp (Real.log (1 + (d : ℝ) / 2)) := by
-        apply Real.exp_le_exp.mpr
-        apply mul_le_of_le_one_left (Real.log_nonneg (by have := Nat.cast_nonneg (α := ℝ) d; linarith))
-        linarith
+          apply Real.exp_le_exp.mpr
+          apply mul_le_of_le_one_left (Real.log_nonneg (by have := Nat.cast_nonneg (α := ℝ) d; linarith))
+          linarith
       _ = 1 + (d : ℝ) / 2 := Real.exp_log hd2_pos
       _ ≤ (d : ℝ) := by
         have : (d : ℝ) ≥ 8 := by exact_mod_cast hd8
         linarith
   ·
-    have h := Fintype.card_le_of_injective (sparseVecOfFin d) (sparseVecOfFin_injective d)
+    have h := Fintype.card_le_of_injective (sparseVecOfFin d) (sparseVecOfFin_injective)
     rwa [Fintype.card_fin] at h
 
 end SparseVarshamovGilbert
@@ -573,7 +560,6 @@ namespace SparseVarshamovGilbert
 /--
 [probabilistic_method_sparse_vg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem probabilistic_method_sparse_vg
   {d k : ℕ}
 -- given
@@ -585,7 +571,7 @@ theorem probabilistic_method_sparse_vg
   classical
   obtain rfl | hk2 := Nat.eq_or_lt_of_le hk
   ·
-    obtain ⟨hd_exp, hd_card⟩ := sparse_vec_k1_count d hkd
+    obtain ⟨hd_exp, hd_card⟩ := sparse_vec_k1_count hkd
     have hd_pos : 0 < d := by omega
     let T := (Finset.univ : Finset (SparseVec d 1))
     have hT_card : d ≤ T.card := by simp only [T, Finset.card_univ]; exact hd_card
@@ -594,7 +580,7 @@ theorem probabilistic_method_sparse_vg
       simp only [Nat.cast_one]
       calc (1 : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * 1))
         = Real.log (Real.exp ((1 : ℝ) / 8 * Real.log (1 + (d : ℝ) / 2))) := by
-          rw [Real.log_exp]; ring_nf
+            rw [Real.log_exp]; ring_nf
         _ ≤ Real.log (d : ℝ) := Real.log_le_log (Real.exp_pos _) hd_exp
         _ ≤ Real.log (T.card : ℝ) :=
           Real.log_le_log (Nat.cast_pos.mpr hd_pos) (Nat.cast_le.mpr hT_card)
@@ -604,20 +590,20 @@ theorem probabilistic_method_sparse_vg
       intro j k' _; simp [Nat.div_eq_of_lt (by norm_num : (1 : ℕ) < 2)]
   ·
     have hk2' : 2 ≤ k := hk2
-    obtain ⟨N, hN_pos, hN_exp, hN_le, hN_ball⟩ := chernoff_ball_bound d k hk2' hkd
+    obtain ⟨N, hN_pos, hN_exp, hN_le, hN_ball⟩ := chernoff_ball_bound hk2' hkd
     have hball_bound : ∀ x : SparseVec d k,
       (sparseBall d k x).card ≤ Fintype.card (SparseVec d k) / N :=
       fun x => (Nat.le_div_iff_mul_le hN_pos).mpr (hN_ball x)
     have hball_self : ∀ x : SparseVec d k, x ∈ sparseBall d k x := by
       intro x
-      simp only [sparseBall, Finset.mem_filter, Finset.mem_univ, true_and, hammingDist]
+      simp only [sparseBall, Finset.mem_filter, Finset.mem_univ, true_and, hammingDist, Set.mem_setOf_eq]
       simp [Finset.filter_false_of_mem]; omega
     have hball_symm : ∀ x y : SparseVec d k,
       y ∈ sparseBall d k x → x ∈ sparseBall d k y := by
       intro x y; simp only [sparseBall, Finset.mem_filter, Finset.mem_univ, true_and]
-      rw [hammingDist_comm y.val x.val]; exact id
+      rw [hammingDist_comm (f := y.val) (g := x.val)]; exact id
     let B := Fintype.card (SparseVec d k) / N
-    obtain ⟨T, hsize, hT_pack⟩ := greedy_packing_bound (sparseBall d k) B
+    obtain ⟨T, hsize, hT_pack⟩ := greedy_packing_bound (B := B)
       hball_self hball_symm hball_bound
     have hB_pos : 0 < B := Nat.div_pos hN_le hN_pos
     have hTN : N ≤ T.card := by
@@ -651,7 +637,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparse_varshamov_gilbert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparse_varshamov_gilbert
   {d k : ℕ}
 -- given
@@ -660,7 +645,7 @@ theorem sparse_varshamov_gilbert
 -- imply
   ∃ (M : ℕ) (_ : 0 < M) (ω : Fin M → (Fin d → Bool)), Real.log M ≥ (k : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * k)) ∧ (∀ j : Fin M, l0norm (ω j) = k) ∧ ∀ j k' : Fin M, j ≠ k' → hammingDist (ω j) (ω k') ≥ k / 2 :=
 -- proof
-  probabilistic_method_sparse_vg d k hk hkd
+  probabilistic_method_sparse_vg hk hkd
 
 end SparseVarshamovGilbert
 
@@ -669,7 +654,6 @@ namespace SparseVarshamovGilbert
 /--
 [chernoff_ball_bound_ceil](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem chernoff_ball_bound_ceil
   {d k : ℕ}
 -- given
@@ -681,16 +665,17 @@ theorem chernoff_ball_bound_ceil
   let N := ⌈Real.exp ((k : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * k)))⌉₊
   have hkd' : k ≤ d := by omega
   let x₀ := mkSparseVec d k hkd'
-  have hbound := chernoff_counting_bound_ceil d k hk hkd x₀
+  have hbound := chernoff_counting_bound_ceil (x := x₀) hk hkd
   have hself : x₀ ∈ sparseBallCeil d k x₀ := by
-    simp only [sparseBallCeil, Finset.mem_filter, Finset.mem_univ, true_and, hammingDist]
+    rw [sparseBallCeil, Finset.mem_filter]
+    simp only [Finset.mem_univ, true_and, hammingDist]
     have : (Finset.univ.filter fun i => x₀.val i ≠ x₀.val i) = ∅ := by ext i; simp
     rw [this, Finset.card_empty]; omega
   have hball_pos : 0 < (sparseBallCeil d k x₀).card := Finset.card_pos.mpr ⟨x₀, hself⟩
   have hN_pos : 0 < N := Nat.one_le_ceil_iff.mpr (Real.exp_pos _)
   have hN_le : N ≤ Fintype.card (SparseVec d k) :=
     le_trans (Nat.le_mul_of_pos_left N hball_pos) hbound
-  exact ⟨N, hN_pos, Nat.le_ceil _, hN_le, fun x => chernoff_counting_bound_ceil d k hk hkd x⟩
+  exact ⟨N, hN_pos, Nat.le_ceil _, hN_le, fun x => chernoff_counting_bound_ceil (x := x) hk hkd⟩
 
 end SparseVarshamovGilbert
 
@@ -699,7 +684,6 @@ namespace SparseVarshamovGilbert
 /--
 [blockSparseVec_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem blockSparseVec_injective
   {d k : ℕ}
 -- given
@@ -726,7 +710,6 @@ namespace SparseVarshamovGilbert
 /--
 [blockSparseVec_dist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem blockSparseVec_dist
   {d k : ℕ}
   {i j : Fin 8}
@@ -769,7 +752,6 @@ namespace SparseVarshamovGilbert
 /--
 [nat_ceil_half_ge_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem nat_ceil_half_ge_real
   {k : ℕ}
   {n : ℕ}
@@ -779,9 +761,10 @@ theorem nat_ceil_half_ge_real
   (n : ℝ) ≥ (k : ℝ) / 2 := by
 -- proof
   have h2 : k ≤ ((k + 1) / 2) * 2 := by omega
-  calc (k : ℝ) / 2 ≤ ((k + 1) / 2 : ℕ) := by
-    rw [div_le_iff₀ (by norm_num : (0:ℝ) < 2)]
-    exact_mod_cast h2
+  calc
+    _ ≤ (((k + 1) / 2 : ℕ) : ℝ) := by
+      rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)]
+      exact_mod_cast h2
     _ ≤ (n : ℝ) := by exact_mod_cast h
 
 end SparseVarshamovGilbert
@@ -791,7 +774,6 @@ namespace SparseVarshamovGilbert
 /--
 [hammingDist_pos_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem hammingDist_pos_of_ne
   {d : ℕ}
   {f g : Fin d → Bool}
@@ -812,7 +794,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparseBallCeil_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparseBallCeil_symm
   {d k : ℕ}
   {x y : SparseVec d k} :
@@ -820,7 +801,7 @@ theorem sparseBallCeil_symm
   y ∈ sparseBallCeil d k x → x ∈ sparseBallCeil d k y := by
 -- proof
   simp only [sparseBallCeil, Finset.mem_filter, Finset.mem_univ, true_and]
-  rw [hammingDist_comm y.val x.val]; exact id
+  rw [hammingDist_comm (f := y.val) (g := x.val)]; exact id
 
 end SparseVarshamovGilbert
 
@@ -829,7 +810,6 @@ namespace SparseVarshamovGilbert
 /--
 [self_mem_sparseBallCeil](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem self_mem_sparseBallCeil
   {d k : ℕ}
   {x : SparseVec d k}
@@ -838,7 +818,8 @@ theorem self_mem_sparseBallCeil
 -- imply
   x ∈ sparseBallCeil d k x := by
 -- proof
-  simp only [sparseBallCeil, Finset.mem_filter, Finset.mem_univ, true_and, hammingDist]
+  rw [sparseBallCeil, Finset.mem_filter]
+  simp only [Finset.mem_univ, true_and, hammingDist]
   have : (Finset.univ.filter fun i => x.val i ≠ x.val i) = ∅ := by ext i; simp
   rw [this, Finset.card_empty]; omega
 
@@ -849,7 +830,6 @@ namespace SparseVarshamovGilbert
 /--
 [sparse_vg_card_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 theorem sparse_vg_card_bound
   {d k : ℕ}
 -- given
@@ -862,7 +842,7 @@ theorem sparse_vg_card_bound
   obtain rfl | hk2 := Nat.eq_or_lt_of_le hk
   ·
     have hd8 : 8 ≤ d := by omega
-    obtain ⟨hd_exp, hd_card⟩ := sparse_vec_k1_count d hkd
+    obtain ⟨hd_exp, hd_card⟩ := sparse_vec_k1_count hkd
     have hd_pos : 0 < d := by omega
     let T := (Finset.univ : Finset (SparseVec d 1))
     have hT_card : d ≤ T.card := by simp only [T, Finset.card_univ]; exact hd_card
@@ -872,7 +852,7 @@ theorem sparse_vg_card_bound
       simp only [Nat.cast_one]
       calc (1 : ℝ) / 8 * Real.log (1 + (d : ℝ) / (2 * 1))
         = Real.log (Real.exp ((1 : ℝ) / 8 * Real.log (1 + (d : ℝ) / 2))) := by
-          rw [Real.log_exp]; ring_nf
+            rw [Real.log_exp]; ring_nf
         _ ≤ Real.log (d : ℝ) := Real.log_le_log (Real.exp_pos _) hd_exp
         _ ≤ Real.log (T.card : ℝ) :=
           Real.log_le_log (Nat.cast_pos.mpr hd_pos) (Nat.cast_le.mpr hT_card)
@@ -897,17 +877,17 @@ theorem sparse_vg_card_bound
     have hN_ge : (N : ℝ) ≥ expVal := Nat.le_ceil _
     by_cases hN8 : 8 ≤ N
     ·
-      obtain ⟨N', hN'_pos, hN'_exp, hN'_le, hN'_ball⟩ := chernoff_ball_bound_ceil d k hk2' hkd
+      obtain ⟨N', hN'_pos, hN'_exp, hN'_le, hN'_ball⟩ := chernoff_ball_bound_ceil hk2' hkd
       have hball_bound : ∀ x : SparseVec d k,
         (sparseBallCeil d k x).card ≤ Fintype.card (SparseVec d k) / N' :=
         fun x => (Nat.le_div_iff_mul_le hN'_pos).mpr (hN'_ball x)
       have hball_self : ∀ x : SparseVec d k, x ∈ sparseBallCeil d k x :=
-        fun x => self_mem_sparseBallCeil d k hk2' x
+        fun x => self_mem_sparseBallCeil (x := x) hk2'
       have hball_symm : ∀ x y : SparseVec d k,
         y ∈ sparseBallCeil d k x → x ∈ sparseBallCeil d k y :=
-        fun x y => sparseBallCeil_symm d k x y
+        fun _ _ => sparseBallCeil_symm
       let B := Fintype.card (SparseVec d k) / N'
-      obtain ⟨T, hsize, hT_pack⟩ := greedy_packing_bound (sparseBallCeil d k) B
+      obtain ⟨T, hsize, hT_pack⟩ := greedy_packing_bound (B := B)
         hball_self hball_symm hball_bound
       have hB_pos : 0 < B := Nat.div_pos hN'_le hN'_pos
       have hTN : N' ≤ T.card := by
@@ -942,7 +922,7 @@ theorem sparse_vg_card_bound
           intro h; exact hne (T.equivFin.symm.injective (Subtype.ext h))
         have := hT_pack _ hj_mem _ hk_mem hne'
         simp only [sparseBallCeil, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at this
-        exact nat_ceil_half_ge_real k _ this
+        exact nat_ceil_half_ge_real this
     ·
       push Not at hN8
       refine ⟨8, by norm_num, fun j => (blockSparseVec d k hkd j).val, le_refl _, ?_, ?_, ?_⟩
@@ -958,7 +938,7 @@ theorem sparse_vg_card_bound
         intro j; exact (blockSparseVec d k hkd j).property
       ·
         intro j k' hjk
-        have hdist := blockSparseVec_dist d k hk hkd j k' hjk
+        have hdist := blockSparseVec_dist hk hkd hjk
         have h1 : (k : ℝ) ≤ (hammingDist (blockSparseVec d k hkd j).val
           (blockSparseVec d k hkd k').val : ℝ) := Nat.cast_le.mpr hdist
         linarith [Nat.cast_nonneg (α := ℝ) k]
@@ -968,7 +948,6 @@ end SparseVarshamovGilbert
 /--
 [card_filter_val_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 private theorem card_filter_val_lt_eq
   {d k : ℕ}
 -- given
@@ -981,7 +960,6 @@ private theorem card_filter_val_lt_eq
 /--
 [l0norm_unitVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 private theorem l0norm_unitVec_eq
   {d : ℕ}
   {i : Fin d} :
@@ -993,7 +971,6 @@ private theorem l0norm_unitVec_eq
 /--
 [card_filter_interval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_14.lean)
 -/
-@[path]
 private theorem card_filter_interval_eq
   {d a k : ℕ}
 -- given

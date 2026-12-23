@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.IsingSusceptibilityPlus.Part2
 open MeasureTheory Filter Topology BoundedContinuousFunction StatMech StatMech.Sharpness
@@ -101,8 +102,9 @@ private lemma plusCorrWindowSet_bddAbove_eq
   {beta : ℝ}
   {n : ℕ} :
 -- imply
-  BddAbove {r : ℝ | ∃ L : Finset (Site d), L.card ≤ n ∧ r = plusCorrWindowSum d beta L} := by
+  sup[r : ℝ | ∃ L : Finset (Site d), L.card ≤ n ∧ r = plusCorrWindowSum d beta L] r < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Sharpness.plusCorrWindowSet_bddAbove beta n
 
 /--
@@ -287,3 +289,4 @@ private lemma finite_susceptibility_of_lt_tildeBetaCIsing_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

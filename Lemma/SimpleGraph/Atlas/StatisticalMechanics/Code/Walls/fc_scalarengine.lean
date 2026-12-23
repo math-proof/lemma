@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Walls.fc_scalarengine
 open Set Filter Topology StatMech StatMech.Walls
@@ -14,7 +15,7 @@ private lemma fc_almostMono_converges_eq
   (hδ : ∀ n, 0 ≤ δ n)
   (hsum : Summable δ)
   (hmono : ∀ n, a n - δ n ≤ a (n + 1))
-  (hbdd : BddAbove (range a)) :
+  (hbdd : sup[n] a n < ∞) :
 -- imply
   ∃ L, Tendsto a atTop (𝓝 L) := by
 -- proof
@@ -28,7 +29,7 @@ private lemma fc_almostMono_converges_subadditive_eq
   {a : ℕ → ℝ}
 -- given
   (hmono : ∀ n, a n ≤ a (n + 1))
-  (hbdd : BddAbove (range a)) :
+  (hbdd : sup[n] a n < ∞) :
 -- imply
   ∃ L, Tendsto a atTop (𝓝 L) := by
 -- proof
@@ -71,7 +72,7 @@ private lemma fc_scalar_converges_eq
   (hδ : ∀ j, 0 ≤ δ j)
   (hsum : Summable δ)
   (hdymono : ∀ j, g (2 ^ j) - δ j ≤ g (2 ^ (j + 1)))
-  (hbdd : BddAbove (range (fun j => g (2 ^ j))))
+  (hbdd : sup[j : ℕ] g (2 ^ j) < ∞)
   (hosc : Tendsto osc atTop (𝓝 0))
   (hsand : ∀ n, 1 ≤ n → |g n - g (2 ^ (Nat.log 2 n))| ≤ osc (Nat.log 2 n)) :
 -- imply
@@ -85,9 +86,10 @@ private lemma fc_scalar_converges_eq
 @[path]
 private lemma fc_scalar_converges_satisfiable_eq :
 -- imply
-  ∃ (g δ osc : ℕ → ℝ), (∀ j, 0 ≤ δ j) ∧ Summable δ ∧ (∀ j, g (2 ^ j) - δ j ≤ g (2 ^ (j + 1))) ∧ BddAbove (range (fun j => g (2 ^ j))) ∧ Tendsto osc atTop (𝓝 0) ∧ (∀ n, 1 ≤ n → |g n - g (2 ^ (Nat.log 2 n))| ≤ osc (Nat.log 2 n)) := by
+  ∃ (g δ osc : ℕ → ℝ), (∀ j, 0 ≤ δ j) ∧ Summable δ ∧ (∀ j, g (2 ^ j) - δ j ≤ g (2 ^ (j + 1))) ∧ sup[j : ℕ] g (2 ^ j) < ∞ ∧ Tendsto osc atTop (𝓝 0) ∧ (∀ n, 1 ≤ n → |g n - g (2 ^ (Nat.log 2 n))| ≤ osc (Nat.log 2 n)) := by
 -- proof
   apply StatMech.Walls.fc_scalar_converges_satisfiable
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

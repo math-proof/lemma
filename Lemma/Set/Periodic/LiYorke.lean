@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 
 
@@ -76,8 +77,10 @@ private lemma pullback_interval (F : ℝ → ℝ) (hF : Continuous F) (a b c d :
       hSc.inter isClosed_Iic
     have hA1ne : ({x : ℝ | x ∈ Set.Icc a b ∧ F x = c} ∩ Set.Iic t0).Nonempty :=
       ⟨s0, ⟨hs0mem, hs0eq⟩, hle⟩
-    have hA1bdd : BddAbove ({x : ℝ | x ∈ Set.Icc a b ∧ F x = c} ∩ Set.Iic t0) :=
-      ⟨t0, fun x hx => hx.2⟩
+    have hA1bdd : sup[x : ℝ | x ∈ ({x : ℝ | x ∈ Set.Icc a b ∧ F x = c} ∩ Set.Iic t0)] x < ∞ := by
+      rw [Set.image_id', Set.ofPred_mem_eq]
+      exact ⟨t0, fun x hx => hx.2⟩
+    simp only [Set.image_id', Set.ofPred_mem_eq] at hA1bdd
     set α := sSup ({x : ℝ | x ∈ Set.Icc a b ∧ F x = c} ∩ Set.Iic t0) with hαdef
     have hαmem := hA1c.csSup_mem hA1ne hA1bdd
     obtain ⟨⟨hαmem_ab, hαF⟩, hαt⟩ := hαmem
@@ -147,8 +150,10 @@ private lemma pullback_interval (F : ℝ → ℝ) (hF : Continuous F) (a b c d :
       hTc.inter isClosed_Iic
     have hA2ne : ({x : ℝ | x ∈ Set.Icc a b ∧ F x = d} ∩ Set.Iic s0c).Nonempty :=
       ⟨s0d, ⟨hs0d_mem, hs0d_eq⟩, hle_d⟩
-    have hA2bdd : BddAbove ({x : ℝ | x ∈ Set.Icc a b ∧ F x = d} ∩ Set.Iic s0c) :=
-      ⟨s0c, fun x hx => hx.2⟩
+    have hA2bdd : sup[x : ℝ | x ∈ ({x : ℝ | x ∈ Set.Icc a b ∧ F x = d} ∩ Set.Iic s0c)] x < ∞ := by
+      rw [Set.image_id', Set.ofPred_mem_eq]
+      exact ⟨s0c, fun x hx => hx.2⟩
+    simp only [Set.image_id', Set.ofPred_mem_eq] at hA2bdd
     set α := sSup ({x : ℝ | x ∈ Set.Icc a b ∧ F x = d} ∩ Set.Iic s0c) with hαdef
     have hαmem := hA2c.csSup_mem hA2ne hA2bdd
     obtain ⟨⟨hαmem_ab, hαF⟩, hαs⟩ := hαmem

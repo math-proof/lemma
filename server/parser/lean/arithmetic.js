@@ -137,7 +137,9 @@ export class LeanMul extends LeanArithmetic {
             n instanceof L.LeanArgsSpaceSeparated && !!n.factorialPowerLatexFormat();
         if (
             (rhs instanceof L.LeanParenthesis && rhs.arg instanceof LeanDiv) ||
-            (rhs instanceof L.LeanToken && /^\d+$/.test(rhs.text)) ||
+            // A cast can elide to a numeric literal (`(1 : T)` → `1`), and
+            // juxtaposing `-∞ 1` or `2 3` would merge the symbols.
+            (rhsShown instanceof L.LeanToken && /^\d+$/.test(rhsShown.text)) ||
             // any operator with a visible symbol (`•`, `*ᵥ`, `^`, …): juxtaposing
             // `a • 1` and `b • 1` would read as one term (`a • 1b • 1`)
             (rhs instanceof LeanArithmetic && !!rhs.command) ||
@@ -373,6 +375,22 @@ export class Lean_oplus extends LeanArithmetic {
 
     get operator() {
         return '⊕';
+    }
+}
+
+// Affine base change uses notation:max, tighter than function application.
+export class Lean_fracslash extends LeanArithmetic {
+    static { this.register(); }
+
+    static input_priority = 100;
+
+    get command() {
+        return '/';
+    }
+
+    strFormat() {
+        if (this.opLeadIndent != null || this.sep() === '\n') return super.strFormat();
+        return `%s${this.leftSpace ?? ' '}${this.operator}${this.rightSpace ?? ' '}%s`;
     }
 }
 

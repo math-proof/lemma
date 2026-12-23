@@ -1,10 +1,8 @@
 module
 
 public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
+public import Instance.DecidableEq.AlgebraicClosureRat
 public import Instance.EllipticCurve_FrobeniusTrace
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Instance.FreyPackage_GaloisRep
 
 @[expose] public section
 

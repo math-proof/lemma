@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Section_5_5.Part5
@@ -13,11 +14,12 @@ private lemma main
   {E: Set Chapter5.Real}
 -- given
   (hnon: E.Nonempty)
-  (hb: BddAbove E) :
+  (hb: (sup[z | z ∈ E] z < ∞)) :
 -- imply
-  (sup E).IsFinite :=
+  (sup E).IsFinite := by
 -- proof
-  Chapter5.ExtendedReal.sup_of_bounded_finite hnon hb
+  simp only [Set.image_id'] at *
+  exact Chapter5.ExtendedReal.sup_of_bounded_finite hnon hb
 
 
 -- created on 2026-10-22

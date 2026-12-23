@@ -423,8 +423,7 @@ private lemma main
     rw [heq n]
     exact hnorm n
   have hbdd : ∀ᵐ ω ∂(M θ),
-      BddAbove (Set.range fun j =>
-        |r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)|) := by
+      sup[j] |r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)| < ∞ := by
     filter_upwards [hr_bd, hVbd] with ω hr hV
     refine ⟨2 / (1 - γ) * |R|, ?_⟩
     rintro _ ⟨j, rfl⟩
@@ -1337,4 +1336,4 @@ private lemma main
 
 
 -- created on 2026-11-11
--- updated on 2026-12-19
+-- updated on 2026-12-23

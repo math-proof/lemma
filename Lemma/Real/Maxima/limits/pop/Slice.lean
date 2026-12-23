@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Syntax.Order.ExprWithLimits
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -16,7 +17,7 @@ private lemma main
   unfold Maxima
   simp only [Set.image_univ]
   change (⨆ w, f w) = ⨆ a : D, ⨆ v : Fin k → D, f (Fin.snoc v a)
-  have hb : ∀ a : D, BddAbove (Set.range fun v : Fin k → D => f (Fin.snoc v a)) := fun a => Set.finite_range _ |>.bddAbove
+  have hb : ∀ a : D, (sup[v : Fin k → D] f (Fin.snoc v a) < ∞) := fun a => Set.finite_range _ |>.bddAbove
   apply le_antisymm
   ·
     refine ciSup_le fun w => ?_

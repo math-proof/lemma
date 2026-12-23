@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FK.BoxFeketePerVolume.Part2
 open MeasureTheory Set Filter Topology Real StatMech StatMech.FK
@@ -14,7 +15,7 @@ private lemma bpv_almost_mono_converges_eq
   (hδ : ∀ n, 0 ≤ δ n)
   (hsum : Summable δ)
   (hmono : ∀ n, a n - δ n ≤ a (n + 1))
-  (hbdd : BddAbove (range a)) :
+  (hbdd : sup[n] a n < ∞) :
 -- imply
   ∃ L, Tendsto a atTop (𝓝 L) := by
 -- proof
@@ -57,7 +58,7 @@ private lemma bpv_perVolume_converges_eq
   (hδ : ∀ j, 0 ≤ δ j)
   (hsum : Summable δ)
   (hdymono : ∀ j, g (2 ^ j) - δ j ≤ g (2 ^ (j + 1)))
-  (hbdd : BddAbove (range (fun j => g (2 ^ j))))
+  (hbdd : sup[j : ℕ] g (2 ^ j) < ∞)
   (hosc : Tendsto osc atTop (𝓝 0))
   (hsand : ∀ n, 1 ≤ n → |g n - g (2 ^ (Nat.log 2 n))| ≤ osc (Nat.log 2 n)) :
 -- imply
@@ -100,7 +101,7 @@ private lemma bpv_exists_convex_ivPressure_of_perVolume_eq
 private lemma bpv_perVolumeFreeEnergyData_satisfiable_eq
   {d : ℕ} :
 -- imply
-  ∃ (g δ osc : ℕ → ℝ), (∀ j, 0 ≤ δ j) ∧ Summable δ ∧ (∀ j, g (2 ^ j) - δ j ≤ g (2 ^ (j + 1))) ∧ BddAbove (range (fun j => g (2 ^ j))) ∧ Tendsto osc atTop (𝓝 0) ∧ (∀ n, 1 ≤ n → |g n - g (2 ^ (Nat.log 2 n))| ≤ osc (Nat.log 2 n)) := by
+  ∃ (g δ osc : ℕ → ℝ), (∀ j, 0 ≤ δ j) ∧ Summable δ ∧ (∀ j, g (2 ^ j) - δ j ≤ g (2 ^ (j + 1))) ∧ sup[j : ℕ] g (2 ^ j) < ∞ ∧ Tendsto osc atTop (𝓝 0) ∧ (∀ n, 1 ≤ n → |g n - g (2 ^ (Nat.log 2 n))| ≤ osc (Nat.log 2 n)) := by
 -- proof
   apply StatMech.FK.bpv_perVolumeFreeEnergyData_satisfiable
 
@@ -155,3 +156,4 @@ private lemma bpv_residue_remark_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

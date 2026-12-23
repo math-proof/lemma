@@ -101,6 +101,7 @@ private lemma satisfiesLDP
       have hcount : countVec (fun i => (η i).val) a = countVec η ⟨a, h⟩ := by
         simp only [countVec]
         refine Finset.sum_congr rfl fun i _ => ?_
+        change (if (η i).val = a then 1 else 0) = (if η i = ⟨a, h⟩ then 1 else 0)
         if hi : (η i).val = a then
           simp [show η i = ⟨a, h⟩ from Subtype.ext hi]
         else
@@ -113,6 +114,7 @@ private lemma satisfiesLDP
       have hcount : countVec (fun i => (η i).val) a = 0 := by
         simp only [countVec]
         refine Finset.sum_eq_zero fun i _ => ?_
+        change (if (η i).val = a then 1 else 0) = 0
         have : (η i).val ≠ a := by
           intro heq
           exact h (by simpa [heq] using (η i).prop)
@@ -289,4 +291,4 @@ private lemma main
 
 
 -- created on 2026-11-02
--- updated on 2026-12-06
+-- updated on 2026-12-23

@@ -1,7 +1,7 @@
-import Def.Data.Vector.Basic
-import Instance.Data.Fin.Coe
+import Instance.Coe.FunctionFin.FunctionFin
+import Def.FunctionFin.FunctionFin.Function
+import Initialize.Tactic.Attr.Basic
 import Instance.Data.Vector.Basic.Arithmetic
-import Theorem.Data.Vector.Basic
 
 
 @[path]

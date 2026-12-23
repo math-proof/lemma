@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.NormedSpace.BanachSpace
 open Set Metric
@@ -41,9 +42,10 @@ over the closed unit ball. -/
 private lemma norm_eq_sSup_re_closedBall {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] (y : StrongDual 𝕜 E) :
   ‖y‖ = sSup ((fun x => RCLike.re (y x)) '' Metric.closedBall (0 : E) 1) := by
-  have hbdd : BddAbove ((fun x => RCLike.re (y x)) '' Metric.closedBall (0 : E) 1) := by
+  have hbdd : sup[x | x ∈ Metric.closedBall (0 : E) 1] RCLike.re (y x) < ∞ := by
     refine ⟨‖y‖, ?_⟩
     rintro s ⟨x, hx, rfl⟩
+    change x ∈ Metric.closedBall (0 : E) 1 at hx
     rw [mem_closedBall_zero_iff] at hx
     calc RCLike.re (y x) ≤ ‖y x‖ := RCLike.re_le_norm _
       _ ≤ ‖y‖ * ‖x‖ := ContinuousLinearMap.le_opNorm _ _

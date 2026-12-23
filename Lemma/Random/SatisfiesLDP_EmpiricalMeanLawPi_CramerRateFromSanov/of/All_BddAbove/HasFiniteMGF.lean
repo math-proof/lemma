@@ -1,4 +1,5 @@
 import Def.Probability.CramerTheorem
+import Syntax.Order.Sup
 import Lemma.Random.SatisfiesLDP
 import Theorem.v1.Atlas.Probability.code.CramerBarycenter
 import Theorem.v1.Atlas.Probability.code.CramerRateIDCore
@@ -8,8 +9,10 @@ open scoped ENNReal Topology InnerProductSpace
 
 
 /--
-Sanov-contracted empirical-mean LDP under `HasFiniteMGF` + global FY
-`BddAbove` (`ForallBddAbove`), with rate `cramerRateFromSanov`.
+The empirical mean satisfies a large deviation principle with rate
+`cramerRateFromSanov` when the moment-generating function and the convex
+conjugate of its logarithm are both finite everywhere. The proof approximates
+the mean by bounded sample means and applies the contraction principle.
 -/
 @[path]
 private lemma main
@@ -18,8 +21,7 @@ private lemma main
 -- given
   (hMGF : HasFiniteMGF μ₀)
   (hbdd : ∀ y : EuclideanSpace ℝ (Fin d),
-    BddAbove (Set.range fun t : EuclideanSpace ℝ (Fin d) =>
-      ⟪t, y⟫_ℝ - logMGFVec (fun x : EuclideanSpace ℝ (Fin d) => x) μ₀ t)) :
+    sup[t : EuclideanSpace ℝ (Fin d)] ⟪t, y⟫_ℝ - logMGFVec (fun x : EuclideanSpace ℝ (Fin d) => x) μ₀ t < ∞) :
 -- imply
   SatisfiesLDP (fun n => empiricalMeanLawPi μ₀ n) (cramerRateFromSanov μ₀) := by
 -- proof
@@ -51,4 +53,4 @@ private lemma main
 
 
 -- created on 2026-11-04
--- updated on 2026-11-17
+-- updated on 2026-12-23

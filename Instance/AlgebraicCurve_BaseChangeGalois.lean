@@ -176,7 +176,7 @@ def degZeroSMulHom (g : SemilinearAut K F) :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F) :=
   ((DistribSMul.toAddMonoidHom (Divisor K F) g).domRestrict
     (Divisor.degZero (K := K) (F := F))).codRestrict _
-    (fun D => smul_mem_degZero g D.2)
+    (fun D => by exact smul_mem_degZero g D.2)
 
 private theorem coe_degZeroSMulHom (g : SemilinearAut K F)
     (D : Divisor.degZero (K := K) (F := F)) :
@@ -223,7 +223,7 @@ private theorem smul_mem_torsion (g : SemilinearAut K F) {n : ℕ} {x : Pic0 K F
   exact smul_zero (A := Pic0 K F) g
 
 instance instSMulTorsion (n : ℕ) : SMul (SemilinearAut K F) (Pic0.torsion K F n) :=
-  ⟨fun g x => ⟨g • (x : Pic0 K F), smul_mem_torsion g x.property⟩⟩
+  ⟨fun g x => ⟨g • (x : Pic0 K F), by exact smul_mem_torsion g x.property⟩⟩
 
 instance instDistribMulActionTorsion (n : ℕ) :
     DistribMulAction (SemilinearAut K F) (Pic0.torsion K F n) where

@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib.Topology.Order.Compact
 import Initialize.Tactic.Attr.Basic
 
@@ -13,7 +14,7 @@ private lemma main
   : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, f x ≤ M := by
   -- proof
   have hcompact : IsCompact (Set.Icc a b) := isCompact_Icc
-  have hbdd : BddAbove (f '' Set.Icc a b) := hcompact.bddAbove_image hcont
+  have hbdd : sup[z | z ∈ Set.Icc a b] f z < ∞ := hcompact.bddAbove_image hcont
   rcases hbdd with ⟨M, hM⟩
   refine ⟨M, fun x hx => hM (Set.mem_image_of_mem f hx)⟩
 

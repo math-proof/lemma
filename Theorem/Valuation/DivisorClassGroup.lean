@@ -14,6 +14,7 @@ public import Structure.AlgebraicCurve_Place
 public import Abbrev.AlgebraicCurve_DivisorClassGroup
 public import Class.AlgebraicCurve_DivisorClassGroup
 public import Instance.AlgebraicCurve_DivisorClassGroup
+public import Def.AlgebraicCurve_DivisorClassGroup
 
 public noncomputable section
 

@@ -3,7 +3,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { findTop, splitTop } from './scan.js';
+import { binderCommand, findTop, splitTop } from './scan.js';
 import { parseAst } from './astRules.js';
 import { Lean } from '../../server/parser/lean/base.js';
 
@@ -803,14 +803,23 @@ function attrBlock(code, line, col) {
 export function lemmaNamespace(ctx) {
     if (!ctx.isLemmaFile) return;
     const { P } = ctx;
+    const checkAlias = ctx.ruleEnabled('lemma-public-alias') && !/\.echo\.lean$/.test(ctx.file ?? '');
     for (let i = 0; i < P.code.length; i++) {
         const line = P.code[i];
+        if (checkAlias && /^\s*public\s+alias\b/.test(line)) {
+            const name = /:=\s*([^\s]+)\s*$/.exec(line)?.[1];
+            const module = ctx.file?.replace(/\\/g, '/').match(/(?:^|\/)Lemma\/(.+)\.lean$/)?.[1].replaceAll('/', '.');
+            const exported = module && name && ctx.decls.some(d =>
+                d.line < i && d.name === name && hasPathAttribute(ctx, d));
+            const canonical = exported ? ` \`${module}${name === 'main' ? '' : '.' + name}\`` : '';
+            ctx.warn('lemma-public-alias', i + 1, line.indexOf('public') + 1,
+                `use the canonical \`@[path]\` export${canonical} in callers and remove \`${line.trim()}\``);
+            continue;
+        }
         let kind = null;
         if (/^namespace\s+\S/.test(line)) kind = 'namespace';
         else if (/^section\s+\S/.test(line)) kind = 'section';
-        else if (/^variables\b/.test(line)) kind = 'variables';
-        else if (/^variable\b/.test(line)) kind = 'variable';
-        else if (/^universe\b/.test(line)) kind = 'universe';
+        else kind = binderCommand(line);
         if (!kind) continue;
         const shown = (P.raw[i] ?? '').trim();
         ctx.warn(

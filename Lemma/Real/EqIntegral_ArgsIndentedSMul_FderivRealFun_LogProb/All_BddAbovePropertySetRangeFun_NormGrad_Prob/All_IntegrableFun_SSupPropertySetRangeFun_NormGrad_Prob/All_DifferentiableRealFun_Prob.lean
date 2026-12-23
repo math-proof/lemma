@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Syntax.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Lemma.Real.SMul_FderivRealFun_LogProb.eq.FderivRealFun_Prob.All_DifferentiableRealFun_Prob
@@ -21,7 +22,7 @@ private lemma main
 -- given
   (h₀ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₁ : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hBdd : ∀ sₜ aₜ, (sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞))
   (θ : Θ)
   (sₜ : 𝒮) :
 -- imply

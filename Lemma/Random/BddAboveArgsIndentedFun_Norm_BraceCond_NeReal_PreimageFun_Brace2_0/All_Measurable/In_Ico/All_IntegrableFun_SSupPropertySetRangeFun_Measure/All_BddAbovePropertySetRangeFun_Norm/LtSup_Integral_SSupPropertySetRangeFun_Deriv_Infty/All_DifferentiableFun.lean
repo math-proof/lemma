@@ -19,15 +19,14 @@ private lemma main
 -- given
   (h₀ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₁ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂ReferenceMeasure.measure) < ∞)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
   (h₄ : γ ∈ Set.Ico 0 1)
   (h₅ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
   (R : ℝ)
   (θ : Θ) :
 -- imply
-  BddAbove ((fun p : ℕ × 𝒮 => ‖fderiv ℝ (fun θ => M.V0 R θ γ p.2) θ‖) ''
-    {p | (M θ).real ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω p.1).2.1) ⁻¹' {p.2}) ≠ 0}) := by
+  sup[p : ℕ × 𝒮 | (M θ).real ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω p.1).2.1) ⁻¹' {p.2}) ≠ 0] ‖fderiv ℝ (fun θ => M.V0 R θ γ p.2) θ‖ < ∞ := by
 -- proof
   obtain ⟨Cg, hCg⟩ := id h₁
   have hg : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂ReferenceMeasure.measure ≤ Cg := by
@@ -64,4 +63,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-23

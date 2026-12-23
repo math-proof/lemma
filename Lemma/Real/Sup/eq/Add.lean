@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
 
@@ -9,12 +10,12 @@ private lemma main
   {h : ℝ}
 -- given
   (h₀ : S.Nonempty)
-  (h₁ : BddAbove (f '' S)) :
+  (h₁ : sup[z | z ∈ S] f z < ∞) :
 -- imply
   sSup ((fun x => f x + h) '' S) = sSup (f '' S) + h := by
 -- proof
   have hne : ((fun x => f x + h) '' S).Nonempty := h₀.image _
-  have hb : BddAbove ((fun x => f x + h) '' S) := by
+  have hb : (sup[z | z ∈ S] f z + h < ∞) := by
     obtain ⟨b, hb⟩ := h₁
     refine ⟨b + h, fun z hz => ?_⟩
     obtain ⟨x, hx, rfl⟩ := hz
@@ -23,7 +24,7 @@ private lemma main
   apply le_antisymm
   · apply csSup_le hne
     rintro _ ⟨x, hx, rfl⟩
-    have h₃ := add_le_add_right (le_csSup h₁ (Set.mem_image_of_mem f hx)) h
+    have h₃ := add_le_add_right (le_csSup (s := f '' S) h₁ (Set.mem_image_of_mem f hx)) h
     linarith
   · have h₂ : ∀ z ∈ f '' S, z ≤ sSup ((fun x => f x + h) '' S) - h := by
       rintro _ ⟨x, hx, rfl⟩

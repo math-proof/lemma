@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.FC.WrittenOnTheWallII_GraphConjecture314_conjecture314
 open WrittenOnTheWallII WrittenOnTheWallII.GraphConjecture314
@@ -175,14 +176,15 @@ private lemma no_inducedP5 (G : SimpleGraph α) [DecidableRel G.Adj]
   obtain ⟨s, hs, htree, hdeg⟩ := inducedP5_witness G a b c d e
     habn hacn hadn haen hbcn hbdn hben hcdn hcen hden
     hab hbc hcd hde hac had hae hbd hbe hce
-  have hbdd : BddAbove {n : ℕ | ∃ s : Finset α, s.card = n ∧
+  have hbdd : sup[n : ℕ | ∃ s : Finset α, s.card = n ∧
     (G.induce (s : Set α)).IsTree ∧
-    ∀ v : (s : Set α), (G.induce (s : Set α)).degree v ≤ 2} := by
+    ∀ v : (s : Set α), (G.induce (s : Set α)).degree v ≤ 2] n < ∞ := by
+    rw [Set.image_id']
     refine ⟨Fintype.card α, ?_⟩
     rintro n ⟨t, rfl, -, -⟩
     exact Finset.card_le_univ t
   have hfive : 5 ≤ largestInducedPathSize G := by
-    apply le_csSup hbdd
+    apply le_csSup (by simpa only [Set.image_id'] using hbdd)
     exact ⟨s, hs, htree, hdeg⟩
   omega
 

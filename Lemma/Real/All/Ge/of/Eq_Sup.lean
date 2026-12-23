@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Data.Set.Sets
 
@@ -8,7 +9,7 @@ private lemma main
   {f : ℝ → ℝ}
 -- given
   (hab : a < b)
-  (hbdd : BddAbove (f '' Set.Ioo a b))
+  (hbdd : sup[z | z ∈ Set.Ioo a b] f z < ∞)
   (h : M = sSup (f '' Set.Ioo a b)) :
 -- imply
   ∀ x ∈ Set.Ioo a b, M ≥ f x := by

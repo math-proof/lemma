@@ -1,5 +1,5 @@
 import Mathlib
-import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
 import Def.MeasureTheory.Integral.CarlemanStieltjesCriterion
 open Filter MeasureTheory Set
 open scoped BigOperators Topology
@@ -11,7 +11,6 @@ namespace MetaMathlibExt
 /--
 [carleman_tsum_nat_add_sq_inv_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_tsum_nat_add_sq_inv_le (k : ℕ) :
   (k + 1 : ℝ) * ∑' n : ℕ, ((n : ℝ) + k + 1) ^ (-2 : ℝ) ≤ 2 := by
   let f : ℝ → ℝ := fun x => x ^ (-2 : ℝ)
@@ -90,7 +89,6 @@ namespace MetaMathlibExt
 /--
 [carleman_geometric_mean_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_geometric_mean_le (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) (n : ℕ) :
   (∏ k ∈ Finset.range (n + 1), a k) ^ (((n + 1 : ℕ) : ℝ)⁻¹) ≤
     Real.exp 1 * (∑ k ∈ Finset.range (n + 1), (k + 1 : ℝ) * a k) /
@@ -151,7 +149,6 @@ namespace MetaMathlibExt
 /--
 [summable_geometric_means](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 lemma summable_geometric_means
   {a : ℕ → ℝ}
 -- given
@@ -270,7 +267,6 @@ namespace MetaMathlibExt
 /--
 [carleman_prod_ratios](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_prod_ratios (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n) (n : ℕ) :
   (∏ k ∈ Finset.range (n + 1), M k / M (k + 1)) = M 0 / M (n + 1) := by
   induction n with
@@ -286,7 +282,6 @@ namespace MetaMathlibExt
 /--
 [carleman_not_summable_ratios](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_not_summable_ratios (M m : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hMzero : M 0 = 4) (heven : ∀ n, M (2 * (n + 1)) = 4 * m n)
   (hmpos : ∀ n, 0 < m n)
@@ -337,7 +332,6 @@ namespace MetaMathlibExt
 /--
 [carleman_ratio_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_ratio_mono (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hlog : ∀ n, M (n + 1) ^ 2 ≤ M n * M (n + 2)) :
   Monotone (fun n => M (n + 1) / M n) := by
@@ -353,7 +347,6 @@ namespace MetaMathlibExt
 /--
 [carleman_div_le_ratio_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_div_le_ratio_pow (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hlog : ∀ n, M (n + 1) ^ 2 ≤ M n * M (n + 2))
   {j k q : ℕ} (hq : 0 < q) (hjk : j + k ≤ q) :
@@ -387,7 +380,6 @@ namespace MetaMathlibExt
 /--
 [carleman_iteratedDeriv_iteratedDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_iteratedDeriv_iteratedDeriv {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (j k : ℕ) :
   iteratedDeriv k (iteratedDeriv j f) = iteratedDeriv (j + k) f := by
@@ -401,7 +393,6 @@ namespace MetaMathlibExt
 /--
 [carleman_contDiff_iteratedDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_contDiff_iteratedDeriv {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (hf : ContDiff ℝ (↑(⊤ : ℕ∞)) f) (j : ℕ) :
   ContDiff ℝ (↑(⊤ : ℕ∞)) (iteratedDeriv j f) := by
@@ -414,7 +405,6 @@ namespace MetaMathlibExt
 /--
 [carleman_affine_iteratedDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_affine_iteratedDeriv {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (g : ℝ → E) (hg : ContDiff ℝ (↑(⊤ : ℕ∞)) g)
   (x y t : ℝ) (k : ℕ) :
@@ -437,7 +427,6 @@ namespace MetaMathlibExt
 /--
 [carleman_contDiff_affine](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_contDiff_affine {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (g : ℝ → E) (hg : ContDiff ℝ (↑(⊤ : ℕ∞)) g)
   (x y : ℝ) :
@@ -451,7 +440,6 @@ namespace MetaMathlibExt
 /--
 [carleman_taylor_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_taylor_bound {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] (g : ℝ → E)
   (hg : ContDiff ℝ (↑(⊤ : ℕ∞)) g) (C : ℝ) (r : ℕ) (hr : 0 < r) (x y : ℝ)
@@ -490,7 +478,6 @@ namespace MetaMathlibExt
 /--
 [carleman_exp_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_exp_sum_bound (z : ℝ) (hz : 0 ≤ z) (r : ℕ) (hr : 0 < r) :
   (∑ k ∈ Finset.range r, z ^ k / (k.factorial : ℝ)) +
     z ^ r / ((r - 1).factorial : ℝ) ≤ Real.exp (2 * z) := by
@@ -524,7 +511,6 @@ namespace MetaMathlibExt
 /--
 [carleman_normalizedDeriv_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_normalizedDeriv_nonneg {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (n : ℕ) (x : ℝ) : 0 ≤ carlemanNormalizedDeriv f M n x := by
@@ -538,7 +524,6 @@ namespace MetaMathlibExt
 /--
 [carleman_normalizedDeriv_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_normalizedDeriv_le {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hbound : ∀ n x, ‖iteratedDeriv n f x‖ ≤ M n) (n : ℕ) (x : ℝ) :
@@ -558,11 +543,12 @@ namespace MetaMathlibExt
 /--
 [carleman_normalizedDeriv_bddAbove](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_normalizedDeriv_bddAbove {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hbound : ∀ n x, ‖iteratedDeriv n f x‖ ≤ M n) (x : ℝ) :
-  BddAbove (Set.range fun n => carlemanNormalizedDeriv f M n x) := by
+-- imply
+  sup[n] carlemanNormalizedDeriv f M n x < ∞ := by
+-- proof
   use 1
   rintro _ ⟨n, rfl⟩
   have hpow : (1 : ℝ) ≤ (Real.exp 1) ^ n :=
@@ -577,7 +563,6 @@ namespace MetaMathlibExt
 /--
 [carleman_normalizedDeriv_le_bang](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_normalizedDeriv_le_bang {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hbound : ∀ n x, ‖iteratedDeriv n f x‖ ≤ M n) (n : ℕ) (x : ℝ) :
@@ -591,7 +576,6 @@ namespace MetaMathlibExt
 /--
 [carleman_iteratedDeriv_le_bang](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_iteratedDeriv_le_bang {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hbound : ∀ n x, ‖iteratedDeriv n f x‖ ≤ M n) (n : ℕ) (x : ℝ) :
@@ -609,7 +593,6 @@ namespace MetaMathlibExt
 /--
 [carleman_bang_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_bang_nonneg {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hbound : ∀ n x, ‖iteratedDeriv n f x‖ ≤ M n) (x : ℝ) :
@@ -624,7 +607,6 @@ namespace MetaMathlibExt
 /--
 [carleman_taylor_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_taylor_sum_bound {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hlog : ∀ n, M (n + 1) ^ 2 ≤ M n * M (n + 2))
@@ -672,7 +654,6 @@ namespace MetaMathlibExt
 /--
 [carleman_taylor_remainder_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_taylor_remainder_bound {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hMpos : ∀ n, 0 < M n)
   (hlog : ∀ n, M (n + 1) ^ 2 ≤ M n * M (n + 2))
@@ -720,7 +701,6 @@ namespace MetaMathlibExt
 /--
 [carleman_normalizedDeriv_growth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_normalizedDeriv_growth {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] (f : ℝ → E) (M : ℕ → ℝ)
   (hf : ContDiff ℝ (↑(⊤ : ℕ∞)) f) (hMpos : ∀ n, 0 < M n)
@@ -813,7 +793,6 @@ namespace MetaMathlibExt
 /--
 [carleman_bang_growth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_bang_growth {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] (f : ℝ → E) (M : ℕ → ℝ)
   (hf : ContDiff ℝ (↑(⊤ : ℕ∞)) f) (hMpos : ∀ n, 0 < M n)
@@ -833,7 +812,6 @@ namespace MetaMathlibExt
 /--
 [carleman_continuous_normalizedDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_continuous_normalizedDeriv {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hf : ContDiff ℝ (↑(⊤ : ℕ∞)) f) (n : ℕ) :
   Continuous (carlemanNormalizedDeriv f M n) := by
@@ -848,7 +826,6 @@ namespace MetaMathlibExt
 /--
 [carleman_continuous_bangFunction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_continuous_bangFunction {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (f : ℝ → E) (M : ℕ → ℝ) (hf : ContDiff ℝ (↑(⊤ : ℕ∞)) f)
   (hMpos : ∀ n, 0 < M n) (hbound : ∀ n x, ‖iteratedDeriv n f x‖ ≤ M n) :
@@ -917,7 +894,6 @@ namespace MetaMathlibExt
 /--
 [carleman_level_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_level_sequence (B : ℝ → ℝ) (hB : Continuous B) (hB0 : B 0 = 0)
   (x : ℝ) (N : ℕ) (hBx : ((Real.exp 1) ^ N)⁻¹ ≤ B x) :
   ∃ t : ℕ → ℝ, (∀ n, t n ∈ Icc 0 1) ∧
@@ -974,7 +950,6 @@ namespace MetaMathlibExt
 /--
 [carleman_eq_zero_of_iteratedDeriv_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private theorem carleman_eq_zero_of_iteratedDeriv_bound {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] (f : ℝ → E) (M : ℕ → ℝ)
   (hf : ContDiff ℝ (↑(⊤ : ℕ∞)) f) (hMpos : ∀ n, 0 < M n)
@@ -1093,7 +1068,6 @@ namespace MetaMathlibExt
 /--
 [carleman_ae_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_ae_nonneg {σ : Measure ℝ} (hs : σ (Iio 0) = 0) :
   ∀ᵐ x ∂σ, 0 ≤ x := by
   rw [ae_iff]
@@ -1106,7 +1080,6 @@ namespace MetaMathlibExt
 /--
 [carleman_moment_eq_integral_abs_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_moment_eq_integral_abs_pow {σ : Measure ℝ}
   (hs : σ (Iio 0) = 0) (k : ℕ) :
   ProbabilityTheory.moment id k σ = ∫ x, |x| ^ k ∂σ := by
@@ -1122,7 +1095,6 @@ namespace MetaMathlibExt
 /--
 [carleman_eq_dirac_zero_of_moment_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_eq_dirac_zero_of_moment_eq_zero
   (σ : Measure ℝ) [IsProbabilityMeasure σ] (hs : σ (Iio 0) = 0)
   (k : ℕ) (hint : Integrable (fun x : ℝ => |x| ^ k) σ)
@@ -1152,8 +1124,8 @@ namespace MetaMathlibExt
 /--
 [carleman_memLp_id_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
-private lemma carleman_memLp_id_nat {σ : Measure ℝ} [IsFiniteMeasure σ] (n : ℕ)
+private lemma carleman_memLp_id_nat
+  {σ : Measure ℝ} [IsFiniteMeasure σ] (n : ℕ)
   (h : Integrable (fun x : ℝ => |x| ^ n) σ) : MemLp id n σ := by
   by_cases hn : n = 0
   · subst n
@@ -1169,7 +1141,6 @@ namespace MetaMathlibExt
 /--
 [carleman_memLp_sqrt_map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_memLp_sqrt_map (σ : Measure ℝ) [IsProbabilityMeasure σ]
   (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (n : ℕ) :
@@ -1200,7 +1171,6 @@ namespace MetaMathlibExt
 /--
 [carleman_memLp_neg_sqrt_map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_memLp_neg_sqrt_map (σ : Measure ℝ) [IsProbabilityMeasure σ]
   (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (n : ℕ) :
@@ -1221,7 +1191,6 @@ namespace MetaMathlibExt
 /--
 [carleman_map_sq_symmetrization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_map_sq_symmetrization (σ : Measure ℝ) (hs : σ (Iio 0) = 0) :
   (carlemanSymmetrization σ).map (fun x : ℝ => x ^ 2) = σ + σ := by
   unfold carlemanSymmetrization
@@ -1243,7 +1212,6 @@ namespace MetaMathlibExt
 /--
 [carleman_add_self_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_add_self_injective {σ τ : Measure ℝ} (h : σ + σ = τ + τ) : σ = τ := by
   ext s hs
   have heq : σ s + σ s = τ s + τ s := by
@@ -1267,7 +1235,6 @@ namespace MetaMathlibExt
 /--
 [carleman_memLp_symmetrization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_memLp_symmetrization (σ : Measure ℝ) [IsProbabilityMeasure σ]
   (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (n : ℕ) :
@@ -1287,7 +1254,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integrable_abs_pow_symmetrization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integrable_abs_pow_symmetrization
   (σ : Measure ℝ) [IsProbabilityMeasure σ] (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (n : ℕ) :
@@ -1305,8 +1271,8 @@ namespace MetaMathlibExt
 /--
 [carleman_integrable_pow_of_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
-private lemma carleman_integrable_pow_of_memLp {ρ : Measure ℝ} [IsFiniteMeasure ρ] (n : ℕ)
+private lemma carleman_integrable_pow_of_memLp
+  {ρ : Measure ℝ} [IsFiniteMeasure ρ] (n : ℕ)
   (h : MemLp id n ρ) : Integrable (fun x : ℝ => x ^ n) ρ := by
   apply h.integrable_norm_pow'.congr' (by fun_prop)
   filter_upwards with x
@@ -1319,7 +1285,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_pow_symmetrization_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integral_pow_symmetrization_even
   (σ : Measure ℝ) [IsProbabilityMeasure σ] (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (k : ℕ) :
@@ -1350,7 +1315,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_pow_symmetrization_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integral_pow_symmetrization_odd
   (σ : Measure ℝ) [IsProbabilityMeasure σ] (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (k : ℕ) :
@@ -1377,7 +1341,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_abs_pow_symmetrization_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integral_abs_pow_symmetrization_even
   (σ : Measure ℝ) [IsProbabilityMeasure σ] (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (k : ℕ) :
@@ -1398,7 +1361,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_abs_pow_add_symmetrizations](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integral_abs_pow_add_symmetrizations
   (σ τ : Measure ℝ) [IsProbabilityMeasure σ] [IsProbabilityMeasure τ]
   (hs : σ (Iio 0) = 0) (ht : τ (Iio 0) = 0)
@@ -1426,8 +1388,8 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_pow_symmetrization_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
-private lemma carleman_integral_pow_symmetrization_eq (σ τ : Measure ℝ)
+private lemma carleman_integral_pow_symmetrization_eq
+  (σ τ : Measure ℝ)
   [IsProbabilityMeasure σ] [IsProbabilityMeasure τ]
   (hs : σ (Iio 0) = 0) (ht : τ (Iio 0) = 0)
   (his : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ)
@@ -1455,7 +1417,6 @@ namespace MetaMathlibExt
 /--
 [carleman_norm_iteratedDeriv_charFun_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_norm_iteratedDeriv_charFun_le {ρ : Measure ℝ} [IsFiniteMeasure ρ]
   (n : ℕ) (h : MemLp id n ρ) (t : ℝ) :
   ‖iteratedDeriv n (charFun ρ) t‖ ≤ ∫ x, |x| ^ n ∂ρ := by
@@ -1472,7 +1433,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_abs_pow_cauchy](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integral_abs_pow_cauchy {ρ : Measure ℝ} [IsFiniteMeasure ρ]
   (hint : ∀ n : ℕ, Integrable (fun x : ℝ => |x| ^ n) ρ) (a b : ℕ) :
   (∫ x, |x| ^ (a + b) ∂ρ) ^ 2 ≤
@@ -1513,7 +1473,6 @@ namespace MetaMathlibExt
 /--
 [carleman_momentMajorant_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_momentMajorant_even {ρ : Measure ℝ} {n : ℕ} (hn : Even n) :
   carlemanMomentMajorant ρ n = ∫ x, |x| ^ n ∂ρ := by
   simp [carlemanMomentMajorant, hn]
@@ -1525,7 +1484,6 @@ namespace MetaMathlibExt
 /--
 [carleman_momentMajorant_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_momentMajorant_odd {ρ : Measure ℝ} {n : ℕ} (hn : Odd n) :
   carlemanMomentMajorant ρ n = Real.sqrt
     ((∫ x, |x| ^ (n - 1) ∂ρ) * ∫ x, |x| ^ (n + 1) ∂ρ) := by
@@ -1538,7 +1496,6 @@ namespace MetaMathlibExt
 /--
 [carleman_momentMajorant_logconvex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_momentMajorant_logconvex {ρ : Measure ℝ} [IsFiniteMeasure ρ]
   (hint : ∀ n : ℕ, Integrable (fun x : ℝ => |x| ^ n) ρ) :
   ∀ n, carlemanMomentMajorant ρ (n + 1) ^ 2 ≤
@@ -1609,7 +1566,6 @@ namespace MetaMathlibExt
 /--
 [carleman_integral_abs_pow_le_momentMajorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_integral_abs_pow_le_momentMajorant
   {ρ : Measure ℝ} [IsFiniteMeasure ρ]
   (hint : ∀ n : ℕ, Integrable (fun x : ℝ => |x| ^ n) ρ) (n : ℕ) :
@@ -1634,7 +1590,6 @@ namespace MetaMathlibExt
 /--
 [carleman_measure_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 private lemma carleman_measure_eq
   (σ τ : Measure ℝ) [IsProbabilityMeasure σ] [IsProbabilityMeasure τ]
   (hs : σ (Iio 0) = 0) (ht : τ (Iio 0) = 0)
@@ -1766,7 +1721,6 @@ namespace MetaMathlibExt
 /--
 [carleman_stieltjes_criterion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/CarlemanStieltjesCriterion.lean)
 -/
-@[path]
 lemma carleman_stieltjes_criterion
   {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
 -- given
@@ -1783,4 +1737,4 @@ end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-23

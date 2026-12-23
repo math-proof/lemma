@@ -1,4 +1,5 @@
 import Def.Analysis.Calculus.Gradient.Operators
+import Syntax.Order.Sup
 import Lemma.Random.RealPreimageS.eq.Sum_MulRealPn.of.All_EqWithDensity
 import Lemma.Random.DifferentiableFun.et.All_LeNorm_MulAdd_MulCgCf.LeCf.All_Le.StronglyMeasurable.All_IntegrableFun_SSupPropertySetRangeMeasure.All_BddAbovePropertySetRangeFun.All_LeIntegral_SSupPropertySetRangeDeriv_Cg.All_Differentiable.All_Measurable
 import Lemma.Real.StronglyMeasurable_Eq12
@@ -27,7 +28,7 @@ private lemma main
   (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
   (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₂ : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂ReferenceMeasure.measure ≤ Cg)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
   (t : ℕ)
   (y : 𝒮) :
@@ -46,4 +47,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-23

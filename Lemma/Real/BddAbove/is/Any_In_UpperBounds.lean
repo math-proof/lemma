@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Section_5_5.Part5
@@ -12,9 +13,10 @@ open Chapter5.Real
 private lemma main
   {E: Set Chapter5.Real} :
 -- imply
-  BddAbove E ↔ ∃ M, M ∈ upperBounds E :=
+  (sup[z | z ∈ E] z < ∞) ↔ ∃ M, M ∈ upperBounds E := by
 -- proof
-  Chapter5.Real.bddAbove_def E
+  simp only [Set.image_id'] at *
+  exact Chapter5.Real.bddAbove_def E
 
 
 -- created on 2026-10-22

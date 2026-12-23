@@ -1,4 +1,5 @@
 module
+public import Syntax.Order.Sup
 public import Structure.v1.Atlas.RealAnalysis.code.Integration.ModulusContinuity
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
@@ -40,8 +41,11 @@ private lemma main
     ⟨abs (f a - f a), a, ⟨le_refl a, h⟩, a, ⟨le_refl a, h⟩, by simp; linarith⟩
   have hsup_le : sSup {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} ≤ ε / 2 :=
     csSup_le hne hle
-  have hbdd : BddAbove {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} :=
-    ⟨ε / 2, hle⟩
+  have hbdd : (sup[z | z ∈ {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)}] z < ∞) :=
+    by
+      simp only [Set.image_id']
+      exact ⟨ε / 2, hle⟩
+  simp only [Set.image_id'] at hbdd
   have hsup_nonneg : 0 ≤ sSup {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} :=
     le_csSup hbdd ⟨a, ⟨le_refl a, h⟩, a, ⟨le_refl a, h⟩, by simp; linarith, by simp⟩
   show abs (modulusOfContinuity f a b η) < ε
@@ -72,8 +76,9 @@ public abbrev Integration.modulusOfContinuity_bddAbove
 -- given
   (hf : ContinuousOn f (Icc a b)) :
 -- imply
-  BddAbove {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)} := by
+  (sup[z | z ∈ {abs (f x - f y) | (x ∈ Icc a b) (y ∈ Icc a b) (_ : abs (x - y) ≤ η)}] z < ∞) := by
 -- proof
+  simp only [Set.image_id']
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hf
   refine ⟨C + C, ?_⟩
   rintro d ⟨x, hx, y, hy, _, rfl⟩
@@ -97,9 +102,11 @@ public abbrev Integration.le_modulusOfContinuity
   (hy : y ∈ Icc a b)
   (hxy : abs (x - y) ≤ η) :
 -- imply
-  abs (f x - f y) ≤ modulusOfContinuity f a b η :=
+  abs (f x - f y) ≤ modulusOfContinuity f a b η := by
 -- proof
-  le_csSup (modulusOfContinuity_bddAbove (f := f) (a := a) (b := b) (η := η) hf) ⟨x, hx, y, hy, hxy, rfl⟩
+  have hbdd := modulusOfContinuity_bddAbove (f := f) (a := a) (b := b) (η := η) hf
+  simp only [Set.image_id'] at hbdd
+  exact le_csSup hbdd ⟨x, hx, y, hy, hxy, rfl⟩
 
 
 

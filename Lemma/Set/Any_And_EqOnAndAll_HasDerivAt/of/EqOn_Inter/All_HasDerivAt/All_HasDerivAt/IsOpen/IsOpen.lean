@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.ODE.MaximalSolution.Part2
 
@@ -468,8 +469,9 @@ private lemma odeMaximalExitRight
   (K : Set (ℝ × E)) (hK : IsCompact K) (hKU : K ⊆ U) :
   ∃ c ∈ m.I, ∀ t ∈ m.I, c ≤ t → (t, m.x t) ∉ K := by
   classical
-  by_cases hbd : BddAbove m.I
-  · let b := sSup m.I
+  by_cases hbd : sup[t : ℝ | t ∈ m.I] t < ∞
+  · simp only [Set.image_id', Set.ofPred_mem_eq] at hbd
+    let b := sSup m.I
     have hb : ∀ t ∈ m.I, t ≤ b := fun t ht ↦ le_csSup hbd ht
     by_contra hno
     push Not at hno
@@ -495,7 +497,7 @@ private lemma odeMaximalExitRight
     · exact hKU hpK
   · have hproj : IsCompact (Prod.fst '' K) := hK.image continuous_fst
     obtain ⟨B, hB⟩ := hproj.bddAbove
-    rw [not_bddAbove_iff] at hbd
+    rw [Set.image_id', Set.ofPred_mem_eq, not_bddAbove_iff] at hbd
     obtain ⟨c, hc, hBc⟩ := hbd B
     refine ⟨c, hc, fun t ht hct htK ↦ ?_⟩
     have htB : t ≤ B := hB ⟨(t, m.x t), htK, rfl⟩
@@ -569,8 +571,9 @@ private lemma odeMaximalGlobalNotBddAbove
   (m : OdeMaximalCandidate Set.univ (Function.uncurry f) t₀ x₀)
   (hmax : ∀ c : OdeMaximalCandidate Set.univ (Function.uncurry f) t₀ x₀,
     c.I ⊆ m.I) :
-  ¬BddAbove m.I := by
+  ¬ (sup[t : ℝ | t ∈ m.I] t < ∞) := by
   intro hbounded
+  simp only [Set.image_id', Set.ofPred_mem_eq] at hbounded
   let b := sSup m.I
   have hb : ∀ t ∈ m.I, t ≤ b := fun t ht ↦ le_csSup hbounded ht
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp
@@ -754,10 +757,10 @@ lemma ode_global_exists_of_global_lipschitz
   have hall : ∀ t : ℝ, t ∈ m.I ∪ J := by
     intro t
     by_cases ht : t₀ ≤ t
-    · rw [not_bddAbove_iff] at hmUnbounded
+    · rw [Set.image_id', Set.ofPred_mem_eq, not_bddAbove_iff] at hmUnbounded
       obtain ⟨u, hu, htu⟩ := hmUnbounded t
       exact Or.inl (m.solution.ordConnected.out m.mem_domain hu ⟨ht, htu.le⟩)
-    · rw [not_bddAbove_iff] at hmrUnbounded
+    · rw [Set.image_id', Set.ofPred_mem_eq, not_bddAbove_iff] at hmrUnbounded
       obtain ⟨u, hu, htu⟩ := hmrUnbounded (-t)
       have hnegu : -u ∈ J := by
         change -(-u) ∈ mr.I

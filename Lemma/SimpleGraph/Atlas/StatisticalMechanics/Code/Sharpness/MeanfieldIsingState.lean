@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingState.Part2
 open MeasureTheory Real Set Filter Topology StatMech StatMech.Sharpness
@@ -306,7 +307,7 @@ private lemma sctZeroPlus_meanfield_lower_bound_of_deriv_tendsto_eq
   {d : ℕ}
   {beta : ℝ}
 -- given
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hcrit : 0 < tildeBetaCIsing d)
   (hdiff : ∀ k : ℕ, ∀ gamma ∈ Ici (tildeBetaCIsing d), DifferentiableAt ℝ (fun b => (sctInfiniteFieldMag d b (sctFieldToZero k)) ^ 2) gamma)
   (hderiv : ∀ k : ℕ, ∀ gamma ∈ Ioi (tildeBetaCIsing d), Tendsto (fun n : ℕ => deriv (fun b => (sctOriginMag d b (sctFieldToZero k) (n + 1)) ^ 2) gamma) atTop (nhds (deriv (fun b => (sctInfiniteFieldMag d b (sctFieldToZero k)) ^ 2) gamma)))
@@ -314,7 +315,9 @@ private lemma sctZeroPlus_meanfield_lower_bound_of_deriv_tendsto_eq
 -- imply
   √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctZeroPlusMag d beta := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sctZeroPlus_meanfield_lower_bound_of_deriv_tendsto d hbdd hcrit hdiff hderiv hbeta
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

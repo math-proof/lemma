@@ -1,4 +1,5 @@
 module
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.DifferentialAnalysis.code.JordanDecomposition.Part5
 open ContinuousFunctions ContinuousLinearMap
@@ -224,7 +225,8 @@ private lemma posPartSet_bddAbove_eq
 -- given
   (hf : ∀ x, 0 ≤ f x) :
 -- imply
-  BddAbove (posPartSet u f) := by
+  (sup[z | z ∈ posPartSet u f] z < ∞) := by
+  simp only [Set.image_id']
 -- proof
   apply ContinuousFunctions.posPartSet_bddAbove u f hf
 

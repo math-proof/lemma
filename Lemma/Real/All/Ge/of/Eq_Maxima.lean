@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Syntax.Order.ExprWithLimits
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
@@ -9,7 +10,7 @@ private lemma main
   {S : Set ℝ}
   {f : ℝ → ℝ}
 -- given
-  (h₀ : BddAbove (f '' S))
+  (h₀ : sup[z | z ∈ S] f z < ∞)
   (h : M = Maxima S f) :
 -- imply
   ∀ x ∈ S, M ≥ f x := by

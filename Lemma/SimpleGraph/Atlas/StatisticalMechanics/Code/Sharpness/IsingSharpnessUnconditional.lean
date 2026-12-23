@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.IsingSharpnessUnconditional
 open MeasureTheory Set StatMech StatMech.Sharpness
@@ -13,8 +14,9 @@ private lemma tildeBetaCIsingSet_bddAbove_eq
 -- given
   (hd : 2 ≤ d) :
 -- imply
-  BddAbove (tildeBetaCIsingSet d) := by
+  sup[x | x ∈ tildeBetaCIsingSet d] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Sharpness.tildeBetaCIsingSet_bddAbove hd
 
 /--
@@ -45,3 +47,4 @@ private lemma ising_sharpness_unconditional_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

@@ -43,7 +43,7 @@ theorem volume_gammaFundamentalSet_pos (Γ : Subgroup SL(2, ℤ)) :
     0 < volume (gammaFundamentalSet Γ) := by
   refine lt_of_lt_of_le ?_
     (measure_mono (Set.subset_iUnion _ (QuotientGroup.mk 1 : SL(2, ℤ) ⧸ Γ)))
-  rw [FLT.HyperbolicMeasure.volume_smul_sl2z]
+  rw [MeasureTheory.measure_smul (volume : Measure ℍ)]
   exact FLT.FundamentalDomainVolume.volume_fd_pos
 
 theorem volume_gammaFundamentalSet_ne_zero_ne_top (Γ : Subgroup SL(2, ℤ))
@@ -82,7 +82,7 @@ theorem truncatedGammaFundamentalSet_subset (Γ : Subgroup SL(2, ℤ)) (y : ℝ)
 
 theorem gate_volume_lt_volume_univ (Γ : Subgroup SL(2, ℤ)) [Finite (SL(2, ℤ) ⧸ Γ)] :
     volume (gammaFundamentalSet Γ) < volume (Set.univ : Set ℍ) := by
-  rw [FLT.HyperbolicMeasure.volume_univ_eq_top]
+  rw [FLT.FundamentalDomainVolume.volume_univ_eq_top]
   exact volume_gammaFundamentalSet_lt_top Γ
 
 theorem gate_volume_top_eq : volume (gammaFundamentalSet (⊤ : Subgroup SL(2, ℤ))) =
@@ -98,7 +98,7 @@ theorem gate_volume_top_eq : volume (gammaFundamentalSet (⊤ : Subgroup SL(2, �
       (Set.subset_iUnion (fun q : SL(2, ℤ) ⧸ (⊤ : Subgroup SL(2, ℤ)) =>
         (Quotient.out q)⁻¹ • 𝒟) (QuotientGroup.mk 1))
     rw [huniq q]
-  rw [this, FLT.HyperbolicMeasure.volume_smul_sl2z]
+  rw [this, MeasureTheory.measure_smul (volume : Measure ℍ)]
 
 example : volume (gammaFundamentalSet (Gamma0 11)) < ⊤ := volume_gamma0_lt_top 11
 

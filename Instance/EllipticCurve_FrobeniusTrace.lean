@@ -1,10 +1,8 @@
 -- Carved from Lemma/Definitions/Def_EllipticCurve_FrobeniusTrace.lean: instance decls only.
 module
 
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.RingTheory.Valuation.RamificationGroup
-public import Instance.FLTPrelim_GaloisRep
-public import Def.FLTPrelim_Ramification
+public import Instance.DistribMulAction.Simeq.TorsionByIntPointFracslash
+public import Instance.Module.ZMod.TorsionByIntPointFracslash
 @[expose] public section
 
 noncomputable section

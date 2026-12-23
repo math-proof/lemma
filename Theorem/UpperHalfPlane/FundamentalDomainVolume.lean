@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Instance.AutomorphicForm_HyperbolicMeasure
+public import Def.FLTPrelim_FundamentalDomainVolume
 
 public noncomputable section
 
@@ -12,9 +13,6 @@ noncomputable section
 
 namespace FLT.FundamentalDomainVolume
 
-
-def band (A a : ℝ) (n : ℕ) : Set ℍ :=
-  {z : ℍ | |z.re| ≤ A ∧ a * 2 ^ n ≤ z.im ∧ z.im ≤ a * 2 ^ (n + 1)}
 
 public theorem verticalStrip_subset_iUnion_band (A : ℝ) {a : ℝ} (ha : 0 < a) :
     UpperHalfPlane.verticalStrip A a ⊆ ⋃ n : ℕ, band A a n := by
@@ -38,7 +36,7 @@ public theorem verticalStrip_subset_iUnion_band (A : ℝ) {a : ℝ} (ha : 0 < a)
     exact le_of_lt hlt
 
 
-private def cbox (relo rehi imlo imhi : ℝ) : Set ℂ :=
+def cbox (relo rehi imlo imhi : ℝ) : Set ℂ :=
   Complex.measurableEquivRealProd ⁻¹' (Set.Icc relo rehi ×ˢ Set.Icc imlo imhi)
 
 public theorem mem_cbox {relo rehi imlo imhi : ℝ} {w : ℂ} :
@@ -149,11 +147,11 @@ public theorem volume_biUnion_smul_fd_lt_top (S : Finset SL(2, ℤ)) :
   refine lt_of_le_of_lt (measure_biUnion_finset_le S _) ?_
   rw [ENNReal.sum_lt_top]
   intro γ _
-  rw [FLT.HyperbolicMeasure.volume_smul_sl2z]
+  rw [MeasureTheory.measure_smul (volume : Measure ℍ)]
   exact volume_fd_lt_top
 
 
-private def fdoWitness : ℍ := UpperHalfPlane.mk ⟨0, 2⟩ (by norm_num)
+def fdoWitness : ℍ := UpperHalfPlane.mk ⟨0, 2⟩ (by norm_num)
 
 public theorem fdoWitness_mem_fdo : fdoWitness ∈ 𝒟ᵒ := by
   constructor
@@ -165,13 +163,74 @@ public theorem fdoWitness_mem_fdo : fdoWitness ∈ 𝒟ᵒ := by
 
 public theorem volume_fd_pos : 0 < volume 𝒟 :=
   lt_of_lt_of_le
-    (FLT.HyperbolicMeasure.volume_pos_of_isOpen ModularGroup.isOpen_fdo
+    (ModularGroup.isOpen_fdo.measure_pos (volume : Measure ℍ)
       ⟨fdoWitness, fdoWitness_mem_fdo⟩)
     (measure_mono ModularGroup.fdo_subset_fd)
 
 
+private def box (n : ℤ) : Set ℍ :=
+  UpperHalfPlane.re ⁻¹' Set.Ioo (n : ℝ) (n + 1) ∩ UpperHalfPlane.im ⁻¹' Set.Ioo (1 : ℝ) 2
+
+private theorem isOpen_box (n : ℤ) : IsOpen (box n) :=
+  (isOpen_Ioo.preimage UpperHalfPlane.continuous_re).inter
+    (isOpen_Ioo.preimage UpperHalfPlane.continuous_im)
+
+private theorem box_nonempty (n : ℤ) : (box n).Nonempty := by
+  refine ⟨UpperHalfPlane.mk ⟨(n : ℝ) + 1 / 2, 3 / 2⟩ (by norm_num), ?_, ?_⟩ <;>
+      simp only [Set.mem_preimage, UpperHalfPlane.mk_re, UpperHalfPlane.mk_im, Set.mem_Ioo]
+  · exact ⟨by norm_num, by norm_num⟩
+  · exact ⟨by norm_num, by norm_num⟩
+
+private theorem pairwise_disjoint_box : Pairwise (Function.onFun Disjoint box) := by
+  intro m n hmn
+  refine Set.disjoint_left.mpr fun z hzm hzn => hmn ?_
+  have h1 : (m : ℝ) < z.re ∧ z.re < m + 1 := hzm.1
+  have h2 : (n : ℝ) < z.re ∧ z.re < n + 1 := hzn.1
+
+  have : (m : ℝ) = n := by
+    rcases lt_trichotomy m n with h | h | h
+    · exfalso
+      have : (m : ℝ) + 1 ≤ n := by exact_mod_cast Int.add_one_le_of_lt h
+      linarith [h1.2, h2.1]
+    · exact_mod_cast h
+    · exfalso
+      have : (n : ℝ) + 1 ≤ m := by exact_mod_cast Int.add_one_le_of_lt h
+      linarith [h2.2, h1.1]
+  exact_mod_cast this
+
+private theorem box_eq_smul (n : ℤ) : box n = (ModularGroup.T ^ n) • box 0 := by
+  ext z
+  rw [Set.mem_smul_set_iff_inv_smul_mem, ← zpow_neg]
+  simp only [box, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Ioo,
+    ModularGroup.re_T_zpow_smul, ModularGroup.im_T_zpow_smul, Int.cast_neg, Int.cast_zero]
+  constructor
+  · rintro ⟨⟨h1, h2⟩, h3⟩
+    exact ⟨⟨by linarith, by linarith⟩, h3⟩
+  · rintro ⟨⟨h1, h2⟩, h3⟩
+    exact ⟨⟨by linarith, by linarith⟩, h3⟩
+
+public theorem volume_univ_eq_top : volume (Set.univ : Set ℍ) = ⊤ := by
+
+  have hdisj := pairwise_disjoint_box
+  have hmeas : ∀ n : ℤ, MeasurableSet (box n) := fun n => (isOpen_box n).measurableSet
+  have hsum : volume (⋃ n : ℤ, box n) = ∑' n : ℤ, volume (box n) :=
+    measure_iUnion hdisj hmeas
+
+  have hconst : ∀ n : ℤ, volume (box n) = volume (box 0) := fun n => by
+    rw [box_eq_smul n, MeasureTheory.measure_smul (volume : Measure ℍ)]
+  have hpos : volume (box 0) ≠ 0 :=
+    ((isOpen_box 0).measure_pos (volume : Measure ℍ) (box_nonempty 0)).ne'
+
+  have htop : volume (⋃ n : ℤ, box n) = ⊤ := by
+    rw [hsum]
+    calc ∑' n : ℤ, volume (box n) = ∑' _ : ℤ, volume (box 0) := by
+          exact tsum_congr hconst
+      _ = ⊤ := ENNReal.tsum_const_eq_top_of_ne_zero hpos
+  exact eq_top_mono (measure_mono (Set.subset_univ _)) htop
+
+
 public theorem volume_fd_lt_volume_univ : volume 𝒟 < volume (Set.univ : Set ℍ) := by
-  rw [FLT.HyperbolicMeasure.volume_univ_eq_top]
+  rw [volume_univ_eq_top]
   exact volume_fd_lt_top
 
 

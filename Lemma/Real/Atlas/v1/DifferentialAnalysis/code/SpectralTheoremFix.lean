@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.DifferentialAnalysis.code.SpectralTheoremFix
@@ -46,7 +47,7 @@ lemma bddAbove_rayleigh
   [CompleteSpace H]
   {T : H →L[ℂ] H} :
 -- imply
-  BddAbove (Set.range fun (x : { x : H // x ≠ 0 }) => T.rayleighQuotient x.val) :=
+  (sup[x : { x : H // x ≠ 0 }] T.rayleighQuotient x.val < ∞) :=
 -- proof
   ⟨‖T‖, fun _ ⟨y, h⟩ => h ▸ le_of_abs_le (T.rayleighQuotient_le_norm y.val)⟩
 

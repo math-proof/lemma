@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Section_9_10
 open Chapter9
@@ -11,9 +12,9 @@ open Chapter9
 private lemma main
   {X:Set ℝ} :
 -- imply
-  ¬ BddAbove X ↔ ∀ M, ∃ x ∈ X, x > M :=
+  ¬ (sup[x : ℝ | x ∈ X] x < ∞) ↔ ∀ M, ∃ x ∈ X, x > M := by
 -- proof
-  Chapter9.BddAbove.unbounded_iff X
+  simpa only [Set.image_id', Set.ofPred_mem_eq] using Chapter9.BddAbove.unbounded_iff X
 
 
 -- created on 2026-10-20

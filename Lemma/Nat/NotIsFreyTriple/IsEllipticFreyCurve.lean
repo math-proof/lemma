@@ -1,6 +1,6 @@
-import Lemma.Nat.GaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple
-import Lemma.Nat.NotGaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple
-open Nat
+import Lemma.Rat.GaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple.IsEllipticFreyCurve
+import Lemma.Rat.NotGaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple.IsEllipticFreyCurve
+open Nat Rat
 
 
 /--
@@ -15,8 +15,9 @@ private lemma main
   ¬ p.IsFreyTriple a b c := by
 -- proof
   intro h
-  exact NotGaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple h
-    (GaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple h)
+  exact NotGaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple.IsEllipticFreyCurve E h
+    (GaloisRepIsIrreducibleRatFreyCurve.IsFreyTriple.IsEllipticFreyCurve E h)
 
 
 -- created on 2026-12-21
+-- updated on 2026-12-22

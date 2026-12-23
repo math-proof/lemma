@@ -1,8 +1,9 @@
 module
 
-public import Def.FreyPackage_LevelRaising
-public import Instance.FLTPrelim_GaloisRep
-public import Instance.CuspForm_Newforms
+public import Theorem.WeierstrassCurve.FreyPackage
+public import Def.FLTPrelim_Modularity
+public import Def.FLTPrelim_GaloisRep
+public import Instance.DecidableEq.AlgebraicClosureRat
 
 @[expose] public section
 

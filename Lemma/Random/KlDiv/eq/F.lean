@@ -1,4 +1,5 @@
 module
+public import Syntax.Order.Sup
 public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
 public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
 public import Lemma.Random.Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
@@ -34,7 +35,7 @@ private lemma variational [TopologicalSpace α] [PolishSpace α] [MeasurableSpac
     else
       have hpair := klDiv_ne_top_iff.mp htop
       let r := (klDiv ν μ).toReal
-      have hbdd : BddAbove (range fun n : ℕ => r - ((n : ℝ) + 1)⁻¹) := by
+      have hbdd : sup[n : ℕ] r - ((n : ℝ) + 1)⁻¹ < ∞ := by
         refine ⟨r, ?_⟩
         intro y hy
         obtain ⟨n, rfl⟩ := hy
@@ -97,3 +98,4 @@ variational
 
 
 -- created on 2026-11-02
+-- updated on 2026-12-23

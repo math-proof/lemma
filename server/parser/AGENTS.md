@@ -36,4 +36,4 @@
 
 ## Escalation
 
-- Changes outside `server/parser/` (server views, `server/lean`, client components, Lean sources) go through the owning folder agent via the inter-agent communication rules in the root [root](../../AGENTS.md). You may run prebuilt `scripts/` tools.
+- Changes outside `server/parser/` (server views, `server/lean`, client components, Lean sources) go through the owning folder agent via the inter-session communication rules in the root [root](../../AGENTS.md). You may run prebuilt `scripts/` tools.

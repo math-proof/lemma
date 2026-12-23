@@ -1,14 +1,14 @@
 import Mathlib
-import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
+import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter2.Lemma_2_7
 import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter2.EpsilonNetBridge
 import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter2.EpsilonNetBridge
-open Matrix Finset BigOperators MeasureTheory in
+open Matrix Finset BigOperators MeasureTheory
 
 
 /--
 [dotProduct_sub_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma dotProduct_sub_self
   [Fintype m]
   {a b : m → ℝ} :
@@ -21,7 +21,6 @@ lemma dotProduct_sub_self
 /--
 [cor_2_8_mse_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma cor_2_8_mse_bound
   {n d k : ℕ}
   {σsq δ : ℝ}
@@ -47,7 +46,6 @@ lemma cor_2_8_mse_bound
 /--
 [mul_exp_neg_le_of_ge_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma mul_exp_neg_le_of_ge_log
   {M δ L : ℝ}
 -- given
@@ -69,7 +67,6 @@ lemma mul_exp_neg_le_of_ge_log
 /--
 [tail_rhs_le_delta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma tail_rhs_le_delta
   {d k : ℕ}
   {δ : ℝ}
@@ -98,7 +95,7 @@ lemma tail_rhs_le_delta
   have h_log_C : Real.log (d.choose (2 * k) : ℝ) ≤
     ↑(2 * k) * Real.log (Real.exp 1 * ↑d / (2 * ↑k)) := by
     have h2k : 1 ≤ 2 * k := by omega
-    have hbound := lemma_2_7_binom_bound d (2 * k) h2k hkd
+    have hbound := lemma_2_7_binom_bound h2k hkd
     calc Real.log ↑(d.choose (2 * k))
       ≤ Real.log ((Real.exp 1 * ↑d / ↑(2 * k)) ^ (2 * k)) :=
         Real.log_le_log hC_pos hbound
@@ -111,7 +108,6 @@ lemma tail_rhs_le_delta
 /--
 [L_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma L_pos
   {k d : ℕ}
   {δ : ℝ}
@@ -143,7 +139,6 @@ lemma L_pos
 /--
 [prob_good_of_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma prob_good_of_tail_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -173,7 +168,6 @@ lemma prob_good_of_tail_bound
 /--
 [exp_dotProduct_integrable_of_subG](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma exp_dotProduct_integrable_of_subG
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -195,7 +189,6 @@ lemma exp_dotProduct_integrable_of_subG
 /--
 [chernoff_tail_from_mgf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma chernoff_tail_from_mgf
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -219,7 +212,7 @@ lemma chernoff_tail_from_mgf
   set s₀ := t' / σ ^ 2 with hs₀_def
   have hs₀_pos : 0 < s₀ := div_pos ht' (sq_pos_of_pos hσ)
   have h_int : MeasureTheory.Integrable (fun ω => Real.exp (s₀ * X ω)) μ :=
-    exp_dotProduct_integrable_of_subG hσ hsubG v hv s₀
+    exp_dotProduct_integrable_of_subG (s := s₀) hσ hsubG hv
   have hchernoff := ProbabilityTheory.measure_ge_le_exp_mul_mgf t' hs₀_pos.le h_int
   have h_mgf_bound : ProbabilityTheory.mgf X μ s₀ ≤ Real.exp (s₀ ^ 2 * σ ^ 2 / 2) := hmgf s₀
   have h_bound : μ.real {ω | t' ≤ X ω} ≤ Real.exp (-(t' ^ 2 / (2 * σ ^ 2))) := by
@@ -245,7 +238,6 @@ lemma chernoff_tail_from_mgf
 /--
 [epsilon_net_covering_number](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma epsilon_net_covering_number
   {n : ℕ}
   {B : Finset (Fin n → ℝ)} :
@@ -328,7 +320,7 @@ lemma epsilon_net_covering_number
         rw [eD.symm_apply_apply, LinearIsometryEquiv.norm_map]
         have hv_V_norm : ‖v_V‖ = ‖eN.symm v‖ := rfl
         rw [hv_V_norm]
-        have : dotProduct v v = ‖eN.symm v‖ ^ 2 := dotProduct_eq_euclideanNorm_sq v
+        have : dotProduct v v = ‖eN.symm v‖ ^ 2 := dotProduct_eq_euclideanNorm_sq (v := v)
         nlinarith [norm_nonneg (eN.symm v)]
       · show eN (V.subtypeₗᵢ (ob.repr.symm (eD.symm (eD (ob.repr v_V))))) = v
         rw [eD.symm_apply_apply, LinearIsometryEquiv.symm_apply_apply]
@@ -374,7 +366,6 @@ lemma epsilon_net_covering_number
 /--
 [epsilon_net_event_containment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma epsilon_net_event_containment
   {n : ℕ}
   {N : Finset (Fin n → ℝ)}
@@ -395,13 +386,14 @@ lemma epsilon_net_event_containment
   intro ⟨v, hv_mem, hv_big⟩
   by_contra h_neg
   push Not at h_neg
-  let S : Set ℝ := {x | ∃ w, dotProduct w w ≤ 1 ∧
-    w ∈ Submodule.span ℝ (B : Set (Fin n → ℝ)) ∧ dotProduct ε_val w = x}
-  have hS_ne : S.Nonempty := ⟨dotProduct ε_val 0, 0, by simp [dotProduct],
-    Submodule.zero_mem _, rfl⟩
-  have hS_bdd : BddAbove S := by
+  let S := (fun w => dotProduct ε_val w) '' {w | dotProduct w w ≤ 1 ∧
+    w ∈ Submodule.span ℝ (B : Set (Fin n → ℝ))}
+  have hS_ne : S.Nonempty := ⟨dotProduct ε_val 0, 0, ⟨by simp [dotProduct],
+    Submodule.zero_mem _⟩, rfl⟩
+  have hS_bdd : sup[w : Fin n → ℝ | dotProduct w w ≤ 1 ∧
+    w ∈ Submodule.span ℝ (B : Set (Fin n → ℝ))] dotProduct ε_val w < ∞ := by
     use ∑ i : Fin n, |ε_val i|
-    intro x ⟨w, hw_unit, _, hw_eq⟩
+    intro x ⟨w, ⟨hw_unit, _⟩, hw_eq⟩
     rw [← hw_eq]; unfold dotProduct
     calc ∑ i, ε_val i * w i ≤ ∑ i, |ε_val i * w i| :=
       Finset.sum_le_sum (fun i _ => le_abs_self _)
@@ -435,7 +427,7 @@ lemma epsilon_net_event_containment
     have h_d_span : d ∈ Submodule.span ℝ (B : Set (Fin n → ℝ)) :=
       (Submodule.span ℝ (B : Set (Fin n → ℝ))).smul_mem (2 : ℝ)
         ((Submodule.span ℝ (B : Set (Fin n → ℝ))).sub_mem hw_span (hN_span z hz_mem))
-    have h_d_in_S : dotProduct ε_val d ∈ S := ⟨d, h_d_unit, h_d_span, rfl⟩
+    have h_d_in_S : dotProduct ε_val d ∈ S := ⟨d, ⟨h_d_unit, h_d_span⟩, rfl⟩
     have h_d_le_M : dotProduct ε_val d ≤ M := le_csSup hS_bdd h_d_in_S
     have h_half : dotProduct ε_val (w - z) = (1/2) * dotProduct ε_val d := by
       simp only [hd_def, dotProduct, Pi.smul_apply, smul_eq_mul, Pi.sub_apply]
@@ -445,17 +437,16 @@ lemma epsilon_net_event_containment
   have hM_le : M ≤ τ := by
     have hM_bound : M ≤ τ / 2 + M / 2 := by
       apply csSup_le hS_ne
-      intro x ⟨w, hw_unit, hw_span, hw_eq⟩
+      intro x ⟨w, ⟨hw_unit, hw_span⟩, hw_eq⟩
       rw [← hw_eq]; exact h_contract w hw_unit hw_span
     linarith
   have hv_in_S : dotProduct ε_val v ∈ S :=
-    ⟨v, hV_unit v hv_mem, hV_span v hv_mem, rfl⟩
+    ⟨v, ⟨hV_unit v hv_mem, hV_span v hv_mem⟩, rfl⟩
   linarith [le_csSup hS_bdd hv_in_S]
 
 /--
 [subG_subspace_sup_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma subG_subspace_sup_tail_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -476,13 +467,13 @@ lemma subG_subspace_sup_tail_bound
   μ {ω | ∃ v ∈ V, dotProduct (ε ω) v > τ} ≤ ENNReal.ofReal ((6 : ℝ) ^ m * Real.exp (-(τ ^ 2 / (8 * σ ^ 2)))) := by
 -- proof
   obtain ⟨B, hB_card, hV_span⟩ := hV_dim
-  obtain ⟨N, hN_card, hN_unit, hN_span, hN_cover⟩ := epsilon_net_covering_number B
+  obtain ⟨N, hN_card, hN_unit, hN_span, hN_cover⟩ := epsilon_net_covering_number (B := B)
   have h_contain : {ω | ∃ v ∈ V, dotProduct (ε ω) v > τ} ⊆
     ⋃ z ∈ N, {ω | dotProduct (ε ω) z > τ / 2} := by
     intro ω hω
     simp only [Set.mem_setOf_eq] at hω
     have ⟨z, hz_mem, hz_big⟩ :=
-      epsilon_net_event_containment hN_unit hN_span hN_cover V hV_unit hV_span (ε ω) τ hτ hω
+      epsilon_net_event_containment hN_unit hN_span hN_cover hV_unit hV_span hτ hω
     exact Set.mem_biUnion hz_mem hz_big
   have hτ_half : 0 < τ / 2 := by linarith
   have hexp_eq : (τ / 2) ^ 2 / (2 * σ ^ 2) = τ ^ 2 / (8 * σ ^ 2) := by
@@ -490,7 +481,7 @@ lemma subG_subspace_sup_tail_bound
   set bound := ENNReal.ofReal (Real.exp (-(τ ^ 2 / (8 * σ ^ 2))))
   have h_per : ∀ z ∈ N, μ {ω | dotProduct (ε ω) z > τ / 2} ≤ bound := by
     intro z hz
-    have h := chernoff_tail_from_mgf hσ hsubG z (hN_unit z hz) (τ / 2) hτ_half
+    have h := chernoff_tail_from_mgf hσ hsubG (hN_unit z hz) hτ_half
     rwa [hexp_eq] at h
   have h_card_le : N.card ≤ 6 ^ m :=
     le_trans hN_card (Nat.pow_le_pow_right (by norm_num) hB_card)
@@ -501,7 +492,7 @@ lemma subG_subspace_sup_tail_bound
       MeasureTheory.measure_biUnion_finset_le N _
     _ ≤ ∑ _z ∈ N, bound := Finset.sum_le_sum h_per
     _ = N.card • bound := Finset.sum_const bound
-    _ ≤ (6 ^ m) • bound := nsmul_le_nsmul_left (zero_le bound) h_card_le
+    _ ≤ (6 ^ m) • bound := nsmul_le_nsmul_left (bot_le : 0 ≤ bound) h_card_le
     _ = ENNReal.ofReal ((6 : ℝ) ^ m * Real.exp (-(τ ^ 2 / (8 * σ ^ 2)))) := by
       rw [nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
       congr 1
@@ -511,7 +502,6 @@ lemma subG_subspace_sup_tail_bound
 /--
 [per_support_concentration_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma per_support_concentration_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -566,8 +556,7 @@ lemma per_support_concentration_bound
       apply Submodule.subset_span
       exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j, hj, rfl⟩)
   have hsqrt_pos : 0 < √t := Real.sqrt_pos.mpr ht
-  have h_tail := subG_subspace_sup_tail_bound ε (2 * k) σ hσ hsubG V hV_unit hV_dim
-    (√t) hsqrt_pos
+  have h_tail := subG_subspace_sup_tail_bound hσ hsubG hV_unit hV_dim hsqrt_pos
   have hexp_eq : (√t) ^ 2 / (8 * σ ^ 2) = t / (8 * σ ^ 2) := by
     rw [Real.sq_sqrt ht.le]
   rw [hexp_eq] at h_tail
@@ -578,7 +567,6 @@ lemma per_support_concentration_bound
 /--
 [sparse_ls_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma sparse_ls_tail_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -635,9 +623,9 @@ lemma sparse_ls_tail_bound
         rw [dotProduct_sub_self] at h1
         linarith
       set v := θhat ω - θstar with hv_def
-      have hv_sparse : (univ.filter (fun j => v j ≠ 0)).card ≤ 2 * k := by
-        calc (univ.filter (fun j => v j ≠ 0)).card
-          ≤ (univ.filter (fun j => θhat ω j ≠ 0) ∪ univ.filter (fun j => θstar j ≠ 0)).card := by
+      have hv_sparse : (univ.filter (fun j => v j ≠ 0)).card ≤ 2 * k :=
+        calc
+          _ ≤ (univ.filter (fun j => θhat ω j ≠ 0) ∪ univ.filter (fun j => θstar j ≠ 0)).card := by
             apply Finset.card_le_card
             intro j hj
             simp only [Finset.mem_filter, Finset.mem_union, Finset.mem_univ, true_and] at hj ⊢
@@ -677,8 +665,8 @@ lemma sparse_ls_tail_bound
           have h_key : c * (dotProduct (X.mulVec v) (X.mulVec v) / 2) =
             √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 := by
             rw [hc_def]; field_simp; exact (Real.sq_sqrt h_Xv_pos.le).symm
-          calc c * dotProduct (ε ω) (X.mulVec v)
-            ≥ c * (dotProduct (X.mulVec v) (X.mulVec v) / 2) := by
+          calc
+            _ ≥ c * (dotProduct (X.mulVec v) (X.mulVec v) / 2) := by
               apply mul_le_mul_of_nonneg_left h_eps_lb; rw [hc_def]; positivity
             _ = √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 := h_key
         have h2 : √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 > √t := by
@@ -697,7 +685,7 @@ lemma sparse_ls_tail_bound
       μ (event_S S) ≤ per_bound := by
       intro S hS_mem
       have hS_card : S.card = 2 * k := (Finset.mem_powersetCard.mp hS_mem).2
-      exact per_support_concentration_bound X ε k hk hkd σ hσ hsubG S hS_card t ht
+      exact per_support_concentration_bound (X := X) hk hkd hσ hsubG hS_card ht
     calc μ {ω | dotProduct (X.mulVec (θhat ω - θstar)) (X.mulVec (θhat ω - θstar)) > 4 * t}
       ≤ μ (⋃ S ∈ Finset.powersetCard (2 * k) (univ : Finset (Fin d)), event_S S) :=
         MeasureTheory.measure_mono h_contain
@@ -715,7 +703,6 @@ lemma sparse_ls_tail_bound
 /--
 [sparse_ls_high_prob_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma sparse_ls_high_prob_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -744,15 +731,15 @@ lemma sparse_ls_high_prob_bound
   set L := 2 * ↑k * Real.log (Real.exp 1 * ↑d / (2 * ↑k)) +
     2 * ↑k * Real.log 6 + Real.log (1 / δ) with hL_def
   set t₀ := 8 * σ ^ 2 * L with ht₀_def
-  have hL_pos : 0 < L := L_pos k d δ hk hkd hδ_pos hδ_le
+  have hL_pos : 0 < L := L_pos hk hkd hδ_pos hδ_le
   have ht₀_pos : 0 < t₀ := by simp only [ht₀_def]; positivity
-  have htail := sparse_ls_tail_bound X θstar ε θhat k hk hkd σ hσ
-    hhat_sparse hstar_sparse hLS hsubG t₀ ht₀_pos
+  have htail := sparse_ls_tail_bound hk hkd hσ
+    hhat_sparse hstar_sparse hLS hsubG ht₀_pos
   have hσ_ne : σ ≠ 0 := ne_of_gt hσ
   have hexp_simp : -t₀ / (8 * σ ^ 2) = -L := by simp only [ht₀_def]; field_simp
   rw [hexp_simp] at htail
   have htail_rhs_le : (d.choose (2 * k) : ℝ) * (6 : ℝ) ^ (2 * k) * Real.exp (-L) ≤ δ :=
-    tail_rhs_le_delta d k δ hk hkd hδ_pos
+    tail_rhs_le_delta hk hkd hδ_pos
   have htail_le_δ : μ {ω | dotProduct (X.mulVec (θhat ω - θstar))
     (X.mulVec (θhat ω - θstar)) > 4 * t₀} ≤ ENNReal.ofReal δ :=
     le_trans htail (ENNReal.ofReal_le_ofReal htail_rhs_le)
@@ -767,7 +754,6 @@ lemma sparse_ls_high_prob_bound
 /--
 [thm_2_6_sparse_ls_high_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_6.lean)
 -/
-@[path]
 lemma thm_2_6_sparse_ls_high_prob
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -794,7 +780,7 @@ lemma thm_2_6_sparse_ls_high_prob
 -- imply
   μ {ω | (1 / (n : ℝ)) * dotProduct (X.mulVec (θhat ω - θstar)) (X.mulVec (θhat ω - θstar)) ≤ 32 * σ ^ 2 / ↑n * (2 * ↑k * Real.log (Real.exp 1 * ↑d / (2 * ↑k)) + 2 * ↑k * Real.log 6 + Real.log (1 / δ))} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
-  have hHP := sparse_ls_high_prob_bound X θstar ε θhat k hk hkd σ hσ δ hδ_pos hδ_le
+  have hHP := sparse_ls_high_prob_bound hk hkd hσ hδ_pos hδ_le
     hhat_sparse hstar_sparse hLS hsubG
   have hset : {ω | (1 / (n : ℝ)) *
     dotProduct (X.mulVec (θhat ω - θstar)) (X.mulVec (θhat ω - θstar)) ≤
@@ -817,3 +803,4 @@ lemma thm_2_6_sparse_ls_high_prob
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

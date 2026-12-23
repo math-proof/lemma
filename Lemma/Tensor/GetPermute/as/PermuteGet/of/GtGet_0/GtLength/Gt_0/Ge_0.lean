@@ -1,9 +1,13 @@
 import Lemma.Tensor.GetPermute.as.PermuteGet.of.GtGet_0.GtLength.Gt_0
-import Notation.Data.Tensor.Permute
 import Lemma.Tensor.LengthPermute.eq.Get_0.of.Ge_0.GtVal_0
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetPermute.as.PermuteGet.of.GtGet_0.GtLength.Gt_0.Ge_0)
+- [cast](?lemma=Tensor.GetPermute.eq.Cast_PermuteGet.of.GtGet_0.GtLength.Gt_0.Ge_0)
+-/
 @[path, cast]
 private lemma main
   {s : List ℕ}

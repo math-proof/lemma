@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 
@@ -9,9 +10,10 @@ namespace RealNumbers
 -/
 lemma real_numbers_theorem :
 -- imply
-  IsStrictOrderedRing ℝ ∧ Function.Injective (Rat.cast : ℚ → ℝ) ∧ (∀ S : Set ℝ, S.Nonempty → BddAbove S → ∃ x, IsLUB S x) :=
+  IsStrictOrderedRing ℝ ∧ Function.Injective (Rat.cast : ℚ → ℝ) ∧ (∀ S : Set ℝ, S.Nonempty → (sup[z | z ∈ S] z < ∞) → ∃ x, IsLUB S x) := by
 -- proof
-  ⟨inferInstance, Rat.cast_injective, fun S hne hbdd => ⟨sSup S, Real.isLUB_sSup hne hbdd⟩⟩
+  simpa only [Set.image_id'] using
+    ⟨inferInstance, Rat.cast_injective, fun S hne hbdd => ⟨sSup S, Real.isLUB_sSup hne hbdd⟩⟩
 
 end RealNumbers
 

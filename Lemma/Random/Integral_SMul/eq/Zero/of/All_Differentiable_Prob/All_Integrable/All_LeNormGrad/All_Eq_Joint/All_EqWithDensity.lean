@@ -1,4 +1,5 @@
 import Def.Analysis.Calculus.Gradient.Operators
+import Syntax.Order.Sup
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Real.EqIntegral_ArgsIndentedSMul_FderivRealFun_LogProb.All_BddAbovePropertySetRangeFun_NormGrad_Prob.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
 import Class.Dynamics.MarkovDecisionProcess
@@ -28,7 +29,7 @@ private lemma main
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
   (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₂ : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
   (h : 𝒮 → ℝ)
   (hh : Measurable h)
   (hC : ∀ y, ‖h y‖ ≤ C)
@@ -67,4 +68,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-23

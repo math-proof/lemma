@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Walls.jc_toprowrun.Part4
 open SimpleGraph Function StatMech StatMech.Walls
@@ -63,8 +64,9 @@ private lemma jc_runLengths_bddAbove_eq
 -- given
   (hK : K.Finite) :
 -- imply
-  BddAbove (jc_RunLengths K c) := by
+  sup[x | x ∈ jc_RunLengths K c] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Walls.jc_runLengths_bddAbove K hK c
 
 /--
@@ -181,3 +183,4 @@ private lemma jc_unitCell_topRowRun_eq :
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

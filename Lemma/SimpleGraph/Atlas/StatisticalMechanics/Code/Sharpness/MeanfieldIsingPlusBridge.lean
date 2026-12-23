@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingPlusBridge
 open MeasureTheory Real Set Filter Topology StatMech StatMech.Sharpness
@@ -338,13 +339,15 @@ private lemma sct_magnetization_meanfield_lower_bound_integrated_eq
   {d : ℕ}
   {beta : ℝ}
 -- given
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hcrit : 0 < tildeBetaCIsing d)
   (hbeta : tildeBetaCIsing d ≤ beta) :
 -- imply
   √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ magnetization d beta := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.Sharpness.sct_magnetization_meanfield_lower_bound_integrated d hbdd hcrit hbeta
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

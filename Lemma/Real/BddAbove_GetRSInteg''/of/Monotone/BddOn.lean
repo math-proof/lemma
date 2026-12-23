@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Abbrev.Analysis.Section_11_8.Part7
@@ -17,8 +18,8 @@ private lemma main
   (h: BddOn f I)
   (hα: Monotone α) :
 -- imply
-  BddAbove ((PiecewiseConstantOn.RS_integ · I α) ''
-      {g | MinorizesOn g f I ∧ PiecewiseConstantOn g I}) :=
+  (sup[g | MinorizesOn g f I ∧ PiecewiseConstantOn g I]
+    PiecewiseConstantOn.RS_integ g I α < ∞) :=
 -- proof
   Chapter11.RS_integral_bound_above h hα
 

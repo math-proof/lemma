@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.Buildings.code.Building.BruhatTitsFixedPoint.Part2
 open Set Filter Topology
@@ -29,7 +30,7 @@ private lemma bddAbove_dist_range
 -- given
   (hbd : Bornology.IsBounded Y) :
 -- imply
-  BddAbove (range (fun (y : Y) => dist x (y : M))) := by
+  sup[y : Y] dist x (y : M) < ∞ := by
 -- proof
   obtain ⟨r, hr⟩ := hbd.subset_ball x
   refine ⟨r, ?_⟩

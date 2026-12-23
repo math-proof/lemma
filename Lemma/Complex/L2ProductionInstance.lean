@@ -24,8 +24,14 @@ theorem measurableSet_smul_fd (γ : SL(2, ℤ)) : MeasurableSet (γ • 𝒟) :=
 
 
 theorem measurableSet_gammaFundamentalSet (Γ : Subgroup SL(2, ℤ)) :
-    MeasurableSet (gammaFundamentalSet Γ) :=
-  MeasurableSet.iUnion fun q => measurableSet_smul_fd (Quotient.out q)⁻¹
+    MeasurableSet (gammaFundamentalSet Γ) := by
+  have : Countable SL(2, ℤ) := by
+    unfold Matrix.SpecialLinearGroup Matrix
+    infer_instance
+  have : Countable (SL(2, ℤ) ⧸ Γ) :=
+    (show Function.Surjective (QuotientGroup.mk : SL(2, ℤ) → SL(2, ℤ) ⧸ Γ) from
+      QuotientGroup.mk_surjective).countable
+  exact MeasurableSet.iUnion fun q => measurableSet_smul_fd (Quotient.out q)⁻¹
 
 theorem measurableSet_gamma0 (N : ℕ) : MeasurableSet (gammaFundamentalSet (Gamma0 N)) :=
   measurableSet_gammaFundamentalSet (Gamma0 N)
@@ -66,7 +72,7 @@ theorem gamma0L2Const_ne_zero (N : ℕ) [NeZero N] : gamma0L2Const N ≠ 0 := by
 
 theorem gate_const_not_memLp_unrestricted :
     ¬ MemLp (fun _ : ℍ => (1 : ℂ)) 2 (volume : Measure ℍ) :=
-  gate_const_not_memLp_of_infinite FLT.HyperbolicMeasure.volume_univ_eq_top
+  gate_const_not_memLp_of_infinite FLT.FundamentalDomainVolume.volume_univ_eq_top
 
 example : volume (gammaFundamentalSet (Gamma0 11)) < ⊤ := volume_gamma0_lt_top 11
 
@@ -84,7 +90,7 @@ theorem gate_level_one_volume :
   calc volume (gammaFundamentalSet (Gamma0 1))
       ≤ volume ((Quotient.out (QuotientGroup.mk (1 : SL(2, ℤ)) :
           SL(2, ℤ) ⧸ Gamma0 1))⁻¹ • 𝒟) := measure_mono hcover
-    _ = volume 𝒟 := FLT.HyperbolicMeasure.volume_smul_sl2z _ _
+    _ = volume 𝒟 := MeasureTheory.measure_smul (volume : Measure ℍ) _ _
 
 end FLT.L2ProductionInstance
 

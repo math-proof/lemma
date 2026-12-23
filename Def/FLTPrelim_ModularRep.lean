@@ -1,13 +1,9 @@
 module
 
-public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-public import Mathlib.RingTheory.Ideal.Maximal
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
-public import Instance.FLTPrelim_Modularity
+public import Def.FLTPrelim_Modularity
 public import Def.FLTPrelim_GaloisRep
+public import Instance.DecidableEq.AlgebraicClosureRat
 
 @[expose] public section
 

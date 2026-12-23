@@ -1,9 +1,6 @@
 module
-public import Theorem.WeierstrassCurve.FreyPackage
-public import Instance.FLTPrelim_GaloisRep
-public import Theorem.WeierstrassCurve.FrobeniusTrace
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Instance.FreyPackage_GaloisRep
+public import Instance.DistribMulAction.Simeq.TorsionByIntPointFracslash
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Def.FreyPackage_GaloisRep
 set_option autoImplicit false
 

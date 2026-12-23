@@ -1,5 +1,10 @@
 import { Lean } from '../../server/parser/lean.js';
 
+/** File-level binder commands on a comment- and string-blanked line. */
+export function binderCommand(line) {
+    return /^(variables?|universe)(?=\s|$|[({\[⦃])/.exec(line)?.[1] ?? null;
+}
+
 /**
  * Shared scanning helpers for the lemma linter (`./index.js`).
  *

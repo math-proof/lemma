@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Percolation.PcNontrivial.Part4
 open MeasureTheory Set SimpleGraph Finset StatMech StatMech.Percolation
@@ -241,8 +242,9 @@ private lemma mem_subcriticalSet_of_lt_eq
 private lemma subcriticalSet_bddAbove_eq
   {d : ℕ} :
 -- imply
-  BddAbove (subcriticalSet d) := by
+  sup[x | x ∈ subcriticalSet d] x < ∞ := by
 -- proof
+  rw [Set.image_id']
   apply StatMech.Percolation.subcriticalSet_bddAbove
 
 /--
@@ -287,3 +289,4 @@ private lemma pc_pos_of_two_le_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

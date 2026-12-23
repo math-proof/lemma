@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.RealAnalysis.code.RealNumbers.OrderedSetsFields
@@ -14,9 +15,9 @@ lemma bounded_above_below_iff
   [Preorder α]
   {E : Set α} :
 -- imply
-  (BddAbove E ↔ ∃ b, ∀ x ∈ E, x ≤ b) ∧ (BddBelow E ↔ ∃ c, ∀ x ∈ E, c ≤ x) := by
+  ((sup[z | z ∈ E] z < ∞) ↔ ∃ b, ∀ x ∈ E, x ≤ b) ∧ (BddBelow E ↔ ∃ c, ∀ x ∈ E, c ≤ x) := by
 -- proof
-  exact ⟨by simp [BddAbove, upperBounds, Set.Nonempty],
+  exact ⟨by simp [Set.image_id', BddAbove, upperBounds, Set.Nonempty],
     by simp [BddBelow, lowerBounds, Set.Nonempty]⟩
 
 end OrderedSetsFields

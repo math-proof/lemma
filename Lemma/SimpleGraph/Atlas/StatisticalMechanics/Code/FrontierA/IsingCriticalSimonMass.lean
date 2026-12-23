@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FrontierA.IsingCriticalSimonMass
 open Finset Filter Set Topology StatMech StatMech.FrontierA
@@ -51,11 +52,12 @@ private lemma phiIsing_ge_one_at_tildeBetaC_eq
   {d : Nat}
   {S : Finset (Site d)}
 -- given
-  (hbdd : BddAbove (tildeBetaCIsingSet d))
+  (hbdd : sup[x | x ∈ tildeBetaCIsingSet d] x < ∞)
   (hS : Percolation.origin d ∈ S) :
 -- imply
   1 ≤ phiIsing d (tildeBetaCIsing d) S := by
 -- proof
+  rw [Set.image_id'] at hbdd
   apply StatMech.FrontierA.phiIsing_ge_one_at_tildeBetaC d hbdd S hS
 
 /--
@@ -105,3 +107,4 @@ private lemma phiIsing_ge_one_at_isingFK_betaC_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

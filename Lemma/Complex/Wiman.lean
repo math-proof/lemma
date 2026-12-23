@@ -1,5 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
 import Theorem.Analysis.Complex.Wiman.Part2
 
 open Complex.Wiman
@@ -78,7 +79,7 @@ private lemma norm_le_wimanMaximumModulus
   ‖f z‖ ≤ wimanMaximumModulus f r := by
 -- proof
   have hr : 0 ≤ r := hz ▸ norm_nonneg z
-  have hbd : BddAbove ((fun w ↦ ‖f w‖) '' Metric.sphere (0 : ℂ) |r|) :=
+  have hbd : sup[w | w ∈ Metric.sphere (0 : ℂ) |r|] ‖f w‖ < ∞ :=
     (isCompact_sphere (0 : ℂ) |r|).bddAbove_image
       (continuous_norm.comp hf).continuousOn
   have hmem : ‖f z‖ ∈ (fun w ↦ ‖f w‖) '' Metric.sphere (0 : ℂ) |r| := by

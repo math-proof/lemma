@@ -1,5 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
 set_option maxHeartbeats 999999
 set_option synthInstance.maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
@@ -371,16 +372,17 @@ private lemma length_ne_top_of_forall_fg_le
   set S : Set ℕ := {n : ℕ | ∃ N : Submodule A Q, N.FG ∧ Module.length A N = n}
   have hbot : Module.length A (⊥ : Submodule A Q) = 0 := by
     rw [Module.length_bot]
-    rfl
   have hS0 : (0 : ℕ) ∈ S := ⟨⊥, Submodule.fg_bot, hbot⟩
   have hSne : S.Nonempty := ⟨0, hS0⟩
-  have hbdd : BddAbove S := by
+  have hbdd : sup[n | n ∈ S] n < ∞ := by
+    rw [Set.image_id']
     refine ⟨y.toNat, ?_⟩
     intro n hn
     obtain ⟨N, hN, hn⟩ := hn
     have h1 : (n : ENat) ≤ y := hn ▸ h N hN
     rw [← ENat.natCast_toNat hy] at h1
     exact_mod_cast h1
+  rw [Set.image_id'] at hbdd
   obtain ⟨N₀, hN₀fg, hN₀⟩ := Nat.sSup_mem hSne hbdd
   set m : ℕ := sSup S
   have hmax : ∀ N : Submodule A Q, N.FG → Module.length A N ≤ m := by
@@ -484,7 +486,7 @@ private lemma exists_lattice
   let b := Module.finBasis K W
   have h1 : ∀ i, ∃ p : P, ∃ d : A, d ≠ 0 ∧ f p = d • ((b i : W) : V) := by
     intro i
-    obtain ⟨d, hd, hmem⟩ := exists_smul_mem_span (Set.range f) (b i).2
+    obtain ⟨d, hd, hmem⟩ := exists_smul_mem_span (A := A) (Set.range f) (b i).2
     have hrange : Submodule.span A (Set.range f) = LinearMap.range f := by
       rw [← LinearMap.coe_range, Submodule.span_eq]
     rw [hrange] at hmem
@@ -515,7 +517,7 @@ private lemma exists_lattice
       refine hb i
     refine hmap hwmap
   have hx : f x ∈ Submodule.span K (Set.range fun i => f (p i)) := hW (Submodule.subset_span ⟨x, rfl⟩)
-  obtain ⟨d', hd', hmem'⟩ := exists_smul_mem_span _ hx
+  obtain ⟨d', hd', hmem'⟩ := exists_smul_mem_span (A := A) _ hx
   have hspan : Submodule.span A (Set.range fun i => f (p i)) =
     (Submodule.span A (Set.range p)).map f := by
     rw [Submodule.map_span, ← Set.range_comp]
@@ -550,7 +552,7 @@ private lemma helper_main
     intro a ha b hb
     rw [Algebra.smul_def] at hb
     refine (mul_eq_zero.mp hb).resolve_left ((map_ne_zero_iff _ hAB).mpr ha)
-  obtain ⟨E, hEfg, hEd⟩ := exists_lattice (V := L) B.val.toLinearMap
+  obtain ⟨E, hEfg, hEd⟩ := exists_lattice (K := K) (V := L) B.val.toLinearMap
     (fun x y h => Subtype.ext h)
   have hcore : ∀ a : A, a ≠ 0 → Module.length A (B ⧸ smulRange a B) ≠ ⊤ :=
     fun a ha => core B htf E hEfg hEd ha
@@ -649,3 +651,4 @@ private lemma main
 
 
 -- created on 2026-10-20
+-- updated on 2026-12-23

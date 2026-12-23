@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
 open SimpleGraph Filter Topology Set MeasureTheory StatMech StatMech.FK
@@ -193,7 +194,7 @@ private lemma agl_subseq_almost_mono_converges_eq
   (hδ : ∀ j, 0 ≤ δ j)
   (hsum : Summable δ)
   (hmono : ∀ j, g (K j) - δ j ≤ g (K (j + 1)))
-  (hbdd : BddAbove (Set.range fun j => g (K j))) :
+  (hbdd : sup[j] g (K j) < ∞) :
 -- imply
   ∃ L, Tendsto (fun j => g (K j)) atTop (𝓝 L) := by
 -- proof
@@ -240,7 +241,7 @@ private lemma agl_perVolume_converges_eq
   (hδ : ∀ j, 0 ≤ δ j)
   (hsum : Summable δ)
   (hmono : ∀ j, g (K j) - δ j ≤ g (K (j + 1)))
-  (hbdd : BddAbove (Set.range fun j => g (K j)))
+  (hbdd : sup[j] g (K j) < ∞)
   (hbj : Tendsto bj atTop atTop)
   (hosc : Tendsto osc atTop (𝓝 0))
   (hsand : ∀ n, |g n - g (K (bj n))| ≤ osc (bj n)) :
@@ -473,3 +474,4 @@ private lemma agl_residue_remark_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

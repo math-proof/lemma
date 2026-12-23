@@ -245,7 +245,7 @@ function infix(json) {
     return { text: `${span[0]}${children[0].text}, ${children[1].text}${span[1]}`, prec: ATOM };
   }
   const indexedOp = INDEXED[head];
-  if (indexedOp) return indexed(indexedOp, children);
+  if (indexedOp && (head !== 'Prob' || rawChildren.length === 2)) return indexed(indexedOp, children);
   const binderProduct = head === 'Prod' && isBinderDomain(rawChildren[0]);
   const infixOp = binderProduct ? undefined : INFIX[head];
   if (infixOp && children.length >= 2) return chain(infixOp, children);

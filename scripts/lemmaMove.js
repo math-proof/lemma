@@ -5,6 +5,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compileLemmaSource, suggestExpressionPath } from './lemmaPath.js';
+import { compile } from '../server/parser/lean.js';
+import { unwrappedCommand } from './defPath.js';
+import { collapseBlankRun, ensureImport, extractDefBlock, nextSiblingLine, precedingDocLine } from './defMove.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const searchRoots = ['Lemma', 'Theorem', 'Def', 'Abbrev', 'Structure', 'Instance', 'Initialize'];
@@ -19,9 +22,16 @@ const explicitSuffix = /^[a-z_][a-z0-9_']*$/;
 export function parseArgs(argv) {
   const positional = [];
   let suffix;
+  let lemma, dryRun = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === '--suffix' || arg.startsWith('--suffix=')) {
+    if (arg === '--lemma' || arg.startsWith('--lemma=')) {
+      if (lemma !== undefined) throw new Error('--lemma may only be given once');
+      lemma = arg === '--lemma' ? argv[++i] : arg.slice('--lemma='.length);
+      if (!lemma || lemma.startsWith('-')) throw new Error('missing value for --lemma');
+    } else if (arg === '--dry-run') {
+      dryRun = true;
+    } else if (arg === '--suffix' || arg.startsWith('--suffix=')) {
       if (suffix !== undefined) throw new Error('--suffix may only be given once');
       const value = arg === '--suffix' ? argv[++i] : arg.slice('--suffix='.length);
       if (!value) throw new Error('missing value for --suffix');
@@ -30,6 +40,12 @@ export function parseArgs(argv) {
       positional.push(arg);
     }
   }
+  if (lemma !== undefined) {
+    if (positional.length !== 1 || suffix !== undefined)
+      throw new Error('usage: node scripts/lemmaMove.js --lemma <name> [--dry-run] <file.lean>');
+    return { from: positional[0], lemma, dryRun };
+  }
+  if (dryRun) throw new Error('--dry-run requires --lemma');
   if (positional.length > 2) {
     throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
   }
@@ -1242,8 +1258,97 @@ function renameModule(from, to, options = {}) {
   }
 }
 
+/** Extract a named declaration without changing its Lean name or its callers. */
+export function planLemmaExtraction(file, name, original = fs.readFileSync(file, 'utf8')) {
+  const source = original.replace(/\r\n/g, '\n');
+  const rows = source.split('\n');
+  // Use a complete parse for edits. The path classifier's fallback can truncate proofs.
+  const ast = compile(source);
+  const nodes = ast.args;
+  const matches = nodes.filter(node => {
+    const decl = unwrappedCommand(node);
+    return nodeType(decl) === 'LeanLemma' && declarationName(decl) === name;
+  });
+  if (matches.length !== 1) throw new Error(`Expected one lemma named ${name}, found ${matches.length}`);
+  const index = nodes.indexOf(matches[0]);
+  const decl = unwrappedCommand(matches[0]);
+  if (decl.attribute && attributeHasPath(decl.attribute))
+    throw new Error('Use whole-module move for a published @[path] lemma');
+  const { startIdx, endIdx, block } = extractDefBlock(source, matches[0].line,
+    precedingDocLine(nodes, index), nextSiblingLine(nodes, index, rows));
+  if (/^\s*(?:@\[.*?\]\s*)?private\s+lemma\b/m.test(block))
+    throw new Error('Cannot re-export a private lemma');
+  const imports = [], scopes = [[]], ends = [];
+  // Replay active commands in order. Multiline variable continuations can
+  // be separate AST nodes, so retain the original indented lines as well.
+  let through = 0;
+  for (const node of nodes.slice(0, index)) {
+    if (node.line <= through || node.localCommand) continue;
+    const kind = nodeType(node);
+    if (kind === 'Lean_end') {
+      if (scopes.length > 1) {
+        scopes.pop();
+        ends.pop();
+      }
+      continue;
+    }
+    const line = rows[node.line - 1] ?? '';
+    if (kind === 'Lean_import') {
+      imports.push(line);
+      continue;
+    }
+    const scope = kind === 'Lean_namespace' || kind === 'Lean_section';
+    if (!scope && !/^\s*(?:variables?|universes?|open|set_option|include|omit|attribute)\b/.test(line)) continue;
+    through = node.line;
+    while (through < startIdx && /^\s+\S/.test(rows[through]) &&
+      rows[through].search(/\S/) > line.search(/\S/)) through++;
+    const command = rows.slice(node.line - 1, through).join('\n');
+    if (scope) {
+      scopes.push([]);
+      const scopeName = /\b(?:namespace|section)\s+([^\s-]+)/.exec(line)?.[1];
+      ends.push(scopeName ? 'end ' + scopeName : 'end');
+    }
+    scopes.at(-1).push(command);
+  }
+  const context = scopes.flat();
+  if (!context.some(s => /\bpublic\s+(?:noncomputable\s+)?section\b/.test(s)))
+    context.unshift('public section');
+  const target = ['module', ...imports, ...context, '', '', block, ...ends.reverse(), ''].join('\n');
+  const suggested = suggestExpressionPath(file, name, { source, ast: { args: [decl] } }).path;
+  if (!suggested || suggested.split('.').some(part => !part || /[\\/]/.test(part)))
+    throw new Error('Invalid lemma path');
+  const relative = 'Lemma/' + suggested.replaceAll('.', '/') + '.lean';
+  const remaining = collapseBlankRun([...rows.slice(0, startIdx), ...rows.slice(endIdx)], startIdx).join('\n');
+  const updated = ensureImport(remaining, 'Lemma.' + suggested, /^\s*module\s*$/m.test(source));
+  return { relative, target, updated };
+}
+
+function extractLemmaFile(from, name, dryRun) {
+  const file = path.resolve(from);
+  const module = lakeTarget(file);
+  if (!module || !file.endsWith('.lean')) throw new Error('Expected a repository Lean source file');
+  const original = fs.readFileSync(file, 'utf8');
+  const { relative, target, updated } = planLemmaExtraction(file, name, original);
+  const dest = path.join(root, relative);
+  if (fs.existsSync(dest)) throw new Error(`${relative} already exists`);
+  console.log(`${dryRun ? 'dry-run: ' : ''}${name} -> ${relative}`);
+  if (dryRun) return;
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, target, { flag: 'wx' });
+  try {
+    fs.writeFileSync(file, updated);
+    const result = lakeBuild(module);
+    if (!result.ok) throw new Error(result.output);
+  } catch (error) {
+    fs.writeFileSync(file, original);
+    fs.unlinkSync(dest);
+    throw error;
+  }
+}
+
 export function main(argv = process.argv.slice(2)) {
-  const { from, to, suffix } = parseArgs(argv);
+  const { from, to, suffix, lemma, dryRun } = parseArgs(argv);
+  if (lemma) return extractLemmaFile(from, lemma, dryRun);
   if (!from) throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
   renameModule(from, to, { suffix });
 }

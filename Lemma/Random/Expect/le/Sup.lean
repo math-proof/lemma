@@ -1,4 +1,5 @@
 import Mathlib.Probability.Independence.Integration
+import Syntax.Order.Sup
 import Def.Probability.Moments.Variance
 import Theorem.Probability.SymbolicProbability
 import Initialize.Tactic.Attr.Basic
@@ -14,7 +15,7 @@ private lemma main
   {f : α → ℝ}
 -- given
   [PSpace π x]
-  (hb : BddAbove (Set.range f))
+  (hb : sup[a] f a < ∞)
   (hf : Integrable f (π.map x)) :
 -- imply
   𝔼[x: π](f x) ≤ ⨆ a, f a := by
@@ -26,4 +27,4 @@ private lemma main
 
 
 -- created on 2023-04-04
--- updated on 2026-11-17
+-- updated on 2026-12-23

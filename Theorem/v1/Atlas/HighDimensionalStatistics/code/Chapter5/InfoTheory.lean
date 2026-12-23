@@ -20,6 +20,7 @@ public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 public import Mathlib.Analysis.Convex.Jensen
 public import Instance.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheory
+import all Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheory
 open MeasureTheory InformationTheory Real
 
 

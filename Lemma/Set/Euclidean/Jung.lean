@@ -1,6 +1,7 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
-import Def.Analysis.Set.Straszewicz
+import Theorem.Analysis.Convex.Straszewicz
 import Lemma.Set.Straszewicz
 open Finset BigOperators InnerProductSpace
 
@@ -412,7 +413,7 @@ namespace MathlibExt.Geometry.Euclidean.JungWanted
 @[path]
 private lemma sup_dist_bdd {n : ℕ} {K : Set (EuclideanSpace ℝ (Fin n))}
   (hK : IsCompact K) (hne : K.Nonempty) (c : EuclideanSpace ℝ (Fin n)) :
-  BddAbove (Set.range (fun x : K => dist (x : EuclideanSpace ℝ (Fin n)) c)) := by
+  sup[x : K] dist (x : EuclideanSpace ℝ (Fin n)) c < ∞ := by
   obtain ⟨x₀, hx₀⟩ := hne
   have hKb : Bornology.IsBounded K := hK.isBounded
   refine ⟨Metric.diam K + dist x₀ c, ?_⟩
@@ -539,7 +540,7 @@ private lemma sep_gap {n : ℕ} {T : Set (EuclideanSpace ℝ (Fin n))}
     0 < ε ∧ ∀ y ∈ T, ε ≤ ⟪y - cstar, w⟫_ℝ := by
   have hDconv : Convex ℝ (convexHull ℝ T) := convex_convexHull ℝ T
   have hDclosed : IsClosed (convexHull ℝ T) :=
-    (MathlibExt.Analysis.Convex.Straszewicz.IsCompact.convexHull_of_compact hT).isClosed
+    (Convex.Straszewicz.IsCompact.convexHull_of_compact hT).isClosed
   obtain ⟨f, u, hfu, hf⟩ := geometric_hahn_banach_point_closed hDconv hDclosed hnotin
   set w : EuclideanSpace ℝ (Fin n) := (InnerProductSpace.toDual ℝ _).symm f with hw
   refine ⟨w, u - f cstar, sub_pos.mpr hfu, fun y hy => ?_⟩

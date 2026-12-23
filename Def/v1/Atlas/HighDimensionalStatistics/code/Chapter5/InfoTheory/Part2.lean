@@ -23,7 +23,7 @@ public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheor
 open MeasureTheory InformationTheory Real
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/InfoTheory.lean -/
 /-
@@ -74,7 +74,7 @@ noncomputable def fiberEquiv {M : ℕ} (j k : Fin M) (hjk : j ≠ k) (α : Type*
 
 open ProbabilityTheory in
 /-- The uniform probability measure on `Bool`. -/
-noncomputable def μ_Bool : Measure Bool := (PMF.uniformOfFintype Bool).toMeasure
+noncomputable def μ_Bool : Measure Bool := Measure.uniformOfFinset Finset.univ
 
 end InfoTheory
 end

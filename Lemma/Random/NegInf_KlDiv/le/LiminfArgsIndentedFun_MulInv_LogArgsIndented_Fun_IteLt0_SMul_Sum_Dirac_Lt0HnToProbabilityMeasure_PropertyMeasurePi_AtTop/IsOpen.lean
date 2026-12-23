@@ -117,10 +117,8 @@ private lemma main
         simp only [countVec]
         rw [Nat.cast_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
-        if h : φ (@Function.eval (Fin n) (fun _ => α) i ω) = a then
-          simp [h]
-        else
-          simp [h]
+        change ((if φ (ω i) = a then 1 else 0 : ℕ) : ℝ) = (if φ (ω i) = a then 1 else 0)
+        simp
       rw [hcount]
       refine Finset.measurable_fun_sum Finset.univ fun i _ => ?_
       refine Measurable.ite ?_ measurable_const measurable_const
@@ -210,4 +208,4 @@ private lemma main
 
 
 -- created on 2026-11-02
--- updated on 2026-12-12
+-- updated on 2026-12-23

@@ -108,6 +108,7 @@ export const RULES = {
     'blank-sublemmas': null,
     // not an AGENTS.md rule yet: namespaces/sections/variables/universes within Lemma/ are not allowed (standing Body rule)
     'lemma-namespace': null,
+    'lemma-public-alias': null,
     // not an AGENTS.md rule (user request): `public section` is not used in `Theorem/` files, which
     // publish through `@[path] theorem main`; warn only (deleting it can make bare declarations private)
     // not an AGENTS.md rule (user request): `public lemma` is not allowed in `Lemma/`
@@ -262,7 +263,7 @@ const STEPS = [
     [attrDocstring, 'attr-docstring', 'attr-docstring-prose', 'attr-docstring-spacing'],
     [dates, ...DATE_RULES],
     [blankSublemmas, 'blank-sublemmas'],
-    [lemmaNamespace, 'lemma-namespace'],
+    [lemmaNamespace, 'lemma-namespace', 'lemma-public-alias'],
     [lemmaMainName, 'lemma-main-name'],
     [unicodeTypeNotation, 'unicode-type-notation'],
     [signatureRules, 'section-given', 'section-given-empty', 'section-imply', 'section-proof',

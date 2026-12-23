@@ -1,7 +1,6 @@
 module
 
-public import Instance.FLTPrelim_GaloisRep
-public import Instance.EllipticCurve_FrobeniusTrace
+public import Instance.SMul.Simeq.PointFracslash
 
 @[expose] public section
 

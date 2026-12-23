@@ -1,20 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+import Syntax.Order.Sup
 import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part8
 open UniqueGames
 open Finset
+open MaxCut
 
-
-namespace UniqueGames
 
 /--
 [fractionSatisfied_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
 -/
 @[path]
-lemma fractionSatisfied_le_one
-  [DecidableEq X]
-  [Fintype X]
-  {k : ℕ}
+private lemma fractionSatisfied_le_one
   [DecidableEq V]
   [DecidableEq W]
   {k : ℕ}
@@ -29,39 +26,27 @@ lemma fractionSatisfied_le_one
   · rw [div_le_one (by positivity : (0 : ℝ) < (game.edges.card : ℝ))]
     exact_mod_cast Finset.card_filter_le _ _
 
-end UniqueGames
-
-namespace UniqueGames
 
 /--
 [bddAbove_fractionSatisfied](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
 -/
 @[path]
-lemma bddAbove_fractionSatisfied
-  [DecidableEq X]
-  [Fintype X]
-  {k : ℕ}
+private lemma bddAbove_fractionSatisfied
   [DecidableEq V]
   [DecidableEq W]
   {k : ℕ}
   {game : UniqueGame V W k} :
 -- imply
-  BddAbove (Set.range (fun labeling : Labeling V W k => fractionSatisfied game labeling)) :=
+  sup[labeling : Labeling V W k] fractionSatisfied game labeling < ∞ :=
 -- proof
-  ⟨1, fun _ ⟨lab, hlab⟩ => hlab ▸ fractionSatisfied_le_one game lab⟩
+  ⟨1, fun _ ⟨lab, hlab⟩ => hlab ▸ fractionSatisfied_le_one (game := game) (labeling := lab)⟩
 
-end UniqueGames
-
-namespace UniqueGames
 
 /--
 [fractionSatisfied_le_value](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
 -/
 @[path]
-lemma fractionSatisfied_le_value
-  [DecidableEq X]
-  [Fintype X]
-  {k : ℕ}
+private lemma fractionSatisfied_le_value
   [DecidableEq V]
   [DecidableEq W]
   {k : ℕ}
@@ -70,20 +55,14 @@ lemma fractionSatisfied_le_value
 -- imply
   fractionSatisfied game labeling ≤ value game :=
 -- proof
-  le_ciSup (bddAbove_fractionSatisfied game) labeling
+  le_ciSup (bddAbove_fractionSatisfied (game := game)) labeling
 
-end UniqueGames
-
-namespace UniqueGames
 
 /--
 [fractionSatisfied_le_of_value_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
 -/
 @[path]
-lemma fractionSatisfied_le_of_value_le
-  [DecidableEq X]
-  [Fintype X]
-  {k : ℕ}
+private lemma fractionSatisfied_le_of_value_le
   [DecidableEq V]
   [DecidableEq W]
   {k : ℕ}
@@ -95,17 +74,14 @@ lemma fractionSatisfied_le_of_value_le
 -- imply
   fractionSatisfied game labeling ≤ δ :=
 -- proof
-  le_trans (fractionSatisfied_le_value game labeling) hval
-end UniqueGames
-namespace MaxCut
-open Finset
+  le_trans (fractionSatisfied_le_value (game := game) (labeling := labeling)) hval
 
 
 /--
 [longCode_MIS_stabBound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
 -/
 @[path]
-lemma longCode_MIS_stabBound
+private lemma longCode_MIS_stabBound
   {ρ : ℝ}
   {ε' : ℝ}
 -- given

@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.CombinatorialOptimization.code.LP.StrongDuality
 open Matrix Finset
@@ -331,11 +332,12 @@ lemma strong_duality
 -- proof
   set S := {t : ℝ | ∃ x : Fin n → ℝ, (∀ j, 0 ≤ x j) ∧ A *ᵥ x = b ∧ dotProduct c x = t}
   have hS_ne : S.Nonempty := ⟨dotProduct c x₀, x₀, hx₀_nn, hAx₀, rfl⟩
-  have hS_bdd : BddAbove S := by
+  have hS_bdd : sup[t | t ∈ S] t < ∞ := by
     use dotProduct b y₀
-    intro t ⟨x, hx_nn, hAx, hcx⟩
+    rintro _ ⟨t, ⟨x, hx_nn, hAx, hcx⟩, rfl⟩
     rw [← hcx]
     exact weak_duality_standard A b c x y₀ hAx hx_nn hATy₀
+  rw [Set.image_id'] at hS_bdd
   set v := sSup S
   have hv_is_ub : ∀ (x : Fin n → ℝ), (∀ j, 0 ≤ x j) → A *ᵥ x = b → dotProduct c x ≤ v := by
     intro x hx_nn hAx
@@ -368,3 +370,4 @@ lemma strong_duality
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-23

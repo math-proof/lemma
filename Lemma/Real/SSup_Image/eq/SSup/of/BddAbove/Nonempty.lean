@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part4
@@ -12,11 +13,12 @@ private lemma main
   {S : Set ℝ}
 -- given
   (hne : S.Nonempty)
-  (hbdd : BddAbove S) :
+  (hbdd : (sup[z | z ∈ S] z < ∞)) :
 -- imply
-  sSup ((fun x:ℝ ↦ (x:EReal)) '' S) = ((sSup S : ℝ) : EReal) :=
+  sSup ((fun x:ℝ ↦ (x:EReal)) '' S) = ((sSup S : ℝ) : EReal) := by
 -- proof
-  EReal.sSup_image_coe hne hbdd
+  simp only [Set.image_id'] at *
+  exact EReal.sSup_image_coe hne hbdd
 
 
 -- created on 2026-10-22

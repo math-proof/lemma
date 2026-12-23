@@ -1,3 +1,4 @@
+import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.DifferentialAnalysis.code.ConvolutionSmooth
@@ -23,7 +24,7 @@ lemma hasFDerivAt_convolution_bdd_schwartz
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), F)}
   {x₀ : EuclideanSpace ℝ (Fin n)}
 -- given
-  (hv_bdd : BddAbove (range fun x => ‖v x‖))
+  (hv_bdd : (sup[x] ‖v x‖ < ∞))
   (hv_cont : Continuous v) :
 -- imply
   HasFDerivAt (v ⋆[L] (ψ : EuclideanSpace ℝ (Fin n) → F)) ((v ⋆[L.precompR (EuclideanSpace ℝ (Fin n))] (fun y => fderiv ℝ (ψ : EuclideanSpace ℝ (Fin n) → F) y)) x₀) x₀ := by
@@ -130,7 +131,7 @@ lemma contDiff_convolution_bdd_schwartz
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), F)}
   {k : ℕ}
 -- given
-  (hv_bdd : BddAbove (range fun x => ‖v x‖))
+  (hv_bdd : (sup[x] ‖v x‖ < ∞))
   (hv_cont : Continuous v) :
 -- imply
   ContDiff ℝ k (v ⋆[L] (ψ : EuclideanSpace ℝ (Fin n) → F)) := by
@@ -208,7 +209,7 @@ lemma tendsto_convolution_bdd_schwartz_zero
   {v : EuclideanSpace ℝ (Fin n) → ℂ}
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), F)}
 -- given
-  (hv_bdd : BddAbove (range fun x => ‖v x‖))
+  (hv_bdd : (sup[x] ‖v x‖ < ∞))
   (hv_cont : Continuous v)
   (hv_zero : Tendsto v (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0)) :
 -- imply
@@ -255,7 +256,7 @@ lemma iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), F)}
   {m : ℕ}
 -- given
-  (hv_bdd : BddAbove (range fun x => ‖v x‖))
+  (hv_bdd : (sup[x] ‖v x‖ < ∞))
   (hv_cont : Continuous v)
   (hv_zero : Tendsto v (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0)) :
 -- imply

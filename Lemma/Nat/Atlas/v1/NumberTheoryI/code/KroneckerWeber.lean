@@ -1,4 +1,5 @@
 import Mathlib
+import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
 open KroneckerWeber
@@ -1080,7 +1081,7 @@ lemma ch8_10_bddAbove_completion_aux
 -- given
   (h_compat : ∀ x : ↥(𝔭.adicCompletionIntegers K), ((algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))) x).val = (algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)) x.val) :
 -- imply
-  BddAbove {n | Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n} := by
+  sup[n : ℕ | Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n] n < ∞ := by
 -- proof
   have hne : Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L))
     (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≠ ⊥ :=
@@ -1088,7 +1089,7 @@ lemma ch8_10_bddAbove_completion_aux
   have hM : (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ≠ ⊤ :=
     Ideal.IsPrime.ne_top'
   by_contra h_not_bdd
-  rw [not_bddAbove_iff] at h_not_bdd
+  rw [Set.image_id', not_bddAbove_iff] at h_not_bdd
   have hle : Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L))
     (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤
     ⨅ n, (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n := by
@@ -1127,13 +1128,13 @@ lemma ch8_10_bddAbove_original_aux
 -- given
   (h_inj : Function.Injective (algebraMap A B)) :
 -- imply
-  BddAbove {n | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n} := by
+  sup[n : ℕ | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n] n < ∞ := by
 -- proof
   have hne : Ideal.map (algebraMap A B) 𝔭.asIdeal ≠ ⊥ :=
     ch8_10_map_asIdeal_ne_bot (K := K) (L := L) 𝔭 𝔮 h_inj
   have hQ : 𝔮.asIdeal ≠ ⊤ := 𝔮.isPrime.ne_top
   by_contra h_not_bdd
-  rw [not_bddAbove_iff] at h_not_bdd
+  rw [Set.image_id', not_bddAbove_iff] at h_not_bdd
   have hle : Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ ⨅ n, 𝔮.asIdeal ^ n := by
     rw [le_iInf_iff]
     intro n
@@ -1175,7 +1176,7 @@ lemma ch8_10_completion_ramificationIdx_eq
   (h_compat : ∀ x : ↥(𝔭.adicCompletionIntegers K), ((algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))) x).val = (algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)) x.val)
   (h_inj : Function.Injective (algebraMap A B)) :
 -- imply
-  Ideal.ramificationIdx (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)) (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = Ideal.ramificationIdx 𝔭.asIdeal 𝔮.asIdeal ∧ BddAbove {n | Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n} ∧ BddAbove {n | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n} := by
+  Ideal.ramificationIdx (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)) (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = Ideal.ramificationIdx 𝔭.asIdeal 𝔮.asIdeal ∧ sup[n : ℕ | Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n] n < ∞ ∧ sup[n : ℕ | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n] n < ∞ := by
 -- proof
   exact ⟨ch8_10_ramificationIdx_eq_aux (K := K) (L := L) 𝔭 𝔮,
     ch8_10_bddAbove_completion_aux (K := K) (L := L) 𝔭 𝔮 h_compat,
@@ -1218,6 +1219,7 @@ lemma completion_ideal_power_iff
   Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n ↔ Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n := by
 -- proof
   obtain ⟨h_eq, h_bdd₁, h_bdd₂⟩ := ch8_10_completion_ramificationIdx_eq 𝔭 𝔮 (K := K) (L := L) h_compat h_inj
+  rw [Set.image_id'] at h_bdd₁ h_bdd₂
   constructor
   · intro h
     exact Ideal.le_pow_of_le_ramificationIdx (h_eq ▸ le_csSup h_bdd₁ h)
