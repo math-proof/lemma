@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(ne_zero_prob_y_tilde_overline, y_tilde_overline_given_y, y_tilde_overline_def):
     (y_tilde_overline, y), S[y_tilde_overline] = y_tilde_overline_given_y.of(Equal[Conditioned])
     ((S[y_tilde_overline.as_boolean()], x), (y_tilde, S[x])) = y_tilde_overline_def.of(Equal[Pr[Conditioned], 1 - Pr[Conditioned]])
