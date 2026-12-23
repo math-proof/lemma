@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Set.All.All.main)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All.given.All.limits.Neg)
+    Eq << Eq[-1].this.rhs.apply(Set.All.All.given)
 
 
 if __name__ == '__main__':
