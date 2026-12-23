@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(et_eq, model):
     eqs = et_eq.of(And[Equal[len(et_eq.args)]])
     args = And.connected_equations(eqs)

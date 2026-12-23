@@ -56,9 +56,9 @@ def prove(Eq):
                 equate(λ_4_sharp / λ_7_low, λ_5 / λ_1, λ_5_sharp / λ_1_sharp, λ_6 / λ_2, λ_6_sharp / λ_2_sharp, λ_7 / λ_3, λ_1_dot / λ_4,  λ_1_dot_sharp / λ_4_sharp,  λ_2_dot / λ_5,  λ_2_dot_sharp / λ_5_sharp,  λ_3_dot / λ_6,  Number(2) / 3))
 
     # two degree of musical tones: d_*, deux
-    Eq.d_1_sharp, Eq.d_2_sharp, Eq.d_4_sharp, Eq.d_5_sharp, Eq.d_6_sharp = Bool.And.given.And.Eq.continued.apply(Eq.et_d5, Number(2) ** 11 / 3 ** 7)
+    Eq.d_1_sharp, Eq.d_2_sharp, Eq.d_4_sharp, Eq.d_5_sharp, Eq.d_6_sharp = Bool.Eq.et.Eq.Eq.Eq.Eq.apply(Eq.et_d5, Number(2) ** 11 / 3 ** 7)
 
-    Eq.d_1, Eq.d_2, Eq.d_3, Eq.d_4, Eq.d_5, Eq.d_6, Eq.d_7 = Bool.And.given.And.Eq.continued.apply(Eq.et_d7, Number(3) ** 5 / 2 ** 8)
+    Eq.d_1, Eq.d_2, Eq.d_3, Eq.d_4, Eq.d_5, Eq.d_6, Eq.d_7 = Bool.Eq.et.Eq.Eq.Eq.Eq.apply(Eq.et_d7, Number(3) ** 5 / 2 ** 8)
 
     # eight degree of musical tones: h_*, huit
     Eq.h_7, Eq.h_1, Eq.h_1_sharp, Eq.h_2, Eq.h_2_sharp, Eq.h_3 = Bool.Eq.et.Eq.And_Eq.apply(Eq.et_h, S.One / 2)
