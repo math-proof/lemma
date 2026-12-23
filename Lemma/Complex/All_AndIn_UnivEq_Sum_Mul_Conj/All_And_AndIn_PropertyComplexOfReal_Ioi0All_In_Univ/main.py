@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(All_And):
     (((L, t, i), (((A, S[t], S[i]), (S[L[t, :i]], S[~L[i, :i]])), S[L[i, i]])), (S[L[i, i]], S[Interval.open(0, oo)]), (((S[L], S[i], j), S[S.Complexes]), (S[j], S[0], S[i]))), (S[i], S[0], t) = \
     All_And.of(All[Equal[Indexed, (Indexed - MatMul) / Expr] & Element & All[Element[Indexed]]])
