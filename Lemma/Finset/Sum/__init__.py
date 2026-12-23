@@ -16,3 +16,4 @@ from . import Sum
 from . import doit
 from . import DescFactorial
 from . import AscFactorial
+from . import All_IffAndSInS

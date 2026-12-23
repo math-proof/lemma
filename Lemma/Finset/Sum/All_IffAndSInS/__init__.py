@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, function):
     et_j, et_i = given.of(Iff)
     Aj_contains_j, Ai_contains_i = et_j.of(And)

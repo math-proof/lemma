@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, function):
     ((j, Aj), (i, Ai)), ((_i, Bi), (_j, Bj)) = given.of(Iff[Element & Element, Equal & Element])
 
@@ -17,7 +17,7 @@ def apply(given, function):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Finset
+    from Lemma import Set, Finset
 
     i, j = Symbol(integer=True)
     A, B = Symbol(etype=dtype.integer)
@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.find(Equal).apply(Set.Eq.Is.In)
 
-    Eq << Bool.EqSum.of.Iff.apply(Eq[-1], h(i, j))
+    Eq << Finset.Sum.All_IffAndSInS.apply(Eq[-1], h(i, j))
 
     Eq << Eq[-1].this.rhs.apply(Finset.Sum.limits.separate)
 
