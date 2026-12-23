@@ -3,7 +3,6 @@ from . import Dot
 from . import Eq
 from . import Is
 from . import Mul
-from . import ReducedArgMax
 from . import Stack
 from . import Sum
 from . import given

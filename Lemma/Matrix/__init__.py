@@ -53,3 +53,4 @@ from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
 from . import Get
 from . import All_EqGetS
 from . import SubArgmax1SoftmaxAdd_MulSubBandPart_0Sub_1_InftyId
+from . import SubArgmax1SoftmaxAdd_MulSubBandPart_Sub_1_Get
