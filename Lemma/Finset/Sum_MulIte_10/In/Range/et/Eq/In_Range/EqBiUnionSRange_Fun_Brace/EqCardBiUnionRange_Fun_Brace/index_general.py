@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(a_size, xa_equality, j=None):
     x_cup_finiteset, a_cup_finiteset = xa_equality.of(Equal)
     xexpr, (k, a, b) = x_cup_finiteset.of(Cup[FiniteSet])

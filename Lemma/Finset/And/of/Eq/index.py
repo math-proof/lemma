@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-2])
 
-    Eq << Finset.And.of.Eq.Eq.index_general.apply(Eq[-2], Eq[-1])
+    Eq << Finset.Sum_MulIte_10.In.Range.et.Eq.In_Range.EqBiUnionSRange_Fun_Brace.EqCardBiUnionRange_Fun_Brace.index_general.apply(Eq[-2], Eq[-1])
 
     Eq <<= Eq[-2].this.lhs.defun(), Eq[-1].this.lhs.indices[0].defun()
 
