@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
     (((((A, i), (S[0], S[i + 1])), (S[i], S[0], l)), (A[i + l, i + 1:i + l + 1], (S[i], S[0], (n, S[l])))), (A[i, relu(i - l + 1):i + 1], (S[i], S[0], S[n]))), z = \
     eq.of(
@@ -122,3 +122,4 @@ if __name__ == '__main__':
 # created on 2022-01-03
 
 # updated on 2023-05-20
+from . import tf

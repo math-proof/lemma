@@ -172,5 +172,4 @@ if __name__ == '__main__':
 # updated on 2023-05-15
 
 
-from . import lower_triangle
 from . import tf
