@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply(simplify=False)
+@apply(given=True, simplify=False)
 def apply(given, old, new):
     assert given._has(old)
     assert new.is_symbol

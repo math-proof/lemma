@@ -43,3 +43,4 @@ from . import given_lt_succ
 from . import domain_defined
 del Le
 from . import Le
+from . import subst
