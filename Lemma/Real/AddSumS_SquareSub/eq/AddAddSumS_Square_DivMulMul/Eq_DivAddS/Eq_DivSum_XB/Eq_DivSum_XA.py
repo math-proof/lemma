@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_x_bar_A, eq_x_bar_B, eq_x_bar, k=None):
     ((x_A, (S[0], n_A)), S[n_A]), x_bar_A = eq_x_bar_A.of(Equal[ReducedSum[Sliced] / Symbol])
     ((x_B, (S[0], n_B)), S[n_B]), x_bar_B = eq_x_bar_B.of(Equal[ReducedSum[Sliced] / Symbol])
