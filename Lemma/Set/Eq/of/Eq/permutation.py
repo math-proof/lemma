@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq.definition = Eq[-1].apply(Set.In_Cup.given.Any_In)
 
-    Eq << Finset.And.of.Eq.index.apply(Eq[0], _j)
+    Eq << Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index.apply(Eq[0], _j)
 
     index_j = Eq[-1].lhs.indices[0]
     Eq << Eq.definition.subs(Eq[-1].reversed)

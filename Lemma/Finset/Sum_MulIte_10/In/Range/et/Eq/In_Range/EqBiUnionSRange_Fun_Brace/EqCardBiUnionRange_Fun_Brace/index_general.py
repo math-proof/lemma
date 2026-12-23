@@ -20,7 +20,7 @@ def apply(a_size, xa_equality, j=None):
 
     assert 0 <= j < n
 
-    from Lemma.Finset.And.of.Eq.index import index_function
+    from Lemma.Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index import index_function
     index = index_function(n)
     index_j = index[j](x[:n], a[:n], evaluate=False)
     return Element(index_j, Range(n)), Equal(x[index_j], a[j])

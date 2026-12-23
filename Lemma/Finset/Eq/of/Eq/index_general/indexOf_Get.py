@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, j=None):
-    from Lemma.Finset.And.of.Eq.index import index_function
+    from Lemma.Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index import index_function
     x_cup_finiteset, interval = given.of(Equal)
     n = interval.max() + 1
     assert interval.min() == 0
@@ -32,7 +32,7 @@ def prove(Eq):
     Eq << apply(Equal(x[:n].cup_finset(k), Range(n)), j)
 
     t, i = Symbol(domain=Range(n))
-    Eq << Finset.And.of.Eq.index.apply(Eq[0], j=t)
+    Eq << Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index.apply(Eq[0], j=t)
 
     Eq.ou = Bool.Or.Cond.subst.apply(Eq[-1], t, x[j])
 

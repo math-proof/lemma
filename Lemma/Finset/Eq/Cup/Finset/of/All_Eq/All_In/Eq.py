@@ -44,7 +44,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.expr.apply(Bool.Eq.Eq.Eq)
 
     a, cond = Eq[-1].limits[0]
-    from Lemma.Finset.And.of.Eq.index import index_function
+    from Lemma.Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index import index_function
     index = index_function(n)
     # p= Stack[j:n](index[j](x, a))
     # x[index[j](x, a)] = a[j]

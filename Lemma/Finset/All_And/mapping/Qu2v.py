@@ -9,7 +9,7 @@ def apply(n, u, v):
 
 
 def X_definition(n, w, x):
-    from Lemma.Finset.And.of.Eq.index import index_function
+    from Lemma.Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index import index_function
     j = Symbol(integer=True)
 
     index = index_function(n + 1)
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq.x_slice_last, Eq.x_slice_domain = Set.All_And_All.All_And.apply(Eq[-1])
 
-    Eq << Eq.x_slice_domain.this.expr.apply(Finset.And.of.Eq.index, v)
+    Eq << Eq.x_slice_domain.this.expr.apply(Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index, v)
 
     Eq.h_domain, Eq.x_h_equality = Set.All_And_All.All_And.apply(Eq[-1])
 

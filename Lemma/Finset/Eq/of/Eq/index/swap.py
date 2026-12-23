@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, i=None, j=None, w=None):
-    from Lemma.Finset.And.of.Eq.index import index_function
+    from Lemma.Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index import index_function
     x_cup_finiteset, interval = given.of(Equal)
     n = interval.max() + 1
     assert interval.min() == 0
@@ -57,13 +57,13 @@ def prove(Eq):
 
     Eq.expand = Eq.definition.lhs.args[0].expr.args[1].this.expand()
 
-    Eq << Finset.And.of.Eq.index.apply(Eq[0], j=j)
+    Eq << Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index.apply(Eq[0], j=j)
 
     Eq.dj_domain, Eq.x_dj_eqaulity = Eq[-2].subs(Eq.dj_definition.reversed), Eq[-1].subs(Eq.dj_definition.reversed)
 
     Eq.expand = Eq.expand.subs(Eq.x_dj_eqaulity)
 
-    Eq << Finset.And.of.Eq.index.apply(Eq[0], j=i)
+    Eq << Finset.Sum_MulIte_10.In.Range.et.Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index.apply(Eq[0], j=i)
 
     Eq.di_domain, Eq.x_di_eqaulity = Eq[-2].subs(Eq.di_definition.reversed), Eq[-1].subs(Eq.di_definition.reversed)
 
