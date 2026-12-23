@@ -4,7 +4,6 @@ from . import of
 from . import swap
 from . import Imp
 from . import subst
-from . import And
 from . import fold
 from . import Any
 from . import Cond

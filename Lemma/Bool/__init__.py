@@ -97,3 +97,4 @@ from . import Any_AndImpS
 from . import EqIte
 from . import Any_Eq_Ite
 from . import ToNatNe_0
+from . import FunctionAndEq
