@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(Any_All_0, Any_All_1):
     from Lemma.Set.Any_All_And.Any.All import limits_dependent
     (fn0, *limits_f0), *limits_e0 = Any_All_0.of(Any[All])
