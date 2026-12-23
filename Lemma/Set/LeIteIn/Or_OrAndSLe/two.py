@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, wrt=None):
     or_eqs = given.of(Or)
     assert len(or_eqs) == 2

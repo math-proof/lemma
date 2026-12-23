@@ -25,9 +25,9 @@ def prove(Eq):
 
     Eq << Eq[-1].apply(Bool.OrAndOr.Or_OrAnd, cond=NotElement(x, A))
 
-    Eq << Eq[-1].this.find(Or).apply(Bool.Le.of.Or.two, wrt=p)
+    Eq << Eq[-1].this.find(Or).apply(Set.LeIteIn.Or_OrAndSLe.two, wrt=p)
 
-    Eq << Eq[-1].apply(Bool.Le.of.Or.two, wrt=p)
+    Eq << Eq[-1].apply(Set.LeIteIn.Or_OrAndSLe.two, wrt=p)
 
 
 
@@ -39,3 +39,4 @@ if __name__ == '__main__':
 # created on 2018-06-26
 # updated on 2023-05-12
 
+from . import two
