@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     x, given = given.of(Unequal[Pr[Conditioned], 0])
     return Unequal(Pr(x), 0)

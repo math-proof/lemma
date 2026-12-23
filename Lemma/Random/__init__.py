@@ -21,7 +21,6 @@ from . import Var
 from . import Grad
 from . import ReducedSum
 from . import Dot
-from . import Ne_0
 from . import Subs_Grad_KL
 from . import Sup
 from . import AbsExpect
@@ -122,3 +121,4 @@ from . import Grad_V0
 from . import Prob_Cond_Get_Slice
 from . import Prob_Get_SliceAdd_1
 from . import Grad_Expect_DotPow_Id
+from . import All_IffNe0ProbCond
