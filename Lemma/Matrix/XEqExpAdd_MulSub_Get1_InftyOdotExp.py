@@ -23,7 +23,7 @@ def prove(Eq):
     Ξ = Stack[j:n, i:n](Bool(p(i, j)))
     Eq << apply(Ξ * exp(a))
 
-    Eq << Eq[-1].this.rhs.apply(Matrix.XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp)
+    Eq << Eq[-1].this.rhs.apply(Matrix.XEqExpSub_Mul_InftyOdotExp)
 
 
 

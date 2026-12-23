@@ -16,7 +16,6 @@ from . import EqDot_DotShiftMatrix
 from . import DetDotMatPowShiftMatrix
 from . import Grad_Softmax
 from . import XEqExpAdd_MulSub_Get1_InftyOdotExp
-from . import XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp
 from . import MulT_Rotary
 from . import MulSoftmaxDivMul_T_Sqrt
 from . import MulTRotary
@@ -56,3 +55,4 @@ from . import SubArgmax1SoftmaxAdd_MulSubBandPart_0Sub_1_InftyId
 from . import SubArgmax1SoftmaxAdd_MulSubBandPart_Sub_1_Get
 from . import XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1_Get
 from . import XEqSoftmaxSAdd_MulSub_Get1
+from . import XEqExpSub_Mul_InftyOdotExp
