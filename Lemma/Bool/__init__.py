@@ -41,7 +41,6 @@ from . import BFn_Ite
 from . import Or_And
 from . import Or_OrAndS
 from . import SquareBool
-from . import EqBool
 from . import ImpAndS
 from . import All_UFnSub
 from . import Any_UFn
@@ -97,3 +96,4 @@ from . import ImpImp
 from . import Any_AndImpS
 from . import EqIte
 from . import Any_Eq_Ite
+from . import ToNatNe_0
