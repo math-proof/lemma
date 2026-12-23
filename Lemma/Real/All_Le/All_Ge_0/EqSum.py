@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_sum, all_is_nonnegative):
     (xi, (i, S[0], n)), a = eq_sum.of(Equal[Sum])
     S[xi], (S[i], S[0], S[n]) = all_is_nonnegative.of(All[Expr >= 0])
