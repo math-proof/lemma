@@ -11,7 +11,7 @@ def apply(eq, all):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Set, Bool
+    from Lemma import Finset, Set, Bool, Matrix
 
     n = Symbol(domain=Range(2, oo))
     S = Symbol(etype=dtype.integer[n])
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq.final_statement = Set.All.All.apply(Eq[-1], (i_,), (j_,))
 
-    Eq << Finset.All.Eq.of.Eq.Stack.SwapMatrix.swap2.Eq.apply(Eq[0])
+    Eq << Matrix.All_EqMulMul.All_Eq_SwapMatrix.apply(Eq[0])
 
     Eq << Eq[-1].this.expr @ x
 
