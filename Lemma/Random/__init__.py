@@ -23,7 +23,6 @@ from . import Dot
 from . import Subs_Grad_KL
 from . import Sup
 from . import AbsExpect
-from . import GeKL
 from . import Inf
 from . import Ge
 from . import Lim
