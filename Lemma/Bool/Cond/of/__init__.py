@@ -6,7 +6,6 @@ from . import Or_Not
 from . import Iff
 from . import Ne
 from . import All
-from . import Any_Eq
 from . import Gt_0
 from . import Ne_0
 from . import All_Imp

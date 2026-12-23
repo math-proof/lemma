@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply(simplify=False)
+@apply(given=True, simplify=False)
 def apply(given):
     (x, y), *limits = given.of(Any[Equal])
     cond = given.limits_cond
