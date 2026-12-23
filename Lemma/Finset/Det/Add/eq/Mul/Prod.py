@@ -9,7 +9,7 @@ def apply(n, a):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Tensor, Nat
+    from Lemma import Finset, Bool, Tensor, Nat, Set
 
     n = Symbol(integer=True, positive=True, given=False)
     a = Symbol(shape=(oo,), complex=True, zero=False)
@@ -126,7 +126,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq.det_lamda).apply(Nat.All.forall_const_of_true, i)
 
-    Eq << Bool.And.given.And.subst.All_Eq.apply(Eq.deduction & Eq[-1])
+    Eq << Set.All_Eq.et.InSum.InSum.All_Eq.apply(Eq.deduction & Eq[-1])
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 

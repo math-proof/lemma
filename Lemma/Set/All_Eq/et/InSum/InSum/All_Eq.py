@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(imply, simplify=True):
     from sympy.concrete.expr_with_limits import ExprWithLimits
     All_Eq, cond = imply.of(And)
