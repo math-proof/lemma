@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, all):
     (w, i, j), (S[i], S[j]) = eq.of(Equal[Indexed, SwapMatrix])
     ((S[w[0, j]], x), s), (S[x], S[s]) = all.of(All[Element[MatMul]])

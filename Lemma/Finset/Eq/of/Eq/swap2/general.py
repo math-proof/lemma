@@ -19,7 +19,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Tensor, Bool, Set
+    from Lemma import Finset, Tensor, Bool, Set, Matrix
 
     n = Symbol(domain=Range(2, oo))
     S = Symbol(etype=dtype.integer[n])
@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.All.All.apply(Eq[-2], Eq[-3])
 
-    Eq << Finset.All_In.of.Eq.All_In.swap2.apply(Eq[1], Eq[-1])
+    Eq << Matrix.All_InMulVec.All_InMulVec.All_Eq_SwapMatrix.apply(Eq[1], Eq[-1])
 
 
 
