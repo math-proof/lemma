@@ -14,7 +14,6 @@ namespace SheafCohDerived
 /--
 [euler_chi_additive_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohDerived.lean)
 -/
-@[path]
 lemma euler_chi_additive_step
   {k : Type}
   [Field k]

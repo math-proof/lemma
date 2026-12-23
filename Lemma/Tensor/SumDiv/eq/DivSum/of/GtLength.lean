@@ -1,4 +1,3 @@
-import Def.Data.Tensor.Reshape
 import Lemma.Nat.Any_Eq_AddMul
 import Lemma.Nat.Div.eq.HDiv
 import Lemma.Tensor.DataDiv.eq.DivData
@@ -46,7 +45,7 @@ private lemma main
       simp at h
       have h_sum : ∀ x : Tensor α s, (x / n.reshape s (by simp)).sum dim = x.sum dim / n := fun x => by
         simpa [Div_Reshape.eq.Div] using ih h x
-      erw [Vector.MapMap.eq.Map_Comp]
+      erw [MapMap.eq.Map_Comp]
       conv_lhs =>
         arg 1
         arg 1
@@ -80,6 +79,47 @@ private lemma main
       repeat erw [GetMap.eq.UFnGet.fin]
       erw [GetToVector.eq.Get.fin]
 
+@[path]
+private lemma ndarray
+  [DivisionSemiring α]
+-- given
+  (h : s.length > dim)
+  (X : NDArray α s)
+  (n : NDArray α []) :
+-- imply
+  (X / n).sum dim = X.sum dim / n := by
+-- proof
+  have hgo : ∀ (k : ℕ) (f : Fin k → α) (c : α),
+      NDArray.sum.go k ((fun x => Div.div x c) ∘ f) = Div.div (NDArray.sum.go k f) c := by
+    intro k
+    induction k with
+    | zero =>
+      intro f c
+      simp [NDArray.sum.go.eq_1, Div.eq.HDiv, zero_div]
+    | succ k ih =>
+      intro f c
+      let f' (a : Fin k) : α := f ⟨a.val + 1, Nat.succ_lt_succ a.isLt⟩
+      have ih' : NDArray.sum.go k ((fun x => Div.div x c) ∘ f') = Div.div (NDArray.sum.go k f') c :=
+        ih f' c
+      simp only [Function.comp_def] at ih'
+      rw [NDArray.sum.go.eq_2, NDArray.sum.go.eq_2]
+      simp only [Function.comp_apply]
+      rw [ih']
+      simp only [Div.eq.HDiv]
+      rw [add_div]
+  apply congrArg NDArray.mk
+  funext i
+  change ((X / n).sum dim).data i =
+    (X.sum dim).data i / n.data ⟨0, by simp⟩
+  rw [NDArray.sum.eq_1 (X / n) dim, NDArray.sum.eq_1 X dim]
+  simp only [dite_eq_left h, HDiv.hDiv]
+  if hs : (s.drop (dim + 1)).prod = 0 then
+    simp only [dite_eq_left hs]
+    simp [Div.eq.HDiv]
+  else
+    simp only [dite_eq_right hs]
+    exact hgo s[dim] _ (n.data ⟨0, by simp⟩)
+
 
 -- created on 2025-09-25
--- updated on 2026-10-26
+-- updated on 2026-12-23

@@ -1,3 +1,4 @@
+import Instance.Coe.FunctionFin.FunctionFin
 import Instance.Coe.Int.Nat
 import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetGet_Slice.eq.Get_Add
@@ -10,7 +11,7 @@ set_option maxHeartbeats 950000
 
 private lemma get_slice {n : ℕ} {a b : ℤ}
 -- given
-  (x : Fin n → ℝ)
+  (x : Fin n → α)
   (j : Fin (Slice.length ⟨a, b, 1⟩ n))
   (h_a : a ≥ 0) (h_b : b ≥ 0) :
 -- imply
@@ -324,29 +325,29 @@ private lemma main
       rw [Nat.cast_min, Nat.cast_add]
     rw [hstart, hstop, LengthSlice.eq.SubMin]
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
-        ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
-        ([i < n - l ⊓ n] (A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ)))
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ) : Fin (l ⊓ n - 1) → ℝ*)))
       (Matrix.vstack
-        ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
-        ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
-        ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+        ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
+        ℝ* ^ [n, u ⊓ n]) :
+      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   (((A + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
-    ↑((Matrix.vstack
+    ((Matrix.vstack
           ([i < l ⊓ n]
-            (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ).exp ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+            (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
           ([i < n - l ⊓ n]
-            ((0 : Fin (i + 1) → ℝ) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-          ℝ ^ [n, n]) + (Matrix.vstack
+            ((0 : Fin (i + 1) → ℝ*) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ*).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
+          ℝ* ^ [n, n]) + (Matrix.vstack
             ([i < n - u ⊓ n]
-              ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
+              ((0 : Fin i → ℝ*) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
             ([i < u ⊓ n]
-              ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ).exp : Fin n → ℝ)) :
-            ℝ ^ [n, n])) := by
+              ((0 : Fin (i + n - u ⊓ n) → ℝ*) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ*).exp : Fin n → ℝ*)) :
+            ℝ* ^ [n, n])) := by
 -- proof
   intro _ _ _ ha _ hb₁ hc hd _ _ _ _ _ _ _ _ _ hwidth _ _
   have hl := NeZero.pos l
@@ -370,8 +371,8 @@ private lemma main
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
         ℝ ^ [n, u ⊓ n]) :
       ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
-  have hcast {p q : ℕ} [Fact (p = q)] (M : ℝ ^ [n, p]) :
-    (M : ℝ ^ [n, q]) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
+  have hcast {α : Type} {p q : ℕ} [Fact (p = q)] (M : α ^ [n, p]) :
+    (M : α ^ [n, q]) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
     obtain rfl : p = q := Fact.out
     ext x y
     simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
@@ -383,6 +384,31 @@ private lemma main
     have htr : ((H : Fin 1 → Fin n → ℝ)ᵀ) i 0 = H[i] := rfl
     have hi := i.isLt
     split_ifs <;> first | exact htr | rfl | omega
+  let P (A : ℝ ^ [n, n]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
+    (Matrix.hstack (m := n) (n := l ⊓ n - 1)
+      (Matrix.vstack
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ) : Fin (l ⊓ n - 1) → ℝ*)))
+      (Matrix.vstack
+        ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
+        ℝ* ^ [n, u ⊓ n]) :
+      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1])
+  have hp (A : ℝ ^ [n, n]) (i : Fin n) (k : Fin (l ⊓ n + u ⊓ n - 1)) :
+    P A i k = if l ⊓ n - 1 ≤ i.val + k.val ∧ i.val + k.val < n + (l ⊓ n - 1) then
+      ↑(B A i k) else -∞ := by
+    have hi := i.isLt
+    simp only [P, B, hcast (p := l ⊓ n - 1 + u ⊓ n) (q := l ⊓ n + u ⊓ n - 1),
+      CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.add_sub_of_le (show l ⊓ n ≤ n from inf_le_right)),
+      CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.sub_add_cancel (show u ⊓ n ≤ n from inf_le_right)),
+      Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.vstack, Matrix.of_apply,
+      finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
+    split_ifs <;> try omega
+    all_goals try rfl
+    all_goals
+      simp (disch := first | omega | simp only [LengthSlice.eq.SubMin]; omega)
+        [-Int.natCast_add, GetCast.eq.Get.of.Eq.fun, GetAppend.eq.Ite_Get.fun, GetElem.getElem]
+    all_goals (try split_ifs) <;> first | rfl | exact mul_one _ | omega
   have hb : ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + B A = B (A + H • 1) := by
     ext i j
     have hi := i.isLt
@@ -428,9 +454,18 @@ private lemma main
     · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
     · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
   have hb := (_root_.add_comm _ _).trans hb
-  unfold B at hb
-  simp only [hwin, hBias, hb, hnorm]
-  convert XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp (l := l) (u := u) (A := A + H • 1) using 1
+  let D := ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
+  have hpadd : P A + (D : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) = P (A + H • 1) := by
+    ext i k
+    rw [Matrix.add_apply, hp, hp, ← hb]
+    split
+    · rfl
+    ·
+      have hk : k.val ≠ l ⊓ n - 1 := by omega
+      simp [D, Matrix.of_apply, hk]
+  unfold P D at hpadd
+  simp only [hwin, hBias, hpadd, hnorm]
+  exact XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp (l := l) (u := u) (A := A + H • 1)
 
 /--
 Log-sum-exp form of the biased band-masked softmax in TensorFlow block layout.
@@ -605,124 +640,75 @@ private lemma tf
       rw [Nat.cast_min, Nat.cast_add]
     rw [hstart, hstop, LengthSlice.eq.SubMin]
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
-        ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
-        ([i < n - l ⊓ n] (A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ)))
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ) : Fin (l ⊓ n - 1) → ℝ*)))
       (Matrix.vstack
-        ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
-        ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
-        ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+        ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
+        ℝ* ^ [n, u ⊓ n]) :
+      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   (((A + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
-    ↑((Matrix.vstack
+    ((Matrix.vstack
       ([i < l ⊓ n - 1]
-        (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ).exp ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+        (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - (l ⊓ n - 1)]
-        ((0 : Fin i → ℝ) ++ ((z[i + l ⊓ n - 1]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ).exp ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) + (Matrix.vstack
+        ((0 : Fin i → ℝ*) ++ ((z[i + l ⊓ n - 1]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ*).exp ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ*) : Fin n → ℝ*)) :
+      ℝ* ^ [n, n]) + (Matrix.vstack
         ([i < n - (u ⊓ n - 1)]
-          ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
+          ((0 : Fin i → ℝ*) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
         ([i < u ⊓ n - 1]
-          ((0 : Fin (n - u ⊓ n + i + 1) → ℝ) ++ ((z[n - u ⊓ n + i + 1]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - i - 1 : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ).exp : Fin n → ℝ)) :
-        ℝ ^ [n, n])) := by
+          ((0 : Fin (n - u ⊓ n + i + 1) → ℝ*) ++ ((z[n - u ⊓ n + i + 1]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - i - 1 : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ*).exp : Fin n → ℝ*)) :
+        ℝ* ^ [n, n])) := by
 -- proof
-  intro _ _ _ ha _ hb₁ hc hd _ _ _ _ _ _ _ _ _ _ _ hwidth _ _
+  iterate 22 intro
+  intro z i j
   have hl := NeZero.pos l
   have hu := NeZero.pos u
-  have hwin (i : Fin n) := window_log (l := l) (u := u) A H i
-  have hnorm (i : Fin n) : (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)] + fun j : Fin _ => if (j : ℕ) = (i : ℕ) ⊓ (l - 1) then H[i] else 0) = (A + H • 1)[i, (i + 1 - l : ℕ): n ⊓ (i + u)] := by
-    funext j
-    simp only [Pi.add_apply, GetElem.getElem]
-    revert j
-    rw [← Nat.cast_add, ← Nat.cast_min]
-    intro j
-    simp only [GetGet_Slice.eq.Get_Add.fun, Matrix.Eq_Add_Ite_Get]
-    split_ifs <;> first | rfl | omega
-  let B (A : ℝ ^ [n, n]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  have hn := NeZero.pos n
+  have len {a b : ℤ} {m : ℕ} (ha : a ≥ 0) (hb : b ≥ 0) :
+    Slice.length ⟨a, b, 1⟩ m = b.toNat ⊓ m - a.toNat := by
+    lift a to ℕ using ha
+    lift b to ℕ using hb
+    simpa using LengthSlice.eq.SubMin b m a
+  refine (main (l := l) (u := u) A H i j).trans (Hyperreal.XEq.of.Eq ?_)
+  have hz : z =
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
-        ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
-        ([i < n - l ⊓ n] (A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ)))
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((A[i + l ⊓ n, i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → ℝ) : Fin (l ⊓ n - 1) → ℝ*)))
       (Matrix.vstack
-        ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
-        ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
-  have hcast {p q : ℕ} [Fact (p = q)] (M : ℝ ^ [n, p]) :
-    (M : ℝ ^ [n, q]) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
-    obtain rfl : p = q := Fact.out
-    ext x y
-    simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
-  have hBias : (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) = ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) := by
-    ext i j
-    rw [hcast (p := l ⊓ n - 1 + 1 + (u ⊓ n - 1)) (q := l ⊓ n + u ⊓ n - 1)]
-    simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.of_apply,
-      finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
-    have htr : ((H : Fin 1 → Fin n → ℝ)ᵀ) i 0 = H[i] := rfl
-    have hi := i.isLt
-    split_ifs <;> first | exact htr | rfl | omega
-  have hb : ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + B A = B (A + H • 1) := by
-    ext i j
-    have hi := i.isLt
-    simp only [B, Matrix.add_apply, hcast (p := l ⊓ n - 1 + u ⊓ n) (q := l ⊓ n + u ⊓ n - 1),
-      CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.add_sub_of_le (show l ⊓ n ≤ n from inf_le_right)),
-      CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.sub_add_cancel (show u ⊓ n ≤ n from inf_le_right)),
-      Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.vstack, Matrix.of_apply,
-      finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
-    split_ifs <;> try omega
-    all_goals
-      simp (disch := first | omega | simp only [LengthSlice.eq.SubMin]; omega)
-        [-Int.natCast_add, GetCast.eq.Get.of.Eq.fun, GetAppend.eq.Ite_Get.fun, GetElem.getElem]
-    all_goals
-      (try split_ifs) <;> try rfl
-    all_goals
-      try (exfalso; omega)
-    all_goals
-      rw [GetCast.eq.Get.of.Eq.fun, GetCast.eq.Get.of.Eq.fun]
-      rw [get_slice _ _ (by omega) (by omega), get_slice _ _ (by omega) (by omega), Matrix.Eq_Add_Ite_Get]
-      simp only [Fin.val_cast]
-      split_ifs <;> try omega
-    · exact add_comm _ _
-    · exact (hc ⟨i, by omega⟩).out
-    · exact (hc ⟨i, by omega⟩).out
-    ·
-      rw [_root_.add_comm]
-      congr 2
-      apply Fin.ext
-      simp
-      omega
-    · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
-    · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
-    · rw [_root_.add_zero]
-    · exact (ha ⟨i, by omega⟩).out
-    · exact (ha ⟨i, by omega⟩).out
-    · rw [_root_.add_zero]
-    · exact (hb₁ ⟨i.val - l ⊓ n, by omega⟩).out
-    · exact (hb₁ ⟨i.val - l ⊓ n, by omega⟩).out
-    · rw [_root_.add_zero]
-    · exact (hc ⟨i, by omega⟩).out
-    · exact (hc ⟨i, by omega⟩).out
-    · rw [_root_.add_zero]
-    · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
-    · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
-  have hb := (_root_.add_comm _ _).trans hb
-  unfold B at hb
-  simp only [hwin, hBias, hb, hnorm]
-  convert XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp_tf (l := l) (u := u) (A := A + H • 1) using 1
-  dsimp only
-  congr! (config := { sameFun := true })
+        ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
+        ℝ* ^ [n, u ⊓ n]) :
+      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ := rfl
+  rw [← hz]
+  clear_value z
+  simp only [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.add_sub_of_le (show l ⊓ n ≤ n from inf_le_right)),
+    CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.sub_add_cancel (show u ⊓ n ≤ n from inf_le_right)),
+    CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (show l ⊓ n - 1 + (n - (l ⊓ n - 1)) = n by omega),
+    CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (show n - (u ⊓ n - 1) + (u ⊓ n - 1) = n by omega),
+    Matrix.add_apply, Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_symm, finCongr_apply,
+    Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply, Matrix.vstack, Matrix.of_apply, GetElem.getElem]
+  apply congrArg₂ (· + ·)
+  all_goals split_ifs <;> try omega
+  all_goals erw [GetCast.eq.Get.of.Eq.fun, GetCast.eq.Get.of.Eq.fun]
   all_goals try omega
+  all_goals simp only [GetAppend.eq.Ite_Get.fun, Fin.val_cast]
+  all_goals split_ifs <;> try omega
+  all_goals try rfl
+  all_goals simp only [Function.exp]
+  all_goals erw [GetCast.eq.Get.of.Eq.fun, GetCast.eq.Get.of.Eq.fun]
+  all_goals try (rw [len] <;> omega)
   all_goals
-    apply eq_of_heq
-    refine (cast_heq _ _).trans (HEq.trans ?_ (cast_heq _ _).symm)
-    rename_i i
-    first
-    | rw [Nat.sub_right_comm (l ⊓ n) i.val 1]
-    | repeat' first | omega | congr! (config := { typeEqs := true }) 1
+    rw [get_slice _ _ (by omega) (by omega), get_slice _ _ (by omega) (by omega)]
+    apply congrArg Hyperreal.exp
+    congr 1 <;> apply Fin.ext <;> simp only [Fin.val_cast] <;> omega
 
 
 -- created on 2022-03-15
--- updated on 2026-12-21
+-- updated on 2026-12-23

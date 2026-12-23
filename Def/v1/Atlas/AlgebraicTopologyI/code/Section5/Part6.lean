@@ -33,15 +33,15 @@ open CategoryTheory AlgebraicTopology HomologicalComplex Limits
 
 /-- The continuous self-map of `X` constant at the point `b ∈ X`. -/
 def topConstAt {X : TopCat.{0}} (b : X) : X ⟶ X :=
-  ⟨fun _ => b, continuous_const⟩
+  TopCat.ofHom ⟨fun _ => b, continuous_const⟩
 
 /-- The unique continuous projection `X → *` to the one-point space. -/
 def topProjToPoint (X : TopCat.{0}) : X ⟶ TopCat.of PUnit :=
-  ⟨fun _ => PUnit.unit, continuous_const⟩
+  TopCat.ofHom ⟨fun _ => PUnit.unit, continuous_const⟩
 
 /-- The continuous inclusion `* → X` of the one-point space picking out `b ∈ X`. -/
 def topInclFromPoint {X : TopCat.{0}} (b : X) : TopCat.of PUnit ⟶ X :=
-  ⟨fun _ => b, continuous_const⟩
+  TopCat.ofHom ⟨fun _ => b, continuous_const⟩
 
 /-- A homotopy equivalence of topological spaces `X ≃ Y` lifts to a chain homotopy
 equivalence of singular chain complexes. This is the chain-level form of Corollary 5.5,

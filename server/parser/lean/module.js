@@ -60,8 +60,18 @@ function implyConclusionLatex(node, syntax) {
  * @param {any[]} imply
  */
 function implyDisplayStmts(imply) {
-    // Anonymous have/let : T := ... (implicit this) are context only.
-    const shown = imply.filter((st) => !(st instanceof L.LeanLet && st.anonymous()));
+    const shown = imply.filter((st) => {
+        if (!(st instanceof L.LeanLet)) return true;
+        if (st.anonymous()) return false;
+        // `have (i : Fin n) : P i := …` has binders but no declaration name.
+        // Keep this display-only: anonymous() also controls source spacing.
+        if (!(st instanceof L.LeanHave)) return true;
+        const assign = st.args[0];
+        if (!(assign instanceof L.LeanAssign && assign.lhs instanceof L.LeanColon)) return true;
+        const head = assign.lhs.lhs;
+        const binders = head instanceof L.LeanArgsSpaceSeparated ? head.args : [head];
+        return !binders.every(b => b instanceof L.LeanParenthesis && b.arg instanceof L.LeanColon);
+    });
     return shown.length ? shown : imply;
 }
 

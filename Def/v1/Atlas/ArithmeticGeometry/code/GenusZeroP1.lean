@@ -11,7 +11,6 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.ArithmeticGeometry.code.GenusOnePlaneCubic
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GenusOnePlaneCubic
 
 @[expose] public section
 

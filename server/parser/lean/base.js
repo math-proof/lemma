@@ -1778,6 +1778,11 @@ export class Lean extends IndentedNode {
                     self.start_idx++;
                     return this.push_arithmetic('//');
                 }
+            case '↪': {
+                const sub = tokens[self.start_idx + 1] === 'o' ? 'o' : '';
+                if (sub) self.start_idx++;
+                return this.push_arithmetic(token, sub);
+            }
             case '→': {
                 // `→ₗ[ℝ]` / `→L[ℝ]` / `→ₐ[R]` — (continuous) linear / algebra-hom arrow
                 // with a subscript letter and an optional bracketed scalar-ring modifier.

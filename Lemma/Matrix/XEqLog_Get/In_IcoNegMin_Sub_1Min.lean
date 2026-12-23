@@ -6,6 +6,7 @@ import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
 import Lemma.Hyperreal.XEqCoeLog.of.XEqCoe.Ne_0
 import Lemma.Matrix.BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append
 import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDivBandPartExp
+import Def.Matrix.Matrix
 open Matrix Hyperreal List
 open scoped Matrix Transpose
 

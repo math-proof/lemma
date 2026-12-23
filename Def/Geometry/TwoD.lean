@@ -27,7 +27,7 @@ public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Def.Geometry.Metric.Part2
 public import Lemma.Set.Metric
-public import Theorem.Set.Triplewise
+public import Lemma.Set.Triplewise
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Def.Data.Set.Triplewise
 public import Instance.Geometry.TwoD
@@ -52,7 +52,7 @@ variable [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)] {p : 
 /-- We say a subset `A` of points in the plane is non-trilinear
 if it contains no three points that lie on the same line. -/
 def NonTrilinear (A : Set P) : Prop :=
-  A.Triplewise (fun x y z ↦ ¬ Collinear ℝ {x, y, z})
+  A.TriplewiseOn (fun x y z ↦ ¬ Collinear ℝ {x, y, z})
 
 /-- We say a subset `S` of points is non-collinear for $n$ points
 if it contains no $n$ points that lie on the same line. -/
@@ -118,9 +118,9 @@ def IsIsosceles {α : Type*} [Dist α] (p q r : α) : Prop :=
   dist p q = dist q r ∨ dist q r = dist r p ∨ dist r p = dist p q
 
 nonrec def Set.IsIsosceles {α : Type*} [Dist α] (A : Set α) :=
-  Nonempty A ∧ A.Triplewise (IsIsosceles · · ·)
+  Nonempty A ∧ A.TriplewiseOn (IsIsosceles · · ·)
 
 /-- A set is isosceles-free if no three distinct points in it form an isosceles triangle. -/
 def Set.IsIsoscelesFree {α : Type*} [Dist α] (A : Set α) : Prop :=
-  A.Triplewise fun x y z ↦ ¬ _root_.IsIsosceles x y z
+  A.TriplewiseOn fun x y z ↦ ¬ _root_.IsIsosceles x y z
 

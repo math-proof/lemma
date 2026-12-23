@@ -1,11 +1,16 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Algebra.Category.Grp.Colimits
+public import Mathlib.Algebra.Category.Grp.Abelian
 public import Def.v1.Atlas.AlgebraicTopologyI.code.ContractibleHomology.Part2
 
 public section
 
 open ContractibleHomology
+open AlgebraicTopology CategoryTheory CategoryTheory.Limits HomologicalComplex
 
 
 /--

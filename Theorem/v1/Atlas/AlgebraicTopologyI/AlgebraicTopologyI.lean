@@ -2,7 +2,7 @@ module
 public import Def.v1.Atlas.AlgebraicTopologyI.code.BilinFormClassification
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.BilinFormClassification
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.CohomologyKunneth
-public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ConeAcyclicity
+public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.ConeAcyclicity
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ContractibleHomology
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ConvexAcyclicity
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.CrossProductExistence

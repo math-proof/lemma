@@ -1,6 +1,6 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
@@ -13,8 +13,7 @@ open Lean (Name Json Level BinderInfo getMCtx)
 set_option linter.unusedVariables false
 
 
+@[mkCtorName]
 structure UnaryPrefix where
   name : Name
 deriving BEq, Repr
-
-#eval mkCtorName ``UnaryPrefix

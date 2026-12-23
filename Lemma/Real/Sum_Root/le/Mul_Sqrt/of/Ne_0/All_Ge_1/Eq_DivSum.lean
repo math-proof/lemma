@@ -25,12 +25,12 @@ private lemma main
   have : ∀ (t : ℝ) (i : ℕ), t ≥ 1 → (t ^ (1 / (i + 2) : ℝ) ≤ √t) := by
     intro t i h
     apply Root_Add_2.le.Sqrt.of.Ge_1 h
-  have := All.of.All.All_Imp.bin this h₁
+  have := All.All.All_Imp.bin this h₁
   have h_Le := LeSumS.of.All_Le this
   have : ∀ t : ℝ, t ≥ 1 → t ≥ 0 := by
     intro t h
     linarith
-  have h_Ge_0 := All.of.All.All_Imp this h₁
+  have h_Ge_0 := All.All.All_Imp this h₁
   have := Sum_Sqrt.le.SqrtMul_Sum.of.All_Ge_0.cauchy_schwarz h_Ge_0
   simp only [Finset.card_range] at this
   have h_Le := Le.of.Le.Le h_Le this

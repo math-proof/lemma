@@ -193,29 +193,29 @@ private lemma main
       rw [Nat.cast_min, Nat.cast_add]
     rw [hstart, hstop, LengthSlice.eq.SubMin]
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
-        ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (Q[i] ᵥ* W ᵥ* (K[:i] : Fin i → Fin d → ℝ)ᵀ : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
-        ([i < n - l ⊓ n] (Q[i + l ⊓ n] ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → Fin d → ℝ)ᵀ : Fin (l ⊓ n - 1) → ℝ)))
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((Q[i] ᵥ* W ᵥ* (K[:i] : Fin i → Fin d → ℝ)ᵀ : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((Q[i + l ⊓ n] ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → Fin d → ℝ)ᵀ : Fin (l ⊓ n - 1) → ℝ) : Fin (l ⊓ n - 1) → ℝ*)))
       (Matrix.vstack
-        ([i < n - u ⊓ n] (Q[i] ᵥ* W ᵥ* (K[i:i + u ⊓ n] : Fin (u ⊓ n) → Fin d → ℝ)ᵀ : Fin (u ⊓ n) → ℝ))
-        ([i < u ⊓ n] ((Q[i + n - u ⊓ n] ᵥ* W ᵥ* (K[i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → Fin d → ℝ)ᵀ : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
-        ((Q[i] ᵥ* W ᵥ* K[((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)]ᵀ + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+        ([i < n - u ⊓ n] ((Q[i] ᵥ* W ᵥ* (K[i:i + u ⊓ n] : Fin (u ⊓ n) → Fin d → ℝ)ᵀ : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((Q[i + n - u ⊓ n] ᵥ* W ᵥ* (K[i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → Fin d → ℝ)ᵀ : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
+        ℝ* ^ [n, u ⊓ n]) :
+      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ((Q[i] ᵥ* W ᵥ* K[((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)]ᵀ + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   (((Q * W * Kᵀ + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
-    ↑((Matrix.vstack
+    ((Matrix.vstack
           ([i < l ⊓ n]
-            (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ).exp ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+            (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
           ([i < n - l ⊓ n]
-            ((0 : Fin (i + 1) → ℝ) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-          ℝ ^ [n, n]) + (Matrix.vstack
+            ((0 : Fin (i + 1) → ℝ*) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ*).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
+          ℝ* ^ [n, n]) + (Matrix.vstack
             ([i < n - u ⊓ n]
-              ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
+              ((0 : Fin i → ℝ*) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
             ([i < u ⊓ n]
-              ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ).exp : Fin n → ℝ)) :
-            ℝ ^ [n, n])) := by
+              ((0 : Fin (i + n - u ⊓ n) → ℝ*) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ*).exp : Fin n → ℝ*)) :
+            ℝ* ^ [n, n])) := by
 -- proof
   iterate 20 intro
   have hpref (i : Fin (l ⊓ n)) :
@@ -235,7 +235,7 @@ private lemma main
     (Q[i] ᵥ* W ᵥ* (K[i:i + u ⊓ n] : Fin (u ⊓ n) → Fin d → ℝ)ᵀ : Fin (u ⊓ n) → ℝ) =
       ((Q * W * Kᵀ)[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) :=
     VecMul_TGetSliceFin.eq.GetSliceFinGetMulMul.EqLength (m := u ⊓ n) (s := ⟨((i : ℕ) : ℤ), ((i : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ), 1⟩) Q K W
-      ⟨i, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n (u ⊓ n))⟩ Fact.out
+      ⟨i, Nat.lt_of_lt_of_le i.isLt (n.sub_le (u ⊓ n))⟩ Fact.out
   have hlast (i : Fin (u ⊓ n)) :
     (Q[i + n - u ⊓ n] ᵥ* W ᵥ* (K[i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → Fin d → ℝ)ᵀ :
         Fin (u ⊓ n - i) → ℝ) =
@@ -427,29 +427,29 @@ private lemma tf
       rw [Nat.cast_min, Nat.cast_add]
     rw [hstart, hstop, LengthSlice.eq.SubMin]
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
-        ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (Q[i] ᵥ* W ᵥ* (K[:i] : Fin i → Fin d → ℝ)ᵀ : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
-        ([i < n - l ⊓ n] (Q[i + l ⊓ n] ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → Fin d → ℝ)ᵀ : Fin (l ⊓ n - 1) → ℝ)))
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((Q[i] ᵥ* W ᵥ* (K[:i] : Fin i → Fin d → ℝ)ᵀ : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((Q[i + l ⊓ n] ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n] : Fin (l ⊓ n - 1) → Fin d → ℝ)ᵀ : Fin (l ⊓ n - 1) → ℝ) : Fin (l ⊓ n - 1) → ℝ*)))
       (Matrix.vstack
-        ([i < n - u ⊓ n] (Q[i] ᵥ* W ᵥ* (K[i:i + u ⊓ n] : Fin (u ⊓ n) → Fin d → ℝ)ᵀ : Fin (u ⊓ n) → ℝ))
-        ([i < u ⊓ n] ((Q[i + n - u ⊓ n] ᵥ* W ᵥ* (K[i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → Fin d → ℝ)ᵀ : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
-        ((Q[i] ᵥ* W ᵥ* K[((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)]ᵀ + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+        ([i < n - u ⊓ n] ((Q[i] ᵥ* W ᵥ* (K[i:i + u ⊓ n] : Fin (u ⊓ n) → Fin d → ℝ)ᵀ : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((Q[i + n - u ⊓ n] ᵥ* W ᵥ* (K[i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → Fin d → ℝ)ᵀ : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
+        ℝ* ^ [n, u ⊓ n]) :
+      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ((Q[i] ᵥ* W ᵥ* K[((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)]ᵀ + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   (((Q * W * Kᵀ + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
-    ↑((Matrix.vstack
+    ((Matrix.vstack
       ([i < l ⊓ n - 1]
-        (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ).exp ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+        (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - (l ⊓ n - 1)]
-        ((0 : Fin i → ℝ) ++ ((z[i + l ⊓ n - 1]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ).exp ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) + (Matrix.vstack
+        ((0 : Fin i → ℝ*) ++ ((z[i + l ⊓ n - 1]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ*).exp ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ*) : Fin n → ℝ*)) :
+      ℝ* ^ [n, n]) + (Matrix.vstack
         ([i < n - (u ⊓ n - 1)]
-          ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
+          ((0 : Fin i → ℝ*) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
         ([i < u ⊓ n - 1]
-          ((0 : Fin (n - u ⊓ n + i + 1) → ℝ) ++ ((z[n - u ⊓ n + i + 1]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - i - 1 : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ).exp : Fin n → ℝ)) :
-        ℝ ^ [n, n])) := by
+          ((0 : Fin (n - u ⊓ n + i + 1) → ℝ*) ++ ((z[n - u ⊓ n + i + 1]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - i - 1 : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ*).exp : Fin n → ℝ*)) :
+        ℝ* ^ [n, n])) := by
 -- proof
   iterate 22 intro
   have hpref (i : Fin (l ⊓ n)) :
@@ -469,7 +469,7 @@ private lemma tf
     (Q[i] ᵥ* W ᵥ* (K[i:i + u ⊓ n] : Fin (u ⊓ n) → Fin d → ℝ)ᵀ : Fin (u ⊓ n) → ℝ) =
       ((Q * W * Kᵀ)[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) :=
     VecMul_TGetSliceFin.eq.GetSliceFinGetMulMul.EqLength (m := u ⊓ n) (s := ⟨((i : ℕ) : ℤ), ((i : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ), 1⟩) Q K W
-      ⟨i, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n (u ⊓ n))⟩ Fact.out
+      ⟨i, Nat.lt_of_lt_of_le i.isLt (n.sub_le (u ⊓ n))⟩ Fact.out
   have hlast (i : Fin (u ⊓ n)) :
     (Q[i + n - u ⊓ n] ᵥ* W ᵥ* (K[i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → Fin d → ℝ)ᵀ :
         Fin (u ⊓ n - i) → ℝ) =
@@ -488,4 +488,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-21
+-- updated on 2026-12-23

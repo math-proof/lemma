@@ -66,7 +66,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.CartierDivisorGroup
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.CartierDivisorScheme
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechCohomologyIdentification
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechDerivedInstantiate
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechDerivedStrengthened
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechDerivedStrengthened
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechSheafDataP1
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyFiberDimension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyImage
@@ -159,7 +159,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec24RiemannRochSe
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarieties
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarietySpec
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2OpenSubvariety
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2ProjectiveSpace
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2ProjectiveSpace
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Isomorphism
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Morphisms
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3OpenImmersion

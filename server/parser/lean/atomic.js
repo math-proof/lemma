@@ -68,7 +68,9 @@ export class LeanCaret extends Lean {
         const leading = body.match(/^\n*/)[0];
         const node = new Cls(body.slice(leading.length), this.indent, this.level);
         if (trailing) node.kwargs.trailing = trailing;
-        if (leading) node.kwargs.leading = leading;
+        // An empty prefix records an inline opener. Undefined lets a generated
+        // docstring choose its own delimiter layout.
+        if (docstring || leading) node.kwargs.leading = leading;
         if (commentLine != null) node.line = commentLine;
         parent.replace(this, node);
         parent.push(this);

@@ -22,14 +22,14 @@ namespace SheafCohomology
 
 section SheafCondition
 
-variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
+variable (k : Type) [Field k]
 
 /-- `H⁰(ℙ¹, O(n))`, realized concretely as the Čech `H⁰` of degree `n` sections. -/
-abbrev H0 (n : ℤ) : Type := ↥(CechH0 k n)
+abbrev H0 (n : ℤ) : Type := ↥(CohomologyP1.CechH0 k n)
 
 /-- `H¹(ℙ¹, O(n))`, realized concretely as the quotient of Laurent series in one
 variable by the sum of "non-negative degree" and "degree `≤ n`" subspaces. -/
-abbrev H1 (n : ℤ) : Type := (ℤ →₀ k) ⧸ (NonNeg k ⊔ AtMost k n)
+abbrev H1 (n : ℤ) : Type := (ℤ →₀ k) ⧸ (CohomologyP1.NonNeg k ⊔ CohomologyP1.AtMost k n)
 
 end SheafCondition
 end SheafCohomology

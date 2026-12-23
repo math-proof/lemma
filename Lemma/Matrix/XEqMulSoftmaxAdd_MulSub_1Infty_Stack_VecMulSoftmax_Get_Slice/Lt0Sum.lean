@@ -1,7 +1,7 @@
 import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum
 import Def.Matrix.Matrix
 import Def.Matrix.Function
-import Def.LinearAlgebra.Matrix.Exp
+import Class.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type

@@ -1,8 +1,8 @@
 import Theorem.Data.Set.Sets
 import Lemma.Finset.K.gt.Zero.of.All_Imp_Gt_0.Gt_0
 import Lemma.Finset.SubMulSHK.eq.PowNeg1_Add_1
-import Lemma.Finset.Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0
-open Finset Continuant
+import Lemma.List.AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0
+open Finset Continuant List
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   rw [show 2 * (k + 1) - 1 = 2 * k + 1 by omega, show 2 * (k + 1) + 1 = 2 * k + 1 + 2 by omega]
   have hp : ∀ m, ∀ j, 1 ≤ j → j < m → 0 < x j := fun _ j hj _ => h j hj
-  rw [Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0 x (by omega) (hp _), Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0 x (by omega) (hp _)]
+  rw [AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0 x (by omega) (hp _), AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0 x (by omega) (hp _)]
   have hK1 := K.gt.Zero.of.All_Imp_Gt_0.Gt_0 x (2 * k + 1) (by omega) (hp _)
   have hK2 := K.gt.Zero.of.All_Imp_Gt_0.Gt_0 x (2 * k + 1 + 2) (by omega) (hp _)
   have d : H x (2 * k + 1 + 1) * K x (2 * k + 1) - H x (2 * k + 1) * K x (2 * k + 1 + 1) = 1 := by

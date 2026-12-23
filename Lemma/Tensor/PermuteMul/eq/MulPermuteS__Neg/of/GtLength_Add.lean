@@ -1,4 +1,3 @@
-import Notation.Data.Tensor.Permute
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Lemma.List.Rotate_SubLength_1.eq.Cons_DropLast.of.GtLength_0
 import Lemma.Tensor.Cast_Mul.eq.MulCastS.of.Eq
@@ -110,6 +109,64 @@ private lemma main
     have := SEqGetS.of.SEq.GtLength.fin (i := t) (by rwa [LengthPermute__Neg.eq.Get_0.of.Gt (by simp)]) this
     exact (this.symm.trans h_AB).symm
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (h_i : s.length > i + d)
+  (A B : NDArray α s) :
+-- imply
+  (A * B).permute ⟨i + d, h_i⟩ (-d) = A.permute ⟨i + d, h_i⟩ (-d) * B.permute ⟨i + d, h_i⟩ (-d) := by
+-- proof
+  simp_rw [@Permute.eq.Ite.ndarray]
+  simp
+  split_ifs with h_d h_d_neg h_d_end
+  ·
+    exact Cast_Mul.eq.MulCastS.of.Eq.ndarray (s' := s.permute ⟨i + d, h_i⟩ (-d)) (by simp [h_d, EqPermute]) A B
+  ·
+    omega
+  ·
+    omega
+  ·
+    rename_i h_end
+    rw [PermuteTailMul.eq.MulPermuteTailS.ndarray]
+    symm
+    apply MulCastS.eq.Cast_Mul.of.Eq.ndarray
+    rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h_end d]
+    have h_toNat : (1 + (d : ℤ)).toNat = d + 1 := by omega
+    simp [h_toNat]
+  ·
+    let k := i + d + 1
+    let r := (1 - -(d : ℤ)).toNat
+    let YA : NDArray (Fin (s.drop k).prod → α) (s.take k) := ⟨Function.splitAt A.data k⟩
+    let YB : NDArray (Fin (s.drop k).prod → α) (s.take k) := ⟨Function.splitAt B.data k⟩
+    let YAB : NDArray (Fin (s.drop k).prod → α) (s.take k) := ⟨Function.splitAt (A * B).data k⟩
+    have hY : YAB = YA * YB := rfl
+    have hcast {m n : ℕ} (h : m = n) (a b : Fin m → α) :
+      cast (congrArg (fun q => Fin q → α) h) (a * b) =
+        cast (congrArg (fun q => Fin q → α) h) a *
+        cast (congrArg (fun q => Fin q → α) h) b := by
+      cases h
+      rfl
+    have hflatten {m n : ℕ} (a b : Fin m → Fin n → α) :
+      Function.flatten (fun j => a j * b j) = Function.flatten a * Function.flatten b := by
+      funext q
+      rfl
+    apply congrArg NDArray.mk
+    change cast _ (Function.flatten (YAB.permuteTail r).data) =
+      (cast _ (Function.flatten (YA.permuteTail r).data) : Fin (s.permute ⟨i + d, h_i⟩ (-(d : ℤ))).prod → α) *
+      (cast _ (Function.flatten (YB.permuteTail r).data) : Fin (s.permute ⟨i + d, h_i⟩ (-(d : ℤ))).prod → α)
+    rw [hY, PermuteTailMul.eq.MulPermuteTailS.ndarray]
+    change cast _ (Function.flatten (fun j => (YA.permuteTail r).data j * (YB.permuteTail r).data j)) =
+      (cast _ (Function.flatten (YA.permuteTail r).data) : Fin (s.permute ⟨i + d, h_i⟩ (-(d : ℤ))).prod → α) *
+      (cast _ (Function.flatten (YB.permuteTail r).data) : Fin (s.permute ⟨i + d, h_i⟩ (-(d : ℤ))).prod → α)
+    rw [hflatten (YA.permuteTail r).data (YB.permuteTail r).data]
+    apply hcast
+    dsimp [k, r]
+    have h_toNat : (1 - -(d : ℤ)).toNat = d + 1 := by omega
+    simp only [h_toNat]
+    exact (ProdPermute__Neg.eq.MulProd_ProdDrop ⟨i + d, h_i⟩ d).symm
+
 
 -- created on 2025-12-02
--- updated on 2026-12-14
+-- updated on 2026-12-23

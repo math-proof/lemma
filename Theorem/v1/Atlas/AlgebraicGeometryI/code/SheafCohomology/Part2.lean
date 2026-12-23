@@ -20,9 +20,11 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace SheafCohomology
 
+open CohomologyP1
+
 section SheafCondition
 
-variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
+variable (k : Type) [Field k]
 
 /-- `H⁰(ℙ¹, O(n)) = 0` for `n < 0`: no global sections in negative degree. -/
 lemma finrank_H0_of_neg (n : ℤ) (hn : n < 0) :
@@ -37,7 +39,7 @@ lemma finrank_H0_of_nonneg (n : ℤ) (hn : 0 ≤ n) :
     Module.finrank k (H0 k n) = (n + 1).toNat := by
   show Module.finrank k ↥(CechH0 k n) = (n + 1).toNat
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-  rw [finrank_H0_nonneg]
+  rw [finrank_H0_nonneg k]
   simp
 
 /-- `H¹(ℙ¹, O(n)) = 0` for `n ≥ 0`: higher cohomology of non-negative twists
@@ -53,6 +55,12 @@ of strictly negative degree above the cutoff `n`. -/
 lemma finrank_H1_of_neg (n : ℤ) (hn : n < 0) :
     Module.finrank k (H1 k n) = (-n - 1).toNat :=
   finrank_H1_neg k n hn
+
+end SheafCondition
+
+section SerreDuality
+
+variable (k : Type) [Field k]
 
 /-- Serre duality on ℙ¹, non-negative case: `dim H¹(O(n)) = dim H⁰(O(-2 - n))`.
 For `n ≥ 0` both sides vanish, confirming the duality. The canonical bundle on
@@ -81,10 +89,7 @@ theorem serre_duality_neg (n : ℤ) (hn : n < 0) :
 
 end SerreDuality
 
-
 section EulerCharacteristic
-
-open CohomologyP1
 
 variable (k : Type) [Field k]
 

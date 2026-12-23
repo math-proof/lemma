@@ -32,11 +32,11 @@ variable {k : Type*} [Field k] {n : ℕ}
 /-- The Zariski topology on `A^{n+1}`, whose closed sets are the vanishing loci of sets of
 polynomials. -/
 instance zariskiTopologyAffine : TopologicalSpace (Fin (n + 1) → k) :=
-  TopologicalSpace.ofClosed (Set.range (AffineSpace.zeroLocus k n))
+  TopologicalSpace.ofClosed (Set.range (AffineSpace.zeroLocus (k := k) (n := n)))
     (⟨{1}, by ext x; simp [AffineSpace.zeroLocus]⟩)
     (by
       intro Zs hZs
-      have hc : ∀ Z ∈ Zs, ∃ S, AffineSpace.zeroLocus k n S = Z :=
+      have hc : ∀ Z ∈ Zs, ∃ S, AffineSpace.zeroLocus S = Z :=
         fun Z hZ => let ⟨S, hS⟩ := hZs hZ; ⟨S, hS⟩
       classical
       choose S hS using hc
@@ -44,20 +44,20 @@ instance zariskiTopologyAffine : TopologicalSpace (Fin (n + 1) → k) :=
       ext x
       constructor
       · intro hx
-        apply mem_sInter.mpr
+        apply Set.mem_sInter.mpr
         intro Z hZ
         rw [← hS Z hZ]
         intro p hp
         exact hx p ⟨Z, hZ, hp⟩
       · intro hx p ⟨Z, hZ, hp⟩
-        have hxZ := mem_sInter.mp hx Z hZ
+        have hxZ := Set.mem_sInter.mp hx Z hZ
         rw [← hS Z hZ] at hxZ
         exact hxZ p hp)
     (by
       rintro _ ⟨S, rfl⟩ _ ⟨T, rfl⟩
-      refine ⟨AffineSpace.mulPairs k n S T, ?_⟩
+      refine ⟨AffineSpace.mulPairs S T, ?_⟩
       ext x
-      simp only [AffineSpace.zeroLocus, AffineSpace.mulPairs, mem_setOf_eq, mem_union]
+      simp only [AffineSpace.zeroLocus, AffineSpace.mulPairs, Set.mem_ofPred_eq, Set.mem_union]
       constructor
       · intro hx
         by_contra hc

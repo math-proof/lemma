@@ -195,13 +195,21 @@ const self = new Vue({
 
 	methods: {
 		/* Right-click in the terminal copies the current selection (repo
-		   v-clipboard convention) instead of the browser context menu. */
+		   v-clipboard convention); with no selection it pastes the clipboard,
+		   like a desktop terminal. Both replace the browser context menu. */
 		onTermContextmenu(event) {
 			event.preventDefault();
 			event.stopPropagation();
-			if (!this.termSelectionText) return;
-			const clip = this.$refs.termClip && this.$refs.termClip.value;
-			if (clip) clip.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true, button: 2 }));
+			if (this.termSelectionText) {
+				const clip = this.$refs.termClip && this.$refs.termClip.value;
+				if (clip) clip.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true, button: 2 }));
+				return;
+			}
+			const term = this._xterm;
+			if (!term || !navigator.clipboard) return;
+			navigator.clipboard.readText().then((text) => {
+				if (text && this._xterm === term) term.paste(text);
+			}).catch(() => { /* clipboard unreadable without permission */ });
 		},
 		closePanel() { this.panelOpen = false; },
 		togglePanel() { this.panelOpen = !this.panelOpen; },

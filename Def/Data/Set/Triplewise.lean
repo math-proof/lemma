@@ -36,7 +36,7 @@ variable {α : Type*} {r : α → α → α → Prop} {s t : Set α} {x y z : α
 The ternary relation `r` holds triplewise on the set `s`
 if `r x y z` for all *distinct* `x y z ∈ s`.
 -/
-protected def Triplewise (s : Set α) (r : α → α → α → Prop) : Prop :=
+protected def TriplewiseOn (s : Set α) (r : α → α → α → Prop) : Prop :=
   ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → ∀ ⦃z⦄, z ∈ s → x ≠ y → y ≠ z → x ≠ z → r x y z
 
 end Set

@@ -36,7 +36,7 @@ def ProjectiveSpace.IsRegular
   ∀ (v : PuncturedAffineSpace k n) (_ : ProjectiveSpace.π k n v ∈ U),
     ∃ (p q : MvPolynomial (Fin (n + 1)) k),
       ∃ V : Set (Fin (n + 1) → k),
-        @IsOpen _ (zariskiTopologyAffine k n) V ∧
+        @IsOpen _ zariskiTopologyAffine V ∧
         (v : Fin (n + 1) → k) ∈ V ∧
         ∀ w ∈ V, (hw : w ≠ 0) →
           ∀ (hmem : ProjectiveSpace.π k n ⟨w, hw⟩ ∈ U),

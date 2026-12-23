@@ -2,8 +2,8 @@ import Lemma.Real.Root_Add_2.lt.Sqrt.of.Gt_1.Gt_0
 import Lemma.Bool.NotAny.is.All_Not
 import Lemma.Bool.AndAnd.is.And_And
 import Lemma.Nat.Gt.of.Ge.Gt
-import Lemma.Finset.AllIco.of.AllRange
-import Lemma.Finset.All_And.of.All.All
+import Lemma.Finset.All.All
+import Lemma.Finset.All_And.All.All
 import Lemma.Real.All_LeRoot_Sqrt.of.All_Ge_1
 import Lemma.Finset.LtSumS.of.Any_Lt.All_Le
 import Lemma.Finset.Sum.eq.Add_Sum.of.Gt_0
@@ -14,7 +14,7 @@ import Lemma.Nat.Lt.of.Lt.Le
 import Lemma.Real.Pow1.eq.One
 import Lemma.Nat.SubNatNat.eq.Sub
 import Lemma.Real.SubAddSqrt.lt.Mul_SqrtDiv.of.Gt_1.Gt_1
-import Lemma.Finset.All_EqUFnS.of.All_Eq
+import Lemma.Finset.All_Eq.All_Eq
 import Lemma.Nat.EqCast_0'0
 open Bool Finset Real Nat Int
 
@@ -56,14 +56,14 @@ private lemma main
       intro i hi
       rw [Finset.mem_Ico] at hi
       exact this i hi.left hi.right
-    have h_All_Ge_1 := AllIco.of.AllRange h₁ 1
+    have h_All_Ge_1 := All.All h₁ 1
     have h_All_And := All_And.All.All h_All_Le_1 h_All_Ge_1
     have : ∀ t : ℝ, t ≤ 1 ∧ t ≥ 1 → t = 1 := by
       intro t ht
       exact Eq.of.Le.Le ht.left ht.right
-    have h_All_Eq := All.of.All.All_Imp this h_All_And
+    have h_All_Eq := All.All.All_Imp this h_All_And
     let f := fun (xi : ℝ) (i : ℕ) => xi ^ (1 / (i + 2) : ℝ)
-    have h_All_Eq_Root := All_EqUFnS.of.All_Eq.bin (f := f) h_All_Eq
+    have h_All_Eq_Root := All_Eq.All_Eq.bin (f := f) h_All_Eq
     simp only [f] at h_All_Eq_Root
     let f := fun i : ℕ => (x i) ^ (1 / (i + 2) : ℝ)
     have h_Eq_Sum := Sum.eq.Add_Sum.of.Gt_0 (x := f) (by linarith [h₀])

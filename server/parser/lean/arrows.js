@@ -252,6 +252,29 @@ export class LeanRightarrow extends LeanBinary {
     }
 }
 
+export class Lean_hookrightarrow extends LeanBinary {
+    static { this.register(); }
+    static input_priority = 25;
+    subscript = '';
+
+    get stack_priority() {
+        // Mathlib declares ↪ as infixr:25 and ↪o as infixl:25.
+        return this.subscript ? 25 : 24;
+    }
+
+    get operator() {
+        return '↪' + this.subscript;
+    }
+
+    get command() {
+        return this.subscript ? '\\hookrightarrow_{o}' : '\\hookrightarrow';
+    }
+
+    get pathToken() {
+        return this.subscript ? 'OrderEmbedding' : 'Embedding';
+    }
+}
+
 export class Lean_rightarrow extends LeanBinary {
     static { this.register(); }
 

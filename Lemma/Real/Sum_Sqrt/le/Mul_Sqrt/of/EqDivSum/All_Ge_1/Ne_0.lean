@@ -23,7 +23,7 @@ private lemma main
   have : ∀ t : ℝ, t ≥ 1 → t ≥ 0 := by
     intro t h
     linarith
-  have h_Ge_0 := All.of.All.All_Imp this h₁
+  have h_Ge_0 := All.All.All_Imp this h₁
   have h_Le := Sum_Sqrt.le.SqrtMul_Sum.of.All_Ge_0.cauchy_schwarz h_Ge_0
   simp only [Finset.card_range] at h_Le
   have h_Eq := Mul.of.Eq h₂ n

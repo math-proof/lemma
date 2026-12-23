@@ -17,29 +17,6 @@ public import Theorem.v1.Atlas.AlgebraicGeometryI.code.SheafCohomology.Part2
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
 
-section SerreVanishing
-
-variable (A : Type*) [CommRing A] (f g : A)
-
-end SerreVanishing
-
-
-section CechP1
-
-variable (k : Type) [Field k]
-
-end CechP1
-
-
-section DerivedSide
-
-universe w' w v u
-
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-
-end DerivedSide
-
-
 public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

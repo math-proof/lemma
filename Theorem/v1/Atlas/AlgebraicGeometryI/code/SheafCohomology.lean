@@ -23,7 +23,7 @@ namespace SheafCohomology
 
 section SheafCondition
 
-variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
+variable (A : Type*) [CommRing A] (f g : A)
 
 /-- `f` becomes a unit in `A[(fg)⁻¹]`. -/
 lemma isUnit_algebraMap_of_away_mul_left :

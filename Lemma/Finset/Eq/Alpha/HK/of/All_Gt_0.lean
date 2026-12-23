@@ -1,6 +1,6 @@
 import Theorem.Data.Set.Sets
-import Lemma.Finset.Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0
-open Finset Continuant
+import Lemma.List.AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0
+open Finset Continuant List
 
 
 @[path]
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   alpha ((List.range n).map x) = H x n / K x n := by
 -- proof
-  exact Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0 x h₀ h
+  exact AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0 x h₀ h
 
 
 @[path]
@@ -26,7 +26,7 @@ private lemma induct
 -- imply
   alpha ((List.range n).map x) = H x n / K x n := by
 -- proof
-  exact Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0 x (by omega) (fun j h1 h2 => h j h1 (by omega))
+  exact AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0 x (by omega) (fun j h1 h2 => h j h1 (by omega))
 
 
 @[path]
@@ -39,7 +39,7 @@ private lemma offset0
 -- imply
   alpha ((List.range n).map x) = H x n / K x n := by
 -- proof
-  exact Alpha_MapRange.eq.DivHK.of.All_Imp_Gt_0.Gt_0 x h₀ (fun j _ h2 => h j h2)
+  exact AlphaMapRange.eq.Div.All_ImpLe1_ImpLtS.Lt0 x h₀ (fun j _ h2 => h j h2)
 
 
 -- created on 2020-09-24

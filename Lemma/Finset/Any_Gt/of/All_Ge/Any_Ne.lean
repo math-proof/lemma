@@ -1,6 +1,6 @@
 import Lemma.Finset.NotAny.is.All_Not
-import Lemma.Finset.All.of.All.All_Imp
-import Lemma.Finset.All_And.of.All.All
+import Lemma.Finset.All.All.All_Imp
+import Lemma.Finset.All_And.All.All
 import Lemma.Bool.NotAny_Not.All
 import Lemma.Nat.Eq.of.Le.Le
 open Bool Nat Finset

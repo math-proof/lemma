@@ -13,7 +13,7 @@ module
 public import Mathlib
 
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open MvPolynomial AlgebraicGeometry CategoryTheory
 
@@ -30,9 +30,12 @@ structure SmoothProjectiveCurveOverField (k : Type*) [Field k] where
 
 namespace SmoothProjectiveCurveOverField
 
-/-- The genus of a smooth projective curve, given by the structural field `genusVal`. -/
-def genus {k : Type*} [Field k]
-    (C : SmoothProjectiveCurveOverField k) : ℕ := C.genusVal
+/-- The genus of a smooth projective curve, detected by whether its structure morphism is an
+isomorphism. -/
+noncomputable def genus {k : Type*} [Field k]
+    (C : SmoothProjectiveCurveOverField k) : ℕ := by
+  classical
+  exact if IsIso C.structureMorphism then 1 else 0
 
 /-- A smooth projective curve has a rational point if its structure morphism admits a section, i.e.
 a morphism $\mathrm{Spec}\,k \to C$ that composes to the identity. -/

@@ -11,14 +11,15 @@ import Lemma.Tensor.GetMul.eq.MulGet
 import Lemma.Tensor.GetSub.eq.SubGetS
 import Lemma.Tensor.XEq.is.XEqDataS
 import Lemma.Vector.XEq.is.All_XEqGetS
-open Hyperreal Int Tensor Vector
-set_option maxHeartbeats 1000000
+import Instance.Data.Tensor.Defs.Part3
+open Hyperreal Int Nat Tensor Vector
+set_option maxHeartbeats 500000
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get)
-- [fin](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get)
+- [fin](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get.fin)
 -/
 @[path, fin]
 private lemma main
@@ -45,7 +46,7 @@ private lemma main
     rw [GetMul.eq.MulGet.scalar (mask - 1) ∞ i]
   conv_lhs =>
     arg 2
-    apply GetMul.eq.MulGet.scalar ((mask - 1)[i]) ∞ j
+    apply GetMul.eq.MulGet.scalar (mask - 1)[i] ∞ j
   conv_lhs =>
     rw [GetSub.eq.SubGetS mask (1 : Tensor ℝ* [n, n]) i]
   conv_lhs =>
@@ -80,7 +81,7 @@ private lemma main
     simp [h_p]
     apply XEq.of.Eq
     apply Int.EqAdd.of.Eq_Sub.left
-    erw [Nat.Sub.eq.Zero]
+    erw [Sub.eq.Zero]
     apply Tensor.EqMul0_0.of.Eq_0
     apply Int.Sub.eq.Zero.of.Eq
     apply Eq.of.EqDataS
@@ -96,10 +97,10 @@ private lemma main
     conv_lhs =>
       arg 1
       arg 1
-      apply GetMap.eq.MapGet A Hyperreal.ofReal i
+      apply GetMap.eq.MapGet (X := A) Hyperreal.ofReal i
     conv_lhs =>
       arg 1
-      apply GetMap.eq.MapGet A[i] Hyperreal.ofReal j
+      apply GetMap.eq.MapGet (X := A[i]) Hyperreal.ofReal j
     simp [Tensor.map]
     apply XEq.of.XEqDataS
     erw [DataAdd.eq.AddDataS]
@@ -125,6 +126,98 @@ private lemma main
       simp [List.Vector.head]
     apply Sub_Infty.to.NegInfty
 
+@[path]
+private lemma ndarray
+  {n : ℕ}
+-- given
+  (p : Fin n → Fin n → Bool)
+  (A : NDArray ℝ [n, n])
+  (i j : Fin n) :
+-- imply
+  let mask : NDArray ℝ* [n, n] := [i : n] [j : n] (Bool.toNat (p i j))
+  let A : NDArray ℝ* [n, n] := A
+  (A + (mask - 1) * ∞)[i, j] ≈ if p i j then
+    A[i, j]
+  else
+    (-∞ : NDArray ℝ* []) := by
+-- proof
+  intro mask A'
+  conv_lhs =>
+    rw [GetAdd.eq.AddGetS.ndarray A' ((mask - 1) * ∞) i]
+  simp only [List.tail_cons]
+  conv_lhs =>
+    erw [GetAdd.eq.AddGetS.ndarray A'[i] ((mask - 1) * ∞)[i] j]
+  conv_lhs =>
+    rw [GetMul.eq.MulGet.ndarray_scalar (mask - 1) ∞ i]
+  conv_lhs =>
+    arg 2
+    apply GetMul.eq.MulGet.ndarray_scalar (mask - 1)[i] ∞ j
+  conv_lhs =>
+    rw [GetSub.eq.SubGetS.ndarray mask (1 : NDArray ℝ* [n, n]) i]
+  conv_lhs =>
+    arg 2
+    arg 1
+    arg 1
+    arg 2
+    apply EqGet1_1.ndarray (i := ⟨i, by simp [NDArray.length]⟩) (s := [n, n]) (α := ℝ*)
+  conv_lhs =>
+    arg 2
+    arg 1
+    apply GetSub.eq.SubGetS.ndarray mask[i] (1 : NDArray ℝ* [n]) j
+  conv_lhs =>
+    arg 2
+    arg 1
+    arg 2
+    apply EqGet1_1.ndarray (i := ⟨j, by simp [NDArray.length]⟩) (s := [n]) (α := ℝ*)
+  simp [mask]
+  have hi : ↑i < n := i.isLt
+  have hj : ↑j < n := j.isLt
+  have hmsk :
+    ([i : n][j : n] ((p i j).toNat : NDArray ℝ* []) : NDArray ℝ* [n, n])[i][j] =
+      ((p i j).toNat : NDArray ℝ* []) := by
+    simp only [GetElem.getElem]
+    apply Eq.trans (b := (([j : n] ((p ⟨↑i, hi⟩ j).toNat : NDArray ℝ* [])).get ⟨↑j, hj⟩))
+    ·
+      apply congrArg (fun X : NDArray ℝ* [n] => X.get ⟨↑j, hj⟩)
+      simpa only [GetElem.getElem, List.tail_cons] using
+        EqGetStack.ndarray
+          (f := fun k : Fin n => [j : n] ((p k j).toNat : NDArray ℝ* [])) ⟨↑i, hi⟩
+    ·
+      apply Eq.trans
+      ·
+        simpa only [GetElem.getElem, List.tail_cons] using
+          EqGetStack.ndarray
+            (f := fun k : Fin n => ((p ⟨↑i, hi⟩ k).toNat : NDArray ℝ* [])) ⟨↑j, hj⟩
+      · congr 1
+  erw [hmsk]
+  split_ifs with h_p
+  ·
+    simp [h_p]
+    apply XEq.of.XEqDataS.ndarray
+    intro k
+    fin_cases k
+    let a : ℝ* := A'[i][j].data ⟨0, Nat.zero_lt_one⟩
+    let o : ℝ* := (1 : NDArray ℝ* []).data ⟨0, Nat.zero_lt_one⟩
+    change a + (o - o) * ω ≈ a
+    have ho : o = (1 : ℝ*) := rfl
+    rw [ho]
+    simp
+  ·
+    simp [h_p]
+    apply XEq.of.XEqDataS.ndarray
+    intro k
+    fin_cases k
+    let av : ℝ* := A'[i][j].data ⟨0, Nat.zero_lt_one⟩
+    change av + ((0 : ℝ*) - 1) * ω ≈ -ω
+    erw [Sub0.eq.Neg]
+    simp only [neg_one_mul]
+    erw [Add_Neg.eq.Sub]
+    have hav : av = Hyperreal.ofReal (A[i][j].data ⟨0, Nat.zero_lt_one⟩) := by
+      dsimp [av, A']
+      rfl
+    rw [hav]
+    apply Sub_Infty.to.NegInfty
+
 
 -- created on 2025-12-06
--- updated on 2026-08-27
+-- updated on 2026-12-23

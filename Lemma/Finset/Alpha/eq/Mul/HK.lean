@@ -1,6 +1,6 @@
 import Theorem.Data.Set.Sets
-import Lemma.Finset.Alpha_MapRange.eq.DivHK.of.All_Gt_0
-open Finset Continuant
+import Lemma.List.AlphaMapRangeAdd_1.eq.Div.All_Lt0
+open Finset Continuant List
 
 
 @[path]
@@ -13,7 +13,7 @@ private lemma induct
 -- imply
   alpha ((List.range (n + 1)).map x) = H x (n + 1) / K x (n + 1) := by
 -- proof
-  exact Alpha_MapRange.eq.DivHK.of.All_Gt_0 x h n
+  exact AlphaMapRangeAdd_1.eq.Div.All_Lt0 x h n
 
 
 -- created on 2020-09-19

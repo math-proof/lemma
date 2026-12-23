@@ -24,7 +24,7 @@ namespace SheafCohomology
 
 section SheafCondition
 
-variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
+variable (A : Type*) [CommRing A] (f g : A)
 
 /-- The restriction `A[f⁻¹] → A[(fg)⁻¹]` induced by the universal property
 of localization. This is one of the two Čech restriction maps for `{D(f), D(g)}`. -/

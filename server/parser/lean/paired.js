@@ -864,7 +864,8 @@ export class LeanParenthesis extends LeanPairedGroup {
     elidedAscriptionNeedsParens() {
         const arg = this.latexContentArg();
         if (!(arg instanceof L.LeanColon)) return false;
-        const lhs = arg.lhs;
+        // Compare precedence against the same expression latexArgs displays.
+        const lhs = LeanParenthesis.peelNestedTermAscription(arg.lhs);
         if (!(lhs instanceof L.LeanArithmetic)) return false;
         // `[i < n] ((A ++ B) : Fin n → ℝ)`: keep the grouping pair around the
         // `++` body after hiding the cast, so the stack row stays one body.

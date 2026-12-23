@@ -41,9 +41,9 @@ export function parseArgs(argv) {
     }
   }
   if (lemma !== undefined) {
-    if (positional.length !== 1 || suffix !== undefined)
-      throw new Error('usage: node scripts/lemmaMove.js --lemma <name> [--dry-run] <file.lean>');
-    return { from: positional[0], lemma, dryRun };
+    if (positional.length !== 1)
+      throw new Error('usage: node scripts/lemmaMove.js --lemma <name> [--suffix <name>] [--dry-run] <file.lean>');
+    return { from: positional[0], lemma, dryRun, ...(suffix !== undefined && { suffix: validateSuffix(suffix) }) };
   }
   if (dryRun) throw new Error('--dry-run requires --lemma');
   if (positional.length > 2) {
@@ -1258,8 +1258,47 @@ function renameModule(from, to, options = {}) {
   }
 }
 
-/** Extract a named declaration without changing its Lean name or its callers. */
-export function planLemmaExtraction(file, name, original = fs.readFileSync(file, 'utf8')) {
+// Only replace complete names. A longer alias (e.g. old.upper.tf) may
+// still point to a different sibling. Leave comments and strings intact.
+function referencePattern(...names) {
+  return new RegExp(String.raw`(?<![.\p{L}\p{N}_'!?])(?:${names.map(escapeRegex).join('|')})(?![.\p{L}\p{N}_'!?])`, 'gu');
+}
+
+export function rewritePublished(text, oldName, newName, localName) {
+  const [section, ...tail] = oldName.split('.');
+  const names = [oldName];
+  if (new RegExp(String.raw`^\s*open\s+(?:[\w.]+\s+)*${escapeRegex(section)}\b`, 'mu').test(text))
+    names.push(tail.join('.'));
+  if (localName) names.push(localName);
+  const references = referencePattern(...names);
+  return mapLeanCode(text, code => code.replace(references, newName));
+}
+
+// Work backwards so dependencies of an included helper are considered too.
+// Keep the originals in place for other declarations in the old module.
+function proofSupport(source, rows, nodes, index, block) {
+  const helpers = [];
+  for (let i = index - 1; i >= 0; i--) {
+    const node = nodes[i];
+    const line = rows[node.line - 1] ?? '';
+    const tactic = /^local macro\s+"([^"]+)"/.exec(line);
+    const name = tactic?.[1] ?? (/^(?:noncomputable )?private (?:lemma|theorem|def|abbrev) /.test(line)
+      ? declarationName(node) : null);
+    if (!name || !referencePattern(name).test(block)) continue;
+    let end = nextSiblingLine(nodes, i, rows);
+    if (tactic) {
+      end = node.line + 1;
+      while (end <= rows.length && /^(?:\s|$)/.test(rows[end - 1])) end++;
+    }
+    const helper = extractDefBlock(source, node.line, precedingDocLine(nodes, i), end).block;
+    helpers.unshift(helper);
+    block += '\n' + helper;
+  }
+  return helpers;
+}
+
+/** Ordinary lemmas keep their names. Published siblings become main or a requested suffix. */
+export function planLemmaExtraction(file, name, original = fs.readFileSync(file, 'utf8'), suffix) {
   const source = original.replace(/\r\n/g, '\n');
   const rows = source.split('\n');
   // Use a complete parse for edits. The path classifier's fallback can truncate proofs.
@@ -1272,11 +1311,12 @@ export function planLemmaExtraction(file, name, original = fs.readFileSync(file,
   if (matches.length !== 1) throw new Error(`Expected one lemma named ${name}, found ${matches.length}`);
   const index = nodes.indexOf(matches[0]);
   const decl = unwrappedCommand(matches[0]);
-  if (decl.attribute && attributeHasPath(decl.attribute))
-    throw new Error('Use whole-module move for a published @[path] lemma');
+  const published = decl.attribute && attributeHasPath(decl.attribute);
+  if (published && name === 'main') throw new Error('Use whole-module move for main');
+  if (suffix && !published) throw new Error('--suffix requires a published lemma');
   const { startIdx, endIdx, block } = extractDefBlock(source, matches[0].line,
     precedingDocLine(nodes, index), nextSiblingLine(nodes, index, rows));
-  if (/^\s*(?:@\[.*?\]\s*)?private\s+lemma\b/m.test(block))
+  if (!published && /^\s*(?:@\[.*?\]\s*)?private\s+lemma\b/m.test(block))
     throw new Error('Cannot re-export a private lemma');
   const imports = [], scopes = [[]], ends = [];
   // Replay active commands in order. Multiline variable continuations can
@@ -1311,44 +1351,114 @@ export function planLemmaExtraction(file, name, original = fs.readFileSync(file,
     scopes.at(-1).push(command);
   }
   const context = scopes.flat();
-  if (!context.some(s => /\bpublic\s+(?:noncomputable\s+)?section\b/.test(s)))
+  const legacy = published && !/^\s*module\s*$/m.test(source);
+  if (!legacy && !context.some(s => /\bpublic\s+(?:noncomputable\s+)?section\b/.test(s)))
     context.unshift('public section');
-  const target = ['module', ...imports, ...context, '', '', block, ...ends.reverse(), ''].join('\n');
   const suggested = suggestExpressionPath(file, name, { source, ast: { args: [decl] } }).path;
   if (!suggested || suggested.split('.').some(part => !part || /[\\/]/.test(part)))
     throw new Error('Invalid lemma path');
   const relative = 'Lemma/' + suggested.replaceAll('.', '/') + '.lean';
   const remaining = collapseBlankRun([...rows.slice(0, startIdx), ...rows.slice(endIdx)], startIdx).join('\n');
-  const updated = ensureImport(remaining, 'Lemma.' + suggested, /^\s*module\s*$/m.test(source));
-  return { relative, target, updated };
+  const moduleSource = /^\s*module\s*$/m.test(source);
+  let updated = ensureImport(remaining, 'Lemma.' + suggested, moduleSource);
+  let body = block;
+  let oldName, newName;
+  const helpers = published ? proofSupport(source, rows, nodes, index, block) : [];
+  if (published) {
+    oldName = publishedName(normalize(file), name);
+    newName = publishedName(suggested, suffix || 'main');
+    body = block.replace(new RegExp('(^|\\s)private\\s+lemma\\s+' + escapeRegex(name) + '(?=\\s|:)', 'm'),
+      '$1private lemma ' + (suffix || 'main'));
+    if (body === block) throw new Error('Cannot safely rename published declaration');
+    updated = rewritePublished(updated, oldName, newName, name);
+  }
+  const header = [...(legacy ? [] : ['module']), ...imports, ...context].join('\n');
+  const target = [header, '', '', [...helpers, body].join('\n\n'), ...ends.reverse(), ''].join('\n');
+  return { relative, target, updated, oldName, newName, header, helpers, body };
 }
 
-function extractLemmaFile(from, name, dryRun) {
-  const file = path.resolve(from);
-  const module = lakeTarget(file);
-  if (!module || !file.endsWith('.lean')) throw new Error('Expected a repository Lean source file');
-  const original = fs.readFileSync(file, 'utf8');
-  const { relative, target, updated } = planLemmaExtraction(file, name, original);
-  const dest = path.join(root, relative);
-  if (fs.existsSync(dest)) throw new Error(`${relative} already exists`);
-  console.log(`${dryRun ? 'dry-run: ' : ''}${name} -> ${relative}`);
-  if (dryRun) return;
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, target, { flag: 'wx' });
+export function mergePublished(existing, plan, suffix) {
+  const ast = compile(existing);
+  if (!exportedPathDeclarations(ast).has('')) throw new Error('Destination has no @[path] main');
+  if (ast.args.some(n => declarationName(n) === suffix)) throw new Error(`Destination already declares ${suffix}`);
+  // Merge only into a compatible module. A second extraction can share the
+  // exact private helpers and local tactics installed by the first one.
+  const header = plan.header.split('\n').filter(line => !line.endsWith('import Lemma.' + normalize(plan.relative)));
+  if (!existing.startsWith(header.join('\n') + '\n') || /^end\b/m.test(existing))
+    throw new Error('Destination has incompatible imports or scopes');
+  const added = [...plan.helpers.filter(h => !existing.includes(h)), plan.body].join('\n\n');
+  const at = existing.search(/^-- (?:created|updated) on /m);
+  return at < 0 ? existing.trimEnd() + '\n\n' + added + '\n'
+    : existing.slice(0, at).trimEnd() + '\n\n' + added + '\n\n\n' + existing.slice(at);
+}
+
+function publishedCallers(plan, file, dest) {
+  const changes = new Map();
+  const short = plan.oldName.slice(plan.oldName.indexOf('.') + 1);
+  const found = spawnSync('git', ['grep', '--untracked', '-l', '-z', '-F', '-e', short, '--',
+    ...searchRoots.map(dir => dir + '/**/*.lean'), ':(exclude)*.echo.lean'], { cwd: root, encoding: 'utf8' });
+  if (found.status !== 0 && found.status !== 1) throw new Error(found.error?.message || found.stderr);
+  for (const rel of found.stdout.split('\0').filter(Boolean)) {
+    const caller = path.join(root, rel);
+    if (caller === file || caller === dest || caller.endsWith('.echo.lean')) continue;
+    const original = fs.readFileSync(caller, 'utf8');
+    const rewritten = rewritePublished(original, plan.oldName, plan.newName);
+    if (rewritten !== original)
+      changes.set(caller, ensureImport(rewritten, 'Lemma.' + normalize(plan.relative)));
+  }
+  return changes;
+}
+
+export function applyExtraction(changes, build, expected = new Map()) {
+  const originals = new Map();
   try {
-    fs.writeFileSync(file, updated);
-    const result = lakeBuild(module);
-    if (!result.ok) throw new Error(result.output);
+    for (const [file, text] of changes) {
+      const before = isFile(file) ? fs.readFileSync(file) : null;
+      if (expected.has(file) && (before?.toString('utf8') ?? null) !== expected.get(file))
+        throw new Error(`File changed during extraction: ${file}`);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      if (before === null) fs.writeFileSync(file, text, { flag: 'wx' });
+      originals.set(file, before);
+      if (before !== null) fs.writeFileSync(file, text);
+    }
+    build();
   } catch (error) {
-    fs.writeFileSync(file, original);
-    fs.unlinkSync(dest);
+    for (const [file, before] of originals) {
+      if (before === null) fs.unlinkSync(file);
+      else fs.writeFileSync(file, before);
+    }
     throw error;
   }
 }
 
+function extractLemmaFile(from, name, dryRun, suffix) {
+  const file = path.resolve(from);
+  const module = lakeTarget(file);
+  if (!module || !file.endsWith('.lean')) throw new Error('Expected a repository Lean source file');
+  const original = fs.readFileSync(file, 'utf8');
+  const plan = planLemmaExtraction(file, name, original, suffix);
+  const { relative, updated, newName } = plan;
+  const dest = path.join(root, relative);
+  if (dest === file) throw new Error('Destination equals source');
+  if (!suffix && fs.existsSync(dest)) throw new Error(`${relative} already exists`);
+  if (suffix && !isFile(dest)) throw new Error('--suffix requires an existing destination');
+  const existing = suffix ? fs.readFileSync(dest, 'utf8') : null;
+  const target = suffix ? mergePublished(existing, plan, suffix) : plan.target;
+  console.log(`${dryRun ? 'dry-run: ' : ''}${name} -> ${newName ? newName + ' as ' + (suffix || 'main') : relative}`);
+  if (dryRun) return;
+  const callers = newName ? publishedCallers(plan, file, dest) : new Map();
+  const changes = new Map([[dest, target], [file, updated], ...callers]);
+  applyExtraction(changes, () => {
+    for (const mod of [module, ...Array.from(callers.keys(), lakeTarget)]) {
+      const result = lakeBuild(mod);
+      if (!result.ok) throw new Error(result.output);
+    }
+  }, new Map([[dest, existing], [file, original]]));
+}
+
 export function main(argv = process.argv.slice(2)) {
   const { from, to, suffix, lemma, dryRun } = parseArgs(argv);
-  if (lemma) return extractLemmaFile(from, lemma, dryRun);
+  if (lemma) return extractLemmaFile(from, lemma, dryRun, suffix);
   if (!from) throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
   renameModule(from, to, { suffix });
 }

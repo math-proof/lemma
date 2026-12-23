@@ -18,6 +18,7 @@ export const tactics = [
     'choose',
     'classical',
     'clear',
+    'clear_value',
     'congr',
     'constructor',
     'continuity',

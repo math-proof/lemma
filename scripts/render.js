@@ -91,6 +91,19 @@ export async function renderLeanFile(leanInput, { echo = false } = {}) {
   return { module, abs, code };
 }
 
+export function renderFailureSummary(errors) {
+  const parser = errors.filter(isParserError).length;
+  const lean = errors.length - parser;
+  return [
+    parser && `${parser} internal parser error(s)`,
+    lean && `${lean} Lean error(s)`,
+  ].filter(Boolean).join(', ');
+}
+
+function isParserError(diag) {
+  return String(diag?.info ?? '').startsWith('internal parser error:');
+}
+
 async function main() {
   const usage = 'usage: node scripts/render.js [--echo] <lean-file-or-module>';
   const args = process.argv.slice(2).filter((a) => a !== '--');
@@ -122,9 +135,8 @@ async function main() {
       `(note: ${crlf.length}× "Carriage return is not allowed in Lean" — convert the .lean file to LF)`,
     );
   }
-  const isParser = (e) => String(e?.info ?? '').startsWith('internal parser error:');
-  const parser = real.filter(isParser);
-  const leanErr = real.filter((e) => !isParser(e));
+  const parser = real.filter(isParserError);
+  const leanErr = real.filter((e) => !isParserError(e));
   if (parser.length) {
     console.error(`\n${parser.length} internal parser error(s):`);
     for (const err of parser) console.error(err.info);
@@ -154,7 +166,7 @@ async function main() {
 
   if (errors.length) {
     console.error(
-      `FAILED: wrote axiom.lemma module=${module} (${errors.length} Lean error(s))`,
+      `FAILED: wrote axiom.lemma module=${module} (${renderFailureSummary(errors)})`,
     );
     process.exitCode = 1;
   } else {

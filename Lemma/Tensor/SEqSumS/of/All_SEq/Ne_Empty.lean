@@ -1,4 +1,4 @@
-import Lemma.Finset.All_EqCast.of.All_SEq.Ne_Empty
+import Lemma.Finset.All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne
 import Lemma.Finset.Sum.of.All_Eq
 import Lemma.Tensor.Sum.as.Sum_Cast.of.Eq
 import Def.Data.Tensor.Sum
@@ -20,7 +20,7 @@ private lemma main
 -- proof
   let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
   have hi := h i hi
-  have h := All_EqCast.of.All_SEq.Ne_Empty h_s h
+  have h := All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne h_s h
   have h := Sum.of.All_Eq h
   rw [← h]
   apply Sum.as.Sum_Cast.of.Eq hi.left

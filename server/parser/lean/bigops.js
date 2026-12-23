@@ -71,10 +71,11 @@ export class LeanBigOperator extends LeanArgs {
 
     sep() {
         if (this.scope instanceof L.LeanArgsNewLineSeparated) return "\n";
-        // `∀ y : Fin k,\n    y ∈ …` — the body starts on the next line, so a space
-        // after the comma glues that line onto the binder.
+        // A multiline binder can end on the same line as the body.
+        // Only a break after the binder belongs after the comma.
         const scopeLine = this.scope?.line;
-        if (typeof scopeLine === 'number' && scopeLine > this.line) return "\n";
+        if (typeof scopeLine === 'number' && scopeLine > this.line &&
+            scopeLine > Lean.lastSourceLine(this.bound)) return "\n";
         return ' ';
     }
 

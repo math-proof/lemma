@@ -209,11 +209,34 @@ export class LeanProperty extends LeanBinary {
                         return [base.toLatex(syntax)];
                     }
                     break;
+                case 'log': {
+                    // `Real.log` / `Log.log` are namespace calls;
+                    // `x.log` is the method form. The log argument is always
+                    // grouped, so a multiline or compound receiver cannot escape
+                    // the function's scope.
+                    if (lhs instanceof L.LeanToken) {
+                        switch (lhs.text) {
+                            case 'Real':
+                            case 'Complex':
+                            case 'Hyperreal':
+                            case 'Log':
+                                return [];
+                        }
+                    }
+                    // `Matrix.log` is a namespace call, not the method `A.log`.
+                    if (LeanProperty.isNamespace(lhs))
+                        break;
+                    let arg = this.lhs;
+                    if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
+                        arg = L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
+                    else
+                        arg = L.LeanParenthesis.peelLatex(arg);
+                    return [arg.toLatex(syntax)];
+                }
                 case 'cos':
                 case 'sin':
                 case 'tan':
                 case 'cot':
-                case 'log':
                 case 'arctan': {
                     // `Real.sin` / `Hyperreal.sin` / `Real.arctan` — namespace prefix drops
                     // (applied form is LeanArgs). `θ.sin` / `θ.arctan` keep the receiver.
@@ -333,11 +356,26 @@ export class LeanProperty extends LeanBinary {
                 case 'arg':
                     if (!LeanProperty.isNamespace(lhs)) return '\\arg {%s}';
                     break;
+                case 'log': {
+                    // Namespace calls drop the qualifier; the method form keeps
+                    // an explicit group around the complete receiver.
+                    if (lhs instanceof L.LeanToken) {
+                        switch (lhs.text) {
+                            case 'Real':
+                            case 'Complex':
+                            case 'Hyperreal':
+                            case 'Log':
+                                return '\\log';
+                        }
+                    }
+                    if (LeanProperty.isNamespace(lhs))
+                        break;
+                    return '\\log\\left({%s}\\right)';
+                }
                 case 'cos':
                 case 'sin':
                 case 'tan':
                 case 'cot':
-                case 'log':
                 case 'arctan': {
                     // Namespace `Hyperreal.sin` / `Real.arctan` → `\sin` / `\tan^{-1}`.
                     // Method `θ.sin` and composed `θ.arctan.sin` use the same commands.

@@ -17,11 +17,10 @@ public theorem rightDerived_injective_vanishing
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
-  {C D}
-  {C : Type u}
-  [Category.{v} C]
-  [Abelian C]
   [EnoughInjectives C]
+  {D : Type*}
+  [Category D]
+  [Abelian D]
   {F : C ⥤ D}
   [F.Additive]
   {n : ℕ}

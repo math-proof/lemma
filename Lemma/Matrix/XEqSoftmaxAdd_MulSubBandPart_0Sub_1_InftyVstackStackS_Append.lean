@@ -37,6 +37,7 @@ import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
 import Lemma.Matrix.GetSliceFin.eq.Add_GetSliceFinGet.Ge_0.Eq_Val
 import Lemma.Matrix.VecMul_TGetSliceFin.eq.GetSliceFinGetMulMul.EqLength
+import Def.Matrix.Matrix
 open Matrix Hyperreal List Vector Fin
 open scoped Matrix Transpose
 set_option maxHeartbeats 800000

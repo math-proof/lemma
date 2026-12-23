@@ -1211,6 +1211,14 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             )
         ) {
             // `Hyperreal.sin x` / `Real.arctan y` — drop namespace; peel like bare `sin x`.
+            if (func.rhs.text === 'log') {
+                let arg = args[1];
+                if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
+                    arg = L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
+                else
+                    arg = L.LeanParenthesis.peelLatex(arg);
+                return [arg.toLatex(syntax)];
+            }
             let arg = args[1];
             if (arg instanceof L.LeanParenthesis && arg.arg instanceof L.LeanDiv)
                 arg = arg.arg;
@@ -1369,6 +1377,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     func.rhs.text === 'arctan'
                 )
             ) {
+                if (func.rhs.text === 'log') return '\\log\\left({%s}\\right)';
                 if (func.rhs.text === 'arctan') return '\\tan^{-1} {%s}';
                 return `\\${func.rhs.text} {%s}`;
             }
@@ -1593,6 +1602,18 @@ export class LeanArgsNewLineSeparated extends LeanArgs {
             return super.insert_newline(caret, newline_count, indent, next);
         }
         if (this.indent < indent) {
+            // A qualified function on its own RHS line takes the indented
+            // parenthesized operands before a trailing infix operator binds.
+            if (this.parent instanceof L.LeanAssign && this.args.length === 1 && next === '(') {
+                const head = this.args[0];
+                const app = head instanceof LeanArgsSpaceSeparated ? head : null;
+                if ((app ? app.args[0] : head) instanceof L.LeanProperty) {
+                    const c = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
+                    if (app) app.push(c);
+                    else this.replace(head, new LeanArgsSpaceSeparated([head, c], head.indent, head.level));
+                    return c;
+                }
+            }
             // Multiline app already has ≥2 lines: next indented line is another arg,
             // not nested under a bare Property/Parenthesis (e.g. `(x).isLt` then more args).
             if (this.args.length >= 2) {

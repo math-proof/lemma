@@ -29,7 +29,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.FunctionFieldEquiv
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GaloisCohomology
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GaloisPlaceHelper
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GenusOnePlaneCubic
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GenusZeroP1
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.GenusZeroP1
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowski
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowskiProof
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Heights

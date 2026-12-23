@@ -171,7 +171,7 @@ public import Theorem.Real.IsLocallyFiniteAffineArr
 public import Lemma.Real.Eq.of.GetE0.LinearPartHomE
 public import Theorem.Real.LinearReflection.eq.Sub_SMul.of.EqNorm_1
 public import Lemma.Real.LinearReflectionLM.eq.LinearReflection
-public import Lemma.Finset.All_In_Roots.of.WeylGroupMem
+public import Lemma.Real.All_In_Roots.WeylGroupMem
 public import Theorem.Finset.Inner.ne.Zero.of.Nonempty.All_Ne_0
 public import Theorem.Matrix.BasePoint.in.Carrier
 public import Theorem.Real.NormInwardUnitNormal.eq.One
@@ -237,7 +237,7 @@ public import Lemma.Finset.IsFacetToSimplicialComplexAndIsMaximalToSimplicialCom
 public import Theorem.Finset.Adjacent.of.Adjacent
 public import Theorem.List.NeChambers
 public import Theorem.Finset.Any_All_RightarrowIsMaximal_RightarrowEq_IsFacet.of.IsMaximal.IsFacet.All_RightarrowIsFacet__RightarrowIsMaximal_Any_And.All_RightarrowIsMaximal_Rightarrow_Rightarrow.All_Rightarrow.All_Any_And.All_RightarrowIsMaximal_All_Rightarrow
-public import Theorem.Fin.Any_EqAndEqAndAll_BruhatLTAndEqAddLengthToCoxeterSystem1LengthToCoxeterSystem.of.BruhatLTToCoxeterSystem.ReducedSublistPropertyToCoxeterSystem.StrongExchangeConditionToCoxeterSystem
+public import Lemma.Fin.Any_EqAndEqAndAll_BruhatLTAndEqAddLengthToCoxeterSystem1LengthToCoxeterSystem.of.BruhatLTToCoxeterSystem.ReducedSublistPropertyToCoxeterSystem.StrongExchangeConditionToCoxeterSystem
 public import Theorem.List.ProdRotate.eq.One.of.EqProd_1
 public import Theorem.Nat.Injective.of.All_NeMul_1.All_EqMul_1
 public import Theorem.List.WordSigma.of.WordProd

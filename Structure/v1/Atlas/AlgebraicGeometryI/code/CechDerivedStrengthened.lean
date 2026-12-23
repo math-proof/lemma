@@ -19,7 +19,7 @@ public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
-open DerivedFunctorsDefs
+open DerivedFunctorsDefs CohomologyConnection
 
 
 namespace DerivedFunctorsDefs

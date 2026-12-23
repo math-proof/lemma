@@ -27,7 +27,7 @@ public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Def.Geometry.Metric.Part2
 public import Lemma.Set.Metric
-public import Theorem.Set.Triplewise
+public import Lemma.Set.Triplewise
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Def.Data.Set.Triplewise
 @[expose] public section

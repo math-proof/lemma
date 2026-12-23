@@ -15,12 +15,13 @@ namespace SheafCohomology
 /--
 [locProductMap_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma locProductMap_injective
+  (A : Type*)
   [CommRing A]
+  (M : Type*)
   [AddCommGroup M]
   [Module A M]
-  {f g : A}
+  (f g : A)
 -- given
   (hfg : Ideal.span {f, g} = ⊤) :
 -- imply
@@ -67,11 +68,10 @@ namespace SheafCohomology
 /--
 [localization_away_flat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma localization_away_flat
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f : A} :
+  (f : A) :
 -- imply
   Module.Flat A (Localization.Away f) :=
 -- proof
@@ -84,12 +84,11 @@ namespace SheafCohomology
 /--
 [cech_dsquared_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cech_dsquared_zero
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {a : A} :
+  (f g : A)
+  (a : A) :
 -- imply
   cechMapFromF A f g (algebraMap A (Localization.Away f) a) - cechMapFromG A f g (algebraMap A (Localization.Away g) a) = 0 := by
 -- proof
@@ -104,12 +103,11 @@ namespace SheafCohomology
 /--
 [cechMapFromF_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromF_algebraMap
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {a : A} :
+  (f g : A)
+  (a : A) :
 -- imply
   cechMapFromF A f g (algebraMap A _ a) = algebraMap A _ a := by
 -- proof
@@ -122,12 +120,11 @@ namespace SheafCohomology
 /--
 [cechMapFromG_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromG_algebraMap
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {a : A} :
+  (f g : A)
+  (a : A) :
 -- imply
   cechMapFromG A f g (algebraMap A _ a) = algebraMap A _ a := by
 -- proof
@@ -140,11 +137,10 @@ namespace SheafCohomology
 /--
 [cechMapFromF_invSelf_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromF_invSelf_mul
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A} :
+  (f g : A) :
 -- imply
   cechMapFromF A f g (IsLocalization.Away.invSelf (S := Localization.Away f) f) * algebraMap A (Localization.Away (f * g)) f = 1 := by
 -- proof
@@ -161,11 +157,10 @@ namespace SheafCohomology
 /--
 [cechMapFromG_invSelf_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromG_invSelf_mul
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A} :
+  (f g : A) :
 -- imply
   cechMapFromG A f g (IsLocalization.Away.invSelf (S := Localization.Away g) g) * algebraMap A (Localization.Away (f * g)) g = 1 := by
 -- proof
@@ -182,12 +177,11 @@ namespace SheafCohomology
 /--
 [cechMapFromF_invSelf_pow_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromF_invSelf_pow_mul
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {n : ℕ} :
+  (f g : A)
+  (n : ℕ) :
 -- imply
   cechMapFromF A f g (IsLocalization.Away.invSelf (S := Localization.Away f) f ^ n) * algebraMap A (Localization.Away (f * g)) (f ^ n) = 1 := by
 -- proof
@@ -202,12 +196,11 @@ namespace SheafCohomology
 /--
 [cechMapFromG_invSelf_pow_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromG_invSelf_pow_mul
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {n : ℕ} :
+  (f g : A)
+  (n : ℕ) :
 -- imply
   cechMapFromG A f g (IsLocalization.Away.invSelf (S := Localization.Away g) g ^ n) * algebraMap A (Localization.Away (f * g)) (g ^ n) = 1 := by
 -- proof
@@ -222,13 +215,12 @@ namespace SheafCohomology
 /--
 [cechMapFromF_mul_fgpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromF_mul_fgpow
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {c : A}
-  {n : ℕ} :
+  (f g : A)
+  (c : A)
+  (n : ℕ) :
 -- imply
   cechMapFromF A f g (algebraMap A _ c * IsLocalization.Away.invSelf (S := Localization.Away f) f ^ n) * algebraMap A _ ((f * g) ^ n) = algebraMap A _ c * algebraMap A _ (g ^ n) := by
 -- proof
@@ -247,13 +239,12 @@ namespace SheafCohomology
 /--
 [cechMapFromG_mul_fgpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cechMapFromG_mul_fgpow
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
-  {c : A}
-  {n : ℕ} :
+  (f g : A)
+  (c : A)
+  (n : ℕ) :
 -- imply
   cechMapFromG A f g (algebraMap A _ c * IsLocalization.Away.invSelf (S := Localization.Away g) g ^ n) * algebraMap A _ ((f * g) ^ n) = algebraMap A _ c * algebraMap A _ (f ^ n) := by
 -- proof
@@ -272,11 +263,10 @@ namespace SheafCohomology
 /--
 [cech_H1_vanishes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafCohomology.lean)
 -/
-@[path]
 lemma cech_H1_vanishes
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
-  {f g : A}
+  (f g : A)
 -- given
   (hfg : Ideal.span ({f, g} : Set A) = ⊤) :
 -- imply
@@ -312,9 +302,6 @@ lemma cech_H1_vanishes
     = a * β * g ^ n + a * α * f ^ n := by ring
     _ = a * 1 := by rw [← hαβ]; ring
     _ = a := mul_one _
-section SerreDuality
-open CohomologyP1
-
 end SheafCohomology
 
 /--

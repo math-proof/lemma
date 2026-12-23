@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.Exp
+import Class.Analysis.SpecialFunctions.Exponential
 import Instance.Data.Nat.Nat
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.LinearAlgebra.Matrix.Hadamard
@@ -8,6 +8,7 @@ import Instance.LinearAlgebra.Matrix.IsClose
 import Syntax.LinearAlgebra.Matrix.Ones
 import Syntax.LinearAlgebra.Matrix.Pow
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
+import Def.Matrix.Matrix
 open Hyperreal
 open scoped Matrix
 

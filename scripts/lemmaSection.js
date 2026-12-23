@@ -415,6 +415,10 @@ function hasRandomAstCues(node) {
   let found = false;
   const walk = (n) => {
     if (!n || typeof n !== "object" || found) return;
+    if (cls(n) === "LeanDistributed") {
+      found = true;
+      return;
+    }
     if (cls(n) === "Lean_rightarrow") {
       if (isSampleSpaceDomain(n.args?.[0])) {
         found = true;
@@ -1180,6 +1184,12 @@ function pickSection(sigNode, sections, extra = {}) {
   if (concl && scores.has("Matrix") && hasNode(concl, (n) => cls(n) === "LeanTranspose")) {
     add("Matrix", 6);
     if ((scores.get("Real") ?? 0) > 1) scores.set("Real", 1);
+  }
+  // `x ∼[π] μ` is a distribution statement: the Random subject outranks
+  // matrix carriers (`EuclideanSpace`) and opened `Matrix` namespaces.
+  if (scores.has("Random") && hasNode(sigNode, (n) => cls(n) === "LeanDistributed")) {
+    const topOther = Math.max(0, ...[...scores].filter(([s]) => s !== "Random").map(([, v]) => v));
+    scores.set("Random", Math.max(scores.get("Random") ?? 0, topOther + 2));
   }
   const existing = new Set(sections);
   const sigScore = (s) => (scores.get(s) ?? 0) - (importAdded.get(s) ?? 0);

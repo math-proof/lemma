@@ -26,7 +26,7 @@ universe u₀
 
 namespace HomotopyInvariance
 
-open CategoryTheory HomologicalComplex
+open CategoryTheory Limits AlgebraicTopology HomologicalComplex
 
 universe v u
 
@@ -35,25 +35,6 @@ variable {ι : Type*} {V : Type u} [Category.{v} V] [Preadditive V]
 variable {c : ComplexShape ι} {C D : HomologicalComplex V c}
 
 variable {f₀ f₁ : C ⟶ D}
-
-/-- A chain homotopy equivalence between chain complexes `C` and `D` induces an
-isomorphism on `i`-th homology (a consequence of Lemma 5.10). -/
-noncomputable def homotopyEquivHomologyIso
-    (e : HomotopyEquiv C D) (i : ι)
-    [C.HasHomology i] [D.HasHomology i] :
-    C.homology i ≅ D.homology i where
-  hom := homologyMap e.hom i
-  inv := homologyMap e.inv i
-  hom_inv_id := by
-    rw [← homologyMap_comp,
-      chainHomotopy_homologyMap_eq e.homotopyHomInvId,
-      homologyMap_id]
-  inv_hom_id := by
-    rw [← homologyMap_comp,
-      chainHomotopy_homologyMap_eq e.homotopyInvHomId,
-      homologyMap_id]
-
-universe w₁ v₁ u₁
 
 /-- **Corollary 5.5**. A homotopy equivalence of topological spaces `X ≃ Y` induces an
 isomorphism on `n`-th singular homology (with coefficients in `R`). -/

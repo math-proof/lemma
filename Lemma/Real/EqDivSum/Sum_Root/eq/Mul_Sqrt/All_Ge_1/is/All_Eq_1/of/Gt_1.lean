@@ -48,7 +48,7 @@ private lemma main
       rw [Pow1.eq.One]
       let b := fun _ : ℕ => (1 : ℝ)
       let f := fun (x : ℝ) (i : ℕ) => x ^ (1 / (i + 2) : ℝ)
-      have := All_EqUFnS.of.All_Eq.bin (b := b) (f := f) h_All_Eq
+      have := All_Eq.All_Eq.bin (b := b) (f := f) h_All_Eq
       simp only [b, f] at this
       simp only [Pow1.eq.One] at this
       apply Sum.eq.Mul.of.All_Eq.range this
@@ -56,7 +56,7 @@ private lemma main
       have h_All : ∀ x : ℝ, x = 1 → x ≥ 1 := by
         intro i h_Eq
         apply Ge.of.Eq h_Eq
-      apply All.of.All.All_Imp h_All h_All_Eq
+      apply All.All.All_Imp h_All h_All_Eq
 
 
 -- created on 2025-04-26

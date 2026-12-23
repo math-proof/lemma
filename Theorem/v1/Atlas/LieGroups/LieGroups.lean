@@ -45,7 +45,7 @@ public import Lemma.Submodule.In_OfUEASubmoduleHcompat.is.In
 public import Theorem.Int.Any_EqUeaAction
 public import Theorem.Set.Any_And_All_IsSupportedIn.of.IsWeakStarCauchy
 public import Theorem.Int.Zero.in.NilpotentCone
-public import Theorem.Int.Eq.of.All_Eq
+public import Lemma.Int.Eq.of.All_Eq
 public import Theorem.Complex.ConvolutionOp.eq.Integral_MulConvolutionKernel
 public import Theorem.Int.GetLift_ToEndSubMulS.eq.Zero.of.All_EqGetLiftSMul
 public import Theorem.Int.IsDirectSummand

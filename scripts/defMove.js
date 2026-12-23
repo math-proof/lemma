@@ -919,6 +919,30 @@ export function callersNeedingDirectImport(sourceModule, declName, targetModule,
   return callers;
 }
 
+/**
+ * Compose caller edits when import-only source expansion and direct target
+ * imports overlap. The expanded caller is the base; a direct caller still
+ * needs its target import added afterwards with the caller's required
+ * visibility. Keeping one edit per file prevents the original-source expansion
+ * from overwriting that target import.
+ */
+export function mergeCallerEdits(callers, directCallers, targetModule) {
+  const directByAbs = new Map(directCallers.map(caller => [path.resolve(caller.abs), caller]));
+  const expandedAbs = new Set(callers.map(caller => path.resolve(caller.abs)));
+  const merged = callers.map(caller => {
+    if (!directByAbs.has(path.resolve(caller.abs))) return caller;
+    const callerIsModule = /^\s*module\s*$/m.test(caller.original);
+    return {
+      ...caller,
+      updated: ensureImport(caller.updated, targetModule, callerIsModule),
+    };
+  });
+  for (const caller of directCallers) {
+    if (!expandedAbs.has(path.resolve(caller.abs))) merged.push(caller);
+  }
+  return merged;
+}
+
 /** Insert `(public) import <module>` into the leading import block if absent. */
 export function ensureImport(source, moduleName, publicly = false) {
   const lines = source.split("\n");
@@ -1237,12 +1261,12 @@ export function moveDef(filePath, defName, options = {}) {
   const directCallers = !isPrivate && sourceIsModule && !publicBridge
     ? callersNeedingDirectImport(srcModule, info.name, tgtModule, [abs, targetAbs])
     : [];
+  const callerEdits = mergeCallerEdits(callers ?? [], directCallers, tgtModule);
   let buildResult = null;
   if (!options.dryRun) {
     const edits = [
       { abs: targetAbs, original: existingTarget, updated: tgt },
-      ...directCallers,
-      ...(callers ?? []),
+      ...callerEdits,
       { abs, original: source, updated: callers ? null : sourceWithImport },
     ];
     const applied = [];

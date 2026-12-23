@@ -6,7 +6,7 @@ Below are guidelines and prompts for using LLMs to write and refactor Lean 4 pro
 ## AGENTS.md Rules
 - Each agent is assigned a folder containing AGENTS.md, with agent name = folder name, e.g. Nat → `Lemma/Nat`.
 - A child AGENTS.md inherits the rules of the parent AGENTS.md.
-- If the task session of the required agent $AgentName is not present in the Agents-window session list, notify @[root](./AGENTS.md) to create a new task session titled $AgentName under the current working directory, with initial prompt: You're $AgentName, read AGENTS.md.
+- If the task session of the required agent $AgentName is not present in the Agents-window session list, notify @[root](./AGENTS.md) to create a top-level new task session titled $AgentName under the current workspace (possibly via UI automation), with initial prompt: You're $AgentName, read AGENTS.md.
 
 ## Assignment Rule
 If $Assigner wants to edit files beyond his scoped folder, how does he determine $Assignee for a task?

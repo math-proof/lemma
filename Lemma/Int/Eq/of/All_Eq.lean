@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.LieGroups.code.PBWLieSubmodBridge
 
@@ -19,9 +18,13 @@ public abbrev UniversalEnvelopingAlgebra.algHom_ext'
 -- imply
   g₁ = g₂ := by
 -- proof
+  let _ : LieRing A := LieRing.ofAssociativeRing
+  let _ : LieAlgebra R A := LieAlgebra.ofAssociativeAlgebra
   have h1 := (UniversalEnvelopingAlgebra.lift R).apply_symm_apply g₁
   have h2 := (UniversalEnvelopingAlgebra.lift R).apply_symm_apply g₂
-  rw [← h1, ← h2]; congr 1; ext x
+  rw [← h1, ← h2]; congr 1
+  apply LieHom.ext
+  intro x
   have := h x; rw [← h1, ← h2] at this; simpa using this
 
 /--
@@ -46,7 +49,10 @@ public abbrev LieSubmodule.preservingSubalgebra_eq_top
 -- proof
   rw [eq_top_iff]; intro u _
   let S := N.preservingSubalgebra
-  let ιS : L →ₗ⁅R⁆ S :=
+  let : LieRing S := LieRing.ofAssociativeRing
+  let : LieAlgebra R S := LieAlgebra.ofAssociativeAlgebra
+  let ιS :=
+    show LieHom R L S from
     { toFun := fun x => ⟨UniversalEnvelopingAlgebra.ι R x, fun m hm => by
       rw [← hcompat]; exact N.lie_mem hm⟩
       map_add' := fun x y => by ext; simp [map_add]
@@ -283,4 +289,4 @@ private lemma toUEASubmodule_ofUEASubmodule'
 
 
 -- created on 2026-10-23
--- updated on 2026-12-16
+-- updated on 2026-12-23
