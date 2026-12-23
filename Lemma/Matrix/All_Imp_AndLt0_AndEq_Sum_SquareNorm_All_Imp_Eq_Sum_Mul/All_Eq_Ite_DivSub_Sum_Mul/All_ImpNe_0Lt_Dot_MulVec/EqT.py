@@ -29,7 +29,7 @@ def apply(eq, infer, eq_piece, t):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Set, Bool, Tensor, Nat
+    from Lemma import Finset, Set, Bool, Tensor, Nat, Matrix
 
     n = Symbol(domain=Range(10, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Bool.Function_Eq.Eq_Ite.apply(Eq[2])
 
-    Eq.gt_zero, Eq.Atj_def_and_Ltj_is_real = Finset.And.of.Eq_Transpose.Imp_Gt_0.Imp_Eq.All_And.Cholesky.apply(Eq[0], Eq[1], Eq[-1], Eq.hypothesis)
+    Eq.gt_zero, Eq.Atj_def_and_Ltj_is_real = Matrix.LtSum_SquareNorm.et.All_Imp_Eq_Sum_Mul.All_Imp_AndEq_Sum_SquareNorm_AndGt_0All_Imp_Eq_Sum_Mul.All_Imp_Eq_DivSub_Sum_Mul.All_ImpNe_0Lt_Dot_MulVec.EqT.apply(Eq[0], Eq[1], Eq[-1], Eq.hypothesis)
 
     Eq << Bool.All.All_And.apply(Eq.Atj_def_and_Ltj_is_real, 1)
 
