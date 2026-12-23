@@ -41,3 +41,5 @@ if __name__ == '__main__':
 # created on 2022-01-08
 from . import given_lt_succ
 from . import domain_defined
+del Le
+from . import Le

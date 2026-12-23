@@ -36,7 +36,7 @@ def prove(Eq):
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Any.Le.Any)
-    Eq << Eq[-1].this.rhs.apply(Bool.Any.given.Any.limits.domain_defined)
+    Eq << Eq[-1].this.rhs.apply(Nat.All.All.Le)
 
 
 if __name__ == '__main__':
