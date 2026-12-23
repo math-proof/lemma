@@ -17,7 +17,7 @@ def apply(eq, infer, eq_piece, All_And):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Tensor, Nat, Set
+    from Lemma import Finset, Bool, Tensor, Nat, Set, Complex
 
     n = Symbol(domain=Range(10, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.All.All.apply(Eq[-1], Eq[-3])
 
-    Eq << Finset.All.And.of.All_And.Cholesky.real.apply(Eq[-1])
+    Eq << Complex.All_AndIn_UnivEq_Sum_Mul_Conj.All_And_AndIn_PropertyComplexOfReal_Ioi0All_In_Univ.real.apply(Eq[-1])
 
     Eq << Eq[1].subs(x, BlockMatrix(x[:t], 1, Zeros(n - t - 1)))
 
