@@ -55,7 +55,7 @@ def transit(eqs, reverse=False):
     return Equal(b, a)
 
 
-@apply
+@apply(given=True)
 def apply(et, reverse=False):
     return transit(et.of(And), reverse=reverse)
 
