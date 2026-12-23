@@ -72,7 +72,7 @@ def prove(Eq):
 
     Eq << Bool.Any.Any_Eq.All.apply(Eq.positive_sqrt_quote, Eq[-1], reverse=True)
 
-    Eq.any_gt = Bool.Any.of.Any.limits.relax.subst.apply(Eq[-1], x_quote, x)
+    Eq.any_gt = Set.Any.Any.exists_mem_icc_of_exists_mem_ico_subst.apply(Eq[-1], x_quote, x)
 
     Eq << Real.EqGrad.of.Eq.apply(Eq.g_definition, (x,), simplify=None)
 

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, old, new):
     expr, [S[old]] = given.of(Any)
     assert old.domain in new.domain
