@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=-1):
     (fn, *limits_e), *limits_f = given.of(All[Any])
     eqs, *limits = fn.of(All[And])
