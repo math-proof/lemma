@@ -20,7 +20,7 @@ def apply(self, i=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool, Nat, Tensor
 
     k = Symbol(integer=True)
     n = Symbol(integer=True, positive=True)
@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Any.Ne.of.Ne)
+    Eq << Eq[-2].this.lhs.apply(Tensor.Any_NeGetS.Ne)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Ne.given.Any.Ne)
 

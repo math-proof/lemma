@@ -4,7 +4,6 @@ from . import All
 from . import And
 from . import given
 from . import limits
-from . import Ne
 from . import doit
 from . import Any_And
 from . import et

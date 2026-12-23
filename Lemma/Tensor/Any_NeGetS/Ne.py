@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, i=None):
     from Lemma.Nat.Ne.Is.Any.Ne import rewrite
     return rewrite(self, i)
