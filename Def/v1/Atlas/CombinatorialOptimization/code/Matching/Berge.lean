@@ -35,6 +35,10 @@ def IsAugmentingPath {u v : V} (p : G.Walk u v) (M : G.Subgraph) : Prop :=
   v ∉ M.verts ∧
   p.IsAlternatingFrom M
 
+end Walk
+
+namespace Subgraph
+
 def IsMaxMatching (M : G.Subgraph) : Prop :=
   M.IsMatching ∧ ∀ M' : G.Subgraph, M'.IsMatching → M'.edgeSet.ncard ≤ M.edgeSet.ncard
 
@@ -54,10 +58,10 @@ noncomputable def symmDiffMatching {V : Type*} [DecidableEq V]
     intro a b h; rcases h with ⟨h, _⟩ | ⟨_, hmem, _⟩
     · exact Or.inl (M.edge_vert h)
     · exact Or.inr (Walk.fst_mem_support_of_mem_edges p (List.mem_toFinset.mp hmem))
-  symm := by
-    intro a b h; rcases h with ⟨h, hn⟩ | ⟨h, hmem, hn⟩
-    · left; exact ⟨M.symm h, by rwa [Sym2.eq_swap]⟩
-    · right; exact ⟨G.symm h, by rwa [Sym2.eq_swap], fun h' => hn (M.symm h')⟩
+  symm := ⟨fun a b h => by
+    rcases h with ⟨h, hn⟩ | ⟨h, hmem, hn⟩
+    · left; exact ⟨M.adj_symm h, by rwa [Sym2.eq_swap]⟩
+    · right; exact ⟨G.adj_symm h, by rwa [Sym2.eq_swap], fun h' => hn (M.adj_symm h')⟩⟩
 
 noncomputable def matchingSwapEdge {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     (Mstar' : G.Subgraph) (u v w : V)
@@ -80,13 +84,13 @@ noncomputable def matchingSwapEdge {V : Type*} [DecidableEq V] {G : SimpleGraph 
         have huniq := (hMstar' (Mstar'.edge_vert hAdj)).choose_spec.2
         exact hne1 ⟨rfl, (huniq b hadj).trans (huniq v hAdj).symm⟩
     · left; constructor
-      · exact Mstar'.edge_vert (Mstar'.symm hAdj)
+      · exact Mstar'.edge_vert (Mstar'.adj_symm hAdj)
       · intro h; rw [Set.mem_singleton_iff] at h; exact (Mstar'.adj_sub hAdj).ne h.symm
     · right; exact rfl
-  symm := by
-    intro a b h; rcases h with ⟨hadj, hne1, hne2⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · left; exact ⟨Mstar'.symm hadj, fun ⟨h1, h2⟩ => hne2 ⟨h2, h1⟩, fun ⟨h1, h2⟩ => hne1 ⟨h2, h1⟩⟩
+  symm := ⟨fun a b h => by
+    rcases h with ⟨hadj, hne1, hne2⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · left; exact ⟨Mstar'.adj_symm hadj, fun ⟨h1, h2⟩ => hne2 ⟨h2, h1⟩, fun ⟨h1, h2⟩ => hne1 ⟨h2, h1⟩⟩
     · right; right; exact ⟨rfl, rfl⟩
-    · right; left; exact ⟨rfl, rfl⟩
+    · right; left; exact ⟨rfl, rfl⟩⟩
 
 end SimpleGraph

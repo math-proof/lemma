@@ -1,10 +1,11 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 
 @[expose] public section
 
+@[mkCtorName]
 public inductive Binder where
   /-- explicit binder annotation for proposition, e.g. `(h : Prop)` -/
   | given
@@ -19,5 +20,3 @@ public inductive Binder where
   /-- membership binder annotation, e.g. `x ∈ α` -/
   | contains
   deriving Inhabited, BEq, Repr
-
-#eval mkCtorName ``Binder

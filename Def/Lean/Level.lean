@@ -1,6 +1,6 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 public import Lean
 
@@ -8,7 +8,7 @@ public import Lean
 
 
 
-#eval mkCtorName ``Lean.Level
+attribute [mkCtorName] Lean.Level
 
 def Lean.Level.toString : Level → String
   | zero =>

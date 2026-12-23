@@ -1,12 +1,12 @@
 import Lemma.Matrix.All_Eq_0_And_All_Gt_0_And_Eq_Mul.of.IsCholeskyRec.PosDef
+import Syntax.LinearAlgebra.Matrix.Pow
 open Matrix
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A : Matrix (Fin n) (Fin n) ℝ}
-  {L : Matrix (Fin n) (Fin n) ℝ}
+  {A L : ℝ ^ [n, n]}
 -- given
   (h₀ : Aᵀ = A)
   (h₁ : ∀ x : Fin n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x))
@@ -30,3 +30,4 @@ private lemma main
 
 
 -- created on 2023-05-01
+-- updated on 2026-12-23

@@ -11,8 +11,8 @@ private lemma main
 -- imply
   x ∉ A ∧ x ∉ B := by
 -- proof
-  constructor <;> 
-    simp_all [Finset.mem_union]
+  simpa only [Finset.mem_union, not_or] using h
 
 
 -- created on 2025-12-30
+-- updated on 2026-12-23

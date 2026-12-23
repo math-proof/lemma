@@ -1,6 +1,6 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 public import Lean.Meta
 public import Lean
@@ -88,5 +88,5 @@ def Lean.Name.substModule (module : Name) (lit : Nat) : Name :=
   else
     (module.str "of").str s!"Eq_{lit}"
 
-#eval mkCtorName ``Lean.Name
+attribute [mkCtorName] Lean.Name
 

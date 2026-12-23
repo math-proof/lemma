@@ -1,6 +1,6 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
@@ -11,6 +11,7 @@ set_option linter.unusedVariables false
 
 @[expose] public section
 
+@[mkCtorName]
 public inductive Operator where
   | BinaryInfix (op : BinaryInfix)
   | UnaryPrefix (op : UnaryPrefix)
@@ -19,7 +20,5 @@ public inductive Operator where
   | Special (op : Special)
   | ExprWithAttr (op : Lean.ExprWithAttr)
 deriving BEq, Repr
-
-#eval mkCtorName ``Operator
 
 

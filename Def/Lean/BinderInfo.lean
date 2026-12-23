@@ -1,6 +1,6 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 public import Lean
 
@@ -18,4 +18,4 @@ def Lean.BinderInfo.pairedGroup : BinderInfo → String × String
     ⟨"[", "]"⟩
 
 
-#eval mkCtorName ``Lean.BinderInfo
+attribute [mkCtorName] Lean.BinderInfo

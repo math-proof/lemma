@@ -1,5 +1,5 @@
 import Lemma.Bool.NotOr.is.AndNotS
-import Lemma.Finset.AndNotSIn.of.NotIn_Union
+import Lemma.Finset.NotIn.et.NotIn.NotIn_Union
 import Lemma.Set.AndNotSIn.of.NotIn_Union
 open Set Bool Finset
 
@@ -18,7 +18,7 @@ private lemma main
     rwa [Finset.mem_union] at h
   ·
     by_contra h
-    have := AndNotSIn.of.NotIn_Union h
+    have := NotIn.et.NotIn.NotIn_Union h
     rw [AndNotS.is.NotOr] at this
     contradiction
 

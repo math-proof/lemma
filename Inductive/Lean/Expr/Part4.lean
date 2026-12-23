@@ -1,6 +1,6 @@
 module
 
-public meta import Def.Lean.Meta.CtorName
+public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
@@ -11,6 +11,7 @@ set_option linter.unusedVariables false
 
 @[expose] public section
 
+@[mkCtorName]
 public inductive Expr where
 
   | nil
@@ -25,6 +26,4 @@ public inductive Expr where
 
   | Binder (binder : Binder) (binderName : Name) (binderType : Expr) (value : Expr)
 deriving Inhabited, BEq
-
-#eval mkCtorName ``Expr
 

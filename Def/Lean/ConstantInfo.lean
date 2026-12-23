@@ -1,7 +1,6 @@
 module
 
 public import Initialize.Lean.Meta.CtorName
-public meta import Def.Lean.Meta.CtorName
 public import Lean.Meta
 public import Lean
 public import Def.Char.ListChar.ListChar
@@ -14,7 +13,7 @@ public import Def.String.Bool
 @[expose] public section
 
 
-#eval mkCtorName ``Lean.ConstantInfo
+attribute [mkCtorName] Lean.ConstantInfo
 
 
 def Lean.ConstantVal.toString : Lean.ConstantVal → String
