@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(eq, infer, eq_piece):
-    from Lemma.Finset.All.And.of.Eq_Adjoint.Imp_Gt_0.Eq_Ite.Cholesky import extract
+    from Lemma.Complex.All_Imp_AndGt_0AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul_ConjGet.All_Eq_Ite_DivSub_Sum_Mul_Conj_Get.All_ImpNe_0Lt_DotConj_MulVec.EqAdjoint import extract
     A, L, x, i, j = extract(eq, infer, eq_piece)
     return Element(L[1, 0], S.Complexes), Equal(A[1, 0], L[0, 0] * L[1, 0]), \
         Element(L[1, 1], Interval.open(0, oo)), Equal(A[1, 1], Norm(L[1, :2]) ** 2)

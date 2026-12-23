@@ -17,7 +17,7 @@ def extract(eq, infer, eq_piece):
     S[A[i, i]], S[L[i, :i]] = sub1.of(Expr - Norm ** 2)
     return A, L, x, i, j
 
-@apply
+@apply(given=True)
 def apply(eq, infer, eq_piece, t):
     A, L, x, i, j = extract(eq, infer, eq_piece)
     return All[i:t](And(

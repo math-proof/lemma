@@ -3,13 +3,13 @@ from util import *
 
 @apply
 def apply(eq, infer, eq_piece):
-    from Lemma.Finset.All.And.of.Eq_Adjoint.Imp_Gt_0.Eq_Ite.Cholesky import extract
+    from Lemma.Complex.All_Imp_AndGt_0AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul_ConjGet.All_Eq_Ite_DivSub_Sum_Mul_Conj_Get.All_ImpNe_0Lt_DotConj_MulVec.EqAdjoint import extract
     A, L, *_ = extract(eq, infer, eq_piece)
     return Element(L, CartesianSpace(S.Complexes, *A.shape)), Equal(A, L @ ~L.T)
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Set, Bool, Tensor, Nat, Complex
+    from Lemma import Set, Bool, Tensor, Nat, Complex
 
     n = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, n), complex=True)
@@ -21,7 +21,7 @@ def prove(Eq):
                Equal(L[i, j], Piecewise(((A[i, j] - L[i, :j] @ ~L[j, :j]) / L[j, j], j < i), (sqrt(A[i, i] - Norm(L[i, :i]) ** 2), Equal(j, i)), (0, True))))
 
     t = Symbol(positive=True, integer=True)
-    Eq << Finset.All.And.of.Eq_Adjoint.Imp_Gt_0.Eq_Ite.Cholesky.apply(*Eq[:3], t)
+    Eq << Complex.All_Imp_AndGt_0AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul_ConjGet.All_Eq_Ite_DivSub_Sum_Mul_Conj_Get.All_ImpNe_0Lt_DotConj_MulVec.EqAdjoint.apply(*Eq[:3], t)
 
     Eq << Eq[-1].subs(t, n)
 
