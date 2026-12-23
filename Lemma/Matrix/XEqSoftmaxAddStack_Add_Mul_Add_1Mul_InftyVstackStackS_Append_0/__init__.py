@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_C, eq_V, eq_V_quote, eq):
     ((w, (k, (r_relative, S[-k], S[k]))), j_limit, i_limit), V = eq_V.of(Equal[Stack[Indexed[Symbol, Add[clip]]]])
 
@@ -14,7 +14,7 @@ def apply(eq_C, eq_V, eq_V_quote, eq):
     S[k], (((S[r], S[Min(j + relu(i - l + 1), n - 1)]), (S[r], S[i])), S[-k], S[k]) = clip_index.of(Add[clip[Indexed - Indexed]])
     (C, S[C]), C_quote = eq_C.of(Equal[Mul[Transpose[Ones * ReducedSum[Expr ** 2] ** (1 / 2)] ** -1]])
 
-    ((((S[V_quote[i, :i + 1] * (1 + C_quote[i] @ C_quote[:i + 1].T)], ((A, i), (S[0], S[i + 1]))), (S[i], S[0], S[l - 1])), (S[V_quote[l - 1:] * Stack[i:n - l + 1](1 + C_quote[i + l - 1] @ C_quote[i:i + l].T)], (A[i + l - 1, i:i + l], (S[i], S[0], S[n - l + 1])))), ((S[V_quote[i, :Min(i + 1, l)] * (1 + C_quote[i] @ C_quote[relu(i - l + 1):i + 1].T)], A[i, relu(i + 1 - l):i + 1]), (S[i], S[0], S[n]))), z = \
+    ((((S[V_quote[i, :i + 1] * (1 + C_quote[i] @ C_quote[:i + 1].T)], ((A, i), (S[0], S[i + 1]))), (S[i], S[0], S[l])), (S[V_quote[l:] * Stack[i:n - l](1 + C_quote[i + l] @ C_quote[i + 1:i + l + 1].T)], (A[i + l, i + 1:i + l + 1], (S[i], S[0], S[n - l])))), ((S[V_quote[i, :Min(i + 1, l)] * (1 + C_quote[i] @ C_quote[relu(i - l + 1):i + 1].T)], A[i, relu(i + 1 - l):i + 1]), (S[i], S[0], S[n]))), z = \
     eq.of(
         Equal[
             BlockMatrix[
@@ -33,8 +33,8 @@ def apply(eq_C, eq_V, eq_V_quote, eq):
 
     return Equal(softmax(A + V * (1 + C_quote @ C_quote.T) + (BandPart[l - 1, 0](Ones(n, n)) - 1) * oo),
                  BlockMatrix(
-                     Stack[i:l - 1](BlockMatrix(Exp(z[i, l - i - 1:]), Zeros(n - 1 - i))),
-                     Stack[i:n - l + 1](BlockMatrix(Zeros(i), Exp(z[i + l - 1]), Zeros(n - i - l)))))
+                     Stack[i:l](BlockMatrix(Exp(z[i, l - i - 1:]), Zeros(n - 1 - i))),
+                     Stack[i:n - l](BlockMatrix(Zeros(i + 1), Exp(z[i + l]), Zeros(n - 1 - i - l)))))
 
 
 @prove
@@ -55,14 +55,14 @@ def prove(Eq):
         Equal(V, Stack[j:n, i:n]((w[k + clip(r[j] - r[i], -k, k)]))),
         Equal(V_quote, Stack[j:l, i:n](w[k + clip(r[Min(n - 1, relu(i - l + 1) + j)] - r[i], -k, k)])),
         Equal(z, BlockMatrix(
-            Stack[i:l - 1](BlockMatrix(-oo * Ones(l - i - 1), A[i, :i + 1] + V_quote[i, :i + 1] * (1 + C_quote[i] @ C_quote[:i + 1].T))),
-            V_quote[l - 1:] * Stack[i:n - l + 1](1 + C_quote[i + l - 1] @ C_quote[i:i + l].T) + Stack[i:n - l + 1](A[i + l - 1, i:i + l])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1] + V_quote[i, :Min(i + 1, l)] * (1 + C_quote[i] @ C_quote[relu(i - l + 1):i + 1].T)))))))
+            Stack[i:l](BlockMatrix(-oo * Ones(l - i - 1), A[i, :i + 1] + V_quote[i, :i + 1] * (1 + C_quote[i] @ C_quote[:i + 1].T))),
+            V_quote[l:] * Stack[i:n - l](1 + C_quote[i + l] @ C_quote[i + 1:i + l + 1].T) + Stack[i:n - l](A[i + l, i + 1:i + l + 1])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1] + V_quote[i, :Min(i + 1, l)] * (1 + C_quote[i] @ C_quote[relu(i - l + 1):i + 1].T)))))))
 
-    Eq << Matrix.All_EqGetS.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.Le.tf.apply(Eq[1], Eq[2])
+    Eq << Matrix.All_EqGetS.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.Le.apply(Eq[1], Eq[2])
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed, Eq[3].find(Stack).expr)
 
-    Eq << Matrix.All_EqGetS.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.tf.apply(Eq[1], Eq[2])
+    Eq << Matrix.All_EqGetS.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.apply(Eq[1], Eq[2])
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed)
 
@@ -75,7 +75,7 @@ def prove(Eq):
 
     Eq << Eq.C_def[i, :i + 1]
 
-    Eq << Eq.C_def[i + l - 1, i:i + l]
+    Eq << Eq.C_def[i + l, i + 1:i + l + 1]
 
     Eq << Eq.C_def[i, relu(i + 1 - l):i + 1]
 
@@ -85,20 +85,20 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Stack + Stack).apply(Tensor.Add_Stack.eq.Stack_Add)
 
-    Eq << Eq[-1].this.find(-~Min).apply(Tensor.Min.eq.Add.Relu, index=1)
+    Eq << Eq[-1].this.find(-~Min).apply(Tensor.Min.eq.Add.Relu)
 
     A_quote = Symbol(A + V * C)
     Eq.A_quote_def = A_quote.this.definition
 
     Eq << Eq.A_quote_def[i][:i + 1]
 
-    Eq << Eq.A_quote_def[i + l - 1][i:i + l]
+    Eq << Eq.A_quote_def[i + l][i + 1:i + l + 1]
 
     Eq << Eq.A_quote_def[i][relu(i + 1 - l):i + 1]
 
     Eq << Eq[-4].subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed)
 
-    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle_tf.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_quote_def)
 
@@ -110,4 +110,6 @@ def prove(Eq):
 if __name__ == '__main__':
     run()
 # created on 2022-04-02
-# updated on 2023-05-19
+# updated on 2023-05-15
+
+from . import tf
