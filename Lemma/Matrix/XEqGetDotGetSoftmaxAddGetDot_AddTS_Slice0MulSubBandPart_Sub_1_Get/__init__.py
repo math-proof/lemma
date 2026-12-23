@@ -145,3 +145,4 @@ if __name__ == '__main__':
 
 # created on 2021-12-14
 # updated on 2023-05-19
+from . import clipped
