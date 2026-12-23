@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(f0, suffice, n=None, x=None, start=0, return_hypothesis=True):
     start = sympify(start)
     f0.of(Equal)
