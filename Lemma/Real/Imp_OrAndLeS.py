@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, pivot):
     x, a = given.of(LessEqual)
     assert pivot.is_real
