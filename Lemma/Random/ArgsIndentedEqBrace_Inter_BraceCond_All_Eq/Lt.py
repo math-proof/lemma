@@ -19,14 +19,14 @@ def apply(gt, prob):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     m, n = Symbol(integer=True, positive=True)
     x = Symbol(random=True, real=True, shape=(oo,))
     prob = Pr(x[:m])
     Eq << apply(m > n, prob)
 
-    Eq << Bool.Iff.of.Gt.split.Eq.apply(Eq[0], *prob.arg.args)
+    Eq << Set.All_Eq.Is.AndAllS_Eq.Gt.Gt_0.apply(Eq[0], *prob.arg.args)
 
     Eq << Eq[1].subs(Eq[-1])
     Eq << Eq[-1].reversed

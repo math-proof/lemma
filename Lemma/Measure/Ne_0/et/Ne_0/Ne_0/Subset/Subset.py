@@ -18,14 +18,14 @@ def apply(ne_zero, gt):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool
+    from Lemma import Random, Bool, Set
 
     m, n = Symbol(integer=True, positive=True)
     x = Symbol(random=True, real=True, shape=(oo,))
     Eq << apply(Unequal(Pr(x[:m]), 0),
                 m > n)
 
-    Eq << Bool.Iff.of.Gt.split.Eq.apply(Eq[1], *Eq[0].lhs.arg.args)
+    Eq << Set.All_Eq.Is.AndAllS_Eq.Gt.Gt_0.apply(Eq[1], *Eq[0].lhs.arg.args)
 
     Eq << Bool.All.All.All_Iff.apply(Eq[-1], Eq[0])
 

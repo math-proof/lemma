@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(gt, x, y):
     m, n = gt.of(Greater)
     assert m > 0 and n > 0
