@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, old, new):
     expr, (n, a, b) = given.of(Any[Tuple])
     assert n.is_integer

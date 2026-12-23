@@ -9,7 +9,7 @@ def apply(self, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     i, a, b, c = Symbol(integer=True)
     f = Function(real=True)
@@ -17,8 +17,8 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Any.of.Any.limits.subst.Neg, i, c - i)
-    Eq << Eq[-1].this.lhs.apply(Bool.Any.of.Any.limits.subst.Neg, i, c - i)
+    Eq << Eq[-2].this.lhs.apply(Set.Any.Any.exists_mem_ico_of_exists_mem_ico_c_sub, i, c - i)
+    Eq << Eq[-1].this.lhs.apply(Set.Any.Any.exists_mem_ico_of_exists_mem_ico_c_sub, i, c - i)
 
 
 if __name__ == '__main__':
