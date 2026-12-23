@@ -16,7 +16,7 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set
+    from Lemma import Set
     A, B = Symbol(etype=dtype.real)
     x, y = Symbol(real=True)
     f = Function(real=True)
@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.expr.apply(Set.All.All, (y, B))
 
-    Eq << Bool.All.of.All.limits.swap.apply(Eq[-1])
+    Eq << Set.All.All.swap_forall_binders.apply(Eq[-1])
 
 
 if __name__ == '__main__':

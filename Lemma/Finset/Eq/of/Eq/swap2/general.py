@@ -19,7 +19,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Tensor, Bool
+    from Lemma import Finset, Tensor, Bool, Set
 
     n = Symbol(domain=Range(2, oo))
     S = Symbol(etype=dtype.integer[n])
@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq.given = Eq.given.subs(Eq[-1])
 
-    Eq << Bool.All.of.All.limits.swap.apply(Eq.given)
+    Eq << Set.All.All.swap_forall_binders.apply(Eq.given)
 
     Eq << All[x:S](Eq[-1].expr._subs(j, 0), plausible=True)
 
