@@ -9,14 +9,14 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool, Nat, Real
 
     x, y = Symbol(real=True, given=True)
     Eq << apply(x * y >= 0)
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Or.of.Ge_0.split.Mul)
+    Eq << Eq[-2].this.lhs.apply(Real.AndGeS_0.ou.AndLeS_0.GeMul)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Ge_0.given.Or.split.Mul)
 
