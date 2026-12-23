@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, ne):
     x_boolean, y_boolean = ne.of(Unequal[Pr[And], 0])
 

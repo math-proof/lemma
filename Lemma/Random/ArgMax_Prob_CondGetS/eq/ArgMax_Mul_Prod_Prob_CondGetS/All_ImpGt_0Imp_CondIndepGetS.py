@@ -32,7 +32,7 @@ def prove(Eq):
     i = Eq[-1].lhs.variable
     Eq << Random.NeProb.NeProb_Joint.Measurable.Measurable.Measurable.Measurable.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.joint_slice.apply(Eq[1], [i, None])
 
-    Eq << Random.ProbCond.eq.DivMulProb_Prod_ProbCond.of.NeProbJoint__0.All_Indep.apply(Eq[0], Eq[-1])
+    Eq << Random.Prob_Cond_Get_Slice.eq.DivMul_Prod_Prob_CondGet.All_ImpGt_0Imp_IndepGetS.apply(Eq[0], Eq[-1])
 
     Eq << Real.EqArgMax.of.Eq.apply(Eq[-1], (i,))
 
