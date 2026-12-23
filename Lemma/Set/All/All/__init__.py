@@ -43,3 +43,4 @@ from . import main
 from . import swap_forall_binders
 del given
 from . import given
+from . import all_y_in_b
