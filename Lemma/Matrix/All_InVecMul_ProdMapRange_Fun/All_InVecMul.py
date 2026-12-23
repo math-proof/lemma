@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, m=None, b=None):
     ((x, (w, i, j)), s), (S[x], S[s]) = given.of(All[Element[MatMul[Indexed]]])
 

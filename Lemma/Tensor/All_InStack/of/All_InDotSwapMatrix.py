@@ -58,7 +58,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
-    Eq << Finset.All_In.of.All_In.swapn.MatProd.apply(Eq.swap.T, n, b)
+    Eq << Matrix.All_InVecMul_ProdMapRange_Fun.All_InVecMul.apply(Eq.swap.T, n, b)
 
 
 
