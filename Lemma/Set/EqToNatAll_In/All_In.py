@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     assert given.is_ForAll
     return Equal(Bool(given), 1)

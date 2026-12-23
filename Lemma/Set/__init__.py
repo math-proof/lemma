@@ -242,3 +242,4 @@ from . import All_Any_All
 from . import All_Or
 from . import Any_And_Any
 from . import All_Eq
+from . import EqToNatAll_In
