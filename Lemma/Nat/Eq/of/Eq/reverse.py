@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(eq):
     a, b = eq.of(Equal)
     return Equal(b, a)
