@@ -2,7 +2,6 @@ from . import Integral
 from . import Cov
 from . import Distributed
 from . import Eq
-from . import EqConditioned
 from . import Expect
 from . import ExpectAdd
 from . import ExpectMul
