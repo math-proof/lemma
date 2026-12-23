@@ -58,7 +58,6 @@ from . import GradExpectDotPow_Id
 from . import Expect_Mul
 from . import Prob_Cond
 from . import Prod_Prob_Cond_Joint
-from . import Prob_GetSlice
 from . import GradV
 from . import Prob_JointGetS_SliceAdd_1
 from . import Add_Expect
@@ -122,3 +121,4 @@ from . import All_IffNe0ProbCond
 from . import Expect_Cond_Get_Slice
 from . import RealGetPiCondBarInter_Compl
 from . import MulProbS_CondGetS
+from . import Prob_Get_Slice
