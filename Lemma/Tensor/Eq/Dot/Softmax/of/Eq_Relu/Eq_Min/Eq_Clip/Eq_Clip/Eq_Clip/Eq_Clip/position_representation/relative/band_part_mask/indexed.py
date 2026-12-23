@@ -29,7 +29,7 @@ def apply(eq_relu, eq_min, eq_K_quote, eq_V_quote, eq_K, eq_V, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix, Tensor
 
     n, k, l, u = Symbol(integer=True, positive=True)
     r = Symbol(shape=(n,), integer=True)
@@ -62,7 +62,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Tensor.Stack.eq.Transpose, axis=(0, 1)), Eq[-1].this.rhs.apply(Tensor.Stack.eq.Transpose, axis=(0, 1))
 
-    Eq << Tensor.EqSoftmax.of.Eq_Relu.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
+    Eq << Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1_Get.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
 
     Eq << Eq.K_dquote[i, j - β[i]]
 

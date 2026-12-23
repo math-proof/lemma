@@ -30,7 +30,7 @@ def apply(eq_relu, eq_min, eq_K_quote, eq_V_quote, eq_K, eq_V, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Nat
+    from Lemma import Matrix, Tensor, Bool, Nat
 
     n, k, l, u = Symbol(integer=True, positive=True)
     d_z = Symbol(integer=True, positive=True)
@@ -58,7 +58,7 @@ def prove(Eq):
     V_dquote = Symbol('V^\"', Transpose[0, 1](Stack[j:Min(n, l + u - 1)](V_quote[:, Min(n - 1, j + β[i])])))
     Eq <<= K_dquote.this.definition, V_dquote.this.definition
 
-    Eq << Tensor.EqSoftmax.of.Eq_Relu.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
+    Eq << Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1_Get.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
 
     Eq <<= Eq[0][i], Eq[1][i]
 
