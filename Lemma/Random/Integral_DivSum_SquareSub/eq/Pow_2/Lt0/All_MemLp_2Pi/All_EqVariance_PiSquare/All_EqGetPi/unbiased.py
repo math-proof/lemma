@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_conditioned, eq_expect, eq_var, n=None):
     ((x, k), S[x[:k].as_boolean()]), S[x[k]] = eq_conditioned.of(Equal[Conditioned[Indexed]])
     (S[x[k]], (S[x[k]],)), μ = eq_expect.of(Equal[Expectation])

@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Random.Integral_DivSum_SquareSub.eq.Pow_2.Lt0.All_MemLp_2Pi.All_EqVariance_PiSquare.All_EqGetPi.apply(*Eq[:3], n)
 
-    Eq << Random.EqExpect.of.Eq_Conditioned.Eq_Expect.Eq_Var.unbiased.apply(*Eq[:3], n)
+    Eq << Random.Integral_DivSum_SquareSub.eq.Pow_2.Lt0.All_MemLp_2Pi.All_EqVariance_PiSquare.All_EqGetPi.unbiased.apply(*Eq[:3], n)
 
     Eq << Bool.Eq.Eq.Eq.apply(*Eq[-2:]).reversed
 
