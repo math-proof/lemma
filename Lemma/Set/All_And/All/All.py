@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     et, *limits = given.of(All[And])
     return tuple(All(eq, *limits) for eq in et)
