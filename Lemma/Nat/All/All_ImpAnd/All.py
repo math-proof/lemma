@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(f0, suffice, n=None, x=None, start=0, hypothesis=True):
     start = sympify(start)
     fn_and_fnt, fn1 = suffice.of(Imply)
