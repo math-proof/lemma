@@ -25,7 +25,7 @@ def prove(Eq):
 
 
 
-    Eq << Random.Eq.of.Ne_0.Eq.symm.apply(Eq[0], Eq[-2])
+    Eq << Random.EqGetPiCondPreimageS.Ne_0.MeasurableSet.MeasurableSet.Measurable.Indep.symm.apply(Eq[0], Eq[-2])
 
 
 if __name__ == '__main__':
