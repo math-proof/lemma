@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(all, all_any):
     from sympy.concrete.limits import limits_include, limits_difference
     fx, *limits_a = all.of(All)
