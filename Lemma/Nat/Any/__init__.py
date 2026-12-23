@@ -37,3 +37,5 @@ from . import limits
 from . import given
 del Any
 from . import Any
+del Le
+from . import Le

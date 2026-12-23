@@ -1,4 +1,3 @@
-from . import of
 from . import Is
 from . import All
 from . import And
