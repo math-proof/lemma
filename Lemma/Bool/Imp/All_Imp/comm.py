@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, wrt=None):
     fn1, fn = given.of(Given)
     if wrt is None:
