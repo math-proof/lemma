@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given_equality, ne_zero):
     et = ne_zero.of(Unequal[Pr, 0])
 
