@@ -4,6 +4,7 @@ from util.utility import given
 
 @given
 def apply(given, index=0):
+    from util import All
     eqs, *limits = given.of(All[Or])
 
     return All(eqs[index], *limits)
@@ -12,6 +13,7 @@ def apply(given, index=0):
 @prove
 def prove(Eq):
     from Lemma import Bool
+    from util import All
 
     x, a, b, c = Symbol(real=True)
     f = Function(shape=(), real=True)
@@ -29,3 +31,5 @@ if __name__ == '__main__':
 
 # created on 2019-02-05
 # updated on 2023-05-20
+del All
+from . import All

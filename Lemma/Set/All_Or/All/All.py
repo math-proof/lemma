@@ -1,7 +1,10 @@
 from util import *
 
 
-@apply
+from util.utility import given
+
+
+@given
 def apply(given, index=-1):
     eqs, *limits = given.of(All[Or])
 

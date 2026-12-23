@@ -54,7 +54,6 @@ from . import Imp_Or_And
 from . import And_Imp
 from . import Add
 from . import All_Any
-from . import All_Or
 from . import Le
 from . import Delta
 from . import Eq_Bool
