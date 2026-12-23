@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Integral).apply(Real.Integral.eq.Mul)
 
-    Eq << Bool.Iff.of.Gt_0.apply(Eq[0], cond=Eq[-1].find(LessEqual))
+    Eq << Real.LtAddMul.Is.Lt_DivNeg.Gt_0.apply(Eq[0], cond=Eq[-1].find(LessEqual))
 
     Eq << Eq[-2].subs(Eq[-1])
 

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(gt_zero, *, cond=None):
     a = gt_zero.of(Expr > 0)
     assert cond.is_Inequality
