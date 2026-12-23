@@ -95,7 +95,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis_k, Eq.induct, plausible=True)
 
-    Eq << Bool.Cond.of.Cond.Imp.induct.second.apply(Eq.initial, Eq[-1], n=m + 1, k=k, hypothesis=True)
+    Eq << Nat.All.All_ImpAll.apply(Eq.initial, Eq[-1], n=m + 1, k=k, hypothesis=True)
 
     Eq << Eq.hypothesis.subs(m, n)
 
