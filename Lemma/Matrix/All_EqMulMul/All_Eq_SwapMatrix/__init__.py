@@ -11,7 +11,7 @@ def apply(eq_w):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset
+    from Lemma import Finset, Matrix
 
     n = Symbol(domain=Range(2, oo))
     w = Symbol(integer=True, shape=(n, n, n, n))
@@ -19,7 +19,7 @@ def prove(Eq):
     Eq << apply(Equal(w[i, j], SwapMatrix(n, i, j)))
 
     w = Eq[0].lhs
-    Eq << Finset.All.Eq.of.Eq.Stack.SwapMatrix.swap2.eq_general.apply(Eq[0])
+    Eq << Matrix.All_EqMulMul.All_Eq_SwapMatrix.swap_conj.apply(Eq[0])
 
     w_ti, *_ = Eq[-1].expr.lhs.args
     t, i = w_ti.indices
@@ -34,3 +34,4 @@ if __name__ == '__main__':
 # https://docs.sympy.org/latest/modules/combinatorics/permutations.html
 # created on 2020-08-23
 # updated on 2023-05-21
+from . import swap_conj

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_w):
     (w, i, j), (S[i], S[j]) = eq_w.of(Equal[Indexed, SwapMatrix])
     n = w.shape[-1]
