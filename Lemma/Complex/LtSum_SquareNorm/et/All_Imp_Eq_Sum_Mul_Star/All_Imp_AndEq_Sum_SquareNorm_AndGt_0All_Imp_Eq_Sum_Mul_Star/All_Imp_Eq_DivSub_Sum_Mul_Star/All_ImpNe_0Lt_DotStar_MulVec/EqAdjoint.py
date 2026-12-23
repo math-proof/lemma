@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, infer, eq_piece, All_And):
     A, S[A] = eq.of(Equal[Adjoint])
     x, S[(~x) @ A @ x] = infer.of(Imply[Unequal[0], Expr > 0])

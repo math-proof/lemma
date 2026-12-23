@@ -54,3 +54,4 @@ from . import Eq0Add_Mul_Pow_4
 from . import Mul_CubicRoot
 from . import All_AndIn_UnivEq_Sum_Mul_Conj
 from . import All_Imp_AndGt_0AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul_ConjGet
+from . import LtSum_SquareNorm
