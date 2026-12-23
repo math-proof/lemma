@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply(simplify=None)
+@apply(given=True, simplify=None)
 def apply(given):
     [*eqs] = given.of(And)
     for i, eq in enumerate(eqs):

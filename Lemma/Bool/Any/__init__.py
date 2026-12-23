@@ -1,6 +1,5 @@
 from . import Is
 from . import All
-from . import And
 from . import given
 from . import limits
 from . import doit
