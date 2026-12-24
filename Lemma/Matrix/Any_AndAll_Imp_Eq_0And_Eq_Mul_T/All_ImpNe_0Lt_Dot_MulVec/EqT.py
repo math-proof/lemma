@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, infer, L):
     A, S[A] = eq.of(Equal[Transpose])
     x, S[x @ A @ x] = infer.of(Imply[Unequal[0], Expr > 0])
@@ -10,7 +10,7 @@ def apply(eq, infer, L):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool
+    from Lemma import Finset, Bool, Matrix
 
     n = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, n), real=True)
