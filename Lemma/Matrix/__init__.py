@@ -64,3 +64,4 @@ from . import All_InMulVec
 from . import LtSum_SquareNorm
 from . import Eq_Mul_T
 from . import Any_AndEq_Mul_T_All_Eq_Ite_DivSub_Sum_Mul
+from . import Eq_InvSub_MulMul_Inv_T
