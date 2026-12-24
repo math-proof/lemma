@@ -21,7 +21,7 @@ def prove(Eq):
                Imply(Unequal(x, Zeros(n)), (~x) @ A @ x > 0),
                Equal(L[i, j], Piecewise(((A[i, j] - L[i, :j] @ ~L[j, :j]) / L[j, j], j < i), (sqrt(A[i, i] - Norm(L[i, :i]) ** 2), Equal(j, i)), (0, True))))
 
-    Eq.L00_is_positive, Eq.A00_def = Finset.And.of.Eq_Adjoint.All_Gt_0.Eq_Ite.l00.apply(*Eq[:3])
+    Eq.L00_is_positive, Eq.A00_def = Complex.Eq_Mul.et.Gt_0.et.Eq_AddPowSNorm_2.All_Eq_Ite_DivSub_Sum_Mul_Star.All_ImpNe_0Lt_DotStar_MulVec.EqAdjoint.l00.apply(*Eq[:3])
 
     Eq << Element(A[1, 0], S.Complexes, plausible=True)
 
