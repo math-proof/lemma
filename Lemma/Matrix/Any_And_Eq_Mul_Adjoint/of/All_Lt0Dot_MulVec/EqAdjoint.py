@@ -20,7 +20,7 @@ def prove(Eq):
                Imply(Unequal(x, Zeros(n)), ~x @ A @ x > 0), L)
 
     i, j = Symbol(integer=True)
-    Eq << Finset.Any.And.of.Eq_Adjoint.Imp_Gt_0.Cholesky.apply(*Eq[:2], L, i, j)
+    Eq << Complex.Any_AndEq_Mul_Adjoint_All_Eq_Ite_DivSub_Sum_Mul_Star.All_ImpNe_0Lt_DotStar_MulVec.EqAdjoint.apply(*Eq[:2], L, i, j)
 
     Eq << Bool.Any.Any_And.apply(Eq[-1])
 

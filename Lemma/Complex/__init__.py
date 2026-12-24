@@ -56,3 +56,4 @@ from . import All_AndIn_UnivEq_Sum_Mul_Conj
 from . import All_Imp_AndGt_0AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul_ConjGet
 from . import LtSum_SquareNorm
 from . import Eq_Mul
+from . import Any_AndEq_Mul_Adjoint_All_Eq_Ite_DivSub_Sum_Mul_Star
