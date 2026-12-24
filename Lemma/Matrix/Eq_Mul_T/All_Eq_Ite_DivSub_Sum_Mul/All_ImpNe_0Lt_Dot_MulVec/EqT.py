@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, infer, eq_piece):
     from Lemma.Matrix.All_Imp_AndLt0_AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul.All_Eq_Ite_DivSub_Sum_Mul.All_ImpNe_0Lt_Dot_MulVec.EqT import extract
     A, L, *_ = extract(eq, infer, eq_piece)

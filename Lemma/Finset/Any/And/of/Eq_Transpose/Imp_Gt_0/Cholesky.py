@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.Any.All.apply(Eq[0] & Eq[1], Eq[3], simplify=None)
 
-    Eq << Eq[-1].this.expr.apply(Finset.And.of.Eq_Transpose.Imp_Gt_0.Eq_Ite.Cholesky, simplify=False, ret=0)
+    Eq << Eq[-1].this.expr.apply(Matrix.Eq_Mul_T.All_Eq_Ite_DivSub_Sum_Mul.All_ImpNe_0Lt_Dot_MulVec.EqT, simplify=False, ret=0)
 
     Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[2], L, L_quote)
 
