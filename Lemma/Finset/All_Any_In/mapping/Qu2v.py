@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Bool.All.All_And.apply(Eq[-1], 1)
 
-    Eq.x_j_equality = Eq[-1].this.expr.apply(Finset.Any.Eq.of.Eq.index, v)
+    Eq.x_j_equality = Eq[-1].this.expr.apply(Finset.Any_Eq.In_Ico0.EqBiUnionRange_Fun_Brace_Ico0.index, v)
 
     Eq << Eq.x_j_equality.this.expr.limits_subs(Eq.x_j_equality.expr.variable, j)
 

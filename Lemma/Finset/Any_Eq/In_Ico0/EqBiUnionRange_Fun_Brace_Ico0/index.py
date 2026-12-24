@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, j=None):
     x_cup_finiteset, interval = given.of(Equal)
     n = interval.max() + 1
