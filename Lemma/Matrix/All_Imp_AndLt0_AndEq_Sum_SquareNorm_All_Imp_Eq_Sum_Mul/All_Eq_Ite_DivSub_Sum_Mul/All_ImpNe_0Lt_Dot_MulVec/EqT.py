@@ -29,7 +29,7 @@ def apply(eq, infer, eq_piece, t):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Set, Bool, Tensor, Nat, Matrix
+    from Lemma import Set, Bool, Tensor, Nat, Matrix
 
     n = Symbol(domain=Range(10, oo))
     A = Symbol(shape=(n, n), real=True)
