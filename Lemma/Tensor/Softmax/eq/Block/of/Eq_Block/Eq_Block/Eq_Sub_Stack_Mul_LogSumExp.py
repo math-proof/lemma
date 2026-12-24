@@ -50,7 +50,7 @@ def prove(Eq):
             V_quote[:n - u] + Stack[i:n - u](A[i, i:i + u]),
             Stack[i:u](BlockMatrix(A[i + n - u, n - u + i:] + V_quote[i + n - u, :u - i], -oo * Ones(i)))) - Stack[i:n](Ones(u) * Log(ReducedSum(Exp(A[i, i:Min(n, i + u)] + V_quote[i, :Min(n, i + u) - i]))))))
 
-    Eq << Tensor.All.Eq.of.Eq_Block.Eq_Block.relative_distance.upper_triangle.lower_part.apply(Eq[0], Eq[1])
+    Eq << Matrix.All_EqGetS_Sub_Min.Eq_Stack_Get_Add_ClipSubGetS.Eq_Stack_Get_Add_ClipSubGetS.apply(Eq[0], Eq[1])
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1].this.expr.reversed, Eq[2].find(Stack).expr)
 
