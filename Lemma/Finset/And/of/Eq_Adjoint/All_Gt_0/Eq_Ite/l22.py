@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq.L00_is_positive, Eq.A00_def = Complex.Eq_Mul.et.Gt_0.et.Eq_AddPowSNorm_2.All_Eq_Ite_DivSub_Sum_Mul_Star.All_ImpNe_0Lt_DotStar_MulVec.EqAdjoint.l00.apply(*Eq[:3])
 
-    Eq.L10_is_complex, Eq.A10_def, Eq.L11_is_positive, Eq.A11_def = Finset.And.of.Eq_Adjoint.All_Gt_0.Eq_Ite.l11.apply(*Eq[:3])
+    Eq.L10_is_complex, Eq.A10_def, Eq.L11_is_positive, Eq.A11_def = Complex.Eq_Mul.et.Gt_0.et.Eq_AddPowSNorm_2.All_Eq_Ite_DivSub_Sum_Mul_Star.All_ImpNe_0Lt_DotStar_MulVec.EqAdjoint.l11.apply(*Eq[:3])
 
     Eq << Element(A[2, 0], S.Complexes, plausible=True)
 
