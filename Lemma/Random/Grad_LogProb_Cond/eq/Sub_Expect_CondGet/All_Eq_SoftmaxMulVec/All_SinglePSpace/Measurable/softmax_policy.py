@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_given):
     ((((a, S[a.bvar]), (s, S[s.bvar])), [S[a], θ]), (S[a.bvar], S[0], m)), (phi_s, S[θ]) = eq_given.of(Equal[Stack[Pr[Conditioned[Equal[2]]]], Softmax[MatMul]])
     return Equal(
