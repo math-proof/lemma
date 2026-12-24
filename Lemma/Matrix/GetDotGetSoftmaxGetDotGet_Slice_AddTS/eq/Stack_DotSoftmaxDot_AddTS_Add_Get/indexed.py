@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_K_quote, eq_V_quote, Q, K, V):
     n, d_z = Q.shape
 
