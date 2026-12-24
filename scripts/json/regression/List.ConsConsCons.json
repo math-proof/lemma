@@ -1,0 +1,26 @@
+{
+  "lean": "m :: n :: r :: s",
+  "regex": [
+    "Cons_(Cons_(Cons__))"
+  ],
+  "suggestion": [
+    "Cons_Cons_Cons"
+  ],
+  "json": {
+    "Cons": [
+      "$1",
+      {
+        "Cons": [
+          "$2",
+          {
+            "Cons": [
+              "$3",
+              "$4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "f₁ :: f₂ :: f₃ :: f₄"
+}

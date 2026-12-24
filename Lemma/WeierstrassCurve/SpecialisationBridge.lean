@@ -1,6 +1,6 @@
-import Lemma.HahnSeries.SpecialisationVocab
+import Lemma.WeierstrassCurve.SpecialisationVocab
 import Def.ModularCurve_TatePoint
-import Lemma.HahnSeries.Monodromy
+import Lemma.AlgEquiv.Monodromy
 import Def.WeierstrassCurve_VariableChangePointEquiv
 import Theorem.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import Theorem.Thm_ModularCurve_B3_goodModel_zero_spec

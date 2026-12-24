@@ -1,4 +1,4 @@
-import Lemma.ClassGroup.ProductionPinsGeneral
+import Lemma.CuspForm.ProductionPinsGeneral
 import Theorem.Measure.WhittakerCoefficient
 import Theorem.Filter.AdelicTraceFin
 import Def.AutomorphicForm_BoundedGenuineCuspRealization

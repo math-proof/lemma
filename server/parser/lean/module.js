@@ -252,9 +252,10 @@ function extractAttribute(attr) {
     }
     if (!a || !(a instanceof L.LeanBracket)) return null;
     a = a.arg;
-    if (a instanceof L.LeanArgsCommaSeparated || a instanceof L.LeanArgsSpaceSeparated)
+    // Spaces belong to one attribute (e.g. local instance or simp priority).
+    if (a instanceof L.LeanArgsCommaSeparated)
         return a.args.map((x) => strStmt(x)).filter(Boolean);
-    if (a instanceof L.LeanToken) return [strStmt(a)];
+    if (a instanceof L.LeanToken || a instanceof L.LeanArgsSpaceSeparated) return [strStmt(a)];
     return null;
 }
 

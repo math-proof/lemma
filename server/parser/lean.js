@@ -191,7 +191,7 @@ export {
     Lean_lll,
     Lean_ggg,
     LeanModular,
-    LeanConstruct,
+    LeanCons,
     LeanAppend,
     Lean_sqcup,
     Lean_sqcap,

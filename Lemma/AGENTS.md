@@ -7,7 +7,7 @@ scripts to run:
   issue style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
 - node scripts/render.js
   - default lightweight render: writes the MySQL lemma row with imports and given/imply LaTeX, leaves proofs null.
-  - with --echo option
+  - run --echo option if requested
     - full Echo render for proof LaTeX/structs and proof fingerprints (also builds the inverted index and latex fingerprint in MySQL for lean2latex searching).
     - edit the algorithm-generated *.echo.lean only for debugging.
 - node scripts/prune_import.js
@@ -16,7 +16,7 @@ scripts to run:
   prune/verify attribute docstrings for `@[path, ...]` private lemma main
 - node scripts/lemmaPath.js
   - suggest a better lemma path if it isn't consistent
-  - use `node scripts/lemmaMove.js` to rename the Lean lemma module if demanded
+  - run `node scripts/lemmaMove.js` to rename the Lean lemma module if requested
 - node scripts/search.js
   search for similar conclusions before adding a lemma to avoid duplicating proofs
 - node scripts/delete.js
@@ -30,6 +30,8 @@ scripts to run:
 - As a heuristic, omit `(v : T)` and `↑` when Lean can infer the type or insert the coercion.
 - Tactics convention within the `proof` section:
   - inline `have` without introducing `show` if it is referenced only once
-  - A sub lemma without @[path], referenced only once, can be inlined if no extra `have` is introduced
   - delete `classical` when redundant (proof/def still elaborates and builds without it)
   - use `grind`/`aesop` as much as possible
+- private lemma without @[path] can be:
+  - inlined if it is referenced only once within the file and no extra `have` will be introduced 
+  - extracted as a standalone lemma with @[path] abiding by AGENTS.md if it is duplicated in multiple lean files

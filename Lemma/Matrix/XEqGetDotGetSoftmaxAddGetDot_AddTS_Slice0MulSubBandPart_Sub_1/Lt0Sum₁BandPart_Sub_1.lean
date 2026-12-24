@@ -19,15 +19,18 @@ import Lemma.Matrix.Lt0Sum.is.LtToNat_Min_AddAdd
 import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
 import Lemma.Nat.Ceil.eq.DivAddSub_1
 import Lemma.Nat.LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0
+import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0
 import Lemma.Hyperreal.XEq.of.Eq
 import Def.Order.Miscellaneous
 import Mathlib.Data.Nat.Notation
 import Def.Int.FinAddMul2_1.Nat
+import Lemma.Int.Add_Clip_Neg.lt.AddMul2_1
 open Matrix (transpose)
 open Hyperreal Vector List Nat Matrix Int
 open scoped Transpose Matrix
 attribute [local irreducible] Slice.length -- Use the row-count equality without unfolding both slice lengths during coercion.
+set_option maxHeartbeats 999999
 
 
 /-- Dilated sliding-window attention uses the same strided slice for keys, values and relative position biases. -/
@@ -119,7 +122,7 @@ private lemma slice_reindex_apply
     have hstart : Slice.Add_Mul_DivSub1Sign_2 n b = (b.toNat : ℤ) := by
       have hb : (b.toNat : ℤ) = b := Int.toNat_of_nonneg h_b
       rw [← hb]
-      exact Nat.EqAdd_Mul_DivSub1Sign_2 n b.toNat
+      exact n.EqAdd_Mul_DivSub1Sign_2 b.toNat
     rw [hstart, Int.toNat_natCast] at h
     exact_mod_cast h
   have hq_lt : b.toNat + d * (r : ℕ) < n := by
@@ -170,9 +173,7 @@ private lemma main
   letI := fun i : Fin n => Fact.mk (this i)
   ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝
-        (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝
-        (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
 -- proof
   intro β ζ K'' V'' hlen i s
   have hu := Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum₁BandPart_Sub_1.direct_slice
@@ -206,8 +207,6 @@ private lemma main
   erw [hKmat, hVmat]
   simp only [β, ζ, GetElem.fin]
   rfl
-
-set_option maxHeartbeats 999999
 
 private lemma ceil_div_eq
   [NeZero (d : ℕ)]
@@ -408,23 +407,7 @@ private lemma shift_len
   Slice.length (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) =
     Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n := by
 -- proof
-  obtain ⟨h_β0, h_βζ, h_n, h_w⟩ := window_facts h_sum h_β h_ζ i
-  have h_βz : β[i] = (β[i].toNat : ℤ) := (Int.toNat_of_nonneg h_β0).symm
-  have h_b : β[i].toNat ≤ ζ[i] := Nat.le_of_lt h_βζ
-  have h_stop : (ζ[i] : ℤ) - β[i] = ((ζ[i] - β[i].toNat : ℕ) : ℤ) := by
-    rw [h_βz]
-    exact (Nat.cast_sub h_b).symm
-  have h_βn : β[i] = (β[i].toNat : ℤ) := h_βz
-  unfold Slice.length
-  rw [h_stop, h_βn]
-  dsimp only
-  have h_0 : Slice.Add_Mul_DivSub1Sign_2 (n ⊓ (l + u - 1)) (0 : ℤ) = ((0 : ℕ) : ℤ) := by
-    rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, EqAdd_Mul_DivSub1Sign_2]
-  rw [h_0]
-  simp only [EqAdd_Mul_DivSub1Sign_2, Int.toNat_natCast]
-  simp only [Nat.min_eq_left h_w, Nat.min_eq_left h_n]
-  rw [Nat.cast_sub h_b]
-  simp
+  simpa [h_β i, h_ζ i] using All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) (n := n) h_sum i
 
 private lemma compact_entry
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
@@ -455,10 +438,9 @@ private lemma compact_entry
     [j < (n ⊓ (l + u - 1))]
       K'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
   have h_len := compact_len (d := d) (l := l) (u := u) h_sum h_β h_ζ i
-  have h_shift := shift_len (d := d) (l := l) (u := u) h_sum h_β h_ζ i
   change K''[i][(⟨r, h_c⟩ : Fin (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ))][a] =
     K_nc[(⟨d * r, h_dr⟩ : Fin (n ⊓ (l + u - 1)))][a]
-  obtain ⟨h_β0, h_βζ, h_n, h_w⟩ := window_facts h_sum h_β h_ζ i
+  obtain ⟨h_β0, h_βζ, h_n, _⟩ := window_facts h_sum h_β h_ζ i
   have h_d : d > 0 := NeZero.pos d
   have h_βz : β[i] = (β[i].toNat : ℤ) := (Int.toNat_of_nonneg h_β0).symm
   have h_βq : (β[i] : ℚ) = (β[i].toNat : ℚ) := by
@@ -467,20 +449,9 @@ private lemma compact_entry
     rw [h_βq, ceil_div_eq (Nat.le_of_lt h_βζ)]
   have h_len_c := h_len
   rw [h_ceil] at h_len_c
-  have h_ceil_nat : (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) =
-      (n ⊓ (l + u - 1) + d - 1) / d := by
-    have h := Ceil.eq.DivAddSub_1 (α := ℚ) (n ⊓ (l + u - 1)) d
-    rw [h]
-    have h_num : (d : ℤ) - 1 + (n ⊓ (l + u - 1) : ℕ) =
-        ((n ⊓ (l + u - 1) + d - 1 : ℕ) : ℤ) := by omega
-    rw [h_num, Int.ofNat_ediv_ofNat, Int.toNat_natCast]
-  have h_le_c : c ≤ (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) := by
-    rw [h_ceil_nat]
-    exact Nat.div_le_div_right (Nat.sub_le_sub_right (Nat.add_le_add_right h_w _) _)
-  have h_pref : Slice.length (⟨0, (c : ℤ), 1⟩ : Slice) (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) = c := by
-    rw [LengthSlice.eq.Min, Nat.min_eq_left h_le_c]
   have h_rc : r < c := by
-    rwa [← h_len_c, h_pref] at h_r
+    rw [← h_len_c, LengthSlice.eq.Min] at h_r
+    exact lt_of_lt_of_le h_r inf_le_left
   have h_nβ : β[i].toNat + r * d < ζ[i] :=
     LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 h_d h_rc
   have h_idx : β[i].toNat + r * d < n :=
@@ -514,50 +485,40 @@ private lemma compact_entry
     w[clipped_index k (((⟨(n - 1) ⊓ (d * r + (β[i] : ℕ)), h_j⟩ : Fin n) : ℤ) - i)][a]
   rw [h_clip]
 
-private lemma prefix_indices
-  {n l u d : ℕ}
-  {β : Fin n → ℤ}
-  {ζ : Fin n → ℕ}
-  {i : Fin n}
+private lemma zero_start_index
+  [NeZero (d : ℕ)]
+  {n : ℕ} {b : ℤ}
 -- given
-  (h_len : Slice.length (⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩ : Slice) (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) =
-    Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n)
-  (r : Fin (Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n)) :
+  (j : Fin (Slice.length ⟨0, b, (d : ℤ)⟩ n)) :
 -- imply
-  (Slice.indices (⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩ : Slice) (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) ((finCongr h_len).symm r) : ℕ) = r := by
+  (Slice.indices ⟨0, b, (d : ℤ)⟩ n j : ℕ) = d * j.val := by
 -- proof
-  have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun (a := (0 : ℤ)) (b := ⌈((ζ[i] : ℚ) - β[i]) / d⌉) (N := (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)) (d := 1) (by decide) ((finCongr h_len).symm r)
-  have h_A0 : (Slice.Add_Mul_DivSub1Sign_2 (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) (0 : ℤ)).toNat = 0 := by
-    have h_0 : Slice.Add_Mul_DivSub1Sign_2 (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) (0 : ℤ) = ((0 : ℕ) : ℤ) := by
-      rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, EqAdd_Mul_DivSub1Sign_2]
-    rw [h_0, Int.toNat_natCast]
-  have h_r' : ((finCongr h_len).symm r : ℕ) = r := by
-    simp [finCongr_symm, finCongr_apply, Fin.val_cast]
-  rw [h_A0, Nat.zero_add, Nat.one_mul, h_r'] at h
+  have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun (a := 0) (b := b) (N := n) (NeZero.pos d) j
+  rw [EqAdd_Mul_DivSub1Sign_2.zero, Int.toNat_zero, Nat.zero_add] at h
   exact_mod_cast h
 
-private lemma shift_indices
+private lemma compact_slice_of_entries
   [NeZero (d : ℕ)]
-  {n l u : ℕ}
-  {β : Fin n → ℤ}
-  {ζ : Fin n → ℕ}
-  {i : Fin n}
+  {m n p : ℕ} {a b : ℤ}
+  {x : Fin m → α} {y : Fin n → α}
 -- given
-  (h_shift : Slice.length (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) =
-    Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n)
-  (r : Fin (Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n)) :
+  (h_x : Slice.length ⟨0, a, 1⟩ m = p)
+  (h_y : Slice.length ⟨0, b, (d : ℤ)⟩ n = p)
+  (h : ∀ (j : Fin p) (h_m : j.val < m) (h_n : d * j.val < n),
+    x ⟨j.val, h_m⟩ = y ⟨d * j.val, h_n⟩) :
 -- imply
-  (Slice.indices (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) ((finCongr h_shift).symm r) : ℕ) = d * r := by
+  cast (congrArg (fun k => Fin k → α) h_x) (x.getSliceFin ⟨0, a, 1⟩) =
+    cast (congrArg (fun k => Fin k → α) h_y) (y.getSliceFin ⟨0, b, (d : ℤ)⟩) := by
 -- proof
-  have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun (a := (0 : ℤ)) (b := (ζ[i] : ℤ) - β[i]) (N := n ⊓ (l + u - 1)) (d := d) (NeZero.pos d) ((finCongr h_shift).symm r)
-  have h_A0 : (Slice.Add_Mul_DivSub1Sign_2 (n ⊓ (l + u - 1)) (0 : ℤ)).toNat = 0 := by
-    have h_0 : Slice.Add_Mul_DivSub1Sign_2 (n ⊓ (l + u - 1)) (0 : ℤ) = ((0 : ℕ) : ℤ) := by
-      rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, EqAdd_Mul_DivSub1Sign_2]
-    rw [h_0, Int.toNat_natCast]
-  have h_r' : ((finCongr h_shift).symm r : ℕ) = r := by
-    simp [finCongr_symm, finCongr_apply, Fin.val_cast]
-  rw [h_A0, Nat.zero_add, h_r'] at h
-  exact_mod_cast h
+  funext j
+  rw [GetCast.eq.Get.of.Eq.fun h_x, GetCast.eq.Get.of.Eq.fun h_y]
+  let r := Slice.indices ⟨0, a, 1⟩ m (j.cast h_x.symm)
+  let s := Slice.indices ⟨0, b, (d : ℤ)⟩ n (j.cast h_y.symm)
+  have hr : r.val = j.val := by
+    exact (zero_start_index (d := 1) (b := a) (n := m) (j.cast h_x.symm)).trans (Nat.one_mul _)
+  have hs : s.val = d * j.val := zero_start_index (d := d) (b := b) (n := n) (j.cast h_y.symm)
+  change x[r] = y[s]
+  exact (congrArg x (Fin.ext hr)).trans ((h j (hr ▸ r.isLt) (hs ▸ s.isLt)).trans (congrArg y (Fin.ext hs.symm)))
 
 private lemma compact_slice
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
@@ -583,41 +544,10 @@ private lemma compact_slice
     (Function.getSliceFin (Matrix.of fun j : Fin (n ⊓ (l + u - 1)) =>
       A'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]) ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩) := by
 -- proof
-  let A_nc : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
-    [j < (n ⊓ (l + u - 1))]
-      A'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
-  have h_leni := compact_len (d := d) (l := l) (u := u) h_sum h_β h_ζ i
-  have h_shifti := shift_len (d := d) (l := l) (u := u) h_sum h_β h_ζ i
-  change (cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_leni) (Function.getSliceFin A''[i] ⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩)) =
-    (cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_shifti) (Function.getSliceFin A_nc ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩))
-  funext r a
-  have h_castL := CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq h_leni (Matrix.of (Function.getSliceFin A''[i] ⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩))
-  have h_castR := CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq h_shifti (Matrix.of (Function.getSliceFin A_nc ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩))
-  change (cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_leni) (Function.getSliceFin A''[i] ⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩)) r a =
-    (cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_shifti) (Function.getSliceFin A_nc ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩)) r a
-  rw [show (cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_leni) (Function.getSliceFin A''[i] ⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩) : Fin _ → Fin d_z → ℝ) =
-    Matrix.reindex (finCongr h_leni) (Equiv.refl _) (Matrix.of (Function.getSliceFin A''[i] ⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩)) from h_castL]
-  rw [show (cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_shifti) (Function.getSliceFin A_nc ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩) : Fin _ → Fin d_z → ℝ) =
-    Matrix.reindex (finCongr h_shifti) (Equiv.refl _) (Matrix.of (Function.getSliceFin A_nc ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩)) from h_castR]
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply, Equiv.refl_symm, Equiv.refl_apply, Function.getSliceFin]
-  have h_pref := prefix_indices (l := l) (u := u) h_leni
-  have h_nc := shift_indices (l := l) (u := u) h_shifti
-  have h_c : (r : ℕ) < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) := by
-    have h_lt := (Slice.indices (⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩ : Slice) (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) ((finCongr h_leni).symm r)).isLt
-    rwa [h_pref r] at h_lt
-  have h_dr : d * (r : ℕ) < n ⊓ (l + u - 1) := by
-    have h_lt := (Slice.indices (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) ((finCongr h_shifti).symm r)).isLt
-    rwa [h_nc r] at h_lt
-  have h_entry := compact_entry h_sum h_β h_ζ h_A h_A' r.isLt h_c h_dr a
-  have h_idxL :
-    (Slice.indices (⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩ : Slice) (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) ((finCongr h_leni).symm r)) =
-      (⟨r, h_c⟩ : Fin (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)) :=
-    Fin.ext (h_pref r)
-  have h_idxR :
-    (Slice.indices (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) ((finCongr h_shifti).symm r)) =
-      (⟨d * (r : ℕ), h_dr⟩ : Fin (n ⊓ (l + u - 1))) :=
-    Fin.ext (h_nc r)
-  rwa [h_idxL, h_idxR]
+  refine compact_slice_of_entries (d := d) (compact_len h_sum h_β h_ζ i) (shift_len h_sum h_β h_ζ i) ?_
+  intro p h_c h_dr
+  funext t
+  exact compact_entry h_sum h_β h_ζ h_A h_A' p.isLt h_c h_dr t
 
 /--
 Dilated sliding-window attention with relative position bias, written without the usual
@@ -726,9 +656,7 @@ private lemma ceiling
   letI := fun i : Fin n => Fact.mk (this i)
   ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝
-        (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝
-        (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
 -- proof
   intro β ζ K' V' K'' V'' h_len i s
   have h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d := fun _ => rfl
@@ -783,6 +711,150 @@ private lemma ceiling
   erw [hKmat, hVmat, h_Kslice, h_Vslice, ← hR_K, ← hR_V]
   rfl
 
+private lemma indexed_compact_slice
+  [NeZero (n : ℕ)] [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
+  {d_z k : ℕ}
+  {r β : Fin n → ℤ}
+  {w : ℝ ^ [2 * k + 1, d_z]}
+  {ζ : Fin n → ℕ}
+  {A : Fin n → ℝ ^ [n ⊓ (l + u - 1), d_z]}
+  {K'' : Fin n → ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z]}
+  {i : Fin n}
+-- given
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
+  (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
+  (h_A : ∀ (i : Fin n) (j : Fin (n ⊓ (l + u - 1))) (t : Fin d_z),
+    A[i][j][t] = (w[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))[t])
+  (h_K'' : ∀ (i : Fin n) (m : Fin (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)) (t : Fin d_z),
+    K''[i][m][t] = (w[(((k : ℤ) + clip (r[(n - 1) ⊓ ((β[i] : ℕ) + d * (m : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))[t]) :
+-- imply
+  cast (congrArg (fun m => Fin m → Fin d_z → ℝ)
+      (compact_len (d := d) (l := l) (u := u) (n := n) h_sum h_β h_ζ i))
+    (Function.getSliceFin K''[i] ⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩) =
+  cast (congrArg (fun m => Fin m → Fin d_z → ℝ)
+      (shift_len (d := d) (l := l) (u := u) (n := n) h_sum h_β h_ζ i))
+    (Function.getSliceFin A[i] ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩) := by
+-- proof
+  refine compact_slice_of_entries (d := d) (compact_len h_sum h_β h_ζ i) (shift_len h_sum h_β h_ζ i) ?_
+  intro p h_c h_dr
+  funext t
+  change K''[i][(⟨p, h_c⟩ : Fin _)][t] = A[i][(⟨d * p, h_dr⟩ : Fin _)][t]
+  rw [h_K'' i ⟨p, h_c⟩ t, h_A i ⟨d * p, h_dr⟩ t]
+  simp [Nat.add_comm]
+
+/--
+Dilated sliding-window attention with relative position embeddings at integer
+positions \(r\). Each query attends only inside its dilated band, and the
+compact relative matrices store the same window starting at column zero.
+The usual \(1/\sqrt{d_z}\) score scaling is absorbed into \(Q\), matching
+[the dilated Matrix lemma](?lemma=Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum₁BandPart_Sub_1).
+-/
+@[path]
+private lemma indexed
+  [NeZero (n : ℕ)] [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
+  {d_z k : ℕ}
+  {r : Fin n → ℤ}
+-- given
+  (Q K V : ℝ ^ [n, d_z])
+  («w^K» «w^V» : ℝ ^ [2 * k + 1, d_z])
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+-- imply
+  let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
+  let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
+  let K' (i : Fin n) : ℝ ^ [n, d_z] :=
+    [j < n]
+      «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let V' (i : Fin n) : ℝ ^ [n, d_z] :=
+    [j < n]
+      «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let K'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+    [j < (n ⊓ (l + u - 1))]
+      «w^K»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let V'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+    [j < (n ⊓ (l + u - 1))]
+      «w^V»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  have := All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) h_sum
+  letI := fun i : Fin n => Fact.mk (this i)
+  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+    (↑([i < n]
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+-- proof
+  intro β ζ K' V' K'' V'' hlen i s
+  have hM :=
+    main
+      (d := d) (l := l) (u := u) (n := n) (d_z := d_z)
+      (Q := Q) (K := K) (V := V) (K' := K') (V' := V') h_sum
+  refine (hM i s).trans (XEq.of.Eq ?_)
+  congr! (config := { typeEqs := true })
+
+/--
+Compact form of dilated relative attention: the relative key and value tables
+store one entry per dilated window slot, and each query reads the prefix of
+length \(\lceil(\zeta_i-\beta_i)/d\rceil\). Scaling is absorbed into \(Q\).
+This is the compact form of
+[dilated relative attention](?lemma=Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum₁BandPart_Sub_1.indexed).
+-/
+@[path]
+private lemma compact
+  [NeZero (n : ℕ)] [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
+  {d_z k : ℕ}
+  {r : Fin n → ℤ}
+-- given
+  (Q K V : ℝ ^ [n, d_z])
+  («w^K» «w^V» : ℝ ^ [2 * k + 1, d_z])
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+-- imply
+  let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
+  let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
+  let K' (i : Fin n) : ℝ ^ [n, d_z] :=
+    [j < n]
+      «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let V' (i : Fin n) : ℝ ^ [n, d_z] :=
+    [j < n]
+      «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let K'' (i : Fin n) : ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z] :=
+    [j < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)]
+      «w^K»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((β[i] : ℕ) + d * (j : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let V'' (i : Fin n) : ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z] :=
+    [j < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)]
+      «w^V»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((β[i] : ℕ) + d * (j : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  have := compact_len (d := d) (l := l) (u := u) (n := n) (β := β) (ζ := ζ) h_sum (fun _ => rfl) (fun _ => rfl)
+  letI := fun i : Fin n => Fact.mk (this i)
+  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+    (↑([i < n]
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+-- proof
+  intro β ζ K' V' K'' V'' hlen i s
+  let A (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+    [j < (n ⊓ (l + u - 1))]
+      «w^K»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  let B (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+    [j < (n ⊓ (l + u - 1))]
+      «w^V»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
+  have hlenS := All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) (n := n) h_sum
+  let := fun i : Fin n => Fact.mk (hlenS i)
+  have hM :=
+    indexed
+      (n := n) (d := d) (l := l) (u := u) (d_z := d_z) (k := k) (r := r)
+      (Q := Q) (K := K) (V := V) («w^K» := «w^K») («w^V» := «w^V») h_sum
+  refine (hM i s).trans (XEq.of.Eq ?_)
+  have h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d := fun _ => rfl
+  have h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u) := fun _ => rfl
+  let := Fact.mk (hlen i)
+  let := Fact.mk (hlenS i)
+  have hK :
+    (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ) =
+      (A[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ) := by
+    simpa [K'', A] using indexed_compact_slice (w := «w^K») (β := β) (ζ := ζ) (A := A) (K'' := K'') (i := i) h_sum h_β h_ζ (fun _ _ _ => rfl) (fun _ _ _ => rfl)
+  have hV :
+    (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ) =
+      (B[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ) := by
+    simpa [V'', B] using indexed_compact_slice (w := «w^V») (β := β) (ζ := ζ) (A := B) (K'' := V'') (i := i) h_sum h_β h_ζ (fun _ _ _ => rfl) (fun _ _ _ => rfl)
+  apply congrArg Hyperreal.ofReal
+  simp only [A, B, K'', V'', Matrix.of_apply, GetElem.fin] at hK hV ⊢
+  erw [← hK, ← hV]
+
 
 -- created on 2021-12-26
--- updated on 2026-12-22
+-- updated on 2026-12-24

@@ -1201,27 +1201,15 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 func.lhs.text === 'Log' ||
                 func.lhs.text === 'Arctan'
             ) &&
-            (
-                func.rhs.text === 'sin' ||
-                func.rhs.text === 'cos' ||
-                func.rhs.text === 'tan' ||
-                func.rhs.text === 'cot' ||
-                func.rhs.text === 'log' ||
-                func.rhs.text === 'arctan'
-            )
+            func.rhs.text === 'log'
         ) {
-            // `Hyperreal.sin x` / `Real.arctan y` — drop namespace; peel like bare `sin x`.
-            if (func.rhs.text === 'log') {
-                let arg = args[1];
-                if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
-                    arg = L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
-                else
-                    arg = L.LeanParenthesis.peelLatex(arg);
-                return [arg.toLatex(syntax)];
-            }
+            // `Real.log x` — drop namespace and group the argument.
+            // Trig namespace calls such as `Real.tan` / `Real.arctan` stay dotted.
             let arg = args[1];
-            if (arg instanceof L.LeanParenthesis && arg.arg instanceof L.LeanDiv)
-                arg = arg.arg;
+            if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
+                arg = L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
+            else
+                arg = L.LeanParenthesis.peelLatex(arg);
             return [arg.toLatex(syntax)];
         }
         return this.latexPositionalArgs().map((arg) => {
@@ -1283,7 +1271,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                         case 'arg':
                             return `\\${func.text} {%s}`;
                         case 'arctan':
-                            // Prefer `\tan^{-1}` over `\arctan` (Hyperreal/Real.arctan align).
+                            // Prefer `\tan^{-1}` over `\arctan`. Namespace `Real.arctan` stays dotted.
                             return '\\tan^{-1} {%s}';
                         case 'arcsec':
                         case 'arccsc':
@@ -1353,7 +1341,8 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 args.length === 2
             )
                 return '\\mathcal{X}^{2}\\left(%s\\right)';
-            // `Hyperreal.sin x` / `Real.arctan y` → `\sin` / `\tan^{-1}` (drop namespace).
+            // `Real.log x` → `\log` (drop namespace).
+            // Trig namespace calls such as `Real.tan` / `Real.arctan` keep the qualifier.
             if (
                 args.length === 2 &&
                 func.lhs instanceof L.LeanToken &&
@@ -1368,19 +1357,9 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     func.lhs.text === 'Log' ||
                     func.lhs.text === 'Arctan'
                 ) &&
-                (
-                    func.rhs.text === 'sin' ||
-                    func.rhs.text === 'cos' ||
-                    func.rhs.text === 'tan' ||
-                    func.rhs.text === 'cot' ||
-                    func.rhs.text === 'log' ||
-                    func.rhs.text === 'arctan'
-                )
-            ) {
-                if (func.rhs.text === 'log') return '\\log\\left({%s}\\right)';
-                if (func.rhs.text === 'arctan') return '\\tan^{-1} {%s}';
-                return `\\${func.rhs.text} {%s}`;
-            }
+                func.rhs.text === 'log'
+            )
+                return '\\log\\left({%s}\\right)';
         }
         const n = this.latexPositionalArgs().length;
         return Array(n)

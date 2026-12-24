@@ -1,4 +1,4 @@
-import Lemma.HahnSeries.X0
+import Lemma.LaurentSeries.X0
 import Lemma.Complex.EtaQuotient
 import Lemma.PowerSeries.TateFormal
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups

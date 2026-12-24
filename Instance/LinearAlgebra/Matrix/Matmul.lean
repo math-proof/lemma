@@ -10,6 +10,7 @@ public import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
 public import Lemma.List.ZipWith_Append.eq.AppendZipWithS
 public import Lemma.List.ZipWith__Append.eq.AppendZipWithS
 public import Instance.Data.Tensor.Tensor
+public import Def.Data.Tensor.Sum
 public import Def.LinearAlgebra.Matrix.Matmul
 @[expose] public section
 
@@ -31,4 +32,8 @@ instance [Mul α] [Add α] [Zero α] : Dot (NDArray α [n]) (NDArray α [n']) (N
 instance (priority := low) [Mul α] [Add α] [Zero α] :
     Dot (NDArray α s) (NDArray α s') (NDArray α (matmul_shape s s')) :=
   ⟨NDArray.einsum⟩
+
+/-- Flat `Fin n → α` dot in index order, for non-commutative addition. -/
+instance (priority := 50) [Mul α] [Add α] [Zero α] : Dot (Fin n → α) (Fin n → α) α where
+  dot v w := NDArray.sum.go n (fun i => v i * w i)
 

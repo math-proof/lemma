@@ -805,10 +805,16 @@ export class LeanModular extends LeanArithmetic {
     }
 }
 
-export class LeanConstruct extends LeanArithmetic {
+export class LeanCons extends LeanArithmetic {
     static { this.register(); }
 
     static input_priority = 67;
+    static isRightAssociative = true;
+
+    // Both :: and ::ᵥ are infixr:67. Accept another cons on the right.
+    get stack_priority() {
+        return LeanCons.input_priority - 1;
+    }
 
     get command() {
         if (!this.subscript) return '::';

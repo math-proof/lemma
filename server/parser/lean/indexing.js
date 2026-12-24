@@ -111,6 +111,14 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         return ix.toLatex(syntax);
     }
 
+    // A quoted TeX symbol can carry both scripts on the same nucleus.
+    // Leave compound bases and identifiers with an existing subscript grouped.
+    static quotedSuperscript(base) {
+        if (!(base instanceof L.LeanDoubleAngleQuotation && base.arg instanceof L.LeanToken))
+            return null;
+        return /^(\p{L}|\\[A-Za-z]+)\^(?:\{([^{}]+)\}|([\p{L}\d]))$/u.exec(base.arg.text);
+    }
+
     static chainLatexArgs(root, syntax) {
         // Nested segment of a longer chain: outer node owns multi-index LaTeX.
         if (!LeanGet.isLatexChainRoot(root))
@@ -130,6 +138,8 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         const condExp = indices.length === 1 ? LeanGet.condExpLatex(indices[0], syntax) : null;
         if (condExp) return [base.toLatex(syntax), ...condExp];
         const indexParts = indices.map((ix) => ix.toLatex(syntax));
+        const symbol = LeanGet.quotedSuperscript(base);
+        if (symbol) return [symbol[1], ...indexParts, symbol[2] ?? symbol[3]];
 
         if (base instanceof L.LeanProperty && base.rhs instanceof L.LeanToken) {
             const fmt = base.latexFormat();
@@ -203,6 +213,8 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
                 return `\\mathop{{%s}}\\limits_{${indices.map(() => '%s').join(', ')}}`;
             return '\\mathop{{%s}}\\limits_{%s}';
         }
+        if (LeanGet.quotedSuperscript(base))
+            return `%s_{${indices.map(() => '%s').join(', ')}}^{%s}`;
         if (indices.length >= 2) {
             return `{%s}_{${indices.map(() => '%s').join(', ')}}`;
         }

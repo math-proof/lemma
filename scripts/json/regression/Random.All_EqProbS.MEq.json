@@ -1,0 +1,16 @@
+{
+  "lean": "x =ᵐ[π] y",
+  "regex": [
+    "MEq__"
+  ],
+  "suggestion": [
+    "MEq"
+  ],
+  "json": {
+    "MEq": [
+      "$1",
+      "$2"
+    ]
+  },
+  "fingerprint": "f₁ =ᵐ f₂"
+}

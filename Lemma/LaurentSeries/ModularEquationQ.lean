@@ -1,6 +1,6 @@
 import Mathlib
 import Theorem.HahnSeries.JqCoeff
-import Lemma.HahnSeries.X0
+import Lemma.LaurentSeries.X0
 
 set_option autoImplicit false
 

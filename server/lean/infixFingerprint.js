@@ -31,6 +31,8 @@ const INFIX = {
   Cons: { op: '::', prec: 65, assoc: 'right' },
   Construct: { op: '::', prec: 65, assoc: 'right' },
   Eq: { op: '=', prec: 50, assoc: 'none' },
+  // Almost-everywhere equality `=ᵐ`. The measure `[π]` is not in the JSON children.
+  MEq: { op: '=ᵐ', prec: 50, assoc: 'none' },
   XEq: { op: '≈', prec: 50, assoc: 'none' },
   Ne: { op: '≠', prec: 50, assoc: 'none' },
   Simeq: { op: '≃', prec: 50, assoc: 'none' },

@@ -1,5 +1,5 @@
 import Theorem.Ideal.ViaCompactCuspNotion
-import Lemma.ClassGroup.ProductionPinsGeneral
+import Lemma.CuspForm.ProductionPinsGeneral
 import Def.AutomorphicForm_ViaGeneralCuspNotion
 
 set_option autoImplicit false

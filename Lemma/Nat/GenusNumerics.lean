@@ -2,7 +2,7 @@ import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Data.Nat.Totient
 import Mathlib.NumberTheory.Divisors
-import Lemma.HahnSeries.X0
+import Lemma.LaurentSeries.X0
 import Def.ModularCurve_GenusNumerics
 
 namespace ModularCurve

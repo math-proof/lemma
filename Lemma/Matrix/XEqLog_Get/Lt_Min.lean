@@ -1,15 +1,11 @@
 import Lemma.Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append
 import Lemma.Hyperreal.XEqCoeLog.of.XEqCoe.Ne_0
-import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
-import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
-import Instance.Transpose.FunctionFin_Function.FunctionFin_Function
-import Notation.Transpose
 open Matrix Hyperreal List
 open scoped Matrix Transpose
 
 
 /-- In the upper triangular block, the offset selects a valid log
-probability. Unused tail entries of the last rows are padded with zero. -/
+probability. Unused tail entries of the last rows are padded with \(-\infty\). -/
 @[path]
 private lemma main
   [NeZero (u : ℕ)]
@@ -56,11 +52,11 @@ private lemma main
     omega
   have : ∀ i : Fin (n - n ⊓ u), Fact (i + n ⊓ u + (n - i - n ⊓ u) = n) := fun i => ⟨by have hi := i.isLt; omega⟩
   have : ∀ i : Fin (n ⊓ u), Fact (n - n ⊓ u + i + (n ⊓ u - i) = n) := fun i => ⟨by have hi := i.isLt; have hmin : n ⊓ u ≤ n := inf_le_left; omega⟩
-  let z' : ℝ ^ [n, n ⊓ u] :=
+  let z' : ℝ* ^ [n, n ⊓ u] :=
     (Matrix.vstack
-      ([i < n - n ⊓ u] (A[i, i:i + n ⊓ u] : Fin (n ⊓ u) → ℝ))
-      ([i < n ⊓ u] ((A[n - n ⊓ u + i, n - n ⊓ u + i:n] : Fin (n ⊓ u - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (n ⊓ u) → ℝ)) :
-      ℝ ^ [n, n ⊓ u]) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+      ([i < n - n ⊓ u] (((A : ℝ* ^ [n, n])[i]'(by have := i.isLt; omega))[i:i + n ⊓ u] : Fin (n ⊓ u) → ℝ*))
+      ([i < n ⊓ u] ((((A : ℝ* ^ [n, n])[n - n ⊓ u + i]'(by have := i.isLt; have := inf_le_left (a := n) (b := u); omega))[n - n ⊓ u + i:n] : Fin (n ⊓ u - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (n ⊓ u) → ℝ*)) :
+      ℝ* ^ [n, n ⊓ u]) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : i.val + h[i] < n := by have := h₀; omega
   have : h[i] < n ⊓ u := by have := h₀; omega
   Log.log z[i][i + h[i]] ≈ z'[i][h[i]] := by
@@ -71,10 +67,10 @@ private lemma main
   change Log.log (z i j) ≈ z' i q
   have hrows : n - n ⊓ u + n ⊓ u = n := Nat.sub_add_cancel inf_le_left
   have hb : z ≈
-    ↑(Matrix.vstack
-      ([t < n - n ⊓ u] ((0 : Fin t → ℝ) ++ ((z'[t]'(by omega)).exp : Fin (n ⊓ u) → ℝ) ++ (0 : Fin (n - t - n ⊓ u) → ℝ) : Fin n → ℝ))
-      ([t < n ⊓ u] ((0 : Fin (n - n ⊓ u + t) → ℝ) ++ ((z'[n - n ⊓ u + t]'(by omega))[:n ⊓ u - t].exp : Fin (n ⊓ u - t) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) :=
+    (Matrix.vstack
+      ([t < n - n ⊓ u] ((0 : Fin t → ℝ*) ++ ((z'[t]'(by omega)).exp : Fin (n ⊓ u) → ℝ*) ++ (0 : Fin (n - t - n ⊓ u) → ℝ*) : Fin n → ℝ*))
+      ([t < n ⊓ u] ((0 : Fin (n - n ⊓ u + t) → ℝ*) ++ ((z'[n - n ⊓ u + t]'(by omega))[:n ⊓ u - t].exp : Fin (n ⊓ u - t) → ℝ*) : Fin n → ℝ*)) :
+      ℝ* ^ [n, n]) :=
     XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle (u := u) A
   have he : z i j ≈ Hyperreal.exp (z' i q) := by
     refine (hb i j).trans (XEq.of.Eq ?_)
@@ -144,11 +140,11 @@ private lemma main
          rfl)
       try rfl
   have hr : z' i q = ((A i j - Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : ℝ*) := by
-    have sub_get (M : ℝ ^ [n, n ⊓ u]) (v : Fin n → Fin 1 → ℝ) :
+    have sub_get (M : ℝ* ^ [n, n ⊓ u]) (v : Fin n → Fin 1 → ℝ*) :
       (M - v) i q = M i q - v i 0 := rfl
-    have htr (v : Fin n → ℝ) : (((v : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ) i 0 = v i := rfl
+    have htr (v : Fin n → ℝ*) : (((v : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ) i 0 = v i := rfl
     unfold z'
-    rw [sub_get, htr, Hyperreal.coe_sub]
+    rw [sub_get, htr]
     rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hrows]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack, Matrix.of_apply,
       finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
@@ -182,7 +178,7 @@ private lemma main
       (have hs : (⟨((i.val : ℕ) : ℤ), ((i.val : ℕ) : ℤ) + ((n ⊓ u : ℕ) : ℤ), 1⟩ : Slice) =
           ⟨((i.val : ℕ) : ℤ), ((i.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
         congr 1
-       have hslice_congr {s t : Slice} (h : s = t) (x : Fin n → ℝ) (j' : Fin (s.length n)) :
+       have hslice_congr {s t : Slice} (h : s = t) (x : Fin n → ℝ*) (j' : Fin (s.length n)) :
            x.getSliceFin s j' =
              x.getSliceFin t ⟨j'.val, by simpa [h] using j'.isLt⟩ := by
          subst h
@@ -195,20 +191,26 @@ private lemma main
            ⟨((i.val : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
          congr 1
          omega
-       have hslice_congr {s t : Slice} (h : s = t) (x : Fin n → ℝ) (j' : Fin (s.length n)) :
+       have hslice_congr {s t : Slice} (h : s = t) (x : Fin n → ℝ*) (j' : Fin (s.length n)) :
            x.getSliceFin s j' =
              x.getSliceFin t ⟨j'.val, by simpa [h] using j'.isLt⟩ := by
          subst h
          rfl
        rw [hslice_congr hs]
        rw [Vector.GetGet_Slice.eq.Get_Add.fun])
+    all_goals try rw [← Hyperreal.coe_sub]
+    change ((A i _ : ℝ) : ℝ*) = ((A i j : ℝ) : ℝ*)
+    apply congrArg (fun k : Fin n => ((A i k : ℝ) : ℝ*))
+    apply Fin.ext
+    simp [j, q]
+    all_goals try rw [← Hyperreal.coe_sub]
   rw [hr] at he ⊢
   rw [show ∀ x : ℝ, Hyperreal.exp x = ↑(Real.exp x) from fun _ => rfl] at he
   have hl := XEqCoeLog.of.XEqCoe.Ne_0 (Real.exp_ne_zero _) he
   rwa [Real.log_exp] at hl
 
 /-- In the upper triangular TensorFlow block, the offset selects a valid
-log probability even in the final rows padded with zero. -/
+log probability even in the final rows padded with \(-\infty\). -/
 @[path]
 private lemma tf
   [NeZero (u : ℕ)]
@@ -240,10 +242,10 @@ private lemma tf
     refine ⟨?_⟩
     rw [LengthSlice.eq.SubMin]
     omega
-  let z' : ℝ ^ [n, u ⊓ n] :=
+  let z' : ℝ* ^ [n, u ⊓ n] :=
     (Matrix.vstack
-      ([i < n - (u ⊓ n - 1)] (A[i, i:(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ))
-      ([i < u ⊓ n - 1] ((A[n - (u ⊓ n - 1) + i, (n - (u ⊓ n - 1) + i : ℕ):n] : Fin (u ⊓ n - 1 - i) → ℝ) ++ (0 : Fin (i + 1) → ℝ) : Fin (u ⊓ n) → ℝ)) : ℝ ^ [n, u ⊓ n]) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+      ([i < n - (u ⊓ n - 1)] (((A : ℝ* ^ [n, n])[i]'(by have := i.isLt; omega))[i:(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
+      ([i < u ⊓ n - 1] ((((A : ℝ* ^ [n, n])[n - (u ⊓ n - 1) + i]'(by have := i.isLt; omega))[(n - (u ⊓ n - 1) + i : ℕ):n] : Fin (u ⊓ n - 1 - i) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ [n, u ⊓ n]) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : i.val + h[i] < n := by have := h₀; omega
   have : h[i] < u ⊓ n := by have := h₀; omega
   Log.log z[i][i + h[i]] ≈ z'[i][h[i]] := by
@@ -254,10 +256,10 @@ private lemma tf
   change Log.log (z i j) ≈ z' i q
   have hrows : n - (u ⊓ n - 1) + (u ⊓ n - 1) = n := by omega
   have hb : z ≈
-    ↑(Matrix.vstack
-      ([t < n - (u ⊓ n - 1)] ((0 : Fin t → ℝ) ++ ((z'[t]'(by omega)).exp : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - t - u ⊓ n) → ℝ) : Fin n → ℝ))
-      ([t < u ⊓ n - 1] ((0 : Fin (n - (u ⊓ n - 1) + t) → ℝ) ++ ((z'[n - (u ⊓ n - 1) + t]'(by omega))[(0 : ℕ):(u ⊓ n - 1 - t : ℕ)].exp : Fin (u ⊓ n - 1 - t) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) :=
+    (Matrix.vstack
+      ([t < n - (u ⊓ n - 1)] ((0 : Fin t → ℝ*) ++ ((z'[t]'(by omega)).exp : Fin (u ⊓ n) → ℝ*) ++ (0 : Fin (n - t - u ⊓ n) → ℝ*) : Fin n → ℝ*))
+      ([t < u ⊓ n - 1] ((0 : Fin (n - (u ⊓ n - 1) + t) → ℝ*) ++ ((z'[n - (u ⊓ n - 1) + t]'(by omega))[(0 : ℕ):(u ⊓ n - 1 - t : ℕ)].exp : Fin (u ⊓ n - 1 - t) → ℝ*) : Fin n → ℝ*)) :
+      ℝ* ^ [n, n]) :=
     XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle_tf (u := u) A
   have he : z i j ≈ Hyperreal.exp (z' i q) := by
     refine (hb i j).trans (XEq.of.Eq ?_)
@@ -279,11 +281,11 @@ private lemma tf
       all_goals try (erw [LengthSlice.eq.SubMin]; simp only [Nat.sub_zero]; omega)
       rfl
   have hr : z' i q = ((A i j - Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : ℝ*) := by
-    have sub_get (M : ℝ ^ [n, u ⊓ n]) (v : Fin n → Fin 1 → ℝ) :
+    have sub_get (M : ℝ* ^ [n, u ⊓ n]) (v : Fin n → Fin 1 → ℝ*) :
       (M - v) i q = M i q - v i 0 := rfl
-    have htr (v : Fin n → ℝ) : (((v : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ) i 0 = v i := rfl
+    have htr (v : Fin n → ℝ*) : (((v : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ) i 0 = v i := rfl
     unfold z'
-    rw [sub_get, htr, Hyperreal.coe_sub]
+    rw [sub_get, htr]
     rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hrows]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack, Matrix.of_apply,
       finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
@@ -296,6 +298,8 @@ private lemma tf
       (try split_ifs) <;> try omega
     all_goals
       try rfl
+    all_goals
+      try rw [← Hyperreal.coe_sub]
   rw [hr] at he ⊢
   rw [show ∀ x : ℝ, Hyperreal.exp x = ↑(Real.exp x) from fun _ => rfl] at he
   have hl := XEqCoeLog.of.XEqCoe.Ne_0 (Real.exp_ne_zero _) he
@@ -303,4 +307,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-21
+-- updated on 2026-12-24

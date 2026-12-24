@@ -318,9 +318,9 @@ function run({ modules, limit, dryRun }) {
   const locks = [];
   let scratch;
   try {
-    locks.push(lock('lean-run-all.lock', !full, full ?
+    locks.push(lock('lean-bulkRun.lock', !full, full ?
       'waiting for another run to finish...' : 'waiting for a full run to finish...'));
-    for (const key of keys) locks.push(lock('lean-run-section-' + key + '.lock', false,
+    for (const key of keys) locks.push(lock('lean-bulkRun.lock.' + key, false,
       'waiting for another run ' + key + ' to finish...'));
     fs.mkdirSync('tmp', { recursive: true });
     scratch = fs.mkdtempSync('tmp/bulk-run-');

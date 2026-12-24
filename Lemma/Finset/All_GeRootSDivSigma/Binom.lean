@@ -1,4 +1,4 @@
-import Lemma.Multiset.AntitoneOnFunPowNesymm
+import Lemma.Real.AntitoneOnFun_Pow_Inv_BraceCond_Le1.All_Le0
 import Theorem.Data.Set.Sets
 
 
@@ -15,7 +15,7 @@ private lemma symmetric_mean_inequality
 -- proof
   intro k hk
   rw [Finset.mem_Ico] at hk
-  have A := Multiset.AntitoneOnFunPowNesymm (s := (Finset.range n).val.map x) (fun y hy => by
+  have A := Real.AntitoneOnFun_Pow_Inv_BraceCond_Le1.All_Le0 (s := (Finset.range n).val.map x) (fun y hy => by
     obtain ⟨i, -, rfl⟩ := Multiset.mem_map.mp hy
     exact (h i).le)
   have B := A (show 1 ≤ k from hk.1) (show 1 ≤ k + 1 by omega) (Nat.le_succ k)

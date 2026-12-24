@@ -66,7 +66,7 @@ def BinaryInfix.func : BinaryInfix → Func
     | `Matrix.hadamard => ⟨100, "⊙", "\\odot"⟩  -- Lean_odot
     | `Bullet.bullet
     | `HSMul.hSMul => ⟨73, "•", "\\bullet"⟩  -- Lean_bullet
-    | `List.cons => ⟨67, "::", "::"⟩  -- LeanConstruct
+    | `List.cons => ⟨67, "::", "::"⟩  -- LeanCons
     | `List.Vector.cons => ⟨67, "::ᵥ", "::_v"⟩  -- LeanVConstruct
     | `Max.max => ⟨68, "⊔", "\\sqcup"⟩  -- Lean_sqcup
     | `Min.min => ⟨69, "⊓", "\\sqcap"⟩  -- Lean_sqcap

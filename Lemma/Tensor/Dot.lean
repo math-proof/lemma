@@ -1,11 +1,6 @@
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.LinearAlgebra.Vandermonde
 import Lemma.Tensor.Dot.eq.SumMul__0
-import Def.Data.Tensor.Sum
 import Lemma.Tensor.Sum.of.Eq
 import Lemma.Matrix.MulOfPowNegChooseOfMulPow.eq.MulOfOfChooseSum
-import Instance.Data.Vector.Basic.Dot
 open Matrix Tensor
 
 
@@ -22,6 +17,20 @@ private lemma Comm
   apply Sum.of.Eq
   apply mul_comm
 
+@[path]
+private lemma ndarray_Comm
+  [CommMagma α] [Add α] [Zero α]
+-- given
+  (X Y : NDArray α [n]) :
+-- imply
+  X ⬝ᵥ Y = Y ⬝ᵥ X := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  simp
+  congr 1
+  funext a
+  exact _root_.mul_comm _ _
 
 @[path]
 private lemma col_transform
@@ -35,7 +44,6 @@ private lemma col_transform
     (Matrix.of fun (i : Fin n) (j : Fin (m - d)) => ((j : ℝ) + δ) ^ (i : ℕ) * x ^ (j : ℕ)) := by
 -- proof
   exact MulOfMulPowOfPowNegChoose.eq.MulOfChooseSumOf
-
 
 @[path]
 private lemma row_transform
@@ -52,4 +60,4 @@ private lemma row_transform
 
 
 -- created on 2020-08-16
--- updated on 2026-10-26
+-- updated on 2026-12-24

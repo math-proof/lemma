@@ -45,11 +45,10 @@ export function parseArgs(argv) {
       throw new Error('usage: node scripts/lemmaMove.js --lemma <name> [--suffix <name>] [--dry-run] <file.lean>');
     return { from: positional[0], lemma, dryRun, ...(suffix !== undefined && { suffix: validateSuffix(suffix) }) };
   }
-  if (dryRun) throw new Error('--dry-run requires --lemma');
   if (positional.length > 2) {
     throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
   }
-  return { from: positional[0], to: positional[1], suffix };
+  return { from: positional[0], to: positional[1], suffix, ...(dryRun && { dryRun }) };
 }
 
 /** An explicit suffix becomes the published path component, so it must be a lowercase module part. */
@@ -113,11 +112,49 @@ export function renamePrivateLemma(source, from, to, today) {
   return content.replace(/([^\n])$/, '$1\n') + '-- updated on ' + today + '\n';
 }
 
+// Rename source bindings before shortening qualified destination references.
+// A reference to the destination main must remain main after this pass.
+function disambiguateSource(source, destination, name) {
+  const declarations = text => {
+    const result = new Map();
+    mapLeanCode(text, code => {
+      for (const match of code.matchAll(/^(?:@\[.*?\]\s*)?((?:private |public |noncomputable )*)(?:lemma|theorem|def|abbrev)\s+([\p{L}\p{N}_'!?]+)/gmu))
+        result.set(match[2], match[1].includes('private'));
+      return code;
+    });
+    return result;
+  };
+  const existing = declarations(destination);
+  const incoming = declarations(source);
+  const published = exportedPathDeclarations(compileLemmaSource(source));
+  const replacements = new Map();
+  if (incoming.get('main')) {
+    if (existing.has(name) || incoming.has(name)) throw new Error('Duplicate merge name ' + name);
+    replacements.set('main', name);
+  }
+  for (const [id, local] of incoming) {
+    if (id === 'main' || !existing.has(id)) continue;
+    if (!local || published.has(shortDeclarationSuffix(id)))
+      throw new Error('Conflicting published declaration ' + id);
+    const fresh = name + '_' + id;
+    if (referencePattern(fresh).test(source + '\n' + destination))
+      throw new Error('Conflicting helper name ' + fresh);
+    replacements.set(id, fresh);
+  }
+  if (!replacements.size) return source;
+  const pattern = referencePattern(...replacements.keys());
+  const active = new Set();
+  return mapLeanCode(source, code => code.replace(pattern, (id, at) => {
+    const prefix = code.slice(0, at);
+    if (/\bprivate\s+(?:noncomputable\s+)?(?:lemma|theorem|def|abbrev)\s+$/.test(prefix)) active.add(id);
+    return active.has(id) ? replacements.get(id) : id;
+  }));
+}
+
 export function mergeSource(source, destination, name, today, options = {}) {
-  const main = privateLemma('main');
-  const rename = (line) => line.replace(main, 'private lemma ' + name);
+  source = disambiguateSource(source, destination ?? '', name);
   if (destination === undefined) {
-    let content = source.replace(/^private lemma main(?=\s|:|$)/gm, 'private lemma ' + name);
+    const content = source;
     if (/^-- updated on /m.test(content)) {
       return content.replace(/^-- updated on .*/gm, '-- updated on ' + today);
     }
@@ -146,7 +183,7 @@ export function mergeSource(source, destination, name, today, options = {}) {
     const optionKey = optionLineKey(line);
     if (optionKey && seenOptions.has(optionKey)) continue;
     if (optionKey) seenOptions.add(optionKey);
-    body.push(rename(line));
+    body.push(line);
   }
   if (realDst) {
     const rewritten = rewriteDestinationReferences(body.join('\n'), {
@@ -644,7 +681,12 @@ export function errorFingerprints(output, renamed) {
       add(`${normalizePath(located[1])}: ${normalizeMessage(located[2])}`);
       continue;
     }
-    if (/^error:/.test(line) && !/build failed/i.test(line)) add(normalizeMessage(line.trim()));
+    // Lake reports a failed dependency without a line or column. Compare
+    // the moved file's path as above, retaining the failing import itself.
+    const dependency = /^error: (.+\.lean): (bad import .+)$/.exec(line);
+    if (dependency) {
+      add(`error: ${normalizePath(dependency[1])}: ${normalizeMessage(dependency[2])}`);
+    } else if (/^error:/.test(line) && !/build failed/i.test(line)) add(normalizeMessage(line.trim()));
   }
   return errors;
 }
@@ -924,6 +966,8 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
     return false;
   };
   const hasDstOpen = new RegExp('open(?: [\\p{L}\\p{N}_.]+)* ' + escapeRegex(dstPackage) + '\\b', 'u');
+  const sibling = suffix => sublemma && [...(allowedShort ?? [])].some(part =>
+    part && suffix.startsWith(part) && !/[\p{L}\p{N}_'!?]/u.test(suffix[part.length] ?? ''));
   const oldImport = new RegExp('^import Lemma\\.' + srcPattern + '\\b', 'm');
   const oldImportLine = new RegExp('^import Lemma\\.' + srcPattern + '\\b[^\\n]*(?:\\n|$)', 'gm');
   const newImport = new RegExp('^import Lemma\\.' + escapeRegex(realDst) + '\\b', 'm');
@@ -937,7 +981,7 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
     content = content.replace(qualified, (match, prefix, suffix) => {
       const head = prefix.replace(/\.$/, '').split('.')[0];
       if (head && head !== 'Lemma') return match;
-      return prefix + dst + suffix;
+      return prefix + (sibling(suffix) ? realDst : dst) + suffix;
     });
     const isLemmaFile = !file || path.relative(root, file).split(path.sep)[0] === 'Lemma';
     if (srcPackage !== dstPackage && isLemmaFile && hasShortReference(content)) {
@@ -951,7 +995,7 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
     if ((srcPackage === dstPackage || srcShort !== dstShort) && hasDstOpen.test(content)) {
       content = content.replace(short, (match, prefix, suffix) => {
         if (allowedShort && !allowedShort.has(suffix)) return match;
-        return prefix + dstShort + suffix;
+        return prefix + (sibling(suffix) ? realDst.slice(dstPackage.length + 1) : dstShort) + suffix;
       });
     }
     return content;
@@ -1126,6 +1170,9 @@ function renameModule(from, to, options = {}) {
     })
     : makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast: sourceAst() });
   const skipBuild = process.env.LEMMA_MOVE_SKIP_BUILD === '1';
+  const mergedSource = sublemma && !sameFile
+    ? mergeSource(source, destinationExists ? fs.readFileSync(dstFile, 'utf8') : undefined, sublemma, today, { realDst })
+    : null;
 
   // Discover affected callers before mutation so their pre-operation build can
   // serve as the baseline for tolerating existing failures.
@@ -1149,6 +1196,21 @@ function renameModule(from, to, options = {}) {
   }
   const callerTargets = [...new Set([...affectedFiles].map((file) => lakeTarget(file)).filter(Boolean))];
   const dstTarget = lakeTarget(dstFile);
+  if (options.dryRun) {
+    const preview = sameFile ? renamePrivateLemma(source, srcLemma, dstLemma, today) : mergedSource ?? source;
+    const planned = rewrite(preview, dstFile);
+    console.log('dry-run: ' + src + ' -> ' + dst);
+    if (mergedSource) {
+      const exports = exportedPathDeclarations(compileLemmaSource(planned));
+      for (const suffix of exportedPathDeclarations(sourceAst()).keys()) {
+        const target = suffix || '.' + sublemma;
+        if (!exports.has(target)) throw new Error('Missing merged export ' + target);
+        console.log(src + suffix + ' -> ' + realDst + target);
+      }
+    }
+    for (const change of changes) console.log('would update', change.file);
+    return;
+  }
   const fileBackups = new Map();
   const remember = (file) => {
     if (!fileBackups.has(file)) fileBackups.set(file, isFile(file) ? fs.readFileSync(file) : null);
@@ -1191,10 +1253,9 @@ function renameModule(from, to, options = {}) {
       console.log('rename private lemma ' + srcLemma + ' -> private lemma ' + dstLemma + ' in ' + srcFile);
       fs.writeFileSync(srcFile, renamePrivateLemma(source, srcLemma, dstLemma, today));
     } else if (sublemma) {
-      const destination = destinationExists ? fs.readFileSync(dstFile, 'utf8') : undefined;
       console.log((destinationExists ? 'merge ' + srcFile + ' -> ' + dstFile : 'create ' + dstFile + ' from ' + srcFile) +
         ' as private lemma ' + sublemma);
-      fs.writeFileSync(dstFile, mergeSource(source, destination, sublemma, today, { realDst }), { flag: destinationExists ? 'w' : 'wx' });
+      fs.writeFileSync(dstFile, mergedSource, { flag: destinationExists ? 'w' : 'wx' });
       console.log('rm', srcFile);
       fs.unlinkSync(srcFile);
       if (isFile(srcEcho)) {
@@ -1461,7 +1522,7 @@ export function main(argv = process.argv.slice(2)) {
   const { from, to, suffix, lemma, dryRun } = parseArgs(argv);
   if (lemma) return extractLemmaFile(from, lemma, dryRun, suffix);
   if (!from) throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
-  renameModule(from, to, { suffix });
+  renameModule(from, to, { suffix, dryRun });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

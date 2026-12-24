@@ -180,7 +180,29 @@ function lakeTarget(file) {
   return file.slice(0, -'.lean'.length).replaceAll('/', '.');
 }
 
-function lakeBuild(module) {
+/**
+ * Owner from the nearest AGENTS.md walking up from the file.
+ * Agent name is the folder name, e.g. `Lemma/Tensor/**` → `Tensor`.
+ */
+export function ownerOf(file) {
+  const abs = path.resolve(ROOT, file);
+  const rootDir = path.resolve(ROOT);
+  let dir = path.dirname(abs);
+  while (true) {
+    if (fs.existsSync(path.join(dir, 'AGENTS.md'))) {
+      return path.resolve(dir) === rootDir ? 'root' : path.basename(dir);
+    }
+    if (path.resolve(dir) === rootDir) return 'root';
+    const parent = path.dirname(dir);
+    if (parent === dir) return 'root';
+    dir = parent;
+  }
+}
+
+const BLAST_RADIUS_LOCK = '/tmp/lean-blast_radius.lock';
+
+function lakeBuild(file) {
+  const module = lakeTarget(file);
   console.error(`lake build ${module}`);
   const result = spawnSync('lake', ['build', module], {
     cwd: ROOT,
@@ -188,15 +210,41 @@ function lakeBuild(module) {
     stdio: 'inherit',
   });
   if (result.error) throw new Error(`could not run lake build ${module}: ${result.error.message}`);
-  return result.status === 0;
+  if (result.status === 0) return true;
+  const owner = ownerOf(file);
+  console.error(`error: lake build ${module} failed`);
+  console.error(`please notify @${owner} to repair ${file}`);
+  return false;
+}
+
+function withBlastRadiusLock(fn) {
+  const fd = fs.openSync(BLAST_RADIUS_LOCK, 'a');
+  try {
+    let result = spawnSync('flock', ['-n', '-E', '75', '3'], {
+      stdio: ['ignore', 'ignore', 'inherit', fd],
+    });
+    if (result.status === 75) {
+      console.error('waiting for another blast_radius --build to finish...');
+      result = spawnSync('flock', ['-x', '3'], {
+        stdio: ['ignore', 'ignore', 'inherit', fd],
+      });
+    }
+    if (result.error) throw result.error;
+    if (result.status !== 0) throw new Error(`Cannot lock ${BLAST_RADIUS_LOCK}: flock exited ${result.status}`);
+    return fn();
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 function buildSequentially(files) {
-  let failed = false;
-  for (const file of files) {
-    if (!lakeBuild(lakeTarget(file))) failed = true;
-  }
-  if (failed) process.exitCode = 1;
+  withBlastRadiusLock(() => {
+    let failed = false;
+    for (const file of files) {
+      if (!lakeBuild(file)) failed = true;
+    }
+    if (failed) process.exitCode = 1;
+  });
 }
 
 function main(args) {

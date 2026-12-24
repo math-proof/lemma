@@ -47,7 +47,7 @@ LEAN_CLASSES = (
     "LeanCond",
     "LeanCondBar",
     "LeanConj",
-    "LeanConstruct",
+    "LeanCons",
     "LeanCube",
     "LeanCubicRoot",
     "LeanDeclarationEquations",

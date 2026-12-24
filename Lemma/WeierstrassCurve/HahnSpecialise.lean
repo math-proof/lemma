@@ -1,5 +1,5 @@
 import Lemma.WeierstrassCurve.ReduceHom
-import Lemma.HahnSeries.SpecialisationVocab
+import Lemma.WeierstrassCurve.SpecialisationVocab
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.GroupTheory.OrderOfElement

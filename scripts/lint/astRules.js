@@ -17,6 +17,8 @@ import { defBodyExactWarning } from '../defPath.js';
 export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'decl-grouping', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
+AST_RULES.add('prefer-pi');
+AST_RULES.add('prefer-sin-cos');
 AST_RULES.add('prefer-infix-heq');
 AST_RULES.add('paren-redundant-proj');
 AST_RULES.add('have-outside-and');
@@ -27,6 +29,7 @@ AST_RULES.add('if-decide');
 AST_RULES.add('unused-tactic-option');
 AST_RULES.add('tactic-intro-underscores');
 AST_RULES.add('set-option-header');
+AST_RULES.add('fin-getelem-proof');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -548,16 +551,71 @@ function getelemExplicitApp(ctx, node) {
         1);
 }
 
+// Both Nat instances below apply the receiver to exactly ⟨index, proof⟩.
+// Other GetElem instances can implement different lookups even for the same bound.
+function finGetElemProof(ctx, sink, node, scope) {
+    const { LeanGet, LeanToken, LeanColon, LeanAngleBracket, LeanArgsCommaSeparated,
+        LeanArgsSpaceSeparated, Lean_rightarrow } = Lean.classes;
+    if (node.parent instanceof LeanGet && node.parent.lhs === node) return;
+    const indices = [];
+    let base = node;
+    while (base instanceof LeanGet) {
+        const cast = unwrapParens(base.rhs);
+        if (!(cast instanceof LeanColon) || !(cast.lhs instanceof LeanAngleBracket)) return;
+        const pair = cast.lhs.arg;
+        if (!(pair instanceof LeanArgsCommaSeparated) || pair.args.length !== 2) return;
+        const fin = unwrapParens(cast.rhs);
+        if (!(fin instanceof LeanArgsSpaceSeparated) || fin.args.length !== 2 || fin.args[0].text !== 'Fin') return;
+        // Without the constructor's expected Nat type, a Fin variable would
+        // select the original Fin instance instead of the Nat instance.
+        const value = unwrapParens(pair.args[0]);
+        if (value instanceof LeanToken && scope.get(value.text) &&
+            !['ℕ', 'Nat'].includes(String(unwrapParens(scope.get(value.text))))) return;
+        indices.push({ bound: String(fin), pair: pair.args });
+        base = base.lhs;
+    }
+    if (!(base instanceof LeanToken)) return;
+    let type = unwrapParens(scope.get(base.text));
+    const matrix = 'Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt';
+    const fn = 'Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt';
+    const needed = new Set();
+    let suggestion = base.text;
+    let column = false;
+    for (const { bound, pair: [index, proof] } of indices.reverse()) {
+        if (type instanceof Lean_rightarrow) {
+            if (String(unwrapParens(type.lhs)) !== bound) return;
+            needed.add(fn);
+            type = unwrapParens(type.rhs);
+        } else {
+            if (finMatrixIndexType(type, column ? 1 : 0) !== bound) return;
+            needed.add(column ? fn : matrix);
+            if (column) type = null;
+            column = true;
+        }
+        if (suggestion !== base.text) suggestion = '(' + suggestion + ')';
+        suggestion += `[${index}]'(${unwrapParens(proof)})`;
+    }
+    for (const { module } of ctx.scan?.imports ?? []) {
+        needed.delete(module);
+        // The general Matrix instance publicly imports the function lookup theorem.
+        if (module === 'Instance.GetElem.Matrix.Type.Function.Fun_True' ||
+            module === 'Theorem.GetElem.EqGet.Lt.Nat.FunctionFin') needed.delete(fn);
+    }
+    const hints = [...needed].map(m => `\`import ${m}\``).join(' and ');
+    sink.warnAst('fin-getelem-proof', node, `Use \`${suggestion}\`` +
+        (hints ? `; if the Nat lookup is unavailable, add ${hints}` : ''), 1);
+}
+
 /** Tactics whose space-separated argument list is a list of bound names, not an application. */
 const INTRO_TACTICS = new Set(['intro', 'intros', 'rintro', 'rintros', 'obtain', 'rcases', 'introFacts']);
 
 /**
- * Row index type of a `Fin`-indexed matrix binder type, or null. Accepts the `α ^ [m, n]`
+ * Row or column index type of a `Fin`-indexed matrix binder type, or null. Accepts the `α ^ [m, n]`
  * sugar (→ `Fin m`) and the explicit `Matrix (Fin m) (Fin n) α`. The shipped
  * `GetElem (Matrix m n α) m (n → α)` instance indexes rows by `m`, so only a `Fin`-headed row
  * index maps onto the Fin getElem style; `Matrix m n α` with a non-`Fin` `m` is left alone.
  */
-function finMatrixRowType(type) {
+function finMatrixIndexType(type, axis = 0) {
     const { LeanPow, LeanBracket, LeanArgsCommaSeparated, LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
     const t = unwrapParens(type);
     // `α ^ [m, n]` → `Matrix (Fin m) (Fin n) α`, row index `Fin m`
@@ -566,13 +624,13 @@ function finMatrixRowType(type) {
         if (!(tail instanceof LeanBracket)) return null;
         const parts = unwrapParens(tail.arg);
         if (!(parts instanceof LeanArgsCommaSeparated) || parts.args.length !== 2) return null;
-        return `Fin ${String(unwrapParens(parts.args[0])).trim()}`;
+        return `Fin ${String(unwrapParens(parts.args[axis])).trim()}`;
     }
     // `Matrix (Fin m) (Fin n) α`, row index `Fin m`
     if (t instanceof LeanArgsSpaceSeparated && t.args.length >= 3) {
         const head = t.args[0];
         if (!(head instanceof LeanToken) || head.text !== 'Matrix') return null;
-        const row = unwrapParens(t.args[1]);
+        const row = unwrapParens(t.args[1 + axis]);
         if (row instanceof LeanArgsSpaceSeparated) {
             const fin = row.args[0];
             if (fin instanceof LeanToken && fin.text === 'Fin') return String(row).trim();
@@ -675,7 +733,7 @@ function finGetElemApp(ctx, sink, decl) {
             if (head instanceof LeanToken && head.text === 'Fin') addNames(n.lhs, { kind: 'fun' });
             continue;
         }
-        const row = finMatrixRowType(type);
+        const row = finMatrixIndexType(type);
         if (row) addNames(n.lhs, { kind: 'matrix', row });
     }
     if (!binders.size) return;
@@ -1916,6 +1974,31 @@ function preferImaginaryUnit(sink, node, scope) {
         'write `I` where it resolves to `Complex.I` (use `open Complex (I)` if needed)', 1);
 }
 
+/** `Real.pi` → `π`. Skip a locally bound `Real` or `π` (Random measures use `π`). */
+function preferPi(sink, node, scope) {
+    const { LeanProperty, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanProperty) || !(node.lhs instanceof LeanToken) || node.lhs.text !== 'Real' ||
+        !(node.rhs instanceof LeanToken) || node.rhs.text !== 'pi' || scope.has('Real') || scope.has('π')) return;
+    sink.warnAst('prefer-pi', node, 'Real.pi should be simplified to π', 1);
+}
+
+/** `Real.sin _` → `_.sin`, and the same for `cos`. Lemma names stay as written. */
+function preferSinCos(sink, node, scope) {
+    const { LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanParenthesis } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || node.args?.length !== 2 || scope.has('Real')) return;
+    const [head, arg] = node.args;
+    if (!(head instanceof LeanProperty) || !(head.lhs instanceof LeanToken) || head.lhs.text !== 'Real' ||
+        !(head.rhs instanceof LeanToken) || (head.rhs.text !== 'sin' && head.rhs.text !== 'cos')) return;
+    const field = head.rhs.text;
+    const operand = String(arg ?? '').replace(/\s+/g, ' ').trim();
+    if (!operand) return;
+    const recv = arg instanceof LeanToken || arg instanceof LeanParenthesis ? operand : `(${operand})`;
+    const shown = String(node).replace(/\s+/g, ' ').trim();
+    sink.warnAst('prefer-sin-cos', node,
+        `\`${shown}\` should be simplified to \`${recv}.${field}\``,
+        1, null, shown, null, true);
+}
+
 /**
  * `Real.sqrt x` → `√x`: the repository's `√` is `Root.sqrt` (priority 1001) and the
  * `Root ℝ` instance is `Real.sqrt`, so at a call site the two agree. Only applications
@@ -1999,7 +2082,7 @@ function sumPatternBindings(value, type) {
  * declared type *head* is compared (no elaboration); `simp [Fin.ropeEven]` has no argument and is
  * therefore never flagged. Not an AGENTS.md rule (user request).
  */
-function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
+function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqrt, heq, finProof }) {
     if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by render.js --echo
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
@@ -2119,9 +2202,12 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
 
     const walkTerm = (node, scope) => {
         if (!node || typeof node !== 'object') return;
+        if (finProof && node instanceof LeanGet) finGetElemProof(ctx, sink, node, scope);
         if (cube && node instanceof Lean.classes.LeanPow) preferCubeRoot(ctx, sink, node, scope);
         if (imaginary && node instanceof LeanProperty) preferImaginaryUnit(sink, node, scope);
+        if (pi && node instanceof LeanProperty) preferPi(sink, node, scope);
         if (node instanceof LeanArgsSpaceSeparated) {
+            if (sincos) preferSinCos(sink, node, scope);
             if (sqrt) preferSqrtNotation(ctx, sink, node, scope);
             if (heq && node.args.length === 3) {
                 const [head, lhs, rhs] = node.args;
@@ -2754,8 +2840,11 @@ export function astRules(ctx, tree) {
         dot: enabled('dot-notation'),
         cube: enabled('prefer-cube-root'),
         imaginary: enabled('prefer-imaginary-unit'),
+        pi: enabled('prefer-pi'),
+        sincos: enabled('prefer-sin-cos'),
         sqrt: enabled('prefer-sqrt-notation'),
         heq: enabled('prefer-infix-heq'),
+        finProof: enabled('fin-getelem-proof'),
     };
     const checkNotation = Object.values(notation).some(Boolean);
     const editedTerms = new Map();

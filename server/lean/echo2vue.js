@@ -398,7 +398,7 @@ export function prepareEchoSource(tree) {
   return { codeStr, echoPositions, parserErrors };
 }
 
-const LEAN_BUILD_LOCK = '/tmp/lean-build.lock';
+const LEAN_BUILD_LOCK = '/tmp/lean-echo2vue.lock';
 const LEAN_BUILD_LOCK_RETRY_MS = 100;
 
 /**

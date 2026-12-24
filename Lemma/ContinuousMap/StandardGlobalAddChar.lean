@@ -1,5 +1,5 @@
 import Mathlib.RingTheory.Trace.Basic
-import Lemma.PadicInt.StandardGlobalAddCharRat
+import Lemma.Rat.StandardGlobalAddCharRat
 import Structure.NumberField_StandardGlobalAddChar
 
 set_option autoImplicit false

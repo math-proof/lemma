@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.HahnSeries.X0
+import Lemma.LaurentSeries.X0
 import Abbrev.ModularCurve_IgusaScheme
 import Lemma.Scheme.TwoChartIntegralModel
 import Abbrev.ModularCurve_HpoolLevelRing

@@ -141,6 +141,8 @@ export const RULES = {
     'prefer-unicode-pow': null,
     'prefer-cube-root': null,
     'prefer-imaginary-unit': null,
+    'prefer-pi': null,
+    'prefer-sin-cos': null,
     'prefer-infix-heq': null,
     // Notation/AGENTS.md: prefer `√` (`Root.sqrt`) over `Real.sqrt` at call sites
     'prefer-sqrt-notation': null,
@@ -226,6 +228,7 @@ export const RULES = {
     'unused-private-lemma': null,
     'lemma-main-name': 'Lemma convention: every Lemma file must have a `lemma main` attributed with `@[path]` (helpers keep their descriptive names)',
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
+    'fin-getelem-proof': "Prefer X[i]'(hi) over an explicit Fin constructor in a matrix or function lookup",
     // not an AGENTS.md rule (user request): explicit `getElem a i h` → `a[i]'h`
     'getelem-explicit-app': null,
     // not an AGENTS.md rule (user request via Tensor): `if decide p then a else b` → `if p then a else b`

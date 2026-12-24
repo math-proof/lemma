@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.QuaternionAlgebra_Order
-import Lemma.QuaternionAlgebra.ReducedNorm
+import Lemma.MvPolynomial.ReducedNorm
 open scoped Quaternion
 open Polynomial
 

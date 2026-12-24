@@ -230,6 +230,9 @@ export class LeanEq extends LeanRelational {
     /** @param {{leaves: Map<string, number>, binders: string[]}} [ctx] */
     toJSON(ctx = { leaves: new Map() }) {
         if (this.inProbEvent()) return this.rhs.toJSON(ctx);
+        // Almost-everywhere equality `=ᵐ[μ]`. The measure is not a JSON child.
+        if (this.superscript === 'ᵐ')
+            return { MEq: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
         return super.toJSON(ctx);
     }
 

@@ -540,7 +540,7 @@ export function unwrappedCommand(node) {
 }
 
 // Inspect written signature types only. Body expressions do not determine placement.
-function matrixNotationWarnings(signature) {
+export function matrixNotationWarnings({ explicit, binders, returnNode }) {
   const warnings = [];
   const seen = new Set();
   const atom = (n) => ["LeanToken", "LeanProperty", "LeanParenthesis"].includes(cls(n))
@@ -560,8 +560,8 @@ function matrixNotationWarnings(signature) {
     }
     for (const child of node.args || []) visit(child);
   }
-  for (const binder of signature.explicit) visit(binder.typeNode);
-  visit(signature.returnNode);
+  for (const binder of explicit ?? binders) visit(binder.typeNode);
+  visit(returnNode);
   return warnings;
 }
 

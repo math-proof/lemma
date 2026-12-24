@@ -524,7 +524,7 @@ export class Lean extends IndentedNode {
     }
 
     insert_construct(caret) {
-        return caret.push_binary(L.LeanConstruct);
+        return caret.push_binary(L.LeanCons);
     }
 
     insert_else(caret) {
@@ -1083,7 +1083,6 @@ export class Lean extends IndentedNode {
             case 'lemma':
             case 'set_option':
             case 'class':
-            case 'instance':
             case 'macro':
             case 'syntax':
             case 'structure':
@@ -1091,6 +1090,13 @@ export class Lean extends IndentedNode {
             case 'inductive':
             case 'initialize':
             case 'macro_rules':
+                return this.append(declClassName(token), 'delspec');
+            case 'instance':
+                // Inside @[local instance], instance is an attribute name.
+                for (let p = this; p && !(p instanceof L.LeanModule); p = p.parent) {
+                    if (p instanceof L.LeanBracket && p.parent instanceof L.LeanDecorator && !p.is_closed)
+                        return this.parent.insert_word(this, token);
+                }
                 return this.append(declClassName(token), 'delspec');
             case 'infixr':
             case 'infixl':
@@ -1152,22 +1158,14 @@ export class Lean extends IndentedNode {
                 return this.append(`Lean_${token}`, 'operator');
             }
             case 'local': {
-                // `local notation` stays a word. `local instance` after a closed
-                // `@[…]` is the declaration the attribute modifies. `local prefix`
-                // and `local infixr` are notation declarations like `scoped` ones.
+                // A local declaration can start a command or follow `@[…]`.
+                // `local notation` still follows the ordinary word path.
                 let i = self.start_idx + 1;
                 while (tokens[i] === ' ') i++;
                 const decl = tokens[i];
-                if (this instanceof L.LeanBracket && this.is_closed && this.parent instanceof L.LeanDecorator) {
-                    if (
-                        decl === 'instance' || decl === 'lemma' || decl === 'theorem' ||
-                        decl === 'def' || decl === 'abbrev'
-                    ) {
-                        self.start_idx = i;
-                        return this.push_accessibility(declClassName(decl), 'local');
-                    }
-                }
                 if (
+                    decl === 'instance' || decl === 'lemma' || decl === 'theorem' ||
+                    decl === 'def' || decl === 'abbrev' ||
                     decl === 'infixr' || decl === 'infixl' || decl === 'infix' ||
                     decl === 'prefix' || decl === 'postfix'
                 ) {
@@ -1639,7 +1637,7 @@ export class Lean extends IndentedNode {
                     if (tokens[self.start_idx + 1] === 'ᵥ') {
                         self.start_idx++;
                         const node = caret && caret.parent;
-                        if (node instanceof L.LeanConstruct) node.subscript = 'ᵥ';
+                        if (node instanceof L.LeanCons) node.subscript = 'ᵥ';
                     }
                     return caret;
                 }

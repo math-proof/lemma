@@ -1,4 +1,4 @@
-import Lemma.HahnSeries.QAdicPlace
+import Lemma.Valuation.QAdicPlace
 import Theorem.LaurentSeries.ArithmeticGalois
 import Lemma.LaurentSeries.QExpansionDiff
 import Theorem.NumberTheory.ModularCurve.ThetaCoeff

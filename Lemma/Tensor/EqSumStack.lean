@@ -31,9 +31,9 @@ private lemma fn
 -- given
   (X : Fin 1 → Tensor α s) :
 -- imply
-  ∑ i < 1, X[i] = X[0] := by
+  ∑ i < 1, X i = X 0 := by
 -- proof
-  rw [← main X[0]]
+  rw [← main (X 0)]
   congr 1
 
 @[path]

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Lemma.HahnSeries.X0
+public import Lemma.LaurentSeries.X0
 public import Def.ModularCurve_KroneckerTransport
 
 

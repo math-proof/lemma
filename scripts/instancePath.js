@@ -32,6 +32,7 @@ import { cls } from "./lemmaSection.js";
 import {
   classNameOfType,
   compileForDefPath,
+  matrixNotationWarnings,
   namespaceName,
   unwrappedCommand,
 } from "./defPath.js";
@@ -351,8 +352,10 @@ export function instancePaths(filePath, options = {}) {
     if (options.instance && options.instance !== fullName && options.instance !== shortName) return;
     const suggestion = suggestedInstancePath(enclosing.join("."), signature);
     const expected = suggestion?.path || null;
+    const warnings = signature ? matrixNotationWarnings(signature) : [];
     instances.push({
       name: fullName,
+      ...(warnings.length ? { warnings } : {}),
       anonymous: !shortName,
       line: node.line,
       namespace: enclosing.join("."),
@@ -419,6 +422,10 @@ function cli() {
       throw new Error("Usage: node scripts/instancePath.js [--json|--table] [--instance <name>] <file.lean>");
     }
     const report = instancePaths(file, { instance: options.get("--instance") });
+    if (!options.has("--json")) {
+      for (const instance of report.instances)
+        for (const warning of instance.warnings ?? []) console.warn(warning);
+    }
     if (options.has("--json")) console.log(JSON.stringify(report, null, 2));
     else if (options.has("--table")) console.log(renderTable(report.instances));
     else console.log(renderLines(report.instances));

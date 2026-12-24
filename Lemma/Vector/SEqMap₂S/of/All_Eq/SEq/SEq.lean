@@ -37,11 +37,11 @@ private lemma Fun
   {b' : Fin n' → β}
   {f f' : α → β → γ}
 -- given
-  (h_a : a ≃ a')
-  (h_b : b ≃ b')
+  (h_a : SEq (Vector := fun k => Fin k → α) a a')
+  (h_b : SEq (Vector := fun k => Fin k → β) b b')
   (h : ∀ i, f a[i] b[i] = f' a'[Fin.cast h_a.left i] b'[Fin.cast h_b.left i]) :
 -- imply
-  Function.map₂ a f b ≃ Function.map₂ a' f' b' := by
+  SEq (Vector := fun k => Fin k → γ) (Function.map₂ a f b) (Function.map₂ a' f' b') := by
 -- proof
   have h_n : n = n' := h_a.left
   subst h_n
@@ -54,4 +54,4 @@ private lemma Fun
 
 
 -- created on 2026-01-11
--- updated on 2026-11-30
+-- updated on 2026-12-24

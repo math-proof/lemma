@@ -1,7 +1,7 @@
 import Mathlib
 import Def.AlgebraicGeometry_TwoChartCechCupProduct
 import Lemma.Scheme.TwoAffineOpenCoverKaehler
-import Lemma.HahnSeries.TwoChartCechLaurentChart
+import Lemma.LaurentSeries.TwoChartCechLaurentChart
 import Def.AlgebraicGeometry_TwoChartCechSerrePairingInt
 
 set_option autoImplicit false

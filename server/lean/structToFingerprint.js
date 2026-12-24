@@ -32,7 +32,7 @@ const KIND_HEAD = {
   and: 'And',
   or: 'Or',
   iff: 'Iff',
-  cons: 'Construct',
+  cons: 'Cons',
   mem: 'In',
 };
 

@@ -82,7 +82,7 @@ export const token2classname = Object.freeze({
     '⊔': 'Lean_sqcup',
     '⊓': 'Lean_sqcap',
     '++': 'LeanAppend',
-    '::': 'LeanConstruct',
+    '::': 'LeanCons',
     '→': 'Lean_rightarrow',
     '↪': 'Lean_hookrightarrow',
     '↦': 'Lean_mapsto',

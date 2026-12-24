@@ -91,6 +91,8 @@ Two passes:
 - `Int.gcd_pos_of_ne_zero_left b (NeZero.ne a)` has an implicit integer receiver. The rule suggests `a.gcd_pos_of_ne_zero_left b (NeZero.ne a)` when it can identify `a` from this proof. Otherwise it stays silent.
 - `prefer-cube-root` suggests `∛x` for `x ^ (1 / 3 : ℝ)` or `x ^ (1 / 3 : ℂ)` when the AST establishes a matching base type. The warning names the module that supplies the notation and instances when an explicit import is absent.
 - `prefer-imaginary-unit` suggests `I` for `Complex.I` and mentions `open Complex (I)` when needed. Locally bound names are checked for shadowing.
+- `prefer-pi` warns `Real.pi should be simplified to π`. A locally bound `Real` or `π` is left alone.
+- `prefer-sin-cos` warns that `Real.sin _` should be simplified to `_.sin`, and the same for `cos`. Lemma names such as `Real.sin_pi_sub` stay as written.
 - `prefer-unicode-type` suggests `ℝ₊` for `ENNReal` in type annotations, including compound types.
 - `prefer-infix-heq` suggests the built-in `a ≍ b` notation for `HEq a b`.
 - `fin-append-infix` suggests `a ++ b` for `Fin.append a b` (`instHAppendFinFun` in `Instance/Data/Fin/Append.lean`). `Fin.append_left` and `Fin.append_right` are not that application. A parenthesized unary minus prints without the grouping parens (`-x[d:] ++ x[:d]`).

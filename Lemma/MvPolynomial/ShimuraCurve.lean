@@ -1,5 +1,5 @@
-import Lemma.QuaternionAlgebra.EichlerOrder
-import Lemma.QuaternionAlgebra.ReducedNorm
+import Lemma.Submodule.EichlerOrder
+import Lemma.MvPolynomial.ReducedNorm
 import Def.ModularCurve_UniformizedHeckeCurve
 import Lemma.Scheme.AlgebraicCurveBaseChangeGalois
 import Instance.AlgebraicCurve_IsCurveOver

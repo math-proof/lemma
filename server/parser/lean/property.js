@@ -238,22 +238,10 @@ export class LeanProperty extends LeanBinary {
                 case 'tan':
                 case 'cot':
                 case 'arctan': {
-                    // `Real.sin` / `Hyperreal.sin` / `Real.arctan` — namespace prefix drops
-                    // (applied form is LeanArgs). `θ.sin` / `θ.arctan` keep the receiver.
-                    if (lhs instanceof L.LeanToken) {
-                        switch (lhs.text) {
-                            case 'Real':
-                            case 'Complex':
-                            case 'Hyperreal':
-                            case 'Cos':
-                            case 'Sin':
-                            case 'Tan':
-                            case 'Cot':
-                            case 'Log':
-                            case 'Arctan':
-                                return [];
-                        }
-                    }
+                    // Only the method form `x.cos` / `θ.arctan` supplies a receiver.
+                    // Namespace calls such as `Real.cos` / `Real.arctan` stay dotted.
+                    if (LeanProperty.isNamespace(lhs))
+                        break;
                     return [this.lhs.toLatex(syntax)];
                 }
                 case 'fmod':
@@ -377,28 +365,13 @@ export class LeanProperty extends LeanBinary {
                 case 'tan':
                 case 'cot':
                 case 'arctan': {
-                    // Namespace `Hyperreal.sin` / `Real.arctan` → `\sin` / `\tan^{-1}`.
-                    // Method `θ.sin` and composed `θ.arctan.sin` use the same commands.
-                    const cmd = rhs.text === 'arctan'
-                        ? '\\tan^{-1}'
-                        : `\\${rhs.text}`;
-                    if (lhs instanceof L.LeanToken) {
-                        switch (lhs.text) {
-                            case 'Real':
-                            case 'Complex':
-                            case 'Hyperreal':
-                            case 'Cos':
-                            case 'Sin':
-                            case 'Tan':
-                            case 'Cot':
-                            case 'Log':
-                            case 'Arctan':
-                                return rhs.text === 'arctan'
-                                    ? '\\tan^{-1}'
-                                    : `\\${rhs.text}`;
-                        }
-                    }
-                    return `${cmd} {%s}`;
+                    // Method `θ.cos` / `θ.arctan` → `\cos` / `\tan^{-1}`.
+                    // Namespace `Real.cos` / `Real.arctan` keeps the dotted name.
+                    if (LeanProperty.isNamespace(lhs))
+                        break;
+                    return rhs.text === 'arctan'
+                        ? '\\tan^{-1} {%s}'
+                        : `\\${rhs.text} {%s}`;
                 }
                 case 'fmod':
                     return '{%s} {\\color{red}\\%%}';

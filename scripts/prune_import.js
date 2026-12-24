@@ -924,7 +924,7 @@ async function acquirePruneSlot() {
   let announced = false;
   for (;;) {
     for (let i = 0; i < limit; i++) {
-      const file = path.join('/tmp', `prune_import.slot.${i}`);
+      const file = path.join('/tmp', `lean-prune_import.lock.${i}`);
       const fd = fs.openSync(file, 'a');
       const result = spawnSync('flock', ['-n', '-E', '75', '3'], {
         stdio: ['ignore', 'ignore', 'ignore', fd],
