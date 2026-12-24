@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_Ah, eq_Al, V):
     # upper part
     (((Q, (S[0], h)), (K, (S[h], n))), sqrt_dz), Ah = eq_Ah.of(Equal[Exp[Mul[Sliced @ Transpose[Sliced]]]])
