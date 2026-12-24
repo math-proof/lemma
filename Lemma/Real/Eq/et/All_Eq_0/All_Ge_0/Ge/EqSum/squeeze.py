@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, ge):
     (xi, (i, S[0], n)), a = eq.of(Equal[Sum])
     xn, S[a] = ge.of(GreaterEqual)
