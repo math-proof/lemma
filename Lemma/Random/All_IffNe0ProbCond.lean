@@ -40,5 +40,5 @@ private lemma main
     exact hz (hzero «\sf{x}» «\sf{y}» hprob0)
 
 
--- created on 2026-09-21
+-- created on 2021-07-22
 -- updated on 2026-11-17

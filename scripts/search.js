@@ -3,19 +3,26 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 import { getMysqlPool } from '../server/lean/fetchLemmaMysql.js';
-import { searchLeanExact } from '../server/leanInvertedIndex.js';
+import { searchJsonExact, searchLeanExact } from '../server/leanInvertedIndex.js';
+import { latexToFingerprint } from '../server/parser/latexFingerprint.js';
 import { compileFingerprintPattern, parseFingerprintPattern, patternHeads } from './lean/fingerprintPattern.js';
 import { matchesSubtree } from '../server/leanSubtreeMatch.js';
 
 const USAGE = "Usage: node scripts/search.js '<Lean expression>'\n" +
   "       node scripts/search.js --json '<JSON fingerprint>'\n" +
-  "       node scripts/search.js -- lean '<Lean expression>'\n" +
-  "       node scripts/search.js -- nlp '<words>'\n" +
-  "       node scripts/search.js -- path '<path token>'";
+  "       node scripts/search.js --latex '<LaTeX expression>'\n" +
+  "       node scripts/search.js --nlp '<words>'\n" +
+  "       node scripts/search.js --path '<path token>'";
 
 const NLP_LIMIT = 40;
 const PATH_LIMIT = 100;
-const MODES = new Set(['lean', 'nlp', 'path']);
+const MODES = new Set(['lean', 'latex', 'nlp', 'path']);
+const FLAG_MODES = new Map([
+  ['--json', 'json'],
+  ['--latex', 'latex'],
+  ['--nlp', 'nlp'],
+  ['--path', 'path'],
+]);
 
 function likeLiteral(text) {
   return '%' + String(text).replace(/[\\%_]/g, (ch) => '\\' + ch) + '%';
@@ -72,6 +79,16 @@ function independentWildcards(expression) {
 export async function searchLemmaPaths(expression, pool) {
   const query = independentWildcards(expression);
   const { hits } = await searchLeanExact(query, {
+    pool, sections: ['imply'], limit: Number.MAX_SAFE_INTEGER,
+  });
+  return [...new Set(hits.map(hit => hit.module))];
+}
+
+/** LaTeX source → fingerprint tree → the same imply hits as Lean search. */
+export async function searchLatexPaths(expression, pool) {
+  const json = latexToFingerprint(String(expression ?? ''));
+  if (json == null || json === '') return [];
+  const { hits } = await searchJsonExact(json, {
     pool, sections: ['imply'], limit: Number.MAX_SAFE_INTEGER,
   });
   return [...new Set(hits.map(hit => hit.module))];
@@ -148,9 +165,9 @@ function parseArgs(args) {
     }
     return null;
   }
-  if (args[0] === '--json') {
+  if (FLAG_MODES.has(args[0])) {
     if (args.length !== 2 || !args[1]?.trim()) return null;
-    return { mode: 'json', query: args[1] };
+    return { mode: FLAG_MODES.get(args[0]), query: args[1] };
   }
   if (args.length === 1 && args[0]?.trim() && !args[0].startsWith('--')) {
     return { mode: 'lean', query: args[0] };
@@ -215,6 +232,8 @@ async function main(args) {
       for (const row of await searchFingerprintModules(pool, pattern)) console.log(row.module);
     } else if (parsed.mode === 'lean') {
       for (const module of await searchLemmaPaths(parsed.query, pool)) console.log(module);
+    } else if (parsed.mode === 'latex') {
+      for (const module of await searchLatexPaths(parsed.query, pool)) console.log(module);
     } else if (parsed.mode === 'nlp') {
       for (const row of await searchDocstrings(pool, parsed.query)) {
         console.log(row.snippet ? row.module + '\t' + row.snippet : row.module);

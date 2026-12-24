@@ -250,7 +250,7 @@ public import Lemma.Real.EqSigma.of.Ne
 public import Theorem.Real.GetCoxeterRepresentationMulMul_Simple.eq.GeneralizedReflection_CoxeterRepresentation_E
 public import Theorem.List.EqGeneralizedReflection.of.ConjSimple
 public import Theorem.List.IsReduced.of.IsReduced
-public import Theorem.List.IsReduced.of.IsReducedA
+public import Lemma.List.IsReduced.of.IsReducedA
 public import Lemma.LinearMap.All_Eq_0.IsHyperbolic.IsAnisotropic
 public import Lemma.LinearMap.Nondegenerate.EqOrthogonalBilinForm.IsRefl
 public import Lemma.LinearMap.Eq_Neg.IsAlt

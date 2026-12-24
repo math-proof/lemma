@@ -102,8 +102,9 @@ function runBatch(names, timeoutMs) {
 
   let output;
   try {
-    output = execFileSync(LAKE, ['env', 'lean', BATCH_LEAN], {
+    output = execFileSync(LAKE, ['env', 'lean', '-j', '2', BATCH_LEAN], {
       cwd: REPO_ROOT,
+      env: { ...process.env, LEAN_NUM_THREADS: '2' },
       encoding: 'utf8',
       timeout: timeoutMs,
       maxBuffer: 100 * 1024 * 1024,

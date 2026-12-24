@@ -15,5 +15,5 @@ private lemma main
   exact ⟨y, hy, x, hx, hg⟩
 
 
--- created on 2026-09-27
+-- created on 2019-02-15
 -- updated on 2026-11-24

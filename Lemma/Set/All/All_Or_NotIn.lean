@@ -26,5 +26,5 @@ private lemma of_or_notin
   exact (h x).resolve_right (not_not.mpr hx)
 
 
--- created on 2018-12-12
+-- created on 2018-02-17
 -- updated on 2026-12-13

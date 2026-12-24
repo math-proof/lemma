@@ -23,6 +23,8 @@ import {
   isDefLike,
 } from "./defPath.js";
 
+const LEAN_ENV = { ...process.env, LEAN_NUM_THREADS: "2" };
+
 // ---------------------------------------------------------------------------
 // Relocate a declaration to its canonical prescribed path.
 // ---------------------------------------------------------------------------
@@ -369,7 +371,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     return spawnSync("lake", [
       "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"',
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
-    ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
+    ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
   };
   const rowPrefix = "DEF_PATH_OPEN ";
   const probe = (file, text) => {
@@ -556,7 +558,7 @@ function openCompileSession(sourceRel, targetRel, existingTarget) {
     return spawnSync("lake", [
       "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"',
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
-    ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
+    ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
   };
   const outputFiles = [sourceRel, targetRel].map(file => file.replace(/\.lean$/, ""));
   const build = path.join(REPO_ROOT, ".lake", "build", "lib", "lean");
@@ -1083,8 +1085,9 @@ export function crackDownImports(seed, block) {
   const original = moduleSourceFor([...new Set(seed)], block);
   const compiles = text => {
     fs.writeFileSync(probe, text, "utf8");
-    return spawnSync("lake", ["env", "lean", probe], {
+    return spawnSync("lake", ["env", "lean", "-j", "2", probe], {
       cwd: REPO_ROOT,
+      env: LEAN_ENV,
       encoding: "utf8",
       maxBuffer: 200 * 1024 * 1024,
     }).status === 0;
@@ -1288,6 +1291,7 @@ export function moveDef(filePath, defName, options = {}) {
         ];
         const r = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
           cwd: REPO_ROOT,
+          env: LEAN_ENV,
           encoding: "utf8",
           maxBuffer: 200 * 1024 * 1024,
         });

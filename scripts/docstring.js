@@ -55,6 +55,7 @@ function attrHead(token) {
 function runLake(args) {
   const result = spawnSync('lake', args, {
     cwd: ROOT,
+    env: { ...process.env, LEAN_NUM_THREADS: '2' },
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
     windowsHide: true,
@@ -68,7 +69,7 @@ function runLake(args) {
 }
 
 function generate(rel, attrs) {
-  const args = ['env', 'lean', '--run', GENERATOR, rel, ...attrs];
+  const args = ['env', 'lean', '-j', '2', '--run', GENERATOR, rel, ...attrs];
   const { ok, stdout, stderr } = runLake(args);
   if (!ok) {
     throw new Error('AttrDocstringGen failed:\ncommand: lake ' + args.join(' ') +
@@ -121,7 +122,7 @@ function checkNames(module, names) {
   try {
     for (const name of names) {
       fs.writeFileSync(file, 'import ' + module + '\n\n#check ' + name + '\n', 'utf8');
-      const { ok, stdout, stderr } = runLake(['env', 'lean', relativePath(file)]);
+      const { ok, stdout, stderr } = runLake(['env', 'lean', '-j', '2', relativePath(file)]);
       if (!ok) {
         const detail = (stdout + stderr).trim();
         failures.push(detail ? name + ': ' + detail : name);

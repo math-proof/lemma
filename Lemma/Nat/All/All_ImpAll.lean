@@ -20,5 +20,5 @@ private lemma main
       exact h₁ n hn ih
 
 
--- created on 2026-10-11
+-- created on 2019-03-20
 -- updated on 2026-11-24

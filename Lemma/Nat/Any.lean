@@ -20,4 +20,4 @@ private lemma limits.subst.offset
     omega
 
 
--- created on 2026-09-27
+-- created on 2018-12-01

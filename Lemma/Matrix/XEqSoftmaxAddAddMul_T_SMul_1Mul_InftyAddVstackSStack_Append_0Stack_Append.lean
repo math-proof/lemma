@@ -487,5 +487,5 @@ private lemma tf
   exact XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append.tf (A := Q * W * Kᵀ) (H := H)
 
 
--- created on 2022-01-05
+-- created on 2022-01-04
 -- updated on 2026-12-23

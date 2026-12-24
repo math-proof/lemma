@@ -332,7 +332,10 @@ function importClosure(graph, module, publicOnly) {
 }
 
 function checkedCommand(command, args, env = process.env) {
-  const result = spawnSync(command, args, { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const childEnv = command === 'lake' || command === 'lean'
+    ? { ...env, LEAN_NUM_THREADS: '2' }
+    : env;
+  const result = spawnSync(command, args, { cwd: ROOT, env: childEnv, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw result.error;
   if (result.status == null) throw new Error(command + ' terminated: ' + result.signal);
   return result;
@@ -417,7 +420,7 @@ function planCallerFixes(module, original, current, dir) {
     fs.mkdirSync(path.dirname(input), { recursive: true });
     fs.mkdirSync(path.dirname(artifact), { recursive: true });
     write(input, text);
-    const args = ['--root=' + dir, '-o', artifact, input];
+    const args = ['-j', '2', '--root=' + dir, '-o', artifact, input];
     const attempted = new Set();
     for (;;) {
       const result = checkedCommand('lean', args, env);
@@ -664,6 +667,63 @@ export function minimizeImports(source, accepts, {
   }
 }
 
+/**
+ * Compile-verified `minimizeImports` for standalone module text. A candidate is
+ * accepted only when `lake env lean` elaborates the temporary probe. If the
+ * baseline itself fails to elaborate, no import is removed and `verified` is
+ * false so callers can retain the original header.
+ */
+export function minimizeImportsCompiled(source, {
+  module = null,
+  dependencies = null,
+  keep = () => false,
+  pruneMathlib = false,
+  probeName = "Probe.lean",
+} = {}) {
+  if (!importEntries(source).length) {
+    return { source, pruned: false, verified: true, removed: [] };
+  }
+  const tmp = path.join(ROOT, "tmp");
+  fs.mkdirSync(tmp, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(tmp, "prune_import_compiled_"));
+  const probe = path.join(dir, path.basename(probeName));
+  const checked = new Map();
+  const compiles = body => {
+    if (checked.has(body)) return checked.get(body);
+    write(probe, body);
+    const result = spawnSync("lake", ["env", "lean", "-j", "2", probe], {
+      cwd: ROOT, env: { ...process.env, LEAN_NUM_THREADS: '2' }, encoding: "utf8", maxBuffer: 20 * 1024 * 1024,
+    });
+    if (result.error || result.signal || result.status == null) {
+      throw new Error(result.error?.message ?? `Lean terminated: ${result.signal}`);
+    }
+    const ok = result.status === 0;
+    checked.set(body, ok);
+    return ok;
+  };
+  try {
+    if (!compiles(source)) {
+      return { source, pruned: false, verified: false, removed: [] };
+    }
+    const resolveDependencies = dependencies ?? (entry => {
+      const children = narrowerImports(entry.module, entry.line, { pruneMathlib });
+      if (!module) return children;
+      return children.some(child => child === module ||
+        fileClosure(child).has(entry.module)) ? [] : children;
+    });
+    const minimized = minimizeImports(source, compiles, {
+      dependencies: resolveDependencies,
+      keep,
+    });
+    const before = new Set(importEntries(source).map(entry => entry.module));
+    const after = new Set(importEntries(minimized).map(entry => entry.module));
+    const removed = [...before].filter(module => !after.has(module));
+    return { source: minimized, pruned: minimized !== source, verified: true, removed };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 function progressPath(rel) {
   return path.join(ROOT, 'tmp', 'prune_progress', rel.replaceAll('/', '__') + '.json');
 }
@@ -707,8 +767,8 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
   const compiles = body => {
     if (checked.has(body)) return checked.get(body);
     write(probe, body);
-    const result = spawnSync('lake', ['env', 'lean', probe], {
-      cwd: ROOT, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024,
+    const result = spawnSync('lake', ['env', 'lean', '-j', '2', probe], {
+      cwd: ROOT, env: { ...process.env, LEAN_NUM_THREADS: '2' }, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024,
     });
     if (result.error || result.signal || result.status == null) {
       throw new Error(result.error?.message ?? `Lean terminated: ${result.signal}`);
@@ -839,17 +899,17 @@ async function processFile(file, options) {
 const USAGE = 'usage: prune_import.js [-h] [--dry-run] [--prune-mathlib] [--update MODULE] [--rebuild] [lean_file]';
 
 // Each copy that elaborates a file holds one slot until it exits. The slot
-// count is LEAN_NUM_THREADS (default 4; `max` means no cap). flock, not a
+// count is LEAN_NUM_THREADS (default 2; `max` means no cap). flock, not a
 // process count: copies that start together cannot all pass a check and then
 // all start Lean. A copy that finds every slot busy sleeps and tries again.
 // It does not start Lean until a slot is locked.
-function leanThreadLimit() {
+export function leanThreadLimit() {
   const raw = process.env.LEAN_NUM_THREADS;
-  if (raw == null || raw.trim() === '') return 4;
+  if (raw == null || raw.trim() === '') return 2;
   if (raw.trim() === 'max') return Infinity;
   if (/^[1-9]\d*$/.test(raw.trim())) return Number(raw.trim());
-  console.error(`LEAN_NUM_THREADS='${raw}' not recognized; using 4`);
-  return 4;
+  console.error(`LEAN_NUM_THREADS='${raw}' not recognized; using 2`);
+  return 2;
 }
 
 const PRUNE_SLOT_WAIT_MS = 3000;
@@ -935,7 +995,7 @@ async function main() {
       '                  Mathlib.Data.Nat.Init. Without this flag a Mathlib.* import is kept as-is\n' +
       '  --update MODULE incrementally update meta.callee for a changed module and its callers\n' +
       '  --rebuild       recompute meta.callee for every module from current direct imports\n' +
-      '  LEAN_NUM_THREADS  most copies that may elaborate at once (default 4; max disables the cap).\n' +
+      '  LEAN_NUM_THREADS  most copies that may elaborate at once (default 2; max disables the cap).\n' +
       '                  A further copy waits until a slot is free and does not start Lean while over the cap.');
     return;
   }

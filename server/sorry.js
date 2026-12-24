@@ -25,9 +25,13 @@ run_meta do
       return
     todo := deps.toList ++ todo`;
   return new Promise(resolve => {
-    const child = execFile('lake', ['env', 'lean', '--stdin'], {
+    const child = execFile('lake', ['env', 'lean', '-j', '2', '--stdin'], {
       cwd: REPO_ROOT, timeout: 20000,
-      env: { ...process.env, PATH: process.env.PATH + ':' + homedir() + '/.elan/bin' },
+      env: {
+        ...process.env,
+        LEAN_NUM_THREADS: '2',
+        PATH: process.env.PATH + ':' + homedir() + '/.elan/bin',
+      },
     }, (err, stdout) => resolve(err ? null : /^TARGET Lemma\.(.+)$/m.exec(stdout)?.[1]));
     child.stdin.on('error', () => resolve(null));
     child.stdin.end(probe);

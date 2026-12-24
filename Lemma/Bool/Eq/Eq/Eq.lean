@@ -53,5 +53,5 @@ private lemma eq_of_common_value
   h_a.symm.trans h_b
 
 
--- created on 2019-08-25
+-- created on 2018-01-09
 -- updated on 2026-12-14

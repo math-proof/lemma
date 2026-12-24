@@ -53,7 +53,7 @@ function instrument(source) {
 /** Build the Echo tactic once per process; every probe needs it. */
 export async function buildEcho() {
   const cwd = REPO_ROOT;
-  const env = get_lean_env(cwd);
+  const env = { ...get_lean_env(cwd), LEAN_NUM_THREADS: '2' };
   const lake = get_lake_path();
   const build = await spawnLakeLean(lake, ['build', 'Syntax.Tactic.Echo'], { cwd, env });
   if (build.error) throw build.error;
@@ -98,7 +98,7 @@ export async function probeLemma(input, { pool, lean } = {}) {
   try {
     const scratch = path.join(dir, 'Probe.lean');
     await fs.writeFile(scratch, probe.source);
-    const result = await spawnLakeLean(lake, ['env', 'lean', scratch], { cwd, env: { ...env, LEAN_ECHO_JSON_DIR: dir } });
+    const result = await spawnLakeLean(lake, ['env', 'lean', '-j', '2', scratch], { cwd, env: { ...env, LEAN_ECHO_JSON_DIR: dir } });
     if (result.error) throw result.error;
     if (result.status !== 0) {
       throw Object.assign(new Error((result.stdout + result.stderr).trim() || 'Lean compilation failed'), { probe: true });

@@ -104,4 +104,4 @@ private lemma tf
   prove_window_entry
 
 
--- created on 2026-12-23
+-- created on 2022-01-03

@@ -45,9 +45,9 @@ async function main() {
   if (!fileExists(abs)) throw new Error('file not found: ' + abs);
   if (compile) {
     const { get_lake_path, get_lean_env, spawnLakeLean } = await import('../server/lean/echo2vue.js');
-    const compilation = await spawnLakeLean(get_lake_path(), ['env', 'lean', abs], {
+    const compilation = await spawnLakeLean(get_lake_path(), ['env', 'lean', '-j', '2', abs], {
       cwd: REPO_ROOT,
-      env: get_lean_env(REPO_ROOT),
+      env: { ...get_lean_env(REPO_ROOT), LEAN_NUM_THREADS: '2' },
     });
     if (compilation.error) throw compilation.error;
     console.log(abs);

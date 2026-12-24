@@ -181,6 +181,7 @@ export function moveInstance(filePath, selector, options = {}) {
         ];
         const result = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...modules], {
           cwd: REPO_ROOT,
+          env: { ...process.env, LEAN_NUM_THREADS: '2' },
           encoding: "utf8",
           maxBuffer: 200 * 1024 * 1024,
         });
@@ -256,6 +257,7 @@ export function retireImportOnlyInstance(filePath, options = {}) {
         const modules = callers.map((caller) => caller.module);
         const result = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...modules], {
           cwd: REPO_ROOT,
+          env: { ...process.env, LEAN_NUM_THREADS: '2' },
           encoding: "utf8",
           maxBuffer: 200 * 1024 * 1024,
         });

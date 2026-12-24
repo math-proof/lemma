@@ -1427,6 +1427,7 @@ async function cli() {
     const inconsistency = pathInconsistencies(file, lemmaName, { source, ast, basePath: suggested });
     console.log(json ? JSON.stringify({ section, imply, givens, path: suggested, collision, inconsistency }, null, 2) : suggested);
     if (!json) {
+      if (collision) console.log(`warning: collision of path : ${suggested}`);
       for (const [name, expected] of Object.entries(inconsistency)) {
         console.log(`warning: [path-inconsistency] ${name} — ${expected ? "suggested path " + expected : "could not determine a path"}`);
       }

@@ -6,19 +6,21 @@
  *
  * A file may contain several inductive declarations, so this moves one AST
  * declaration (plus its docstring/attributes), not the whole module. The
- * canonical dotted path `Inductive.Lean.LeanFunctionName.…` maps to the module
- * file `Inductive/Lean/LeanFunctionName/…/….lean`. A non-private moved
+ * canonical dotted path `Inductive.Lean.ExprWithAttr.LeanFunctionName.…` maps to the module
+ * file `Inductive/Lean/ExprWithAttr/LeanFunctionName/…/….lean`. A non-private moved
  * declaration keeps a public import bridge in the source; when the last
  * declaration leaves, the source is retired and its direct importers receive
- * its public imports. The moved block is wrapped in its canonical namespace,
- * including the `Inductive/<Namespace>/…` fallback when the source omits a
- * namespace.
+ * its public imports. The moved block keeps its actual enclosing namespace;
+ * library folders and `open` commands do not supply one, so a top-level
+ * declaration stays top-level. Destination imports are compile-verified and
+ * minimized with `prune_import.js`; if the initial destination does not
+ * elaborate, no import is removed.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
-import { importEntries } from "./prune_import.js";
+import { importEntries, minimizeImportsCompiled } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { cls } from "./lemmaSection.js";
 import { compileForDefPath, unwrappedCommand } from "./defPath.js";
@@ -153,9 +155,14 @@ export function moveInductive(filePath, selector, options = {}) {
     targetSource = targetLines.join("\n");
   }
   if (plainOpens.length) targetSource = insertPreambleOpens(targetSource, plainOpens);
-  const targetText = normalizeModuleHeader(
+  const initialTargetText = normalizeModuleHeader(
     (targetSource.trimEnd() + "\n\n" + trimmedBlock).trimEnd() + "\n",
   );
+  const targetPrune = minimizeImportsCompiled(initialTargetText, {
+    module: targetModule,
+    probeName: path.basename(targetRel),
+  });
+  const targetText = targetPrune.source;
   const targetImports = importEntries(targetText).map((entry) => entry.module);
 
   const retire = !isPrivate && isImportOnly(newSource);
@@ -189,6 +196,7 @@ export function moveInductive(filePath, selector, options = {}) {
         ];
         const result = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
           cwd: REPO_ROOT,
+          env: { ...process.env, LEAN_NUM_THREADS: '2' },
           encoding: "utf8",
           maxBuffer: 200 * 1024 * 1024,
         });
@@ -225,6 +233,8 @@ export function moveInductive(filePath, selector, options = {}) {
     to: targetRel,
     block: trimmedBlock,
     imports: targetImports,
+    removedImports: targetPrune.removed,
+    pruneVerified: targetPrune.verified,
     retired: callers !== null,
     callers: callers?.map((caller) => caller.file) ?? [],
     ...(options.dryRun ? { source: sourceWithImport, target: targetText } : {}),

@@ -7,6 +7,7 @@
 # After setup, run `node scripts/run.js` separately to refresh lemma metadata.
 
 set -euo pipefail
+export LEAN_NUM_THREADS=2
 
 CLEAN=false
 VERSION="v4.35.0"

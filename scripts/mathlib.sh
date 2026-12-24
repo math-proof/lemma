@@ -1,7 +1,7 @@
 # usage: bash scripts/mathlib.sh
 
 if [ ! -f "server/json/mathlib.jsonl" ]; then
-  time lake build Mathlib
+  time LEAN_NUM_THREADS=2 lake build Mathlib
   # each lean process needs ~7GB RAM; keep parallel chunks low
   # JSONL is written by the Lean process (LEAN_MATHLIB_JSONL), one object per line.
   # Do not redirect stdout: lake warnings would land in the JSONL, and the
@@ -11,7 +11,7 @@ if [ ! -f "server/json/mathlib.jsonl" ]; then
   for ((i = 0; i < chunks; i++)); do
     CHUNK_IDX=$i NUM_CHUNKS=$chunks \
       LEAN_MATHLIB_JSONL="server/json/mathlib.$i.jsonl" \
-      lake env lean Def/Lean/Meta/Mathlib.lean &
+      LEAN_NUM_THREADS=2 lake env lean -j 2 Def/Lean/Meta/Mathlib.lean &
   done
   wait
   cat $(seq -f "server/json/mathlib.%g.jsonl" 0 $((chunks - 1))) > server/json/mathlib.jsonl

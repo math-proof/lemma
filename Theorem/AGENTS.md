@@ -2,8 +2,6 @@
 
 ## Workflow
 scripts to run:
-- lake build <Module.Name> / lake env lean <path/to/file.lean>
-  compile the lemma and report Lean errors
 - node scripts/lint.js
   Compile the theorem and report Lean errors and style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
 - node scripts/prune_import.js

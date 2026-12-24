@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.Buildings.code.Building.StrongIsometryExt
-import Lemma.Finset.Any_All_In_FacesAndIsMaximalAndAll_EqAndAll_EqDeltaSAndAll_EqDeltaSAndAll_EqOrAdjacent.of.IsMaximal.In_ApartmentsApartmentSystem
+import Lemma.Finset.Any_AndAll_Imp_AndIn_Faces_IsMaximal_Ρbar_And_AndAll_ImpIsMaximalToSimplicialComplexToChamberComplex.IsMaximal.In_ApartmentsApartmentSystem
 
 
 /--

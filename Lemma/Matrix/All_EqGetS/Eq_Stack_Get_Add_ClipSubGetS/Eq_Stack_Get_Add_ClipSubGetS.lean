@@ -98,6 +98,48 @@ private lemma tf
   have := NeZero.pos l
   omega
 
+/--
+On the first rows of an upper-triangular relative-distance band, each
+compact row equals the matching window of the full clipped table. Each
+compact entry looks up the clipped signed distance from the current
+position, with the column index saturating at the last position.
+-/
+@[path]
+private lemma upper_part
+  {n u k : ℕ}
+  {r : Fin n → ℤ}
+  {w : Fin (2 * k + 1) → α}
+  {V : α ^ [n, n]}
+  {V' : α ^ [n, u ⊓ n]}
+-- given
+  (h_V : V = [i < n] [j < n]
+    w[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))
+  (h_V' : V' = [i < n] [j < u ⊓ n]
+    w[(((k : ℤ) + clip (r[(n - 1) ⊓ (i + j : ℕ)]'(by omega) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)) :
+-- imply
+  have : ∀ i : Fin (n - u ⊓ n), Fact (Slice.length ⟨((i : ℕ) : ℤ), ((i + u ⊓ n : ℕ) : ℤ), 1⟩ n = u ⊓ n) := by
+    intro i
+    rw [LengthSlice.eq.SubMin]
+    exact ⟨by have := i.isLt; omega⟩
+  ∀ i : Fin (n - u ⊓ n),
+    ((V[(i : ℕ)]'(by have := i.isLt; omega))[(i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → α) =
+      V'[(i : ℕ)]'(by have := i.isLt; omega) := by
+-- proof
+  intro hVs i
+  funext j
+  let q : Fin n := ⟨i, by have := i.isLt; omega⟩
+  rw [GetCast.eq.Get.of.Eq.fun (hVs i).out]
+  rw [GetGet_Slice.eq.Get_Add.fun]
+  have get (p : Fin (u ⊓ n)) : V'[q] p = V[q] ⟨(n - 1) ⊓ (q.val + p.val), by omega⟩ := by
+    rw [h_V', h_V]
+    rfl
+  change V[q] _ = V'[q] j
+  rw [get]
+  apply congrArg V[q]
+  apply Fin.ext
+  simp only [Fin.val_cast, q]
+  omega
 
--- created on 2022-03-29
--- updated on 2026-12-22
+
+-- created on 2022-03-17
+-- updated on 2026-12-24

@@ -672,9 +672,9 @@ function inferReturnNodes(source, requests) {
     });
     try {
       fs.writeFileSync(probe, chunks.join("\n"), "utf8");
-      const ran = spawnSync("lake", ["env", "lean", probe], {
+      const ran = spawnSync("lake", ["env", "lean", "-j", "2", probe], {
         cwd: REPO_ROOT,
-        env: leanEnvironment(),
+        env: { ...leanEnvironment(), LEAN_NUM_THREADS: '2' },
         encoding: "utf8",
         maxBuffer: 64 * 1024 * 1024,
       });

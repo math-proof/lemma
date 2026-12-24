@@ -34,5 +34,5 @@ private lemma forall_split_q_not_q
     exact h e
 
 
--- created on 2018-04-01
+-- created on 2018-04-10
 -- updated on 2026-12-13

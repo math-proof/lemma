@@ -15,5 +15,5 @@ private lemma main
   rwa [min_eq_left h₀] at h₁
 
 
--- created on 2024-06-25
+-- created on 2022-01-08
 -- updated on 2026-12-13

@@ -225,7 +225,7 @@ export function moveClass(filePath, selector, options = {}) {
         ];
         const result = spawnSync(get_lake_path(), options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
           cwd: REPO_ROOT,
-          env: get_lean_env(REPO_ROOT),
+          env: { ...get_lean_env(REPO_ROOT), LEAN_NUM_THREADS: '2' },
           encoding: "utf8",
           maxBuffer: 200 * 1024 * 1024,
         });

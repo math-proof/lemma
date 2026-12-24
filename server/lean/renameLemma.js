@@ -43,7 +43,7 @@ function runRenameCli(old, new_) {
   const cwd = REPO_ROOT;
   return spawnSync(process.execPath, ['scripts/lemmaMove.js', old, new_], {
     cwd,
-    env: { ...process.env, LEAN_LIB: 'Lemma' },
+    env: { ...process.env, LEAN_LIB: 'Lemma', LEAN_NUM_THREADS: '2' },
     encoding: 'utf-8',
     maxBuffer: 50 * 1024 * 1024,
     windowsHide: true,

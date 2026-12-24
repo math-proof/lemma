@@ -18,4 +18,4 @@ private lemma main
   apply AllSDiff.of.All h₁ (Ioo a c)
 
 
--- created on 2025-07-19
+-- created on 2019-07-11

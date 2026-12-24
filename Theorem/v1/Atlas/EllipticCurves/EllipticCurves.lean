@@ -16,7 +16,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.DivisionPolynomials
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Divisors
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.DualIsogeny
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ECDLP
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ECM
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.ECM
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.EisensteinSeries
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EllipticFunction
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EndAlgClassification

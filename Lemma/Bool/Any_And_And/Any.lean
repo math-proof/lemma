@@ -29,5 +29,5 @@ private lemma exists_and_and_of_exists_exists
   use x, y
 
 
--- created on 2019-02-19
+-- created on 2018-03-23
 -- updated on 2026-12-14

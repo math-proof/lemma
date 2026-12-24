@@ -25,4 +25,4 @@ private lemma main
   rw [Nat.sub_eq_zero_of_le ((Nat.le_sub_one_of_lt i.isLt).trans h), Int.natCast_zero]
 
 
--- created on 2026-12-21
+-- created on 2024-02-29

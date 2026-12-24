@@ -50,7 +50,7 @@ export function get_lean_env(repoRoot) {
   const pkgsDir = path.join(repoRoot, '.lake', 'packages');
   let repository = fs.readdirSync(pkgsDir).filter((x) => x !== '.' && x !== '..');
   const cwdUnix = repoRoot.replace(/\\/g, '/');
-  const env = { ...process.env };
+  const env = { ...process.env, LEAN_NUM_THREADS: '2' };
   env.GIT_CONFIG_COUNT = String(repository.length);
   repository.forEach((directory, index) => {
     env[`GIT_CONFIG_KEY_${index}`] = 'safe.directory';
@@ -242,10 +242,16 @@ export function readEchoEvents(dir, source) {
 }
 
 export function spawnLakeLean(command, args, { cwd, env, windowsHide = true }) {
+  // `lake env lean` ignores lakefile.toml's `moreLeanArgs`, so cap Lean threads
+  // here to avoid WSL virtual-memory exhaustion from repeated Lean jobs.
+  const leanArgs = args[0] === 'env' && args[1] === 'lean' &&
+      !args.slice(2).some(a => a === '-j' || a.startsWith('-j=') || a === '--threads')
+    ? [args[0], args[1], '-j', '2', ...args.slice(2)]
+    : args;
   return new Promise((resolve) => {
-    const child = spawn(command, args, {
+    const child = spawn(command, leanArgs, {
       cwd,
-      env,
+      env: { ...env, LEAN_NUM_THREADS: '2' },
       windowsHide,
     });
     let stdout = '';
@@ -392,7 +398,51 @@ export function prepareEchoSource(tree) {
   return { codeStr, echoPositions, parserErrors };
 }
 
+const LEAN_BUILD_LOCK = '/tmp/lean-build.lock';
+const LEAN_BUILD_LOCK_RETRY_MS = 100;
+
+/**
+ * @template T
+ * @param {() => Promise<T>} fn
+ * @param {string} [lockPath]
+ * @returns {Promise<T>}
+ */
+export async function withLeanBuildLock(fn, lockPath = LEAN_BUILD_LOCK) {
+  const handle = await fs.promises.open(lockPath, 'a');
+  try {
+    // `flock` locks the inherited open file description, so the parent's fd keeps
+    // the exclusive lock alive after the short-lived flock child exits.
+    for (;;) {
+      const result = await new Promise((resolve, reject) => {
+        const child = spawn('flock', ['-x', '-E', '75', '3'], {
+          stdio: ['ignore', 'ignore', 'pipe', handle.fd],
+          windowsHide: true,
+        });
+        let stderr = '';
+        child.stderr.setEncoding('utf8');
+        child.stderr.on('data', (chunk) => { stderr += chunk; });
+        child.once('error', reject);
+        child.once('close', (code, signal) => resolve({ code, signal, stderr }));
+      });
+      if (result.code === 0) break;
+      if (result.code === 75) {
+        await new Promise((resolve) => setTimeout(resolve, LEAN_BUILD_LOCK_RETRY_MS));
+        continue;
+      }
+      throw new Error(`flock failed (${result.signal || result.code}): ${result.stderr.trim()}`);
+    }
+    return await fn();
+  } finally {
+    await handle.close();
+  }
+}
+
+/** Run one Echo/Lake job exclusively across all PM2 workers and manual builds. */
 export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
+  return withLeanBuildLock(() => runEcho2VueUnlocked(tree, leanFileAbs, opts));
+}
+
+async function runEcho2VueUnlocked(tree, leanFileAbs, opts = {}) {
   const repoRoot = REPO_ROOT;
   const leanEchoFile = leanEchoPath(path.resolve(leanFileAbs));
   const { codeStr, echoPositions, parserErrors = [] } = prepareEchoSource(tree);

@@ -12,5 +12,5 @@ private lemma main
   h.1.imp (fun hp => ⟨hp, h.2⟩) (fun hq => ⟨hq, h.2⟩)
 
 
--- created on 2020-02-18
+-- created on 2018-05-05
 -- updated on 2026-12-15

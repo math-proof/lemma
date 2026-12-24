@@ -1,15 +1,14 @@
 /**
  * Canonical path label of a Lean `inductive` declaration:
  *
- *   Inductive.<namespace>.<Ctor0><Field0><Field1>….<Ctor1><Field0>… 
-
- * The namespace is required. An explicit enclosing `namespace` declaration wins;
- * when the source omits one, the first folder below `Inductive/` supplies the
- * library namespace. Each constructor component is the constructor name
- * followed by the type tokens of its fields in source order, e.g.
- * `LeanMethod (name : Name) (idx : Nat)` → `LeanMethodNameNat`. The inductive
- * type name is omitted so the path encodes only its namespace and constructor
- * signature.
+ *   Inductive.<namespace>.<TypeName>.<Ctor0><Field0><Field1>….<Ctor1><Field0>…
+ *
+ * The namespace is taken only from the declaration's actual enclosing
+ * `namespace` command (or an explicit override); library folders and `open`
+ * commands do not supply namespaces. A top-level declaration therefore has an
+ * empty namespace and uses `Inductive.<TypeName>…`. Each constructor component
+ * is the constructor name followed by the type tokens of its fields in source
+ * order, e.g. `LeanMethod (name : Name) (idx : Nat)` → `LeanMethodNameNat`.
  *
  * Usage:
  *   node scripts/inductivePath.js [--json|--table] [--inductive <name>] <file.lean>
@@ -19,6 +18,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
 import { cls } from "./lemmaSection.js";
+import { blankLeanComments } from "./lint/scan.js";
 import {
   classNameOfType,
   compileForDefPath,
@@ -220,13 +220,6 @@ export function inductiveSignature(node) {
   };
 }
 
-function namespaceFromPath(actual) {
-  const parts = actual.split("/");
-  if (parts[0] !== ROOT || parts.length < 3) return "";
-  const candidate = parts[1];
-  return /^[\p{L}_][\p{L}\p{N}_'!?]*$/u.test(candidate) ? candidate : "";
-}
-
 function walkModule(ast, visit) {
   const stack = [];
   for (const node of ast.args || []) {
@@ -244,15 +237,14 @@ function walkModule(ast, visit) {
   }
 }
 
-/** `Inductive.Lean.LeanFunctionName.LeanOperatornameName.…` for one signature. */
+/** `Inductive.Lean.ExprWithAttr.LeanFunctionName.…` for one signature. */
 export function suggestedInductivePath(namespace, signature) {
   if (!signature?.typeName) return null;
   const ns = String(namespace ?? "").split(".").filter(Boolean);
-  if (!ns.length) return null;
   const constructorSignatures = signature.constructorSignatures ||
     (signature.constructors || []).map((name) => ({ name, fields: [] }));
   const components = constructorSignatures.map((entry) => `${entry.name}${entry.fields.join("")}`);
-  const parts = [ROOT, ...ns, ...components];
+  const parts = [ROOT, ...ns, signature.typeName, ...components];
   return {
     namespace: ns.join("."),
     typeName: signature.typeName,
@@ -275,25 +267,19 @@ export function inductivePaths(filePath, options = {}) {
   const source = options.source != null
     ? String(options.source)
     : fs.readFileSync(abs, "utf8");
-  const ast = compileForDefPath(source);
+  const ast = compileForDefPath(blankLeanComments(source));
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
-  const fallbackNamespace = namespaceFromPath(actual);
   const inductives = [];
   walkModule(ast, (node, enclosing) => {
     const signature = inductiveSignature(node);
     if (!signature) return;
-    const namespace = options.namespace || enclosing.join(".") || fallbackNamespace;
-    if (!namespace) {
-      const line = node.firstToken?.()?.line ?? node.line;
-      throw new Error(
-        `inductive ${signature.typeName} must have a namespace (${actual}:${line})`,
-      );
-    }
-    const name = `${namespace}.${signature.typeName}`;
+    const namespace = options.namespace || enclosing.join(".");
+    const name = namespace ? `${namespace}.${signature.typeName}` : signature.typeName;
     if (options.inductive && options.inductive !== name && options.inductive !== signature.typeName) {
       return;
     }
     const suggestion = suggestedInductivePath(namespace, signature);
+    if (!suggestion) return;
     inductives.push({
       name,
       line: node.line,

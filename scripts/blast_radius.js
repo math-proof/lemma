@@ -1,0 +1,230 @@
+#!/usr/bin/env node
+/**
+ * Print callers of a Lean file.
+ *
+ * Default: immediate callers, including those that other modules also call.
+ * `--deep`: deepest callers, the transitive callers that no other scanned
+ * module imports.
+ *
+ *   node scripts/blast_radius.js Lemma/Nat/Add.lean
+ *   node scripts/blast_radius.js --deep Nat.Add
+ *   node scripts/blast_radius.js --build Lemma/Nat/Add.lean
+ *   node scripts/blast_radius.js --deep --build Lemma/Nat/Add.lean
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
+const LIBS = [
+  'Lemma', 'Theorem', 'Def', 'Abbrev', 'Structure', 'Instance', 'Initialize',
+  'Class', 'Inductive', 'Macro', 'Notation', 'Syntax',
+];
+const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
+const USAGE = 'Usage: node scripts/blast_radius.js [--deep] [--build] <lean-file-or-module>';
+
+const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
+const relPath = (file) => path.relative(ROOT, file).split(path.sep).join('/');
+const moduleOf = (file) => relPath(file).slice(0, -'.lean'.length).replaceAll('/', '.');
+
+function parseImports(content) {
+  const lines = content.replace(/\r\n?/g, '\n').split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (line && line !== 'module' && !line.startsWith('--')) break;
+    i++;
+  }
+  const imports = [];
+  while (i < lines.length) {
+    const match = IMPORT.exec(lines[i]);
+    if (!match) break;
+    imports.push(match[1]);
+    i++;
+  }
+  return imports;
+}
+
+function listRepoLeanFiles() {
+  const listed = spawnSync(
+    'git',
+    ['ls-files', '-co', '--exclude-standard', '-z', '--', ...LIBS],
+    { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  );
+  if (listed.status !== 0) {
+    throw new Error(listed.stderr.trim() || listed.error?.message || 'git ls-files failed');
+  }
+  const files = [];
+  for (const rel of listed.stdout.split('\0')) {
+    if (!rel.endsWith('.lean') || rel.endsWith('.echo.lean')) continue;
+    const abs = path.join(ROOT, rel);
+    if (isFile(abs)) files.push(abs);
+  }
+  return files;
+}
+
+function resolveInput(raw) {
+  const text = String(raw ?? '').trim();
+  if (!text) throw new Error(USAGE);
+  if (text.endsWith('.echo.lean')) throw new Error(`skip echo sidecar: ${text}`);
+
+  const candidates = [];
+  if (text.endsWith('.lean') || text.includes('/') || text.includes('\\')) {
+    candidates.push(path.isAbsolute(text) ? path.normalize(text) : path.resolve(process.cwd(), text));
+    candidates.push(path.resolve(ROOT, text));
+  } else if (LIBS.some((lib) => text === lib || text.startsWith(lib + '.'))) {
+    candidates.push(path.join(ROOT, text.replaceAll('.', '/') + '.lean'));
+  } else {
+    candidates.push(path.join(ROOT, 'Lemma', text.replaceAll('.', '/') + '.lean'));
+    candidates.push(path.join(ROOT, text.replaceAll('.', '/') + '.lean'));
+  }
+
+  for (const candidate of candidates) {
+    if (isFile(candidate) && candidate.endsWith('.lean') && !candidate.endsWith('.echo.lean')) {
+      const rel = path.relative(ROOT, candidate);
+      if (!rel.startsWith('..') && !path.isAbsolute(rel)) return candidate;
+    }
+  }
+  throw new Error(`Lean file not found: ${text}`);
+}
+
+function addEdge(graph, from, to) {
+  if (!graph.has(from)) graph.set(from, new Set());
+  graph.get(from).add(to);
+}
+
+/** Reverse edges: imported module → modules that import it. */
+export function buildCallerGraph(files = listRepoLeanFiles()) {
+  const reverse = new Map();
+  const paths = new Map(files.map((file) => [moduleOf(file), relPath(file)]));
+  const modules = new Set(paths.keys());
+  for (const file of files) {
+    const module = moduleOf(file);
+    for (const imported of parseImports(fs.readFileSync(file, 'utf8'))) {
+      if (!modules.has(imported)) continue;
+      addEdge(reverse, imported, module);
+    }
+  }
+  return { reverse, modules, paths };
+}
+
+export function transitiveCallers(target, reverse) {
+  const callers = new Set();
+  const queue = [...(reverse.get(target) ?? [])];
+  for (let i = 0; i < queue.length; i++) {
+    const caller = queue[i];
+    if (callers.has(caller)) continue;
+    callers.add(caller);
+    for (const next of reverse.get(caller) ?? []) {
+      if (!callers.has(next)) queue.push(next);
+    }
+  }
+  return callers;
+}
+
+const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Immediate importers of the target. */
+export function directCallers(target, reverse) {
+  return [...(reverse.get(target) ?? [])]
+    .filter((caller) => caller !== target)
+    .sort(byName);
+}
+
+/** Callers that no other scanned module imports. */
+export function deepestCallers(target, reverse) {
+  const callers = transitiveCallers(target, reverse);
+  return [...callers]
+    .filter((caller) => {
+      for (const next of reverse.get(caller) ?? []) {
+        if (next !== caller) return false;
+      }
+      return true;
+    })
+    .sort(byName);
+}
+
+export function callerFiles(input, { deep = false } = {}) {
+  const file = resolveInput(input);
+  const target = moduleOf(file);
+  const { reverse, paths } = buildCallerGraph();
+  const callers = transitiveCallers(target, reverse);
+  const selected = deep ? deepestCallers(target, reverse) : directCallers(target, reverse);
+  return {
+    file: relPath(file),
+    module: target,
+    callers: callers.size,
+    files: selected.map((module) => paths.get(module) ?? module),
+  };
+}
+
+function parseArgs(args) {
+  let build = false;
+  let deep = false;
+  let help = false;
+  const positional = [];
+  for (const arg of args) {
+    if (arg === '--build') build = true;
+    else if (arg === '--deep') deep = true;
+    else if (arg === '-h' || arg === '--help') help = true;
+    else if (arg.startsWith('--')) return null;
+    else positional.push(arg);
+  }
+  if (help) return { help: true };
+  if (positional.length !== 1 || !positional[0]?.trim()) return null;
+  return { build, deep, input: positional[0] };
+}
+
+function lakeTarget(file) {
+  return file.slice(0, -'.lean'.length).replaceAll('/', '.');
+}
+
+function lakeBuild(module) {
+  console.error(`lake build ${module}`);
+  const result = spawnSync('lake', ['build', module], {
+    cwd: ROOT,
+    env: { ...process.env, LEAN_NUM_THREADS: '2' },
+    stdio: 'inherit',
+  });
+  if (result.error) throw new Error(`could not run lake build ${module}: ${result.error.message}`);
+  return result.status === 0;
+}
+
+function buildSequentially(files) {
+  let failed = false;
+  for (const file of files) {
+    if (!lakeBuild(lakeTarget(file))) failed = true;
+  }
+  if (failed) process.exitCode = 1;
+}
+
+function main(args) {
+  const parsed = parseArgs(args);
+  if (!parsed) {
+    console.error(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  if (parsed.help) {
+    console.log(USAGE);
+    return;
+  }
+  const report = callerFiles(parsed.input, { deep: parsed.deep });
+  if (parsed.deep && report.callers > 0 && report.files.length === 0) {
+    console.error(`${report.file} has callers, but every caller is itself imported (cycle).`);
+  }
+  for (const file of report.files) console.log(file);
+  if (!parsed.build) return;
+  const targets = report.files.length ? report.files : [report.file];
+  buildSequentially(targets);
+}
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  try {
+    main(process.argv.slice(2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

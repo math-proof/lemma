@@ -50,6 +50,8 @@ const TMP_ECHO_ROOT = 'tmp/lean-regression-echo';
 const LEAN_ECHO_ARGS = [
   'env',
   'lean',
+  '-j',
+  '2',
   '-Dlinter.unusedTactic=false',
   '-Dlinter.dupNamespace=false',
   '-Ddiagnostics.threshold=1000',
@@ -344,7 +346,7 @@ function lakeBuildOne(abs, root, env, lakePath) {
 
 /** Per-file source compile (fallback used in --limit / --no-build mode). */
 async function sourceCompilePerFile(sourceAbs, root, env, lakePath) {
-  const r = await spawnLakeLean(lakePath, ['env', 'lean', sourceAbs], { cwd: root, env });
+  const r = await spawnLakeLean(lakePath, ['env', 'lean', '-j', '2', sourceAbs], { cwd: root, env });
   const text = `${r.stdout || ''}\n${r.stderr || ''}`;
   const errors = parseLeanDiagnostics(text).filter((d) => d.severity === 'error');
   return errors.map((d) => `${d.file}:${d.line}:${d.col}: ${d.info}`);
@@ -504,7 +506,7 @@ async function main() {
   const root = path.resolve(args.root);
   const scanDir = path.resolve(root, args.dir);
   const lakePath = get_lake_path();
-  const env = get_lean_env(root);
+  const env = { ...get_lean_env(root), LEAN_NUM_THREADS: '2' };
 
   let files = walkLeanFiles(scanDir).sort();
   if (args.limit > 0) files = files.slice(0, args.limit);

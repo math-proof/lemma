@@ -603,6 +603,7 @@ function lakeBuild(target) {
   console.log('lake build', target);
   const result = spawnSync('lake', ['build', target], {
     cwd: root,
+    env: { ...process.env, LEAN_NUM_THREADS: '2' },
     encoding: 'utf8',
     maxBuffer: 128 * 1024 * 1024,
   });

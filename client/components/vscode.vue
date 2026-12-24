@@ -1794,7 +1794,7 @@ const self = new Vue({
 		window.addEventListener('keydown', this._onEditorSwitchKeydown, true);
 		window.addEventListener('keyup', this._onEditorSwitchKeyup, true);
 		window.addEventListener('blur', this.commitEditorSwitch);
-		window.addEventListener('keydown', this.onKeydown);
+		window.addEventListener('keydown', this.onKeydown, true);
 		// Warn before the browser closes the tab (Ctrl+W) with unsaved edits.
 		this._beforeUnload = (e) => {
 			if (this.isDirty) { e.preventDefault(); e.returnValue = ''; }
@@ -1812,7 +1812,7 @@ const self = new Vue({
 		if (this._onEditorSwitchKeydown) window.removeEventListener('keydown', this._onEditorSwitchKeydown, true);
 		if (this._onEditorSwitchKeyup) window.removeEventListener('keyup', this._onEditorSwitchKeyup, true);
 		window.removeEventListener('blur', this.commitEditorSwitch);
-		window.removeEventListener('keydown', this.onKeydown);
+		window.removeEventListener('keydown', this.onKeydown, true);
 	},
 });
 

@@ -305,7 +305,7 @@ function run({ modules, limit, dryRun }) {
     return;
   }
 
-  const env = { ...process.env, LEAN_NUM_THREADS: process.env.LEAN_NUM_THREADS || '4' };
+  const env = { ...process.env, LEAN_NUM_THREADS: '2' };
   let lake = 'lake';
   const probe = spawnSync(lake, ['--version'], { env, stdio: 'ignore' });
   if (probe.error?.code === 'ENOENT') {

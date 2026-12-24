@@ -3,8 +3,6 @@ Agents under `Lemma/` inherit this together with the root [root](../AGENTS.md)
 
 ## Workflow
 scripts to run:
-- lake build <Module.Name> / lake env lean <path/to/file.lean>
-  compile the lemma and report Lean errors
 - node scripts/lint.js
   issue style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
 - node scripts/render.js
@@ -22,12 +20,13 @@ scripts to run:
 - node scripts/search.js
   search for similar conclusions before adding a lemma to avoid duplicating proofs
 - node scripts/delete.js
-  this script maintains inverted-index table while deleting unwanted lemmas, don't delete lemma files manually
+  maintain inverted-index table while deleting unwanted lemmas, don't delete lemma files manually
+- node scripts/blast_radius.js --build
+  rebuild the affected callers if assumptions, binders or lemma name is modified.
 
 ## Coding rules
 - Drop unused `open`s. Keep `open scoped` and any `open` needed for name resolution, notation, or instances.
 - In docstring, don't paste lean code or repeat latex blocks already rendered in given/imply/proof part.
-- Rebuild the affected callers if assumptions, binders or lemma name is modified.
 - As a heuristic, omit `(v : T)` and `↑` when Lean can infer the type or insert the coercion.
 - Tactics convention within the `proof` section:
   - inline `have` without introducing `show` if it is referenced only once

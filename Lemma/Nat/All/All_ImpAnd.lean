@@ -35,5 +35,5 @@ private lemma main
   induct h₀ h₁ h₂
 
 
--- created on 2019-03-14
+-- created on 2019-03-28
 -- updated on 2026-12-14

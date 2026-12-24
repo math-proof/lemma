@@ -1,4 +1,4 @@
-import Lemma.Finset.Any.of.All.Ne_Empty
+import Lemma.Finset.Any.All.Ne
 import Lemma.Finset.GtSumS.of.Any_Gt.All_Ge
 import Lemma.Finset.All_Ge.All_Gt
 open Finset
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   ∑ i ∈ s, (x i) > ∑ i ∈ s, (y i) := by
 -- proof
-  have h_any := Any.of.All.Ne_Empty h_s h
+  have h_any := Any.All.Ne h_s h
   have h := All_Ge.All_Gt h
   apply GtSumS.of.Any_Gt.All_Ge h h_any
 

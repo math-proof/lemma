@@ -42,8 +42,9 @@ export function fetchLemmaJson(leanFileAbs, { timeoutMs = 120000 } = {}) {
     '  IO.println (Json.compress j)\n';
   fs.writeFileSync(probe, src, 'utf8');
   const lake = process.env.LEAN_LAKE_PATH || 'lake';
-  const r = spawnSync(lake, ['env', 'lean', probe], {
+  const r = spawnSync(lake, ['env', 'lean', '-j', '2', probe], {
     cwd: REPO,
+    env: { ...process.env, LEAN_NUM_THREADS: '2' },
     encoding: 'utf8',
     timeout: timeoutMs,
     maxBuffer: 64 * 1024 * 1024,
@@ -112,8 +113,9 @@ function probeChunk(chunkRel, timeoutMs) {
   fs.writeFileSync(probe, src, 'utf8');
   try {
     const lake = process.env.LEAN_LAKE_PATH || 'lake';
-    const r = spawnSync(lake, ['env', 'lean', probe], {
+    const r = spawnSync(lake, ['env', 'lean', '-j', '2', probe], {
       cwd: REPO,
+      env: { ...process.env, LEAN_NUM_THREADS: '2' },
       encoding: 'utf8',
       timeout: timeoutMs,
       maxBuffer: 256 * 1024 * 1024,

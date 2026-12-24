@@ -56,11 +56,15 @@ To: $Assigner
 report the results of $Assignee's task as inputs to $Assigner's subsequent work.
 ```
 
-## Edit Privilege
+## Operation Privilege
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
 - Stay on `main`. Do not switch to any other branch; merge changes into `main` instead.
 - Never edit lean-toolchain, lakefile.toml, .lake/ manually.
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
+- lake build $leanModule / lake lean $leanPath / lake env lean -j 2 $leanPath
+  - compile the lemma or report Lean errors
+  - don't run `lake env lean $leanPath` directly
+  - in agent environment, export LEAN_NUM_THREADS=2
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
   - coordinate with the agent that owns that scope (via inter-session protocol above), or
   - run a prebuilt `scripts/` tool that applies the change algorithmically.
