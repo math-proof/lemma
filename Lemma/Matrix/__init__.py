@@ -69,3 +69,4 @@ from . import Any_AndAll_Imp_Eq_0And_Eq_Mul_T
 from . import All_EqGetS_Sub_Min
 from . import XEqMulSoftmaxAdd_Mul_Infty_VstackDivSMul_Get_Slice
 from . import Stack_MulSigmoid_Sum_GetOdotSoftmax0
+from . import XEqGetSDotGetSoftmax_Slice_Add

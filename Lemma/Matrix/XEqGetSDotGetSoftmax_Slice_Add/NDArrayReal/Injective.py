@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_cup, subset, Q, K, V, K_quote, V_quote):
     cup, m = eq_cup.of(Equal[Card])
     (d, j), j_limit = cup.of(Cup[FiniteSet[Indexed]])

@@ -204,6 +204,13 @@ def is_py_theorem(py):
         assert re.match(r'from \. import \w+', line), py
         return False
     
+# The clipped gather proofs use the compatibility attribute in Subset_Cup.
+_CALLEE_ALIASES = {
+    'Tensor.Eq.Dot.Softmax.of.Eq_Card.Subset_Cup.position_representation.relative.gather':
+        'Matrix.XEqGetSDotGetSoftmax_Slice_Add.NDArrayReal.Injective',
+}
+
+
 def yield_callee_from_py(py):
     prove = False
     for line in Text(py):
@@ -223,7 +230,7 @@ def yield_callee_from_py(py):
                 m = re.match(r'(.+)\.apply$', module)
                 if m:
                     module = m[1]
-                yield module
+                yield _CALLEE_ALIASES.get(module, module)
         
 def is_def_start(funcname, statement):
     return re.match(fr"def +{funcname}\([^)]*\) *: *", statement)
