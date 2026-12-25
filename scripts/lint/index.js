@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
-import { scanImportsAndOpens, headerSpacing, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
+import { scanImportsAndOpens, headerSpacing, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, openDottedSelection, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
@@ -109,6 +109,7 @@ export const RULES = {
     // not an AGENTS.md rule yet: namespaces/sections/variables/universes within Lemma/ are not allowed (standing Body rule)
     'lemma-namespace': null,
     'lemma-public-alias': null,
+    'inline-declaration-attribute': null,
     // not an AGENTS.md rule (user request): `public section` is not used in `Theorem/` files, which
     // publish through `@[path] theorem main`; warn only (deleting it can make bare declarations private)
     // not an AGENTS.md rule (user request): `public lemma` is not allowed in `Lemma/`
@@ -204,6 +205,7 @@ export const RULES = {
     'open-merge': Q.openDup,
     // not an AGENTS.md rule (user request via Hyperreal / Body): open hiding/renaming banned under Lemma/
     'open-hiding': null,
+    'open-dotted-selection': null,
     'open-prefix': Q.openPrefix,
     'header-spacing': Q.headerSp,
     // not an AGENTS.md rule (user request): top-level `attribute` commands must be in the header section so MySQL stores them
@@ -260,6 +262,7 @@ const STEPS = [
     [openMerge, 'open-merge'],
     [openPrefix, 'open-prefix'],
     [openHiding, 'open-hiding'],
+    [openDottedSelection, 'open-dotted-selection'],
     [declKeywordDirText, 'decl-keyword-dir'],
     [declKeywordLemmaText, 'decl-keyword-lemma'],
     [pathPrivate, 'path-private'],

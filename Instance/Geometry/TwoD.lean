@@ -25,7 +25,12 @@ public import Mathlib.Geometry.Euclidean.Triangle
 public import Mathlib.Data.Set.Card
 public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Def.Geometry.Metric.Part2
+public import Theorem.Data.Sym.Sym2
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Sym.Card
+public import Theorem.Geometry.Metric
+public import Def.Nat.Nat.Any_Eq.Type
+public import Def.Finset.Nat.Type
 public import Lemma.Set.Metric
 public import Lemma.Set.Triplewise
 public import Mathlib.Logic.Equiv.Fin.Rotate
@@ -39,6 +44,7 @@ open scoped EuclideanGeometry Finset
 
 Note: this can't blindly be added to mathlib as it creates an "instance diamond"
 with an instance for modules satisfying `is_empty`. -/
-noncomputable instance Module.orientedEuclideanSpaceFinTwo : Module.Oriented ℝ ℝ² (Fin 2) :=
+noncomputable instance Module.orientedEuclideanSpaceFinTwo :
+    Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) :=
   ⟨Basis.orientation <| PiLp.basisFun 2 _ _⟩
 

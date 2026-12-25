@@ -29,19 +29,33 @@ const relPath = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 const moduleOf = (file) => relPath(file).slice(0, -'.lean'.length).replaceAll('/', '.');
 
 function parseImports(content) {
-  const lines = content.replace(/\r\n?/g, '\n').split('\n');
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i].trim();
-    if (line && line !== 'module' && !line.startsWith('--')) break;
-    i++;
-  }
   const imports = [];
-  while (i < lines.length) {
-    const match = IMPORT.exec(lines[i]);
+  let depth = 0;
+  // Read just the header. Lean block comments can nest and span lines.
+  for (const [raw] of content.matchAll(/[^\r\n]+/g)) {
+    let start = 0;
+    let code = '';
+    for (let i = raw.includes('-') ? 0 : raw.length; i < raw.length; i++) {
+      if (raw.startsWith('/-', i)) {
+        if (!depth) code += raw.slice(start, i) + ' ';
+        depth++;
+        i++;
+      } else if (depth && raw.startsWith('-/', i)) {
+        depth--;
+        start = i + 2;
+        i++;
+      } else if (!depth && raw.startsWith('--', i)) {
+        code += raw.slice(start, i);
+        start = raw.length;
+        break;
+      }
+    }
+    if (!depth) code += raw.slice(start);
+    const line = code.trim();
+    if (!line || (!imports.length && line === 'module')) continue;
+    const match = IMPORT.exec(line);
     if (!match) break;
     imports.push(match[1]);
-    i++;
   }
   return imports;
 }

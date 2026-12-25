@@ -290,7 +290,7 @@ export class LeanStatements extends LeanArgs {
             }
         }
         const tactic = args[index];
-        if (tactic instanceof L.LeanTactic || tactic instanceof L.Lean_match) {
+        if (tactic instanceof L.LeanTactic || tactic instanceof L.LeanMatch) {
             const result = tactic.echo();
             if (Array.isArray(result)) {
                 const length = result.shift();

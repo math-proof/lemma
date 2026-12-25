@@ -1,5 +1,5 @@
 /**
- * Lambda binder head: `Lean_fun` (`fun` / `λ`).
+ * Lambda binder head: `LeanFun` (`fun` / `λ`).
  *
  * `args` is heterogeneous, discriminated by kind:
  *   simple lambda: `[<arrow node>]`
@@ -34,7 +34,7 @@ function collectBinderNames(node, out = []) {
 }
 
 /** `fun` (λ-style binder head). */
-export class Lean_fun extends LeanArgs {
+export class LeanFun extends LeanArgs {
     static { this.register(); }
 
     static input_priority = 18;
@@ -157,7 +157,7 @@ export class Lean_fun extends LeanArgs {
      */
     static findAlternativeCaret(node, indent, newline_count = 1) {
         for (let p = node; p; p = p.parent) {
-            if (p instanceof Lean_fun) {
+            if (p instanceof LeanFun) {
                 if (p.armIndent !== indent) return null;
                 const last = p.args[p.args.length - 1];
                 if (last instanceof L.LeanBar) {
@@ -181,11 +181,11 @@ export class Lean_fun extends LeanArgs {
     static enclosingMatchLambda(node) {
         const stop = [
             L.LeanParenthesis, L.LeanBrace, L.LeanBracket, L.LeanGet, L.LeanIte,
-            L.Lean_match, L.LeanWith, L.LeanBigOperator, L.LeanTactic,
+            L.LeanMatch, L.LeanWith, L.LeanBigOperator, L.LeanTactic,
             L.LeanStatements, L.LeanModule,
         ];
         for (let p = node?.parent; p; p = p.parent) {
-            if (p instanceof Lean_fun) return p.is_match_lambda ? p : null;
+            if (p instanceof LeanFun) return p.is_match_lambda ? p : null;
             if (stop.some((C) => C && p instanceof C)) return null;
         }
         return null;

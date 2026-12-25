@@ -147,8 +147,8 @@ export class LeanDef extends LeanArgs {
     }
 
     /** Format string for the declaration keyword/signature/value, without the suffix. */
-    declarationFormat(keyword = this.func) {
-        const acc = this.accessibility === 'public' ? '' : `${this.accessibility} `;
+    declarationFormat(keyword = this.func, visibility = this.accessibility === 'public' ? null : this.accessibility) {
+        const acc = visibility ? `${visibility} ` : '';
         let def = `${acc}${keyword} %s`;
         if (this.attribute) {
             const body = this.assignment;
@@ -468,8 +468,37 @@ export class LeanInstance extends LeanDef {
     static { this.register(); }
 }
 
+export class LeanSepBy extends LeanBinary {
+    static { this.register(); }
+
+    strFormat() { return '%s%s*'; }
+}
+
+export class LeanSepBy1 extends LeanSepBy {
+    static { this.register(); }
+
+    strFormat() { return '%s%s+'; }
+}
+
+export class LeanDo extends LeanUnary {
+    static { this.register(); }
+
+    strFormat() { return 'do\n%s'; }
+}
+
 export class LeanMacro extends LeanDef {
     static { this.register(); }
+
+    get production() {
+        const body = this.assignment;
+        return body instanceof L.LeanRightarrow && body.lhs instanceof L.LeanColon ? body.lhs : null;
+    }
+
+    declarationFormat() {
+        // Print the written visibility, even in a module with implicit private declarations.
+        const keyword = this.priority == null ? 'macro' : `macro:${this.priority}`;
+        return super.declarationFormat(keyword, this.kwargs.accessibility);
+    }
 }
 
 export class LeanSyntax extends LeanDef {

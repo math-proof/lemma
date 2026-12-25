@@ -1,6 +1,7 @@
 /**
  * node scripts/syntaxMove.js [--syntax name|@line] [--to Syntax/Term/X.lean]
  *   [--dry-run] Syntax/Source.lean
+ * node scripts/syntaxMove.js [--dry-run] Macro/Source.lean
  *
  * Redirect callers and retire an import-only source. Move only top-level
  * productions with a self-contained header and unambiguous macro ownership.
@@ -46,22 +47,26 @@ function belongs(rule, name, pattern) {
 }
 
 const trivia = new Set(['LeanCaret', 'LeanDocString', 'LeanLineComment', 'LeanBlockComment']);
+const isProduction = node => ['LeanSyntax', 'LeanMacro'].includes(cls(node));
 
 export function planSyntaxMove(source, { syntax, to } = {}) {
   const { args } = compile(source);
   const lines = source.split('\n');
-  const declarations = args.filter(n => cls(n) === 'LeanSyntax');
+  const declarations = args.filter(isProduction);
   const selected = declarations.filter(n => !syntax || syntax === nameOf(n) || syntax === '@' + n.line);
-  if (selected.length !== 1) throw new Error('Select exactly one syntax with --syntax name or @line');
+  if (selected.length !== 1) throw new Error('Select exactly one syntax or macro with --syntax name or @line');
   const decl = selected[0];
+  const macro = cls(decl) === 'LeanMacro';
+  const root = macro ? 'Macro' : 'Syntax';
+  if (macro && !decl.production) throw new Error('Cannot isolate macro production and expansion');
   const name = nameOf(decl);
   if (name && declarations.some(n => n !== decl && nameOf(n) === name))
     throw new Error('Duplicate syntax name: ' + name);
   const info = syntaxPath(decl);
   const target = to ?? info?.expected;
-  if (!target) throw new Error('No canonical path for this grammar. Supply --to Syntax/Term/Name.lean');
-  if (!/^Syntax\/(?:[\p{L}_][\p{L}\p{N}_']*\/)*[\p{L}_][\p{L}\p{N}_']*\.lean$/u.test(target))
-    throw new Error('Invalid Syntax destination');
+  if (!target) throw new Error(`No canonical path for this grammar. Supply --to ${root}/Term/Name.lean`);
+  if (!target.startsWith(root + '/') || !/^(?:[\p{L}_][\p{L}\p{N}_']*\/)+[\p{L}_][\p{L}\p{N}_']*\.lean$/u.test(target))
+    throw new Error(`Invalid ${root} destination`);
   const module = target.slice(0, -5).replaceAll('/', '.');
   const pattern = info?.expression.replace(/\s/g, '');
   const header = [];
@@ -71,13 +76,13 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
     const kind = cls(node);
     if (trivia.has(kind)) continue;
     const line = lines[node.line - 1]?.trim();
-    if (kind === 'Lean_import' || line === 'module' || kind === 'Lean_section' ||
+    if (kind === 'LeanImport' || line === 'module' || kind === 'LeanSection' ||
         /^open\s/.test(line)) {
       if (node.line < decl.line) header.push(node);
-      else if (kind !== 'Lean_import') throw new Error('Scope changes after syntax are unsupported');
+      else if (kind !== 'LeanImport') throw new Error('Scope changes after syntax are unsupported');
       continue;
     }
-    if (kind === 'LeanSyntax' && node !== decl) continue;
+    if (isProduction(node) && node !== decl) continue;
     if (kind === 'LeanMacroRules') {
       if (!belongs(node, name, pattern)) continue;
       if (node.line < decl.line) throw new Error('Rule precedes declaration');
@@ -87,9 +92,9 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
     }
     ranges.push(extractDefBlock(source, node.line, precedingDocLine(args, i), nextSiblingLine(args, i, lines)));
   }
-  if (!macroLines.length && args.some(n => cls(n) === 'LeanMacroRules'))
+  if (!macro && !macroLines.length && args.some(n => cls(n) === 'LeanMacroRules'))
     throw new Error('No matching macro_rules found');
-  const imports = header.filter(n => cls(n) === 'Lean_import');
+  const imports = header.filter(n => cls(n) === 'LeanImport');
   const isModule = header.some(n => lines[n.line - 1].trim() === 'module');
   const afterImports = imports.at(-1)?.line ?? (isModule ? header.find(n => lines[n.line - 1].trim() === 'module').line : 0);
   if (pattern && declarations.some(n => n !== decl && syntaxPath(n)?.expression.replace(/\s/g, '') === pattern))
@@ -97,7 +102,7 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   const remaining = [...lines];
   for (const { startIdx, endIdx } of [...ranges].reverse()) remaining.splice(startIdx, endIdx - startIdx);
   const onlyFamily = declarations.length === 1 && macroLines.length === args.filter(n => cls(n) === 'LeanMacroRules').length;
-  const first = args.find(n => ['LeanSyntax', 'LeanMacroRules'].includes(cls(n)));
+  const first = args.find(n => isProduction(n) || cls(n) === 'LeanMacroRules');
   const preambleEnd = precedingDocLine(args, args.indexOf(first)) ?? first.line;
   const preamble = lines.slice(0, preambleEnd - 1).join('\n').trimEnd();
   let body = ranges[0].block;
@@ -117,11 +122,11 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
 export function moveSyntax(file, options = {}) {
   const abs = path.resolve(file);
   const rel = path.relative(REPO_ROOT, abs).split(path.sep).join('/');
-  if (!rel.startsWith('Syntax/') || !rel.endsWith('.lean')) throw new Error('Expected a Syntax/*.lean source');
+  if (!/^(Syntax|Macro)\/.*\.lean$/.test(rel)) throw new Error('Expected a Syntax/ or Macro/ Lean source');
   const source = fs.readFileSync(abs, 'utf8');
   const oldModule = rel.slice(0, -5).replaceAll('/', '.');
   // Allow the same command to finish a previous move that left a re-export.
-  const bridge = !options.syntax && !options.to && /^\s*module\s+public import (Syntax\.[\p{L}\p{N}_'.]+)\s*$/u.exec(source);
+  const bridge = !options.syntax && !options.to && /^\s*module\s+public import ((?:Syntax|Macro)\.[\p{L}\p{N}_']+(?:\.[\p{L}\p{N}_']+)*)\s*$/u.exec(source);
   const { targetSource, updated, ...report } = bridge
     ? { module: bridge[1], target: bridge[1].replaceAll('.', '/') + '.lean', updated: source }
     : planSyntaxMove(source, options);
@@ -163,7 +168,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { values, positionals } = parseArgs({ allowPositionals: true, options: {
       syntax: { type: 'string' }, to: { type: 'string' }, 'dry-run': { type: 'boolean' },
     } });
-    if (positionals.length !== 1) throw new Error('Expected one Syntax file');
+    if (positionals.length !== 1) throw new Error('Expected one Syntax or Macro file');
     console.log(JSON.stringify(moveSyntax(positionals[0], { ...values, dryRun: values['dry-run'] }), null, 2));
   } catch (error) {
     console.error(error.message);

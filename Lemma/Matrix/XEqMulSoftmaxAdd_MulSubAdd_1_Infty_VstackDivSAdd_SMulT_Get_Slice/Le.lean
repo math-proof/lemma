@@ -160,10 +160,7 @@ private lemma main
       unfold Vh
       exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hl (Matrix.of V[:k])
     have hHad : ((D[:k] : ℝ ^ [k, d_z]) ⊙ (V[:k] : ℝ ^ [k, d_z]) : ℝ ^ [k, d_z]) = Dh ⊙ Vh := by
-      ext y b
-      simp only [Matrix.hadamard_apply]
-      rw [show ((D[:k] : ℝ ^ [k, d_z]) y b) = Dh y b from congrFun (congrFun hD y) b,
-        show ((V[:k] : ℝ ^ [k, d_z]) y b) = Vh y b from congrFun (congrFun hV y) b]
+      exact congrArg₂ Matrix.hadamard hD hV
     rw [show (V[k:n] : ℝ ^ [n - k, d_z]) = Vt from rfl, hHad, hD]
     rw [_root_.add_comm (A_h.sum₁ • (𝟙[d_z, k] : ℝ ^ [d_z, k]))ᵀ Dh]
   have hbot (x : Fin (n - k)) (a : Fin d_z) :
@@ -179,10 +176,7 @@ private lemma main
       unfold Vt
       rfl
     have hHad : ((D[k:n] : ℝ ^ [n - k, d_z]) ⊙ (V[k:n] : ℝ ^ [n - k, d_z]) : ℝ ^ [n - k, d_z]) = Dt ⊙ Vt := by
-      ext y b
-      simp only [Matrix.hadamard_apply]
-      rw [show ((D[k:n] : ℝ ^ [n - k, d_z]) y b) = Dt y b from congrFun (congrFun hD y) b,
-        show ((V[k:n] : ℝ ^ [n - k, d_z]) y b) = Vt y b from congrFun (congrFun hV y) b]
+      exact congrArg₂ Matrix.hadamard hD hV
     rw [hVpre, hHad, hD]
     rw [_root_.add_comm (A_l.sum₁ • (𝟙[d_z, n - k] : ℝ ^ [d_z, n - k]))ᵀ Dt]
   let keep (j : Fin n) : Bool := decide (i = j ∨ ¬((i : ℕ) < k ↔ (j : ℕ) < k))
@@ -198,11 +192,12 @@ private lemma main
   have hDslice :
     ((A.diag.exp[:k] : Fin k → ℝ) • (𝟙[d_z, k] : ℝ ^ [d_z, k]))ᵀ =
       (D[:k] : ℝ ^ [k, d_z]) := by
-    ext m c
     have hEq : (D[:k] : ℝ ^ [k, d_z]) = Dh := by
       unfold Dh
       exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hl (Matrix.of D[:k])
-    rw [hEq, hDh m c]
+    refine Eq.trans ?_ hEq.symm
+    ext m c
+    rw [hDh m c]
     simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.of_apply,
       Matrix.diag_apply, Function.exp, Exp.exp, hdiagVec hl, Function.getSliceFin]
     refine congrArg (fun t : Fin n => Real.exp (A t t) * (↑(1 : ℕ) : ℝ)) ?_
@@ -213,11 +208,12 @@ private lemma main
   have hDtail :
     ((A.diag.exp[k:n] : Fin (n - k) → ℝ) • (𝟙[d_z, n - k] : ℝ ^ [d_z, n - k]))ᵀ =
       (D[k:n] : ℝ ^ [n - k, d_z]) := by
-    ext m c
     have hEq : (D[k:n] : ℝ ^ [n - k, d_z]) = Dt := by
       unfold Dt
       exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq ht (Matrix.of D[k:n])
-    rw [hEq, hDt m c]
+    refine Eq.trans ?_ hEq.symm
+    ext m c
+    rw [hDt m c]
     simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.of_apply,
       Matrix.diag_apply, Function.exp, Exp.exp, hdiagVec ht]
     have hslice :
@@ -440,7 +436,8 @@ private lemma main
         intro j _
         simp only [e, htail j, ite_true]
         rfl
-      rw [hb hi, hsplit (fun j => e j * V j a), hsplit e,
+      refine Eq.trans ?_ (hb hi).symm
+      rw [hsplit (fun j => e j * V j a), hsplit e,
         hleft_num, htail_num, hleft_den, htail_den]
       simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.diag_apply,
         Function.exp, Exp.exp, Matrix.of_apply]
@@ -515,7 +512,8 @@ private lemma main
         ·
           intro k
           exact absurd (Finset.mem_univ _) k
-      rw [hb' hi, hsplit (fun j => e j * V j a), hsplit e,
+      refine Eq.trans ?_ (hb' hi).symm
+      rw [hsplit (fun j => e j * V j a), hsplit e,
         hleft_num, htail_num, hleft_den, htail_den]
       simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.diag_apply,
         Function.exp, Exp.exp, Matrix.of_apply]
@@ -528,4 +526,4 @@ private lemma main
 
 
 -- created on 2021-01-02
--- updated on 2026-12-17
+-- updated on 2026-12-25

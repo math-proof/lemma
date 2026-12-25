@@ -13,11 +13,11 @@ Binder sugars now promote to `LeanBigOperator` subclasses in `server/parser/lean
 
 | Surface | AST class | bound | scope | pathToken |
 |---------|-----------|-------|-------|-----------|
-| `𝔼[binder](body)` | `Lean_Expect` | binder | Parenthesis | `Expect` |
-| `ℙ[π](event)` / `ℙ[π]{event}` | `Lean_Prob` | `π` | Parenthesis/Brace | `Prob` |
-| `𝕍𝕒𝕣[binder](body)` | `Lean_Var` | binder | Parenthesis | `Var` |
+| `𝔼[binder](body)` | `LeanExpect` | binder | Parenthesis | `Expect` |
+| `ℙ[π](event)` / `ℙ[π]{event}` | `LeanProb` | `π` | Parenthesis/Brace | `Prob` |
+| `𝕍𝕒𝕣[binder](body)` | `LeanVar` | binder | Parenthesis | `Var` |
 
-Mathlib `Var[Y]` / `Var[x \| m]` (no body delimiter) stays plain `LeanGetElem` — do not treat as `Lean_Var`.
+Mathlib `Var[Y]` / `Var[x \| m]` (no body delimiter) stays plain `LeanGetElem` — do not treat as `LeanVar`.
 
 ## Limits ops max/min/sup/inf/max⁻¹/min⁻¹
 
@@ -32,7 +32,7 @@ Binder sugars promote to `LeanLimitsBigOp` subclasses in `server/parser/lean/big
 | `max⁻¹[…] body` | `Lean_argmax` | `ArgMax` |
 | `min⁻¹[…] body` | `Lean_argmin` | `ArgMin` |
 
-Walk via `.bound` / `.scope` (same contract as `Lean_Expect` / `Lean_partial`).
+Walk via `.bound` / `.scope` (same contract as `LeanExpect` / `Lean_partial`).
 Legacy fallback: `GetElem(limitsOp, binder)` + SpaceSeparated body (pre-promote / incomplete).
 `LeanGetElem.limitsOperator` remains for colon newline-body detection and plain-GetElem latex fallback.
 Unicode `⨅`/`⨆` stay `LeanInf`/`LeanSup` — not these classes.

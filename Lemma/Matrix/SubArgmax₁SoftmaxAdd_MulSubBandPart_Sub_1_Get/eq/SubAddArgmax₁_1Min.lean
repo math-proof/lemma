@@ -1,9 +1,7 @@
 import Lemma.Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPartGet1.eq.SubArgmax₁Sub.All_Eq_IteAndLe_AddValS_LtAddS.Eq_AddAdd_Min_Sub_1.Eq_Min_Sub_1
 import Def.Matrix_Fin.FunctionFinS
 import Lemma.Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append
-import Lemma.Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPart_Sub_10_InftyId.eq.SubAddArgmax₁_1Min
 import Instance.CoeOut.FunctionFinS.FunctionFin_Int
-import Lemma.Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPart_0Sub_1_InftyId.eq.Argmax₁
 import Lemma.Vector.SubAdd_1Min.eq.Sub_SubMin
 open List Matrix Vector
 open scoped Matrix Transpose
@@ -140,9 +138,6 @@ private lemma tf
     Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
   prove_window_entry
 
-alias Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPart_Sub_1_Get.eq.SubAddArgmax₁_1Min.lower_triangle.tf := Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPart_Sub_10_InftyId.eq.SubAddArgmax₁_1Min.tf
-alias Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPart_Sub_1_Get.eq.SubAddArgmax₁_1Min.upper_triangle.tf := Matrix.SubArgmax₁SoftmaxAdd_MulSubBandPart_0Sub_1_InftyId.eq.Argmax₁.tf
-
 
 -- created on 2022-01-03
--- updated on 2026-12-23
+-- updated on 2026-12-25

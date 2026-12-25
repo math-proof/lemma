@@ -1,5 +1,5 @@
 /**
- * Lazy application `<|` (`Lean_lazy`).
+ * Lazy application `<|` (`LeanLazy`).
  *
  * `a <| b` is `b a`, low precedence and right-associative.
  * This class keeps `input_priority` and `stack_priority`.
@@ -14,7 +14,7 @@ import { Lean } from './base.js';
 const L = Lean.classes;
 
 /** `<|` lazy application: `a <| b` = `b a`. Low precedence, right-associative. */
-export class Lean_lazy extends LeanBinary {
+export class LeanLazy extends LeanBinary {
     static { this.register(); }
 
     static input_priority = 20;

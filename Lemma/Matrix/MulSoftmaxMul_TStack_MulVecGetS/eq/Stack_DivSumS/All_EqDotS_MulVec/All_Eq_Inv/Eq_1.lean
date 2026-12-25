@@ -27,9 +27,9 @@ private lemma main
   {τ : Fin d → α}
   {ℛ : (Fin d → α) → α ^ [d + d, d + d]}
 -- given
-  (hzero : ℛ 0 = 1)
-  (h : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
-  (hdot : ∀ (φ ψ : Fin d → α) (q k : Fin (d + d) → α),
+  (h₀ : ℛ 0 = 1)
+  (h₁ : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
+  (h₂ : ∀ (φ ψ : Fin d → α) (q k : Fin (d + d) → α),
     ℛ φ *ᵥ q ⬝ᵥ ℛ ψ *ᵥ k =
       q ⬝ᵥ ℛ (ψ - φ) *ᵥ k)
   (Q K V : α ^ [n, d + d]) :
@@ -78,13 +78,13 @@ private lemma main
       simp [S, hprod, hRQ, hRK]
     have hRₑ (k : Fin n) :
       Rₑ[i][k] = ℛ ((k : α) • τ - (i : α) • τ) := by
-      exact (Eq_Pow_SignSub.Eq_1.All_Eq_Inv (τ := τ) h hzero i k).symm
+      exact (Eq_Pow_SignSub.Eq_1.All_Eq_Inv (τ := τ) h₁ h₀ i k).symm
     have hscore (k : Fin n) :
       S i k = Q[i] ⬝ᵥ Rₑ[i][k] *ᵥ K[k] := by
       rw [hentry k]
       change ℛ ((i : α) • τ) *ᵥ Q[i] ⬝ᵥ ℛ ((k : α) • τ) *ᵥ K[k] =
         Q[i] ⬝ᵥ Rₑ[i][k] *ᵥ K[k]
-      rw [hdot, ← hRₑ k]
+      rw [h₂, ← hRₑ k]
     rw [Matrix.mul_apply]
     simp_rw [hsm, ← hscore]
     have hden :
@@ -113,9 +113,6 @@ private lemma main
       ∑ k : Fin n, Exp.exp (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k])
     simp [Pi.smul_apply, Finset.sum_div, mul_comm]
 
-set_option maxHeartbeats 800000
-
-
 /--
 Both 2D schedules share this reduction: any rotation family that sends zero to the identity,
 sends negation to the inverse, and collapses to the relative angle under the dot product is
@@ -135,9 +132,9 @@ private lemma rotary2d
     α ^ [«d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»), «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]}
   {r c : Fin n → Fin n}
 -- given
-  (hzero : ℛ 0 = 1)
-  (hneg : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
-  (hdot : ∀ φ ψ q k,
+  (h₀ : ℛ 0 = 1)
+  (h₁ : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
+  (h₂ : ∀ φ ψ q k,
     ℛ φ *ᵥ q ⬝ᵥ ℛ ψ *ᵥ k = q ⬝ᵥ ℛ (ψ - φ) *ᵥ k)
   (Q K V : α ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]) :
 -- imply
@@ -146,9 +143,8 @@ private lemma rotary2d
   (([i < n] (R[r[i]][c[i]] *ᵥ Q[i])) * ([i < n] (R[r[i]][c[i]] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ
-          (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
+        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]] *ᵥ K[j]) := by
 -- proof
   intro R
@@ -162,9 +158,8 @@ private lemma rotary2d
   trans
     [i < n][t < d + d]
       (∑ j : Fin n,
-        V[j][t] * Exp.exp (Q[i] ⬝ᵥ
-          (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j])) /
+        V[j][t] * Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j])) /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]] *ᵥ K[j])
   ·
     ext i t
@@ -194,9 +189,8 @@ private lemma rotary2d
       simp [Matrix.mul_apply, Matrix.transpose_apply, dotProduct]
     have hentry (j : Fin n) : S i j = R[r[i]][c[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]] *ᵥ K[j] := by
       simp [S, hprod, hRQ, hRK]
-    have hscore (j : Fin n) : S i j = Q[i] ⬝ᵥ
-      (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-      (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j] := by
+    have hscore (j : Fin n) : S i j = Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+      R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j] := by
       rw [hentry j]
       let θ (t : Fin n) : Fin d → α :=
         (r[t] : α) • «τ^{\color{magenta} r}» ++ (c[t] : α) • «τ^{\color{magenta} c}»
@@ -207,27 +201,26 @@ private lemma rotary2d
           subst hδ
           change Matrix.signPow _ 0 = _
           rw [Matrix.signPow]
-          have hz : (0 : Fin «d^{\color{magenta} r}» → α) ++
-            (0 : Fin «d^{\color{magenta} c}» → α) = 0 := by
+          have hz : (0 : Fin «d^{\color{magenta} r}» → α) ++ (0 : Fin «d^{\color{magenta} c}» → α) = 0 := by
             funext t
             refine Fin.addCases (fun a => ?_) (fun a => ?_) t <;> simp [happ_left, happ_right]
-          simp [hz, hzero]
+          simp [hz, h₀]
         else if hδ : δ < 0 then
           have hs : δ.sign = -1 := Int.sign_eq_neg_one_of_neg hδ
-          have hnegAbs : (δ : α) = - (δ.natAbs : α) := by
+          have h₁Abs : (δ : α) = - (δ.natAbs : α) := by
             rw [← Int.sign_mul_natAbs δ, hs]
             simp
           rw [hs]
           change Matrix.signPow _ (-1) = _
           rw [Matrix.signPow, ite_eq_right (by omega : ¬ 0 ≤ (-1 : ℤ))]
           simp only [Int.neg_neg, Int.toNat_one, pow_one]
-          have hφ := hneg ((δ.natAbs : α) • u ++ (δ.natAbs : α) • v)
+          have hφ := h₁ ((δ.natAbs : α) • u ++ (δ.natAbs : α) • v)
           rw [hφ.symm]
           congr 1
           funext t
           refine Fin.addCases (fun a => ?_) (fun a => ?_) t
-          · rw [Pi.neg_apply, happ_left, happ_left, hnegAbs, neg_smul, ← Pi.neg_apply]
-          · rw [Pi.neg_apply, happ_right, happ_right, hnegAbs, neg_smul, ← Pi.neg_apply]
+          · rw [Pi.neg_apply, happ_left, happ_left, h₁Abs, neg_smul, ← Pi.neg_apply]
+          · rw [Pi.neg_apply, happ_right, happ_right, h₁Abs, neg_smul, ← Pi.neg_apply]
         else
           have hpos : 0 < δ := by omega
           have hs : δ.sign = 1 := Int.sign_eq_one_of_pos hpos
@@ -250,13 +243,13 @@ private lemma rotary2d
           refine Fin.addCases (fun a => ?_) (fun a => ?_) t
           · simp [happ_left, θ, Pi.sub_apply, Pi.add_apply, sub_smul]
           · simp [happ_right, θ, Pi.sub_apply, Pi.add_apply, sub_smul]
-        rw [hgap, ← EqMul.All_EqDotS_MulVec.Eq_1 hzero hdot]
+        rw [hgap, ← EqMul.All_EqDotS_MulVec.Eq_1 h₀ h₂]
         simp only [R, GetElem.getElem, Nat.cast_zero, zero_smul]
-        have hzero' {p : ℕ} (m : ℕ) (w : Fin p → α) :
+        have h₀' {p : ℕ} (m : ℕ) (w : Fin p → α) :
           (0 : Fin p → α) = (m : α) • (0 : Fin p → α) := by
           simp
-        rw [hzero' (((r[j] : ℤ) - r[i]).natAbs) (0 : Fin «d^{\color{magenta} c}» → α),
-          hzero' (((c[j] : ℤ) - c[i]).natAbs) (0 : Fin «d^{\color{magenta} r}» → α)]
+        rw [h₀' (((r[j] : ℤ) - r[i]).natAbs) (0 : Fin «d^{\color{magenta} c}» → α),
+          h₀' (((c[j] : ℤ) - c[i]).natAbs) (0 : Fin «d^{\color{magenta} r}» → α)]
         simp only [GetElem.getElem]
         have hrow := hpow ((r[j] : ℤ) - r[i]) «τ^{\color{magenta} r}» (0 : Fin «d^{\color{magenta} c}» → α)
         have hcol := hpow ((c[j] : ℤ) - c[i]) (0 : Fin «d^{\color{magenta} r}» → α) «τ^{\color{magenta} c}»
@@ -267,7 +260,7 @@ private lemma rotary2d
         simp [R, θ]
       rw [hR i, hR j]
       rw [hRe]
-      simpa [GetElem.fin] using hdot (θ i) (θ j) Q[i] K[j]
+      simpa [GetElem.fin] using h₂ (θ i) (θ j) Q[i] K[j]
     rw [Matrix.mul_apply]
     simp_rw [hsm, ← hscore]
     have hden :
@@ -290,19 +283,14 @@ private lemma rotary2d
     ext i t
     change
       (∑ j : Fin n,
-        V[j][t] * Exp.exp (Q[i] ⬝ᵥ
-          (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j])) /
+        V[j][t] * Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j])) /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]] *ᵥ K[j]) =
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ
-          (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) t /
+        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) t /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]] *ᵥ K[j])
     simp [Pi.smul_apply, Finset.sum_div, mul_comm]
-
-set_option maxHeartbeats 800000
-
 
 /--
 Both 3D schedules share this reduction: any rotation family that sends zero to the identity,
@@ -320,9 +308,9 @@ private lemma rotary3d
     α ^ [«d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»), «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]}
   {r c z : Fin n → Fin n}
 -- given
-  (hzero : ℛ 0 = 1)
-  (hneg : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
-  (hdot : ∀ φ ψ q k,
+  (h₀ : ℛ 0 = 1)
+  (h₁ : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
+  (h₂ : ∀ φ ψ q k,
     ℛ φ *ᵥ q ⬝ᵥ ℛ ψ *ᵥ k = q ⬝ᵥ ℛ (ψ - φ) *ᵥ k)
   (Q K V : α ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]) :
 -- imply
@@ -331,10 +319,9 @@ private lemma rotary3d
   (([i < n] (R[r[i]][c[i]][z[i]] *ᵥ Q[i])) * ([i < n] (R[r[i]][c[i]][z[i]] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ
-          ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
-          ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * (
+          (R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j]) := by
 -- proof
   intro R
@@ -342,10 +329,9 @@ private lemma rotary3d
   trans
     [i < n][t < d + d]
       (∑ j : Fin n,
-        V[j][t] * Exp.exp (Q[i] ⬝ᵥ
-          ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
-          ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j])) /
+        V[j][t] * Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * (
+          (R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j])) /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j])
   ·
     ext i t
@@ -376,13 +362,12 @@ private lemma rotary3d
     have hentry (j : Fin n) :
       S i j = R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j] := by
       simp [S, hprod, hRQ, hRK]
-    have hscore (j : Fin n) : S i j = Q[i] ⬝ᵥ
-      ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-      (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
-      ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j] := by
+    have hscore (j : Fin n) : S i j = Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+      R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * (
+      (R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j] := by
       exact (hentry j).trans
         (Dot_MulVecGetS.eq.Dot_MulVecMulMulPowS_Sign_PowGet0ZeroLtOfLtIsLt_0ZeroLtOfLt_NatAbsSubGetS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1
-          hzero hneg hdot Q K i j)
+          h₀ h₁ h₂ Q K i j)
     rw [Matrix.mul_apply]
     simp_rw [hsm, ← hscore]
     have hden :
@@ -405,19 +390,17 @@ private lemma rotary3d
     ext i t
     change
       (∑ j : Fin n,
-        V[j][t] * Exp.exp (Q[i] ⬝ᵥ
-          ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
-          ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j])) /
+        V[j][t] * Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * (
+          (R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j])) /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j]) =
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ
-          ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
-          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
-          ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) t /
+        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (
+          R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * (
+          (R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) t /
       ∑ j : Fin n, Exp.exp (R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j])
     simp [Pi.smul_apply, Finset.sum_div, mul_comm]
 
 
 -- created on 2026-11-21
--- updated on 2026-12-14
+-- updated on 2026-12-25

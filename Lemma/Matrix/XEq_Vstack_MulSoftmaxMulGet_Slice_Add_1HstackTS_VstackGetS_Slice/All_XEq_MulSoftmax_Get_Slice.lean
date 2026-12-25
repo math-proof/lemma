@@ -105,7 +105,7 @@ private lemma main
       (((Q[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z]) * ((K[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z])ᵀ + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * ((V[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z])) :
 -- imply
   (Z (n + 1) : ℝ* ^ [n + 1, d_z]) ≈
-    Matrix.vstack (Z n : ℝ* ^ [n, d_z])
+    (Z n : ℝ* ^ [n, d_z]).vstack
       ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack
         (((K[n - l:n] :
               ℝ ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z]) :
@@ -194,16 +194,14 @@ private lemma main
         (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] / Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].sum := rfl
     rw [hrow]
     have hdot :
-      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ
-        (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =
+      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =
         Function.sum (Function.getSliceFin
           (fun j : Fin k => Eexp[i][j] * Vk j a)
           ⟨(((i : ℕ) - l : ℕ) : ℤ), (((i : ℕ) + 1 : ℕ) : ℤ), 1⟩) := by
       simp only [dotProduct, Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin,
         Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin]
     have hnum :
-      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ
-        (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =
+      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =
         ∑ j : Fin k, e (i : ℕ) (j : ℕ) * V[j][a] := by
       rw [hdot, ← Sum_IteIn_Ico.eq.SumGetSlice.fun
         (fun j : Fin k => Eexp[i][j] * Vk j a)
@@ -274,9 +272,9 @@ private lemma main
     have hcoe :
       (Z n : ℝ* ^ [n, d_z]) ⟨(i : ℕ), hlt⟩ a =
         (Z n ⟨(i : ℕ), hlt⟩ a : ℝ*) := by
-      erw [Matrix.of_apply]
+      rfl
     have hblock :
-      Matrix.vstack (Z n : ℝ* ^ [n, d_z]) block i a =
+      (Z n : ℝ* ^ [n, d_z]).vstack block i a =
         (Z n ⟨(i : ℕ), hlt⟩ a : ℝ*) := by
       simp only [Matrix.vstack, Matrix.of_apply, dite_eq_left hlt]
     have hideal :
@@ -300,7 +298,7 @@ private lemma main
       (XEq.of.Eq (hcoe.trans hblock.symm))
   else
     have hblock :
-      Matrix.vstack (Z n : ℝ* ^ [n, d_z]) block i a =
+      (Z n : ℝ* ^ [n, d_z]).vstack block i a =
         block ⟨0, by decide⟩ a := by
       rw [Matrix.vstack, Matrix.of_apply, dite_eq_right hlt]
       refine congrArg (fun j : Fin 1 => block j a) ?_
@@ -487,4 +485,4 @@ private lemma main
 
 
 -- created on 2024-02-28
--- updated on 2026-12-21
+-- updated on 2026-12-25

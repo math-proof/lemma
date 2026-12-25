@@ -106,7 +106,7 @@ function bareLog(tok) {
     if (tok.parent instanceof L.LeanProperty) return false;
     let p = tok.parent;
     while (p && !(p instanceof L.LeanModule)) {
-        if (p instanceof L.Lean_open) return false;
+        if (p instanceof L.LeanOpen) return false;
         p = p.parent;
     }
     return true;
@@ -124,7 +124,7 @@ function moduleOpens(node, namespace) {
         if (n instanceof L.LeanToken && n.text === namespace) {
             let p = n.parent;
             while (p && !(p instanceof L.LeanModule)) {
-                if (p instanceof L.Lean_open) {
+                if (p instanceof L.LeanOpen) {
                     yes = !p.local;
                     break;
                 }
@@ -254,7 +254,7 @@ export class LeanToken extends Lean {
 
     append($new, $func) {
         // `f fun a ↦ body` / `lintegral_congr fun a ↦ …` — expr keywords arrive via
-        // append(Lean_fun,'expr'), not push_token. Climbing to LeanAssign drops the
+        // append(LeanFun,'expr'), not push_token. Climbing to LeanAssign drops the
         // lambda (echo becomes `f ↦ body`). Mirror push_token: space-separate onto this.
         if (typeof $new === 'string' && ($func === 'expr' || $func === 'operator')) {
             const Ctor = L[$new];
@@ -263,7 +263,7 @@ export class LeanToken extends Lean {
                 const node = new Ctor(c, this.indent, this.level);
                 // In `Set.range fun x => …` the lambda applies to the whole
                 // dotted head, just as it does for a parenthesized argument.
-                const head = $new === 'Lean_fun' && this.parent instanceof L.LeanProperty &&
+                const head = $new === 'LeanFun' && this.parent instanceof L.LeanProperty &&
                     this.parent.rhs === this ? this.parent : this;
                 head.parent.replace(head, new L.LeanArgsSpaceSeparated([head, node], head.indent, head.level));
                 return c;
@@ -648,7 +648,7 @@ export class Lean_circledast extends LeanBinary {
     static input_priority = 67;
 }
 
-export class Lean_circleeq extends LeanBinary {
+export class Lean_circledequal extends LeanBinary {
     static { this.register(); }
 
     static input_priority = 67;
@@ -678,7 +678,7 @@ export class Lean_boxtimes extends LeanBinary {
     static input_priority = 67;
 }
 
-export class Lean_dotsquare extends LeanBinary {
+export class Lean_boxdot extends LeanBinary {
     static { this.register(); }
 
     static input_priority = 67;

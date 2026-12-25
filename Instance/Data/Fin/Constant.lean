@@ -1,6 +1,6 @@
 module
 public import Class.Data.List.List
-public import Macro.Data.List.List
+public import Macro.Term.IsConstant
 
 
 /-!

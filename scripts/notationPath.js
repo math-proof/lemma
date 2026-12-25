@@ -19,6 +19,7 @@
  *   node scripts/notationPath.js [--json|--table] [--notation <name>] [--kind <kind>] <file.lean>
  */
 import fs from "node:fs";
+import { declarationWarnings, printPathWarnings } from "./lint/declarationAttribute.js";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
@@ -200,11 +201,11 @@ function walkModule(ast, visit) {
   const stack = [];
   for (const node of ast.args || []) {
     const kind = cls(node);
-    if (kind === "Lean_namespace") {
+    if (kind === "LeanNamespace") {
       stack.push(namespaceName(node));
-    } else if (kind === "Lean_section") {
+    } else if (kind === "LeanSection") {
       stack.push("");
-    } else if (kind === "Lean_end") {
+    } else if (kind === "LeanEnd") {
       stack.pop();
     } else {
       const command = unwrappedCommand(node);
@@ -238,6 +239,7 @@ export function notationPaths(filePath, options = {}) {
     const suggestion = suggestedNotationPath(signature);
     const entry = {
       name: signature.name,
+      ...declarationWarnings(node, signature.name),
       keyword: signature.keyword,
       kind: signature.kind,
       target: suggestion?.target ?? signature.target ?? null,
@@ -312,6 +314,7 @@ function cli() {
       notation: options.get("--notation"),
       kind: options.get("--kind"),
     });
+    if (!options.has("--json")) printPathWarnings(report.notations);
     if (options.has("--json")) console.log(JSON.stringify(report, null, 2));
     else if (options.has("--table")) console.log(renderTable(report.notations));
     else console.log(report.notations.map((entry) => entry.expected || "(could not classify)").join("\n"));

@@ -1387,7 +1387,7 @@ export function planLemmaExtraction(file, name, original = fs.readFileSync(file,
   for (const node of nodes.slice(0, index)) {
     if (node.line <= through || node.localCommand) continue;
     const kind = nodeType(node);
-    if (kind === 'Lean_end') {
+    if (kind === 'LeanEnd') {
       if (scopes.length > 1) {
         scopes.pop();
         ends.pop();
@@ -1395,11 +1395,11 @@ export function planLemmaExtraction(file, name, original = fs.readFileSync(file,
       continue;
     }
     const line = rows[node.line - 1] ?? '';
-    if (kind === 'Lean_import') {
+    if (kind === 'LeanImport') {
       imports.push(line);
       continue;
     }
-    const scope = kind === 'Lean_namespace' || kind === 'Lean_section';
+    const scope = kind === 'LeanNamespace' || kind === 'LeanSection';
     if (!scope && !/^\s*(?:variables?|universes?|open|set_option|include|omit|attribute)\b/.test(line)) continue;
     through = node.line;
     while (through < startIdx && /^\s+\S/.test(rows[through]) &&

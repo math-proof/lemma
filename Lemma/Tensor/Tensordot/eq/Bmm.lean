@@ -1,7 +1,4 @@
-import Def.Data.Tensor.Bmm
-import Lemma.Nat.EqMax
-import Lemma.Tensor.SEqResize.of.Eq_Get
-import Instance.LinearAlgebra.Matrix.Matmul
+import Def.LinearAlgebra.Matrix.Matmul
 open Bool Nat Tensor
 
 
@@ -20,5 +17,21 @@ private lemma main
   unfold Tensor.matmul
   rfl
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (X : NDArray α [m, n])
+  (Y : NDArray α [n, k]) :
+-- imply
+  let X : NDArray α ([] ++ [m, n]) := X
+  X.tensordot Y (s' := []) = X.bmm Y := by
+-- proof
+  unfold NDArray.tensordot
+  simp
+  unfold NDArray.matmul
+  rfl
+
 
 -- created on 2026-07-15
+-- updated on 2026-12-25

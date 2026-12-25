@@ -70,55 +70,55 @@ theorem ado_derivation_ext
 theorem adoExtendDerivation_add
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D E : LieDerivation K L L) :
-    adoExtendDerivation (D + E) = adoExtendDerivation D + adoExtendDerivation E := by
+    LieDerivation.adoExtendDerivation (D + E) = LieDerivation.adoExtendDerivation D + LieDerivation.adoExtendDerivation E := by
   apply ado_derivation_ext
   · exact adoExtendDerivation_mul (D + E)
   · intro u v
     simp only [LinearMap.add_apply, adoExtendDerivation_mul]
     noncomm_ring
   · intro x
-    change adoExtendDerivation (D + E) (UniversalEnvelopingAlgebra.ι K x) =
-      adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x) +
-        adoExtendDerivation E (UniversalEnvelopingAlgebra.ι K x)
+    change LieDerivation.adoExtendDerivation (D + E) (UniversalEnvelopingAlgebra.ι K x) =
+      LieDerivation.adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x) +
+        LieDerivation.adoExtendDerivation E (UniversalEnvelopingAlgebra.ι K x)
     rw [adoExtendDerivation_ι, adoExtendDerivation_ι, adoExtendDerivation_ι]
     simp
 
 theorem adoExtendDerivation_smul
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (c : K) (D : LieDerivation K L L) :
-    adoExtendDerivation (c • D) = c • adoExtendDerivation D := by
+    LieDerivation.adoExtendDerivation (c • D) = c • LieDerivation.adoExtendDerivation D := by
   apply ado_derivation_ext
   · exact adoExtendDerivation_mul (c • D)
   · intro u v
     simp only [LinearMap.smul_apply, adoExtendDerivation_mul, smul_add,
       mul_smul_comm, smul_mul_assoc]
   · intro x
-    change adoExtendDerivation (c • D) (UniversalEnvelopingAlgebra.ι K x) =
-      c • adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x)
+    change LieDerivation.adoExtendDerivation (c • D) (UniversalEnvelopingAlgebra.ι K x) =
+      c • LieDerivation.adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x)
     rw [adoExtendDerivation_ι, adoExtendDerivation_ι]
     simp
 
 theorem adoExtendDerivation_lie
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D E : LieDerivation K L L) :
-    adoExtendDerivation ⁅D, E⁆ = ⁅adoExtendDerivation D, adoExtendDerivation E⁆ := by
+    LieDerivation.adoExtendDerivation ⁅D, E⁆ = ⁅LieDerivation.adoExtendDerivation D, LieDerivation.adoExtendDerivation E⁆ := by
   apply ado_derivation_ext
   · exact adoExtendDerivation_mul ⁅D, E⁆
   · intro u v
-    change adoExtendDerivation D (adoExtendDerivation E (u * v)) -
-        adoExtendDerivation E (adoExtendDerivation D (u * v)) =
-      u * (adoExtendDerivation D (adoExtendDerivation E v) -
-        adoExtendDerivation E (adoExtendDerivation D v)) +
-      (adoExtendDerivation D (adoExtendDerivation E u) -
-        adoExtendDerivation E (adoExtendDerivation D u)) * v
+    change LieDerivation.adoExtendDerivation D (LieDerivation.adoExtendDerivation E (u * v)) -
+        LieDerivation.adoExtendDerivation E (LieDerivation.adoExtendDerivation D (u * v)) =
+      u * (LieDerivation.adoExtendDerivation D (LieDerivation.adoExtendDerivation E v) -
+        LieDerivation.adoExtendDerivation E (LieDerivation.adoExtendDerivation D v)) +
+      (LieDerivation.adoExtendDerivation D (LieDerivation.adoExtendDerivation E u) -
+        LieDerivation.adoExtendDerivation E (LieDerivation.adoExtendDerivation D u)) * v
     simp only [adoExtendDerivation_mul, map_add]
     noncomm_ring
   · intro x
-    change adoExtendDerivation ⁅D, E⁆ (UniversalEnvelopingAlgebra.ι K x) =
-      adoExtendDerivation D
-          (adoExtendDerivation E (UniversalEnvelopingAlgebra.ι K x)) -
-        adoExtendDerivation E
-          (adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x))
+    change LieDerivation.adoExtendDerivation ⁅D, E⁆ (UniversalEnvelopingAlgebra.ι K x) =
+      LieDerivation.adoExtendDerivation D
+          (LieDerivation.adoExtendDerivation E (UniversalEnvelopingAlgebra.ι K x)) -
+        LieDerivation.adoExtendDerivation E
+          (LieDerivation.adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x))
     rw [adoExtendDerivation_ι, adoExtendDerivation_ι, adoExtendDerivation_ι,
       adoExtendDerivation_ι, adoExtendDerivation_ι, LieDerivation.lie_apply, map_sub]
 

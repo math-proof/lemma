@@ -65,7 +65,7 @@ export class LeanCommand extends LeanUnary {
  * A command that opens a scope closed by a matching `end` (`namespace` / `section`).
  * These are keyword blocks, not punctuation pairs, so this extends `LeanCommand`
  * rather than `LeanPairedGroup`: the body stays a flat list of sibling commands and
- * `Lean_end` closes the nearest open block. `blockKind` is the opening keyword.
+ * `LeanEnd` closes the nearest open block. `blockKind` is the opening keyword.
  */
 export class LeanScopedBlock extends LeanCommand {
     static { this.register(); }
@@ -82,7 +82,7 @@ export class LeanScopedBlock extends LeanCommand {
 }
 
 /** `import %s` (`public import %s` when the accessibility is not `public`). */
-export class Lean_import extends LeanCommand {
+export class LeanImport extends LeanCommand {
     static { this.register(); }
 
     get stack_priority() {
@@ -113,7 +113,7 @@ export class Lean_import extends LeanCommand {
     }
 }
 
-export class Lean_open extends LeanCommand {
+export class LeanOpen extends LeanCommand {
     static { this.register(); }
 
     get localCommand() {
@@ -297,7 +297,7 @@ export class LeanSetOption extends LeanCommand {
 }
 
 /** `namespace %s`. */
-export class Lean_namespace extends LeanScopedBlock {
+export class LeanNamespace extends LeanScopedBlock {
     static { this.register(); }
 
     get operator() {
@@ -309,7 +309,7 @@ export class Lean_namespace extends LeanScopedBlock {
  *  Accessibility modifiers (`noncomputable`, `partial`, `unsafe`, ...) are legal on sections
  *  in Lean; `push_accessibility` constructs via `(accessibility, caret, indent, level)`.
  */
-export class Lean_section extends LeanScopedBlock {
+export class LeanSection extends LeanScopedBlock {
     static { this.register(); }
 
     /**
@@ -362,7 +362,7 @@ export class Lean_section extends LeanScopedBlock {
 
 
 /** `end %s`. The old parse consumed `end` and left the name as a stray command. */
-export class Lean_end extends LeanCommand {
+export class LeanEnd extends LeanCommand {
     static { this.register(); }
 
     get operator() {

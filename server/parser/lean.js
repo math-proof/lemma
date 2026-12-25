@@ -59,12 +59,12 @@ export {
     Lean_oslash,
     Lean_circledcirc,
     Lean_circledast,
-    Lean_circleeq,
+    Lean_circledequal,
     Lean_circleddash,
     Lean_boxplus,
     Lean_boxminus,
     Lean_boxtimes,
-    Lean_dotsquare,
+    Lean_boxdot,
     LeanEDiv,
 } from './lean/atomic.js';
 export { LeanUpto } from './lean/range.js';
@@ -82,7 +82,7 @@ export {
     Lean_perp,
     LeanDistributed,
     LeanBEq,
-    Lean_bne,
+    LeanBNe,
     Lean_ne,
     Lean_equiv,
     LeanNotEquiv,
@@ -94,7 +94,7 @@ export {
     Lean_gg,
 } from './lean/relational.js';
 export { Lean_in, Lean_notin, Lean_leftrightarrow } from './lean/membership.js';
-export { Lean_lazy } from './lean/lazy.js';
+export { LeanLazy } from './lean/lazy.js';
 export { LeanMethodChaining } from './lean/pipeline.js';
 export {
     LeanGet,
@@ -102,7 +102,7 @@ export {
     LeanGetElemQue,
     LeanGetElemQuote,
 } from './lean/indexing.js';
-export { Lean_is, Lean_is_not } from './lean/isinstance.js';
+export { LeanIs, LeanIsNot } from './lean/isinstance.js';
 export {
     LeanLogic,
     LeanLogicAnd,
@@ -148,6 +148,9 @@ export {
     LeanClass,
     LeanInstance,
     LeanMacro,
+    LeanSepBy,
+    LeanSepBy1,
+    LeanDo,
     LeanSyntax,
     LeanLemma,
     LeanTerminationSuffix,
@@ -313,9 +316,9 @@ export function parseTheoremFile(source, key) {
     let namespace = '';
     for (const node of ast.args) {
         if (!node) continue;
-        if (node instanceof L.Lean_import) {
+        if (node instanceof L.LeanImport) {
             imports.push(String(node).replace(/^import\s+/, '').trim());
-        } else if (node instanceof L.Lean_namespace) {
+        } else if (node instanceof L.LeanNamespace) {
             namespace = String(node).replace(/^namespace\s+/, '').trim();
         }
     }

@@ -67,7 +67,7 @@ export function scanImportsAndOpens(P) {
         for (const e of body.matchAll(re)) {
             names.push(e[1]);
             selective ||= !!e[2];
-            openEntries.push({ name: e[1], line: line0 + 1, selective: !!e[2], scoped: !!sc, local: isIn, code: raw[line0] });
+            openEntries.push({ name: e[1], line: line0 + 1, selective: !!e[2], selection: e[2], scoped: !!sc, local: isIn, code: raw[line0] });
         }
         const kind = selective || isIn || tail ? 'other' : sc ? 'scoped' : 'plain';
         openCommands.push({ start: line0, kind, names, blankGap, modifier: tail?.[1], code: raw[line0] });
@@ -169,9 +169,9 @@ export function attributeHeader(ctx) {
         className(node) === 'LeanBlockComment';
     const isHeaderNode = (node) => {
         const name = className(node);
-        if (name === 'Lean_import') return true;
-        if ((name === 'Lean_open' || name === 'LeanSetOption' || name === 'LeanAttribute') && !node.local) return true;
-        return name === 'Lean_section' && String(node.accessibility ?? '') === 'public';
+        if (name === 'LeanImport') return true;
+        if ((name === 'LeanOpen' || name === 'LeanSetOption' || name === 'LeanAttribute') && !node.local) return true;
+        return name === 'LeanSection' && String(node.accessibility ?? '') === 'public';
     };
     let bodyStart = args.length;
     for (let i = 0; i < args.length; i++) {
@@ -701,6 +701,20 @@ export function blankSublemmas(ctx) {
 }
 
 
+/** Keep simple selections. Qualify only names containing a namespace separator. */
+export function openDottedSelection(ctx) {
+    for (const { name, selection, scoped, line } of ctx.scan.openEntries) {
+        if (scoped || !selection?.includes('.')) continue;
+        const dotted = [];
+        for (const [id] of selection.matchAll(/(?:«[^»]*»|[^\s()«»])+/gu)) {
+            if (id.replace(/«[^»]*»/gu, '').includes('.')) dotted.push(id);
+        }
+        if (!dotted.length) continue;
+        ctx.warn('open-dotted-selection', line, 1,
+            `remove dotted names from the selective open of \`${name}\` and use ${dotted.map(id => `\`${name}.${id}\``).join(', ')} at call sites`);
+    }
+}
+
 /**
  * `open-hiding`: under Lemma/, ban top-level `open … hiding …` / `open … renaming …`.
  * Selective `open NS (a b)` stays allowed. Not an AGENTS.md rule (user request via Hyperreal / Body).
@@ -806,13 +820,13 @@ export function lemmaNamespace(ctx) {
     const checkAlias = ctx.ruleEnabled('lemma-public-alias') && !/\.echo\.lean$/.test(ctx.file ?? '');
     for (let i = 0; i < P.code.length; i++) {
         const line = P.code[i];
-        if (checkAlias && /^\s*public\s+alias\b/.test(line)) {
+        if (checkAlias && /^\s*(?:(?:public|private|protected)\s+)?alias(?=\s|$)/u.test(line)) {
             const name = /:=\s*([^\s]+)\s*$/.exec(line)?.[1];
             const module = ctx.file?.replace(/\\/g, '/').match(/(?:^|\/)Lemma\/(.+)\.lean$/)?.[1].replaceAll('/', '.');
             const exported = module && name && ctx.decls.some(d =>
                 d.line < i && d.name === name && hasPathAttribute(ctx, d));
             const canonical = exported ? ` \`${module}${name === 'main' ? '' : '.' + name}\`` : '';
-            ctx.warn('lemma-public-alias', i + 1, line.indexOf('public') + 1,
+            ctx.warn('lemma-public-alias', i + 1, line.search(/\S/) + 1,
                 `use the canonical \`@[path]\` export${canonical} in callers and remove \`${line.trim()}\``);
             continue;
         }

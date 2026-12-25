@@ -234,7 +234,7 @@ export class Lean_land extends LeanLogic {
     probEventParent() {
         let p = this.parent;
         while (p instanceof L.LeanParenthesis) p = p.parent;
-        return p instanceof L.Lean_Prob ? p : null;
+        return p instanceof L.LeanProb ? p : null;
     }
 
     /**

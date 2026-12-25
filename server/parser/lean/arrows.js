@@ -123,7 +123,7 @@ export class LeanRightarrow extends LeanBinary {
     echo() {
         const token = [];
         var {parent} = this;
-        if (parent instanceof L.LeanBar && (parent = parent.parent) instanceof L.LeanWith && ((parent = parent.parent) instanceof L.Lean_match || (parent instanceof L.LeanTactic && parent.tacticName === 'induction'))) {
+        if (parent instanceof L.LeanBar && (parent = parent.parent) instanceof L.LeanWith && ((parent = parent.parent) instanceof L.LeanMatch || (parent instanceof L.LeanTactic && parent.tacticName === 'induction'))) {
             token.push(new L.LeanToken('⊢', this.rhs.indent, this.rhs.level));
             const subject = parent.args[0];
             if (subject instanceof L.LeanArgsCommaSeparated) {
@@ -208,6 +208,12 @@ export class LeanRightarrow extends LeanBinary {
     }
 
     insert_newline(caret, newline_count, indent, next) {
+        if (this.parent instanceof L.LeanMacro && caret === this.rhs &&
+            caret instanceof L.LeanToken && caret.text === 'do' && indent > this.indent) {
+            const first = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
+            this.rhs = new L.LeanDo(new L.LeanStatements([first], indent, caret.level), this.indent, caret.level);
+            return first;
+        }
         if (this.indent <= indent && caret === this.rhs) {
             if (caret instanceof L.LeanCaret || caret instanceof L.LeanLineComment) {
                 if (indent === this.indent) indent = this.indent + 2;

@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Def.Geometry.Metric.Part2
+public import Theorem.Data.Sym.Sym2
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Sym.Card
+public import Theorem.Geometry.Metric
+public import Def.Nat.Nat.Any_Eq.Type
+public import Def.Finset.Nat.Type
 open scoped Finset
 public section
 

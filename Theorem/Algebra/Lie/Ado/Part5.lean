@@ -53,7 +53,7 @@ theorem adoSemidirectQuotient_right_isNilpotent
     {K I H : Type*} [Field K] [LieRing I] [LieAlgebra K I]
     [LieRing H] [LieAlgebra K H] (ψ : H →ₗ⁅K⁆ LieDerivation K I I)
     (Q : Ideal (adoUEA K I)) [Q.IsTwoSided]
-    (hQ : ∀ h u, u ∈ Q → adoExtendDerivation (ψ h) u ∈ Q)
+    (hQ : ∀ h u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ h) u ∈ Q)
     [Module.Finite K (adoUEA K I ⧸
       (Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K)]
     (h : H) (hD : IsNilpotent (ψ h).toLinearMap) :
@@ -62,7 +62,7 @@ theorem adoSemidirectQuotient_right_isNilpotent
         ((Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K)
         (adoSemidirectRepresentation_preserves_ideal ψ Q hQ) ⟨0, h⟩) := by
   let qK := (Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K
-  let d : Module.End K (adoUEA K I) := adoExtendDerivation (ψ h)
+  let d : Module.End K (adoUEA K I) := LieDerivation.adoExtendDerivation (ψ h)
   have hdQ : qK ≤ qK.comap d := hQ h
   have hlocal : ∀ u, ∃ n, (d ^ n) u = 0 := by
     exact adoUEA_derivation_locallyNilpotent (ψ h).toLinearMap d
@@ -71,7 +71,7 @@ theorem adoSemidirectQuotient_right_isNilpotent
   have hrep : adoSemidirectRepresentation ψ (⟨0, h⟩ : I ⋊⁅ψ⁆ H) = d := by
     ext u
     change UniversalEnvelopingAlgebra.ι K 0 * u +
-      adoExtendDerivation (ψ h) u = adoExtendDerivation (ψ h) u
+      LieDerivation.adoExtendDerivation (ψ h) u = LieDerivation.adoExtendDerivation (ψ h) u
     simp
   have hmap : qK.mapQ qK
       (adoSemidirectRepresentation ψ (⟨0, h⟩ : I ⋊⁅ψ⁆ H))
@@ -148,17 +148,17 @@ theorem adoNilpotent_representation
       change IsCompl A.toSubmodule (K ∙ h)
       exact Submodule.isCompl_span_singleton_of_isCoatom_of_notMem hA hh
     let ψ : H →ₗ⁅K⁆ LieDerivation K A A := (adoIdealAd A).comp H.incl
-    have hT (z : H) : ∀ u, adoExtendDerivation (ψ z) u ∈ T := by
-      apply adoUEA_derivation_mem_ideal (adoExtendDerivation (ψ z))
+    have hT (z : H) : ∀ u, LieDerivation.adoExtendDerivation (ψ z) u ∈ T := by
+      apply adoUEA_derivation_mem_ideal (LieDerivation.adoExtendDerivation (ψ z))
         (adoExtendDerivation_mul (ψ z)) T
       intro a
       rw [adoExtendDerivation_ι]
       exact hgen ((ψ z) a)
-    have hQ : ∀ z u, u ∈ Q → adoExtendDerivation (ψ z) u ∈ Q := by
+    have hQ : ∀ z u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ z) u ∈ Q := by
       intro z u hu
-      change adoExtendDerivation (ψ z) u ∈ T ^ k
+      change LieDerivation.adoExtendDerivation (ψ z) u ∈ T ^ k
       exact adoUEA_derivation_preserves_idealPower
-        (adoExtendDerivation (ψ z)) (adoExtendDerivation_mul (ψ z))
+        (LieDerivation.adoExtendDerivation (ψ z)) (adoExtendDerivation_mul (ψ z))
         T (hT z) k hu
     let b := Module.finBasis K A
     let _ : NeZero (Module.finrank K A) := NeZero.of_pos Module.finrank_pos
@@ -380,8 +380,8 @@ theorem adoSolvable_representation
         change IsCompl A.toSubmodule (K ∙ h)
         exact Submodule.isCompl_span_singleton_of_isCoatom_of_notMem hA hh
       let ψ : H →ₗ⁅K⁆ LieDerivation K A A := (adoIdealAd A).comp H.incl
-      have hT (z : H) : ∀ u, adoExtendDerivation (ψ z) u ∈ T := by
-        apply adoUEA_derivation_mem_ideal (adoExtendDerivation (ψ z))
+      have hT (z : H) : ∀ u, LieDerivation.adoExtendDerivation (ψ z) u ∈ T := by
+        apply adoUEA_derivation_mem_ideal (LieDerivation.adoExtendDerivation (ψ z))
           (adoExtendDerivation_mul (ψ z)) T
         intro a
         rw [adoExtendDerivation_ι]
@@ -390,11 +390,11 @@ theorem adoSolvable_representation
           exact LieSubmodule.lie_mem_lie
             (LieSubmodule.mem_top z.1) (LieSubmodule.mem_top a.1)
         exact hgenN ⟨ψ z a, hza⟩
-      have hQ : ∀ z u, u ∈ Q → adoExtendDerivation (ψ z) u ∈ Q := by
+      have hQ : ∀ z u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ z) u ∈ Q := by
         intro z u hu
-        change adoExtendDerivation (ψ z) u ∈ T ^ k
+        change LieDerivation.adoExtendDerivation (ψ z) u ∈ T ^ k
         exact adoUEA_derivation_preserves_idealPower
-          (adoExtendDerivation (ψ z)) (adoExtendDerivation_mul (ψ z))
+          (LieDerivation.adoExtendDerivation (ψ z)) (adoExtendDerivation_mul (ψ z))
           T (hT z) k hu
       let B := k * (Module.finrank K V + 1)
       let _ : NeZero (Module.finrank K A) := NeZero.of_pos Module.finrank_pos
@@ -594,8 +594,8 @@ theorem ado
       simpa only [Submodule.add_eq_sup,
         LieIdeal.toLieSubalgebra_toSubmodule] using hsum
   let ψ : C →ₗ⁅K⁆ LieDerivation K R R := (adoIdealAd R).comp C.incl
-  have hT (z : C) : ∀ u, adoExtendDerivation (ψ z) u ∈ T := by
-    apply adoUEA_derivation_mem_ideal (adoExtendDerivation (ψ z))
+  have hT (z : C) : ∀ u, LieDerivation.adoExtendDerivation (ψ z) u ∈ T := by
+    apply adoUEA_derivation_mem_ideal (LieDerivation.adoExtendDerivation (ψ z))
       (adoExtendDerivation_mul (ψ z)) T
     intro a
     rw [adoExtendDerivation_ι]
@@ -603,11 +603,11 @@ theorem ado
       apply Submodule.mem_sup_left
       exact LieSubmodule.lie_mem_lie (LieSubmodule.mem_top z.1) a.2
     exact hgenN ⟨ψ z a, hza⟩
-  have hQ : ∀ z u, u ∈ Q → adoExtendDerivation (ψ z) u ∈ Q := by
+  have hQ : ∀ z u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ z) u ∈ Q := by
     intro z u hu
-    change adoExtendDerivation (ψ z) u ∈ T ^ k
+    change LieDerivation.adoExtendDerivation (ψ z) u ∈ T ^ k
     exact adoUEA_derivation_preserves_idealPower
-      (adoExtendDerivation (ψ z)) (adoExtendDerivation_mul (ψ z))
+      (LieDerivation.adoExtendDerivation (ψ z)) (adoExtendDerivation_mul (ψ z))
       T (hT z) k hu
   let B := k * (Module.finrank K V + 1)
   have hp (i : Fin (Module.finrank K R)) : (p i).Monic := by

@@ -1,5 +1,5 @@
 /**
- * Match: `Lean_match` (`match`).
+ * Match: `LeanMatch` (`match`).
  *
  * Base classes (the ones in `extends`) are imported from the modules that
  * define them; every other class is read from `Lean.classes` (`L.X`) at
@@ -10,7 +10,7 @@ import { Lean } from './base.js';
 
 const L = Lean.classes;
 
-export class Lean_match extends LeanArgs {
+export class LeanMatch extends LeanArgs {
     static { this.register(); }
 
     /**
@@ -88,7 +88,7 @@ export class Lean_match extends LeanArgs {
             this.with = w;
             return c;
         }
-        throw new Error(`Lean_match.insert: unexpected for ${String(func)}`);
+        throw new Error(`LeanMatch.insert: unexpected for ${String(func)}`);
     }
 
     insert_comma(caret) {

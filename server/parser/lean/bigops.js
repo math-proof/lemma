@@ -1346,9 +1346,9 @@ export class LeanRandomBigOp extends LeanBigOperator {
 
     latexArgs(syntax) {
         // Self-mark RV colors (node may sit outside ArgsSpaceSeparated after promote peel).
-        if (this instanceof Lean_Expect || this instanceof Lean_Var)
+        if (this instanceof LeanExpect || this instanceof LeanVar)
             L.LeanArgsSpaceSeparated.markOneExpectBinder(this, this.scope);
-        else if (this instanceof Lean_Prob)
+        else if (this instanceof LeanProb)
             L.LeanArgsSpaceSeparated.markProbBinderArgs(this.scope);
         const binder = this.binderLatex(syntax);
         if (!this.scope) return [binder];
@@ -1370,9 +1370,9 @@ export class LeanRandomBigOp extends LeanBigOperator {
         const base = head.lhs ?? head.args?.[0];
         if (!(base instanceof L.LeanToken)) return null;
         let Ctor = null;
-        if (base.text === '𝔼') Ctor = Lean_Expect;
-        else if (base.text === 'ℙ') Ctor = Lean_Prob;
-        else if (base.text === '𝕍𝕒𝕣') Ctor = Lean_Var;
+        if (base.text === '𝔼') Ctor = LeanExpect;
+        else if (base.text === 'ℙ') Ctor = LeanProb;
+        else if (base.text === '𝕍𝕒𝕣') Ctor = LeanVar;
         if (!Ctor) return null;
         const binder = head.rhs ?? head.args?.[1];
         const node = new Ctor(binder, bodyDelim.indent, bodyDelim.level, p);
@@ -1392,7 +1392,7 @@ export class LeanRandomBigOp extends LeanBigOperator {
     }
 }
 
-export class Lean_Expect extends LeanRandomBigOp {
+export class LeanExpect extends LeanRandomBigOp {
     static { this.register(); }
 
     get baseOperator() {
@@ -1409,7 +1409,7 @@ export class Lean_Expect extends LeanRandomBigOp {
     }
 }
 
-export class Lean_Prob extends LeanRandomBigOp {
+export class LeanProb extends LeanRandomBigOp {
     static { this.register(); }
 
     get baseOperator() {
@@ -1426,7 +1426,7 @@ export class Lean_Prob extends LeanRandomBigOp {
     }
 }
 
-export class Lean_Var extends LeanRandomBigOp {
+export class LeanVar extends LeanRandomBigOp {
     static { this.register(); }
 
     get baseOperator() {

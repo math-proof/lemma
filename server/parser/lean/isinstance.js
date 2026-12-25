@@ -1,5 +1,5 @@
 /**
- * Type tests `is` / `is not` (`Lean_is`, `Lean_is_not`).
+ * Type tests `is` / `is not` (`LeanIs`, `LeanIsNot`).
  *
  * `operator` and `command` are read through the property getter.
  *
@@ -13,7 +13,7 @@ import { Lean } from './base.js';
 const L = Lean.classes;
 
 /** `is`. */
-export class Lean_is extends LeanBinary {
+export class LeanIs extends LeanBinary {
     static { this.register(); }
 
     static input_priority = 62;
@@ -51,8 +51,11 @@ export class Lean_is extends LeanBinary {
 }
 
 /** `is not`. */
-export class Lean_is_not extends LeanBinary {
+export class LeanIsNot extends LeanBinary {
     static { this.register(); }
+
+    // Keep the existing fingerprint spelling independent of the class name.
+    get func() { return 'is_not'; }
 
     static input_priority = 62;
 

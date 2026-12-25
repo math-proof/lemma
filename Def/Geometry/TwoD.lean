@@ -25,7 +25,12 @@ public import Mathlib.Geometry.Euclidean.Triangle
 public import Mathlib.Data.Set.Card
 public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Def.Geometry.Metric.Part2
+public import Theorem.Data.Sym.Sym2
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Sym.Card
+public import Theorem.Geometry.Metric
+public import Def.Nat.Nat.Any_Eq.Type
+public import Def.Finset.Nat.Type
 public import Lemma.Set.Metric
 public import Lemma.Set.Triplewise
 public import Mathlib.Logic.Equiv.Fin.Rotate
@@ -61,9 +66,9 @@ def NonCollinearFor (n : ℕ) (S : Set P) : Prop :=
 
 /-- The set `P` contains a convex `n`-gon.
 See also `IsConvexPolygon`. -/
-def HasConvexNGon (n : ℕ) (P : Set ℝ²) : Prop :=
-  ∃ S : Finset ℝ², S.card = n ∧ ↑S ⊆ P ∧
-    ConvexIndependent ℝ (fun x : (↑S : Set ℝ²) => (x : ℝ²))
+def HasConvexNGon (n : ℕ) (P : Set (EuclideanSpace ℝ (Fin 2))) : Prop :=
+  ∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧ ↑S ⊆ P ∧
+    ConvexIndependent ℝ (fun x : (↑S : Set (EuclideanSpace ℝ (Fin 2))) => (x : (EuclideanSpace ℝ (Fin 2))))
 
 /-- The statement that a sequence of points form a counter-clockwise convex polygon. -/
 def IsCcwConvexPolygon (p : Fin n → P) : Prop :=
@@ -84,13 +89,13 @@ where the points are ordered such that
 $$R(x_1)\leq \cdots \leq R(x_n).$$
 Let $g(n)$ be the maximum number of distinct values the $R(x_i)$ can take. -/
 noncomputable def maximalDistinctDistancesFrom (n : ℕ) : ℕ :=
-  sSup {#(X.image (distinctDistancesFrom X)) | (X : Finset ℝ²) (_ : #X = n)}
+  sSup {#(X.image X.distinctDistancesFrom) | (X : Finset (EuclideanSpace ℝ (Fin 2))) (_ : #X = n)}
 
 /-- A collection $x_1, \dots, x_n\in\mathbb{R}^2$ is in _general position_
 if no three are collinear and no four lie on a circle.
 
 Stated for `Set ℝ²` so that infinite collections are covered; a `Finset` argument coerces. -/
-def InGeneralPosition (X : Set ℝ²) : Prop :=
+def InGeneralPosition (X : Set (EuclideanSpace ℝ (Fin 2))) : Prop :=
   NonTrilinear X ∧ ∀ T ⊆ X, T.ncard = 4 → ¬Cospherical T
 
 /-- `a b c` are the vertices of a right-angled triangle: the three vertices are pairwise
@@ -107,7 +112,7 @@ diagonals `ac` and `bd` have equal length. One pair of parallel sides together w
 diagonals is the classical characterization of an isosceles trapezoid; in particular it rules
 out non-rectangular parallelograms.
 -/
-def IsIsoscelesTrapezoid (a b c d : ℝ²) : Prop :=
+def IsIsoscelesTrapezoid (a b c d : (EuclideanSpace ℝ (Fin 2))) : Prop :=
   IsCcwConvexPolygon ![a, b, c, d] ∧
   (affineSpan ℝ {a, b}).Parallel (affineSpan ℝ {c, d}) ∧
   dist a c = dist b d

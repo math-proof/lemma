@@ -10,7 +10,6 @@ namespace MetaMathlibExt
 /--
 [varignon](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Varignon.lean)
 -/
-@[path]
 lemma varignon
   :
 -- imply
@@ -64,7 +63,7 @@ lemma varignon
   have sS1 : S 1 = (D 1 + A 1) / 2 := by linarith
   rw [sP0, sP1, sQ0, sQ1, sR0, sR1, sS0, sS1]
   ring
-end
+end MetaMathlibExt
 
 
 

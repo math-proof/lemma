@@ -156,9 +156,9 @@ LEAN_CLASSES = (
     "LeanWhere",
     "LeanWhiteSquareBracket",
     "LeanWith",
-    "Lean_Expect",
-    "Lean_Prob",
-    "Lean_Var",
+    "LeanExpect",
+    "LeanProb",
+    "LeanVar",
     "Lean_approx",
     "Lean_argmax",
     "Lean_argmin",
@@ -166,7 +166,7 @@ LEAN_CLASSES = (
     "Lean_bigcap",
     "Lean_bigcup",
     "Lean_blacktriangleright",
-    "Lean_bne",
+    "LeanBNe",
     "Lean_boxminus",
     "Lean_boxplus",
     "Lean_boxtimes",
@@ -177,26 +177,26 @@ LEAN_CLASSES = (
     "Lean_circledast",
     "Lean_circledcirc",
     "Lean_circleddash",
-    "Lean_circleeq",
+    "Lean_circledequal",
     "Lean_cup",
-    "Lean_dotsquare",
-    "Lean_end",
+    "Lean_boxdot",
+    "LeanEnd",
     "Lean_equiv",
     "Lean_exists",
     "Lean_forall",
-    "Lean_fun",
+    "LeanFun",
     "Lean_ge",
     "Lean_gg",
     "Lean_ggg",
     "Lean_gt",
-    "Lean_import",
+    "LeanImport",
     "Lean_in",
     "Lean_inf",
     "Lean_int",
-    "Lean_is",
-    "Lean_is_not",
+    "LeanIs",
+    "LeanIsNot",
     "Lean_land",
-    "Lean_lazy",
+    "LeanLazy",
     "Lean_le",
     "Lean_leftarrow",
     "Lean_leftrightarrow",
@@ -207,16 +207,16 @@ LEAN_CLASSES = (
     "Lean_lor",
     "Lean_lt",
     "Lean_mapsto",
-    "Lean_match",
+    "LeanMatch",
     "Lean_max",
     "Lean_min",
     "Lean_nabla",
-    "Lean_namespace",
+    "LeanNamespace",
     "Lean_ne",
     "Lean_notin",
     "Lean_odot",
     "Lean_ominus",
-    "Lean_open",
+    "LeanOpen",
     "Lean_oplus",
     "Lean_oslash",
     "Lean_otimes",
@@ -224,7 +224,7 @@ LEAN_CLASSES = (
     "Lean_perp",
     "Lean_prod",
     "Lean_rightarrow",
-    "Lean_section",
+    "LeanSection",
     "Lean_setminus",
     "Lean_simeq",
     "Lean_sqcap",
@@ -241,7 +241,27 @@ LEAN_CLASSES = (
 )
 
 CLASS_INDEX = {name: i for i, name in enumerate(LEAN_CLASSES)}
-_BY_LENGTH = tuple(sorted(LEAN_CLASSES, key=len, reverse=True))
+# Older training records still use the original constructor names.
+_LEGACY = {
+    "Lean_circleeq": "Lean_circledequal",
+    "Lean_dotsquare": "Lean_boxdot",
+    "Lean_Expect": "LeanExpect",
+    "Lean_Prob": "LeanProb",
+    "Lean_Var": "LeanVar",
+    "Lean_fun": "LeanFun",
+    "Lean_match": "LeanMatch",
+    "Lean_import": "LeanImport",
+    "Lean_open": "LeanOpen",
+    "Lean_namespace": "LeanNamespace",
+    "Lean_section": "LeanSection",
+    "Lean_end": "LeanEnd",
+    "Lean_lazy": "LeanLazy",
+    "Lean_is": "LeanIs",
+    "Lean_is_not": "LeanIsNot",
+    "Lean_bne": "LeanBNe",
+}
+_LOOKUP = CLASS_INDEX | {old: CLASS_INDEX[new] for old, new in _LEGACY.items()}
+_BY_LENGTH = tuple(sorted(_LOOKUP, key=len, reverse=True))
 TOKEN_TYPE = CLASS_INDEX["LeanToken"]
 NUM_TYPES = len(LEAN_CLASSES)
 
@@ -254,11 +274,11 @@ def type_of_head(head: str) -> int:
     text instead of the class name; text that is not a class is LeanToken.
     A missing child is stored as the unknown head and is also LeanToken.
     """
-    if head in CLASS_INDEX:
-        return CLASS_INDEX[head]
+    if head in _LOOKUP:
+        return _LOOKUP[head]
     for name in _BY_LENGTH:
         if head.startswith(name):
-            return CLASS_INDEX[name]
+            return _LOOKUP[name]
     return TOKEN_TYPE
 
 
@@ -268,7 +288,7 @@ def is_constructor_head(head: str) -> bool:
     A leaf stores source text, a variable name, a function name, or a digits
     literal. That text is not a constructor name, unless it happens to equal one.
     """
-    if head in CLASS_INDEX:
+    if head in _LOOKUP:
         return True
     for name in _BY_LENGTH:
         if head.startswith(name) and len(head) > len(name):

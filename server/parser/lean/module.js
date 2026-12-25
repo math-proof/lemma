@@ -151,7 +151,7 @@ function dedentEchoProofTermBlock(s) {
 
 /**
  * Scan module args after `LeanAssign`/`LeanDef` with empty rhs caret: optional carets, line comments,
- * then `LeanTactic`, space-separated term, a single `LeanToken`, or `Lean_fun` proof. Used for echo `:= by` serialization.
+ * then `LeanTactic`, space-separated term, a single `LeanToken`, or `LeanFun` proof. Used for echo `:= by` serialization.
  * @param {Lean[]} moduleArgs
  * @param {number} startJ
  * @param {(s: string, indent: number) => string} indentText
@@ -171,7 +171,7 @@ function consumeEchoAssignProofTail(moduleArgs, startJ, indentText) {
         (proof instanceof L.LeanTactic ||
             proof instanceof L.LeanArgsSpaceSeparated ||
             proof instanceof L.LeanToken ||
-            proof instanceof L.Lean_fun ||
+            proof instanceof L.LeanFun ||
             proof instanceof L.LeanAngleBracket);
     if (!proofOk) return null;
     let endJ = j;
@@ -698,7 +698,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
     const args = mod.args;
     for (let idx = 0; idx < args.length; idx++) {
         const stmt = args[idx];
-        if (stmt instanceof L.Lean_import)
+        if (stmt instanceof L.LeanImport)
             $import.push(normalizeImportStr(strStmt(stmt.arg)));
         else if (stmt instanceof L.LeanLemma) {
             let assignment = stmt.assignment instanceof L.LeanAssign ? stmt.assignment : null;
@@ -1324,7 +1324,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
             }
         } else if (stmt instanceof L.LeanDef) {
             declaration.push(strStmt(stmt));
-        } else if (stmt instanceof L.Lean_open) {
+        } else if (stmt instanceof L.LeanOpen) {
             if (stmt.local) {
                 declaration.push(strStmt(stmt));
                 continue;
@@ -1375,7 +1375,7 @@ export class LeanModule extends LeanStatements {
         // from right to left so an inner local open is one command.
         for (let i = this.args.length - 2; i >= 0; i--) {
             const open = this.args[i];
-            if (!((open instanceof L.Lean_open || open instanceof L.LeanAttribute) && open.local)) continue;
+            if (!((open instanceof L.LeanOpen || open instanceof L.LeanAttribute) && open.local)) continue;
             let end = i + 1;
             while (end < this.args.length &&
                 (this.args[end] instanceof L.LeanCaret ||
@@ -1526,7 +1526,7 @@ export class LeanModule extends LeanStatements {
         const at = publicImport ? (this.args[index]?.line ?? index + 1) : 1;
         Lean.shiftLines(this, at, 1);
         this.line = 1;
-        const node = new L.Lean_import(this.create_property(module, at), 0, 0);
+        const node = new L.LeanImport(this.create_property(module, at), 0, 0);
         node.line = at;
         node.parent = this;
         if (publicImport) node.kwargs.accessibility = 'public';
@@ -1711,7 +1711,7 @@ export class LeanModule extends LeanStatements {
                         args[prevIdx] instanceof L.LeanLemma &&
                         assignAfterColon instanceof L.LeanAssign &&
                         assignAfterColon.rhs instanceof L.LeanBy &&
-                        (assignAfterColon.lhs instanceof L.Lean_match ||
+                        (assignAfterColon.lhs instanceof L.LeanMatch ||
                             assignAfterColon.lhs instanceof L.LeanParenthesis);
                     if (echoTail || lemmaColonMatchBy) {
                         const lines = String(a).split('\n');

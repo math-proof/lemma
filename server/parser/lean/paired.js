@@ -448,10 +448,10 @@ export class LeanParenthesis extends LeanPairedGroup {
             self = p; // `….toReal`
             p = p.parent;
         }
-        // After promote: scope of Lean_Expect / Lean_Prob
-        if (p instanceof L.Lean_Expect && p.scope === self)
+        // After promote: scope of LeanExpect / LeanProb
+        if (p instanceof L.LeanExpect && p.scope === self)
             return kind !== 'prob';
-        if (p instanceof L.Lean_Prob && p.scope === self)
+        if (p instanceof L.LeanProb && p.scope === self)
             return kind !== 'expect';
         if (!(p instanceof LeanArgsSpaceSeparated)) return false;
         const i = p.args.indexOf(self);
@@ -799,7 +799,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         while (n instanceof LeanProperty) n = n.args[0];
         if (n instanceof LeanParenthesis && !(n.arg instanceof L.LeanColon)) n = n.arg;
         // Promoted binder sugars: `ℙ[…](…)`, `𝔼[…](…)`, `𝕍𝕒𝕣[…](…)`.
-        if (n instanceof L.Lean_Prob || n instanceof L.Lean_Expect || n instanceof L.Lean_Var)
+        if (n instanceof L.LeanProb || n instanceof L.LeanExpect || n instanceof L.LeanVar)
             return true;
         if (!(n instanceof Args)) return false;
         const args = n.args;
@@ -939,7 +939,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (
             p instanceof L.LeanArgsSpaceSeparated &&
             (p.parent instanceof L.LeanRightarrow || p.parent instanceof L.Lean_mapsto) &&
-            p.parent.lhs === p && p.parent.parent instanceof L.Lean_fun
+            p.parent.lhs === p && p.parent.parent instanceof L.LeanFun
         ) return false;
         // A declaration telescope `(A : T)` sits in `name (A : T) : …`. That is a
         // binder, not a function argument, so the type stays. The signature colon

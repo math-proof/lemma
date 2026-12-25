@@ -20,9 +20,9 @@ The main objectives of this project are formalizing in Lean4:
 
 * **mathematical foundations of reinforcement learning**
   This part is based on the reference book [*Mathematical Foundation of Reinforcement Learning*](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning):
-  - [Markov Decision Process](http://www.lemma.cn/lean/?lemma=Random.EqConditioned.of.Eq_Conditioned.independence_assumption.future)
-  - [Bellman Equation](http://www.lemma.cn/lean/?lemma=Random.Eq_Expect.Eq_Expect.Eq_Expect.of.All_Eq_Expect.All_Eq_Expect.In_Ico)
-  - [Policy Gradient Theorem](http://www.lemma.cn/lean/?lemma=Tensor.Eq.Grad.Expect.of.Eq_Conditioned.Eq_Expect.Eq_Expect.policy_gradient)
+  - [Markov Decision Process](Lemma/Random/All_IndepJointFun/All_Indep_Fun/All_Measurable/All_Measurable.lean)
+  - [Bellman Equation](Lemma/Random/MEq_Expect_Cond/et/MEq_Expect_CondAdd_Mul/et/MEq_Expect_CondAdd_Mul/MEq_Expect_CondDotPow_IdGet_SliceAdd_1/All_Eq_Expect_CondDotPow_IdGet_Slice/All_Eq_Expect_CondDotPow_IdGet_Slice/LtGetSup_Abs_Infty/All_Measurable/In_Ico01.lean)
+  - [Policy Gradient Theorem](Lemma/Random/All_Eq_Sum_FderivRealFun_LogProb_CondAv_Sv/All_DifferentiableAtRealFun_Prob_CondSv/All_Lt0Prob_JointGetS/All_EqProbS_CondSvAdd_AndSv_Av/All_EqProbS_Sv/All_CondIndep_JointGetS/All_CondIndep_JointGetS/All_Measurable/All_Measurable.lean)
 
 
 It also facilitates reading by visualizing Lean4 code with KaTeX. 

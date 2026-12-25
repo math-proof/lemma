@@ -13,6 +13,7 @@ import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
 import Initialize.Tactic.Attr.Basic
 import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
+import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexReflFin_FinCongr.Eq
 import Lemma.Set.In_Ioo.is.Lt.Lt
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
@@ -241,17 +242,8 @@ private lemma main
       obtain rfl | hn := Nat.eq_zero_or_pos n
       · rw [inf_eq_right.mpr (Nat.zero_le l), inf_eq_right.mpr (Nat.zero_le u)]
       · exact (Nat.sub_add_comm (le_inf (Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)) hn)).symm
-    have : Fact (l ⊓ n - 1 + u ⊓ n = l ⊓ n + u ⊓ n - 1) := ⟨hW⟩
-    have hcastCol {q : ℕ} [Fact (l ⊓ n - 1 + u ⊓ n = q)]
-      (M : ℝ ^ [n, l ⊓ n - 1 + u ⊓ n]) :
-        (M : ℝ ^ [n, q]) =
-          Matrix.reindex (Equiv.refl (Fin n))
-            (finCongr (Fact.out : l ⊓ n - 1 + u ⊓ n = q)) M := by
-      obtain rfl : l ⊓ n - 1 + u ⊓ n = q := Fact.out
-      ext x y
-      simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
     simp only [z]
-    rw [hcastCol (q := l ⊓ n + u ⊓ n - 1),
+    rw [CastCongrArgFun_Pow.eq.ReindexReflFin_FinCongr.Eq hW,
       CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.add_sub_of_le inf_le_right),
       CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.sub_add_cancel inf_le_right)]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.vstack,
@@ -537,13 +529,13 @@ private lemma tf
     have := inf_le_right (a := u) (b := n)
     omega
   have : ∀ i : Fin (l ⊓ n - 1), Fact (Slice.length ⟨((l ⊓ n - 1 - i : ℕ) : ℤ),
-      ((l ⊓ n - 1 : ℕ)), 1⟩ (l ⊓ n + u ⊓ n - 1) = i) := by
+      (l ⊓ n - 1 : ℕ), 1⟩ (l ⊓ n + u ⊓ n - 1) = i) := by
     intro i
     refine ⟨?_⟩
     have hi := i.isLt
     rw [LengthSlice.eq.SubMin]
     omega
-  have : Fact (Slice.length ⟨((0 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ)), 1⟩
+  have : Fact (Slice.length ⟨((0 : ℕ) : ℤ), (l ⊓ n - 1 : ℕ), 1⟩
       (l ⊓ n + u ⊓ n - 1) = l ⊓ n - 1) := by
     refine ⟨?_⟩
     obtain rfl | hn := Nat.eq_zero_or_pos n
@@ -551,7 +543,7 @@ private lemma tf
     · have hl1 := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
       simp only [LengthSlice.eq.SubMin]
       omega
-  have : Fact (Slice.length ⟨((l ⊓ n - 1 : ℕ)),
+  have : Fact (Slice.length ⟨(l ⊓ n - 1 : ℕ),
       ((l ⊓ n + u ⊓ n - 1 : ℕ) : ℤ), 1⟩
       (l ⊓ n + u ⊓ n - 1) = u ⊓ n) := by
     refine ⟨?_⟩
@@ -560,7 +552,7 @@ private lemma tf
     · have hl1 := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
       rw [LengthSlice.eq.SubMin]
       omega
-  have : ∀ i : Fin (u ⊓ n - 1), Fact (Slice.length ⟨((l ⊓ n - 1 : ℕ)),
+  have : ∀ i : Fin (u ⊓ n - 1), Fact (Slice.length ⟨(l ⊓ n - 1 : ℕ),
       ((l ⊓ n + u ⊓ n - 1 - (i + 1) : ℕ) : ℤ), 1⟩
       (l ⊓ n + u ⊓ n - 1) = u ⊓ n - 1 - i) := by
     intro i
@@ -610,14 +602,14 @@ private lemma tf
   A.band_part (l - 1) (u - 1) =
     (Matrix.vstack
       ([i < l ⊓ n - 1]
-        (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - 1 - i : ℕ): ((l ⊓ n - 1 : ℕ))] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+        (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - 1 - i : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
       ([i < n - (l ⊓ n - 1)]
-        ((0 : Fin i → ℝ) ++ ((z[i + (l ⊓ n - 1)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: ((l ⊓ n - 1 : ℕ))] : Fin (l ⊓ n - 1) → ℝ) ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ) : Fin n → ℝ)) :
+        ((0 : Fin i → ℝ) ++ ((z[i + (l ⊓ n - 1)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ) ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ) : Fin n → ℝ)) :
       ℝ ^ [n, n]) + (Matrix.vstack
         ([i < n - (u ⊓ n - 1)]
-          ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[((l ⊓ n - 1 : ℕ)): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
+          ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
         ([i < u ⊓ n - 1]
-          ((0 : Fin (n - (u ⊓ n - 1) + i) → ℝ) ++ ((z[n - (u ⊓ n - 1) + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[((l ⊓ n - 1 : ℕ)): (l ⊓ n + u ⊓ n - 1 - (i + 1) : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ) : Fin n → ℝ)) :
+          ((0 : Fin (n - (u ⊓ n - 1) + i) → ℝ) ++ ((z[n - (u ⊓ n - 1) + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - (i + 1) : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ) : Fin n → ℝ)) :
         ℝ ^ [n, n]) := by
 -- proof
   intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ z
@@ -627,3 +619,4 @@ private lemma tf
 
 
 -- created on 2026-12-17
+-- updated on 2026-12-25

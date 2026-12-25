@@ -68,7 +68,7 @@ export class LeanBar extends LeanUnary {
         }
         // An inline arm (`fun | p => e | q => e`) shares the `fun` line, so it must not
         // re-emit the stored indent; block arms start their own line and do.
-        if (this.parent instanceof L.Lean_fun && (this.newlineCount ?? 0) === 0) return false;
+        if (this.parent instanceof L.LeanFun && (this.newlineCount ?? 0) === 0) return false;
         return true;
     }
 

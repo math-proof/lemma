@@ -251,7 +251,7 @@ function activeVariableBinders(root, target, order, targetOrder) {
       frames.push({ node });
       continue;
     }
-    if (node instanceof C.Lean_end) {
+    if (node instanceof C.LeanEnd) {
       frames.pop();
       continue;
     }

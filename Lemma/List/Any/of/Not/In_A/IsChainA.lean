@@ -10,8 +10,9 @@ public section
 [chain_exists_transition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Convexity.lean)
 -/
 @[path]
-lemma chain_exists_transition
-  [DecidableEq V]
+private lemma chain_exists_transition
+  {α : Type*}
+  [DecidableEq α]
   {R : α → α → Prop}
   {a b : α}
   {l : List α}
@@ -38,16 +39,16 @@ lemma chain_exists_transition
       exact absurd hPb hE_not
     | cons c l' =>
       obtain ⟨x, y, hx, hy, hR, hPx, hnPy⟩ :=
-        chain_exists_transition hchain_tail P hPb E hE_tail hE_not
+        chain_exists_transition hchain_tail P hPb hE_tail hE_not
       exact ⟨x, y, List.mem_cons_of_mem a hx, List.mem_cons_of_mem a hy,
         hR, hPx, hnPy⟩
-  · exact ⟨a, b, .head _, .tail _ (.head _), hchain.rel_head, hPa, hPb⟩
+  · exact ⟨a, b, .head _, .tail _ (.head _), hchain.rel, hPa, hPb⟩
 
 /--
 [maximal_in_building_and_subcomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Convexity.lean)
 -/
 @[path]
-lemma maximal_in_building_and_subcomplex
+private lemma maximal_in_building_and_subcomplex
   [DecidableEq V]
   {K A : SimplicialComplex V}
   {C : Finset V}
@@ -64,7 +65,7 @@ lemma maximal_in_building_and_subcomplex
 [finset_image_eq_self_of_fixes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Convexity.lean)
 -/
 @[path]
-lemma finset_image_eq_self_of_fixes
+private lemma finset_image_eq_self_of_fixes
   [DecidableEq V]
   {f : V → V}
   {s : Finset V}
@@ -83,7 +84,7 @@ lemma finset_image_eq_self_of_fixes
 [Building.ApartmentsAreConvex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Convexity.lean)
 -/
 @[path]
-lemma Building.ApartmentsAreConvex
+private lemma apartmentsAreConvex
   [DecidableEq V]
   {b : Building V} :
 -- imply

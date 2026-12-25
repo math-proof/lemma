@@ -25,40 +25,11 @@ export function jsonHead(name) {
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
-/**
- * Map a declaration keyword to its registered AST class name. Top-level
- * declaration classes are CamelCase (`def` → `LeanDef`, `class` → `LeanClass`);
- * the one keyword whose class name is not a simple capitalization is
- * `macro_rules` → `LeanMacroRules`. The `set_option` command also has an
- * explicit class name. Other command nodes (`import`, `namespace`,
- * `section`, `end`, …) keep the `Lean_<keyword>` convention and
- * fall through to the default. Single source of truth shared by every dispatch
- * site that builds a declaration from a keyword.
- */
-const DECL_CLASS_BY_KEYWORD = {
-    def: 'LeanDef',
-    abbrev: 'LeanAbbrev',
-    theorem: 'LeanTheorem',
-    lemma: 'LeanLemma',
-    class: 'LeanClass',
-    instance: 'LeanInstance',
-    macro: 'LeanMacro',
-    syntax: 'LeanSyntax',
-    structure: 'LeanStructure',
-    notation: 'LeanNotation',
-    infixr: 'LeanInfixr',
-    infixl: 'LeanInfixl',
-    infix: 'LeanInfix',
-    prefix: 'LeanPrefix',
-    postfix: 'LeanPostfix',
-    inductive: 'LeanInductive',
-    initialize: 'LeanInitialize',
-    macro_rules: 'LeanMacroRules',
-    set_option: 'LeanSetOption',
-    attribute: 'LeanAttribute',
-};
+/** Compound declaration keywords need a capital at each word boundary. */
 function declClassName(keyword) {
-    return DECL_CLASS_BY_KEYWORD[keyword] || `Lean_${keyword}`;
+    if (keyword === 'macro_rules') return 'LeanMacroRules';
+    if (keyword === 'set_option') return 'LeanSetOption';
+    return capClassName(keyword);
 }
 /**
  * Whether a keyword token sits where a top-level declaration starts: at a
@@ -1115,19 +1086,19 @@ export class Lean extends IndentedNode {
                 while (tokens[i] === ' ') i++;
                 if (tokens[i] === 'scoped') {
                     self.start_idx = i; // loop ++ skips `scoped`
-                    const caret = this.append('Lean_open', 'delspec');
+                    const caret = this.append('LeanOpen', 'delspec');
                     let p = caret;
-                    while (p && !(p instanceof L.Lean_open)) p = p.parent;
-                    if (p instanceof L.Lean_open) p.scoped = true;
+                    while (p && !(p instanceof L.LeanOpen)) p = p.parent;
+                    if (p instanceof L.LeanOpen) p.scoped = true;
                     return caret;
                 }
-                return this.append('Lean_open', 'delspec');
+                return this.append('LeanOpen', 'delspec');
             }
             case 'fun':
             case 'match': {
                 const asPropertyField = self.parseKeywordAsPropertyField(this, token);
                 if (asPropertyField) return asPropertyField;
-                return this.append(`Lean_${token}`, 'expr');
+                return this.append(capClassName(token), 'expr');
             }
             case 'haveI':
             case 'letI': {
@@ -1240,7 +1211,7 @@ export class Lean extends IndentedNode {
                     tokens[self.start_idx + k + 1] !== '>'
                 ) {
                     caret = L.LeanDeclarationEquations.findAlternativeCaret(this.parent, indent);
-                    caret ??= L.Lean_fun.findAlternativeCaret(this.parent, indent, newline_count);
+                    caret ??= L.LeanFun.findAlternativeCaret(this.parent, indent, newline_count);
                     caret ??= L.LeanTactic.findFirstAlternativeCaret(this.parent, indent, newline_count);
                     if (!caret && k === j) caret = L.LeanDef.openEquations(this.parent, indent, newline_count);
                 }
@@ -1316,12 +1287,12 @@ export class Lean extends IndentedNode {
                 while (p && p.parent) {
                     const par = p.parent;
                     if (
-                        par instanceof L.Lean_import ||
-                        par instanceof L.Lean_open ||
+                        par instanceof L.LeanImport ||
+                        par instanceof L.LeanOpen ||
                         par instanceof L.LeanSetOption ||
                         par instanceof L.LeanAttribute ||
-                        par instanceof L.Lean_namespace ||
-                        par instanceof L.Lean_section ||
+                        par instanceof L.LeanNamespace ||
+                        par instanceof L.LeanSection ||
                         par instanceof L.LeanDef ||
                         par instanceof L.LeanTheorem ||
                         par instanceof L.LeanLemma ||
@@ -1330,18 +1301,14 @@ export class Lean extends IndentedNode {
                         return this.parent.insert_word(this, token);
                     p = p.parent;
                 }
-                let func = `Lean_${token}`;
                 const sp = tokens[self.start_idx + 1];
                 const not =
                     self.start_idx + 2 < count &&
                     typeof sp === 'string' &&
                     sp.isspace() &&
                     tokens[self.start_idx + 2].toLowerCase() === 'not';
-                if (not) {
-                    self.start_idx += 2;
-                    func += '_not';
-                }
-                return this.push_binary(L[func]);
+                if (not) self.start_idx += 2;
+                return this.push_binary(not ? L.LeanIsNot : L.LeanIs);
             }
             case '(':
                 // `C(α, β)` is one notation. A space before `(` stays an application.
@@ -1624,8 +1591,19 @@ export class Lean extends IndentedNode {
                 }
                 if (this instanceof L.LeanCaret) return this.parent.insert_unary(this, 'LeanNot');
                 return this.push_post_unary('LeanFactorial');
-            case ',':
+            case ',': {
+                const suffix = tokens[self.start_idx + 1];
+                if (suffix === '+' || suffix === '*') {
+                    const binding = this instanceof L.LeanColon ? this : this.parent;
+                    if (binding?.macroBinder) {
+                        const Sep = suffix === '+' ? L.LeanSepBy1 : L.LeanSepBy;
+                        binding.rhs = new Sep(binding.rhs, new L.LeanToken(',', this.indent, this.level), this.indent, this.level);
+                        self.start_idx++;
+                        return binding;
+                    }
+                }
                 return leanInsertComma(this);
+            }
             case ':':
                 if (tokens[self.start_idx + 1] === '=') {
                     self.start_idx++;
@@ -1641,7 +1619,22 @@ export class Lean extends IndentedNode {
                     }
                     return caret;
                 }
-                return this.parent.insert_colon(this);
+                {
+                    const tight = tokens[self.start_idx - 1] !== ' ' && tokens[self.start_idx + 1] !== ' ';
+                    // In x:term:min the precedence belongs to the category term.
+                    // The binder already occupies one slot in the production.
+                    if (tight && this instanceof L.LeanColon && this.macroBinder &&
+                        L.LeanColon.isPrecedenceToken(tokens[self.start_idx + 1])) {
+                        const hole = new L.LeanCaret(this.indent, this.level);
+                        this.rhs = new L.LeanColon(this.rhs, hole, this.indent, this.level);
+                        return hole;
+                    }
+                    const hole = this.parent.insert_colon(this);
+                    if (tight &&
+                        hole?.parent instanceof L.LeanColon && hole.parent.parent instanceof L.LeanMacro &&
+                        !(hole.parent.lhs instanceof L.LeanCaret)) hole.parent.macroBinder = true;
+                    return hole;
+                }
             case ';':
                 return this.parent.insert_semicolon(this);
             case '-':
@@ -1701,8 +1694,8 @@ export class Lean extends IndentedNode {
                     bar.parent = parent;
                     return this;
                 }
-                if (!(this.parent instanceof L.Lean_fun)) {
-                    const matchFun = L.Lean_fun.enclosingMatchLambda(this);
+                if (!(this.parent instanceof L.LeanFun)) {
+                    const matchFun = L.LeanFun.enclosingMatchLambda(this);
                     if (matchFun) return matchFun.appendArm(this);
                 }
                 return this.parent.insert_bar(this, self.start_idx ? tokens[self.start_idx - 1] : '', next);
@@ -2131,7 +2124,7 @@ export class Lean extends IndentedNode {
                 if (token === 'in') {
                     let open = this;
                     while (open.parent && !(open.parent instanceof L.LeanModule)) open = open.parent;
-                    if ((open instanceof L.Lean_open || open instanceof L.LeanAttribute) && !open.local) {
+                    if ((open instanceof L.LeanOpen || open instanceof L.LeanAttribute) && !open.local) {
                         open.local = true;
                         open.localLine = self.tokenLine[self.start_idx];
                         let next = self.start_idx + 1;
@@ -2310,7 +2303,7 @@ export class Lean extends IndentedNode {
      */
     static headTokens(x) {
         const {LeanToken, LeanParenthesis, LeanArgsCommaSeparated, LeanArgsSpaceSeparated, LeanGet,
-            LeanColon, LeanProperty, Lean_fun, Lean_mapsto} = L;
+            LeanColon, LeanProperty, LeanFun, Lean_mapsto} = L;
         if (!x || typeof x !== 'object') return [];
         if (x instanceof LeanToken) return /^\d/.test(x.text) ? [] : [x];
         if (x instanceof LeanParenthesis) return Lean.headTokens(x.arg);
@@ -2329,7 +2322,7 @@ export class Lean extends IndentedNode {
             return Lean.headTokens(x.lhs);
         }
         if (x instanceof LeanProperty) return [];
-        if (x instanceof Lean_fun) {
+        if (x instanceof LeanFun) {
             const m = x.arg instanceof LeanColon ? x.arg.lhs : x.arg; // `fun x : T ↦ …` (`↦` inside `:`)
             if (m instanceof Lean_mapsto) {
                 const binders = [];
@@ -2562,14 +2555,14 @@ export class Lean extends IndentedNode {
         // (`fun (x : (T ↦ e))`), which broke `Lean.headTokens`.
         if (Ctor === L.Lean_mapsto) {
             let node = this;
-            while (node.parent && !(node.parent instanceof L.Lean_fun)) {
+            while (node.parent && !(node.parent instanceof L.LeanFun)) {
                 if (node.parent instanceof L.LeanStatements || node.parent instanceof L.LeanModule) {
                     node = null;
                     break;
                 }
                 node = node.parent;
             }
-            if (node instanceof L.LeanColon && node.parent instanceof L.Lean_fun) {
+            if (node instanceof L.LeanColon && node.parent instanceof L.LeanFun) {
                 const level = this.level;
                 const caret = new L.LeanCaret(this.indent, level);
                 node.parent.replace(node, new Ctor(node, caret, node.indent, level));

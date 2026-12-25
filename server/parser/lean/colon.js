@@ -213,11 +213,15 @@ export class LeanColon extends LeanBinary {
         return [lhs, rhs];
     }
 
+    static isPrecedenceToken(text) {
+        return /^(?:\d+|max|min)$/.test(text);
+    }
+
     get syntaxPrecedence() {
-        if (!(this.rhs instanceof L.LeanToken && /^(?:\d+|max|min)$/.test(this.rhs.text))) return false;
+        if (!(this.rhs instanceof L.LeanToken && LeanColon.isPrecedenceToken(this.rhs.text))) return false;
         // Includes annotations inside grammar groups such as withoutPosition(term:60).
         for (let p = this.parent; p; p = p.parent) {
-            if (p instanceof L.LeanDef) return p.constructor === L.LeanSyntax;
+            if (p instanceof L.LeanDef) return p.constructor === L.LeanSyntax || p instanceof L.LeanMacro;
             if (p instanceof L.LeanGet) return false;
         }
         return false;
@@ -226,7 +230,10 @@ export class LeanColon extends LeanBinary {
     insert_word(caret, word) {
         const token = super.insert_word(caret, word);
         const decl = this.parent;
-        if (decl?.constructor !== L.LeanSyntax || !this.syntaxPrecedence) return token;
+        // Continue the grammar after the complete x:term:prec binder.
+        if (decl instanceof LeanColon && decl.macroBinder && this.syntaxPrecedence) return decl;
+        if (decl?.constructor !== L.LeanSyntax && !(decl instanceof L.LeanMacro)) return token;
+        if (!this.syntaxPrecedence && !this.macroBinder) return token;
         // In `syntax:80` there is no grammar atom to annotate.
         if (this.lhs instanceof L.LeanCaret) {
             const value = this.rhs.text;
@@ -248,7 +255,7 @@ export class LeanColon extends LeanBinary {
     }
 
     strFormat() {
-        if (this.syntaxPrecedence) return '%s:%s';
+        if (this.macroBinder || this.syntaxPrecedence) return '%s:%s';
         const sep = this.sep();
         // An anonymous binder (`let : T := v` / `have : T := v`) has no operand
         // before the colon: its lhs is an empty caret stamped with the previous

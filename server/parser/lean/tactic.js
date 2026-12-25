@@ -2001,7 +2001,7 @@ export class LeanWith extends LeanDeclarationEquations {
     inline = undefined;
 
     get stack_priority() {
-        return this.parent instanceof L.Lean_match ? 23 : 17;
+        return this.parent instanceof L.LeanMatch ? 23 : 17;
     }
 
     get operator() {
@@ -2100,7 +2100,7 @@ export class LeanDecorator extends LeanUnary {
         // `@[expose] public section`, `@[reducible] def`, …). Build the declaration
         // node and swap it in for the attribute, stashing the attribute on the
         // declaration so it round-trips. Every declaration constructor accepts the
-        // `(accessibility, caret, indent, level)` form (see `LeanDef` / `Lean_section`
+        // `(accessibility, caret, indent, level)` form (see `LeanDef` / `LeanSection`
         // / `LeanCommand`), with `accessibility = null` for the no-modifier case.
         const Ctor = L[$new];
         if (!Ctor) throw new Error(`push_accessibility: unknown declaration ${$new} for ${this.constructor.name}`);

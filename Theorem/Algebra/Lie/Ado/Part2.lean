@@ -27,7 +27,8 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.NoncommRing
 public import Def.Algebra.Lie.LeviDecomposition.Part15
 public import Lemma.Fin.EqSum_SMul.of.Basis
-public import Def.Algebra.Lie.Ado.Part2
+public import Def.LieDerivation.FunctionUniversalEnvelopingAlgebraS
+public import Theorem.Algebra.Lie.Ado
 
 
 public section
@@ -52,7 +53,7 @@ namespace MathlibExt.Algebra.Lie.LandmarkWanted
 theorem adoExtendDerivation_ι
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D : LieDerivation K L L) (x : L) :
-    adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x) =
+    LieDerivation.adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x) =
       UniversalEnvelopingAlgebra.ι K (D x) := by
   change (adoUniversalLift D (UniversalEnvelopingAlgebra.ι K x)).snd = _
   rw [adoUniversalLift, UniversalEnvelopingAlgebra.lift_ι_apply]
@@ -61,8 +62,8 @@ theorem adoExtendDerivation_ι
 theorem adoExtendDerivation_mul
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D : LieDerivation K L L) (u v : UniversalEnvelopingAlgebra K L) :
-    adoExtendDerivation D (u * v) =
-      u * adoExtendDerivation D v + adoExtendDerivation D u * v := by
+    LieDerivation.adoExtendDerivation D (u * v) =
+      u * LieDerivation.adoExtendDerivation D v + LieDerivation.adoExtendDerivation D u * v := by
   change (adoUniversalLift D (u * v)).snd = _
   rw [map_mul, TrivSqZeroExt.snd_mul, adoUniversalLift_fst,
     adoUniversalLift_fst]

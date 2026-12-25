@@ -32,7 +32,7 @@ private lemma main
     [j < n] «w^K»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   let V' (i : Fin n) : ℝ ^ [n, d_z] :=
     [j < n] «w^V»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  (((Matrix.softmax ((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ ^ [n, n]))[:, _] ⬝ (V + V'))[:, 0] : ℝ ^ [n, d_z]) =
+  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ ^ [n, n]).softmax[:, _] ⬝ (V + V'))[:, 0] : ℝ ^ [n, d_z]) =
     [i < n] ((Q[i] ⬝ (Kᵀ + K'[i]ᵀ)).softmax ⬝ (V + V'[i])) :=
 -- proof
   rfl
@@ -55,11 +55,11 @@ private lemma indexed
     [j < n] «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   let V' (i : Fin n) : ℝ ^ [n, d_z] :=
     [j < n] «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  (((Matrix.softmax ((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ ^ [n, n]))[:, _] ⬝ (V + V'))[:, 0] : ℝ ^ [n, d_z]) =
+  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ ^ [n, n]).softmax[:, _] ⬝ (V + V'))[:, 0] : ℝ ^ [n, d_z]) =
     [i < n] ((Q[i] ⬝ (Kᵀ + K'[i]ᵀ)).softmax ⬝ (V + V'[i])) :=
 -- proof
   rfl
 
 
 -- created on 2021-01-03
--- updated on 2026-12-24
+-- updated on 2026-12-25

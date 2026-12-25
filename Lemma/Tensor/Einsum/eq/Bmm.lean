@@ -1,6 +1,6 @@
-import Def.Data.Tensor.Bmm
 import Lemma.Tensor.Tensordot.eq.Bmm
 import Lemma.Tensor.SEqBmmS.of.SEq.SEq
+import Lemma.Tensor.SEqResize.of.Eq_Get
 open Bool Nat Tensor
 
 
@@ -28,4 +28,4 @@ private lemma main
 
 
 -- created on 2026-07-15
--- updated on 2026-10-26
+-- updated on 2026-12-25

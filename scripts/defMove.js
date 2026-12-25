@@ -1,7 +1,9 @@
 /**
  * Declaration relocation CLI:
  *
- *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all|--force] <file.lean>
+ *   node scripts/defMove.js [--def <name>] [--dry-run|--no-build|--build-all|--force] <file.lean>
+ *
+ * Without --def, select only the first def in source order, skipping abbrevs and theorems.
  *
  * This module owns source/target editing, import minimization, open-context
  * fingerprint verification, import-only source retirement, and final builds.
@@ -16,7 +18,6 @@ import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { cls } from "./lemmaSection.js";
 import {
   compileForDefPath,
-  defPath,
   defPaths,
   namespaceName,
   unwrappedCommand,
@@ -43,18 +44,18 @@ export function moveContext(children, defIndex) {
   const scopes = [{ opens: [], scoped: false }];
   for (const node of children.slice(0, defIndex)) {
     switch (cls(node)) {
-      case "Lean_namespace":
+      case "LeanNamespace":
         scopes.push({ namespace: namespaceName(node), opens: [], scoped: true });
         break;
-      case "Lean_section": {
+      case "LeanSection": {
         const publicSection = PUBLIC_SECTION.test(String(node).trim());
         scopes.push({ opens: [], scoped: scopes.at(-1).scoped || !publicSection });
         break;
       }
-      case "Lean_end":
+      case "LeanEnd":
         if (scopes.length > 1) scopes.pop();
         break;
-      case "Lean_open":
+      case "LeanOpen":
         if (!node.local) scopes.at(-1).opens.push(String(node));
         break;
     }
@@ -75,13 +76,13 @@ function namespaceBlocks(ast) {
   const blocks = [];
   for (const node of topChildren(ast)) {
     const kind = cls(node);
-    if (kind === "Lean_namespace") {
+    if (kind === "LeanNamespace") {
       const name = namespaceName(node);
       const parent = stack.at(-1)?.fullPath ?? "";
       stack.push({ name, fullPath: parent ? `${parent}.${name}` : name });
-    } else if (kind === "Lean_section") {
+    } else if (kind === "LeanSection") {
       stack.push({ name: null, fullPath: stack.at(-1)?.fullPath ?? "" });
-    } else if (kind === "Lean_end") {
+    } else if (kind === "LeanEnd") {
       const frame = stack.pop();
       if (frame?.name) blocks.push({ fullPath: frame.fullPath, endLine: node.line });
     }
@@ -116,7 +117,7 @@ function* withoutOneOpen(source) {
   const lines = source.split("\n");
   for (let node of topChildren(compileForDefPath(source))) {
     let offset = 0;
-    while (cls(node) === "Lean_open") {
+    while (cls(node) === "LeanOpen") {
       const line = node.line - 1;
       const text = lines[line];
       if (text === undefined) break;
@@ -369,7 +370,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     fs.mkdirSync(path.dirname(probe), { recursive: true });
     fs.writeFileSync(probe, text, "utf8");
     return spawnSync("lake", [
-      "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"',
+      "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean -j 2 "$@"',
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
     ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
   };
@@ -556,7 +557,7 @@ function openCompileSession(sourceRel, targetRel, existingTarget) {
     fs.mkdirSync(path.dirname(probe), { recursive: true });
     fs.writeFileSync(probe, text, "utf8");
     return spawnSync("lake", [
-      "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"',
+      "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean -j 2 "$@"',
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
     ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
   };
@@ -984,10 +985,10 @@ export function isImportOnly(source) {
   for (const node of topChildren(compileForDefPath(source))) {
     const kind = cls(node);
     if (isCaret(node) || node.is_comment?.()) continue;
-    if (kind === "Lean_import" || kind === "Lean_namespace" ||
-        kind === "Lean_section" || kind === "Lean_end") continue;
+    if (kind === "LeanImport" || kind === "LeanNamespace" ||
+        kind === "LeanSection" || kind === "LeanEnd") continue;
     if (kind === "LeanToken" && String(node).trim() === "module") continue;
-    if (kind === "Lean_open" || kind === "LeanSetOption") {
+    if (kind === "LeanOpen" || kind === "LeanSetOption") {
       if (node.localCommand || node.local || containsDeclaration(node)) return false;
       continue;
     }
@@ -1147,13 +1148,19 @@ export function crackDownImports(seed, block) {
  * and target. A dry run lists the proposed caller edits.
  *
  * @param {string} filePath
- * @param {string} defName
+ * @param {string} [defName] Defaults to the first def in source order.
  * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean, force?: boolean }} [options]
  */
 export function moveDef(filePath, defName, options = {}) {
   const abs = path.resolve(filePath);
   const source = fs.readFileSync(abs, "utf8");
-  const info = defPath(abs, defName);
+  const ast = compileForDefPath(source);
+  const { defs } = defPaths(abs, { source, ast, def: defName, firstDefOnly: defName == null });
+  if (defs.length !== 1) {
+    if (defName == null) throw new Error(`No classifiable first def in ${filePath}`);
+    throw new Error(`--def must match exactly one declaration (matched ${defs.length})`);
+  }
+  const [info] = defs;
   if (info.ok) return { moved: false, reason: "already at canonical path", info };
   if (!info.expected) return { moved: false, reason: "could not classify a canonical path", info };
 
@@ -1162,14 +1169,13 @@ export function moveDef(filePath, defName, options = {}) {
     return { moved: false, reason: "target equals source", info };
   }
 
-  const ast = compileForDefPath(source);
   const children = topChildren(ast);
   const defIndex = children.findIndex((command) => {
     const def = unwrappedCommand(command);
     return isDefLike(def) && def.line === info.line;
   });
   if (defIndex < 0) {
-    return { moved: false, reason: `def ${defName} not found at line ${info.line}`, info };
+    return { moved: false, reason: `def ${info.name} not found at line ${info.line}`, info };
   }
   const docLine = precedingDocLine(children, defIndex);
   const nextLine = nextSiblingLine(children, defIndex, source.split("\n"));
@@ -1383,15 +1389,10 @@ function cli() {
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all|--force] <file.lean>",
+        "Usage: node scripts/defMove.js [--def <name>] [--dry-run|--no-build|--build-all|--force] <file.lean>\nWithout --def, move only the first def in source order.",
       );
     }
     const defName = options.get("--def");
-    if (!defName) throw new Error("defMove requires --def <name>");
-    const { defs } = defPaths(file, { def: defName });
-    if (defs.length !== 1) {
-      throw new Error(`--def must match exactly one declaration (matched ${defs.length})`);
-    }
     const report = moveDef(file, defName, {
       dryRun: options.has("--dry-run"),
       build: !options.has("--no-build"),

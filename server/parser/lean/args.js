@@ -462,7 +462,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         if (!isMatProd) return false;
         const peel = (arg) => (arg instanceof L.LeanParenthesis ? arg.arg : arg);
         const fn = peel(args[2]);
-        if (!(fn instanceof L.Lean_fun)) return false;
+        if (!(fn instanceof L.LeanFun)) return false;
         const arrow = fn.arg;
         return arrow instanceof L.LeanRightarrow || arrow instanceof L.Lean_mapsto;
     }
@@ -632,7 +632,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     static isProbBinderHead(node) {
-        if (node instanceof L.Lean_Prob) return true;
+        if (node instanceof L.LeanProb) return true;
         return (
             node instanceof L.LeanGet &&
             node.args[0] instanceof L.LeanToken &&
@@ -769,11 +769,11 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
 
     markProbBinderColors() {
         const {args} = this;
-        // `ℙ[π](event)`, promoted Lean_Prob, `….toReal`, mid-juxtaposition
+        // `ℙ[π](event)`, promoted LeanProb, `….toReal`, mid-juxtaposition
         for (let i = 0; i < args.length; i++) {
             let n = args[i];
             while (n instanceof L.LeanProperty) n = n.args[0];
-            if (n instanceof L.Lean_Prob) {
+            if (n instanceof L.LeanProb) {
                 LeanArgsSpaceSeparated.markProbBinderArgs(n.scope);
                 continue;
             }
@@ -784,7 +784,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     static isExpectBinderHead(node) {
-        if (node instanceof L.Lean_Expect) return true;
+        if (node instanceof L.LeanExpect) return true;
         return (
             node instanceof L.LeanGet &&
             node.args[0] instanceof L.LeanToken &&
@@ -916,7 +916,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         for (let i = 0; i < args.length; i++) {
             let n = args[i];
             while (n instanceof L.LeanProperty) n = n.args[0];
-            if (n instanceof L.Lean_Expect) {
+            if (n instanceof L.LeanExpect) {
                 LeanArgsSpaceSeparated.markOneExpectBinder(n, n.scope);
                 continue;
             }
@@ -928,7 +928,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
 
     /** Colour one `𝔼[head](body)` / `𝕍𝕒𝕣[head](body)` (body may be `….toReal`). */
     static markOneExpectBinder(head, body) {
-        const index = head instanceof L.Lean_Expect || head instanceof L.Lean_Var ? head.bound : head.rhs;
+        const index = head instanceof L.LeanExpect || head instanceof L.LeanVar ? head.bound : head.rhs;
         const {bound, free} = LeanArgsSpaceSeparated.expectBinderNames(index);
         // Free RA names from the body's `| y`.
         const peel = (n) => (n instanceof L.LeanParenthesis ? n.arg : n);
@@ -2040,7 +2040,14 @@ export class LeanArgsCommaSeparated extends LeanArgs {
     trailingComma = undefined;
 
     strFormat() {
-        return Array(this.args.length).fill('%s').join(', ') + (this.trailingComma ? ',' : '');
+        // The suffix in a quotation splice `$(...),*` is one grammar token.
+        return this.args.map((arg, i) => {
+            if (!i) return '%s';
+            const prev = this.args[i - 1];
+            const splice = arg instanceof L.LeanToken && arg.text === '*' &&
+                prev instanceof LeanArgsSpaceSeparated && prev.args[0]?.text === '$';
+            return splice ? ',%s' : ', %s';
+        }).join('') + (this.trailingComma ? ',' : '');
     }
 
     tokens_comma_separated() {

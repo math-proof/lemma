@@ -54,7 +54,7 @@ namespace MathlibExt.Algebra.Lie.LandmarkWanted
     LieDerivation K L L →ₗ⁅K⁆
       Module.End K (UniversalEnvelopingAlgebra K L) where
   toLinearMap :=
-    { toFun := adoExtendDerivation
+    { toFun := LieDerivation.adoExtendDerivation
       map_add' := adoExtendDerivation_add
       map_smul' := adoExtendDerivation_smul }
   map_lie' := fun {D E} => adoExtendDerivation_lie D E
@@ -105,25 +105,25 @@ namespace MathlibExt.Algebra.Lie.LandmarkWanted
     change
       UniversalEnvelopingAlgebra.ι K
             (⁅x.left, y.left⁆ + ψ x.right y.left - ψ y.right x.left) * u +
-          adoExtendDerivation (ψ ⁅x.right, y.right⁆) u =
+          LieDerivation.adoExtendDerivation (ψ ⁅x.right, y.right⁆) u =
         (UniversalEnvelopingAlgebra.ι K x.left *
               (UniversalEnvelopingAlgebra.ι K y.left * u +
-                adoExtendDerivation (ψ y.right) u) +
-            adoExtendDerivation (ψ x.right)
+                LieDerivation.adoExtendDerivation (ψ y.right) u) +
+            LieDerivation.adoExtendDerivation (ψ x.right)
               (UniversalEnvelopingAlgebra.ι K y.left * u +
-                adoExtendDerivation (ψ y.right) u)) -
+                LieDerivation.adoExtendDerivation (ψ y.right) u)) -
           (UniversalEnvelopingAlgebra.ι K y.left *
               (UniversalEnvelopingAlgebra.ι K x.left * u +
-                adoExtendDerivation (ψ x.right) u) +
-            adoExtendDerivation (ψ y.right)
+                LieDerivation.adoExtendDerivation (ψ x.right) u) +
+            LieDerivation.adoExtendDerivation (ψ y.right)
               (UniversalEnvelopingAlgebra.ι K x.left * u +
-                adoExtendDerivation (ψ x.right) u))
+                LieDerivation.adoExtendDerivation (ψ x.right) u))
     rw [LieHom.map_lie ψ]
     have hlie := LinearMap.congr_fun
       (adoExtendDerivation_lie (ψ x.right) (ψ y.right)) u
-    change adoExtendDerivation ⁅ψ x.right, ψ y.right⁆ u =
-      adoExtendDerivation (ψ x.right) (adoExtendDerivation (ψ y.right) u) -
-        adoExtendDerivation (ψ y.right) (adoExtendDerivation (ψ x.right) u) at hlie
+    change LieDerivation.adoExtendDerivation ⁅ψ x.right, ψ y.right⁆ u =
+      LieDerivation.adoExtendDerivation (ψ x.right) (LieDerivation.adoExtendDerivation (ψ y.right) u) -
+        LieDerivation.adoExtendDerivation (ψ y.right) (LieDerivation.adoExtendDerivation (ψ x.right) u) at hlie
     rw [hlie]
     simp only [map_add, map_sub, LieHom.map_lie, adoExtendDerivation_mul,
       adoExtendDerivation_ι, Ring.lie_def]

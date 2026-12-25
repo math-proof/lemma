@@ -2,7 +2,7 @@ import Lemma.Bool.Cast.of.SEq.Eq
 import Lemma.Nat.EqMax.of.Lt
 import Lemma.Tensor.Einsum.as.Tensordot.of.GeLength_2.GeLength_2
 import Lemma.Tensor.Einsum.as.Tensordot.of.Get_SubLength.GeLength_2.GeLength_2
-import Instance.Data.Vector.Basic.Dot
+import Instance.LinearAlgebra.Matrix.Matmul
 open Bool Nat Tensor Vector
 set_option maxHeartbeats 250000
 
@@ -89,6 +89,40 @@ private lemma main
       apply SEqResize.of.Eq_Get (i := ⟨0, by grind⟩)
       simp
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (h : k < n')
+  (X : NDArray α [n, k])
+  (Y : NDArray α [n', k']) :
+-- imply
+  X ⬝ᵥ Y = (X.resize ⟨1, by grind⟩ n') ⬝ᵥ Y := by
+-- proof
+  have hmax : k ⊔ n' = n' := EqMax.of.Lt h
+  simp [Dot.dot]
+  let XR : NDArray α [n, n'] := cast (by grind) (X.resize ⟨1, by grind⟩ n')
+  change NDArray.einsum X Y = NDArray.einsum XR Y
+  conv_rhs => rw [Einsum.eq.Cast_Tensordot.of.Get_SubLength.GeLength_2.GeLength_2.ndarray (by simp) (by simp) (by simp)]
+  rw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp)]
+  apply Cast.of.SEq.Eq
+  ·
+    simp [broadcast_shape, matmul_shape]
+  ·
+    simp
+    erw [hmax]
+    apply SEq.of.Eq
+    apply Tensordot.of.SEq.SEq.ndarray
+    ·
+      apply SEq.of.Eq
+      simp only [XR]
+      rw [ResizeCast.eq.Cast_Resize.of.Eq.ndarray (h_s := rfl)]
+      simp
+    ·
+      simp
+      apply SEqResize.of.Eq_Get.ndarray (i := ⟨0, by simp⟩)
+      simp
+
 
 -- created on 2026-07-10
--- updated on 2026-08-27
+-- updated on 2026-12-25

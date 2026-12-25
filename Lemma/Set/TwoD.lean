@@ -12,7 +12,6 @@ namespace EuclideanGeometry
 /--
 [NonCollinearFor.subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma NonCollinearFor.subset
   {n : ℕ}
   [NormedAddCommGroup V]
@@ -40,7 +39,6 @@ namespace EuclideanGeometry
 /--
 [IsCcwConvexPolygon.sign_oangle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma IsCcwConvexPolygon.sign_oangle
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {n : ℕ}
@@ -54,7 +52,6 @@ lemma IsCcwConvexPolygon.sign_oangle
   (∡ (p i) (p j) (p k)).sign = -1 :=
 -- proof
   hp hij hjk
-set_option linter.docPrime false in
 
 end EuclideanGeometry
 
@@ -63,7 +60,6 @@ namespace EuclideanGeometry
 /--
 [IsCcwConvexPolygon.sign_oangle'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma IsCcwConvexPolygon.sign_oangle'
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {n : ℕ}
@@ -78,7 +74,6 @@ lemma IsCcwConvexPolygon.sign_oangle'
 -- proof
   rw [EuclideanGeometry.oangle_rotate_sign]
   exact hp hij hjk
-set_option linter.docPrime false in
 
 end EuclideanGeometry
 
@@ -87,7 +82,6 @@ namespace EuclideanGeometry
 /--
 [IsCcwConvexPolygon.sign_oangle''](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma IsCcwConvexPolygon.sign_oangle''
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {n : ℕ}
@@ -110,7 +104,6 @@ namespace EuclideanGeometry
 /--
 [IsCcwConvexPolygon.sign_oangle_finRotate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma IsCcwConvexPolygon.sign_oangle_finRotate
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {n : ℕ}
@@ -134,10 +127,9 @@ lemma IsCcwConvexPolygon.sign_oangle_finRotate
     rw [finRotate_apply_zero] at hi'
     exact Fin.one_lt_last.ne hi'
   apply hp.sign_oangle <;> apply (lt_finRotate_iff_ne_last _).2 <;> assumption
-@[simp] theorem isCcwConvexPolygon_zero (p : Fin 0 → P) : IsCcwConvexPolygon p := finZeroElim
-@[simp] theorem isCcwConvexPolygon_one (p : Fin 1 → P) : IsCcwConvexPolygon p := by intro; omega
-@[simp] theorem isCcwConvexPolygon_two (p : Fin 2 → P) : IsCcwConvexPolygon p := by intro; omega
-set_option linter.docPrime false in
+@[simp] theorem isCcwConvexPolygon_zero [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)] (p : Fin 0 → P) : IsCcwConvexPolygon p := finZeroElim
+@[simp] theorem isCcwConvexPolygon_one [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)] (p : Fin 1 → P) : IsCcwConvexPolygon p := by intro; omega
+@[simp] theorem isCcwConvexPolygon_two [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)] (p : Fin 2 → P) : IsCcwConvexPolygon p := by intro; omega
 
 end EuclideanGeometry
 
@@ -146,7 +138,6 @@ namespace EuclideanGeometry
 /--
 [isCcwConvexPolygon_four'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma isCcwConvexPolygon_four'
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {p : Fin 4 → P} :
@@ -177,7 +168,6 @@ namespace EuclideanGeometry
 /--
 [isCcwConvexPolygon_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma isCcwConvexPolygon_four
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {A B C D : P} :
@@ -194,7 +184,6 @@ namespace EuclideanGeometry
 /--
 [isConvexPolygon_three_of_affineIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma isConvexPolygon_three_of_affineIndependent
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {A B C : P}
@@ -223,7 +212,6 @@ namespace EuclideanGeometry
 /--
 [isConvexPolygon_three_iff_affineIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma isConvexPolygon_three_iff_affineIndependent
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {A B C : P} :
@@ -251,7 +239,6 @@ namespace EuclideanGeometry
 /--
 [isConvexPolygon_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma isConvexPolygon_triangle
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)]
   {t : Affine.Triangle ℝ P} :
@@ -259,7 +246,8 @@ lemma isConvexPolygon_triangle
   IsConvexPolygon t.points := by
 -- proof
   have : t.points = ![t.points 0, t.points 1, t.points 2] := by ext i; fin_cases i <;> rfl
-  rwa [this, isConvexPolygon_three_iff_affineIndependent, ← this]
+  rw [this, isConvexPolygon_three_iff_affineIndependent, ← this]
+  exact t.independent
 
 end EuclideanGeometry
 
@@ -268,17 +256,8 @@ namespace EuclideanGeometry
 /--
 [orientedTriangleArea_eq_det](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma orientedTriangleArea_eq_det
-  {n : ℕ}
-  [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V]
-  [MetricSpace P]
-  [NormedAddTorsor V P]
-  [Module.Oriented ℝ V (Fin 2)]
-  [Fact (Module.finrank ℝ V = 2)]
-  {p : Fin n → P}
-  {a b c : ℝ²} :
+  {a b c : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   orientedTriangleArea a b c = Matrix.det !![a 0, b 0, c 0; a 1, b 1, c 1; 1, 1, 1] / 2 := by
 -- proof
@@ -295,7 +274,6 @@ end EuclideanGeometry
 /--
 [Set.IsIsoscelesFree.mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/TwoD.lean)
 -/
-@[path]
 lemma Set.IsIsoscelesFree.mono
   [Dist α]
   {s t : Set α}

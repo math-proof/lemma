@@ -1417,7 +1417,6 @@ private lemma lower_triangle
         rw [Vector.GetAppend.eq.Ite_Get.fun]
         if hp : c.val < l ⊓ n - 1 - r.val then
           rw [dite_eq_left (by simpa using hp), ite_eq_left hp]
-          all_goals try exact (hFpref ⟨r.val, hr⟩).out
           exact mul_one (-∞ : ℝ*)
         else
           rw [dite_eq_right (by simpa using hp), ite_eq_right hp]
@@ -1574,8 +1573,7 @@ private lemma lower_triangle
         ((0 : Fin (i + 1) → ℝ) ++ (z[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ).exp ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
       ℝ ^ [n, n]) := by
     ext i j
-    have hcoeM (M : ℝ ^ [n, n]) : (↑M : ℝ* ^ [n, n]) i j = (M i j : ℝ*) := rfl
-    rw [hcoeM]
+    rw [Matrix.of_apply]
     have hscat_bound
       (hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1)) :
       l ⊓ n + j.val - i - 1 < l ⊓ n := by
@@ -1832,6 +1830,7 @@ private lemma lower_triangle
             omega
           rw [dite_eq_right hmem]
           simp
+    dsimp only at hscatS hscatR ⊢
     rw [hscatS, hscatR]
     split_ifs with hj
     ·
@@ -1847,7 +1846,9 @@ private lemma lower_triangle
     ·
       simp
   rw [hscatEq]
-  convert main (l := l) (n := n) A
+  have hm := main (l := l) (n := n) A
+  dsimp only at hm ⊢
+  convert hm
   ·
     next x =>
     funext c
@@ -2061,9 +2062,7 @@ private lemma lower_triangle_tf
           rw [hrow]
           try simp
           try omega)
-        | (
-          try simp only [LengthSlice.eq.SubMin]
-          try omega)
+        | skip
       all_goals
         first
         | exact (hFpref ⟨r, by assumption⟩).out
@@ -2415,20 +2414,7 @@ private lemma lower_triangle_tf
   refine Eq.trans (b := if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
       (zD i ⟨l ⊓ n + j.val - i.val - 1, hscat_bound hj⟩ : ℝ*) else 0) ?_ ?_
   ·
-    rw [show
-      ((Matrix.vstack
-        ([t < l ⊓ n - 1]
-          (((zD[t]'(Fin.LtVal t))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ) ++ (0 : Fin (n - t - 1) → ℝ) : Fin n → ℝ))
-        ([t < n - l ⊓ n + 1]
-          ((0 : Fin t → ℝ) ++ (zD[t + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - t - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-        ℝ ^ [n, n]) : ℝ* ^ [n, n]) i j =
-        ↑((Matrix.vstack
-          ([t < l ⊓ n - 1]
-            (((zD[t]'(Fin.LtVal t))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ) ++ (0 : Fin (n - t - 1) → ℝ) : Fin n → ℝ))
-          ([t < n - l ⊓ n + 1]
-            ((0 : Fin t → ℝ) ++ (zD[t + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - t - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-          ℝ ^ [n, n]) i j) from rfl]
-    rw [hscatD]
+    rw [Matrix.of_apply, hscatD]
     split_ifs <;> rfl
   ·
     split_ifs with hj
@@ -2637,8 +2623,8 @@ private lemma biased_lower_triangle
       have hk : r = k := by ext; dsimp [k]; omega
       rw [Matrix.cons_val_fin_one]
       change H[r] = H[k] * (1 : ℝ ^ [n, n]) r k
-      rw [Matrix.one_apply, ite_eq_left hk, mul_one]
-      exact congrArg H hk
+      simp [hk]
+  dsimp only at hH hstack
   have hzS (r : Fin n) (c : Fin (l ⊓ n)) :
     zS r c =
       (if h : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n then
@@ -3049,6 +3035,7 @@ private lemma biased_lower_triangle_tf
       change (A + H • 1) r ⟨_, _⟩ = _
       rw [Matrix.Eq_Add_Ite_Get]
     rw [hAH, hte]
+  dsimp only at hH hstack hstackS
   have hzPub (r : Fin n) (c : Fin (l ⊓ n)) :
     zPub r c =
       (if h : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n then
@@ -3507,6 +3494,7 @@ private lemma bilinear_matrix_attention_biased_lower_triangle
       Fin (l ⊓ n) → ℝ*) : ℝ* ^ [n - l ⊓ n, l ⊓ n]) := by
     ext i k
     exact congrFun (hb2' i) k
+  dsimp only at hbot
   rw [hbot]
   have hden (i : Fin n) :
     Q[i] ᵥ* W ᵥ* K[(i + 1 - l : ℕ):(i : ℤ) + 1]ᵀ =
@@ -3631,10 +3619,11 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
       Fin (l ⊓ n) → ℝ*) : ℝ* ^ [n - l ⊓ n + 1, l ⊓ n]) := by
     ext i k
     exact congrFun (hb2' i) k
+  dsimp only at hbot
   rw [hbot]
   simp_rw [hden]
   exact biased_lower_triangle_tf (l := l) (n := n) (A := Q * W * Kᵀ) (H := H)
 
 
 -- created on 2022-03-17
--- updated on 2026-12-22
+-- updated on 2026-12-25

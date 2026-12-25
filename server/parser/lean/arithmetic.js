@@ -152,8 +152,8 @@ export class LeanMul extends LeanArithmetic {
             rhs instanceof LeanTranspose ||
             lhs instanceof LeanModular ||
             // juxtaposition would read as function application / swallow the lambda
-            rhs instanceof L.Lean_fun ||
-            (lhs instanceof L.LeanParenthesis && lhs.arg instanceof L.Lean_fun) ||
+            rhs instanceof L.LeanFun ||
+            (lhs instanceof L.LeanParenthesis && lhs.arg instanceof L.LeanFun) ||
             (rhs.is_space_separated() && !(lhs instanceof L.LeanToken)) ||
             // `x.item * y.item` — two field accesses side by side read as one term
             (lhs instanceof L.LeanProperty && rhs instanceof L.LeanProperty) ||

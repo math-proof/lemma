@@ -23,6 +23,7 @@
  *   node scripts/structurePath.js [--json|--table] [--structure <name>] <file.lean>
  */
 import fs from "node:fs";
+import { declarationWarnings, printPathWarnings } from "./lint/declarationAttribute.js";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
@@ -453,11 +454,11 @@ function walkModule(ast, visit) {
   const stack = [];
   for (const node of ast.args || []) {
     const kind = cls(node);
-    if (kind === "Lean_namespace") {
+    if (kind === "LeanNamespace") {
       stack.push(namespaceName(node));
-    } else if (kind === "Lean_section") {
+    } else if (kind === "LeanSection") {
       stack.push("");
-    } else if (kind === "Lean_end") {
+    } else if (kind === "LeanEnd") {
       stack.pop();
     } else {
       const command = unwrappedCommand(node);
@@ -516,6 +517,7 @@ export function structurePaths(filePath, options = {}) {
     if (!suggestion) return;
     structures.push({
       name,
+      ...declarationWarnings(node, name),
       line: node.line,
       namespace: suggestion.namespace,
       typeName: signature.typeName,
@@ -574,6 +576,7 @@ function cli() {
       structure: options.get("--structure"),
       namespace: options.get("--namespace"),
     });
+    if (!options.has("--json")) printPathWarnings(structures);
     if (options.has("--json")) console.log(JSON.stringify({ structures }, null, 2));
     else if (options.has("--table")) console.log(renderTable(structures));
     else console.log(structures.map((entry) => entry.path).join("\n"));

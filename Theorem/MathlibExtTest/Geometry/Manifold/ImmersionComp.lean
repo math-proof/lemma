@@ -2,7 +2,7 @@
 module
 
 public import Def.Geometry.Manifold.ImmersionComp
-public import Theorem.Set.Manifold.ImmersionComp
+public import Lemma.Set.Manifold.ImmersionComp
 open Manifold
 open scoped ContDiff Manifold
 

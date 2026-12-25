@@ -29,7 +29,7 @@ function isLeanImport(stmt) {
   return (
     stmt != null &&
     typeof stmt === 'object' &&
-    /** @type {{ constructor?: { name?: string } }} */ (stmt).constructor?.name === 'Lean_import'
+    /** @type {{ constructor?: { name?: string } }} */ (stmt).constructor?.name === 'LeanImport'
   );
 }
 

@@ -165,7 +165,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
      */
     static condExpLatex(ix, syntax) {
         if (ix instanceof L.LeanCond) return [ix.lhs.toLatex(syntax), ix.rhs.toLatex(syntax)];
-        if (ix instanceof L.Lean_fun && ix.arg instanceof L.LeanBinary && ix.arg.rhs instanceof L.LeanCond) {
+        if (ix instanceof L.LeanFun && ix.arg instanceof L.LeanBinary && ix.arg.rhs instanceof L.LeanCond) {
             const arrow = ix.arg;
             const bar = arrow.rhs;
             const saved = arrow.args[1];
@@ -199,7 +199,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         // Keep the measure as the left operand; do not wrap in `\mathbb{E}`.
         if (indices.length === 1 && !(base instanceof L.LeanToken && base.text === '𝔼') &&
             (indices[0] instanceof L.LeanCond ||
-                (indices[0] instanceof L.Lean_fun && indices[0].arg instanceof L.LeanBinary && indices[0].arg.rhs instanceof L.LeanCond)))
+                (indices[0] instanceof L.LeanFun && indices[0].arg instanceof L.LeanBinary && indices[0].arg.rhs instanceof L.LeanCond)))
             return '{%s}\\left[{%s} \\,\\middle|\\, {%s}\\right]';
         if (base instanceof L.LeanProperty && base.rhs instanceof L.LeanToken) {
             const fmt = base.latexFormat();

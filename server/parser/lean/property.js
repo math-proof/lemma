@@ -15,6 +15,12 @@ export class LeanProperty extends LeanBinary {
 
     static input_priority = 81; // LeanPow::$input_priority + 1
 
+    // Projection wraps the paired argument in `$(fmt).printf`; the splice
+    // still starts immediately after the dollar sign.
+    get tightLeft() {
+        return this.lhs?.tightLeft;
+    }
+
     /**
      * `Matrix.softmax A` / `Function.softmax x` / `Foo.bar x`: a
      * `Capitalised.member` token is a namespace/class call, not the `x.member`

@@ -223,7 +223,7 @@ export class LeanEq extends LeanRelational {
      */
     inProbEvent() {
         for (let p = this.parent; p; p = p.parent)
-            if (p instanceof L.Lean_Prob) return true;
+            if (p instanceof L.LeanProb) return true;
         return false;
     }
 
@@ -384,8 +384,11 @@ export class LeanBEq extends LeanRelational {
         return '==';
     }
 }
-export class Lean_bne extends LeanRelational {
+export class LeanBNe extends LeanRelational {
     static { this.register(); }
+
+    // Keep the existing fingerprint spelling independent of the class name.
+    get func() { return 'bne'; }
 
     get command() {
         return '!=';

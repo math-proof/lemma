@@ -1,4 +1,5 @@
 import fs from "fs";
+import { declarationWarnings, printPathWarnings } from "./lint/declarationAttribute.js";
 import path from "path";
 import { pathToFileURL } from "url";
 import { compile } from "../server/parser/lean.js";
@@ -312,7 +313,7 @@ function readPathSignature(filePath, lemmaName, options) {
       `Topic/unknown or illegal section "${section}" - leave in Definitions (not a Lemma/ rename candidate)`
     );
   }
-  return { sig, section, givens };
+  return { sig, section, givens, lemma };
 }
 
 
@@ -910,7 +911,7 @@ function isRealPathToken(token) {
 
 /** Suggest a dotted lemma path using the base and plural expression DAGs. */
 export function suggestExpressionPath(filePath, lemmaName, options = {}) {
-  const { sig, section, givens } = readPathSignature(filePath, lemmaName, options);
+  const { sig, section, givens, lemma } = readPathSignature(filePath, lemmaName, options);
   annotateLemmaArrows(sig, givens);
   const conclusion = conclusionNode(sig.colon);
   if (!conclusion) throw new Error("Could not find the lemma conclusion");
@@ -935,7 +936,7 @@ export function suggestExpressionPath(filePath, lemmaName, options = {}) {
   const path = fitModulePath(section, implyParts, givenParts);
   const imply = joinImplyTokens(implyParts);
   const givenText = givenParts.map((part) => part.token).join(".");
-  return { section, imply, givens: givenText, path, implyParts, givenParts };
+  return { section, imply, givens: givenText, path, implyParts, givenParts, ...declarationWarnings(lemma, getLemmaName(lemma)) };
 }
 
 /**
@@ -1296,7 +1297,8 @@ export function checkExpressionPath(filePath, candidate, lemmaName, options = {}
     renderTable(rows),
     ...(notes.length ? ["", `× ${notes.join("; ")}`] : []),
   ].join("\n");
-  return { ok: ok && rows.every((entry) => entry.ok), path: suggestion.path, rows, notes, table };
+  return { ok: ok && rows.every((entry) => entry.ok), path: suggestion.path, rows, notes, table,
+    ...(suggestion.warnings && { warnings: suggestion.warnings }) };
 }
 
 /**
@@ -1370,7 +1372,8 @@ export function checkProposedPath(filePath, candidate, lemmaName, options = {}) 
   while (gi < givenSegments.length) surplus(givenSegments[gi++]);
 
   const table = renderTable(rows);
-  return { ok: rows.every((entry) => entry.ok), path: suggestion.path, rows, table };
+  return { ok: rows.every((entry) => entry.ok), path: suggestion.path, rows, table,
+    ...(suggestion.warnings && { warnings: suggestion.warnings }) };
 }
 
 async function cli() {
@@ -1402,6 +1405,7 @@ async function cli() {
         statement = resolveStatementFile(file, { from: options.get("--from") });
       }
       const report = checkProposedPath(statement, options.get("--path"), lemmaName);
+      if (!json) printPathWarnings([report]);
       console.log(json ? JSON.stringify(report, null, 2) : report.table);
       if (!report.ok) process.exitCode = 1;
       return;
@@ -1415,6 +1419,7 @@ async function cli() {
         statement = resolveStatementFile(candidate, { from: options.get("--from") });
       }
       const report = checkExpressionPath(statement, candidate, lemmaName);
+      if (!json) printPathWarnings([report]);
       console.log(json ? JSON.stringify(report, null, 2) : report.table);
       if (!report.ok) process.exitCode = 1;
       return;
@@ -1422,11 +1427,13 @@ async function cli() {
     if (options.has("--from")) throw new Error("--from requires --table");
     const source = fs.readFileSync(path.resolve(file), "utf8").replace(/\r\n/g, "\n");
     const ast = compileLemmaSource(source);
-    const { section, imply, givens, path: suggested } = suggestExpressionPath(file, lemmaName, { source, ast });
+    const suggestion = suggestExpressionPath(file, lemmaName, { source, ast });
+    const { section, imply, givens, path: suggested, warnings } = suggestion;
     const collision = suggestedPathCollision(file, suggested);
     const inconsistency = pathInconsistencies(file, lemmaName, { source, ast, basePath: suggested });
-    console.log(json ? JSON.stringify({ section, imply, givens, path: suggested, collision, inconsistency }, null, 2) : suggested);
+    console.log(json ? JSON.stringify({ section, imply, givens, path: suggested, collision, inconsistency, warnings }, null, 2) : suggested);
     if (!json) {
+      printPathWarnings([suggestion]);
       if (collision) console.log(`warning: collision of path : ${suggested}`);
       for (const [name, expected] of Object.entries(inconsistency)) {
         console.log(`warning: [path-inconsistency] ${name} — ${expected ? "suggested path " + expected : "could not determine a path"}`);

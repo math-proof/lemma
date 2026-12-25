@@ -13,6 +13,7 @@ import { json2regex } from '../../server/parser/lean/json2regex.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 import { defBodyExactWarning } from '../defPath.js';
+import { attributeRule, inlineAttribute } from './declarationAttribute.js';
 
 export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'decl-grouping', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
 AST_RULES.add('prefer-cube-root');
@@ -30,6 +31,7 @@ AST_RULES.add('unused-tactic-option');
 AST_RULES.add('tactic-intro-underscores');
 AST_RULES.add('set-option-header');
 AST_RULES.add('fin-getelem-proof');
+AST_RULES.add(attributeRule);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -37,8 +39,8 @@ AST_RULES.add('fin-getelem-proof');
  * Even when the reprint happens to re-parse the same way, these stay parenthesized.
  */
 const ASCRIPTION_KEEP_PARENS = new Set([
-    'Lean_fun', 'LeanIte', 'LeanBy', 'LeanBrace', 'LeanAngleBracket', 'LeanColon',
-    'LeanArgsCommaSeparated', 'Lean_match', 'LeanLet', 'Lean_do', 'Lean_calc',
+    'LeanFun', 'LeanIte', 'LeanBy', 'LeanBrace', 'LeanAngleBracket', 'LeanColon',
+    'LeanArgsCommaSeparated', 'LeanMatch', 'LeanLet', 'LeanDo', 'Lean_calc',
     'LeanHave', 'Lean_suffices', 'LeanShow', 'LeanLambda',
 ]);
 
@@ -116,7 +118,7 @@ const isTrivia = (n) => {
  * (not `… at h`): inline it, e.g. `apply` with a hole and prove it afterwards.
  */
 function haveInlineOnce(ctx, stmts) {
-    const { LeanHave, LeanReplace, LeanAssign, LeanColon, LeanToken, LeanTactic, LeanAt, LeanLet, LeanSet, Lean_fun } = Lean.classes;
+    const { LeanHave, LeanReplace, LeanAssign, LeanColon, LeanToken, LeanTactic, LeanAt, LeanLet, LeanSet, LeanFun } = Lean.classes;
     const args = stmts.args;
     for (let i = 0; i < args.length; i++) {
         const st = args[i];
@@ -130,7 +132,7 @@ function haveInlineOnce(ctx, stmts) {
         // (Random / importance_sampling `hinner`).
         if (lhs instanceof LeanColon) {
             const typ = lhs.rhs;
-            if (Lean_fun && typ && [...walk(typ)].some((x) => x instanceof Lean_fun)) continue;
+            if (LeanFun && typ && [...walk(typ)].some((x) => x instanceof LeanFun)) continue;
             lhs = lhs.lhs;
         }
         if (!(lhs instanceof LeanToken) || !lhs.text || lhs.text === 'this' || lhs.text === '_') continue;
@@ -288,12 +290,12 @@ function binderParts(b) {
 
 /** does `node` mention `name` free (not re-bound by `∀ name, …` / `∑ name ∈ s, …` / `fun name => …` / a match-lambda arm)? */
 function mentions(node, name) {
-    const { LeanToken, LeanBigOperator, Lean_fun, LeanRightarrow, Lean_mapsto } = Lean.classes;
+    const { LeanToken, LeanBigOperator, LeanFun, LeanRightarrow, Lean_mapsto } = Lean.classes;
     if (!node || typeof node !== 'object') return false;
     if (node instanceof LeanToken) return node.text === name;
     // `fun | p => e | q => e`: each arm binds its own pattern, and a name bound by one arm is not bound in another.
     // Must run before any `node.arg instanceof …` check: on a match lambda `.arg` is a `LeanBar`.
-    if (node instanceof Lean_fun && node.is_match_lambda) {
+    if (node instanceof LeanFun && node.is_match_lambda) {
         return node.args.some((bar) => {
             const arrow = bar?.arg;
             if (!arrow || arrow.lhs == null || arrow.rhs == null) return mentions(bar, name);
@@ -304,7 +306,7 @@ function mentions(node, name) {
     }
     let scope = null;
     if (node instanceof LeanBigOperator && node.args?.length === 2) scope = [node.args[0], node.args[1]];
-    else if (node instanceof Lean_fun && (node.arg instanceof LeanRightarrow || node.arg instanceof Lean_mapsto)) scope = [node.arg.lhs, node.arg.rhs];
+    else if (node instanceof LeanFun && (node.arg instanceof LeanRightarrow || node.arg instanceof Lean_mapsto)) scope = [node.arg.lhs, node.arg.rhs];
     if (scope) {
         const { names, outside } = binderParts(scope[0]);
         if (outside.some((o) => mentions(o, name))) return true;
@@ -389,7 +391,7 @@ function instanceVariant(ctx, node) {
  */
 function letFunBinder(ctx, node) {
     const {
-        LeanAssign, LeanColon, Lean_rightarrow, Lean_fun, LeanRightarrow, Lean_mapsto, LeanToken, LeanParenthesis,
+        LeanAssign, LeanColon, Lean_rightarrow, LeanFun, LeanRightarrow, Lean_mapsto, LeanToken, LeanParenthesis,
     } = Lean.classes;
     if (node.operator !== 'let' || node.inst) return;
     const assign = node.args?.[0];
@@ -403,7 +405,7 @@ function letFunBinder(ctx, node) {
     if (unwrapParens(arrow.lhs) instanceof LeanColon) return;
     let value = assign.rhs;
     while (value instanceof LeanParenthesis) value = value.arg;
-    if (!(value instanceof Lean_fun) || value.is_match_lambda) return;
+    if (!(value instanceof LeanFun) || value.is_match_lambda) return;
     const lam = value.arg;
     if (!(lam instanceof LeanRightarrow) && !(lam instanceof Lean_mapsto)) return;
     const binder = singleFunBinder(lam.lhs);
@@ -682,7 +684,7 @@ function finGetElemApp(ctx, sink, decl) {
     const {
         LeanBrace, LeanParenthesis, LeanBracket, LeanColon, Lean_rightarrow,
         LeanArgsSpaceSeparated, LeanToken, LeanRightarrow, LeanLambda, LeanAngleBracket,
-        Lean_forall, Lean_exists, Lean_fun, LeanAssign, LeanTactic,
+        Lean_forall, Lean_exists, LeanFun, LeanAssign, LeanTactic,
     } = Lean.classes;
     // Only *binder* parens count: the declaration signature (incl. `-- given`) and `∀` / `∃` /
     // `fun` / `λ` binders. A `(e : T)` term ascription inside a proof or type — e.g. the common
@@ -708,7 +710,7 @@ function finGetElemApp(ctx, sink, decl) {
         if (n instanceof LeanArgsSpaceSeparated && n.args.length === 2 && n.args[0] instanceof LeanToken)
             applications.push(n);
         if ((n instanceof Lean_forall || n instanceof Lean_exists) && n.bound) markBinders(n.bound);
-        else if (n instanceof Lean_fun) {
+        else if (n instanceof LeanFun) {
             if (n.arg instanceof LeanRightarrow) markBinders(n.arg.lhs);
         } else if (LeanLambda && n instanceof LeanLambda) {
             const b = n.args?.[0] ?? n.arg;
@@ -939,14 +941,14 @@ function isBareName(node) {
  * catches handwritten sources.
  */
 function parenAppArg(ctx, node) {
-    const { LeanParenthesis, LeanArgsSpaceSeparated, Lean_open } = Lean.classes;
+    const { LeanParenthesis, LeanArgsSpaceSeparated, LeanOpen } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
     const parent = node.parent;
     // only a trailing arg of a space-separated application (not the head, not binders/tuples)
     if (!(parent instanceof LeanArgsSpaceSeparated) || parent.args[0] === node) return;
     // `open Finset (range)`: the only-import list parens are required
     for (let p = parent, child = node; p; child = p, p = p.parent) {
-        if (Lean_open && p instanceof Lean_open && p.localCommand !== child) return;
+        if (LeanOpen && p instanceof LeanOpen && p.localCommand !== child) return;
     }
     if (typeof node.latexParenRequired === 'function' && node.latexParenRequired()) return;
     const arg = node.arg;
@@ -1533,9 +1535,9 @@ function arithContainsBigOp(node) {
 
 /** Right spine ends at `fun`: dropping parens lets the lambda swallow following `=`, `|`, `:=`. */
 function rightSpineEndsWithFun(node) {
-    const { LeanArithmetic, LeanParenthesis, Lean_fun } = Lean.classes;
+    const { LeanArithmetic, LeanParenthesis, LeanFun } = Lean.classes;
     for (let n = node; n; ) {
-        if (Lean_fun && n instanceof Lean_fun) return true;
+        if (LeanFun && n instanceof LeanFun) return true;
         if (n instanceof LeanParenthesis) { n = n.arg; continue; }
         if (n instanceof LeanArithmetic && n.rhs != null) { n = n.rhs; continue; }
         return false;
@@ -1578,11 +1580,11 @@ function sameShape(a, b) {
  * Untyped binders and binders with `∈` are out of scope. Not an AGENTS.md rule (user request).
  */
 function parenRedundantBinder(ctx, node) {
-    const { Lean_forall, Lean_exists, Lean_fun, LeanParenthesis, LeanColon, LeanToken, LeanArgsSpaceSeparated, LeanRightarrow } = Lean.classes;
+    const { Lean_forall, Lean_exists, LeanFun, LeanParenthesis, LeanColon, LeanToken, LeanArgsSpaceSeparated, LeanRightarrow } = Lean.classes;
     let bound;
     // `∀` / `∃` keep the binder in `bound`; a lambda keeps it on the left of its arrow
     if (node instanceof Lean_forall || node instanceof Lean_exists) bound = node.bound;
-    else if (node instanceof Lean_fun) {
+    else if (node instanceof LeanFun) {
         const arrow = node.arg;
         if (!(arrow instanceof LeanRightarrow)) return;
         bound = arrow.lhs;
@@ -2088,7 +2090,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
     if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by render.js --echo
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
-        LeanBigOperator, Lean_forall, Lean_exists, Lean_fun, LeanLet, LeanHave, LeanRightarrow, LeanTactic,
+        LeanBigOperator, Lean_forall, Lean_exists, LeanFun, LeanLet, LeanHave, LeanRightarrow, LeanTactic,
     } = Lean.classes;
     const env = new Map();
 
@@ -2104,19 +2106,28 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
 
         const bareToken = (a) => a instanceof LeanToken && a.text && a.text !== '_';
 
-        // Matrix unfolds to a function. Dot lookup can select Function.softmax
-        // even when the matrix expression retains its type annotation.
-        if (ns === 'Matrix' && field === 'softmax') return;
         const ascribedType = (arg) => {
             if (!(arg instanceof Lean.classes.LeanParenthesis)) return null;
             const term = unwrapParens(arg);
             return term instanceof LeanColon ? term.rhs : null;
         };
+        // A plain ascription can leave the original function type visible to
+        // field lookup. The shape macro instead emits "show ... from ...".
+        const annotationHead = (arg, type) => {
+            const annotated = typeHeadName(type);
+            const value = unwrapParens(unwrapParens(arg).lhs);
+            if (bareToken(value) && !(type instanceof Lean.classes.LeanPow)) {
+                const original = scope.get(value.text);
+                const originalHead = typeHeadName(original) ?? functionTypeHead(original);
+                if (originalHead && !dotTypeHeadMatches(originalHead, ns, true)) return null;
+            }
+            return annotated;
+        };
         // Keep the entire ascription as the receiver, including its parentheses.
         // A slice `θ[:j]` is not the arrow codomain, so it is not a receiver.
         const receiver = (arg) => {
             const type = ascribedType(arg);
-            if (type) return { type, spelling: String(arg) };
+            if (type) return { type, arg, spelling: String(arg) };
             if (bareToken(arg)) return { name: arg.text, indexed: false, spelling: arg.text };
             if (!(arg instanceof LeanGet)) return null;
             const base = arg.lhs ?? arg.args?.[0];
@@ -2125,7 +2136,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
             return { name: base.text, indexed: true, spelling: String(arg).replace(/\s+/g, ' ').trim() };
         };
         const receiverHead = (recv) => {
-            if (recv.type) return typeHeadName(recv.type);
+            if (recv.type) return annotationHead(recv.arg, recv.type);
             const type = scope.get(recv.name);
             if (type == null) return null;
             if (!recv.indexed) return typeHeadName(type) ?? functionTypeHead(type);
@@ -2179,7 +2190,8 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
                 if (r < 0) return;
                 continue;
             }
-            const typeHead = typeHeadName(type) ?? (annotation ? null : functionTypeHead(type));
+            const typeHead = annotation ? annotationHead(rest[i], annotation) : typeHeadName(type) ?? functionTypeHead(type);
+            if (annotation && !typeHead) return;
             if (!dotTypeHeadMatches(typeHead, ns, true)) continue;
             if (r >= 0) return;
             r = i;
@@ -2265,7 +2277,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
                 return;
             }
         }
-        if (node instanceof Lean_fun) {
+        if (node instanceof LeanFun) {
             const arrow = node.arg ?? node.args?.[0];
             if (arrow instanceof LeanRightarrow) {
                 walkTerm(arrow.lhs, scope);
@@ -2332,8 +2344,8 @@ function declKeywordDir(ctx, decl) {
  * no text fallback (AST only).
  */
 function publicSection(ctx, node, inLemma) {
-    const { Lean_section } = Lean.classes;
-    if (!(node instanceof Lean_section) || !inLemma) return;
+    const { LeanSection } = Lean.classes;
+    if (!(node instanceof LeanSection) || !inLemma) return;
     const acc = node.kwargs?.accessibility;
     if (typeof acc !== 'string' || !/^public\b/.test(acc)) return;
     ctx.warnAst('public-section', node,
@@ -2399,16 +2411,16 @@ function unusedPrivateLemma(ctx, tree, tokens) {
 }
 
 function redundantPublicTheorem(ctx, tree) {
-    const { Lean_section, Lean_namespace, Lean_end, Lean_open, LeanTheorem } = Lean.classes;
+    const { LeanSection, LeanNamespace, LeanEnd, LeanOpen, LeanTheorem } = Lean.classes;
     const scopes = [false];
     for (let node of tree.args ?? []) {
-        if (node instanceof Lean_section || node instanceof Lean_namespace) {
+        if (node instanceof LeanSection || node instanceof LeanNamespace) {
             const modifier = node.kwargs?.accessibility ?? '';
             scopes.push(/\bpublic\b/.test(modifier) || (!/\bprivate\b/.test(modifier) && scopes.at(-1)));
-        } else if (node instanceof Lean_end) {
+        } else if (node instanceof LeanEnd) {
             if (scopes.length > 1) scopes.pop();
         } else if (scopes.at(-1)) {
-            while (node instanceof Lean_open && node.localCommand) node = node.localCommand;
+            while (node instanceof LeanOpen && node.localCommand) node = node.localCommand;
             if (node instanceof LeanTheorem && /\bpublic\b/.test(node.kwargs?.accessibility ?? '')) {
                 ctx.warn('redundant-public-theorem', node.line, null,
                     'omit `public` from this theorem inside a `public section`');
@@ -2490,9 +2502,9 @@ function firstBodyLine(tree) {
         className(node) === 'LeanBlockComment';
     const isHeaderNode = (node) => {
         const name = className(node);
-        if (name === 'Lean_import') return true;
-        if ((name === 'Lean_open' || name === 'LeanSetOption' || name === 'LeanAttribute') && !node.local) return true;
-        return name === 'Lean_section' && String(node.accessibility ?? '') === 'public';
+        if (name === 'LeanImport') return true;
+        if ((name === 'LeanOpen' || name === 'LeanSetOption' || name === 'LeanAttribute') && !node.local) return true;
+        return name === 'LeanSection' && String(node.accessibility ?? '') === 'public';
     };
     for (let i = 0; i < args.length; i++) {
         const node = args[i];
@@ -2869,7 +2881,7 @@ export function astRules(ctx, tree) {
     };
     if (enabled('redundant-public-theorem')) redundantPublicTheorem(ctx, tree);
     if (enabled('unused-private-lemma')) unusedPrivateLemma(ctx, tree, walk(tree));
-    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section, LeanSetOption } = Lean.classes;
+    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, LeanSection, LeanSetOption } = Lean.classes;
     // findings are emitted in source order (pre-order index of the quoted node) so that `ctx.warnAst` can locate
     // each statement with a forward-moving cursor
     const order = new Map();
@@ -2886,7 +2898,14 @@ export function astRules(ctx, tree) {
     } };
     for (const node of walk(tree)) {
         order.set(node, order.size);
-        if (node instanceof LeanLemma || node instanceof LeanTheorem || node instanceof LeanDef) found.push({ anchor: declName(node), node });
+        if (node instanceof LeanDef) {
+            const anchor = declName(node);
+            found.push({ anchor, node });
+            if (enabled(attributeRule)) {
+                const hit = inlineAttribute(node, anchor);
+                if (hit) ctx.warn(attributeRule, hit.line, null, hit.message);
+            }
+        }
         if ((node instanceof LeanLemma || node instanceof LeanTheorem) && !declNodes.has(node)) {
             declNodes.add(node);
             if (node instanceof LeanTheorem && lemmaFile) theorems.push(node);
@@ -2922,7 +2941,7 @@ export function astRules(ctx, tree) {
             if (enabled('calc-after-assign')) calcAfterAssign(sink, node);
             if (enabled('have-underscore')) haveUnderscore(sink, node);
         }
-        else if (node instanceof Lean_section) {
+        else if (node instanceof LeanSection) {
             if (enabled('public-section')) publicSection(sink, node, inLemma);
         }
         else if (node instanceof LeanSetOption) {

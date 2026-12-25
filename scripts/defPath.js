@@ -39,9 +39,10 @@
  * markdown table. A `×` means the file is not at the path the rule prescribes.
  *
  * To relocate a declaration to its prescribed path, use `scripts/defMove.js`:
- *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>
+ *   node scripts/defMove.js [--def <name>] [--dry-run|--no-build|--build-all] <file.lean>
  */
 import fs from "fs";
+import { declarationWarnings } from "./lint/declarationAttribute.js";
 import os from "os";
 import path from "path";
 import { spawnSync } from "node:child_process";
@@ -456,6 +457,41 @@ export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
   return { ...result, path: [root, ...result.components].join("/") + ".lean" };
 }
 
+// Global defs need one unambiguous receiver namespace. For an existing
+// fallback namespace, keep requiring a strictly shorter classification.
+function receiverNamespaceWarning(node, fullName, signature, current) {
+  if (cls(node) !== "LeanDef" || !current || current.classType !== null) return;
+  const globalDef = !fullName.includes(".");
+  const bound = new Set(boundVarNames(signature));
+  const seen = new Set();
+  let best;
+  for (const { typeNode } of signature.explicit) {
+    const head = headClassOf(typeNode);
+    if (!head || bound.has(head) || ["Type", "Prop", "Sort"].includes(head)) continue;
+    let type = ungroup(typeNode);
+    while (isGroup(type) || cls(type) === "LeanStatements") type = ungroup(firstMeaningful(type.args));
+    // Composite fingerprint tokens need not be actual Lean namespaces.
+    if (!["LeanProperty", "LeanToken"].includes(cls(type)) && (globalDef || !isArrow(type))) continue;
+    const qualifier = cls(type) === "LeanProperty" ? String(type) : head;
+    if (!/^[\p{L}_][\p{L}\p{N}_']*(?:\.[\p{L}_][\p{L}\p{N}_']*)*$/u.test(qualifier) ||
+        bound.has(qualifier.split(".")[0])) continue;
+    if (seen.has(qualifier)) continue;
+    seen.add(qualifier);
+    if (globalDef && seen.size > 1) return;
+    const candidate = suggestedDefPath(qualifier, signature);
+    if (!candidate?.classType) continue;
+    if (!globalDef && (candidate.components.length >= current.components.length ||
+        candidate.path.length >= (best?.path ?? current.path).length)) continue;
+    best = { qualifier, path: candidate.path };
+  }
+  if (!best) return;
+  if (globalDef) {
+    return `warning:${node.line}: [def-receiver-namespace] consider \`def ${best.qualifier}.${fullName}\` to enable dot notation and group the definition under \`${best.path}\``;
+  }
+  const name = best.qualifier + fullName.slice(fullName.lastIndexOf("."));
+  return `warning:${node.line}: [shorter-def-namespace] consider \`def ${name}\` outside any enclosing namespace`;
+}
+
 const DECLARATION_KINDS = new Set(Object.keys(DECLARATION_ROOTS));
 
 /** `def`, `abbrev`, and `theorem` have a name/binder/type/value signature. */
@@ -481,7 +517,7 @@ function isNamespaceTrivia(node) {
 /** Commands inside a namespace that do not count as declarations for the single-def check. */
 function isNonDeclarationCommand(node) {
   const c = cls(node);
-  if (c === "Lean_open" || c === "LeanAttribute" || c === "LeanSetOption" || c === "Lean_import") return true;
+  if (c === "LeanOpen" || c === "LeanAttribute" || c === "LeanSetOption" || c === "LeanImport") return true;
   if (c === "LeanArgsSpaceSeparated") {
     const first = (node.args || []).find((a) => a && !isNamespaceTrivia(a));
     const head = cls(first) === "LeanToken" ? first.text : "";
@@ -496,18 +532,18 @@ function walkModule(ast, visit) {
   const singleDefNamespaces = new Map();
   for (const node of ast.args || []) {
     const c = cls(node);
-    if (c === "Lean_namespace") {
+    if (c === "LeanNamespace") {
       const name = namespaceName(node);
       stack.push(name);
       scopes.push({ kind: "namespace", name, node, items: [] });
       continue;
     }
-    if (c === "Lean_section") {
+    if (c === "LeanSection") {
       stack.push("");
       scopes.push({ kind: "section", items: [] });
       continue;
     }
-    if (c === "Lean_end") {
+    if (c === "LeanEnd") {
       stack.pop();
       const scope = scopes.pop();
       if (!scope) continue;
@@ -712,7 +748,7 @@ function inferReturnNodes(source, requests) {
  * Every `def`, `abbrev`, or `theorem` of a Lean file with its prescribed and actual path.
  *
  * @param {string} filePath
- * @param {{ source?: string, def?: string, root?: string }} [options]
+ * @param {{ source?: string, ast?: object, firstDefOnly?: boolean, def?: string, root?: string }} [options]
  * @returns {{ defs: object[], ok: boolean, warnings?: string[] }}
  */
 export function defPaths(filePath, options = {}) {
@@ -720,10 +756,15 @@ export function defPaths(filePath, options = {}) {
   const source = options.source != null
     ? String(options.source)
     : fs.readFileSync(abs, "utf8");
-  const ast = compileForDefPath(source);
+  const ast = options.ast ?? compileForDefPath(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const entries = [];
+  let firstDefSeen = false;
   const singleDefNamespaces = walkModule(ast, (node, enclosing) => {
+    if (options.firstDefOnly) {
+      if (firstDefSeen || cls(node) !== "LeanDef") return;
+      firstDefSeen = true;
+    }
     const signature = defSignature(node);
     if (!signature || !signature.name) return;
     const fullName = [...enclosing, signature.name].filter(Boolean).join(".");
@@ -761,10 +802,12 @@ export function defPaths(filePath, options = {}) {
   }
   const defs = entries.map(({ node, signature, fullName, namespace, isTheorem, warnings }) => {
     const suggestion = suggestedDefPath(namespace, signature, cls(node));
+    const receiverWarning = receiverNamespaceWarning(node, fullName, signature, suggestion);
+    if (receiverWarning) warnings.push(receiverWarning);
     const expected = suggestion?.path ?? null;
     return {
       name: fullName,
-      ...(warnings.length ? { warnings } : {}),
+      ...declarationWarnings(node, signature.name, warnings),
       line: node.line,
       namespace,
       classType: suggestion?.classType ?? null,

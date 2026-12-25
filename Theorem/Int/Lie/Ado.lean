@@ -1387,13 +1387,13 @@ private theorem adoSemidirectRepresentation_preserves_ideal
   {K I H : Type*} [Field K] [LieRing I] [LieAlgebra K I]
   [LieRing H] [LieAlgebra K H] (ψ : H →ₗ⁅K⁆ LieDerivation K I I)
   (Q : Ideal (adoUEA K I)) [Q.IsTwoSided]
-  (hQ : ∀ h u, u ∈ Q → adoExtendDerivation (ψ h) u ∈ Q) (x : I ⋊⁅ψ⁆ H) :
+  (hQ : ∀ h u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ h) u ∈ Q) (x : I ⋊⁅ψ⁆ H) :
   (Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K ≤
     ((Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K).comap
       (adoSemidirectRepresentation ψ x) := by
   intro u hu
   change UniversalEnvelopingAlgebra.ι K x.left * u +
-    adoExtendDerivation (ψ x.right) u ∈ Q
+    LieDerivation.adoExtendDerivation (ψ x.right) u ∈ Q
   exact Q.add_mem (Q.mul_mem_left _ hu) (hQ x.right u hu)
 
 end MathlibExt.Algebra.Lie.LandmarkWanted
@@ -1414,7 +1414,7 @@ private theorem adoSemidirectQuotient_faithful_left
   (hQker :
     (Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K ≤
       LinearMap.ker (UniversalEnvelopingAlgebra.lift K ρ).toLinearMap)
-  (hQ : ∀ h u, u ∈ Q → adoExtendDerivation (ψ h) u ∈ Q)
+  (hQ : ∀ h u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ h) u ∈ Q)
   (a : I)
   (ha : adoQuotientRepresentation (adoSemidirectRepresentation ψ)
     ((Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K)
@@ -1422,13 +1422,13 @@ private theorem adoSemidirectQuotient_faithful_left
   a = 0 := by
   let qK := (Q : Submodule (adoUEA K I) (adoUEA K I)).restrictScalars K
   have ha1 := LinearMap.congr_fun ha (Submodule.Quotient.mk (1 : adoUEA K I))
-  have hDz : adoExtendDerivation (ψ (0 : H)) = 0 := by
+  have hDz : LieDerivation.adoExtendDerivation (ψ (0 : H)) = 0 := by
     change adoExtendDerivationHom (ψ 0) = 0
     rw [map_zero, map_zero]
   have hrep : adoSemidirectRepresentation ψ (⟨a, 0⟩ : I ⋊⁅ψ⁆ H)
     (1 : adoUEA K I) = UniversalEnvelopingAlgebra.ι K a := by
     change UniversalEnvelopingAlgebra.ι K a * 1 +
-      adoExtendDerivation (ψ 0) 1 = _
+      LieDerivation.adoExtendDerivation (ψ 0) 1 = _
     rw [hDz]
     simp
   have hiota : UniversalEnvelopingAlgebra.ι K a ∈ Q := by
@@ -1480,7 +1480,7 @@ private theorem adoSemidirectQuotient_left_isNilpotent
   {K I H : Type*} [Field K] [LieRing I] [LieAlgebra K I]
   [LieRing H] [LieAlgebra K H] (ψ : H →ₗ⁅K⁆ LieDerivation K I I)
   (Q : Ideal (adoUEA K I)) [Q.IsTwoSided]
-  (hQ : ∀ h u, u ∈ Q → adoExtendDerivation (ψ h) u ∈ Q)
+  (hQ : ∀ h u, u ∈ Q → LieDerivation.adoExtendDerivation (ψ h) u ∈ Q)
   (a : I) (k : ℕ) (hpow : (UniversalEnvelopingAlgebra.ι K a) ^ k ∈ Q) :
   IsNilpotent
     (adoQuotientRepresentation (adoSemidirectRepresentation ψ)
@@ -1499,13 +1499,13 @@ private theorem adoSemidirectQuotient_left_isNilpotent
     rw [← map_pow]
     exact Q.mul_mem_right u hpow
   have hnil := adoQuotient_end_isNilpotent_of_pow_mem d qK hdQ k hdk
-  have hDz : adoExtendDerivation (ψ (0 : H)) = 0 := by
+  have hDz : LieDerivation.adoExtendDerivation (ψ (0 : H)) = 0 := by
     change adoExtendDerivationHom (ψ 0) = 0
     rw [map_zero, map_zero]
   have hrep : adoSemidirectRepresentation ψ (⟨a, 0⟩ : I ⋊⁅ψ⁆ H) = d := by
     ext u
     change UniversalEnvelopingAlgebra.ι K a * u +
-      adoExtendDerivation (ψ 0) u = UniversalEnvelopingAlgebra.ι K a * u
+      LieDerivation.adoExtendDerivation (ψ 0) u = UniversalEnvelopingAlgebra.ι K a * u
     rw [hDz]
     simp
   have hmap : qK.mapQ qK

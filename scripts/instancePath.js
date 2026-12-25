@@ -25,6 +25,7 @@
  *   node scripts/instancePath.js [--json|--table] [--instance <name>] <file.lean>
  */
 import fs from "node:fs";
+import { declarationWarnings } from "./lint/declarationAttribute.js";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
@@ -289,11 +290,11 @@ function walkModule(ast, visit) {
   const stack = [];
   for (const node of ast.args || []) {
     const c = cls(node);
-    if (c === "Lean_namespace") {
+    if (c === "LeanNamespace") {
       stack.push(namespaceName(node));
-    } else if (c === "Lean_section") {
+    } else if (c === "LeanSection") {
       stack.push("");
-    } else if (c === "Lean_end") {
+    } else if (c === "LeanEnd") {
       stack.pop();
     } else {
       const declaration = unwrappedCommand(node);
@@ -355,7 +356,7 @@ export function instancePaths(filePath, options = {}) {
     const warnings = signature ? matrixNotationWarnings(signature) : [];
     instances.push({
       name: fullName,
-      ...(warnings.length ? { warnings } : {}),
+      ...declarationWarnings(node, shortName, warnings),
       anonymous: !shortName,
       line: node.line,
       namespace: enclosing.join("."),

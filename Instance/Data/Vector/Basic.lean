@@ -9,7 +9,7 @@ public import Lemma.Nat.EqAddMulDiv
 public import Lemma.List.Prod.eq.MulProdS
 public import Theorem.Algebra.Power.Part2
 public import Notation.Data.Vector.Basic.Part2
-public import Macro.Data.List.List
+public import Macro.Term.IsConstant
 public import Instance.Data.List.List
 
 open Nat Lean
