@@ -51,7 +51,6 @@ from . import TSum_MulPow_IntegralInterPreimage_Preimage
 from . import Integral_TSum_PowMul
 from . import Integral_TSum_MulPow
 from . import Zero
-from . import Eq_Sub_MulMul
 from . import GradExpectDotPow_Id
 from . import Expect_Mul
 from . import Prod_Prob_Cond_Joint

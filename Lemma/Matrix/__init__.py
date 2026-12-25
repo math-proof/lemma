@@ -70,3 +70,4 @@ from . import All_EqGetS_Sub_Min
 from . import XEqMulSoftmaxAdd_Mul_Infty_VstackDivSMul_Get_Slice
 from . import Stack_MulSigmoid_Sum_GetOdotSoftmax0
 from . import XEqGetSDotGetSoftmax_Slice_Add
+from . import DistributedFun_ToLp2AppendOfLpS_MultivariateGaussian0
