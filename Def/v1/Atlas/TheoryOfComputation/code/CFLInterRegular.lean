@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.TheoryOfComputation.code.ContextFree.Part4
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.ContextFree
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
 public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
 public import Def.v1.Atlas.TheoryOfComputation.code.RegularLanguages

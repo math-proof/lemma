@@ -213,7 +213,42 @@ export class LeanColon extends LeanBinary {
         return [lhs, rhs];
     }
 
+    get syntaxPrecedence() {
+        if (!(this.rhs instanceof L.LeanToken && /^(?:\d+|max|min)$/.test(this.rhs.text))) return false;
+        // Includes annotations inside grammar groups such as withoutPosition(term:60).
+        for (let p = this.parent; p; p = p.parent) {
+            if (p instanceof L.LeanDef) return p.constructor === L.LeanSyntax;
+            if (p instanceof L.LeanGet) return false;
+        }
+        return false;
+    }
+
+    insert_word(caret, word) {
+        const token = super.insert_word(caret, word);
+        const decl = this.parent;
+        if (decl?.constructor !== L.LeanSyntax || !this.syntaxPrecedence) return token;
+        // In `syntax:80` there is no grammar atom to annotate.
+        if (this.lhs instanceof L.LeanCaret) {
+            const value = this.rhs.text;
+            decl.priority = /^\d+$/.test(value) ? Number(value) : value;
+            decl.assignment = this.lhs;
+            return decl.assignment;
+        }
+        // In `... term:81 " ^ "` only the final atom owns the precedence.
+        if (this.lhs instanceof L.LeanArgsSpaceSeparated) {
+            const seq = this.lhs;
+            this.lhs = seq.args.pop();
+            this.indent = this.lhs.indent;
+            decl.assignment = seq;
+            seq.push(this);
+        } else {
+            decl.assignment = new L.LeanArgsSpaceSeparated([this], this.indent, this.level);
+        }
+        return this;
+    }
+
     strFormat() {
+        if (this.syntaxPrecedence) return '%s:%s';
         const sep = this.sep();
         // An anonymous binder (`let : T := v` / `have : T := v`) has no operand
         // before the colon: its lhs is an empty caret stamped with the previous

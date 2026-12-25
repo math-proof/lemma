@@ -1,5 +1,5 @@
 import Def.Matrix.Matrix
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Theorem.Matrix.EqGet.Type
 open Matrix
 open scoped Matrix

@@ -102,6 +102,9 @@ export class LeanDef extends LeanArgs {
                 caret = new L.LeanCaret(indent, header.level).stampFollowingLine(i);
                 equations.push(caret);
             }
+            // Bare macro_rules has no printed header inside its equation block.
+            if (p instanceof L.LeanMacroRules && header instanceof L.LeanCaret)
+                equations.line = header.line = p.line + newlineCount;
             return caret;
         }
         return null;
@@ -144,9 +147,9 @@ export class LeanDef extends LeanArgs {
     }
 
     /** Format string for the declaration keyword/signature/value, without the suffix. */
-    declarationFormat() {
+    declarationFormat(keyword = this.func) {
         const acc = this.accessibility === 'public' ? '' : `${this.accessibility} `;
-        let def = `${acc}${this.func} %s`;
+        let def = `${acc}${keyword} %s`;
         if (this.attribute) {
             const body = this.assignment;
             const attrLine = this.attribute.line;
@@ -471,6 +474,38 @@ export class LeanMacro extends LeanDef {
 
 export class LeanSyntax extends LeanDef {
     static { this.register(); }
+
+    // Keyword precedence (syntax:80 or syntax:max). The optional
+    // (priority := high) remains a separate named argument.
+    priority = null;
+
+    get production() {
+        const body = this.assignment;
+        return body instanceof L.LeanColon ? body : null;
+    }
+
+    declarationFormat() {
+        if (this.constructor !== LeanSyntax) return super.declarationFormat();
+        const keyword = this.priority == null ? 'syntax' : `syntax:${this.priority}`;
+        if (this.attribute || this.kwargs.accessibility) return super.declarationFormat(keyword);
+        const first = this.assignment instanceof L.LeanArgsSpaceSeparated ? this.assignment.args[0] : this.assignment;
+        if (first.line > this.line) return `${keyword}\n${' '.repeat(first.indent)}%s`;
+        return `${keyword} %s`;
+    }
+
+    insert_newline(caret, count, indent, next) {
+        if (this.constructor !== LeanSyntax) return super.insert_newline(caret, count, indent, next);
+        // The result colon scopes over every preceding atom, including options.
+        const body = this.assignment;
+        if (indent > this.indent && !(body instanceof L.LeanColon)) {
+            const atom = new L.LeanCaret(indent, caret.level).stampFollowingLine(count - 1);
+            if (body instanceof L.LeanCaret) this.assignment = atom;
+            else if (body instanceof L.LeanArgsSpaceSeparated) body.push(atom);
+            else this.assignment = new L.LeanArgsSpaceSeparated([body, atom], body.indent, body.level);
+            return atom;
+        }
+        return super.insert_newline(caret, count, indent, next);
+    }
 }
 
 // binding tactic

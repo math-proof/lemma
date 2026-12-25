@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Def.v1.Atlas.Buildings.code.Valuation.IwahoriDecomp
 open Matrix DVRContext
 

@@ -1,5 +1,5 @@
 import Def.Function.Function
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Instance.Analysis.SpecialFunctions.Exponential
 import Lemma.List.LengthSlice.eq.SubMin

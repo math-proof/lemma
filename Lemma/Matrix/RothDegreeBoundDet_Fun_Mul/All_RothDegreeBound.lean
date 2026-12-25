@@ -2,7 +2,7 @@ module
 public import Lemma.Fin.RothDegreeBoundSMul
 public import Lemma.MvPolynomial.RothDegreeBound_Fun_MulCard.All_RothDegreeBound
 public import Lemma.MvPolynomial.RothDegreeBoundSum.All_RothDegreeBound
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open MathlibExt.NumberTheory.RothAuxiliary Fin MvPolynomial
 

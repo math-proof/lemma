@@ -2,7 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.Buildings.code.Building.Link
 import Lemma.Finset.Disjoint.of.In_FacesLinkComplex.In_Faces
-import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
 import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 open SimplicialComplex in
 open scoped Classical

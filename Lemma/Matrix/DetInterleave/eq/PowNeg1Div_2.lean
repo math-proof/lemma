@@ -1,7 +1,7 @@
 import Lemma.Matrix.DetInterleave.eq.MulPowNeg1Sub_Det
 import Lemma.Nat.Delta.eq.Ite
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix Nat Fin
 
 

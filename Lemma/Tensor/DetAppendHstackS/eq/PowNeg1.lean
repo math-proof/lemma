@@ -1,4 +1,4 @@
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Lemma.Nat.Delta.eq.Ite
 import Lemma.Tensor.EqGet0_0
 import Lemma.Tensor.Eq.is.All_EqGetS

@@ -4,7 +4,7 @@ import Class.Analysis.SpecialFunctions.Exponential
 import Instance.Analysis.SpecialFunctions.Logarithm
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Instance.Data.Nat.Nat
 import Instance.LinearAlgebra.Matrix.IsClose
 import Theorem.Matrix.Eq_Mul.Type.Type.Type

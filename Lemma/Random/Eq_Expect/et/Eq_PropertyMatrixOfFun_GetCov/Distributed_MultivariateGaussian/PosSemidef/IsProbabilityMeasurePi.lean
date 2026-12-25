@@ -2,7 +2,7 @@ import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Notation.Probability.HasLaw
 import Syntax.Probability.Expectation.Elab
 import Instance.Probability.SymbolicProbability
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open MeasureTheory ProbabilityTheory
 open scoped ProbabilityTheory
 

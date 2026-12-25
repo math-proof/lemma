@@ -1,7 +1,7 @@
 import Lemma.Tensor.Det.eq.DetToMatrix
 import Lemma.Tensor.EqGetStack
 import Lemma.Tensor.Pow.eq.TensorListPow
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Tensor
 
 

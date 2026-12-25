@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Instance.LinearAlgebra.Matrix.FunSlice
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 open scoped Matrix
 

@@ -1,6 +1,6 @@
 module
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Lemma.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Polynomial Nat
 set_option maxHeartbeats 800000

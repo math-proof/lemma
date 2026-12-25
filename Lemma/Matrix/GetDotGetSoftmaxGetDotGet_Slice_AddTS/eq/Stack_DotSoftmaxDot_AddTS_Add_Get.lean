@@ -12,7 +12,7 @@ import Def.Matrix.Matrix
 import Def.Matrix.Function
 import Instance.Analysis.SpecialFunctions.Exponential
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Theorem.Matrix.EqGet.Type
 import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open Int Matrix

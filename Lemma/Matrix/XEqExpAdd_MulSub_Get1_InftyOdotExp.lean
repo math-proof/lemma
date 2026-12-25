@@ -6,7 +6,7 @@ import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
 import Instance.LinearAlgebra.Matrix.IsClose
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
 import Def.Matrix.Matrix
 open Hyperreal

@@ -1,7 +1,7 @@
 module
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Lemma.Polynomial.RothPolyJetRows.sub.RothPolyJetRows.of.Le
 public import Lemma.Polynomial.RothPolyRowDerivative_RothPolyDerivativeRow.eq.RothPolyDerivativeRowAdd_1
 public import Lemma.Polynomial.RothPolyWronskianDerivativeRow0.eq.Zero

@@ -1,5 +1,5 @@
 module
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Lemma.Fin.RothMvL1_Prod.le.Prod_RothMvL1
 public import Lemma.Fin.RothMvL1Neg.eq.RothMvL1
 open MathlibExt.NumberTheory.RothAuxiliary Fin

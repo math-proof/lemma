@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Mul
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 
 

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Def.LinearAlgebra.Matrix.GaussPivot.Part2
 set_option backward.privateInPublic true

@@ -71,4 +71,12 @@ export class LeanInitialize extends LeanDef {
 export class LeanMacroRules extends LeanDef {
     static { this.register(); }
     get func() { return 'macro_rules'; }
+
+    declarationFormat() {
+        if (this.attribute || this.kwargs.accessibility) return super.declarationFormat();
+        // A bare macro_rules starts its first clause on the next line.
+        const body = this.assignment;
+        const bare = body instanceof L.LeanDeclarationEquations && body.args[0] instanceof L.LeanCaret;
+        return bare ? 'macro_rules%s' : 'macro_rules %s';
+    }
 }

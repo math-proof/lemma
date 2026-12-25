@@ -1,6 +1,6 @@
 import Lemma.Matrix.IsCholeskyRec_Mul_L.of.All_Gt_0.All_All_Eq_0
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 
 

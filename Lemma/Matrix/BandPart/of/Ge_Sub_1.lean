@@ -1,6 +1,6 @@
 import Lemma.Matrix.BandPart.eq.BandPart_Min_Sub_1
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 open scoped Matrix
 

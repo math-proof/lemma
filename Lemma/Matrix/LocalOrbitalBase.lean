@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Theorem.Matrix.FactorizableTestFn
 public import Abbrev.AutomorphicForm_LocalOrbitalBase
 public import Lemma.AdelicLevelIntegralFiniteMem

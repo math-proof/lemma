@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Lemma.Matrix.CastCongrArg₂Fun_Pow.eq.Reindex_FinCongr.Eq.Eq
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 
 

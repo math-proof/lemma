@@ -4,7 +4,7 @@ import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.MulT_Rotary.eq.RotarySub
 import Mathlib.Logic.Equiv.Fin.Basic
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Fin Matrix Real
 open scoped Matrix
 

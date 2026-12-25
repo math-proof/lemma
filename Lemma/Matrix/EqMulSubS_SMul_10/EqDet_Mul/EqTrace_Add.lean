@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 
 
 private lemma w2aux_mul_self_eq

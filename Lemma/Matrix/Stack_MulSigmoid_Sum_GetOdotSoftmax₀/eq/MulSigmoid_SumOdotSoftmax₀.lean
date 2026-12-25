@@ -3,7 +3,7 @@ import Def.Data.Vector.Functions
 import Instance.Analysis.SpecialFunctions.Exponential
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 open Matrix
 open scoped Matrix

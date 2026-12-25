@@ -2,7 +2,7 @@ import Lemma.Matrix.All_Eq_0_And_All_Gt_0_And_Eq_Mul.of.IsCholeskyRec.PosDef
 import Mathlib.Analysis.RCLike.Sqrt
 import Notation.Algebra.Power
 import Notation.Analysis.Complex.Star
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 open scoped ComplexOrder
 

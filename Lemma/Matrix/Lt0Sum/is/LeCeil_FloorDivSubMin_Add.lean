@@ -1,7 +1,7 @@
 import Def.Function.Type
 import Lemma.Matrix.BandPartGet1.eq.Stack_ToNatAnd_Dvd_AddSub
 import Lemma.Rat.LeCeil_Floor.is.Any_And_Dvd_AddSub
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix Rat Set
 
 

@@ -5,7 +5,7 @@ import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetGet_Slice.eq.Get_Add
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Int List Vector
 open scoped Matrix
 

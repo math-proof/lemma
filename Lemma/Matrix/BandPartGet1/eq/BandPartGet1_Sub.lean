@@ -1,7 +1,7 @@
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
 import Mathlib.Analysis.Real.Hyperreal
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Hyperreal Matrix
 open scoped Matrix
 

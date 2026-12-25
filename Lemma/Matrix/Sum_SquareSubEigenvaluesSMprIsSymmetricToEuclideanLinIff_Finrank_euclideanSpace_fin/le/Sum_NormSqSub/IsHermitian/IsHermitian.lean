@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.InnerProductSpace.HoffmanWielandt
 import Notation.Algebra.Power
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 
 
 /--

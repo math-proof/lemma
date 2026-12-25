@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Theorem.Matrix.Eq_Mul.Type.Type.Function
 import Mathlib.Data.Matrix.Mul
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 
 
 /--

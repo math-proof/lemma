@@ -1,7 +1,7 @@
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Notation.Probability.HasLaw
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Initialize.Tactic.Attr.Basic
 open Finset Matrix MeasureTheory ProbabilityTheory

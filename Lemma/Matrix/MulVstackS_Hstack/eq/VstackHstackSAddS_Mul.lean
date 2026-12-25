@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Matrix.Basic
 

@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Notation.Algebra.Power
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 
 
 /--

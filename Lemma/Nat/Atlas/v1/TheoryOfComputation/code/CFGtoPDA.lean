@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
 set_option backward.privateInPublic true
@@ -509,9 +508,13 @@ private lemma pushing_stepCount_split
 -- imply
   StepCount (toPDA g) (n - (L.length + 1)) (QState.loop, w_arg, L.reverse.map some ++ s_stk_arg) cfg' := by
 -- proof
+  have h' := h
+  clear h'
   induction L generalizing n s_stk_arg with
   | nil =>
     simp only [List.length_nil, Nat.zero_add, List.reverse_nil, List.map_nil, List.nil_append]
+    have h' := h
+    clear h'
     cases h with
     | refl => omega
     | step hs hrest =>
@@ -662,7 +665,7 @@ private lemma backward_sim_n
     | cons sym γ' =>
       simp only [List.map_cons, List.cons_append] at h
       cases h with
-      | @step n' _ _ _ hs hrest =>
+      | @step n' c1 c2 c3 hs hrest =>
         obtain ⟨q', a, pop, push, inp, stk, hw, hs_stk, hcfg, hmem⟩ := step_inv_aux hs
         cases pop with
         | none =>
@@ -1503,3 +1506,4 @@ public abbrev CFGtoPDA.cfg_to_pda
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-25

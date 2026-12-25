@@ -2,7 +2,7 @@ import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Initialize.Tactic.Attr.Basic
 import Notation.Algebra.Power
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Polynomial
 set_option maxHeartbeats 800000
 

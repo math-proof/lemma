@@ -43,8 +43,8 @@ public import Lemma.Nat.TopologicalGroupDef
 public import Theorem.Finset.Any_And_All_EqAndAll_IsMaximalAndAll_EqImageSOrAdjacentAndAll_Eq.of.IsMaximal.In_Apartments
 public import Lemma.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
 public import Theorem.Finset.ImageRetractionMap.in.Faces.of.IsMaximal.In_Faces.In_Apartments
-public import Lemma.Finset.Any_And_Subset.of.In_Faces.In_Apartments
-public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_AndIsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
 public import Theorem.Set.Empty.in.Bounded
 public import Theorem.Set.IsBoundedSetOrbit.of.IsBounded.IsBoundedPointOrbit.All_All_Dist
 public import Theorem.Set.RadiusFrom.ge.Zero

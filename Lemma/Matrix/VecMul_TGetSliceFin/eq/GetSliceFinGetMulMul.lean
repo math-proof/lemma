@@ -1,6 +1,6 @@
 import Def.Data.Vector.Basic
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 open scoped Matrix
 

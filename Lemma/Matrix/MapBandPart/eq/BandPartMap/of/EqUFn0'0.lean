@@ -1,6 +1,6 @@
 import Def.LinearAlgebra.Matrix.BandPart
 import Initialize.Tactic.Attr.Basic
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 open scoped Matrix
 

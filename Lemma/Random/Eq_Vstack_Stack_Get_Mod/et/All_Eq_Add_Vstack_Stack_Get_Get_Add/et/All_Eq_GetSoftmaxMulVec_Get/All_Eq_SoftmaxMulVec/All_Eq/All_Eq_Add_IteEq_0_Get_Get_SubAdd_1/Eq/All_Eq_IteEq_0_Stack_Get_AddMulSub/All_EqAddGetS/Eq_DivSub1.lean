@@ -13,7 +13,7 @@ import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
 import Syntax.Data.List
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Syntax.Probability.Probability
 open Matrix List MeasureTheory
 open scoped Matrix ENNReal.ToRealCoe

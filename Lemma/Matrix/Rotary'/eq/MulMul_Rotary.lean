@@ -1,7 +1,7 @@
 import Mathlib.Data.Nat.Cast.Defs
 import Def.Nat.Matrix_FinAdd
 import Def.FunctionFin_Real.Matrix_Fin_Real
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Lemma.Matrix.Interleave.eq.KroneckerDelta_ToSplit
 import Lemma.Nat.Delta.eq.Ite
 open Fin Matrix Nat

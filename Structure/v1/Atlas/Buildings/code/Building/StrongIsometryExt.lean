@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
-public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
 public import Theorem.Finset.Eq.of.Eq.Any_And_Any_All_Eq_Mul.IsMaximal.In_Faces.IsMaximal.In_Faces.IsMaximal.In_Apartments
 public import Mathlib.GroupTheory.Coxeter.Length
 public section

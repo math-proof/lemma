@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.LinearAlgebra.Matrix.Pow
+public import Syntax.Term.Pow_List
 public import Notation.Algebra.Power
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part2

@@ -3,7 +3,7 @@ import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Lemma.Real.Grad_Add_Dot.simp
 import Theorem.Probability.CondExpectation
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Syntax.Analysis.Calculus.Gradient.Operators
 import Def.Function.Function
 import Instance.Analysis.InnerProductSpace.EuclideanVec

@@ -35,7 +35,7 @@ import Mathlib.Order.Lattice
 import Notation.Transpose
 import Mathlib.Tactic.Linarith
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Mathlib.Order.Interval.Set.Defs
 import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
 import Instance.Transpose.Matrix.Matrix

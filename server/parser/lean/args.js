@@ -235,7 +235,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             // `⟨-, hq⟩` reuses the bracket caret. The hole is the `-` line.
             if (Lean.currentLine != null && typeof caret.line === 'number' && caret.line < Lean.currentLine)
                 caret.line = Lean.currentLine;
-            this.replace(caret, new Ctor(caret, indent, caret.level));
+            this.replace(caret, new Ctor(caret, caret.indent, caret.level));
             return caret;
         }
         const c = new L.LeanCaret(indent, caret.level);
@@ -244,6 +244,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     insert_word(caret, word) {
+        if (caret instanceof L.LeanCaret) return caret.push_token(word);
         const newTok = new L.LeanToken(word, this.indent, caret.level);
         this.push(newTok);
         return newTok;

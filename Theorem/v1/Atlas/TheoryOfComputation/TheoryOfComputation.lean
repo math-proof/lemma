@@ -7,7 +7,7 @@ public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLSubsetP
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLSubsetSpaceLog2
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegexToNFA
 public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFLInterRegular
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Clique
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity

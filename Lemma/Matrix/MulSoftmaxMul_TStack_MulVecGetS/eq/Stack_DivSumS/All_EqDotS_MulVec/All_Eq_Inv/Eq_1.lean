@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Theorem.Matrix.EqGet.Type
 import Instance.LinearAlgebra.Matrix.SignPow
 import Lemma.Matrix.Eq_Pow_SignSub.Eq_1.All_Eq_Inv

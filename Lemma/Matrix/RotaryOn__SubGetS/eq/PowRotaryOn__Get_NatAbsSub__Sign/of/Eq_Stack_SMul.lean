@@ -1,5 +1,5 @@
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.LinearAlgebra.Matrix.SignPow

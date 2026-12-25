@@ -53,7 +53,7 @@ variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
 
 abbrev MaximalQuotient_17
     (χ : ↥(Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ 𝔤)) →ₐ[ℂ] ℂ) :=
-  (maximalQuotientIdeal_17 𝔤 χ).ringCon.Quotient
+  (maximalQuotientIdeal_17 χ).ringCon.Quotient
 
 end PrincipalSl2
 end LieAlgebra

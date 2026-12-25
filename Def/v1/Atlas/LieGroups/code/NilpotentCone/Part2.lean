@@ -50,6 +50,8 @@ def AdjointOrbit (Gact : AdjointGroupAction R L) (x : L) : Set L :=
 def IsAdjointConjugate (Gact : AdjointGroupAction R L) (x y : L) : Prop :=
   ∃ g : Gact.G, Gact.Ad g x = y
 
+variable (R L)
+
 def lieCentralizer (x : L) : Submodule R L :=
   LinearMap.ker (LieAlgebra.ad R L x : L →ₗ[R] L)
 
@@ -60,6 +62,8 @@ def IsRegularElement (x : L) : Prop :=
 
 def IsRegularNilpotent (x : L) : Prop :=
   IsNilpotentElement R L x ∧ IsRegularElement R L x
+
+variable {R L}
 
 section PrincipalSl2
 

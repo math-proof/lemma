@@ -3,7 +3,7 @@ import Lemma.Polynomial.Any_Eq_Prod_SubXC.of.EqNatDegree.Monic
 import Lemma.Finset.RootMultiplicityProd_SubXC.eq.CardSetOfEq
 import Mathlib.Algebra.LinearRecurrence
 import Theorem.Data.Fin.Dot.Part2
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Polynomial Matrix Finset
 set_option maxHeartbeats 999999
 

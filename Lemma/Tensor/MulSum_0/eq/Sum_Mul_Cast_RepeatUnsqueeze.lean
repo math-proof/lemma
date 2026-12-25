@@ -1,6 +1,3 @@
-import Def.Data.Tensor.Unsqueeze
-import Def.Data.Tensor.Repeat
-import Lemma.Fin.All_Eq.All_Eq
 import Lemma.Nat.EqMod_1'0
 import Lemma.Tensor.Stack.of.All_Eq
 import Lemma.Tensor.EqStack_Get
@@ -8,10 +5,14 @@ import Lemma.Tensor.GetCast.as.Get.of.Eq.GtLength_0
 import Lemma.Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0
 import Lemma.Tensor.MulStack.eq.Stack_Mul
 import Lemma.Tensor.MulSumStack.eq.SumStack_Mul
-import Def.Data.Tensor.Sum
 open Fin Nat Tensor Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.MulSum_0.eq.Sum_Mul_Cast_RepeatUnsqueeze)
+- [comm](?lemma=Tensor.Sum_Mul_Cast_RepeatUnsqueeze.eq.MulSum_0)
+-/
 @[path, comm]
 private lemma main
   [NonUnitalNonAssocSemiring α]
@@ -38,12 +39,68 @@ private lemma main
     simp [EqMod_1'0]
     erw [EqGetUnsqueeze_0.fin]
     aesop
-  have h_all := All_Eq.All_Eq.bin h_all (f := fun a i => X.get i * a)
-  erw [Stack.of.All_Eq.fin h_all] at h_mul_stack
+  have h_all_id : ∀ i : Fin n, id (α := Tensor α s) ((cast (congrArg (Tensor α) h_s) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)).get i) = A := by
+    intro i
+    rw [h_all i]
+    rfl
+  have h_stack : [i<n]id (α := Tensor α s) X[i] * id (α := Tensor α s) ((cast (congrArg (Tensor α) h_s) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)).get i) =
+      [i<n]id (α := Tensor α s) X[i] * A := by
+    apply Stack.of.All_Eq.fin (s := s)
+    intro i
+    rw [h_all_id i]
+  erw [h_stack] at h_mul_stack
   conv_rhs =>
     arg 1
     erw [h_mul_stack]
   apply MulSumStack.eq.SumStack_Mul
 
+@[path, comm]
+private lemma ndarray
+  [NonUnitalNonAssocSemiring α]
+-- given
+  (X : NDArray α (n :: s))
+  (A : NDArray α s) :
+-- imply
+  let S : NDArray α s := X.sum 0
+  S * A = (X * cast (congrArg (NDArray α) (by simp)) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)).sum 0 := by
+-- proof
+  simp
+  have h_X := EqStack_Get.ndarray X
+  rw [← h_X]
+  have h_s : (s.insertIdx 0 1).set 0 (n * (s.insertIdx 0 1)[0]) = n :: s := by
+    simp
+  have h_mul_stack := MulStack.eq.Stack_Mul.ndarray_fin (cast (congrArg (NDArray α) h_s) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)) (fun i => X[i])
+  simp [GetElem.getElem] at h_mul_stack
+  have h_all : ∀ i : Fin n, (cast (congrArg (NDArray α) h_s) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)).get i = A := by
+    intro i
+    have hcast := GetCast.eq.Cast_Get.of.Eq.GtLength_0.ndarray (h₀ := by simp) h_s ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n) (⟨i.val, by simp⟩)
+    simp only [GetElem.getElem] at hcast
+    erw [hcast]
+    simp
+    apply EqCast.of.SEq
+    have hrep := GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.ndarray
+      (s := s.insertIdx 0 1) (n := n) (i := i.val) (X := A.unsqueeze 0)
+      (by simp) (by simp)
+    simp only [GetElem.getElem] at hrep
+    erw [hrep]
+    simp [EqMod_1'0]
+    apply SEqCast.of.SEq.Eq (by simp)
+    exact Bool.SEq.of.Eq (EqGetUnsqueeze_0.ndarray A)
+  have h_all_id : ∀ i : Fin n, id (α := NDArray α s) ((cast (congrArg (NDArray α) h_s) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)).get i) = A := by
+    intro i
+    rw [h_all i]
+    rfl
+  have h_stack : [i : n] id (α := NDArray α s) X[i] * id (α := NDArray α s) ((cast (congrArg (NDArray α) h_s) ((A.unsqueeze 0).repeat ⟨0, by grind⟩ n)).get i) =
+      [i : n] id (α := NDArray α s) X[i] * A := by
+    apply Stack.of.All_Eq.ndarray_fin (s := s)
+    intro i
+    rw [h_all_id i]
+  erw [h_stack] at h_mul_stack
+  conv_rhs =>
+    arg 1
+    erw [h_mul_stack]
+  apply MulSumStack.eq.SumStack_Mul.ndarray
+
 
 -- created on 2026-07-22
+-- updated on 2026-12-25

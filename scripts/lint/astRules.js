@@ -806,7 +806,7 @@ function explicitFinMatrixType(type) {
 
 /**
  * `matrix-shape-notation`: the explicit Mathlib type `Matrix (Fin m) (Fin n) α` should be the
- * shape notation `α ^ [m, n]` from `Syntax/LinearAlgebra/Matrix/Pow.lean`, which expands to
+ * shape notation `α ^ [m, n]` from `Syntax/Term/Pow_List.lean`, which expands to
  * exactly that application. A `-- given` binder is reported on the binder; the same type in an
  * ascription or a proof term (`(𝟙[m, n] : Matrix (Fin m) (Fin n) α)`) is reported on the
  * application. Both indices must be `Fin` and the node must be the 4-argument `Matrix`
@@ -815,10 +815,10 @@ function explicitFinMatrixType(type) {
  * that import. Warn-only, no fix.
  */
 function matrixShapeNotation(ctx, sink, decl) {
-    const hasPowImport = !!ctx.scan?.imports?.some((i) => i.module === 'Syntax.LinearAlgebra.Matrix.Pow');
+    const hasPowImport = ctx.scan?.imports?.some(i => i.module === 'Syntax.Term.Pow_List');
     const importHint = hasPowImport
         ? ''
-        : '; add `import Syntax.LinearAlgebra.Matrix.Pow` to use the `α ^ [m, n]` shape notation';
+        : '; add `import Syntax.Term.Pow_List` to use the `α ^ [m, n]` shape notation';
     const covered = new Set();
     const bs = givenBinders(decl);
     if (bs) {
@@ -1865,6 +1865,8 @@ function typedBinders(node) {
 
 /** identifier head of a type node: `Fin d` → `Fin`, `EuclideanSpace ℝ (Fin n)` → `EuclideanSpace` */
 function typeHeadName(type) {
+    const shape = unwrapParens(type);
+    if (shape instanceof Lean.classes.LeanPow && finMatrixIndexType(shape)) return 'Matrix';
     const { LeanParenthesis, LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
     let n = type;
     for (;;) {
@@ -2102,9 +2104,19 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
 
         const bareToken = (a) => a instanceof LeanToken && a.text && a.text !== '_';
 
-        // 2-arg receiver: a bare identifier, or a GetElem `θ[j]` whose base is one.
+        // Matrix unfolds to a function. Dot lookup can select Function.softmax
+        // even when the matrix expression retains its type annotation.
+        if (ns === 'Matrix' && field === 'softmax') return;
+        const ascribedType = (arg) => {
+            if (!(arg instanceof Lean.classes.LeanParenthesis)) return null;
+            const term = unwrapParens(arg);
+            return term instanceof LeanColon ? term.rhs : null;
+        };
+        // Keep the entire ascription as the receiver, including its parentheses.
         // A slice `θ[:j]` is not the arrow codomain, so it is not a receiver.
         const receiver = (arg) => {
+            const type = ascribedType(arg);
+            if (type) return { type, spelling: String(arg) };
             if (bareToken(arg)) return { name: arg.text, indexed: false, spelling: arg.text };
             if (!(arg instanceof LeanGet)) return null;
             const base = arg.lhs ?? arg.args?.[0];
@@ -2113,6 +2125,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
             return { name: base.text, indexed: true, spelling: String(arg).replace(/\s+/g, ' ').trim() };
         };
         const receiverHead = (recv) => {
+            if (recv.type) return typeHeadName(recv.type);
             const type = scope.get(recv.name);
             if (type == null) return null;
             if (!recv.indexed) return typeHeadName(type) ?? functionTypeHead(type);
@@ -2152,7 +2165,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
 
         // For other calls, estimate the receiver from the visible arguments.
         // `Function.SEq a (b ++ c)` → `a.SEq (b ++ c)`; `Fin.castAdd d t` → `t.castAdd d`.
-        // Keep the ambiguity guard: exactly one `Ns`-typed bare argument may match (so `Fin.h t u`
+        // Keep the ambiguity guard: exactly one `Ns`-typed argument may match (so `Fin.h t u`
         // and `Function.comp f g` stay silent), and every earlier argument must be a bare, known
         // non-`Ns` argument. Later arguments pass through unchanged, so they may be non-bare (`b ++ c`).
         const rest = args.slice(1);
@@ -2160,19 +2173,21 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         // Nat receiver, and (n : Nat) (p : ℕ) is still ambiguous.
         let r = -1;
         for (let i = 0; i < rest.length; i++) {
-            const type = bareToken(rest[i]) ? scope.get(rest[i].text) : null;
+            const annotation = ascribedType(rest[i]);
+            const type = annotation ?? (bareToken(rest[i]) ? scope.get(rest[i].text) : null);
             if (type == null) {
                 if (r < 0) return;
                 continue;
             }
-            if (!dotTypeHeadMatches(typeHeadName(type) ?? functionTypeHead(type), ns, true)) continue;
+            const typeHead = typeHeadName(type) ?? (annotation ? null : functionTypeHead(type));
+            if (!dotTypeHeadMatches(typeHead, ns, true)) continue;
             if (r >= 0) return;
             r = i;
         }
         if (r < 0) return;
         const others = rest.filter((_, i) => i !== r).map((a) => String(a).replace(/\s+/g, ' ').trim());
         const shown = String(node).replace(/\s+/g, ' ').trim();
-        const rewritten = `${rest[r].text}.${field}${others.length ? ` ${others.join(' ')}` : ''}`;
+        const rewritten = `${rest[r]}.${field}${others.length ? ` ${others.join(' ')}` : ''}`;
         sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${rewritten}\``, 1, null, shown, null, true);
     };
 

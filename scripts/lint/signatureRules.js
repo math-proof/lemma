@@ -315,9 +315,17 @@ function countNameUsesRange(P, name, fromLine, fromCol, toLine, toCol) {
             const before = l[k - 1];
             const after = l[k + name.length];
             if ((before && /[\p{L}\p{N}_'.!?]/u.test(before)) || (after && /[\p{L}\p{N}_'!?₀-₉]/u.test(after))) continue;
-            // binding sites (`name :`, intro / fun / pattern binders), not uses
-            if (/^\s*:(?!=)/.test(l.slice(k + name.length))) continue;
             if (isBinderKeywordContext(l, k)) continue;
+            // A typed term (x : T) uses x. Exclude bare declarations and
+            // dependent function binders (x : T) → U. Reuse the scan's pairs
+            // so arrows inside T don't look like a binder's following arrow.
+            if (/^\s*:(?![:=])/.test(l.slice(k + name.length))) {
+                let open = k - 1;
+                while (open >= 0 && /\s/.test(l[open])) open--;
+                if (l[open] !== '(' || isBinderKeywordContext(l, open)) continue;
+                const close = P.pairs.get(`${i}:${open}`);
+                if (!close || /^\s*(?:→|->)/.test(P.code[close.line].slice(close.col + 1))) continue;
+            }
             n++;
         }
     }

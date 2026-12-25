@@ -6,7 +6,7 @@ import Lemma.Rat.LeCeil_Floor.is.Any_And_Dvd_AddSub
 import Mathlib.Algebra.Order.ZeroLEOne
 import Mathlib.Data.Matrix.Basic
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix Rat Set
 
 

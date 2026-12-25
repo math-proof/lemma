@@ -2,7 +2,7 @@ import Initialize.Tactic.Attr.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Data.Matrix.Mul
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 open scoped Matrix
 

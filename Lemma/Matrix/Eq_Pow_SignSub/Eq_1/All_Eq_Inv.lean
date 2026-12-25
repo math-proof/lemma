@@ -1,5 +1,5 @@
 import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 import Theorem.Matrix.EqGet.Type
 import Instance.LinearAlgebra.Matrix.SignPow
 open Matrix

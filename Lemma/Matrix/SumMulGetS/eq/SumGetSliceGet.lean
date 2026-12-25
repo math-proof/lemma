@@ -1,5 +1,5 @@
 import Lemma.Matrix.DotMulGetS.eq.DotGetSliceS
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 open Matrix
 
 

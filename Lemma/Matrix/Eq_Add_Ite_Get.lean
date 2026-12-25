@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 import Instance.SMul.Function.Matrix
-import Syntax.LinearAlgebra.Matrix.Pow
+import Syntax.Term.Pow_List
 
 
 @[path]

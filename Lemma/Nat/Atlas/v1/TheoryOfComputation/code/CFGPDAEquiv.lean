@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFLInterRegular
 public import Def.v1.Atlas.TheoryOfComputation.code.CFLInterRegular
 open CFGPDAEquiv

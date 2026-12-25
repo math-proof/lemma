@@ -351,6 +351,7 @@ export class Lean_section extends LeanScopedBlock {
 
     strFormat() {
         const acc = this.kwargs.accessibility == null ? '' : `${this.kwargs.accessibility} `;
+        if (this.arg instanceof L.LeanCaret) return `${acc}${this.operator}%s`;
         return `${acc}${this.operator} %s`;
     }
 
