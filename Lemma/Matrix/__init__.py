@@ -42,7 +42,6 @@ from . import XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append
 from . import XEqSoftmaxAddAddMul_T_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append
 from . import XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append
 from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
-from . import XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice
 from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceAdd_1
 from . import All_XEq_Stack_VecMulSoftmaxVecMul_T_Get
 from . import GetDotGetSoftmaxGetDotGet_Slice_AddTS
@@ -71,3 +70,4 @@ from . import XEqMulSoftmaxAdd_Mul_Infty_VstackDivSMul_Get_Slice
 from . import Stack_MulSigmoid_Sum_GetOdotSoftmax0
 from . import XEqGetSDotGetSoftmax_Slice_Add
 from . import DistributedFun_ToLp2AppendOfLpS_MultivariateGaussian0
+from . import XEq_Vstack_MulSoftmaxMul_T_VstackGetS
