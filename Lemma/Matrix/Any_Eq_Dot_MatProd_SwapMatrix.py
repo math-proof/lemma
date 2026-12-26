@@ -89,7 +89,7 @@ def prove(Eq):
 
     Eq.deduction = Eq[-1].this.expr.expr @ Eq[-1].expr.expr.rhs.args[1]
 
-    Eq << Finset.Any_Eq_Sub_1.of.EqImageRange.apply(n + 1)
+    Eq << Finset.Any_Eq_Sub_1.EqImageRange.apply(n + 1)
 
     Eq << Eq[-1].this.expr.limits_subs(Eq[-1].expr.variable, b[n])
 
