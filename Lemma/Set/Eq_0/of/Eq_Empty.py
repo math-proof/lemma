@@ -15,7 +15,7 @@ def prove(Eq):
 
     Eq << apply(Equal(A, A.etype.emptySet))
 
-    Eq << Finset.Card.of.Eq.apply(Eq[0])
+    Eq << Finset.Card.Eq.apply(Eq[0])
 
 
 if __name__ == '__main__':

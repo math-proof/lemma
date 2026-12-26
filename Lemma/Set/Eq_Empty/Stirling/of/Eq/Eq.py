@@ -22,7 +22,7 @@ def prove(Eq):
     i = Symbol(integer=True)
     Eq << apply(Equal(Sum[i:k](Card(x[i])), n), Equal(Cup[i:k](x[i]), Range(n)))
 
-    Eq << Finset.Card.of.Eq.apply(Eq[1])
+    Eq << Finset.Card.Eq.apply(Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[0])
 

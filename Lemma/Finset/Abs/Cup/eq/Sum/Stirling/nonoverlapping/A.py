@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq.x_quote_Union = Bool.All.All.All_Eq.apply(Eq.x_Union_s1, Eq[-1])
 
-    Eq << Eq[0].apply(Finset.Card.of.Eq)
+    Eq << Eq[0].apply(Finset.Card.Eq)
 
     x_quote_abs = Eq[-1]
     Eq << Eq[-1].apply(Vector.Sum.All_Eq, (i, 0, k + 1))
@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Bool.All.All.All_Eq.apply(Eq.x_abs_sum_s1, Eq[-1])
 
-    Eq << Eq.x_quote_Union.this.expr.apply(Finset.Card.of.Eq)
+    Eq << Eq.x_quote_Union.this.expr.apply(Finset.Card.Eq)
 
     u = Eq[-1].lhs.arg
     Eq.SqueezeTheorem = Finset.CardBiUnion.le.Sum_Card.apply(u.expr, *u.limits)

@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Bool.Cond.of.Ne.Cond.subst, ret=0)
 
-    Eq << Eq[0].apply(Finset.Card.of.Eq)
+    Eq << Eq[0].apply(Finset.Card.Eq)
 
     Eq << Set.All.Ne.SDiff.of.Eq.apply(Eq[-1])
 

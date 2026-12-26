@@ -25,13 +25,13 @@ def prove(Eq):
 
 
 
-    Eq << Eq[0].apply(Finset.Card.of.Eq)
+    Eq << Eq[0].apply(Finset.Card.Eq)
 
     Eq << Eq[-1].this.lhs.apply(Finset.Card.eq.Add_CardSDiff, x[j])
 
     Eq << Set.SDiff.of.Eq.apply(Eq[0], Eq.paradox.lhs)
 
-    Eq << Eq[-1].apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].apply(Finset.Card.Eq)
 
     Eq << Eq[-3].subs(Eq[-1])
 

@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=1)
 
-    Eq << Eq[-1].this.expr.apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].this.expr.apply(Finset.Card.Eq)
 
     Eq << Eq[-1].this.find(Card).apply(Finset.CardUnion.eq.Add_CardSDiff)
 

@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.EqUnion.of.In)
 
-    Eq << Eq[-1].this.expr.apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].this.expr.apply(Finset.Card.Eq)
 
     Eq << Eq[-1].this.find(Card).apply(Finset.CardUnion.eq.Add_CardSDiff)
 

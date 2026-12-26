@@ -59,7 +59,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Nat.LeAddS.Is.Le)
 
-    Eq << Eq.paradox.this.expr.apply(Finset.Card.of.Eq)
+    Eq << Eq.paradox.this.expr.apply(Finset.Card.Eq)
 
     Eq << Eq[-1].subs(Eq[1])
 

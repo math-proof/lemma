@@ -63,7 +63,7 @@ def prove(Eq):
 
     Eq.x_quote_union = Bool.All.All.All_Eq.apply(Eq.x_union_s1, Eq[-1])
 
-    Eq << Eq[1].apply(Finset.Card.of.Eq)
+    Eq << Eq[1].apply(Finset.Card.Eq)
 
     x_quote_abs = Eq[-1]
     Eq << Eq[-1].apply(Vector.Sum.All_Eq, (i, 0, k + 1))
@@ -74,7 +74,7 @@ def prove(Eq):
 
     Eq << Bool.All.All.All_Eq.apply(Eq.x_abs_sum_s1, Eq[-1])
 
-    Eq << Eq.x_quote_union.this.expr.apply(Finset.Card.of.Eq)
+    Eq << Eq.x_quote_union.this.expr.apply(Finset.Card.Eq)
 
     x_quote_union_abs = Eq[-1]
     u = Eq[-1].lhs.arg

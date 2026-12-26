@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Set.EqInter.of.Subset.apply(Eq[0])
 
-    Eq << Eq[-1].apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].apply(Finset.Card.Eq)
 
     Eq << Eq[-3].subs(Eq[-1])
 

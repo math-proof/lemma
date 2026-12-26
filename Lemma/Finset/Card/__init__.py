@@ -1,2 +1,2 @@
-from . import of
 from . import eq
+from . import Eq

@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Finset.CardBiUnion.le.Sum_Card.apply(*Eq[-1].rhs.args)
 
-    Eq << Finset.Card.of.Eq.apply(Eq[-2])
+    Eq << Finset.Card.Eq.apply(Eq[-2])
 
     Eq << Nat.Le.of.Eq.Le.subst.apply(Eq[-1], Eq[-2])
 

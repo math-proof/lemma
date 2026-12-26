@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << ~Eq[1]
 
-    Eq << Eq[-1].apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].apply(Finset.Card.Eq)
 
     Eq << Eq[0].subs(Eq[-1])
 

@@ -23,7 +23,7 @@ def prove(Eq):
     Eq << Finset.Cup.eq.SetOf.P2Q_union.apply(n)
 
     Q = Eq[-1].lhs.expr.base
-    Eq << Eq[-1].apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].apply(Finset.Card.Eq)
 
     Eq << Finset.Abs.Cup.eq.Sum.Abs.permutation.nonoverlapping.apply(n, Q=Q)
 

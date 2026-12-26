@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Set.EqUnion.of.Subset.apply(Eq[-1])
 
-    Eq << Finset.Card.of.Eq.apply(Eq[-1])
+    Eq << Finset.Card.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Finset.CardUnion.eq.Add_CardSDiff)
 

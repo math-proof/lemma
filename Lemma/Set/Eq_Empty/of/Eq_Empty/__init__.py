@@ -20,13 +20,13 @@ def prove(Eq):
 
     Eq.A_positive = Eq.A_nonempty.apply(Set.Gt_0.of.Ne_Empty)
 
-    Eq << Eq[0].apply(Finset.Card.of.Eq)
+    Eq << Eq[0].apply(Finset.Card.Eq)
 
     Eq << Eq[-1].this.lhs.apply(Finset.CardUnion.eq.Add_CardSDiff, slice(1, None))
 
     Eq << Set.SDiff.of.Eq.apply(Eq[0], A)
 
-    Eq << Eq[-1].apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].apply(Finset.Card.Eq)
 
     Eq << Eq[-3].subs(Eq[-1])
 

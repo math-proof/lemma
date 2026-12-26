@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Set.Union.of.Eq.Eq.apply(Eq.C_def, Eq.D_def)
 
-    Eq << Finset.Card.of.Eq.apply(Eq[-1])
+    Eq << Finset.Card.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Finset.CardUnion.eq.Add_CardSDiff)
 

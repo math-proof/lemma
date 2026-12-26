@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << a.cup_finset().this.expr.arg.base.definition
 
-    Eq << Eq[-1].apply(Finset.Card.of.Eq)
+    Eq << Eq[-1].apply(Finset.Card.Eq)
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-2])
 
