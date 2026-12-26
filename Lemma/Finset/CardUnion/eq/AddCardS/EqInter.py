@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     A, B = given.of(Equal[Intersection, EmptySet])
     return Equal(Card(Union(A, B)), Card(A) + Card(B))

@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(C.this.definition)
 
-    Eq << Finset.CardUnion.eq.AddCardS.of.Inter.eq.Empty.apply(Eq[-1])
+    Eq << Finset.CardUnion.eq.AddCardS.EqInter.apply(Eq[-1])
 
     Eq << Eq[-1].subs(C.this.definition)
 

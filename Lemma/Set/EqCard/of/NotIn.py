@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Set.Inter_Finset.eq.Empty.of.NotIn.apply(Eq[0])
 
-    Eq << Finset.CardUnion.eq.AddCardS.of.Inter.eq.Empty.apply(Eq[-1])
+    Eq << Finset.CardUnion.eq.AddCardS.EqInter.apply(Eq[-1])
 
 
 if __name__ == '__main__':
