@@ -1,15 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Matrix
 
-
-namespace LinearAlgebra
 
 /--
 [rank_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/LinearAlgebra.lean)
 -/
 @[path]
-lemma rank_transpose
+private lemma main
   [Field F]
   [Fintype m]
   [Fintype n]
@@ -19,9 +19,13 @@ lemma rank_transpose
 -- imply
   M.rank = Mᵀ.rank :=
 -- proof
-  (Matrix.rank_transpose M).symm
+  M.rank_transpose.symm
 
-end LinearAlgebra
+/--
+[rank_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/LinearAlgebra.lean)
+-/
+public abbrev LinearAlgebra.rank_transpose := @_root_.main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-25

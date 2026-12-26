@@ -898,49 +898,29 @@ async function processFile(file, options) {
 
 const USAGE = 'usage: prune_import.js [-h] [--dry-run] [--prune-mathlib] [--update MODULE] [--rebuild] [lean_file]';
 
-// Each copy that elaborates a file holds one slot until it exits. The slot
-// count is LEAN_NUM_THREADS (default 2; `max` means no cap). flock, not a
-// process count: copies that start together cannot all pass a check and then
-// all start Lean. A copy that finds every slot busy sleeps and tries again.
-// It does not start Lean until a slot is locked.
-export function leanThreadLimit() {
-  const raw = process.env.LEAN_NUM_THREADS;
-  if (raw == null || raw.trim() === '') return 2;
-  if (raw.trim() === 'max') return Infinity;
-  if (/^[1-9]\d*$/.test(raw.trim())) return Number(raw.trim());
-  console.error(`LEAN_NUM_THREADS='${raw}' not recognized; using 2`);
-  return 2;
-}
+const PRUNE_LOCK = '/tmp/lean-prune_import.lock';
 
-const PRUNE_SLOT_WAIT_MS = 3000;
-
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function acquirePruneSlot() {
-  const limit = leanThreadLimit();
-  if (!Number.isFinite(limit)) return null;
-  let announced = false;
-  for (;;) {
-    for (let i = 0; i < limit; i++) {
-      const file = path.join('/tmp', `lean-prune_import.lock.${i}`);
-      const fd = fs.openSync(file, 'a');
-      const result = spawnSync('flock', ['-n', '-E', '75', '3'], {
+// One copy elaborates at a time. flock, not a process count: copies that start
+// together cannot both pass a check and then both start Lean. A copy that finds
+// the lock busy waits. It does not start Lean until the lock is held.
+function acquirePruneLock() {
+  const fd = fs.openSync(PRUNE_LOCK, 'a');
+  try {
+    let result = spawnSync('flock', ['-n', '-E', '75', '3'], {
+      stdio: ['ignore', 'ignore', 'ignore', fd],
+    });
+    if (result.status === 75) {
+      console.error('prune_import.js: another copy is already running; waiting for the lock');
+      result = spawnSync('flock', ['-x', '3'], {
         stdio: ['ignore', 'ignore', 'ignore', fd],
       });
-      if (result.status === 0) return fd;
-      fs.closeSync(fd);
-      if (result.error) throw result.error;
-      if (result.status !== 75) throw new Error(`Cannot lock ${file}: flock exited ${result.status}`);
     }
-    if (!announced) {
-      console.error(
-        `prune_import.js: ${limit} copies are already running (LEAN_NUM_THREADS=${limit}); waiting for a slot`,
-      );
-      announced = true;
-    }
-    await sleep(PRUNE_SLOT_WAIT_MS);
+    if (result.error) throw result.error;
+    if (result.status !== 0) throw new Error(`Cannot lock ${PRUNE_LOCK}: flock exited ${result.status}`);
+    return fd;
+  } catch (error) {
+    fs.closeSync(fd);
+    throw error;
   }
 }
 const OPTIONS = new Map([
@@ -994,9 +974,8 @@ async function main() {
       '  --prune-mathlib narrow imports inside the mathlib package, stopping at\n' +
       '                  Mathlib.Data.Nat.Init. Without this flag a Mathlib.* import is kept as-is\n' +
       '  --update MODULE incrementally update meta.callee for a changed module and its callers\n' +
-      '  --rebuild       recompute meta.callee for every module from current direct imports\n' +
-      '  LEAN_NUM_THREADS  most copies that may elaborate at once (default 2; max disables the cap).\n' +
-      '                  A further copy waits until a slot is free and does not start Lean while over the cap.');
+      '  --rebuild       recompute meta.callee for every module from current direct imports\n\n' +
+      'One copy elaborates at a time. A further copy waits for /tmp/lean-prune_import.lock.');
     return;
   }
   let slot;
@@ -1023,7 +1002,7 @@ async function main() {
       if (!name) throw new UsageError('no lean file provided');
       const candidate = path.resolve(ROOT, name);
       if (!fs.existsSync(candidate)) throw new UsageError('file not found: ' + candidate);
-      slot = await acquirePruneSlot();
+      slot = acquirePruneLock();
       await processFile(fs.realpathSync(candidate), options);
     }
   } catch (err) {

@@ -93,10 +93,14 @@ theorem fkIsingSquareWired_double_visit_open_splice_support
     n hn omega e hwest
   have hNE := fkIsingSquareWired_closed_north_east_oriented_infix
     n hn omega e heast
-  have hS : S ∈ p.support := by simpa [S, p] using hSW.mem (by simp)
-  have hW : W ∈ p.support := by simpa [W, p] using hSW.mem (by simp)
-  have hN : N ∈ p.support := by simpa [N, p] using hNE.mem (by simp)
-  have hE : E ∈ p.support := by simpa [E, p] using hNE.mem (by simp)
+  have hS : S ∈ p.support := by
+    simpa [S, p, fkIsingSquareWiredExplorationOrder] using hSW.mem (by simp)
+  have hW : W ∈ p.support := by
+    simpa [W, p, fkIsingSquareWiredExplorationOrder] using hSW.mem (by simp)
+  have hN : N ∈ p.support := by
+    simpa [N, p, fkIsingSquareWiredExplorationOrder] using hNE.mem (by simp)
+  have hE : E ∈ p.support := by
+    simpa [E, p, fkIsingSquareWiredExplorationOrder] using hNE.mem (by simp)
   have hiSW := idxOf_succ_of_pair_infix_nodup
     (fkIsingSquareWiredExplorationOrder_nodup n hn
       (setClosed e.1 omega)) hSW
@@ -137,13 +141,14 @@ theorem fkIsingSquareWired_double_visit_open_splice_support
           (fkIsingSquareWiredExplorationPath n hn
             (setOpen e.1 omega)).isPath
     left
-    refine ⟨?_, by simpa only [p, W, N] using hWN⟩
+    refine ⟨?_, by
+      simpa only [p, W, N, fkIsingSquareWiredExplorationOrder] using hWN⟩
     change (fkIsingSquareWiredExplorationPath n hn (setOpen e.1 omega) :
       (fkIsingSquareWiredLoopGraph n hn
         (setOpen e.1 omega)).Walk .source .terminal).support = _
     rw [← hcanonical]
     simpa only [qOpen, fkIsingSquareWiredPathSpliceCast_support,
-      p, S, E] using hqSupport
+      p, S, E, fkIsingSquareWiredExplorationOrder] using hqSupport
   · have hswitch : medialTwoEdgeSwitch G N E S W =
         medialTwoEdgeSwitch G W S E N := by
       calc
@@ -172,13 +177,14 @@ theorem fkIsingSquareWired_double_visit_open_splice_support
           (fkIsingSquareWiredExplorationPath n hn
             (setOpen e.1 omega)).isPath
     right
-    refine ⟨?_, by simpa only [p, E, S] using hES⟩
+    refine ⟨?_, by
+      simpa only [p, E, S, fkIsingSquareWiredExplorationOrder] using hES⟩
     change (fkIsingSquareWiredExplorationPath n hn (setOpen e.1 omega) :
       (fkIsingSquareWiredLoopGraph n hn
         (setOpen e.1 omega)).Walk .source .terminal).support = _
     rw [← hcanonical]
     simpa only [qOpen, fkIsingSquareWiredPathSpliceCast_support,
-      p, N, W] using hqSupport
+      p, N, W, fkIsingSquareWiredExplorationOrder] using hqSupport
 
 
 theorem fkIsingSquareWiredLiftedWinding_eq_neg_suffix_sum
@@ -205,7 +211,8 @@ theorem fkIsingSquareWiredLiftedWinding_eq_neg_suffix_sum
       (.terminal : FKIsingSquareWiredCarrier n) := by
     have hwlast := w.getLast_support
     rw [List.getLast_eq_getElem w.support_ne_nil] at hwlast
-    simpa only [lastIndex, hp] using hwlast
+    convert hwlast
+    simp [lastIndex, hp]
   have hnodup : p.Nodup := by
     simpa only [p] using fkIsingSquareWiredExplorationOrder_nodup n hn omega
   have hterminalIdx : p.idxOf

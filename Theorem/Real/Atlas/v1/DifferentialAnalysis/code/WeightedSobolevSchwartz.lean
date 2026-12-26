@@ -6,17 +6,14 @@ public import Def.v1.Atlas.DifferentialAnalysis.code.WeightedSobolevSchwartz
 
 public section
 
-open SobolevEmbedding
+open MeasureTheory SobolevEmbedding
 open scoped ZeroAtInfty SchwartzMap
-
-
-namespace SobolevEmbedding
 
 /--
 [schwartz_iteratedFDeriv_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WeightedSobolevSchwartz.lean)
 -/
 @[path]
-lemma schwartz_iteratedFDeriv_memLp
+private lemma schwartz_iteratedFDeriv_memLp
   {n : ℕ}
   {g : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
   {j : ℕ} :
@@ -24,7 +21,7 @@ lemma schwartz_iteratedFDeriv_memLp
   MemLp (fun x => iteratedFDeriv ℝ j (⇑g) x) 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) := by
 -- proof
   set_option synthInstance.maxHeartbeats 80000 in
-  rw [memLp_two_iff_integrable_sq_norm
+  rw [MeasureTheory.memLp_two_iff_integrable_sq_norm
     ((g.smooth (j : ℕ∞)).continuous_iteratedFDeriv le_rfl).aestronglyMeasurable]
   obtain ⟨C, hCpos, hC⟩ := g.decay 0 j
   simp only [pow_zero, one_mul] at hC
@@ -39,7 +36,6 @@ lemma schwartz_iteratedFDeriv_memLp
     calc ‖iteratedFDeriv ℝ j (⇑g) x‖ ^ 2
       = ‖iteratedFDeriv ℝ j (⇑g) x‖ * ‖iteratedFDeriv ℝ j (⇑g) x‖ := sq _
       _ ≤ C * ‖iteratedFDeriv ℝ j (⇑g) x‖ := by gcongr; exact hC x
-end SobolevEmbedding
 
 
 /--

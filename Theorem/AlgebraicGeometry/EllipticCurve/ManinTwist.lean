@@ -1,24 +1,4 @@
 module
-public import Def.AlgebraicGeometry.EllipticCurve.ManinSequence
-public import Theorem.Int.EllipticCurve.ManinSequence
-public import Theorem.Polynomial.PrimitiveTripleManinProjectiveDegreeEllipticCurve.of.All_False.Ne_0
-public import Lemma.Scheme.EllipticCurve.VariableChangePoint
-public import Theorem.Nat.FrobeniusTrace.eq.SubAddCardF1CardPoint.of.AffineF
-public import Def.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
-public import Def.AlgebraicGeometry.EllipticCurve.VariableChangePoint.Part3
-public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-public import Def.AlgebraicGeometry.EllipticCurve.PointCount
-public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.FieldTheory.RatFunc.Degree
-public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.AddSubMap
-public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
-public import Mathlib.RingTheory.Polynomial.Resultant.Basic
-public import Mathlib.Tactic.ComputeDegree
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 public import Def.AlgebraicGeometry.EllipticCurve.ManinTwist
 open Polynomial
 open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
@@ -50,7 +30,11 @@ lemma cubic_ne_zero (W : WeierstrassCurve F) : cubic W ≠ 0 := by
   simp [cubic] at hcoeff
 
 lemma cubic_degree (W : WeierstrassCurve F) : (cubic W).degree = 3 := by
-  rw [degree_eq_natDegree (cubic_ne_zero W), cubic_natDegree]
+  rw [degree_eq_natDegree (cubic_ne_zero W)]
+  have hnat : (cubic W).natDegree = 3 := by
+    unfold cubic
+    compute_degree <;> norm_num
+  rw [hnat]
   norm_num
 
 lemma cubic_discr (W : WeierstrassCurve F) :

@@ -8,7 +8,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.VSeparates
 open Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/VSeparates.lean -/
 /-

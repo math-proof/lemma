@@ -4,7 +4,7 @@ public import Theorem.Combinatorics.Enumerative.QBinomialBasic.Part4
 public import Instance.Combinatorics.Enumerative.AlternatingSums
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

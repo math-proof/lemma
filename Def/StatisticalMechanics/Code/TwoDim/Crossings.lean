@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/TwoDim/Crossings.lean -/
 /-

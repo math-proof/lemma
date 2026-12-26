@@ -19,6 +19,9 @@ public import Mathlib.Algebra.Lie.UniversalEnveloping
 public section
 set_option maxHeartbeats 800000
 
+-- Mathlib keeps LieRing.ofAssociativeRing as a local instance only
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open Coalgebra HopfAlgebra
 open scoped TensorProduct
 

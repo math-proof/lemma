@@ -6,7 +6,7 @@ open scoped BigOperators
 open Finset SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/KramersWannierGeneral.lean -/
 /-
@@ -33,13 +33,17 @@ noncomputable def k4EdgeCrossing : EdgeCrossing (K4) (K4) where
     intro δ hδ
     rw [cutSpace_eq_cutSpaceB] at hδ
     have := k4Comp_cut_to_even δ hδ
-    simpa only [k4CompEquiv_apply] using this
+    convert this using 1
+    ext e
+    simp [k4CompEquiv_apply]
   even_to_cut := by
     intro F hF
     rw [show evenSubgraphs (K4) = evenSubgraphsB (K4) from rfl] at hF
     rw [cutSpace_eq_cutSpaceB]
     have := k4Comp_even_to_cut F hF
-    simpa only [k4CompEquiv_symm_apply] using this
+    convert this using 1
+    ext e
+    simp [k4CompEquiv_symm_apply]
 
 
 end K4Recovery

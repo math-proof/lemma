@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRationalPhaseRe
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRationalNormalization.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardRationalNormalization.lean -/
 /-

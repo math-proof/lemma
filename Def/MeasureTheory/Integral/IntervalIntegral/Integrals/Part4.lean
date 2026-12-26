@@ -9,7 +9,11 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Lemma.Vector.Zero.eq.Replicate
 public import Lemma.Tensor.Eq.is.EqDataS
 public import Instance.Data.Tensor.Tensor
-public import Instance.MeasureTheory.Integral.IntervalIntegral.Integrals.Part3
+public import Def.MeasureTheory.Integral.IntervalIntegral.Integrals.Part3
+public import Instance.NormedAddCommGroup.Tensor
+public import Instance.Module.Type.Tensor
+public import Instance.NormedSpace.Real.TensorReal
+public import Instance.CompleteSpace.Tensor
 
 @[expose] public section
 

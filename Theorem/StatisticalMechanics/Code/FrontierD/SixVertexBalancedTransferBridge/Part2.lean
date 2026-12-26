@@ -39,7 +39,11 @@ theorem svHorizontalIce_prefix {N : Nat} (hN : 0 < N)
   | zero =>
       rw [svRowPrefixCount_zero, svRowPrefixCount_zero]
       have hs := svHorizontalIce_step (Nat.succ_pos m) hice (0 : Fin (m + 1))
-      simpa [SixVertexArrows.cyclicPred] using hs
+      have hpred : SixVertexArrows.cyclicPred (Nat.succ_pos m) (0 : Fin (m + 1)) =
+          svFinLast (Nat.succ_pos m) := by
+        ext
+        simp [SixVertexArrows.cyclicPred, svFinLast]
+      rwa [hpred] at hs
   | succ i ih =>
       rw [svRowPrefixCount_succ, svRowPrefixCount_succ]
       have hs := svHorizontalIce_step (Nat.succ_pos m) hice i.succ

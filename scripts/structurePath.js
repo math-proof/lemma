@@ -33,6 +33,7 @@ import {
   classNameOfType,
   compileForDefPath,
   defSignature,
+  laurentNotationWarnings,
   namespaceName,
   unwrappedCommand,
 } from "./defPath.js";
@@ -517,7 +518,7 @@ export function structurePaths(filePath, options = {}) {
     if (!suggestion) return;
     structures.push({
       name,
-      ...declarationWarnings(node, name),
+      ...declarationWarnings(node, name, laurentNotationWarnings(node)),
       line: node.line,
       namespace: suggestion.namespace,
       typeName: signature.typeName,

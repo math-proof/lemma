@@ -1,6 +1,8 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.ProjectiveVariety
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.ProjectiveVariety
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open MvPolynomial Set
 
 
@@ -8,7 +10,7 @@ open MvPolynomial Set
 [mem_projectiveZeroLocus_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveVariety.lean)
 -/
 @[path]
-lemma mem_projectiveZeroLocus_iff
+private lemma main
   [Field k]
   [Field K]
   [Algebra k K]
@@ -19,5 +21,11 @@ lemma mem_projectiveZeroLocus_iff
 -- proof
   Iff.rfl
 
+/--
+[mem_projectiveZeroLocus_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveVariety.lean)
+-/
+public abbrev mem_projectiveZeroLocus_iff := @_root_.main
+
 
 -- created on 2026-10-23
+-- updated on 2026-12-26

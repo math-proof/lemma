@@ -41,6 +41,7 @@ public import Structure.v1.Atlas.FourierAnalysis.code.BrownianMotion.Part3
 
 open MeasureTheory ProbabilityTheory Complex Matrix
 open scoped ENNReal NNReal
+open Finset
 
 
 namespace GaussianLinearTransform

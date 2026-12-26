@@ -1,6 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec1ZariskiNullstellensatz.Part2
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.MvPolynomial.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Basic
+import Mathlib.Order.KrullDimension
+import Mathlib.RingTheory.Nullstellensatz
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.AlgebraicGeometry.AffineScheme
+import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+import Def.v1.Atlas.AlgebraicGeometryI.code.Lec1ZariskiNullstellensatz.Part4
+import Instance.IsAffine.Spec
 open MvPolynomial AlgebraicGeometry CategoryTheory Lec1ZariskiNullstellensatz
 
 

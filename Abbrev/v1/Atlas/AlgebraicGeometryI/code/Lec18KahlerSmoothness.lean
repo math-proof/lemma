@@ -19,7 +19,9 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Ideal.Maps
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec18KahlerSmoothness.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec18KahlerSmoothness.Part2
+public import Instance.IsMaximalMaxIdealOfPointInQuotientI
+public import Instance.IsPrimeMaxIdealOfPointInQuotientI
 set_option synthInstance.maxHeartbeats 80000
 set_option maxHeartbeats 400000
 

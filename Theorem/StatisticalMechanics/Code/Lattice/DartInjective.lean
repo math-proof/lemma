@@ -22,7 +22,7 @@ namespace StatMech
 namespace Lattice
 
 theorem rot90Fun_injective : Function.Injective (rot90Fun : Site 2 → Site 2) := by
-  have := rot90Equiv.injective; simpa using this
+  simpa [rot90Equiv] using rot90Equiv.injective
 
 
 theorem rot90Fun_rot90Fun' (a : Site 2) : rot90Fun (rot90Fun a) = -a :=
@@ -242,7 +242,7 @@ theorem dartNext_injOn (K : Set (Site 2)) :
 theorem unitVectors_finite : {z : Site 2 | unitWt z = 1}.Finite := by
   apply (box_finite 2 1).subset
   intro z hz
-  rw [Set.mem_setOf_eq, unitWt] at hz
+  rw [Set.mem_ofPred_eq, unitWt] at hz
   rw [mem_box]
   intro i
   by_contra h

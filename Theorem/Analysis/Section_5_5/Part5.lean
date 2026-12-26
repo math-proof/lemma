@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Theorem.Analysis.Section_5_4.Part4
-public import Instance.Analysis.Section_5_5.Part2
+public import Theorem.Analysis.Section_5_5.Part4
+public import Instance.SupSet.Real
+public import Instance.ConditionallyCompleteLattice.Real
 
 
 public section

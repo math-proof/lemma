@@ -30,6 +30,8 @@ namespace GroupCohomology
 
 variable {k : Type u} [CommRing k] {G : Type u} [Group G]
 
+variable {𝒜 ℬ : Type*} [Category 𝒜] [Category ℬ] [Abelian 𝒜] [Abelian ℬ]
+
 structure CohomologicalDeltaFunctor where
   F : ℕ → (𝒜 ⥤ ℬ)
   additive : ∀ n, (F n).Additive

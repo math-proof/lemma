@@ -27,7 +27,7 @@ namespace AlgebraicGeometry.Scheme
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The graph morphism is a split monomorphism, with `prod.fst` as retraction. -/
-noncomputable instance graphMor_splitMono :
+noncomputable def graphMor_splitMono :
     SplitMono (graphMor f) where
   retraction := prod.fst
   id := by simp [graphMor, prod.lift_fst]

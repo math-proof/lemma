@@ -1,5 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationTransitionWeights.Part2
+public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import Mathlib.RingTheory.PowerSeries.Substitution
@@ -35,8 +36,7 @@ theorem ons_decoratedSpinPolynomial_eval
 theorem ons_decoratedSpinPolynomial_coeff
     (L : ℕ) [Fact (2 < L)] (a b : Fin 2)
     (D : ons_DecoratedEvenSubgraph L) :
-    MvPolynomial.coeff (ons_finsetExponent D.1)
-        (ons_decoratedSpinPolynomial L a b) =
+    (ons_decoratedSpinPolynomial L a b).coeff (ons_finsetExponent D.1) =
       (ons_spinCharacter a b
         (ons_evenHomology L (ons_originalEdgesOfDecorated L D)) : ℂ) := by
   classical

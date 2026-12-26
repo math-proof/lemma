@@ -3,7 +3,8 @@ public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.KramersWannierEvenToCut.Part8
 public import Theorem.StatisticalMechanics.Code.Lattice.CrossingParity.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsContourFinal.Part4
-public import Instance.StatisticalMechanics.Code.Ising.KWClosedWalkParity.Part2
+public import Theorem.StatisticalMechanics.Code.Ising.KWClosedWalkParity.Part6
+public import Instance.DecidableRel.AdjCompF
 open scoped BigOperators
 open Finset SimpleGraph
 
@@ -49,7 +50,7 @@ theorem compF_degree_even (F : Finset (Sym2 V)) (hF : ∀ e ∈ F, ¬ e.IsDiag)
   · rw [← SimpleGraph.card_neighborSet_eq_degree]
     have hcard : Fintype.card ((compF F f).neighborSet a) = (subgraphF F).degree a := by
       rw [← SimpleGraph.card_neighborSet_eq_degree]
-      exact Fintype.card_congr (Equiv.setCongr (compF_neighborSet_eq F ha))
+      exact Fintype.card_congr (Set.equivOfEq (compF_neighborSet_eq F ha))
     rw [hcard]; exact subgraphF_even F hF hev a
   · rw [← SimpleGraph.card_neighborSet_eq_degree]
     have hempty : (compF F f).neighborSet a = ∅ := compF_neighborSet_empty F ha

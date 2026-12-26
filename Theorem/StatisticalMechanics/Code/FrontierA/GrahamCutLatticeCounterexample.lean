@@ -10,7 +10,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part3
+public import Def.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part3
+public import Instance.Decidable.GrahamC4RootCutSupported
 open Finset
 
 public section

@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.DecorationSpinGauge.Part
 public import Theorem.StatisticalMechanics.Code.Onsager.AugmentedTurnCancellation.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/AugmentedTurnCancellation.lean -/
 /-

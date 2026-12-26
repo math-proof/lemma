@@ -51,11 +51,8 @@ theorem norm_ons_loopWeight_le_pow (Lambda : Matrix E E ℂ) (q : ℝ)
   calc
     (∏ k : Fin n, ‖Lambda (v k) (v (k + 1))‖) ≤
         ∏ _k : Fin n, q := by
-      apply Finset.prod_le_prod
-      · intro k _
-        exact norm_nonneg _
-      · intro k _
-        exact hentry _ _
+      exact Finset.prod_le_prod₀ (fun k _ => norm_nonneg _)
+        (fun k _ => hentry _ _)
     _ = q ^ n := by simp
 
 theorem norm_filtered_loopSum_le (Lambda : Matrix E E ℂ) (q : ℝ)

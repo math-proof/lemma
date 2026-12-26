@@ -1,11 +1,11 @@
 module
 public import Mathlib
 public import Abbrev.Combinatorics.Enumerative.IntegerCompositions.Part2
+public import Instance.Inhabited.WeakComposition
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
-
-
 public section
+
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -67,8 +67,6 @@ See the source LaTeX file `AlgebraicCombinatorics/tex/FPS/IntegerCompositions.te
 namespace AlgebraicCombinatorics
 
 namespace WeakComposition
-
-instance : Inhabited WeakComposition := ⟨[]⟩
 
 end WeakComposition
 end AlgebraicCombinatorics

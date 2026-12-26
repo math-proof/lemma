@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Section_3_1.Part4
+public import Abbrev.Analysis.Section_3_1.Part3
+public import Instance.Inter.Set
+public import Instance.SDiff.Set
 @[expose] public section
 
 set_option doc.verso.suggestions false

@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Lemma.Matrix.Lt0SumExpGet
 import Def.Data.Tensor.Defs.Part4
 import Def.Tensor.Tensor
@@ -22,7 +23,7 @@ private lemma band_keep
 -- imply
   (A.band_part (l - 1) (u - 1)) i j = A i j := by
 -- proof
-  simp only [Matrix.band_part, Matrix.of_apply, Set.mem_Ioo, Nat.cast_one] at h ⊢
+  simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Set.mem_Ioo, Nat.cast_one] at h ⊢
   have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
   have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
   rw [(by omega : ((l - 1 : ℕ) : ℤ) = (l : ℤ) - 1),
@@ -313,4 +314,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-20
+-- updated on 2026-12-25

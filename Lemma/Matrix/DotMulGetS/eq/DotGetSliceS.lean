@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.BandPart
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Intervals
@@ -88,7 +88,7 @@ private lemma main
   let ζ : ℕ := ↑i + u
   let row : ℕ → α := fun j => if h : j < n then A i ⟨j, h⟩ * V ⟨j, h⟩ a else 0
   have hΞ (j : Fin n) : Ξ i j = if β ≤ (j : ℕ) ∧ (j : ℕ) < ζ then (1 : α) else 0 := by
-    simp only [Ξ, β, ζ, Matrix.band_part, Matrix.of_apply, Nat.cast_one, one_dvd, and_true]
+    simp only [Ξ, β, ζ, BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one, one_dvd, and_true]
     rw [if_congr (band_iff i j) rfl rfl]
   have hstep (j : Fin n) : A i j * Ξ i j * V j a = if β ≤ (j : ℕ) ∧ (j : ℕ) < ζ then row (j : ℕ) else 0 := by
     rw [hΞ j]
@@ -128,3 +128,4 @@ private lemma main
 
 
 -- created on 2026-11-29
+-- updated on 2026-12-25

@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Tactic.ComputeDegree
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum
-public import Instance.AlgebraicGeometry.EllipticCurve.PointCount.Part2
+public import Instance.Finite.Point
 
 @[expose] public section
 

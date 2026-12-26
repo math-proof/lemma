@@ -38,7 +38,7 @@ theorem fkIsingSquare_closed_west_south_phase
     (setClosed e.1 omega) (setClosed e.1 omega)
     (.dart (e, .west)) (.dart (e, .south)) (-(Real.pi / 2))]
   · rw [FKIsingDobrushinDomain.exp_isHalf_turn_neg_pi_div_two_eq_isingLambda_inv]
-  · simpa only [fkIsingSquareDobrushinDomain] using
+  · simpa only [fkIsingSquareDobrushinDomain, sub_eq_add_neg] using
       fkIsingSquare_closed_west_south_winding n hn omega e h
 
 theorem fkIsingSquare_closed_east_north_phase
@@ -57,7 +57,7 @@ theorem fkIsingSquare_closed_east_north_phase
     (setClosed e.1 omega) (setClosed e.1 omega)
     (.dart (e, .east)) (.dart (e, .north)) (-(Real.pi / 2))]
   · rw [FKIsingDobrushinDomain.exp_isHalf_turn_neg_pi_div_two_eq_isingLambda_inv]
-  · simpa only [fkIsingSquareDobrushinDomain] using
+  · simpa only [fkIsingSquareDobrushinDomain, sub_eq_add_neg] using
       fkIsingSquare_closed_east_north_winding n hn omega e h
 
 theorem fkIsingSquare_open_west_north_phase

@@ -305,9 +305,9 @@ theorem fkIsingSquareWired_one_visit_west_open_splice_support
   have hSW := fkIsingSquareWired_closed_south_west_oriented_infix
     n hn omega e hwest
   have hS : S ∈ p.support := by
-    simpa only [S, p] using hSW.mem (by simp)
+    simpa only [S, p, fkIsingSquareWiredExplorationOrder] using hSW.mem (by simp)
   have hW : W ∈ p.support := by
-    simpa only [W, p] using hSW.mem (by simp)
+    simpa only [W, p, fkIsingSquareWiredExplorationOrder] using hSW.mem (by simp)
   have hiSW := idxOf_succ_of_pair_infix_nodup
     (fkIsingSquareWiredExplorationOrder_nodup n hn
       (setClosed e.1 omega)) hSW
@@ -351,7 +351,8 @@ theorem fkIsingSquareWired_one_visit_west_open_splice_support
     (fkIsingSquareWiredLoopGraph n hn
       (setOpen e.1 omega)).Walk .source .terminal).support = _
   rw [← hcanonical]
-  simpa only [qOpen, oneVisitWalkCast_support, p, S, W] using hqSupport
+  simpa only [qOpen, oneVisitWalkCast_support, p, S, W,
+    fkIsingSquareWiredExplorationOrder] using hqSupport
 
 
 theorem fkIsingSquareWired_one_visit_west_winding
@@ -635,9 +636,9 @@ theorem fkIsingSquareWired_one_visit_east_open_splice_support
   have hNE := fkIsingSquareWired_closed_north_east_oriented_infix
     n hn omega e heast
   have hN : N ∈ p.support := by
-    simpa only [N, p] using hNE.mem (by simp)
+    simpa only [N, p, fkIsingSquareWiredExplorationOrder] using hNE.mem (by simp)
   have hE : E ∈ p.support := by
-    simpa only [E, p] using hNE.mem (by simp)
+    simpa only [E, p, fkIsingSquareWiredExplorationOrder] using hNE.mem (by simp)
   have hiNE := idxOf_succ_of_pair_infix_nodup
     (fkIsingSquareWiredExplorationOrder_nodup n hn
       (setClosed e.1 omega)) hNE
@@ -685,7 +686,8 @@ theorem fkIsingSquareWired_one_visit_east_open_splice_support
     (fkIsingSquareWiredLoopGraph n hn
       (setOpen e.1 omega)).Walk .source .terminal).support = _
   rw [← hcanonical]
-  simpa only [qOpen, oneVisitWalkCast_support, p, N, E] using hqSupport
+  simpa only [qOpen, oneVisitWalkCast_support, p, N, E,
+    fkIsingSquareWiredExplorationOrder] using hqSupport
 
 
 theorem fkIsingSquareWired_one_visit_east_winding

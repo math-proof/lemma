@@ -65,8 +65,9 @@ theorem ons_decTurnTransfer_invariant
       ons_openTurnSum ext + ons_turnPow ext.getLast! v.2 := by
   induction p generalizing d with
   | nil =>
-      simpa [ons_decExpandedDartList, ons_openTurnSum, List.getLast!] using
-        ons_internalWalk_refined_turn L d r hrint hrpath
+      convert ons_internalWalk_refined_turn L d r hrint hrpath
+      all_goals first | rfl | simp [ons_decExpandedDartList, ons_walkExpandedDirections,
+        ons_openTurnSum, List.getLast!]
   | @cons u w v huw p ih =>
       by_cases hrev : w = ons_dartRev L u
       · subst w
@@ -95,8 +96,9 @@ theorem ons_decTurnTransfer_invariant
             ons_turnPow rest.getLast! v.2 =
               ons_openTurnSum extRest +
                 ons_turnPow extRest.getLast! v.2 := by
-          simpa [rest, extRest, ons_walkExpandedDirections,
-            ons_walkExternalDirections] using htail
+          convert htail
+          all_goals first | rfl | simp [rest, extRest, ons_walkExpandedDirections,
+            ons_walkExternalDirections, ons_decExpandedDartList]
         have hsegne : seg ≠ [] := by simp [seg]
         have hrestne : rest ≠ [] := by simp [rest]
         have hextne : extRest ≠ [] := by simp [extRest]
@@ -284,9 +286,11 @@ theorem ons_decCycleDartLoop_liftDir_ofFn
       ((ons_decCycleDartList q).get (-k)).2) =
     ext.map (fun a ↦ a.2)
   rw [ons_decCycleDartList_eq, hext]
-  simpa [List.map_ofFn] using congrArg
+  have hmap := congrArg
     (List.map (fun a : ons_Dart L ↦ a.2))
     (ons_ofFn_neg_get_cons_reverse d ext.tail)
+  convert hmap
+  all_goals first | rfl | (simp [List.map_ofFn]; try funext i; rfl)
 
 theorem ons_decExpandedKWLoop_liftDir_ofFn
     (L : ℕ) [Fact (2 < L)] {d : ons_Dart L}
@@ -297,10 +301,14 @@ theorem ons_decExpandedKWLoop_liftDir_ofFn
       (ons_decExpandedDartList L q).map (fun a ↦ a.2) := by
   letI : NeZero (ons_decExpandedDartList L q).length :=
     ⟨Nat.ne_of_gt (ons_decExpandedDartList_length_pos L q hq)⟩
-  simpa [ons_liftDir, ons_decExpandedKWLoop,
-    ons_decExpandedGeometricLoop, List.map_ofFn] using congrArg
+  have hmap := congrArg
       (List.map (fun a : ons_Dart (8 * L) ↦ a.2))
       (List.ofFn_get (ons_decExpandedDartList L q))
+  convert hmap
+  all_goals first
+    | rfl
+    | (simp [ons_liftDir, ons_decExpandedKWLoop, ons_decExpandedGeometricLoop,
+        List.map_ofFn]; try funext i; rfl)
 
 theorem ons_nonUturn_of_valid_portEdge_injective
     {L n : ℕ} [NeZero n] (v : Fin n → ons_Dart L)

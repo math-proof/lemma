@@ -12,7 +12,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.CartierDivisorScheme.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CartierDivisorScheme.Part2
+public import Instance.Inhabited.CartierDivisorGroupScheme
 
 @[expose] public section
 

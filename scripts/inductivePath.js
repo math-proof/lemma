@@ -23,6 +23,7 @@ import { blankLeanComments } from "./lint/scan.js";
 import {
   classNameOfType,
   compileForDefPath,
+  laurentNotationWarnings,
   namespaceName,
   unwrappedCommand,
 } from "./defPath.js";
@@ -283,7 +284,7 @@ export function inductivePaths(filePath, options = {}) {
     if (!suggestion) return;
     inductives.push({
       name,
-      ...declarationWarnings(node, name),
+      ...declarationWarnings(node, name, laurentNotationWarnings(node)),
       line: node.line,
       namespace: suggestion.namespace,
       typeName: signature.typeName,

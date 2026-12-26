@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Enumerative.Partition.NPartition.Part7
+public import Theorem.Combinatorics.Enumerative.Partition.NPartition.Part7
+public import Instance.DecidablePred.In_YoungDiagram
 
 @[expose] public section
 

@@ -18,13 +18,6 @@ namespace StatMech.Onsager
 
 open BigOperators StatMech.Ising
 
-theorem sum_finset_eq_sum_subtype
-    {alpha R : Type*} [Fintype alpha] [DecidableEq alpha]
-    [AddCommMonoid R] (S : Finset alpha) (f : alpha → R) :
-    ∑ x ∈ S, f x = ∑ x : {x // x ∈ S}, f x.1 := by
-  exact Finset.sum_subtype S (fun _ => Iff.rfl) f
-
-
 theorem ons_weightedSpinCharacterSum_eq_decorated
     (L : ℕ) [Fact (2 < L)]
     (weight : Sym2 (ZMod L × ZMod L) → ℂ) (a b : Fin 2) :

@@ -112,7 +112,7 @@ theorem ons_xFlux_neg_one_eq_seamCard
       intro y _
       simp only [ons_horizontalZBit, ons_horizontalBit, ons_edgeBit,
         ons_xSeamPortEdge]
-      split <;> rfl
+      split <;> simp_all <;> rfl
     _ = (((Finset.univ : Finset (ZMod L)).filter
           (fun y => ons_xSeamPortEdge L y ∈ F)).card : ZMod 2) := by
       simpa using (Finset.sum_boole
@@ -137,7 +137,7 @@ theorem ons_yFlux_neg_one_eq_seamCard
       intro x _
       simp only [ons_verticalZBit, ons_verticalBit, ons_edgeBit,
         ons_ySeamPortEdge]
-      split <;> rfl
+      split <;> simp_all <;> rfl
     _ = (((Finset.univ : Finset (ZMod L)).filter
           (fun x => ons_ySeamPortEdge L x ∈ F)).card : ZMod 2) := by
       simpa using (Finset.sum_boole
@@ -186,14 +186,17 @@ theorem ons_sum_zmod_eq_sum_range
     ∑ z : ZMod L, f z =
       ∑ i ∈ Finset.range L, f (i : ZMod L) := by
   obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne L)
-  change (∑ z : Fin (q + 1), f z) = _
-  rw [Finset.sum_fin_eq_sum_range]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [dif_pos (Finset.mem_range.mp hi)]
-  apply congrArg f
-  apply Fin.ext
-  change i = i % (q + 1)
-  exact (Nat.mod_eq_of_lt (Finset.mem_range.mp hi)).symm
+  refine (Fintype.sum_equiv (ZMod.finEquiv (q + 1)).toEquiv
+    (fun i : Fin (q + 1) => f (ZMod.finEquiv (q + 1) i)) f ?_).symm.trans ?_
+  · intro i
+    rfl
+  · rw [Finset.sum_fin_eq_sum_range]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [dif_pos (Finset.mem_range.mp hi)]
+    apply congrArg f
+    apply Fin.ext
+    simp [ZMod.finEquiv]
+    exact (Nat.mod_eq_of_lt (Finset.mem_range.mp hi)).symm
 
 end StatMech.Onsager

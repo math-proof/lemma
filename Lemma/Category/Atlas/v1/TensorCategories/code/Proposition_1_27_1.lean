@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.Proposition_1_27_1.Part2
+public import Mathlib.RingTheory.Coalgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Def.v1.Atlas.TensorCategories.code.Proposition_1_27_1.Part4
+public import Instance.AddCommGroup.ComoduleExt1
+public import Instance.Module.Type.ComoduleExt1
 open EGNO.Prop1271 in EGNO
 public section
 

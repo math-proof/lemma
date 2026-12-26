@@ -18,7 +18,8 @@ public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Algebra.Category.Ring.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.ZariskiSheafCohomology.Part3
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ZariskiSheafCohomology.Part2
+public import Instance.AddCommGroup.SpecCohomology
 
 @[expose] public section
 

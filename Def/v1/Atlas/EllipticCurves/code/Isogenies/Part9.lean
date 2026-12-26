@@ -22,7 +22,8 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.Algebra.Squarefree.Basic
-public import Instance.v1.Atlas.EllipticCurves.code.Isogenies.Part3
+public import Structure.v1.Atlas.EllipticCurves.code.Isogenies.Part6
+public import Instance.CoeFun.Isogeny.Fun_FunctionPointS
 
 @[expose] public section
 

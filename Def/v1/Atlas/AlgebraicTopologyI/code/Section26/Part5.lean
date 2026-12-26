@@ -44,18 +44,18 @@ noncomputable def sing0EquivX (X : TopCat.{0}) : Sing 0 X ≃ X :=
   TopCat.toSSetObj₀Equiv
 
 /-- The `0`-th face of a singular `1`-simplex (its endpoint). -/
-def face₀ (X : TopCat.{0}) (σ : Sing 1 X) : Sing 0 X :=
+noncomputable def face₀ (X : TopCat.{0}) (σ : Sing 1 X) : Sing 0 X :=
   (TopCat.toSSet.obj X).map (SimplexCategory.δ 0).op σ
 
 /-- The `1`-st face of a singular `1`-simplex (its starting point). -/
-def face₁ (X : TopCat.{0}) (σ : Sing 1 X) : Sing 0 X :=
+noncomputable def face₁ (X : TopCat.{0}) (σ : Sing 1 X) : Sing 0 X :=
   (TopCat.toSSet.obj X).map (SimplexCategory.δ 1).op σ
 
 /-- The singular `1`-simplex obtained from a path `γ : Path x y` by composing
 with the canonical homeomorphism `Δ^1 ≃ [0,1]`. -/
 noncomputable def oneSimplexOfPath (X : TopCat.{0}) {x y : X} (γ : Path x y) : Sing 1 X :=
   (TopCat.toSSetObjEquiv X (op ⦋1⦌)).symm
-    (⟨γ ∘ stdSimplexHomeomorphUnitInterval, γ.continuous.comp
-      stdSimplexHomeomorphUnitInterval.continuous⟩)
+    (⟨γ ∘ Convexity.StdSimplex.homeomorphI, γ.continuous.comp
+      Convexity.StdSimplex.homeomorphI.continuous⟩)
 
 end SingularCohomology

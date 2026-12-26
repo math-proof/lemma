@@ -52,6 +52,7 @@ theorem segment_connectedWithin (S : Set (Site d)) (j : Fin d) (x : Site d) (n :
     have hrec := (ih hm).trans (SimpleGraph.Adj.reachable step)
     
     convert hrec using 4
+    norm_cast
 
 end Lattice
 end StatMech

@@ -1,6 +1,13 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.MacLaneStrictness.Part2
+public import Mathlib.CategoryTheory.Monoidal.End
+public import Mathlib.CategoryTheory.Monoidal.Skeleton
+public import Mathlib.CategoryTheory.Monoidal.Transport
+public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
+public import Mathlib.CategoryTheory.Monoidal.Free.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.MacLaneStrictness
+public import Instance.MonoidalTensoringRight
 open CategoryTheory MonoidalCategory Category EGNO EGNO.MacLaneStrictness FreeMonoidalCategory
 
 

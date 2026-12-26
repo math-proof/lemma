@@ -17,7 +17,8 @@ public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.Multiset.Count
 public import Mathlib.Data.Multiset.Filter
 public import Mathlib.Data.Fintype.Fin
-public import Instance.Combinatorics.Enumerative.WorpitzkyMultisetIdentity.Part2
+public import Theorem.Combinatorics.Enumerative.WorpitzkyMultisetIdentity.Part3
+public import Instance.DecidablePred.Monotone
 
 
 public section

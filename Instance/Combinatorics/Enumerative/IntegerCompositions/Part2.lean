@@ -10,6 +10,7 @@ module
 
 public import Mathlib
 public import Def.Combinatorics.Enumerative.IntegerCompositions
+public import Instance.Append.Composition
 @[expose] public section
 
 open Finset Nat BigOperators
@@ -65,8 +66,6 @@ See the source LaTeX file `AlgebraicCombinatorics/tex/FPS/IntegerCompositions.te
 namespace AlgebraicCombinatorics
 
 namespace Composition
-
-instance : Append Composition := ⟨append⟩
 
 end Composition
 end AlgebraicCombinatorics

@@ -32,7 +32,12 @@ theorem ons_isChain_closed_ofFn
         (List.getLast_mem_getLast? (by simp))
       (f 0) (by simp)
     rw [List.getLast_ofFn] at hrel
-    simpa using hrel
+    have hidx : (⟨m.succ - 1, by omega⟩ : Fin (m + 1)) = Fin.last m := by
+      apply Fin.ext
+      simp [Fin.last]
+    have hwrap : Fin.last m + 1 = 0 := by simp
+    rw [hidx] at hrel
+    simpa [hwrap] using hrel
   · have hklt : k < Fin.last m :=
       lt_of_le_of_ne (Fin.le_last k) hk
     have hi : k.val + 1 < m + 1 := by

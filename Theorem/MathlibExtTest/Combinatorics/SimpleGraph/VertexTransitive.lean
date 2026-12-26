@@ -2,7 +2,7 @@
 module
 
 public import Theorem.Combinatorics.SimpleGraph.VertexTransitive
-public import Theorem.SimpleGraph.VertexTransitive
+public import Lemma.SimpleGraph.VertexTransitive
 open SimpleGraph
 
 public section

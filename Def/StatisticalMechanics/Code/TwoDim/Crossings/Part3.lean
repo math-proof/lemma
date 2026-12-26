@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.TwoDim.Crossings.Part2
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/TwoDim/Crossings.lean -/
 /-

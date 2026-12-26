@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquar
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareSourcePhase
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareSourcePhase.lean -/
 /-

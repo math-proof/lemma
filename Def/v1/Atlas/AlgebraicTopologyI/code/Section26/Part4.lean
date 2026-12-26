@@ -37,7 +37,7 @@ namespace SingularCohomology
 
 /-- The Alexander–Whitney bilinear cup product on cochains:
 $(f \cup g)(\sigma) = f(\sigma \circ \alpha_p) \cdot g(\sigma \circ \omega_q)$. -/
-def cupBilinear (R : Type) [CommRing R] (Z : TopCat.{0}) (p q : ℕ) :
+noncomputable def cupBilinear (R : Type) [CommRing R] (Z : TopCat.{0}) (p q : ℕ) :
     (singularCochainComplex R Z (ModuleCat.of R R)).X p →ₗ[R]
     (singularCochainComplex R Z (ModuleCat.of R R)).X q →ₗ[R]
     (singularCochainComplex R Z (ModuleCat.of R R)).X (p + q) :=
@@ -56,6 +56,7 @@ def cupBilinear (R : Type) [CommRing R] (Z : TopCat.{0}) (p q : ℕ) :
       erw [Linear.comp_smul, Limits.Sigma.ι_desc, Limits.Sigma.ι_desc]
       apply ModuleCat.hom_ext; ext
       show ((evalAtSimplex R Z (awFront Z p q b) (c • f) * _) • (LinearMap.id : R →ₗ[R] R)) _ = _
+      rw [map_smul]
       change (c * evalAtSimplex R Z (awFront Z p q b) f *
         evalAtSimplex R Z (awBack Z p q b) g) * _ = _
       show _ = (c • ((evalAtSimplex R Z (awFront Z p q b) f *
@@ -72,6 +73,7 @@ def cupBilinear (R : Type) [CommRing R] (Z : TopCat.{0}) (p q : ℕ) :
       erw [Linear.comp_smul, Limits.Sigma.ι_desc, Limits.Sigma.ι_desc]
       apply ModuleCat.hom_ext; ext
       show ((_ * evalAtSimplex R Z (awBack Z p q b) (c • g)) • (LinearMap.id : R →ₗ[R] R)) _ = _
+      rw [map_smul]
       change (evalAtSimplex R Z (awFront Z p q b) f * (c *
         evalAtSimplex R Z (awBack Z p q b) g)) * _ = _
       show _ = (c • ((evalAtSimplex R Z (awFront Z p q b) f *
@@ -80,16 +82,13 @@ def cupBilinear (R : Type) [CommRing R] (Z : TopCat.{0}) (p q : ℕ) :
 
 /-- The Alexander–Whitney cup product on cochains, packaged as a morphism out of the tensor
 product $S^p(Z) \otimes S^q(Z) \to S^{p+q}(Z)$. -/
-def awCochainPairingHom
+noncomputable def awCochainPairingHom
     (R : Type) [CommRing R] (Z : TopCat.{0}) (p q : ℕ) :
     (singularCochainComplex R Z (ModuleCat.of R R)).X p ⊗
     (singularCochainComplex R Z (ModuleCat.of R R)).X q ⟶
     (singularCochainComplex R Z (ModuleCat.of R R)).X (p + q) :=
   ModuleCat.ofHom (TensorProduct.lift (cupBilinear R Z p q))
 
-
-/-- The Leibniz rule for the cup product on cochains:
-$d(f \cup g) = df \cup g + (-1)^p f \cup dg$. -/
 
 section
 

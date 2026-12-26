@@ -11,8 +11,7 @@ import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.SoftmaxAdd.eq.Softmax
 import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
-open Matrix Hyperreal Finset List
-open Vector (GetAppend.eq.Ite_Get.fun GetCast.eq.Get.of.Eq.fun GetGetSlice.eq.Get_Add.of.GtSubMin.fun SoftmaxAdd.eq.Softmax.fun Sum_IteIn_Ico.eq.SumGetSlice.fun)
+open Matrix Hyperreal Finset List Vector
 open scoped Matrix
 
 
@@ -94,7 +93,7 @@ private lemma main
     rw [hΞ, ite_eq_left hi]
     rw [hB] at hs
     simp only [S, E, Bool.toNat_true, Bool.toNat_false, Nat.cast_zero, Nat.cast_one, sub_self,
-      zero_mul, add_zero, mul_one] at hs ⊢
+      MulZeroClass.zero_mul, _root_.add_zero, _root_.mul_one] at hs ⊢
     change ((fun k => (A i k : ℝ*)) + (0 - 1 : ℝ*) * ∞).softmax j ≈ _
     rwa [SoftmaxAdd.eq.Softmax.fun (fun k => (A i k : ℝ*)) ((0 - 1) * ∞)]
   else
@@ -122,7 +121,7 @@ private lemma main
         simpa using card_le_card hc
     have he (a : Fin m) : E (Ξ i) a = if a.val < k[i] then A.exp i a else 0 := by
       simp only [E, Ξ, Matrix.of_apply, hp]
-      split <;> rename_i ha <;> simp only [ha, decide_true, decide_false, Bool.toNat_true, Bool.toNat_false, Nat.cast_one, Nat.cast_zero, mul_zero, mul_one]
+      split <;> rename_i ha <;> simp only [ha, decide_true, decide_false, Bool.toNat_true, Bool.toNat_false, Nat.cast_one, Nat.cast_zero, MulZeroClass.mul_zero, _root_.mul_one]
     have hsum : (E (Ξ i)).sum = (A.exp i)[:k[i]].sum := by
       rw [Function.sum, finsum_eq_sum_of_fintype]
       refine Eq.trans ?_ (Sum_IteIn_Ico.eq.SumGetSlice.fun (A.exp i) 0 k[i])

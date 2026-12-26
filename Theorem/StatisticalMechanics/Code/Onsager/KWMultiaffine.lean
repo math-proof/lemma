@@ -86,8 +86,9 @@ theorem ons_detWalkRoot_scaleEdge_affine
   have hsum :
       (∑' s, ons_firstReturnWeight Mt e (ons_dartRev L e) s) =
         t * ∑' s, ons_firstReturnWeight M e (ons_dartRev L e) s := by
-    simpa only [M, Mt] using ons_tsum_firstReturnWeight_scaleEdge
+    convert ons_tsum_firstReturnWeight_scaleEdge
       L weight omega (ons_spinPhase L a) (ons_spinPhase L b) t ∅ e
+    all_goals first | rfl | simp [M, Mt]
   change ons_detWalkRoot Mt = _ at hdel
   rw [hdel, hmask, hsum]
 

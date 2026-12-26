@@ -3,7 +3,7 @@ module
 
 public import Abbrev.RingTheory.FractionalIdeal.GroupAction
 public import Theorem.Int.FractionalIdeal.GroupAction
-public import Theorem.Int.Spectrum.Prime.GroupAction
+public import Lemma.Int.Spectrum.Prime.GroupAction
 open scoped nonZeroDivisors Pointwise
 
 /-!

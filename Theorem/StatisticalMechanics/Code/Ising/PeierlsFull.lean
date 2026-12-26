@@ -86,7 +86,9 @@ lemma peierlsBound_tendsto_atTop (d : ℕ) :
     rw [Real.norm_eq_abs, abs_of_nonneg (peierlsRatio_nonneg d β)]
     exact hβ
   rw [tendsto_congr' hev]
-  simpa using closedForm_tendsto_zero.comp (peierlsRatio_tendsto_atTop d)
+  refine (closedForm_tendsto_zero.comp (peierlsRatio_tendsto_atTop d)).congr ?_
+  intro β
+  simp [peierlsRatio, Function.comp]
 
 
 theorem exists_beta_peierlsBound_lt_half (d : ℕ) :

@@ -27,8 +27,7 @@ export class LeanColon extends LeanBinary {
 
     isSliceIndex() {
         const parent = this.parent;
-        const index = parent instanceof L.LeanArgsCommaSeparated ||
-            parent instanceof L.LeanArgsCommaNewLineSeparated ? parent : this;
+        const index = parent instanceof L.LeanArgsCommaSeparated ? parent : this;
         const access = index.parent;
         return (access instanceof L.LeanGet && access.rhs === index) ||
             (access instanceof L.LeanGetElemQuote && access.args[1] === index);

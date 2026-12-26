@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.InsideClimb.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosureDuality.Part4
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/JedBridge.lean -/
 /-

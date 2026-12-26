@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorTransfe
 open Finset Matrix
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/SixVertexSectorTransferBridge.lean -/
 /-

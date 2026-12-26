@@ -22,7 +22,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanSingleCycle.Part3
 open Finset Set SimpleGraph Function List
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanSingleCycle.lean -/
 /-

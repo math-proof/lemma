@@ -81,13 +81,26 @@ theorem ons_portPatternEdges_even (L : ℕ) [Fact (2 < L)]
     rw [← hFeq, ons_torus_neighbor_sum_eq_direction_sum] at hsum
     have hind : ∀ mu : Fin 4,
         (if s(v, ons_dirStep L mu v) ∈ ons_portPatternEdges L P
-          then (1 : ZMod 2) else 0) = P.bit (v, mu) := by
+          then (1 : ZMod 2) else 0) = (P.bit (v, mu) : ZMod 2) := by
       intro mu
-      change (if ons_portEdge L (v, mu) ∈ ons_portPatternEdges L P
-        then (1 : Fin 2) else 0) = P.bit (v, mu)
-      simp only [ons_portEdge_mem_portPatternEdges_iff]
-      exact ons_fin2_indicator_eq _
+      have hmem : s(v, ons_dirStep L mu v) ∈ ons_portPatternEdges L P ↔
+          ons_portEdge L (v, mu) ∈ ons_portPatternEdges L P := by
+        simp [ons_portEdge]
+      have hbit : P.bit (v, mu) =
+          if ons_portEdge L (v, mu) ∈ ons_portPatternEdges L P
+            then (1 : Fin 2) else 0 := by
+        simp only [ons_portEdge_mem_portPatternEdges_iff]
+        exact (ons_fin2_indicator_eq _).symm
+      by_cases h : s(v, ons_dirStep L mu v) ∈ ons_portPatternEdges L P
+      · simp [h, hbit, hmem.mp h]
+        rfl
+      · have h' : ons_portEdge L (v, mu) ∉ ons_portPatternEdges L P :=
+          fun hm => h (hmem.mpr hm)
+        simp [h, hbit, h']
+        rfl
     simp_rw [hind] at hsum
+    change (incCount (ons_portPatternEdges L P) v : ZMod 2) =
+      ∑ mu, (P.bit (v, mu) : ZMod 2) at hsum
     rw [Fin.sum_univ_four] at hsum
     have hp : (P.bit (v, 0) : ZMod 2) + P.bit (v, 1) +
         P.bit (v, 2) + P.bit (v, 3) = 0 := by
@@ -106,9 +119,9 @@ theorem ons_portPatternEdges_evenSubgraphPortPattern
     rcases hedge with ⟨d, hd, rfl⟩
     simp only [Finset.mem_filter, Finset.mem_univ, true_and,
       ons_evenSubgraphPortPattern, ons_portBit] at hd
-    split at hd
-    · assumption
-    · simp at hd
+    by_cases hmem : ons_portEdge L d ∈ F
+    · exact hmem
+    · simp [hmem] at hd
   · intro hedge
     have hdata := hF
     rw [evenSubgraphs, Finset.mem_filter, Finset.mem_powerset] at hdata

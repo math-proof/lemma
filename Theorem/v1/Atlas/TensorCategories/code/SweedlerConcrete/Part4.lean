@@ -7,6 +7,7 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Def.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part3
+public import Theorem.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part2
 
 
 public section

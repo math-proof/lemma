@@ -9,7 +9,7 @@ public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Instance.v1.Atlas.EllipticCurves.code.TorsionEndomorphism
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean -/
 /-

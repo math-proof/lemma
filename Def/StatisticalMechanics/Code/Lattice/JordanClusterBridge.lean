@@ -7,7 +7,7 @@ public import Abbrev.StatisticalMechanics.Code.Lattice.JordanClusterBridge
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanClusterBridge.lean -/
 /-

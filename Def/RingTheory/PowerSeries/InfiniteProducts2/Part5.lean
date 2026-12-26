@@ -10,7 +10,8 @@ Authors:
 module
 
 public import Mathlib
-public import Instance.RingTheory.PowerSeries.InfiniteProducts2.Part2
+public import Def.RingTheory.PowerSeries.InfiniteProducts2.Part4
+public import Instance.Zero.EssentiallyFiniteFamilyI
 
 @[expose] public section
 

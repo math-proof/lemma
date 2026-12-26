@@ -10,7 +10,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.TurningNumber
 open SimpleGraph Function
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/TurningNumber.lean -/
 /-

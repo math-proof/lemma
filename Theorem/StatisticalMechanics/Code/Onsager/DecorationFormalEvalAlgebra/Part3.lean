@@ -39,7 +39,7 @@ theorem ons_mvSeriesEvalNorm_mul_le
       F p.1 * G p.2 :=
     summable_mul_of_summable_norm hFnorm hGnorm
   have hmajor : Summable fun m : E →₀ ℕ ↦
-      ∑ p ∈ Finset.antidiagonal m, F p.1 * G p.2 :=
+      ∑ p ∈ Finset.HasAntidiagonal.antidiagonal m, F p.1 * G p.2 :=
     summable_sum_mul_antidiagonal_of_summable_mul hprod
   have hmul := hf.mul hg
   unfold ons_mvSeriesEvalNorm
@@ -48,22 +48,22 @@ theorem ons_mvSeriesEvalNorm_mul_le
         ‖MvPowerSeries.coeff m (f * g) *
           ons_mvMonomialValue weight m‖) ≤
         ∑' m : E →₀ ℕ,
-          ∑ p ∈ Finset.antidiagonal m, F p.1 * G p.2 := by
+          ∑ p ∈ Finset.HasAntidiagonal.antidiagonal m, F p.1 * G p.2 := by
       apply Summable.tsum_le_tsum _ hmul hmajor
       intro m
       rw [MvPowerSeries.coeff_mul, Finset.sum_mul]
       calc
-        ‖∑ p ∈ Finset.antidiagonal m,
+        ‖∑ p ∈ Finset.HasAntidiagonal.antidiagonal m,
             (MvPowerSeries.coeff p.1 f * MvPowerSeries.coeff p.2 g) *
               ons_mvMonomialValue weight m‖ ≤
-            ∑ p ∈ Finset.antidiagonal m,
+            ∑ p ∈ Finset.HasAntidiagonal.antidiagonal m,
               ‖(MvPowerSeries.coeff p.1 f * MvPowerSeries.coeff p.2 g) *
                 ons_mvMonomialValue weight m‖ :=
           norm_sum_le _ _
-        _ = ∑ p ∈ Finset.antidiagonal m, F p.1 * G p.2 := by
+        _ = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal m, F p.1 * G p.2 := by
           apply Finset.sum_congr rfl
           intro p hp
-          have hadd : p.1 + p.2 = m := Finset.mem_antidiagonal.mp hp
+          have hadd : p.1 + p.2 = m := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
           rw [← hadd, ons_mvMonomialValue_add]
           simp only [F, G, norm_mul]
           ring

@@ -2,7 +2,8 @@ module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
-public import Instance.StatisticalMechanics.Code.Lattice.PlanarTopology.Part2
+public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology
+public import Instance.LocallyFinite.HypercubicLattice
 open Finset Set SimpleGraph
 
 
@@ -70,10 +71,10 @@ theorem card_finsetWalkLength_le {D : ℕ} (hD : ∀ v, G.degree v ≤ D) (n : �
     rw [SimpleGraph.finsetWalkLength]
     calc (Finset.univ.biUnion (fun (w : G.neighborSet u) =>
             (G.finsetWalkLength n w v).map
-              ⟨fun p => Walk.cons w.property p, fun _ _ h => by injection h with _ hp; exact hp⟩)).card
+              ⟨fun p => Walk.cons w.property p, fun _ _ h => by injection h⟩)).card
         ≤ ∑ w : G.neighborSet u,
             ((G.finsetWalkLength n (w : V) v).map
-              ⟨fun p => Walk.cons w.property p, fun _ _ h => by injection h with _ hp; exact hp⟩).card :=
+              ⟨fun p => Walk.cons w.property p, fun _ _ h => by injection h⟩).card :=
           Finset.card_biUnion_le
       _ = ∑ w : G.neighborSet u, (G.finsetWalkLength n (w : V) v).card := by
           apply Finset.sum_congr rfl

@@ -42,7 +42,7 @@ theorem jfc_whb_exterior_in_outerRegion (P : PlanarZ2Subgraph) {x : Site 2}
   have hconn := box_exterior_connected (R + 1) (by omega) x (beacon 2 (R + 1)) hx hb_ext
   have hmap := hconn.map
     (⟨Subtype.val, ?_⟩ : ((hypercubicLattice 2).induce (exterior 2 (R + 1))) →g RG)
-  · simpa using hmap
+  · convert hmap
   · intro a b hab
     exact jfc_whb_adj_of_exterior (imageGraph P) R (jfc_imageGraph_support_box P) a.2 hab
 

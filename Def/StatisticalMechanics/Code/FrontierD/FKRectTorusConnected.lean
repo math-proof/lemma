@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusConnected
 open SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKRectTorusConnected.lean -/
 /-

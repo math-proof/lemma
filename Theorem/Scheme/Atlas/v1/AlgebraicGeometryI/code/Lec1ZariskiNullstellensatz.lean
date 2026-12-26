@@ -1,7 +1,17 @@
 module
 
 public import Mathlib
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec1ZariskiNullstellensatz.Part2
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.Order.KrullDimension
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec1ZariskiNullstellensatz.Part4
+public import Instance.IsAffine.Spec
 
 public section
 

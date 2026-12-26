@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.KWMultiaffineBounded
 public import Theorem.StatisticalMechanics.Code.Onsager.SpinCoefficientTarget.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/SpinWeightedTarget.lean -/
 /-

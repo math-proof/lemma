@@ -8,7 +8,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.TreeNoSepEuler.Part6
 open Finset Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/PeierlsHoleFreeBoundary.lean -/
 /-

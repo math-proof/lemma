@@ -197,7 +197,9 @@ theorem ons_det_blockCirculant2D (L d : ℕ) [NeZero L] (ω : ℂ) (hω : IsPrim
       (Equiv.prodComm (Fin d) (ZMod L × ZMod L)) (Matrix.blockDiagonal S) := by
     ext p q
     rw [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.blockDiagonal_apply, hDapply]
-    simp [Equiv.prodComm]
+    simp only [Equiv.prodComm_symm, Equiv.prodComm_apply]
+    dsimp only [Prod.swap]
+    split_ifs with h <;> simp [h]
   have hdetD : D.det = ∏ j : ZMod L × ZMod L, (S j).det := by
     rw [hDreindex, Matrix.det_reindex_self, Matrix.det_blockDiagonal]
   rw [hcirc, hdetD]

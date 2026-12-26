@@ -8,7 +8,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyBridge.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part8
 public import Theorem.StatisticalMechanics.Code.Lattice.WindingColoring.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEvenClose.Part5
-public import Instance.StatisticalMechanics.Code.Lattice.JordanEvenBiconditional.Part2
+public import Theorem.StatisticalMechanics.Code.Lattice.JordanEvenBiconditional.Part2
+public import Instance.Fintype.EdgeSetImageGraph
 open SimpleGraph Set
 
 

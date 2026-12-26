@@ -1,17 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraNotes.code.Rings
-open Rings
+module
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Rings
 
 /--
 [zero_eq_one_of_zero_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Rings.lean)
 -/
 @[path]
-private lemma zero_eq_one_of_zero_isUnit
-  {R : Type*}
+private lemma main
   [Ring R]
 -- given
   (h : IsUnit (0 : R)) :
@@ -22,8 +19,11 @@ private lemma zero_eq_one_of_zero_isUnit
   have h1 := u.mul_inv
   rwa [hu, zero_mul] at h1
 
-end Rings
+/--
+[zero_eq_one_of_zero_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Rings.lean)
+-/
+public abbrev Rings.zero_eq_one_of_zero_isUnit := @_root_.main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-26

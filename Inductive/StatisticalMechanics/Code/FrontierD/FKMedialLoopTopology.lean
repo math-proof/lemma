@@ -17,6 +17,7 @@ open SimpleGraph
 
 namespace StatMech.FrontierD
 
+set_option backward.isDefEq.respectTransparency false in
 public inductive FKMedialSide
   | west | east | south | north
 deriving DecidableEq, Fintype

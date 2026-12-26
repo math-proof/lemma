@@ -10,7 +10,8 @@ public import Mathlib.Combinatorics.Colex
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Tactic.Abel
-public import Instance.Combinatorics.Enumerative.BinaryMatrixRotationOrbitCount.Part2
+public import Def.Combinatorics.Enumerative.BinaryMatrixRotationOrbitCount.Part2
+public import Instance.IsAddCyclic.Fin
 
 @[expose] public section
 

@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.KWDetLimit.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPolygonBridge
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardRectilinearPolygonBridge.lean -/
 /-

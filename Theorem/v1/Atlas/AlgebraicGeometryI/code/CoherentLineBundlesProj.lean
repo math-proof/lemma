@@ -17,7 +17,7 @@ public section
 
 universe u
 
-/-- Predicate asserting that a sheaf of modules `ℱ` on a scheme `Y` is coherent. -/
+/- Predicate asserting that a sheaf of modules `ℱ` on a scheme `Y` is coherent. -/
 
 
 namespace CoherentLineBundlesProj

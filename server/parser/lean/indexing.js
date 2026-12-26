@@ -27,8 +27,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
     static isSliceIndex(index) {
         if (index instanceof L.LeanColon) return true;
         if (index instanceof L.LeanParenthesis) return LeanGet.isSliceIndex(index.arg);
-        if (index instanceof L.LeanArgsCommaSeparated ||
-            index instanceof L.LeanArgsCommaNewLineSeparated) {
+        if (index instanceof L.LeanArgsCommaSeparated) {
             return index.args.some((arg) => LeanGet.isSliceIndex(arg));
         }
         return false;
@@ -205,6 +204,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
             const fmt = base.latexFormat();
             if (fmt.includes('%s')) {
                 const indexFmt = indices.map(() => '%s').join(', ');
+                if (base.isElementwiseExp) return `${fmt}_{${indexFmt}}`;
                 return `{\\left(${fmt}\\right)}_{${indexFmt}}`;
             }
         }
@@ -242,8 +242,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
     static getElemJSON(root, ctx = { leaves: new Map() }) {
         const {base, indices} = LeanGet.collectGetElemChain(root, {sliceBoundary: true});
         const expanded = indices.flatMap((index) =>
-            index instanceof L.LeanArgsCommaSeparated ||
-            index instanceof L.LeanArgsCommaNewLineSeparated
+            index instanceof L.LeanArgsCommaSeparated
                 ? index.args
                 : [index]);
         return {

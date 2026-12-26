@@ -1,7 +1,24 @@
 module
 
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
-public import Instance.Probability.Process.MarkovChain.Part3
+public import Mathlib.Probability.Kernel.Composition.Comp
+public import Mathlib.Probability.Kernel.Composition.MapComap
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Analysis.Normed.Lp.WithLp
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Data.Matrix.Basic
+public import Class.Data.Set.Add
+public import Class.Data.Nat.GCD.Intfunc
+public import Theorem.Probability.Process.StochasticProcessTypes
+public import Def.Probability.Process.StochasticProcessTypes
+public import Instance.ClosedUnderAdd.Return_times
+public import Instance.StochasticVec.VecMul
+public import Instance.StochasticVec.Type.uniform_distribution
+public import Lemma.Random.Sum_ToReal.eq.One
+public import Def.Probability.Process.MarkovChain.Part2
+public import Instance.StochasticVec.InitVec
+public import Instance.RowStochastic.KernelMat
 public import Instance.Probability.Process.MarkovChainTrajectory
 
 @[expose] public section

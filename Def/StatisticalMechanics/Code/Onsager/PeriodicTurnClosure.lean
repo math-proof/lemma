@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.GeneralUmlaufsatz
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusPeriodicLift
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/PeriodicTurnClosure.lean -/
 /-

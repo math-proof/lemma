@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPoly
 public import Abbrev.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredPortGeometry.lean -/
 /-

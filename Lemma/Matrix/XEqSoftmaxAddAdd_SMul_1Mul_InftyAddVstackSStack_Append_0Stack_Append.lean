@@ -378,6 +378,7 @@ private lemma main
     simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
   have hBias : (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) = ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) := by
     ext i j
+    dsimp only at hcast
     rw [hcast (p := l ⊓ n - 1 + 1 + (u ⊓ n - 1)) (q := l ⊓ n + u ⊓ n - 1)]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.of_apply,
       finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
@@ -711,4 +712,4 @@ private lemma tf
 
 
 -- created on 2022-03-14
--- updated on 2026-12-23
+-- updated on 2026-12-25

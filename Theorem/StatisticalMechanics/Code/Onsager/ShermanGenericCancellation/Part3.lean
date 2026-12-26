@@ -56,7 +56,8 @@ theorem ons_summable_rootedListTerm (Lambda : Matrix E E ℂ) (e r : E)
   have hfactor := hall.subtype (ons_validFactorList e r)
   have heqv : Summable fun w : {w : List E // ons_validRootedList e r w} =>
       ons_listSeriesTerm (ons_firstReturnWeight Lambda e r) (eqv w).1 := by
-    simpa only [Function.comp_apply] using (eqv.summable_iff.mpr hfactor)
+    convert (eqv.summable_iff.mpr hfactor)
+    all_goals first | rfl | (funext w; simp [Function.comp_apply])
   apply heqv.congr
   intro w
   have hinv := congrArg Subtype.val (eqv.left_inv w)

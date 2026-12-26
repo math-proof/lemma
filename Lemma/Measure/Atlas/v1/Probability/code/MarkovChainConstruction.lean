@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.Probability.code.MarkovChainConstruction.Part2
+public import Structure.v1.Atlas.Probability.code.MarkovChain
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Def.Probability.MarkovChainConstruction.Part2
+public import Instance.IsProbabilityMeasure.MarkovChainMeasure
 open MeasureTheory ProbabilityTheory Kernel Set
 
 

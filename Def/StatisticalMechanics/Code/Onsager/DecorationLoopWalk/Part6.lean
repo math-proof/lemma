@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.DecorationCycleWeight
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationLoopWalk.Part6
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationLoopWalk.lean -/
 /-

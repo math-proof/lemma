@@ -39,9 +39,9 @@ theorem localMate_edgeFlip (omega : ConfigSpace (Sym2 P.V))
       | true, .south => (e, .west)
       | true, .east => (e, .north)
       | true, .north => (e, .east) := by
+  change localMate (FKIsingDobrushinDomain.localEdgeFlip e.1 omega) (e, side) = _
   cases h : omega e.1 <;> cases side <;>
-    simp [localMate, FKIsingDobrushinDomain.localEdgeFlipEquiv,
-      FKIsingDobrushinDomain.localEdgeFlip, h]
+    simp [localMate, FKIsingDobrushinDomain.localEdgeFlip, h]
 
 
 theorem localMate_edgeFlip_of_ne (omega : ConfigSpace (Sym2 P.V))
@@ -49,12 +49,13 @@ theorem localMate_edgeFlip_of_ne (omega : ConfigSpace (Sym2 P.V))
     (side : FKIsingMedialSide) :
     localMate (FKIsingDobrushinDomain.localEdgeFlipEquiv e.1 omega) (f, side) =
       localMate omega (f, side) := by
+  change localMate (FKIsingDobrushinDomain.localEdgeFlip e.1 omega) (f, side) =
+    localMate omega (f, side)
   have hne : f.1 ≠ e.1 := by
     intro h
     exact hef (Subtype.ext h)
   cases h : omega f.1 <;> cases side <;>
-    simp [localMate, FKIsingDobrushinDomain.localEdgeFlipEquiv,
-      FKIsingDobrushinDomain.localEdgeFlip, Function.update_of_ne hne, h]
+    simp [localMate, FKIsingDobrushinDomain.localEdgeFlip, Function.update_of_ne hne, h]
 
 end FKIsingMedialDart
 end

@@ -230,7 +230,8 @@ theorem fkIsingSquare_double_visit_open_splice_support
         (fkIsingSquareLoopGraph n hn (setOpen e.1 omega)).Walk
           .source .terminal).support = _
       rw [← hcanonical]
-      simpa only [qOpen, squareWalkCast_support, p, W, N] using hqSupport
+      simpa only [qOpen, squareWalkCast_support, p, W, N,
+        fkIsingSquareExplorationOrder] using hqSupport
     · simpa only [p, S, E, fkIsingSquareExplorationOrder] using hSE
   · have hpair : medialTwoEdgeSwitch G E N W S =
         medialTwoEdgeSwitch G W S E N :=
@@ -258,7 +259,8 @@ theorem fkIsingSquare_double_visit_open_splice_support
         (fkIsingSquareLoopGraph n hn (setOpen e.1 omega)).Walk
           .source .terminal).support = _
       rw [← hcanonical]
-      simpa only [qOpen, squareWalkCast_support, p, E, S] using hqSupport
+      simpa only [qOpen, squareWalkCast_support, p, E, S,
+        fkIsingSquareExplorationOrder] using hqSupport
     · simpa only [p, N, W, fkIsingSquareExplorationOrder] using hNW
 
 
@@ -286,7 +288,8 @@ theorem fkIsingSquareLiftedWinding_eq_neg_suffix_sum
       (.terminal : FKIsingSquareMedialCarrier n) := by
     have hwlast := w.getLast_support
     rw [List.getLast_eq_getElem w.support_ne_nil] at hwlast
-    simpa only [lastIndex, hp] using hwlast
+    convert hwlast
+    simp [lastIndex, hp]
   have hnodup : p.Nodup := by
     simpa only [p] using fkIsingSquareExplorationOrder_nodup n hn omega
   have hterminalIdx : p.idxOf

@@ -35,7 +35,7 @@ theorem ons_decWalkOfKWChain_edgeCount
         hchain.tail
       simp only [ons_decWalkOfKWChain]
       unfold ons_decWalkEdgeCount
-      rw [SimpleGraph.Walk.edges_append]
+      erw [SimpleGraph.Walk.edges_append]
       change Multiset.toFinsupp
           ((ons_decTransitionWalk L target start hstep).edges +
             (ons_decWalkOfKWChain L target rest htail).edges :
@@ -67,8 +67,8 @@ theorem ons_decWalkOfKWChain_externalDarts
       change ons_decWalkExternalDarts
           ((ons_decTransitionWalk L target start hstep).append
             (ons_decWalkOfKWChain L target rest htail)) = _
-      rw [ons_decWalkExternalDarts_append,
-        ons_decTransitionWalk_externalDarts L target start hstep]
+      erw [ons_decWalkExternalDarts_append]
+      rw [ons_decTransitionWalk_externalDarts L target start hstep]
       rw [ih target htail]
       simp
 
@@ -88,7 +88,44 @@ theorem ons_decWalkOfKWChain_snd
     · simp [ons_dartRev]
   change ((ons_decTransitionWalk L target start hstep).append
     (ons_decWalkOfKWChain L target rest htail)).snd = _
-  simp [ons_decTransitionWalk, hstart]
+  unfold ons_decTransitionWalk
+  dsimp
+  simp [SimpleGraph.Walk.snd, SimpleGraph.Walk.getVert,
+    SimpleGraph.Walk.getVert_append, SimpleGraph.Walk.length_append,
+    SimpleGraph.Walk.length_cons, SimpleGraph.Walk.length_nil,
+    SimpleGraph.Walk.getVert_copy, SimpleGraph.Walk.length_copy]
+  split_ifs with houter hinner
+  · rfl
+  · change (ons_decPortChainPath L target.1 (start.2 + 2) target.2).getVert 0 =
+      ons_dartRev L start
+    rw [SimpleGraph.Walk.getVert_zero]
+    exact hstart
+  · -- transition walk has length 1, so getVert 1 is the start of the tail walk
+    have hlenCons :
+        (SimpleGraph.Walk.cons
+              (show (ons_decGraph L).Adj start (ons_dartRev L start) from
+                Or.inl rfl)
+              SimpleGraph.Walk.nil).length = 1 :=
+      rfl
+    have hnil :
+        (ons_decPortChainPath L target.1 (start.2 + 2) target.2).length = 0 := by
+      have houter' :
+          ¬1 < 1 + (ons_decPortChainPath L target.1 (start.2 + 2) target.2).length := by
+        convert houter
+        simp [hlenCons, SimpleGraph.Walk.length_copy]
+      omega
+    have hidx :
+        1 - ((SimpleGraph.Walk.cons
+                (show (ons_decGraph L).Adj start (ons_dartRev L start) from
+                  Or.inl rfl)
+                SimpleGraph.Walk.nil).length +
+              (ons_decPortChainPath L target.1 (start.2 + 2) target.2).length) =
+          0 := by
+      simp [hlenCons, hnil]
+    rw [hidx, SimpleGraph.Walk.getVert_zero]
+    have htarget : target = (target.1, start.2 + 2) :=
+      (SimpleGraph.Walk.eq_of_length_eq_zero hnil).symm
+    exact htarget.trans hstart
 
 theorem ons_decWalkOfKWChain_snd_of_ne_nil
     (L : ℕ) (start : ons_Dart L) (tail : List (ons_Dart L))

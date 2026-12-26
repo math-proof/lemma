@@ -35,6 +35,8 @@ variable {R : Type*} [Ring R] (IsInsep : R → Prop)
 
 variable {IsInsep}
 
+variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F}
+
 /-- An equivalence between the points of a Weierstrass curve and `Option`-of-nonsingular
 affine pairs: the point at infinity corresponds to `none` and each affine point $(x, y)$
 to `some ⟨(x, y), h⟩`. -/

@@ -225,14 +225,15 @@ theorem jkr_witness_square :
     ((whb_faceRegion (jei_pushGraph jbc_Pce ⊥)).deleteEdges
       {s(![(0:ℤ), 0], ![(0:ℤ), -1])}).Reachable ![(0:ℤ), 0] ![(0:ℤ), -1] := by
   have hna : ¬ (⊥ : SimpleGraph jbc_Pce.V).Adj jbc_v0 jbc_v1 := by
-    rw [SimpleGraph.bot_adj]; exact not_false
+    intro h; exact (SimpleGraph.bot_adj _ _).mp h
   have hpq : (hypercubicLattice 2).Adj (jbc_Pce.emb jbc_v0) (jbc_Pce.emb jbc_v1) :=
     jbc_Pce.isSub jbc_Pce_Gadj
   refine ⟨hpq, jkd_wall_not_mem_pushGraph jbc_Pce ⊥ hna,
     jkd_latadj (by rw [Fin.sum_univ_two]; norm_num), jkd_shared_bottom, ?_,
     jkd_witness_square_reach⟩
-  rw [jei_push_reachable_iff]; intro h
-  rw [SimpleGraph.reachable_bot] at h; exact jbc_v0_ne_v1 h
+  intro h
+  exact jbc_v0_ne_v1 ((SimpleGraph.reachable_bot).mp
+    ((jei_push_reachable_iff jbc_Pce ⊥ jbc_v0 jbc_v1).mp h))
 
 
 theorem jkr_witness_ring :

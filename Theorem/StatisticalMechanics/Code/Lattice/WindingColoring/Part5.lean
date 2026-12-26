@@ -1,16 +1,9 @@
 module
-public import Mathlib
-public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
-public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
-public import Theorem.StatisticalMechanics.Code.Lattice.CrossingParity.Part2
-public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyBridge.Part3
-public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part8
-public import Theorem.StatisticalMechanics.Code.Lattice.BdEdgeMatchStarHull
 public import Def.StatisticalMechanics.Code.Lattice.WindingColoring.Part5
+public import Def.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part4
 open SimpleGraph Set
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/WindingColoring.lean -/
 /-

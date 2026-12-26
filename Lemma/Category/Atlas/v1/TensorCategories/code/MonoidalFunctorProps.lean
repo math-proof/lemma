@@ -1,6 +1,10 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.MonoidalFunctorProps.Part2
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.MonoidalFunctorProps.Part3
+public import Instance.IsIso.App
 open TensorCategories TensorCategories.MonoidalFunctorProps CategoryTheory MonoidalCategory Functor Category
 
 

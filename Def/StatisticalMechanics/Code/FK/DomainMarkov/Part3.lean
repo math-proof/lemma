@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FK.DomainMarkov.Part2
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/DomainMarkov.lean -/
 /-

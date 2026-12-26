@@ -1,7 +1,13 @@
 import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Syntax.Order.Max
 import Def.Function.Type
-import Instance.Algebra.BigOperators.Reduced.Part3
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Fintype.Lattice
+import Mathlib.Data.Finset.Max
+import Class.Algebra.BigOperators.Reduced
+import Instance.HAdd.Function.Type.Function
 import Lemma.Fin.IteSnoc.eq.Ite.of.Le
 import Lemma.Fin.Snoc_Last.eq.Last
 import Lemma.Finset.SupUniv.eq.SupUnivSupUnivSnoc

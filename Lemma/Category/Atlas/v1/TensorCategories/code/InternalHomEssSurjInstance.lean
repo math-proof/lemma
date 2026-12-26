@@ -1,6 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.TensorCategories.code.InternalHomEssSurjInstance.Part2
+import Def.v1.Atlas.TensorCategories.code.ExactModuleCatEquiv.Part3
+import Class.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part4
+import Def.v1.Atlas.TensorCategories.code.InternalHomEssSurjInstance.Part2
+import Instance.InternalHomEssSurj.Type.Type
 open CategoryTheory CategoryTheory.InternalHomEssSurjInst
 
 

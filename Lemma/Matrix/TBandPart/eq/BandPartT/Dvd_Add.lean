@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.BandPart
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Syntax.Term.Pow_List
 open Matrix
@@ -20,7 +20,7 @@ private lemma main
   (X.band_part l u d)ᵀ = Xᵀ.band_part u l d := by
 -- proof
   ext i j
-  simp only [Matrix.transpose_apply, Matrix.band_part, Matrix.of_apply]
+  simp only [Matrix.transpose_apply, BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply]
   refine if_congr ?_ rfl rfl
   constructor
   ·
@@ -52,3 +52,4 @@ private lemma main
 
 
 -- created on 2026-12-09
+-- updated on 2026-12-25

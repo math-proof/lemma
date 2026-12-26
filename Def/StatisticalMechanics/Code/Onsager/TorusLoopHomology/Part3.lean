@@ -2,10 +2,12 @@ module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationSum.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusLoopCharacter.Part2
-public import Instance.StatisticalMechanics.Code.Onsager.TorusLoopHomology.Part2
+public import Theorem.StatisticalMechanics.Code.Onsager.TorusLoopHomology
+public import Instance.Decidable.Ons_xSeamEdge
+public import Instance.Decidable.Ons_ySeamEdge
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusLoopHomology.lean -/
 /-

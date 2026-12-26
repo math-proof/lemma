@@ -13,9 +13,10 @@ The sum up to `k` is the sum strictly below `k`, plus the value at `k`.
 -/
 @[path]
 private lemma main
+  [AddCommMonoid M]
   {n : ℕ}
 -- given
-  (d : Fin n → ℕ)
+  (d : Fin n → M)
   (k : Fin n) :
 -- imply
   (∑ t ∈ Finset.Iio k, d[t]) + d[k] =
@@ -25,3 +26,4 @@ private lemma main
 
 
 -- created on 2026-10-25
+-- updated on 2026-12-25

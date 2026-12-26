@@ -40,16 +40,50 @@ function topChildren(ast) {
   return ast?.args || [];
 }
 
-export function moveContext(children, defIndex) {
-  const scopes = [{ opens: [], scoped: false }];
+function isVariableCommand(node) {
+  if (cls(node) !== "LeanArgsSpaceSeparated") return false;
+  const head = (node.args || []).find(child => !child.is_comment?.());
+  return cls(head) === "LeanToken" && head.text === "variable";
+}
+
+/** Complete source text of a `variable` command, including indented continuation lines. */
+function variableCommandText(node, lines) {
+  const first = String(node).trim();
+  if (!lines || !Number.isInteger(node.line)) return first;
+  const start = node.line - 1;
+  const indentation = (line) => (String(line ?? "").match(/^[ \t]*/) ?? [""])[0].length;
+  const indent = indentation(lines[start]);
+  let end = start + 1;
+  while (end < lines.length) {
+    if (lines[end].trim() === "") {
+      let next = end + 1;
+      while (next < lines.length && lines[next].trim() === "") next++;
+      if (next >= lines.length || indentation(lines[next]) <= indent) break;
+      end = next;
+      continue;
+    }
+    if (indentation(lines[end]) <= indent) break;
+    end++;
+  }
+  return lines.slice(start, end).map((line, index) => {
+    const text = index === 0 ? line : line.slice(Math.min(indent, line.length));
+    return (index === 0 ? text.trim() : text.trimEnd());
+  }).join("\n").trimEnd();
+}
+
+export function moveContext(children, defIndex, source = null) {
+  const lines = typeof source === "string"
+    ? source.replace(/\r\n/g, "\n").split("\n")
+    : Array.isArray(source) ? source : null;
+  const scopes = [{ opens: [], variables: [], scoped: false }];
   for (const node of children.slice(0, defIndex)) {
     switch (cls(node)) {
       case "LeanNamespace":
-        scopes.push({ namespace: namespaceName(node), opens: [], scoped: true });
+        scopes.push({ namespace: namespaceName(node), opens: [], variables: [], scoped: true });
         break;
       case "LeanSection": {
         const publicSection = PUBLIC_SECTION.test(String(node).trim());
-        scopes.push({ opens: [], scoped: scopes.at(-1).scoped || !publicSection });
+        scopes.push({ opens: [], variables: [], scoped: scopes.at(-1).scoped || !publicSection });
         break;
       }
       case "LeanEnd":
@@ -58,14 +92,24 @@ export function moveContext(children, defIndex) {
       case "LeanOpen":
         if (!node.local) scopes.at(-1).opens.push(String(node));
         break;
+      default:
+        if (isVariableCommand(node) && !node.local) {
+          scopes.at(-1).variables.push(variableCommandText(node, lines));
+        }
+        break;
     }
   }
   const topOpens = scopes.filter(scope => !scope.scoped).flatMap(scope => scope.opens);
   const scopedOpens = scopes.filter(scope => scope.scoped).flatMap(scope => scope.opens);
+  const topVariables = scopes.filter(scope => !scope.scoped).flatMap(scope => scope.variables);
+  const scopedVariables = scopes.filter(scope => scope.scoped).flatMap(scope => scope.variables);
   return {
     opens: [...topOpens, ...scopedOpens],
     topOpens,
     scopedOpens,
+    variables: [...topVariables, ...scopedVariables],
+    topVariables,
+    scopedVariables,
     namespace: scopes.map(scope => scope.namespace).filter(Boolean).join("."),
   };
 }
@@ -255,7 +299,9 @@ function sameFingerprintValue(before, after) {
 
 export function isGeneratedHelperName(name) {
   const text = String(name ?? "").replace(/^«|»$/gu, "");
-  return /\.(?:match_\d+(?:_\d+)*|_sparseCasesOn_\d+)$/u.test(text);
+  // `<decl>._proof_N` is an elaborator auxiliary (numeric-literal side proofs,
+  // well-founded obligations, …) and leaves the module with its parent.
+  return /\.(?:match_\d+(?:_\d+)*|_sparseCasesOn_\d+|_proof_\d+)$/u.test(text);
 }
 
 // Generated helpers are module-local implementation rows. Their keys can be
@@ -468,8 +514,9 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     const targetHelpersBefore = generatedHelperMultiset(targetBefore);
     const targetHelpersAfter = generatedHelperMultiset(targetAfter);
     // Non-helper declarations are keyed and checked strictly. Removing a
-    // declaration can re-home or renumber generated match helpers, so helper
-    // rows are compared by normalized value multisets instead of by key.
+    // declaration can re-home or renumber generated match helpers, and it
+    // drops that declaration's `_proof_N` auxiliaries, so helper rows are
+    // compared by normalized value multisets instead of by key.
     const changedSourceDecls = [...sourceAfter]
       .filter(([decl, value]) => !isGeneratedHelperName(decl) && sourceBefore.has(decl) &&
         !sameFingerprintValue(sourceBefore.get(decl), value))
@@ -686,15 +733,31 @@ export function precedingDocLine(children, defIndex) {
   return null;
 }
 
+/** Leading spaces/tabs on a source line. */
+function lineIndent(line) {
+  return (String(line ?? "").match(/^[ \t]*/) ?? [""])[0].length;
+}
+
+/** True when `sourceLine` continues the declaration that starts at `declIndent`.
+ *  Equation arms (`| …`) and their indented bodies can be split off as separate
+ *  parser nodes; they belong to the preceding declaration. */
+function isDeclarationContinuation(sourceLine, declIndent) {
+  if (/^\s*\|/.test(sourceLine)) return true;
+  return sourceLine.trim() !== "" && lineIndent(sourceLine) > declIndent;
+}
+
 /** 1-indexed line of the next non-blank top-level sibling, or null at EOF.
- *  Detached equation arms can appear as separate parser nodes (for example
- *  around tactic quotations); they belong to the preceding declaration. */
+ *  Detached equation arms and their bodies can appear as separate parser nodes
+ *  (for example around tactic quotations or `do` blocks); they belong to the
+ *  preceding declaration. */
 export function nextSiblingLine(children, defIndex, lines) {
+  const declLine = children[defIndex]?.line;
+  const declIndent = lineIndent(lines?.[declLine - 1] ?? "");
   for (let i = defIndex + 1; i < children.length; i++) {
     const node = children[i];
     if (isCaret(node)) continue;
     const sourceLine = lines?.[node.line - 1] ?? "";
-    if (/^\s*\|/.test(sourceLine)) continue;
+    if (lines && isDeclarationContinuation(sourceLine, declIndent)) continue;
     return node.line;
   }
   return null;
@@ -1155,7 +1218,11 @@ export function moveDef(filePath, defName, options = {}) {
   const abs = path.resolve(filePath);
   const source = fs.readFileSync(abs, "utf8");
   const ast = compileForDefPath(source);
-  const { defs } = defPaths(abs, { source, ast, def: defName, firstDefOnly: defName == null });
+  const { defs, warnings } = defPaths(abs, { source, ast, def: defName, firstDefOnly: defName == null });
+  const binderWarning = (warnings || []).find((warning) => warning.includes("[def-binder-command]"));
+  if (binderWarning) {
+    throw new Error(`${binderWarning}; fix defPath.js warnings before defMove.js`);
+  }
   if (defs.length !== 1) {
     if (defName == null) throw new Error(`No classifiable first def in ${filePath}`);
     throw new Error(`--def must match exactly one declaration (matched ${defs.length})`);
@@ -1183,7 +1250,7 @@ export function moveDef(filePath, defName, options = {}) {
   const created = !fileExists(targetAbs);
   const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
   const targetHasDeclarations = existingTarget != null && !isImportOnly(existingTarget);
-  const context = moveContext(children, defIndex);
+  const context = moveContext(children, defIndex, source);
   const hoistOpens = !targetHasDeclarations && context.topOpens.length > 0;
   const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;
   const plainOpens = hoistOpens ? context.topOpens : [];

@@ -708,12 +708,12 @@ const nodeType = (node) => node?.constructor?.name ?? '';
 const TRIVIA_TYPES = new Set(['LeanCaret', 'LeanLineComment', 'LeanBlockComment', 'LeanDocString']);
 const HEADER_WRAPPERS = new Set([
   'LeanArgsIndented', 'LeanArgsSpaceSeparated', 'LeanArgsNewLineSeparated',
-  'LeanArgsCommaSeparated', 'LeanArgsCommaNewLineSeparated', 'LeanArgsSemicolonSeparated',
+  'LeanArgsCommaSeparated', 'LeanSemicolon',
   'LeanStatements', 'LeanParenthesis', 'LeanBracket', 'LeanBrace',
 ]);
 const ATTRIBUTE_LIST_TYPES = new Set([
   'LeanArgsIndented', 'LeanArgsNewLineSeparated', 'LeanArgsCommaSeparated',
-  'LeanArgsCommaNewLineSeparated', 'LeanArgsSemicolonSeparated',
+  'LeanSemicolon',
 ]);
 const ATTRIBUTE_BLOCK_TYPES = new Set([
   'LeanArgsIndented', 'LeanArgsSpaceSeparated', 'LeanArgsNewLineSeparated',

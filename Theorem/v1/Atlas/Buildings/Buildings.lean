@@ -17,7 +17,7 @@ public import Theorem.Set.All_In_Set.of.All_In_Set.In_Group
 public import Theorem.Set.ConjugateParabolicMul.eq.ImageConjugateParabolic
 public import Theorem.Nat.In_BruhatCell1.of.In_B
 public import Lemma.Nat.Simple.ne.One
-public import Theorem.Nat.In_BruhatCell.of.In_BruhatCell
+public import Lemma.Nat.In_BruhatCell.of.In_BruhatCell
 public import Theorem.Set.SetMul_SetMul
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellMulParabolicProof
 public import Lemma.Set.All_In_StandardParabolic
@@ -67,7 +67,7 @@ public import Lemma.Finset.IsMaximal_ImageToFun.of.IsMaximal.In_Faces.In_Apartme
 public import Theorem.Fin.SameDirection.of.Parallel
 public import Lemma.Fin.All_All_Any_And_InAndAll_In_Vertices
 public import Theorem.Set.PointsAtInfinity.of.Vertices
-public import Theorem.Fin.OriginPushforwardRay.eq.ToFunOrigin
+public import Lemma.Fin.OriginPushforwardRay.eq.ToFunOrigin
 public import Theorem.Fin.One.in.IwahoriGLn
 public import Lemma.Fin.Val.lt.Val.is.Eq_0AndEq_1
 public import Theorem.Finset.Sum_Mul.eq.Add_Sum_Mul.of.All_Eq_0.Eq_1
@@ -152,7 +152,7 @@ public import Lemma.Int.OrthogonalSum.eq.Add
 public import Lemma.Fin.IsGlobalIsometry
 public import Theorem.Submodule.Any_LeAndDisjointAndEq.of.Le
 public import Lemma.Submodule.NondegenerateRestrict.is.IsCompl_OrthogonalBilinForm.of.IsRefl
-public import Theorem.Fin.SwapCompositionInvariant
+public import Lemma.Fin.SwapCompositionInvariant
 public import Lemma.Submodule.EqSwapComplement.of.In.IsCompl.IsCompl
 public import Lemma.Fin.Len
 public import Theorem.Fin.IsCompl
@@ -238,7 +238,7 @@ public import Theorem.Finset.Adjacent.of.Adjacent
 public import Theorem.List.NeChambers
 public import Theorem.Finset.Any_All_RightarrowIsMaximal_RightarrowEq_IsFacet.of.IsMaximal.IsFacet.All_RightarrowIsFacet__RightarrowIsMaximal_Any_And.All_RightarrowIsMaximal_Rightarrow_Rightarrow.All_Rightarrow.All_Any_And.All_RightarrowIsMaximal_All_Rightarrow
 public import Lemma.Fin.Any_EqAndEqAndAll_BruhatLTAndEqAddLengthToCoxeterSystem1LengthToCoxeterSystem.of.BruhatLTToCoxeterSystem.ReducedSublistPropertyToCoxeterSystem.StrongExchangeConditionToCoxeterSystem
-public import Theorem.List.ProdRotate.eq.One.of.EqProd_1
+public import Lemma.List.ProdRotate.eq.One.of.EqProd_1
 public import Theorem.Nat.Injective.of.All_NeMul_1.All_EqMul_1
 public import Theorem.List.WordSigma.of.WordProd
 public import Theorem.Real.Pi_AlternatingWordAdd_Mul_2.eq.Pi_AlternatingWord

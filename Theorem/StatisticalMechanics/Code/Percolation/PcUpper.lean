@@ -72,7 +72,9 @@ lemma pcUpperBound_tendsto_one : Tendsto (fun p : ℝ => pcUpperBound p) (nhds 1
     filter_upwards [hlt] with p hp
     exact pcUpperBound_eq_closedForm p hp
   rw [tendsto_congr' hev]
-  simpa using pcClosedForm_tendsto_zero.comp (pcRatio_tendsto_one)
+  refine (pcClosedForm_tendsto_zero.comp pcRatio_tendsto_one).congr ?_
+  intro p
+  simp [pcRatio, Function.comp]
 
 
 theorem exists_p_lt_one_pcUpperBound_lt_one :

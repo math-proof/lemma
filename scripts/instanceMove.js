@@ -26,6 +26,7 @@ import {
   expandImportOnlyModule,
   extractDefBlock,
   insertIntoNamespaceBody,
+  insertPreambleOpens,
   isImportOnly,
   minimizeCompiled,
   moduleDependsOn,
@@ -68,6 +69,21 @@ function isPrivateInstance(block) {
   return /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*instance\b/.test(block);
 }
 
+export function instanceMoveBlock(context, block) {
+  const bodyOpens = context.scopedOpens ?? context.opens;
+  const body = [...bodyOpens.map((open) => `${open} in`), block.trimEnd()].join("\n");
+  if (!context.variables?.length) return body;
+  return [
+    "section",
+    "",
+    ...context.variables,
+    "",
+    body,
+    "",
+    "end",
+  ].join("\n");
+}
+
 /**
  * @param {string} filePath source `.lean`
  * @param {string} selector instance name, full name, or `@<line>`
@@ -101,8 +117,8 @@ export function moveInstance(filePath, selector, options = {}) {
   const docLine = precedingDocLine(children, index);
   const nextLine = nextSiblingLine(children, index, lines);
   const { startIdx, endIdx, block } = extractDefBlock(source, children[index].line, docLine, nextLine);
-  const context = moveContext(children, index);
-  const bodyBlock = [...context.opens.map((open) => `${open} in`), block.trimEnd()].join("\n");
+  const context = moveContext(children, index, source);
+  const bodyBlock = instanceMoveBlock(context, block);
   const trimmedBlock = context.namespace
     ? [`namespace ${context.namespace}`, "", bodyBlock, "", `end ${context.namespace}`].join("\n")
     : bodyBlock;
@@ -134,6 +150,7 @@ export function moveInstance(filePath, selector, options = {}) {
     targetLines.splice(last + 1, 0, entry.line);
     targetSource = targetLines.join("\n");
   }
+  if (context.topOpens.length) targetSource = insertPreambleOpens(targetSource, context.topOpens);
   const namespaceEnd = existingTarget && context.namespace
     ? namespaceEndLine(targetSource, context.namespace)
     : null;

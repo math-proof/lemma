@@ -117,6 +117,7 @@ const isBinderName = (s) => /^[\p{L}_][\p{L}\p{N}_]*$/u.test(s);
 function leaf(text, ctx) {
   const name = String(text ?? '');
   if (name === '') return '';
+  if (name === '_') return '_';
   // `𝟙` and `∞` are the nullary heads `One` and `Infty`, mirroring `LeanToken.toJSON`.
   if (name === '𝟙') return { One: [] };
   if (name === '∞') return { Infty: [] };
@@ -317,7 +318,7 @@ function matrixOfStack(lambda, ctx) {
  * `FunLike.coe f a` / `DFunLike.coe Matrix.of a` is the elaboration of `f a` /
  * `Matrix.of a`. A constant head drops its namespace, matching
  * `LeanArgsSpaceSeparated` (`Matrix.of x` → `{Of: [x]}`, `Foo.bar x` → `{Bar: [x]}`).
- * A non-constant head is the application itself: a variable stays `_`.
+ * Visit the function before its operands to preserve first-use numbering.
  */
 function funLikeCoe(args, ctx) {
   const fn = args?.[0];
@@ -325,16 +326,19 @@ function funLikeCoe(args, ctx) {
     const stack = matrixOfStack(args[1], ctx);
     if (stack) return stack;
   }
-  const rest = (args ?? []).slice(1).map((arg) => convert(arg, ctx));
+  const operands = (args ?? []).slice(1);
   if (fn?.kind === 'const') {
-    const seg = lastSegment(fn.value);
-    if (!seg || isMathVariable(seg)) return '_';
-    return node(cap(seg), rest);
+    if (!fn.value) return '_';
+    return application(fn.value, operands, ctx);
   }
-  const head = fn == null ? '' : convert(fn, ctx);
-  if (head === '' || typeof head === 'string') return '_';
-  if (!rest.length) return head;
-  return [head, ...rest];
+  if (!fn || fn.name === '_') return '_';
+  return applyHead(convert(fn, ctx), operands, ctx);
+}
+
+function applyHead(head, args, ctx) {
+  if (!head || head === '_') return '_';
+  const rest = (args ?? []).map(arg => convert(arg, ctx)).filter(arg => arg !== '');
+  return rest.length ? [head, ...rest] : head;
 }
 
 /** Application forms: mimic `LeanArgsSpaceSeparated.toJSON`. */
@@ -357,7 +361,9 @@ function application(name, args, ctx) {
     return integralApplication(args, ctx);
   }
   const seg = lastSegment(name);
-  if (isMathVariable(seg)) return '_';
+  if (seg === '_') return '_';
+  if (isMathVariable(seg) || ctx.binders.includes(name))
+    return applyHead(leaf(seg, ctx), args, ctx);
   return node(cap(seg), (args ?? []).map((arg) => convert(arg, ctx)));
 }
 
@@ -365,8 +371,7 @@ function special(struct, ctx) {
   const op = String(struct.op ?? '');
   const args = struct.args ?? [];
   // Plain space-separated application: multi-letter heads keep the
-  // capitalised name (`range x` → `Range x`); single letters are variables
-  // and stay anonymous (`r x` → `_`), like `LeanArgsSpaceSeparated.toJSON`.
+  // capitalised name; variable heads share the operand binding context.
   // When the head is itself a compound expression (e.g.
   // `(Matrix.rotaryOn u v θ).transpose i j`), convert it fully and return a
   // plain array `[head, ...rest]` so it renders as juxtaposition without
@@ -375,18 +380,17 @@ function special(struct, ctx) {
     const head = args[0];
     if (!head) return '';
     const name = String(head.name ?? head.op ?? '');
-    if (isMathVariable(name)) return '_';
-    const restConverted = args.slice(1).map((arg) => convert(arg, ctx)).filter((x) => x !== '');
+    if (name === '_') return '_';
+    if ((isMathVariable(name) || ctx.binders.includes(name)) && !head.args?.length)
+      return applyHead(leaf(name, ctx), args.slice(1), ctx);
     const hasOwnArgs = Array.isArray(head.args) && head.args.length > 0;
     const isCompoundKind = ['property', 'method', 'special', 'forall', 'operator', 'function'].includes(head.kind);
     // Simple head: node(name, rest) — matches source parser.
     if (!hasOwnArgs && !isCompoundKind) {
-      return name ? node(cap(lastSegment(name)), restConverted) : '';
+      return name ? node(cap(lastSegment(name)), args.slice(1).map(arg => convert(arg, ctx)).filter(x => x !== '')) : '';
     }
     // Compound head: fully convert it and juxtapose with rest as a plain array.
-    const headConverted = convert(head, ctx);
-    if (headConverted === '' || restConverted.length === 0) return headConverted;
-    return [headConverted, ...restConverted];
+    return applyHead(convert(head, ctx), args.slice(1), ctx);
   }
   if (op === 'Prod.mk') return args.map((arg) => convert(arg, ctx));
   if (op === 'Slice.mk') {

@@ -3,7 +3,7 @@ public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox
 public import Mathlib.Logic.Equiv.Fintype
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredCompletion.lean -/
 /-

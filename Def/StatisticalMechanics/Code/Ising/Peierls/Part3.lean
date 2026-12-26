@@ -9,7 +9,7 @@ set_option linter.unusedVariables false
 set_option linter.style.show false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/Peierls.lean -/
 /-

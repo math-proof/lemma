@@ -13,7 +13,10 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.RamificationInertia.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Instance.NumberTheory.NumberField.Ideal.Counting.Part2
+public import Abbrev.NumberTheory.NumberField.Ideal.Counting
+public import Instance.Fintype.Brace
+public import Instance.Fintype.Subtype.PrimesOverSpanBrace1
+public import Instance.Fintype.PrimeFibers
 open scoped NumberField
 
 public section

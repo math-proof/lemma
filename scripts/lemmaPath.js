@@ -1104,7 +1104,7 @@ function appendProofMath(node, ctx, out, onNode = null) {
     L.LeanLet, L.LeanTactic, L.LeanShow, L.LeanBy, L.LeanCalc, L.LeanIte,
     L.LeanStatements, L.LeanArgsNewLineSeparated, L.LeanArgsIndented,
     L.LeanBracket, L.LeanParenthesis, L.LeanArgsCommaSeparated,
-    L.LeanArgsCommaNewLineSeparated, L.LeanFrom,
+    L.LeanFrom,
     L.LeanSequentialTacticCombinator, L.LeanUsing, L.LeanWith,
   ].filter(Boolean);
   if (containers.some((Ctor) => node instanceof Ctor)) {

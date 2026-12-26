@@ -5,7 +5,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part1
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.Foundations.Prokhorov
 public import Theorem.StatisticalMechanics.Code.Foundations.WeakConvergence
-public import Instance.StatisticalMechanics.Code.FK.InfiniteVolume.Part3
+public import Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part6
+public import Instance.DecidablePred.BoxBoundary
 open MeasureTheory
 open scoped BigOperators
 set_option linter.unusedSectionVars false
@@ -14,7 +15,7 @@ set_option linter.unusedFintypeInType false
 set_option linter.unusedDecidableInType false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/InfiniteVolume.lean -/
 /-

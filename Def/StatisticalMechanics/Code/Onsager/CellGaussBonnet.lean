@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.CellEuler.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.CellGaussBonnet
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CellGaussBonnet.lean -/
 /-

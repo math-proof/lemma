@@ -475,9 +475,9 @@ function isUpArrowIndex(node) {
 
 /** Top-level index atoms of a GetElem index: comma parts, slice bounds; skip `; μ` measure tail. */
 function* getElemIndexAtoms(idx) {
-    const { LeanArgsCommaSeparated, LeanArgsSemicolonSeparated, LeanColon, LeanCaret } = Lean.classes;
+    const { LeanArgsCommaSeparated, LeanSemicolon, LeanColon, LeanCaret } = Lean.classes;
     if (!idx) return;
-    if (idx instanceof LeanArgsSemicolonSeparated) {
+    if (idx instanceof LeanSemicolon) {
         yield* getElemIndexAtoms(idx.args[0]);
         return;
     }
@@ -1618,7 +1618,7 @@ function parenRedundantBinder(ctx, node) {
 function isSliceIndexColon(colon) {
     const {
         LeanColon, LeanGet, LeanGetElemQuote,
-        LeanArgsCommaSeparated, LeanArgsCommaNewLineSeparated,
+        LeanArgsCommaSeparated,
     } = Lean.classes;
     let top = colon;
     while (top.parent instanceof LeanColon && top.parent.lhs === top) top = top.parent;
@@ -1627,7 +1627,7 @@ function isSliceIndexColon(colon) {
         (holder instanceof LeanGet && holder.rhs === index) ||
         (LeanGetElemQuote && holder instanceof LeanGetElemQuote && holder.args?.[1] === index);
     if (holdsIndex(p, top)) return true;
-    return (p instanceof LeanArgsCommaSeparated || p instanceof LeanArgsCommaNewLineSeparated) &&
+    return p instanceof LeanArgsCommaSeparated &&
         p.args.includes(top) && holdsIndex(p.parent, p);
 }
 
@@ -2094,6 +2094,37 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
     } = Lean.classes;
     const env = new Map();
 
+    // Indexing a concatenation is safe when both sides have real elements.
+    const realElementType = (expr, scope) => {
+        const base = unwrapParens(expr);
+        if (base instanceof LeanToken) {
+            const type = unwrapParens(scope.get(base.text));
+            if (dotTypeHeadMatches(finArrowElementHead(type), 'Real', true)) return type.rhs;
+        } else if (base instanceof Lean.classes.LeanAppend) {
+            return realElementType(base.lhs, scope) && realElementType(base.rhs, scope);
+        } else if (base instanceof Lean.classes.LeanVecNotation && base.args.length === 1) {
+            return realType(base.args[0], scope);
+        }
+        return null;
+    };
+
+    // Return the existing type node only when the expression itself is real.
+    // The expected type of Real.exp alone would also accept coerced inputs.
+    const realType = (expr, scope) => {
+        const term = unwrapParens(expr);
+        if (!term) return null;
+        const real = type => dotTypeHeadMatches(typeHeadName(type), 'Real', true) ? type : null;
+        if (term instanceof LeanToken) return real(scope.get(term.text));
+        if (term instanceof LeanColon) return real(term.rhs);
+        if (term instanceof LeanGet && !(term.rhs instanceof LeanColon)) return realElementType(term.lhs, scope);
+        if (term instanceof Lean.classes.LeanNeg) return realType(term.arg, scope);
+        if (['LeanAdd', 'LeanSub', 'LeanMul', 'LeanDiv', 'Lean_sqcup', 'Lean_sqcap'].includes(term.constructor.name)
+            && !term.subscript) {
+            return realType(term.lhs, scope) && realType(term.rhs, scope);
+        }
+        return null;
+    };
+
     const checkApplication = (node, scope) => {
         const args = node.args;
         if (!args || args.length < 2) return;
@@ -2103,6 +2134,15 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         const ns = head.lhs.text;
         const field = head.rhs.text;
         if (!ns || !field || scope.has(ns)) return;
+        if (ns === 'Real' && field === 'exp') {
+            if (args.length !== 2 || !realType(args[1], scope)) return;
+            const shown = String(node).replace(/\s+/g, ' ').trim();
+            const operand = String(args[1]).replace(/\s+/g, ' ').trim();
+            const recv = args[1] instanceof LeanToken || args[1] instanceof Lean.classes.LeanParenthesis ||
+                args[1] instanceof LeanGet ? operand : `(${operand})`;
+            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${recv}.exp\``, 1, null, shown, null, true);
+            return;
+        }
 
         const bareToken = (a) => a instanceof LeanToken && a.text && a.text !== '_';
 
@@ -2184,6 +2224,14 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         // Nat receiver, and (n : Nat) (p : ℕ) is still ambiguous.
         let r = -1;
         for (let i = 0; i < rest.length; i++) {
+            // Named arguments stay in the output but occupy no positional slot.
+            // A named receiver already supplied by the caller is ambiguous.
+            const named = rest[i] instanceof Lean.classes.LeanParenthesis && rest[i].arg;
+            if (named instanceof LeanAssign && bareToken(named.lhs)) {
+                const value = receiver(named.rhs);
+                if (value && dotTypeHeadMatches(receiverHead(value), ns, true)) return;
+                continue;
+            }
             const annotation = ascribedType(rest[i]);
             const type = annotation ?? (bareToken(rest[i]) ? scope.get(rest[i].text) : null);
             if (type == null) {
@@ -2204,10 +2252,12 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
     };
 
     /** bindings a statement introduces for the statements after it (`let t : Fin d := …`) */
-    const introducedBinders = (item) => {
+    const introducedBinders = (item, scope) => {
         if (item instanceof LeanTactic && item.tacticName === 'intro') return item.args.flatMap(typedBinders);
         if (!(item instanceof LeanLet) && !(item instanceof LeanHave)) return [];
         const head = item.args?.[0];
+        if (dot && item instanceof LeanLet && head instanceof LeanAssign && head.lhs instanceof LeanToken)
+            return [{ name: head.lhs.text, type: realType(head.rhs, scope) }];
         return typedBinders(head instanceof LeanAssign ? head.lhs : head);
     };
 
@@ -2215,7 +2265,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         const saved = [];
         for (const item of node.args || []) {
             walkTerm(item, scope);
-            for (const b of introducedBinders(item)) {
+            for (const b of introducedBinders(item, scope)) {
                 saved.push([b.name, scope.has(b.name), scope.get(b.name)]);
                 scope.set(b.name, b.type);
             }
@@ -2555,7 +2605,7 @@ function proofStructure(ctx, tree) {
     if (!(wantRcases || wantCases || wantByCalc || wantCalcBr || wantFrom || wantByExact || wantTerm || wantJoint || wantIntro)) return;
     const {
         LeanTactic, LeanBy, LeanCalc, LeanParenthesis, LeanBracket, LeanSequentialTacticCombinator,
-        LeanFrom, LeanStatements, LeanArgsSemicolonSeparated, LeanArgsSpaceSeparated, LeanToken,
+        LeanFrom, LeanStatements, LeanSemicolon, LeanArgsSpaceSeparated, LeanToken,
         LeanLemma, LeanTheorem, LeanDef, LeanAssign, LeanColon, LeanArgsCommaSeparated, LeanCaret,
     } = Lean.classes;
     const warn = (rule, node, word, msg) => {
@@ -2622,7 +2672,7 @@ function proofStructure(ctx, tree) {
         if (wantByExact && n instanceof LeanBy) {
             const body = n.arg ?? n.args?.[0];
             if (body instanceof LeanTactic && body.tacticName === 'exact' && body.line === n.line
-                && !(n.parent instanceof LeanArgsSemicolonSeparated))
+                && !(n.parent instanceof LeanSemicolon))
                 warn('by-exact', n, 'by', '`by exact e` → `e`');
         }
         if (wantJoint && n instanceof LeanArgsSpaceSeparated) {

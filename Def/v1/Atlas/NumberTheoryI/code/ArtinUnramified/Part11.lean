@@ -18,10 +18,11 @@ public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.RingTheory.FractionalIdeal.Extended
 public import Mathlib.RingTheory.Invariant.Basic
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lemma247
-public import Instance.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part10
+public import Instance.MulDistribMulAction.Simeq.Units
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean -/
 /-

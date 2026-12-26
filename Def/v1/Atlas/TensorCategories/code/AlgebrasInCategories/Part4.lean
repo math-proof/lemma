@@ -27,11 +27,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 variable (A : C) [MonObj A]
 
-attribute [reassoc (attr := simp)] RightModObj.act_unit RightModObj.act_assoc
-
 variable {A}
-
-attribute [reassoc (attr := simp)] RightMod_.Hom.comm
 
 namespace RightMod_
 

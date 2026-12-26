@@ -120,7 +120,8 @@ theorem ons_intParity_eq_zmod (m : ℤ) :
       rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
       exact even_iff_two_dvd.mp hm
     have hv := congrArg ZMod.val hz
-    simpa using hv.symm
+    change 0 = ZMod.val (m : ZMod 2)
+    exact hv.symm
   · have ho := Int.not_even_iff_odd.mp hm
     simp only [ons_intParity, if_neg hm, Fin.val_one]
     rcases ho with ⟨k, rfl⟩
@@ -129,7 +130,8 @@ theorem ons_intParity_eq_zmod (m : ℤ) :
       push_cast
       rw [htwo, zero_mul, zero_add]
     have hv := congrArg ZMod.val hz
-    simpa using hv.symm
+    change 1 = ZMod.val ((2 * k + 1 : ℤ) : ZMod 2)
+    exact hv.symm
 
 theorem ons_xWrapSign_cast (d : ons_Dart L) :
     ((ons_xWrapSign d : ℤ) : ZMod 2) =

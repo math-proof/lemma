@@ -38,6 +38,8 @@ noncomputable def SpinCStructure.tracelessQuadratic
     {Ω1 Ω2 : Type*} [AddCommGroup Ω1] [Module ℝ Ω1] [AddCommGroup Ω2] [Module ℝ Ω2]
     (spinc : SpinCStructure M Ω1 Ω2) (ψ φ : spinc.SectionsPlus)
     : spinc.SectionsPlus :=
+  letI := spinc.instACGPlus
+  letI := spinc.instModPlus
   (spinc.hermitianInnerPlus ψ φ) • ψ - ((1/2 : ℝ) * spinc.normSqPlus ψ) • φ
 
 

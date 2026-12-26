@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.DecorationInternalEndpoi
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationInternalMiddle.lean -/
 /-

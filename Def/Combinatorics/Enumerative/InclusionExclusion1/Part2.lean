@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Enumerative.InclusionExclusion1.Part2
+public import Theorem.Combinatorics.Enumerative.InclusionExclusion1
+public import Instance.MulAction.PermFin.Brace
 
 @[expose] public section
 

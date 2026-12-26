@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.Words.FirstDifference
-public import Theorem.Finset.Words.FirstDifference
+public import Lemma.Finset.Words.FirstDifference
 
 public section
 

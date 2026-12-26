@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalEvalAlge
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalEval
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationFormalEval.lean -/
 /-

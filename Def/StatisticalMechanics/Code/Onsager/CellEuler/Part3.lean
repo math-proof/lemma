@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.CellCount.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.CellEuler.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CellEuler.lean -/
 /-

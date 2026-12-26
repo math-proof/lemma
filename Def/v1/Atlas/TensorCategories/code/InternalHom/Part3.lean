@@ -7,7 +7,7 @@ public import Theorem.v1.Atlas.TensorCategories.code.InternalHom.Part2
 set_option maxHeartbeats 800000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHom.lean -/
 /-
@@ -52,13 +52,33 @@ def moduleIHom_unit_iso (m n : M) :
         moduleIHomEv (𝟙_ C ⊗ᵐ m) n =
         moduleIHom (C := C) m n ◁ᵐ (actℓ_ m).hom ≫ moduleIHomEv m n := by
       rw [← moduleIHomEquiv_symm_eq, Equiv.symm_apply_apply]
-    rw [h1, actWhisker_interchange_assoc]
+    rw [h1]
+    have whiskerInterchangeAssoc {X₁ X₂ : C} {M₁ M₂ Z : M}
+        (f : X₁ ⟶ X₂) (g : M₁ ⟶ M₂) (k : (X₂ ⊗ᵐ M₂) ⟶ Z) :
+        (f ▷ᵐ M₁ ≫ X₂ ◁ᵐ g) ≫ k = (X₁ ◁ᵐ g ≫ f ▷ᵐ M₂) ≫ k := by
+      have hbase : f ▷ᵐ M₁ ≫ X₂ ◁ᵐ g = X₁ ◁ᵐ g ≫ f ▷ᵐ M₂ := by
+        have h1 := LeftModuleCategory.actTensorHom_def (M := M) f g
+        have h2 := LeftModuleCategory.actTensorHom_comp (M := M) (𝟙 X₁) g f (𝟙 M₂)
+        rw [id_comp, comp_id] at h2
+        rw [LeftModuleCategory.actTensorHom_def, LeftModuleCategory.actTensorHom_def] at h2
+        simp at h2
+        rw [← h1, ← h2]
+      rw [hbase]
+    rw [← assoc, whiskerInterchangeAssoc, assoc]
     have h2 : (moduleIHomEquiv _ m n
           (moduleIHom (C := C) (𝟙_ C ⊗ᵐ m) n ◁ᵐ (actℓ_ m).inv ≫ moduleIHomEv (𝟙_ C ⊗ᵐ m) n)) ▷ᵐ m ≫
         moduleIHomEv m n =
         moduleIHom (C := C) (𝟙_ C ⊗ᵐ m) n ◁ᵐ (actℓ_ m).inv ≫ moduleIHomEv (𝟙_ C ⊗ᵐ m) n := by
       rw [← moduleIHomEquiv_symm_eq, Equiv.symm_apply_apply]
-    rw [h2, ← actWhiskerLeft_comp_assoc, Iso.hom_inv_id,
+    have whiskerLeftCompAssoc {X : C} {M₁ M₂ M₃ Z : M}
+        (f : M₁ ⟶ M₂) (g : M₂ ⟶ M₃) (k : (X ⊗ᵐ M₃) ⟶ Z) :
+        X ◁ᵐ (f ≫ g) ≫ k = X ◁ᵐ f ≫ X ◁ᵐ g ≫ k := by
+      have hcomp : X ◁ᵐ (f ≫ g) = X ◁ᵐ f ≫ X ◁ᵐ g := by
+        have h' := LeftModuleCategory.actTensorHom_comp (M := M) (𝟙 X) f (𝟙 X) g
+        simp [LeftModuleCategory.actTensorHom_def] at h'
+        exact h'.symm
+      rw [hcomp, assoc]
+    rw [h2, ← whiskerLeftCompAssoc, Iso.hom_inv_id,
       LeftModuleCategory.actWhiskerLeft_id, id_comp]
     rfl
   inv_hom_id := by
@@ -69,13 +89,33 @@ def moduleIHom_unit_iso (m n : M) :
         moduleIHomEv m n =
         moduleIHom (C := C) (𝟙_ C ⊗ᵐ m) n ◁ᵐ (actℓ_ m).inv ≫ moduleIHomEv (𝟙_ C ⊗ᵐ m) n := by
       rw [← moduleIHomEquiv_symm_eq, Equiv.symm_apply_apply]
-    rw [h1, actWhisker_interchange_assoc]
+    rw [h1]
+    have whiskerInterchangeAssoc {X₁ X₂ : C} {M₁ M₂ Z : M}
+        (f : X₁ ⟶ X₂) (g : M₁ ⟶ M₂) (k : (X₂ ⊗ᵐ M₂) ⟶ Z) :
+        (f ▷ᵐ M₁ ≫ X₂ ◁ᵐ g) ≫ k = (X₁ ◁ᵐ g ≫ f ▷ᵐ M₂) ≫ k := by
+      have hbase : f ▷ᵐ M₁ ≫ X₂ ◁ᵐ g = X₁ ◁ᵐ g ≫ f ▷ᵐ M₂ := by
+        have h1 := LeftModuleCategory.actTensorHom_def (M := M) f g
+        have h2 := LeftModuleCategory.actTensorHom_comp (M := M) (𝟙 X₁) g f (𝟙 M₂)
+        rw [id_comp, comp_id] at h2
+        rw [LeftModuleCategory.actTensorHom_def, LeftModuleCategory.actTensorHom_def] at h2
+        simp at h2
+        rw [← h1, ← h2]
+      rw [hbase]
+    rw [← assoc, whiskerInterchangeAssoc, assoc]
     have h2 : (moduleIHomEquiv _ (𝟙_ C ⊗ᵐ m) n
           (moduleIHom (C := C) m n ◁ᵐ (actℓ_ m).hom ≫ moduleIHomEv m n)) ▷ᵐ (𝟙_ C ⊗ᵐ m) ≫
         moduleIHomEv (𝟙_ C ⊗ᵐ m) n =
         moduleIHom (C := C) m n ◁ᵐ (actℓ_ m).hom ≫ moduleIHomEv m n := by
       rw [← moduleIHomEquiv_symm_eq, Equiv.symm_apply_apply]
-    rw [h2, ← actWhiskerLeft_comp_assoc, Iso.inv_hom_id,
+    have whiskerLeftCompAssoc {X : C} {M₁ M₂ M₃ Z : M}
+        (f : M₁ ⟶ M₂) (g : M₂ ⟶ M₃) (k : (X ⊗ᵐ M₃) ⟶ Z) :
+        X ◁ᵐ (f ≫ g) ≫ k = X ◁ᵐ f ≫ X ◁ᵐ g ≫ k := by
+      have hcomp : X ◁ᵐ (f ≫ g) = X ◁ᵐ f ≫ X ◁ᵐ g := by
+        have h' := LeftModuleCategory.actTensorHom_comp (M := M) (𝟙 X) f (𝟙 X) g
+        simp [LeftModuleCategory.actTensorHom_def] at h'
+        exact h'.symm
+      rw [hcomp, assoc]
+    rw [h2, ← whiskerLeftCompAssoc, Iso.inv_hom_id,
       LeftModuleCategory.actWhiskerLeft_id, id_comp]
     rfl
 

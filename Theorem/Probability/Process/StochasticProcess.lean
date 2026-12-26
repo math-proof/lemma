@@ -1,6 +1,13 @@
 module
 
-public import Instance.Probability.Process.StochasticProcessTypes.Part3
+public import Mathlib.Data.Matrix.Basic
+public import Class.Data.Set.Add
+public import Class.Data.Nat.GCD.Intfunc
+public import Theorem.Probability.Process.StochasticProcessTypes
+public import Def.Probability.Process.StochasticProcessTypes
+public import Instance.ClosedUnderAdd.Return_times
+public import Instance.StochasticVec.VecMul
+public import Instance.StochasticVec.Type.uniform_distribution
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.Bornology.Basic

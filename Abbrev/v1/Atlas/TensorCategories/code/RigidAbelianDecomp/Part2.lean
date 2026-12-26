@@ -6,7 +6,14 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
 public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TensorExact
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
-public import Instance.v1.Atlas.TensorCategories.code.MacLaneStrictness.Part2
+public import Mathlib.CategoryTheory.Monoidal.End
+public import Mathlib.CategoryTheory.Monoidal.Skeleton
+public import Mathlib.CategoryTheory.Monoidal.Transport
+public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
+public import Mathlib.CategoryTheory.Monoidal.Free.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.MacLaneStrictness
+public import Instance.MonoidalTensoringRight
 public import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
 public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
 public import Def.v1.Atlas.TensorCategories.code.TensorExact.Part3

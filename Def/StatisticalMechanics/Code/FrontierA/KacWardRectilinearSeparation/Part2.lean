@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearSeparation
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardRectilinearSeparation.lean -/
 /-

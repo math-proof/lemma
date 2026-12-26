@@ -1,7 +1,14 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.ReflexiveSheaves.Part2
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.RingTheory.Ideal.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ReflexiveSheaves.Part2
+public import Instance.IsReflexive.Type.FunctionFin1
 open ReflexiveSheaf Module
 public section
 

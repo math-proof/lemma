@@ -670,7 +670,7 @@ export class LeanLet extends LeanTacticSyntax {
      * Term-mode `let x := v; body` (e.g. a binder type `(h : let r := f; P r)`, or the rhs of `:=`):
      * the `;` ends the value and starts the body, which becomes `args[1]` (`this.semicolon` is set).
      * Without this, the `;` bubbles up to the enclosing `( … )` and splits the binder into
-     * `LeanArgsSemicolonSeparated`, losing the hypothesis.
+     * `LeanSemicolon`, losing the hypothesis.
      * In tactic position (`LeanStatements`, `by`, `·` blocks…) the `;` still separates tactics.
      */
     insert_semicolon(caret) {
@@ -738,7 +738,7 @@ export class LeanLet extends LeanTacticSyntax {
             return false;
         if (parent instanceof L.LeanSequentialTacticCombinator) return this.indent > 0;
         if (parent instanceof L.LeanTacticBlock) return this.indent > parent.indent;
-        return !(parent instanceof L.LeanArgsSemicolonSeparated);
+        return !(parent instanceof L.LeanSemicolon);
     }
 
     toJSON() {

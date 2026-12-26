@@ -140,8 +140,10 @@ theorem ons_decTransitionWalk_externalDarts
     apply Prod.ext
     · exact hstep.trans (ons_dartRev_fst_eq_step L d₁).symm
     · simp [ons_dartRev]
-  simp only [ons_decTransitionWalk, ons_decWalkExternalDarts_append]
-  rw [ons_decWalkExternalDarts_cons_external]
+  unfold ons_decTransitionWalk
+  dsimp
+  erw [ons_decWalkExternalDarts_append]
+  erw [ons_decWalkExternalDarts_cons_external]
   · simp only [ons_decWalkExternalDarts, SimpleGraph.Walk.darts_nil,
       List.filter_nil, List.map_nil, List.cons_append, List.nil_append,
       List.cons.injEq, true_and]

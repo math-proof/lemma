@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.NoDoubleWind2.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.InsideClimb
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/InsideClimb.lean -/
 /-

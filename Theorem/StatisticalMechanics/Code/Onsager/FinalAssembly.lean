@@ -29,12 +29,12 @@ theorem ons_free_energy_of_spinKacWard_all
     intro gamma hgamma hne
     have hres := ons_KacWardResidue_of_spinKacWard
       gamma hgamma hne (hall gamma)
-    simpa only [ons_torusPressureSeq] using
-      ons_free_energy_of_KacWardResidue gamma hgamma hres
+    convert ons_free_energy_of_KacWardResidue gamma hgamma hres
+    simp [ons_torusPressureSeq]
   · have hres := ons_KacWardResidue_of_spinKacWard
       beta hbeta hcrit (hall beta)
-    simpa only [ons_torusPressureSeq] using
-      ons_free_energy_of_KacWardResidue beta hbeta hres
+    convert ons_free_energy_of_KacWardResidue beta hbeta hres
+    simp [ons_torusPressureSeq]
 
 
 theorem ons_KacWardResidue_of_spinKacWard_all

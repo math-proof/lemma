@@ -44,7 +44,7 @@ instance SubQuasiHopfAlgebra.instSort : CoeSort (SubQuasiHopfAlgebra k H) (Type 
 variable (K : SubQuasiHopfAlgebra k H)
 
 /-- The base-field `k`-module structure on a sub-quasi-Hopf algebra `K`. -/
-instance SubQuasiHopfAlgebra.instModuleBase : Module k K := K.toSubalgebra.module'
+instance SubQuasiHopfAlgebra.instModuleBase : Module k K := inferInstance
 
 /-- Scalar tower `k → K → H` for a sub-quasi-Hopf algebra `K ⊆ H`. -/
 instance SubQuasiHopfAlgebra.instSTH : IsScalarTower k K H :=
@@ -53,8 +53,6 @@ instance SubQuasiHopfAlgebra.instSTH : IsScalarTower k K H :=
 /-- A sub-quasi-Hopf-algebra over a field is free as a module over the base field. -/
 instance SubQuasiHopfAlgebra.instFreekK : Module.Free k K :=
   Module.Free.of_divisionRing k K
-
-/-- A quasi-Hopf algebra over a field is nontrivial. -/
 
 variable [FiniteDimensional k H]
 

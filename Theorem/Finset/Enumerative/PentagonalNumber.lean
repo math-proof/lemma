@@ -44,7 +44,7 @@ namespace MetaMathlibExt
 [pentagonal_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 public theorem pentagonal_zero : pentagonal 0 = 0 := by
-simp [pentagonal_def]
+  simp [pentagonal_def]
 
 end MetaMathlibExt
 
@@ -230,9 +230,9 @@ public theorem mem_s0 (n : ℕ) (j : ℤ) (hj : pentagonal j ≤ n) :
     apply Finset.mem_union_right
     exact Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ n), by simp⟩
   · have hle : j.natAbs ≤ n := by
-    have h1 := natAbs_le_pentagonal j hj0
-    have h2 : ((pentagonal j : ℕ) : ℤ) ≤ (n : ℕ) := by exact_mod_cast hj
-    exact_mod_cast le_trans h1 h2
+      have h1 := natAbs_le_pentagonal j hj0
+      have h2 : ((pentagonal j : ℕ) : ℤ) ≤ (n : ℕ) := by exact_mod_cast hj
+      exact_mod_cast le_trans h1 h2
     have hm1 : 1 ≤ j.natAbs := Int.natAbs_pos.mpr hj0
     have hmM : j.natAbs ∈ Finset.filter (fun m => 1 ≤ m) (Finset.range (n + 1)) := by
       rw [Finset.mem_filter, Finset.mem_range]
@@ -240,11 +240,11 @@ public theorem mem_s0 (n : ℕ) (j : ℤ) (hj : pentagonal j ≤ n) :
     have hmR : j.natAbs ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
     obtain hle0 | hle0 := le_total 0 j
     · have hjm : ((j.natAbs : ℕ) : ℤ) = j := by
-      rw [Int.natCast_natAbs, abs_of_nonneg hle0]
+        rw [Int.natCast_natAbs, abs_of_nonneg hle0]
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨j.natAbs, hmM, hjm⟩
     · have hjm : ((j.natAbs : ℕ) : ℤ) = -j := by
-      rw [Int.natCast_natAbs, abs_of_nonpos hle0]
+        rw [Int.natCast_natAbs, abs_of_nonpos hle0]
       apply Finset.mem_union_right
       refine Finset.mem_image.mpr ⟨j.natAbs, hmR, ?_⟩
       rw [hjm, neg_neg]

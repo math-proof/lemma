@@ -1,7 +1,14 @@
 module
 
 public import Mathlib
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.PushforwardExactness.Part2
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.CategoryTheory.Limits.Preserves.Finite
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.Topology.Sheaves.Functors
+public import Mathlib.AlgebraicGeometry.Scheme
+public import Mathlib.Algebra.Category.Grp.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.PushforwardExactness
+public import Instance.PreservesFiniteLimits.SchemePushforward
 
 public section
 

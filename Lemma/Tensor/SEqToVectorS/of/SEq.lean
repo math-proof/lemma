@@ -1,7 +1,9 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Defs.Part2
-import Instance.HEqual.NDArray.NDArray
+import Def.Data.Tensor.Defs
+import Def.Logic.SEq
+import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual
 open Bool Vector
 

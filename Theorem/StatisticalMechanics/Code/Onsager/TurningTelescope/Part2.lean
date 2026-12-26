@@ -22,7 +22,9 @@ theorem ons_turnZ_telescope (n : ℕ) (d : Fin (n + 1) → Fin 4) :
   
   set F : ℕ → ZMod 4 := fun i => if h : i < n + 1 then (d ⟨i, h⟩ : ZMod 4) else 0 with hF
   have hFval : ∀ (i : ℕ) (hi : i < n + 1), F i = (d ⟨i, hi⟩ : ZMod 4) := by
-    intro i hi; rw [hF, dite_eq_left hi]
+    intro i hi
+    simp [hF, hi]
+    rfl
   have hsucc : ∀ k : Fin n, (d k.succ : ZMod 4) = F (k.val + 1) := by
     intro k
     have hk : k.val + 1 < n + 1 := by omega

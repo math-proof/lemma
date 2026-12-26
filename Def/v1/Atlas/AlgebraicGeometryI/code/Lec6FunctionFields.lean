@@ -27,7 +27,10 @@ public import Mathlib.RingTheory.Discriminant
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Mathlib.RingTheory.Localization.NormTrace
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec6FunctionFields.Part2
+public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec6FunctionFields
+public import Instance.Algebra.Type.FunctionField
+public import Instance.IsFractionRing.Type.FunctionField
+public import Instance.Field.FunctionField
 
 @[expose] public section
 

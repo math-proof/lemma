@@ -36,7 +36,7 @@ public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Cheeger
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.CompleteGraphSpectrum
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Concentration
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.CourantFischer
-public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Determinant
+public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Determinant
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.SymmetricMatrices
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.ConvexGeometry.Part2
 public import Instance.v1.Atlas.AnAlgorithmistsToolkit.code.DisjointUnion

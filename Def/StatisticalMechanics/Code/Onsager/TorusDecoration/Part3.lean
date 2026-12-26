@@ -3,10 +3,11 @@ public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Onsager.TrivalentCycles
 public import Theorem.StatisticalMechanics.Code.Onsager.TurningTelescope.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.Torus
-public import Instance.StatisticalMechanics.Code.Onsager.TorusDecoration.Part2
+public import Def.StatisticalMechanics.Code.Onsager.TorusDecoration.Part2
+public import Instance.DecidableRel.AdjOns_decGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusDecoration.lean -/
 /-

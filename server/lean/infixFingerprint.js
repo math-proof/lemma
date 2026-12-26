@@ -210,7 +210,8 @@ function indexed(op, children) {
  * (`f a (g b)`); a bare constant argument is not (`f g`).
  */
 export function infixFingerprint(json) {
-  if (Array.isArray(json)) return json.map((tree) => infix(tree).text).filter(Boolean).join('\n');
+  if (Array.isArray(json) && !(typeof json[0] === 'string' && /^[$?]\d+$/.test(json[0])))
+    return json.map((tree) => infix(tree).text).filter(Boolean).join('\n');
   return infix(json).text;
 }
 
@@ -240,6 +241,9 @@ function infix(json) {
     return { text: CONSTANT_DISPLAY.get(head), prec: ATOM };
   if (head === 'Stack') return stackText(rawChildren);
   const children = rawChildren.map((part) => infix(part)).filter((part) => part.text);
+  if (head === 'Semicolon') {
+    return { text: children.map((part) => part.text).join('; '), prec: ATOM };
+  }
   const delim = DELIM[head];
   if (delim) return delimited(delim[0], delim[1], children);
   const span = INTERVAL[head];
@@ -249,6 +253,13 @@ function infix(json) {
   const indexedOp = INDEXED[head];
   if (indexedOp && (head !== 'Prob' || rawChildren.length === 2)) return indexed(indexedOp, children);
   const binderProduct = head === 'Prod' && isBinderDomain(rawChildren[0]);
+  if (head === 'Imp' && rawChildren.length === 2 && children.length === 2) {
+    const [lhs, rhs] = children;
+    const { op, prec } = INFIX.Function;
+    // Group propositions explicitly, leaving a right-nested arrow bare.
+    const group = part => part.prec <= INFIX.Eq.prec ? `(${part.text})` : part.text;
+    return { text: `${group(lhs)} ${op} ${rhs.prec === prec ? rhs.text : group(rhs)}`, prec };
+  }
   const infixOp = binderProduct ? undefined : INFIX[head];
   if (infixOp && children.length >= 2) return chain(infixOp, children);
   const prefix = PREFIX[head];

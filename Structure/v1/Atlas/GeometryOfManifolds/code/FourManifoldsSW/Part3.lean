@@ -41,13 +41,21 @@ of Clifford multiplication, and the $L^2$ adjoint relation between $D_A^+ : \Gam
 and $D_A^- : \Gamma(S^-) \to \Gamma(S^+)$. -/
 structure DiracOperator (spinc : SpinCStructure M Ω1 Ω2) where
   frame : Fin 4 → Ω1
-  conn_plus : Fin 4 → spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsPlus
-  conn_minus : Fin 4 → spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsMinus
-  γ_linear : ∀ (ω : Ω1), IsLinearMap ℝ (spinc.γ_plus_to_minus ω)
-  γ_linear_minus : ∀ (ω : Ω1), IsLinearMap ℝ (spinc.γ_minus_to_plus ω)
+  conn_plus : letI := spinc.instACGPlus; letI := spinc.instModPlus
+    Fin 4 → spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsPlus
+  conn_minus : letI := spinc.instACGMinus; letI := spinc.instModMinus
+    Fin 4 → spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsMinus
+  γ_linear : ∀ (ω : Ω1), letI := spinc.instACGPlus; letI := spinc.instModPlus
+    letI := spinc.instACGMinus; letI := spinc.instModMinus
+    IsLinearMap ℝ (spinc.γ_plus_to_minus ω)
+  γ_linear_minus : ∀ (ω : Ω1), letI := spinc.instACGMinus; letI := spinc.instModMinus
+    letI := spinc.instACGPlus; letI := spinc.instModPlus
+    IsLinearMap ℝ (spinc.γ_minus_to_plus ω)
   L2pairingPlus : spinc.SectionsPlus → spinc.SectionsPlus → ℝ
   L2pairingMinus : spinc.SectionsMinus → spinc.SectionsMinus → ℝ
-  adjoint_relation : ∀ (ψ : spinc.SectionsPlus) (φ : spinc.SectionsMinus),
+  adjoint_relation : letI := spinc.instACGPlus; letI := spinc.instModPlus
+    letI := spinc.instACGMinus; letI := spinc.instModMinus
+    ∀ (ψ : spinc.SectionsPlus) (φ : spinc.SectionsMinus),
     L2pairingMinus
       (∑ i : Fin 4, spinc.γ_plus_to_minus (frame i) (conn_plus i ψ)) φ =
     L2pairingPlus ψ

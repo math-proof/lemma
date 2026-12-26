@@ -63,16 +63,61 @@ theorem ons_decorated_local_even (L : ℕ) [Fact (2 < L)]
   rw [show s((s, (3 : Fin 4)), (s, (2 : Fin 4))) =
       s((s, (2 : Fin 4)), (s, (3 : Fin 4))) from Sym2.eq_swap] at h3
   unfold ons_decChainEven
+  have hcast0 : ∀ x : Fin 2, ((x : ZMod 2) = (0 : ZMod 2)) ↔ x = 0 := by
+    intro x
+    fin_cases x <;> simp
+  have hbits (i : Fin 4) :
+      ((if s((s, i), ons_dartRev L (s, i)) ∈ D then (1 : Fin 2) else 0 : Fin 2) : ZMod 2) =
+        if s((s, i), ons_dartRev L (s, i)) ∈ D then (1 : ZMod 2) else 0 := by
+    split_ifs <;> simp
+  have hedges (i j : Fin 4) :
+      ((if s((s, i), (s, j)) ∈ D then (1 : Fin 2) else 0 : Fin 2) : ZMod 2) =
+        if s((s, i), (s, j)) ∈ D then (1 : ZMod 2) else 0 := by
+    split_ifs <;> simp
   constructor
-  · simpa [ons_decoratedPortBit, ons_decoratedChainBits,
-      ons_decInternalNeighbors] using h0
+  ·
+    rw [← hcast0]
+    simp [ons_decoratedPortBit, ons_decoratedChainBits]
+    convert h0
+    all_goals first | rfl | (norm_cast; simp [hbits, hedges])
   constructor
-  · simpa [ons_decoratedPortBit, ons_decoratedChainBits,
-      ons_decInternalNeighbors, add_assoc] using h1
+  ·
+    rw [← hcast0]
+    simp [ons_decoratedPortBit, ons_decoratedChainBits]
+    have hZ :
+        (((if s((s, 1), ons_dartRev L (s, 1)) ∈ D then (1 : Fin 2) else 0) +
+            (if s((s, 0), (s, 1)) ∈ D then (1 : Fin 2) else 0) +
+            (if s((s, 1), (s, 2)) ∈ D then (1 : Fin 2) else 0) : Fin 2) : ZMod 2) = 0 := by
+      norm_cast
+      simp [hbits, hedges]
+      change (@Eq (ZMod 2)
+        (((if s((s, 1), ons_dartRev L (s, 1)) ∈ D then (1 : ZMod 2) else 0) +
+            (if s((s, 0), (s, 1)) ∈ D then (1 : ZMod 2) else 0)) +
+          (if s((s, 1), (s, 2)) ∈ D then (1 : ZMod 2) else 0)) 0)
+      rw [add_assoc]
+      exact h1
+    exact (hcast0 _).mp hZ
   constructor
-  · simpa [ons_decoratedPortBit, ons_decoratedChainBits,
-      ons_decInternalNeighbors, add_assoc] using h2
-  · simpa [ons_decoratedPortBit, ons_decoratedChainBits,
-      ons_decInternalNeighbors] using h3
+  ·
+    rw [← hcast0]
+    simp [ons_decoratedPortBit, ons_decoratedChainBits]
+    have hZ :
+        (((if s((s, 2), ons_dartRev L (s, 2)) ∈ D then (1 : Fin 2) else 0) +
+            (if s((s, 1), (s, 2)) ∈ D then (1 : Fin 2) else 0) +
+            (if s((s, 2), (s, 3)) ∈ D then (1 : Fin 2) else 0) : Fin 2) : ZMod 2) = 0 := by
+      norm_cast
+      simp [hbits, hedges]
+      change (@Eq (ZMod 2)
+        (((if s((s, 2), ons_dartRev L (s, 2)) ∈ D then (1 : ZMod 2) else 0) +
+            (if s((s, 1), (s, 2)) ∈ D then (1 : ZMod 2) else 0)) +
+          (if s((s, 2), (s, 3)) ∈ D then (1 : ZMod 2) else 0)) 0)
+      rw [add_assoc]
+      exact h2
+    exact (hcast0 _).mp hZ
+  ·
+    rw [← hcast0]
+    simp [ons_decoratedPortBit, ons_decoratedChainBits]
+    convert h3
+    all_goals first | rfl | (norm_cast; simp [hbits, hedges])
 
 end StatMech.Onsager

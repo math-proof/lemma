@@ -26,11 +26,13 @@ open StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false in
 public inductive FKIsingSquareEdgeEndpoint
   | tail | head
 deriving DecidableEq, Fintype
 
 
+set_option backward.isDefEq.respectTransparency false in
 public inductive FKIsingSquareCornerTurn
   | counterclockwise | clockwise
 deriving DecidableEq, Fintype

@@ -9,13 +9,11 @@ public section
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 
-namespace CategoryTheory
-
 /--
 [Projective.of_retract_categorical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctorProjective.lean)
 -/
 @[path]
-lemma Projective.of_retract_categorical
+private lemma of_retract_categorical
   {C : Type u}
   [Category.{v} C]
   {Q Y : C}
@@ -25,22 +23,21 @@ lemma Projective.of_retract_categorical
 -- given
   (hir : i ≫ r = 𝟙 Q) :
 -- imply
-  Projective Q where factors := by
+  Projective Q where
 -- proof
-  intro E X f e he
-  haveI := he
-  obtain ⟨h', hh'⟩ := Projective.factors (r ≫ f) e
-  exact ⟨i ≫ h', by rw [Category.assoc, hh', ← Category.assoc, hir, Category.id_comp]⟩
+  factors := by
+    intro E X f e he
+    haveI := he
+    obtain ⟨h', hh'⟩ := Projective.factors (r ≫ f) e
+    exact ⟨i ≫ h', by rw [Category.assoc, hh', ← Category.assoc, hir, Category.id_comp]⟩
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [exists_nonzero_projective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctorProjective.lean)
 -/
 @[path]
-lemma exists_nonzero_projective
+private lemma exists_nonzero_projective
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -57,15 +54,13 @@ lemma exists_nonzero_projective
   have hπ : Projective.π (𝟙_ C) = 0 := hZ.eq_of_src _ _
   rw [← cancel_epi (Projective.π (𝟙_ C)), hπ, zero_comp, comp_zero]
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [covers_proj_by_proj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctorProjective.lean)
 -/
 @[path]
-lemma covers_proj_by_proj
+private lemma covers_proj_by_proj
   {k : Type w}
   [Field k]
   {C : Type u}
@@ -78,8 +73,8 @@ lemma covers_proj_by_proj
   [MonoidalCategory D]
   [Abelian D]
   [ProjectiveIsInjective D]
-  {QTF : SurjectiveQuasiTensorFunctor k C D}
-  {Q : D}
+  (QTF : SurjectiveQuasiTensorFunctor k C D)
+  (Q : D)
 -- given
   (hQ_proj : Projective Q)
   (_hQ_nz : ¬IsZero Q) :
@@ -114,15 +109,13 @@ lemma covers_proj_by_proj
   obtain ⟨r, hr⟩ := Injective.factors (𝟙 Q) t
   exact ⟨P, Projective.projective_over X, t, r, hr⟩
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [defectDichotomy_not_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctorProjective.lean)
 -/
 @[path]
-lemma defectDichotomy_not_right
+private lemma defectDichotomy_not_right
   {k : Type w}
   [Field k]
   {C : Type u}
@@ -145,11 +138,9 @@ lemma defectDichotomy_not_right
   obtain ⟨Q, hQ_proj, hQ_nz⟩ := hD_nontrivial
   obtain ⟨P', hP'_proj, hRetract⟩ := covers_proj_by_proj QTF Q hQ_proj hQ_nz
   exact h_no_summand P' hP'_proj Q hQ_proj hQ_nz hRetract
-/-- A surjective quasi-tensor functor into a target category with a nonzero
-projective object (and where projectives are injective) preserves projectives. -/
 
-end CategoryTheory
+/- A surjective quasi-tensor functor into a target category with a nonzero
+projective object (and where projectives are injective) preserves projectives. -/
 
 
 -- created on 2026-10-23
-end

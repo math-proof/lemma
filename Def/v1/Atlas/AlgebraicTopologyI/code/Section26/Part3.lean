@@ -36,7 +36,7 @@ namespace SingularCohomology
 
 /-- The diagonal $X \to X \times X$, $x \mapsto (x, x)$. -/
 def TopCat.diag (X : TopCat.{0}) : X ⟶ TopCat.of (X × X) :=
-  ⟨fun x => (x, x), by fun_prop⟩
+  TopCat.ofHom ⟨fun x => (x, x), by fun_prop⟩
 
 /-- The map on $n$th homology induced by the diagonal $X \to X \times X$. -/
 def diagHomology (R : Type) [CommRing R] (X : TopCat.{0}) (n : ℕ) :
@@ -68,7 +68,7 @@ open SingularCohomology
 /-- The homology cross product in a fixed bidegree:
 $H_p(X) \otimes_R H_q(Y) \to H_{p+q}(X \times Y)$. -/
 noncomputable def toTerminal (X : TopCat.{0}) : X ⟶ TopCat.of PUnit.{1} :=
-  ⟨fun _ => PUnit.unit, continuous_const⟩
+  TopCat.ofHom ⟨fun _ => PUnit.unit, continuous_const⟩
 
 /-- The map $H_0(X; R) \to H_0(\{\ast\}; R)$ induced by collapsing $X$ to a point. -/
 noncomputable def h0MapToTerminal
@@ -102,16 +102,13 @@ noncomputable def augmentation
     totalSingularHomology R X →ₗ[R] R :=
   (augmentationH0 R X).hom ∘ₗ DirectSum.component R ℕ (singularHomologyFamily R X) 0
 
-/-- Coassociativity of the comultiplication on $H_*(X; R)$: $(\Delta \otimes 1) \circ \Delta =
-(1 \otimes \Delta) \circ \Delta$. -/
-
 namespace SingularCohomology
 
 /-- **Corollary 26.2**. If $R$ is a PID and $H_*(X; R)$ is free over $R$, then $H_*(X; R)$ is
 a commutative graded coalgebra over $R$ (Definition 26.1): the comultiplication is induced by
 the diagonal via Künneth, the augmentation is the counit, and the structure is graded
 cocommutative. -/
-def inducedCochainMap (R : Type) [CommRing R] {X Y : TopCat.{0}} (f : X ⟶ Y) :
+noncomputable def inducedCochainMap (R : Type) [CommRing R] {X Y : TopCat.{0}} (f : X ⟶ Y) :
     singularCochainComplex R Y (ModuleCat.of R R) ⟶
     singularCochainComplex R X (ModuleCat.of R R) :=
   (HomologicalComplex.unopFunctor (ModuleCat.{0} R) (ComplexShape.down ℕ)).map
@@ -121,7 +118,7 @@ def inducedCochainMap (R : Type) [CommRing R] {X Y : TopCat.{0}} (f : X ⟶ Y) :
         (ModuleCat.of R R)).map f)).op)
 
 /-- The induced map on $n$th singular cohomology $f^* : H^n(Y; R) \to H^n(X; R)$. -/
-def singularCohomologyMap (R : Type) [CommRing R]
+noncomputable def singularCohomologyMap (R : Type) [CommRing R]
     {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ) :
     singularCohomology R Y (ModuleCat.of R R) n ⟶
     singularCohomology R X (ModuleCat.of R R) n :=
@@ -141,19 +138,19 @@ def awBackFace (p q : ℕ) : SimplexCategory.mk q ⟶ SimplexCategory.mk (p + q)
                     simp only [Fin.val_cast, Fin.val_natAdd]; omega⟩
 
 /-- The Alexander–Whitney "front" $\sigma \mapsto \sigma \circ \alpha_p$ of a $(p+q)$-simplex. -/
-def awFront (Z : TopCat.{0}) (p q : ℕ)
+noncomputable def awFront (Z : TopCat.{0}) (p q : ℕ)
     (σ : (TopCat.toSSet.obj Z).obj (Opposite.op (SimplexCategory.mk (p + q)))) :
     (TopCat.toSSet.obj Z).obj (Opposite.op (SimplexCategory.mk p)) :=
   (TopCat.toSSet.obj Z).map (awFrontFace p q).op σ
 
 /-- The Alexander–Whitney "back" $\sigma \mapsto \sigma \circ \omega_q$ of a $(p+q)$-simplex. -/
-def awBack (Z : TopCat.{0}) (p q : ℕ)
+noncomputable def awBack (Z : TopCat.{0}) (p q : ℕ)
     (σ : (TopCat.toSSet.obj Z).obj (Opposite.op (SimplexCategory.mk (p + q)))) :
     (TopCat.toSSet.obj Z).obj (Opposite.op (SimplexCategory.mk q)) :=
   (TopCat.toSSet.obj Z).map (awBackFace p q).op σ
 
 /-- Evaluate a morphism from a coproduct of copies of $R$ at a fixed index $\sigma$. -/
-def evalGen (R : Type) [CommRing R] {α : Type}
+noncomputable def evalGen (R : Type) [CommRing R] {α : Type}
     (φ : (∐ fun (_ : α) => ModuleCat.of R R) ⟶ ModuleCat.of R R) (σ : α) : R :=
   (Sigma.ι (fun (_ : α) => ModuleCat.of R R) σ ≫ φ).hom (1 : R)
 
@@ -161,7 +158,7 @@ end AlexanderWhitney
 
 /-- Evaluation of a singular $n$-cochain at a singular $n$-simplex $\sigma$, as an $R$-linear
 map $S^n(Z; R) \to R$. -/
-def evalAtSimplex (R : Type) [CommRing R] {n : ℕ} (Z : TopCat.{0}) (σ : (TopCat.toSSet.obj Z).obj
+noncomputable def evalAtSimplex (R : Type) [CommRing R] {n : ℕ} (Z : TopCat.{0}) (σ : (TopCat.toSSet.obj Z).obj
     (Opposite.op (SimplexCategory.mk n))) :
     (singularCochainComplex R Z (ModuleCat.of R R)).X n →ₗ[R] R where
   toFun φ := (Sigma.ι (fun (_ : (TopCat.toSSet.obj Z).obj

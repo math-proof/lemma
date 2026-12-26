@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace.Part2
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace.Part2
+public import Instance.Module.ResidueField.ZariskiTangentSpace
 open IsLocalRing
 public section
 

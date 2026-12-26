@@ -215,7 +215,7 @@ theorem ons_xSeamEdge_portEdge_iff {L : ℕ} [Fact (2 < L)]
     (d : ons_Dart L) :
     ons_xSeamEdge L (ons_portEdge L d) ↔ ons_xWrap d := by
   rcases d with ⟨p, mu⟩
-  fin_cases mu <;> simp only [ons_xWrap] <;> norm_num <;> simp
+  fin_cases mu <;> simp only [ons_xWrap] <;> norm_num
   · exact show ons_xSeamEdge L (ons_portEdge L (p, 0)) ↔ p.1 = -1 from by
       simp only [ons_xSeamEdge, ons_portEdge, ons_dirStep, Sym2.eq_iff,
         Prod.mk.injEq]
@@ -279,7 +279,7 @@ theorem ons_ySeamEdge_portEdge_iff {L : ℕ} [Fact (2 < L)]
     (d : ons_Dart L) :
     ons_ySeamEdge L (ons_portEdge L d) ↔ ons_yWrap d := by
   rcases d with ⟨p, mu⟩
-  fin_cases mu <;> simp only [ons_yWrap] <;> norm_num <;> simp
+  fin_cases mu <;> simp only [ons_yWrap] <;> norm_num
   · exact show ¬ons_ySeamEdge L (ons_portEdge L (p, 0)) from by
       rintro ⟨x, heq⟩
       simp only [ons_portEdge, ons_dirStep, Sym2.eq_iff, Prod.mk.injEq] at heq

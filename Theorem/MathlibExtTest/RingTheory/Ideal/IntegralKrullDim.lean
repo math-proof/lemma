@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/Ideal/IntegralKrullDim.lean -/
 module
 
-public import Theorem.Int.Ideal.IntegralKrullDim
+public import Lemma.Int.Ideal.IntegralKrullDim
 
 public section
 

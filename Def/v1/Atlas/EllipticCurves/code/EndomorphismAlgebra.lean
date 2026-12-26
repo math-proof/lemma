@@ -19,7 +19,7 @@ public import Structure.v1.Atlas.EllipticCurves.code.EndomorphismAlgebra
 open NumberField
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EndomorphismAlgebra.lean -/
 /-

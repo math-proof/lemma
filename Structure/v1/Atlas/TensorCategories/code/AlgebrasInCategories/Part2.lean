@@ -29,8 +29,6 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 variable (A : C) [MonObj A]
 
-attribute [reassoc (attr := simp)] RightModObj.act_unit RightModObj.act_assoc
-
 /-- A right module over the algebra `A` packaged as a bundled structure: an underlying
 object `X : C` together with a right action `mod : RightModObj A X`. -/
 structure RightMod_ where

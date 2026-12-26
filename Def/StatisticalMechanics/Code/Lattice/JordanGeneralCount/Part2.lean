@@ -18,7 +18,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanGeneralCount.Part3
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanGeneralCount.lean -/
 /-

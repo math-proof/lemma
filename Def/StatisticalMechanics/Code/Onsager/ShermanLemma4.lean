@@ -31,7 +31,6 @@ def ons_orbitSetoid (E : Type*) [Fintype E] [DecidableEq E] (n : ℕ) [NeZero n]
   iseqv :=
     { refl := fun _ => ⟨0, rfl⟩
       symm := by
-        constructor
         rintro v w ⟨j, rfl⟩
         refine ⟨(n - 1) * j, ?_⟩
         have hmul : (n - 1) * j + j = n * j := by

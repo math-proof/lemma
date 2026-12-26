@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngleHomotopy.P
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardShearPhaseHomotopy
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardShearPhaseHomotopy.lean -/
 /-

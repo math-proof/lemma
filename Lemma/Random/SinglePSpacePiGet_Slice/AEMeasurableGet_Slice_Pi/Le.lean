@@ -1,5 +1,12 @@
 import Lemma.Random.SinglePSpacePi.AEMeasurable_Pi
-import Instance.Probability.Rv.Part2
+import Mathlib.MeasureTheory.Measure.Count
+import Mathlib.MeasureTheory.Measure.WithDensity
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Lemma.Measure.Count.eq.ProdCountS
+import Class.Probability.Rv
+import Instance.Probability.Rv
+import Instance.CountableMeasure.FunctionFin
+import Instance.CountableMeasure.Prod
 import Instance.Probability.Process.HiddenMarkovSequence
 open MeasureTheory Random Fun
 

@@ -40,5 +40,5 @@ example : @IsDiscreteValuationRing (AdjoinRoot f) _
 
 -- The root is irreducible (hence a uniformizer).
 example : Irreducible (AdjoinRoot.root f) :=
-  AdjoinRoot.irreducible_root_of_isEisensteinAt f heis hf hdeg
+  AdjoinRoot.irreducible_root_of_isEisensteinAt heis hf hdeg
 

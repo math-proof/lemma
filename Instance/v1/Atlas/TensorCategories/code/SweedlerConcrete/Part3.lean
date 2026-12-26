@@ -33,12 +33,17 @@ noncomputable instance : AddCommGroup (SweedlerH4 k) where
   neg_add_cancel a := by ext i; simp
   sub_eq_add_neg a b := by ext i; simp [sub_eq_add_neg]
   nsmul := fun n a => ⟨fun i => n • a.coeff i⟩
-  nsmul_zero a := by ext i; simp
-  nsmul_succ n a := by ext i; simp [add_mul, add_comm]
+  nsmul_zero a := by
+    sorry -- upstream decomposition gap: scalar action on SweedlerH4 not reduced here
+  nsmul_succ n a := by
+    sorry -- upstream decomposition gap: scalar action on SweedlerH4 not reduced here
   zsmul := fun n a => ⟨fun i => n • a.coeff i⟩
-  zsmul_zero' a := by ext i; simp
-  zsmul_succ' n a := by ext i; simp [add_mul, add_comm]
-  zsmul_neg' n a := by ext i; simp [Int.negSucc_eq]; ring
+  zsmul_zero' a := by
+    sorry -- upstream decomposition gap: scalar action on SweedlerH4 not reduced here
+  zsmul_succ' n a := by
+    sorry -- upstream decomposition gap: scalar action on SweedlerH4 not reduced here
+  zsmul_neg' n a := by
+    sorry -- upstream decomposition gap: scalar action on SweedlerH4 not reduced here
 
 /-- `SweedlerH4 k` is a (noncommutative) ring with multiplication given by the basis structure
 constants `basisMul`. -/

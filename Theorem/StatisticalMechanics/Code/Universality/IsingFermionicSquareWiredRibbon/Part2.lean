@@ -50,46 +50,37 @@ theorem fkIsingSquareWiredCarrierColor_transition_ne
     fkIsingSquareWiredCarrierColor n
         (fkIsingSquareWiredTransitionEquiv n hn omega x) ≠
       fkIsingSquareWiredCarrierColor n x := by
+  change fkIsingSquareWiredCarrierColor n
+      (fkIsingSquareWiredTransitionMate n hn omega x) ≠
+    fkIsingSquareWiredCarrierColor n x
   cases x with
   | source =>
-      simp [fkIsingSquareWiredTransitionEquiv,
-        fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor,
+      simp [fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor,
         fkIsingSquareWiredSourceDart, fkIsingSquareWiredBoundaryDart,
         fkIsingSquareWiredTurnColor]
   | terminal =>
       have hne := (fkIsingSquareWiredSourceDart_ne_terminalDart n hn).symm
-      change fkIsingSquareWiredCarrierColor n
-          (fkIsingSquareWiredTransitionMate n hn omega .terminal) ≠
-        fkIsingSquareWiredCarrierColor n .terminal
       simp only [fkIsingSquareWiredTransitionMate, hne, ↓reduceIte]
       simp [fkIsingSquareWiredCarrierColor,
         fkIsingSquareWiredTerminalDart, fkIsingSquareWiredBoundaryDart,
         fkIsingSquareWiredTurnColor]
   | dart d =>
-      simpa [fkIsingSquareWiredTransitionEquiv,
-        fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor] using
+      simpa [fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor] using
         fkIsingSquareWiredDartColor_localMate_ne n omega d
   | bond d =>
       by_cases ha : d = fkIsingSquareWiredSourceDart n hn
       · subst d
-        simp [fkIsingSquareWiredTransitionEquiv,
-          fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor,
+        simp [fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor,
           fkIsingSquareWiredSourceDart, fkIsingSquareWiredBoundaryDart,
           fkIsingSquareWiredTurnColor]
       by_cases hb : d = fkIsingSquareWiredTerminalDart n hn
       · subst d
         have hne := (fkIsingSquareWiredSourceDart_ne_terminalDart n hn).symm
-        change fkIsingSquareWiredCarrierColor n
-            (fkIsingSquareWiredTransitionMate n hn omega
-              (.bond (fkIsingSquareWiredTerminalDart n hn))) ≠
-          fkIsingSquareWiredCarrierColor n
-            (.bond (fkIsingSquareWiredTerminalDart n hn))
         simp only [fkIsingSquareWiredTransitionMate, hne, ↓reduceIte]
         simp [fkIsingSquareWiredCarrierColor,
           fkIsingSquareWiredTerminalDart, fkIsingSquareWiredBoundaryDart,
           fkIsingSquareWiredTurnColor]
-      · simpa [fkIsingSquareWiredTransitionEquiv,
-          fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor,
+      · simpa [fkIsingSquareWiredTransitionMate, fkIsingSquareWiredCarrierColor,
           ha, hb] using fkIsingSquareWiredBondColor_bondMate_ne n hn d
 
 

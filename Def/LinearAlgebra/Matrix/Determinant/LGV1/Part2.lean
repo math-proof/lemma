@@ -7,7 +7,8 @@ module
 
 public import Mathlib
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
-public import Instance.LinearAlgebra.Matrix.Determinant.LGV1.Part2
+public import Inductive.LinearAlgebra.Matrix.Determinant.LGV1
+public import Instance.Fintype.LatticeStep
 
 @[expose] public section
 

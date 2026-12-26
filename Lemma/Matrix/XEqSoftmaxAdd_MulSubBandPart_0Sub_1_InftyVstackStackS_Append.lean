@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Lemma.Matrix.Lt0SumExpGet
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
@@ -154,7 +155,7 @@ private lemma main
       else
         0 := by
     have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-    simp only [Matrix.band_part, Matrix.of_apply, Matrix.exp, Exp.exp]
+    simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Matrix.exp, Exp.exp]
     have hband :
       (-((0 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧ (j : ℤ) - (i : ℤ) ≤ ((u - 1 : ℕ) : ℤ) ∧
         ((1 : ℕ) : ℤ) ∣ (j : ℤ) - (i : ℤ) + ((0 : ℕ) : ℤ)) ↔
@@ -364,7 +365,7 @@ private lemma tf
       else
         0 := by
     have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-    simp only [Matrix.band_part, Matrix.of_apply, Matrix.exp, Exp.exp]
+    simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Matrix.exp, Exp.exp]
     have hband :
       (-((0 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧ (j : ℤ) - (i : ℤ) ≤ ((u - 1 : ℕ) : ℤ) ∧
         ((1 : ℕ) : ℤ) ∣ (j : ℤ) - (i : ℤ) + ((0 : ℕ) : ℤ)) ↔
@@ -952,6 +953,8 @@ private lemma upper_triangle
     rw [show (r + 1 - 1 : ℕ) = r.val by omega] at hpos
     rw [Real.exp_sub, Real.exp_log hpos]
   convert main (u := u) (n := n) A
+  dsimp only
+  congr!
   ·
     next x =>
     funext c
@@ -1147,6 +1150,7 @@ private lemma upper_triangle_tf
       (M - v) r c = M r c - v r 0 := rfl
     have htrS (v : Fin n → ℝ*) : (((v : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ) r 0 = v r := rfl
     unfold zS
+    dsimp only at hstackS
     rw [sub_getS, htrS, hstackS]
   have hzR (r : Fin n) (c : Fin (u ⊓ n)) :
     z r c =
@@ -1208,6 +1212,7 @@ private lemma upper_triangle_tf
           rw [dite_eq_right hcond, dite_eq_right hc]
           simp
     unfold z
+    dsimp only at hstack
     rw [sub_get, htr, hstack]
   have hvalidS (r : Fin n) (c : Fin (u ⊓ n)) (hc : r.val + c.val < n) :
     (zS r c).exp = ((Real.exp (z r c) : ℝ) : ℝ*) := by
@@ -1597,6 +1602,7 @@ private lemma biased_upper_triangle
         exact mul_one (-∞ : ℝ*)
   have hb : (Matrix.hstack ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) (0 : ℝ* ^ [n, n ⊓ u - 1]) : ℝ* ^ [n, n ⊓ u]) + B A = B (A + H • 1) := by
     ext i j
+    dsimp only at hH
     rw [Matrix.add_apply, hH, hstack, hstack]
     if hin : (i : ℕ) + j < n then
       rw [dite_eq_left hin, dite_eq_left hin]
@@ -1849,6 +1855,7 @@ private lemma biased_upper_triangle_tf
         exact mul_one (-∞ : ℝ*)
   have hb : (Matrix.hstack ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) (0 : ℝ* ^ [n, u ⊓ n - 1]) : ℝ* ^ [n, u ⊓ n]) + B A = B (A + H • 1) := by
     ext i j
+    dsimp only at hH
     rw [Matrix.add_apply, hH, hstack, hstack]
     if hin : (i : ℕ) + j < n then
       rw [dite_eq_left hin, dite_eq_left hin]
@@ -2153,4 +2160,4 @@ private lemma bilinear_matrix_attention_biased_upper_triangle_tf
 
 
 -- created on 2022-01-02
--- updated on 2026-12-24
+-- updated on 2026-12-25

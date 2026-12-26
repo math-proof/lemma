@@ -32,9 +32,13 @@ theorem sixVertexLower_eq_self_iff {N n : ℕ} (x : SixVertexSector N n)
     have hi := congrArg (fun f : Fin n ↪o Fin N => (f i).val)
       (sixVertexSectorPosition_lower x)
     rw [hx] at hi
-    simp only [lowerSectorEmbedding, OrderEmbedding.coe_ofStrictMono] at hi
-    simp only [OrderEmbedding.coe_ofStrictMono, Fin.val_castLE]
-    omega
+    have hlow : (lowerSectorEmbedding (sixVertexSectorPosition x) i).val =
+        max i.val ((sixVertexSectorPosition x i).val - 1) := by
+      simp [lowerSectorEmbedding]
+      rfl
+    rw [hlow] at hi
+    have hpack : (sixVertexSectorPosition x i).val = i.val := by omega
+    simpa [Fin.val_castLE] using hpack
   · rintro rfl
     apply (Set.powersetCard.ofFinEmbEquiv (n := n) (I := Fin N)).symm.injective
     change sixVertexSectorPosition (sixVertexLowerSector (sixVertexPackedSector N n hn)) =

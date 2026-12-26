@@ -20,7 +20,8 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-public import Instance.v1.Atlas.DifferentialAnalysis.code.SobolevEmbedding.Part2
+public import Structure.v1.Atlas.DifferentialAnalysis.code.SobolevEmbedding.Part2
+public import Instance.CoeFun.SobolevSpaceWeak.Fun_FunctionEuclideanSpaceRealFin_Complex
 
 @[expose] public section
 

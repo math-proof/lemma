@@ -48,12 +48,14 @@ theorem fkIsingSquareWiredBoundaryDart_injective (n : Nat) (hn : 0 < n) :
       (fkIsingSquareDartEndpoint n d, fkIsingSquareDartDirection n d,
         d.2)) h
   cases i <;> cases j <;>
-    simp [fkIsingSquareWiredBoundaryDart, fkIsingSquareMarkedA,
-      fkIsingSquareMarkedB, fkIsingSquareLeftVerticalLower,
-      fkIsingSquareLeftVerticalUpper] at hkey ⊢
+    simp [fkIsingSquareWiredBoundaryDart] at hkey ⊢
+  all_goals try
+    simp only [fkIsingSquareDirectionDart_endpoint,
+      fkIsingSquareDirectionDart_direction] at hkey
   all_goals try
     have hv := congrArg (fun x : (fkSquareBoxPlanar n).V => x.1 1) hkey.1
-    simp at hv
+    simp [fkIsingSquareMarkedA, fkIsingSquareMarkedB,
+      fkIsingSquareLeftVerticalLower, fkIsingSquareLeftVerticalUpper] at hv
     omega
 
 end

@@ -15,7 +15,7 @@ private lemma ker_completionResidueMap_eq
   [CommRing A] [IsDedekindDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
   {𝔭 : HeightOneSpectrum A} :
 -- imply
-  RingHom.ker (𝔭.completionResidueMap (K := by
+  RingHom.ker (𝔭.completionResidueMap (K := K)) = 𝔭.asIdeal := by
 -- proof
   apply IsDedekindDomain.HeightOneSpectrum.ker_completionResidueMap 𝔭
 
@@ -27,9 +27,10 @@ private lemma surjective_completionResidueMap_eq
   [CommRing A] [IsDedekindDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
   {𝔭 : HeightOneSpectrum A} :
 -- imply
-  Function.Surjective (𝔭.completionResidueMap (K := by
+  Function.Surjective (𝔭.completionResidueMap (K := K)) := by
 -- proof
   apply IsDedekindDomain.HeightOneSpectrum.surjective_completionResidueMap 𝔭
 
 
 -- created on 2026-10-20
+-- updated on 2026-12-26

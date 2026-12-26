@@ -2,23 +2,65 @@ module
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part8
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Simple
+public import Mathlib.CategoryTheory.Preadditive.Schur
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import Mathlib.Algebra.Category.FGModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Module.Projective
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
+public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Abbrev.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part5
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
+public import Theorem.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part3
+public import Theorem.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part4
+public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
+public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Instance.RigidCategory.Vec
+public import Instance.Projective.Type
+public import Instance.EnoughProjectives.Brace
+public import Instance.FiniteTensorCategory.Type.Brace
 
 public section
 
-open CategoryTheory
+open CategoryTheory Limits
 open MonoidalCategory
 open scoped TensorProduct
 open TensorCategories
 
 
-namespace CategoryTheory
 
 /--
 [FiniteTensorCategory.enough_projectives](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma FiniteTensorCategory.enough_projectives
+private lemma enough_projectives
   {k : Type w}
   [Field k]
   {C : Type u}
@@ -29,15 +71,13 @@ lemma FiniteTensorCategory.enough_projectives
 -- proof
   FiniteTensorCategory.enoughProj k
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [FiniteTensorCategory.hom_finite_dimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma FiniteTensorCategory.hom_finite_dimensional
+private lemma hom_finite_dimensional
   {k : Type w}
   [Field k]
   {C : Type u}
@@ -49,15 +89,13 @@ lemma FiniteTensorCategory.hom_finite_dimensional
 -- proof
   FiniteTensorCategory.homFiniteDim X Y
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [Simple.indecomposable'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma Simple.indecomposable'
+private lemma indecomposable'
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -68,15 +106,13 @@ lemma Simple.indecomposable'
 -- proof
   indecomposable_of_simple X
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [projective_cover_simple_indecomposable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma projective_cover_simple_indecomposable
+private lemma projective_cover_simple_indecomposable
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -136,26 +172,24 @@ lemma projective_cover_simple_indecomposable
         _ = 0 := comp_zero
     by_cases hgA : gA = 0
     · have hgB : gB ≠ 0 := by
-      intro hgB0
-      have h0 : φ.inv ≫ π = 0 := by
-        apply biprod.hom_ext'
-        · simp [show biprod.inl ≫ (φ.inv ≫ π) = gA from by simp [gA], hgA]
-        · simp [show biprod.inr ≫ (φ.inv ≫ π) = gB from by simp [gB], hgB0]
-      exact (indecomposable_of_simple X).1
-        (IsZero.of_epi_eq_zero π
-          (by rw [show π = φ.hom ≫ (φ.inv ≫ π) from by simp, h0, comp_zero]))
+        intro hgB0
+        have h0 : φ.inv ≫ π = 0 := by
+          apply biprod.hom_ext'
+          · simp [show biprod.inl ≫ (φ.inv ≫ π) = gA from by simp [gA], hgA]
+          · simp [show biprod.inr ≫ (φ.inv ≫ π) = gB from by simp [gB], hgB0]
+        exact (indecomposable_of_simple X).1
+          (IsZero.of_epi_eq_zero π
+            (by rw [show π = φ.hom ≫ (φ.inv ≫ π) from by simp, h0, comp_zero]))
       left; exact aux_A_zero (epi_of_nonzero_to_simple hgB)
     · right; exact aux_B_zero (epi_of_nonzero_to_simple hgA)
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [nonzero_of_epi_to_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma nonzero_of_epi_to_simple
+private lemma nonzero_of_epi_to_simple
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -169,15 +203,13 @@ lemma nonzero_of_epi_to_simple
   intro hf
   exact id_nonzero Y ((cancel_epi f).mp (by rw [hf]; simp))
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [HasRegularObject.regularObj_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma HasRegularObject.regularObj_coeff
+private lemma regularObj_coeff
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -186,17 +218,15 @@ lemma HasRegularObject.regularObj_coeff
 -- imply
   h.regularObj.coeff i = h.fpData.fpDimSimple i := by
 -- proof
-  simp [regularObj]
+  exact FiniteTensorCategoryFPData.regularObject_coeff (D := h.fpData) (i := i)
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [HasRegularObject.regularCoeff_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma HasRegularObject.regularCoeff_pos
+private lemma regularCoeff_pos
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -205,20 +235,24 @@ lemma HasRegularObject.regularCoeff_pos
 -- imply
   h.regularCoeff i > 0 := by
 -- proof
-  simp only [regularCoeff, regularObj_coeff]
-  exact h.fpData.fpDimSimple_pos i
+  simpa [HasRegularObject.regularCoeff, HasRegularObject.regularObj] using
+    FiniteTensorCategoryFPData.regularObject_coeff (D := h.fpData) (i := i) ▸
+      h.fpData.fpDimSimple_pos i
 
-end CategoryTheory
 
-namespace CategoryTheory
 
 /--
 [fpdimCat_ge_fpdimProjUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
 -/
 @[path]
-lemma fpdimCat_ge_fpdimProjUnit
+private lemma fpdimCat_ge_fpdimProjUnit
   {C : Type u}
-  [Category.{v} C] :
+  [Category.{v} C]
+  [MonoidalCategory C]
+  [Abelian C]
+  [EnoughProjectives C]
+  [HasCategoricalFPdim C]
+  [h : HasFPdimInequality C] :
 -- imply
   HasCategoricalFPdim.fpdimCat (C := C) > h.fpdimProjUnit := by
 -- proof
@@ -230,7 +264,6 @@ lemma fpdimCat_ge_fpdimProjUnit
       apply mul_le_mul_of_nonneg_right hN (le_of_lt h.fpdimProjUnit_pos)
     _ = h.fpdimProjUnit := one_mul _
 
-end CategoryTheory
 
 /--
 [endo_isIso_of_comp_epi_eq_of_localEnd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
@@ -248,11 +281,11 @@ private lemma endo_isIso_of_comp_epi_eq_of_localEnd_eq
   [Epi π]
   {f : End P}
 -- given
-  (hf : f ≫ π = π) :
+  (hf : f.asHom ≫ π = π) :
 -- imply
-  IsIso f := by
+  IsIso f.asHom := by
 -- proof
-  apply CategoryTheory.endo_isIso_of_comp_epi_eq_of_localEnd π f hf
+  exact CategoryTheory.endo_isIso_of_comp_epi_eq_of_localEnd π f hf
 
 /--
 [HasRegularObject.fpDimProjCover_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
@@ -267,7 +300,7 @@ private lemma fpDimProjCover_pos_eq
 -- imply
   h.fpDimProjCover i > 0 := by
 -- proof
-  apply CategoryTheory.HasRegularObject.fpDimProjCover_pos i
+  exact h.fpData.fpDimProjCover_pos i
 
 /--
 [HasRegularObject.fpdimRegular_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)
@@ -281,7 +314,7 @@ private lemma fpdimRegular_eq_eq
 -- imply
   HasRegularObject.fpdimRegular (C := C) = ∑ i : h.ι, h.regularCoeff i * h.fpDimProjCover i := by
 -- proof
-  apply CategoryTheory.HasRegularObject.fpdimRegular_eq
+  exact CategoryTheory.HasRegularObject.fpdimRegular_eq
 
 /--
 [HasRegularObject.fpdimRegular_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean)

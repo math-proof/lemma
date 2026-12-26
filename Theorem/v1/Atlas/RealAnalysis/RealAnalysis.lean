@@ -32,7 +32,7 @@ public import Theorem.Real.Atlas.v1.RealAnalysis.code.FunctionSequences.Intercha
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.FunctionSequences.WeierstrassApprox
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Integration.FTC
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Integration.Properties
-public import Theorem.Real.Atlas.v1.RealAnalysis.code.RealNumbers.AbsoluteValue
+public import Lemma.Real.Atlas.v1.RealAnalysis.code.RealNumbers.AbsoluteValue
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.RealNumbers.Basic
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.RealNumbers.Uncountability
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Sequences.Cauchy

@@ -125,12 +125,11 @@ theorem jkd_keepResidue_witness_square :
     ((whb_faceRegion (jei_pushGraph jbc_Pce ⊥)).deleteEdges
         {s(![(0:ℤ), 0], ![(0:ℤ), -1])}).Reachable ![(0:ℤ), 0] ![(0:ℤ), -1] := by
   refine ⟨bot_le, jbc_Pce_Gadj, ?_, ?_, jkd_shared_bottom, ?_, jkd_witness_square_reach⟩
-  · rw [SimpleGraph.bot_adj]; exact not_false
+  · intro h; exact (SimpleGraph.bot_adj _ _).mp h
   · exact jkd_latadj (by rw [Fin.sum_univ_two]; norm_num)
   · 
     intro h
-    rw [SimpleGraph.reachable_bot] at h
-    exact jbc_v0_ne_v1 h
+    exact jbc_v0_ne_v1 ((SimpleGraph.reachable_bot).mp h)
 
 
 theorem jkd_keepResidue_witness_consistent (hres : whc_WhitneyColoringResidue) :
@@ -138,11 +137,11 @@ theorem jkd_keepResidue_witness_consistent (hres : whc_WhitneyColoringResidue) :
         {s(![(0:ℤ), 0], ![(0:ℤ), -1])}).Reachable ![(0:ℤ), 0] ![(0:ℤ), -1] := by
   have hkeep := jkd_keepResidue_of_windingColoring hres jbc_Pce
   have hna : ¬ (⊥ : SimpleGraph jbc_Pce.V).Adj jbc_v0 jbc_v1 := by
-    rw [SimpleGraph.bot_adj]; exact not_false
+    intro h; exact (SimpleGraph.bot_adj _ _).mp h
   have hfg : (hypercubicLattice 2).Adj ![(0:ℤ), 0] ![(0:ℤ), -1] := by
     exact jkd_latadj (by rw [Fin.sum_univ_two]; norm_num)
   have hnr : ¬ (⊥ : SimpleGraph jbc_Pce.V).Reachable jbc_v0 jbc_v1 := by
-    intro h; rw [SimpleGraph.reachable_bot] at h; exact jbc_v0_ne_v1 h
+    intro h; exact jbc_v0_ne_v1 ((SimpleGraph.reachable_bot).mp h)
   exact hkeep ⊥ bot_le jbc_Pce_Gadj hna hfg jkd_shared_bottom hnr
 
 

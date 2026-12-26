@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.ShermanLemma4.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.ShermanSplit.Part5
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/ShermanReroot.lean -/
 /-

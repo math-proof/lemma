@@ -1,6 +1,6 @@
 module
 public import Theorem.ZMod.Any_Nonempty_ZModPow
-public import Theorem.Ideal.Any_And_Le.of.Ne_Top
+public import Lemma.Ideal.Any_And_Le.of.Ne_Top
 public import Lemma.Fin.Any_EqToBilin'AndIsSymm.is.IsSymmToMatrix'
 public import Theorem.Nat.IsPGroupG.is.CardG.eq.Pow
 public import Theorem.Set.SMul.of.In_SMul
@@ -8,15 +8,15 @@ public import Theorem.Int.OrderOf.eq.ZeroAndInjectiveOrOrderOf.Gt_0AndCard.eq.Or
 public import Lemma.Fin.AddFinrankS.eq.Finrank
 public import Lemma.Submodule.Eq_Top.of.Eq_Bot.AddFinrankS.eq.Finrank
 public import Theorem.Matrix.In_SpectrumF.is.IsRootCharpoly
-public import Theorem.Nat.Any_Eq_AddSquareS.is.All_Even_PadicValNat
+public import Lemma.Nat.Any_Eq_AddSquareS.is.All_Even_PadicValNat
 public import Theorem.Rat.IsCyclicG
 public import Lemma.Fin.Nonempty_OrthonormalBasis_Fin_FinrankVV
 public import Theorem.Nat.CardG.eq.MulIndexCard
-public import Theorem.Matrix.Rank
+public import Lemma.Matrix.Rank
 public import Theorem.Int.IsNoetherianRing.is.All_IsNoetherian
-public import Theorem.Polynomial.IsNoetherianRingPolynomial
+public import Lemma.Polynomial.IsNoetherianRingPolynomial
 public import Theorem.Set.Normal.is.All_EqSSMul
-public import Theorem.Nat.Nontrivial_CenterG.of.IsPGroupG
+public import Lemma.Nat.Nontrivial_CenterG.of.IsPGroupG
 public import Theorem.Int.Any_Nonempty.is.Any_And_Ne_0AndNe_1
 public import Lemma.Nat.SurjectiveMk'.EqKerMk'
 public import Theorem.Matrix.MulMulStar.eq.Diagonal.of.IsStarNormal
@@ -37,9 +37,9 @@ public import Lemma.Ideal.All_PrimeAndAssociatedProdNormalizedFactors.of.Ne_Bot
 public import Theorem.Ideal.IsMaximal.is.Ne_TopAndAll_EqOrEq_Top
 public import Theorem.Real.Plane.eq.AddLinearIsometryEquiv
 public import Lemma.MvPolynomial.All_Eq.Unique
-public import Theorem.Nat.EqMulS
+public import Lemma.Nat.EqMulS
 public import Theorem.MonoidAlgebra.Any_IsCompl
-public import Theorem.Int.Eq_1.of.IsUnit
+public import Lemma.Int.Eq_1.of.IsUnit
 public import Theorem.Matrix.A.eq.SubMulS
 public import Theorem.Nat.Any_EqCardPow_FactorizationCard.All_EqToSubgroupMapToSubgroupAndAll_All_Any_Le_MapToSubgroupAndCard.dvd.DivCardPow_FactorizationCardAndCard
 public import Lemma.Fin.IsConj.is.CycleType
@@ -65,7 +65,7 @@ public import Def.v1.Atlas.AlgebraNotes.code.GroupHomomorphisms
 public import Theorem.v1.Atlas.AlgebraNotes.code.Groups
 public import Def.v1.Atlas.AlgebraNotes.code.IdealFactorization.Part2
 public import Instance.v1.Atlas.AlgebraNotes.code.Ideals
-public import Theorem.Ideal.Span.eq.SpanGcd
+public import Lemma.Ideal.Span.eq.SpanGcd
 public import Def.v1.Atlas.AlgebraNotes.code.Isometries
 public import Theorem.v1.Atlas.AlgebraNotes.code.JordanCyclicBasis
 public import Def.v1.Atlas.AlgebraNotes.code.JordanForm

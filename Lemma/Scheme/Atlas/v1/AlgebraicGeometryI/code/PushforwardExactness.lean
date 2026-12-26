@@ -1,6 +1,13 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.PushforwardExactness.Part2
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.CategoryTheory.Limits.Preserves.Finite
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.Topology.Sheaves.Functors
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Algebra.Category.Grp.Basic
+import Def.v1.Atlas.AlgebraicGeometryI.code.PushforwardExactness
+import Instance.PreservesFiniteLimits.SchemePushforward
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopCat PushforwardExactness
 
 

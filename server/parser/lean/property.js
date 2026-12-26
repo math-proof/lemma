@@ -49,6 +49,11 @@ export class LeanProperty extends LeanBinary {
         return attr instanceof L.LeanToken ? attr.text || "" : "";
     }
 
+    /** `Name.{u, v}` universe application: the brace is not a field or operand. */
+    get isUniverseApplication() {
+        return this.rhs instanceof L.LeanBrace && LeanProperty.isNamespace(this.lhs);
+    }
+
     get pathToken() {
         const field = this.fieldName;
         // `band_part` → `BandPart`: snake_case members are PascalCase in fingerprints.
@@ -64,6 +69,7 @@ export class LeanProperty extends LeanBinary {
      * (`obj.attribute a b`).
      */
     toJSON(ctx = { leaves: new Map() }) {
+        if (this.isUniverseApplication) return { [this.lhs.text]: [] };
         if (!this.fieldName) return super.toJSON(ctx);
         // `Complex.I` / `Complex.ImaginaryUnit` is a nullary constant: literal leaf `I`.
         if ((this.fieldName === 'I' || this.fieldName === 'ImaginaryUnit') &&
@@ -152,7 +158,7 @@ export class LeanProperty extends LeanBinary {
 
     is_indented() {
         const parent = this.parent;
-        return parent instanceof L.LeanArgsCommaNewLineSeparated ||
+        return L.LeanArgsCommaSeparated.startsNewLine(this) ||
             parent instanceof L.LeanArgsNewLineSeparated ||
             parent instanceof L.LeanStatements ||
             (parent instanceof L.LeanArgsIndented && parent.rhs === this) ||
@@ -191,22 +197,17 @@ export class LeanProperty extends LeanBinary {
         return false;
     }
 
+    get isElementwiseExp() {
+        return this.fieldName === 'exp' &&
+            !(this.lhs instanceof L.LeanToken && ['Real', 'Complex', 'Exp'].includes(this.lhs.text));
+    }
+
     latexArgs(syntax = null) {
         const [lhs, rhs] = this.args;
-        var arg;
         if (rhs instanceof L.LeanToken) {
             switch (rhs.text) {
                 case 'exp':
-                    arg = '%s';
-                    if (lhs instanceof L.LeanToken) {
-                        switch (lhs.text) {
-                            case 'Real':
-                            case 'Complex':
-                            case 'Exp':
-                                arg = null;
-                        }
-                    }
-                    if (arg) {
+                    if (this.isElementwiseExp) {
                         let base = this.lhs;
                         if (base instanceof L.LeanParenthesis && base.isLatexArgAscription())
                             base = L.LeanParenthesis.peelNestedTermAscription(base.latexContentArg().lhs);
@@ -330,20 +331,10 @@ export class LeanProperty extends LeanBinary {
 
     latexFormat() {
         const [lhs, rhs] = this.args;
-        var arg;
         if (rhs instanceof L.LeanToken) {
             switch (rhs.text) {
                 case 'exp':
-                    arg = '%s';
-                    if (lhs instanceof L.LeanToken) {
-                        switch (lhs.text) {
-                            case 'Real':
-                            case 'Complex':
-                            case 'Exp':
-                                arg = null;
-                        }
-                    }
-                    if (arg) {
+                    if (this.isElementwiseExp) {
                         return '{\\color{RoyalBlue} e} ^ {%s}';
                     }
                     break;

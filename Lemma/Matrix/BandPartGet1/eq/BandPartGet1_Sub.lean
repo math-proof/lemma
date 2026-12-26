@@ -7,17 +7,18 @@ open scoped Matrix
 
 
 /--
-For a rectangular all-ones matrix over the hyperreals, widening the lower band reach from `m - 1`
-to `m` changes nothing when the upper reach is `0`.
+For a rectangular all-ones matrix over the hyperreals, a lower reach of `m` covers every row,
+so the band is exactly the lower triangle.
 -/
 @[path]
 private lemma main
   {m n : ℕ} :
 -- imply
   (𝟙[m, n] : ℝ* ^ [m, n]).band_part m 0 =
-    (𝟙[m, n] : ℝ* ^ [m, n]).band_part (m - 1) 0 := by
+    (𝟙[m, n] : ℝ* ^ [m, n]).tril :=
 -- proof
-  exact BandPart.of.Ge_Sub_1 (Nat.sub_le m 1)
+  BandPart.of.Ge_Sub_1 (m.sub_le 1)
 
 
 -- created on 2026-12-09
+-- updated on 2026-12-25

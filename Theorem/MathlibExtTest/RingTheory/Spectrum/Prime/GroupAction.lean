@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/Spectrum/Prime/GroupAction.lean -/
 module
 
-public import Theorem.Int.Spectrum.Prime.GroupAction
+public import Lemma.Int.Spectrum.Prime.GroupAction
 open scoped Pointwise
 
 /-!
@@ -20,7 +20,7 @@ example {G R : Type*} [Group G] [CommSemiring R] [MulSemiringAction G R] :
 example {G R : Type*} [Group G] [CommSemiring R] [MulSemiringAction G R]
     (g : G) (p : PrimeSpectrum R) :
     (g • p).asIdeal = g • p.asIdeal :=
-  PrimeSpectrum.smul_asIdeal g p
+  PrimeSpectrum.smul_asIdeal (g := g) (p := p)
 
 example {G R : Type*} [Group G] [CommSemiring R] [MulSemiringAction G R]
     (p : PrimeSpectrum R) : (1 : G) • p = p :=

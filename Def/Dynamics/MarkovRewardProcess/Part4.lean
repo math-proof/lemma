@@ -3,7 +3,9 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Def.Probability.Process.MarkovChainTrajectory.Part2
 public import Lemma.Matrix.Any_And_Stationary.of.RowStochastic
 public import Lemma.Matrix.Sum_Mul.eq.One.of.StochasticVec.RowStochastic
-public import Instance.Dynamics.MarkovRewardProcess.Part3
+public import Def.Dynamics.MarkovRewardProcess.Part3
+public import Instance.StochasticVec.Type
+public import Instance.Stationary.Type.Type
 open MeasureTheory ProbabilityTheory Finset
 open scoped ENNReal Matrix
 

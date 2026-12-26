@@ -26,6 +26,28 @@ private lemma main
     apply SEqCast.of.Eq
     simp [broadcast_shape]
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (X : NDArray α [m, n])
+  (Y : NDArray α [n, k]) :
+-- imply
+  X.einsum Y = X.bmm Y := by
+-- proof
+  unfold NDArray.einsum
+  simp
+  apply EqCast.of.SEq
+  erw [Resize.eq.Cast.of.Eq_Get.ndarray (i := ⟨0, by grind⟩) (by grind)]
+  erw [Resize.eq.Cast.of.Eq_Get.ndarray (i := ⟨1, by grind⟩) (by grind)]
+  simp
+  rw [Tensordot.eq.Bmm.ndarray]
+  apply SEqBmmS.of.SEq.SEq.ndarray <;>
+  ·
+    repeat apply SEqCast.of.SEq.Eq (by simp)
+    apply SEqCast.of.Eq
+    simp [broadcast_shape]
+
 
 -- created on 2026-07-15
 -- updated on 2026-12-25

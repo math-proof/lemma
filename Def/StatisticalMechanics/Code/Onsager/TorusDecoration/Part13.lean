@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.Torus
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusDecoration.Part12
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusDecoration.lean -/
 /-

@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveVertexC
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRawNonbacktrackingSimple.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardRawNonbacktrackingSimple.lean -/
 /-

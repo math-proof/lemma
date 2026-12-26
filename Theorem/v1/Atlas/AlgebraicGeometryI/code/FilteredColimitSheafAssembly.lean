@@ -10,7 +10,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherianCoverFinite
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
+public import Instance.PreservesLimitsOfShape.Type.Colim
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.FilteredColimitFiniteLimits
 public import Mathlib.Topology.Sheaves.Limits
 public import Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts
@@ -22,7 +23,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 public section
 
-/-- Lem 22, Lec 12: on a Noetherian space, a filtered colimit of sheaves is
+/- Lem 22, Lec 12: on a Noetherian space, a filtered colimit of sheaves is
 already a sheaf; equivalently, the underlying presheaf colimit satisfies the
 sheaf condition because finite covers and filtered colimits commute. -/
 

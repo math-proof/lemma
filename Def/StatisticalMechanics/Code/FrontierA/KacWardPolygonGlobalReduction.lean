@@ -6,7 +6,7 @@ open scoped BigOperators
 open Finset SimpleGraph Polynomial
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardPolygonGlobalReduction.lean -/
 /-

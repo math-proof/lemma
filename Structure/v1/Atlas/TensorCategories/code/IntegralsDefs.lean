@@ -21,7 +21,21 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.RingTheory.SimpleModule.Basic
-public import Instance.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part2
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Adjunction.Unique
+public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+public import Mathlib.CategoryTheory.Limits.Preserves.Finite
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.CategoryTheory.Yoneda
+public import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
+public import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
+public import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
+public import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
+public import Def.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part5
+public import Instance.HasDistinguishedInvertibleData.Type
 public import Lemma.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
 public section
 

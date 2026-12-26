@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Theorem.Combinatorics.Enumerative.QBinomialBasic.Part4
-public import Instance.Combinatorics.Enumerative.AlternatingSums.Part2
+public import Def.Combinatorics.Enumerative.AlternatingSums.Part2
+public import Instance.Decidable.IsSplitBlock
 
 
 public section

@@ -4,7 +4,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosureDuality.P
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsHoleFreeBoundary.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.KramersWannierClose.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.fwrfaceregion.Part3
-public import Instance.StatisticalMechanics.Code.Ising.KWGeometricDual.Part7
+public import Theorem.StatisticalMechanics.Code.Ising.KWGeometricDual.Part19
+public import Instance.LocallyFinite.Kwg_subdivGraph
 open scoped BigOperators
 open Finset SimpleGraph Set
 
@@ -43,6 +44,7 @@ theorem kwg_subdivGraph_port_degree {V E : Type*} [Finite V] [Finite E]
   refine ⟨Sum.inl v, Sum.inr (e, !b), ?_, ?_⟩
   · simp [v]
   · ext z
+    rw [SimpleGraph.mem_neighborFinset]
     rcases z with w | ⟨e', b'⟩
     · cases b <;> simp [v, kwg_subdivGraph]
     · cases b <;> cases b' <;> simp [kwg_subdivGraph, eq_comm]
@@ -60,6 +62,7 @@ theorem kwg_subdivGraph_face_degree {V E : Type*} [Fintype V] [Fintype E]
   let p1 : E → kwg_SubdivVertex V E := fun e => Sum.inr (e, true)
   have hnb : (kwg_subdivGraph ends).neighborFinset (Sum.inl v) = A.image p0 ∪ B.image p1 := by
     ext z
+    rw [SimpleGraph.mem_neighborFinset]
     rcases z with w | ⟨e, b⟩
     · simp [A, B, p0, p1, kwg_subdivGraph]
     · cases b <;> simp [A, B, p0, p1, kwg_subdivGraph, eq_comm]

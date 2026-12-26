@@ -9,7 +9,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.EulerGeneral
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/PlanarFaceGeometric.lean -/
 /-

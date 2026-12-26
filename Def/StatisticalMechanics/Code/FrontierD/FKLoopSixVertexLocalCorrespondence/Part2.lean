@@ -5,7 +5,7 @@ public import Structure.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocal
 open Finset Matrix
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKLoopSixVertexLocalCorrespondence.lean -/
 /-

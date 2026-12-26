@@ -3,7 +3,8 @@
 module
 
 public import Mathlib.Algebra.IsPrimePow
-public import Instance.Combinatorics.RestrictedGaussianPartition.Part2
+public import Def.Combinatorics.RestrictedGaussianPartition.Part2
+public import Instance.Decidable.ChainHeadValid
 
 @[expose] public section
 

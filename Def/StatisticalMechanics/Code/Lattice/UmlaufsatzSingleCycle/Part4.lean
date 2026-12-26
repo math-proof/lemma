@@ -19,7 +19,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.UmlaufsatzSingleCycle.Pa
 open SimpleGraph Function Set Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/UmlaufsatzSingleCycle.lean -/
 /-

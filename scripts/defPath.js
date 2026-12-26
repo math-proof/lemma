@@ -193,6 +193,10 @@ function structToken(node, binders) {
   if (!n) return "";
   const kind = cls(n);
   if (kind === "LeanToken") return isElidedTypeVariable(n.text) ? "" : tokenClassName(n.text);
+  // `Name.{u, v}` is a universe application, not a projection: the brace is an
+  // implementation detail, so the declared name supplies the class token.
+  if (kind === "LeanProperty" && n.isUniverseApplication)
+    return structToken(n.lhs, binders);
   // A dotted identifier rooted in a namespace contributes only its final
   // segment. For x.method or (expr).method keep the receiver in the same
   // fingerprint as a prefix application, including chained projections.
@@ -232,6 +236,27 @@ export function classNameOfType(node, binders) {
 }
 
 /**
+ * Argument token of an instance type, keeping a bare-identifier receiver.
+ * `classNameOfType` drops the final segment's receiver for namespace-like
+ * roots, which also drops lowercase identifiers such as `dualLattice.Adj` and
+ * collapses distinct instance arguments into one `Adj` component. Use the
+ * node's full fingerprint for those, e.g. `AdjDualLattice`; keep the ordinary
+ * token for namespace-qualified names (`FruchtGraph.Adj` ⇒ `Adj`).
+ */
+export function receiverAwareTypeToken(node, binders) {
+  const n = ungroup(node);
+  if (cls(n) !== "LeanProperty" || n.isUniverseApplication)
+    return classNameOfType(node, binders);
+  let root = n.lhs;
+  while (cls(root) === "LeanProperty") root = root.lhs;
+  const namespaceRoot = cls(root) === "LeanToken" &&
+    !isMathVariable(root.text) &&
+    /^\p{Lu}[\p{L}\p{N}_]+$/u.test(root.text || "");
+  if (namespaceRoot) return classNameOfType(node, binders);
+  return fingerprintToken(n, binders) || classNameOfType(node, binders);
+}
+
+/**
  * Outermost constructor of a type. `pathToken` is the key the parser emits in
  * `toJSON`, so `¬a ≍ b` ⇒ `Not`, `Fin n → α` ⇒ `Function`, `Nat.Prime` ⇒ `Prime`
  * need no kind → name table and no DAG round-trip.
@@ -251,6 +276,7 @@ function headClassOf(node) {
   if (!n) return "";
   const kind = cls(n);
   if (kind === "LeanToken") return isElidedTypeVariable(n.text) ? "" : tokenClassName(n.text);
+  if (kind === "LeanProperty" && n.isUniverseApplication) return headClassOf(n.lhs);
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
     return headClassOf(args[args.length - 1]);
@@ -601,6 +627,28 @@ export function matrixNotationWarnings({ explicit, binders, returnNode }) {
   return warnings;
 }
 
+/** `R[T;T⁻¹]` is valid Lean notation but classifies differently from `LaurentPolynomial R`. */
+export function laurentNotationWarnings(node) {
+  const warnings = [];
+  const seen = new Set();
+  function visit(current) {
+    if (!current || seen.has(current)) return;
+    seen.add(current);
+    if (cls(current) === "LeanGet") {
+      const [base, index] = current.args || [];
+      if (base && cls(index) === "LeanSemicolon" &&
+          String(index).replace(/\s+/g, "") === "T;T⁻¹") {
+        warnings.push(
+          `warning:${current.line}: [laurent-notation] Write (LaurentPolynomial ${String(base).trim()}) instead of ${String(current).trim()} because notation can change the canonical path.`,
+        );
+      }
+    }
+    for (const child of current.args || []) visit(child);
+  }
+  visit(node);
+  return warnings;
+}
+
 function isBodyTrivia(node) {
   const c = cls(node);
   return c === "LeanCaret" || c === "LeanLineComment" || c === "LeanBlockComment";
@@ -780,7 +828,7 @@ export function defPaths(filePath, options = {}) {
         `theorem ${signature.name} must be declared inside a namespace (${actual}:${declarationLine})`,
       );
     }
-    const warnings = matrixNotationWarnings(signature);
+    const warnings = [...matrixNotationWarnings(signature), ...laurentNotationWarnings(node)];
     const exactWarning = defBodyExactWarning(node);
     if (exactWarning) warnings.push(`warning:${exactWarning.line}: ${exactWarning.info}`);
     entries.push({ node, signature, fullName, namespace, isTheorem, warnings });

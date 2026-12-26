@@ -2,7 +2,10 @@ module
 public import Theorem.RingTheory.Polynomial.Eisenstein.AdjoinRoot
 public import Theorem.Int.Polynomial.Eisenstein.AdjoinRoot
 public import Mathlib.NumberTheory.Padics.PadicIntegers
-public import Instance.MathlibExtTest.RingTheory.Polynomial.Eisenstein.AdjoinRoot.Part2
+public import Theorem.MathlibExtTest.RingTheory.Polynomial.Eisenstein.AdjoinRoot.Part2
+public import Instance.IsDomain.AdjoinRootPadicEisenstein
+public import Instance.IsLocalRing.AdjoinRootPadicEisenstein
+public import Instance.IsDiscreteValuationRing.AdjoinRootPadicEisenstein
 open Polynomial
 
 

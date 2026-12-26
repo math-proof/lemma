@@ -59,8 +59,9 @@ theorem ons_sectorWeight_zero (L : ℕ) [Fact (2 < L)] (h : Fin 2 × Fin 2) :
     intro F hF
     by_cases hFe : F = ∅
     · subst F
-      simp [ons_evenHomology] at hF
-      exact absurd hF.2.symm hh
+      have hhom := (Finset.mem_filter.mp hF).2
+      simp [ons_evenHomology] at hhom
+      exact (hh hhom.symm).elim
     · have hcard : F.card ≠ 0 := by simpa [Finset.card_eq_zero] using hFe
       simp [hcard]
 

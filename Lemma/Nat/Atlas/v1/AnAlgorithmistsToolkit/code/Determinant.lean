@@ -1,14 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Determinant
 
 /--
 [det_leibniz_column](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Determinant.lean)
 -/
 @[path]
-lemma det_leibniz_column
+private lemma main
   [DecidableEq n]
   [Fintype n]
   [CommRing R]
@@ -19,8 +19,11 @@ lemma det_leibniz_column
   rw [← Matrix.det_transpose, Matrix.det_apply]
   congr 1
 
-end Determinant
+/--
+[det_leibniz_column](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Determinant.lean)
+-/
+public abbrev Determinant.det_leibniz_column := @_root_.main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-26

@@ -1,7 +1,8 @@
 module
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Instance.NumberTheory.NumberField.RayClass.Modulus.Part3
+public import Def.NumberTheory.NumberField.RayClass.Modulus
+public import Instance.Dvd.Modulus
 
 
 public section

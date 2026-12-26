@@ -224,8 +224,8 @@ theorem jcx_evenPeel_unitSquare : jcx_EvenPeel jbc_Pce := by
     intro i
     have hcorner := hcc (jbc_csq i)
     rw [jeb_jce_degree_eq_degree (jei_pushGraph jbc_Pce K) hsub (jbc_csq i)] at hcorner
-    have hdt : (jei_pushGraph jbc_Pce K).degree ((jbc_Pce.emb) i) = K.degree i :=
-      jcx_pushGraph_degree_corner jbc_Pce K i
+    have hdt : (jei_pushGraph jbc_Pce K).degree ((jbc_Pce.emb) i) = K.degree i := by
+      convert jcx_pushGraph_degree_corner jbc_Pce K i
     have heq : (jei_pushGraph jbc_Pce K).degree (jbc_csq i) = K.degree i := hdt
     rw [heq, ← hncard i] at hcorner
     exact hcorner

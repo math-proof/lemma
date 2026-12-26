@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.Walls.jbwbridge.Part2
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Walls/jbwbridge.lean -/
 /-

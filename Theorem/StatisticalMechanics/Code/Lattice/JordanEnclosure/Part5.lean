@@ -93,7 +93,7 @@ theorem degree_faceBoundaryGraph (S : Set (Site 2)) (a b : ℤ) :
     simpa only [Matrix.cons_val_zero] using this
   have d1 : ∀ x y : ℤ, x ≠ y → (![a, x] : Site 2) ≠ ![a, y] := by
     intro x y hxy h; apply hxy; have := congrFun h 1
-    simpa only [Matrix.cons_val_one, Matrix.head_cons] using this
+    simpa using this
   have d12 : (![a + 1, b] : Site 2) ≠ ![a - 1, b] := d0 _ _ (by omega)
   have d13 : (![a + 1, b] : Site 2) ≠ ![a, b + 1] := by
     intro h; have := congrFun h 0; simp only [Matrix.cons_val_zero] at this; omega

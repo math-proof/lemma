@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalEvalAlgebra.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationFormalEvalAlgebra.lean -/
 /-

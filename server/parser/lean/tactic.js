@@ -584,26 +584,26 @@ export class LeanTactic extends LeanTacticSyntax {
         if (afterTactic) {
             if (caret === this.arg && this.is_inline_tactic_block()) {
                 const $new = new L.LeanCaret(this.indent, caret.level);
-                if (caret instanceof L.LeanArgsSemicolonSeparated) caret.push($new);
-                else this.replace(caret, new L.LeanArgsSemicolonSeparated([caret, $new], this.indent, caret.level));
+                if (caret instanceof L.LeanSemicolon) caret.push($new);
+                else this.replace(caret, new L.LeanSemicolon([caret, $new], this.indent, caret.level));
                 return $new;
             }
             if (this.parent instanceof L.LeanStatements) {
                 const $new = new L.LeanCaret(this.indent, caret.level);
-                if (caret instanceof L.LeanArgsSemicolonSeparated) caret.push($new);
-                else this.parent.replace(this, new L.LeanArgsSemicolonSeparated([this, $new], this.indent, caret.level));
+                if (caret instanceof L.LeanSemicolon) caret.push($new);
+                else this.parent.replace(this, new L.LeanSemicolon([this, $new], this.indent, caret.level));
                 return $new;
             }
             if (this.parent instanceof LeanBy && this.parent.arg === this) {
                 const $new = new L.LeanCaret(this.indent, caret.level);
-                if (caret instanceof L.LeanArgsSemicolonSeparated) caret.push($new);
-                else this.parent.replace(this, new L.LeanArgsSemicolonSeparated([this, $new], this.indent, caret.level));
+                if (caret instanceof L.LeanSemicolon) caret.push($new);
+                else this.parent.replace(this, new L.LeanSemicolon([this, $new], this.indent, caret.level));
                 return $new;
             }
             if (this.parent instanceof LeanTacticBlock && this.parent.arg === this) {
                 const $new = new L.LeanCaret(this.indent, caret.level);
-                if (caret instanceof L.LeanArgsSemicolonSeparated) caret.push($new);
-                else this.parent.replace(this, new L.LeanArgsSemicolonSeparated([this, $new], this.indent, caret.level));
+                if (caret instanceof L.LeanSemicolon) caret.push($new);
+                else this.parent.replace(this, new L.LeanSemicolon([this, $new], this.indent, caret.level));
                 return $new;
             }
         }
@@ -885,14 +885,14 @@ export class LeanBy extends LeanUnary {
     insert_semicolon(caret) {
         if (caret === this.arg) {
             const c = new L.LeanCaret(this.indent, caret.level);
-            this.arg = new L.LeanArgsSemicolonSeparated([this.arg, c], this.indent, c.level);
+            this.arg = new L.LeanSemicolon([this.arg, c], this.indent, c.level);
             return c;
         }
         if (this.parent) return this.parent.insert_semicolon(this);
     }
 
     is_indented() {
-        return this.parent instanceof L.LeanArgsCommaNewLineSeparated;
+        return L.LeanArgsCommaSeparated.startsNewLine(this);
     }
 
     latexFormat() {
@@ -923,7 +923,7 @@ export class LeanFrom extends LeanUnary {
     static { this.register(); }
 
     is_indented() {
-        return this.parent instanceof L.LeanArgsCommaNewLineSeparated;
+        return L.LeanArgsCommaSeparated.startsNewLine(this);
     }
     sep() {
         const {arg} = this;

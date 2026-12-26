@@ -7,7 +7,8 @@ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.AdjoinRoot
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.ConicRational.Part3
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.ConicRational
+public import Instance.IsDomain.AdjoinRootHyperbolaPoly
 
 
 @[expose] public section

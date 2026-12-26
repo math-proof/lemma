@@ -15,7 +15,8 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Instance.Analysis.NormedSpace.Geometric.Part2
+public import Def.Analysis.NormedSpace.Geometric.Part3
+public import Instance.CompactSpace.cantorSet
 
 
 public section

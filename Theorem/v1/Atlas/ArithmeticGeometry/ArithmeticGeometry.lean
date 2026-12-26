@@ -113,9 +113,9 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.GeneratorsModM2
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowskiHelpers
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.IndependenceOfValuations
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Lemma22_10
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.PadicField
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProductFormula
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.QuadraticReciprocity
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.PadicField
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.ProductFormula
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.QuadraticReciprocity
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_14
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuationResidue
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeakApproxFunctionFields

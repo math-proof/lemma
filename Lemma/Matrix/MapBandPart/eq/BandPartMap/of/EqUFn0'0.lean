@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.BandPart
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Syntax.Term.Pow_List
 open Matrix
@@ -24,8 +24,9 @@ private lemma main
   (X.band_part l u d).map f = (X.map f).band_part l u d := by
 -- proof
   ext i j
-  simp only [Matrix.band_part, Matrix.of_apply, Matrix.map_apply]
+  simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Matrix.map_apply]
   split_ifs <;> simp [hf]
 
 
 -- created on 2026-12-09
+-- updated on 2026-12-25

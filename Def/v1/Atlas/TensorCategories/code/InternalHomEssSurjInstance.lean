@@ -4,7 +4,7 @@ public import Class.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHomEssSurjInstance.lean -/
 /-

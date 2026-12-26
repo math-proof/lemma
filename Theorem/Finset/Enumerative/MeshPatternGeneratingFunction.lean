@@ -73,8 +73,8 @@ public theorem meshPatternGeneratingFunction_eq_factorial_mul_prod
         ∏ i ∈ Finset.range (n - k + 1),
           (x + ((k - 1 + i : ℕ) : ℝ)) := by
 -- proof
-  exact meshPatternGeneratingFunction_eq_factorial_mul_prod_general (fun m r => P m r x) n k x
-    hk hnk hbase hstep
+  exact meshPatternGeneratingFunction_eq_factorial_mul_prod_general
+    (P := fun m r => P m r x) hk hnk hbase hstep
 
 end MetaMathlibExt
 

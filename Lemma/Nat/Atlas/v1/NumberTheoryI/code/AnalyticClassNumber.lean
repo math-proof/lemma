@@ -1,7 +1,26 @@
 import Mathlib
 import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part3
+import Mathlib.NumberTheory.NumberField.DedekindZeta
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.NumberTheory.LSeries.Deriv
+import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Galois
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.NumberTheory.RamificationInertia.Ramification
+import Mathlib.FieldTheory.IntermediateField.Basic
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Order.ModularLattice
+import Mathlib.Algebra.Group.Subgroup.Order
+import Mathlib.RingTheory.Ideal.NatInt
+import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+import Def.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part4
+import Instance.Fintype.BraceI
 open Filter Topology Asymptotics Set MeasureTheory NumberField NNReal Complex NumberField.InfinitePlace NumberField.Units Section19
 open scoped Classical
 open NumberField.InfinitePlace NumberField.Units

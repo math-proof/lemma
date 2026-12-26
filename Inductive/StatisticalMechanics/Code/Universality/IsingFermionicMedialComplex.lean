@@ -23,6 +23,7 @@ open StatMech StatMech.FK StatMech.Lattice
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false in
 public inductive FKIsingMedialSide
   | west | east | south | north
 deriving DecidableEq, Fintype

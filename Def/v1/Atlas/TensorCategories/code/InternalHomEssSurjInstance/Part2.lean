@@ -42,6 +42,12 @@ noncomputable def rightModUnitIso' (L : RightMod_ (A := 𝟙_ C)) :
       simp [unitInternalHomFunctor', unitRightModObj']
       exact rightMod_unit_act_eq' C L
   }
+  hom_inv_id := by
+    apply RightMod_.hom_ext
+    simp [unitInternalHomFunctor']
+  inv_hom_id := by
+    apply RightMod_.hom_ext
+    simp [unitInternalHomFunctor']
 
 end InternalHomEssSurjInst
 end CategoryTheory

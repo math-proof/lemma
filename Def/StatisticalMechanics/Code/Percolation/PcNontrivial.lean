@@ -10,7 +10,7 @@ set_option linter.deprecated false
 set_option linter.style.longLine false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Percolation/PcNontrivial.lean -/
 /-

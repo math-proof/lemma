@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.Torus
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusDecoration
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusDecoration.lean -/
 /-
@@ -24,7 +24,7 @@ open StatMech.Ising
 
 def ons_decGraph (L : ℕ) : SimpleGraph (ons_Dart L) where
   Adj := ons_decAdj L
-  symm := ons_decAdj_symm L
+  symm := Std.Symm.mk (ons_decAdj_symm L)
   loopless := by
     refine ⟨?_⟩
     intro d hd

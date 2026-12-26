@@ -19,6 +19,15 @@ import { Lean } from './base.js';
 
 const L = Lean.classes;
 
+/** Named implicit arguments serialize as empty slots; omit them for universe heads. */
+function pruneEmptyJsonSlots(node) {
+    if (Array.isArray(node))
+        return node.filter((item) => item !== "" && item != null).map(pruneEmptyJsonSlots);
+    if (node && typeof node === 'object')
+        return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, pruneEmptyJsonSlots(value)]));
+    return node;
+}
+
 export class LeanArgsSpaceSeparated extends LeanArgs {
     static { this.register(); }
 
@@ -37,17 +46,20 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
      * `obj.attribute a b` → `{Attribute: [obj?, a, b]}` (a capitalised multi-letter
      * object is a namespace and is dropped; a variable or compound object is kept). `Finset.range n` → `{Range: [n]}` for a capitalised
      * token head. A multi-letter token head keeps its capitalised name regardless of
-     * source casing: `range n` → `{Range: [n]}`. Single-letter heads (`f x`, `R x`,
-     * `Δ x`) are variables, not global functions, and stay anonymous: `"_"`.
+     * source casing: `range n` → `{Range: [n]}`.
      *
-     * A compound head (`(Q * Kᵀ / √d) i`) is an application of an expression, not a
-     * named function: juxtapose `[head, ...rest]`. This mirrors `funLikeCoe` in
-     * `server/lean/structToFingerprint.js`; a leaf or hole head stays `"_"`.
+     * Variable and compound applications use juxtaposition `[head, ...rest]`.
+     * Visit the head first so it shares leaf numbering and binder scope with the arguments.
      */
     toJSON(ctx = { leaves: new Map() }) {
         const head = this.args[0];
         const rest = () => this.args.slice(1).map((arg) => arg.toJSON(ctx));
         if (head instanceof L.LeanProperty) {
+            if (head.isUniverseApplication) {
+                return {
+                    [head.lhs.text]: pruneEmptyJsonSlots(rest()),
+                };
+            }
             if (head.fieldName) {
                 const obj = head.lhs;
                 // `Foo.bar x` — a namespace/class receiver (capitalised multi-letter)
@@ -60,13 +72,13 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         }
         if (head instanceof L.LeanToken) {
             const raw = head.text || "";
-            if (raw && !/^_/u.test(raw) && !isMathVariable(raw))
+            if (!raw || raw.startsWith("_")) return "_";
+            if (!isMathVariable(raw) && !ctx.binders?.includes(raw))
                 return { [raw.charAt(0).toUpperCase() + raw.slice(1)]: rest() };
-            return "_";
         }
         if (head) {
             const headJson = head.toJSON(ctx);
-            if (headJson === "" || headJson == null || typeof headJson === "string") return "_";
+            if (headJson == null || (typeof headJson === "string" && !/^[?$]\d+$/.test(headJson))) return "_";
             const args = rest().filter((arg) => arg !== "" && arg != null);
             return args.length ? [headJson, ...args] : headJson;
         }
@@ -528,7 +540,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         const parent = this.parent;
         return (
             parent instanceof L.LeanStatements ||
-            parent instanceof LeanArgsCommaNewLineSeparated ||
+            L.LeanArgsCommaSeparated.startsNewLine(this) ||
             parent instanceof LeanArgsNewLineSeparated ||
             L.LeanIte.branchIndented(this)
         );
@@ -962,6 +974,13 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         markBinderRed(index);
     }
 
+    // Keep Real.exp as a qualified application alongside Real.sin and Real.cos.
+    isQualifiedExpPower() {
+        const [func] = this.args;
+        return this.args.length === 2 && func instanceof L.LeanProperty && func.fieldName === 'exp' &&
+            !(func.lhs instanceof L.LeanToken && func.lhs.text === 'Real');
+    }
+
     isBinomialChoose() {
         const [func] = this.args;
         if (!(func instanceof L.LeanProperty) || func.fieldName !== 'choose') return false;
@@ -1147,12 +1166,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             };
             return [peelChooseArg(n).toLatex(syntax), peelChooseArg(k).toLatex(syntax)];
         }
-        if (
-            func instanceof L.LeanProperty &&
-            func.rhs instanceof L.LeanToken &&
-            func.rhs.text === 'exp' &&
-            args.length === 2
-        ) {
+        if (this.isQualifiedExpPower()) {
             // Match bare `exp x`: the exponent slot is already braced, so source
             // grouping parentheses add nothing — `Exp.exp (a / b)` → `e ^ {a / b}`,
             // `Exp.exp (a *ᵥ b)` → `e ^ {a *ᵥ b}`. A tuple or `·` section keeps
@@ -1314,10 +1328,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         } else if (this.is_Sum() || this.is_Prod()) {
             return `\\${this.args[0].rhs.text}\\limits_{\\substack{%s}} {%s}`;
         } else if (func instanceof L.LeanProperty && func.rhs instanceof L.LeanToken) {
-            // `Exp.exp x` — same `e ^ x` notation as `x.exp` (handled by
-            // `LeanProperty.latexFormat`) and bare `exp x`. `Real.exp` is
-            // lint-discouraged, so it is not part of the supported spelling.
-            if (func.rhs.text === 'exp' && args.length === 2)
+            if (this.isQualifiedExpPower())
                 return '{\\color{RoyalBlue} e} ^ {%s}';
             if (func.rhs.text === 'fmod' && args.length === 2) return '{%s}{%s}';
             if (func.rhs.text === 'gcd' && args.length === 2 && !L.LeanProperty.isNamespace(func.lhs))
@@ -1811,7 +1822,7 @@ export class LeanArgsIndented extends LeanBinary {
         return (
             p instanceof L.LeanStatements ||
             p instanceof LeanArgsNewLineSeparated ||
-            p instanceof LeanArgsCommaNewLineSeparated ||
+            L.LeanArgsCommaSeparated.startsNewLine(this) ||
             (p instanceof L.LeanAssign && p.sep() === '\n')
         );
     }
@@ -1948,6 +1959,22 @@ export class LeanArgsIndented extends LeanBinary {
     }
 }
 
+/**
+ * `{ a, b with … }` / `{ a,\n  b with … }`: the comma list is the base of a
+ * structure update, not a field list. Wrap it like the single-term base in
+ * `{ s with … }` instead of letting the modifier escape the brace (or throwing
+ * from the newline-separated comma group).
+ */
+function insertStructUpdate(owner, caret, func, type) {
+    if (func !== 'LeanWith' || type !== 'modifier') return undefined;
+    const brace = owner.parent;
+    if (!(brace instanceof L.LeanBrace) || brace.arg !== owner) return undefined;
+    const c = new L.LeanCaret(brace.indent, caret.level);
+    const withNode = new L[func](c, brace.indent, c.level);
+    brace.arg = new L.LeanArgsSpaceSeparated([owner, withNode], brace.indent, c.level);
+    return c;
+}
+
 export class LeanArgsCommaSeparated extends LeanArgs {
     static { this.register(); }
 
@@ -1958,16 +1985,66 @@ export class LeanArgsCommaSeparated extends LeanArgs {
      */
     static lineStartsAtChild = true;
 
+    /** `newlineBehind[i]` records a line break after `args[i]`. */
+    constructor(args, indent, level, parent = null) {
+        super(args, indent, level, parent);
+        this.newlineBehind = args.map(() => false);
+    }
+
+    get hasNewline() {
+        return this.newlineBehind.some(Boolean);
+    }
+
+    static startsNewLine(node) {
+        const parent = node?.parent;
+        if (!(parent instanceof LeanArgsCommaSeparated)) return false;
+        const index = parent.args.indexOf(node);
+        return index > 0 && parent.newlineBehind[index - 1] === true;
+    }
+
     /**
      * Under LeanBar: LeanColon input priority; else one less so `:` binds in the right place.
      * GetElem index uses parent `LeanGet*` stack_priority, not this.
      */
     get stack_priority() {
+        if (this.hasNewline) return 17;
         if (this.parent instanceof L.LeanBar) return L.LeanColon.input_priority;
         return L.LeanColon.input_priority - 1;
     }
 
+    push(arg) {
+        super.push(arg);
+        this.newlineBehind.push(false);
+    }
+
+    unshift(arg) {
+        super.unshift(arg);
+        this.newlineBehind.unshift(false);
+    }
+
+    replace(oldNode, newNode) {
+        const index = this.args.indexOf(oldNode);
+        const flag = this.newlineBehind[index] ?? false;
+        super.replace(oldNode, newNode);
+        const count = Array.isArray(newNode) ? newNode.length : 1;
+        this.newlineBehind.splice(index, 1, ...Array.from({ length: count }, (_, i) => i === 0 ? flag : false));
+    }
+
+    clone() {
+        const copy = super.clone();
+        copy.newlineBehind = [...this.newlineBehind];
+        return copy;
+    }
+
+    removeChild(node, deleteFlag = null) {
+        const index = this.args.indexOf(node);
+        if (index >= 0) this.newlineBehind.splice(index, 1);
+        return super.removeChild(node, deleteFlag);
+    }
+
     insert(caret, func, type) {
+        const structUpdate = insertStructUpdate(this, caret, func, type);
+        if (structUpdate) return structUpdate;
         const last = this.args[this.args.length - 1];
         if (last === caret) {
             if (caret instanceof L.LeanCaret) {
@@ -1986,10 +2063,9 @@ export class LeanArgsCommaSeparated extends LeanArgs {
     }
 
     /**
-     * Trailing comma then newline inside `[…]` / `⟨…⟩`: this line stays `LeanArgsCommaSeparated`;
-     * the bracket body becomes (or grows) `LeanArgsCommaNewLineSeparated`.
-     * Sibling items keep the incoming indent — do not bump by +2 (that made later
-     * one-item-per-line entries look like a dedent and attach `.eq…` to the previous line).
+     * Trailing comma then newline inside `[…]` / `⟨…⟩`: keep one flat comma
+     * list and record the break after the preceding item. Sibling items keep
+     * the incoming indent — do not bump by +2.
      */
     insert_newline(caret, newline_count, indent, next) {
         if (caret instanceof L.LeanCaret && this.args[this.args.length - 1] === caret) {
@@ -1999,18 +2075,15 @@ export class LeanArgsCommaSeparated extends LeanArgs {
             // `{ a := 1,⏎ b := 2 }`: fields of a structure-instance literal, not a multi-line comma list
             if (L.LeanBrace.isStructInstOwner(this.parent) && L.LeanBrace.isStructInstField(this)) {
                 this.args.pop();
+                this.newlineBehind.pop();
                 this.trailingComma = true;
                 return this.parent.insert_newline(this, newline_count, indent, next);
             }
             this.args.pop();
+            this.newlineBehind.pop();
+            if (this.args.length) this.newlineBehind[this.args.length - 1] = true;
             const lineCaret = new L.LeanCaret(indent, caret.level);
-            const line = new LeanArgsCommaSeparated([lineCaret], indent, caret.level);
-            const parent = this.parent;
-            if (parent instanceof LeanArgsCommaNewLineSeparated) {
-                parent.push(line);
-                return lineCaret;
-            }
-            parent.replace(this, new LeanArgsCommaNewLineSeparated([this, line], indent, this.level));
+            this.push(lineCaret);
             return lineCaret;
         }
         return super.insert_newline(caret, newline_count, indent, next);
@@ -2022,18 +2095,16 @@ export class LeanArgsCommaSeparated extends LeanArgs {
     }
 
     is_indented() {
-        if (this.parent instanceof LeanArgsCommaNewLineSeparated)
-            return this.parent.args.indexOf(this) > 0;
         // a field line `x := v,` of a structure-instance body
         if (this.parent instanceof L.LeanStatements && this.parent.structInst === true) return true;
         return false;
     }
 
     latexFormat() {
-        const n = this.args.length;
-        return Array(n)
-            .fill('{%s}')
-            .join(', ');
+        return this.args.map((arg, i) => {
+            if (!i) return '{%s}';
+            return `${this.newlineBehind[i - 1] ? ',\n' : ', '}{%s}`;
+        }).join('');
     }
 
     /** `a := 1,` before a line break in a structure-instance literal (the dangling caret was dropped). */
@@ -2046,8 +2117,27 @@ export class LeanArgsCommaSeparated extends LeanArgs {
             const prev = this.args[i - 1];
             const splice = arg instanceof L.LeanToken && arg.text === '*' &&
                 prev instanceof LeanArgsSpaceSeparated && prev.args[0]?.text === '$';
-            return splice ? ',%s' : ', %s';
+            const sep = this.newlineBehind[i - 1] ? ',\n' : splice ? ',' : ', ';
+            return sep + '%s';
         }).join('') + (this.trailingComma ? ',' : '');
+    }
+
+    toJSON(ctx = { leaves: new Map() }) {
+        const mapped = this.args.map((arg) => (arg == null ? arg : arg.toJSON(ctx)));
+        const trim = (items) => {
+            let first = 0;
+            let last = items.length;
+            while (first < last && items[first] === '') first++;
+            while (last > first && items[last - 1] === '') last--;
+            return first === 0 && last === items.length ? items : items.slice(first, last);
+        };
+        if (!this.hasNewline) return trim(mapped);
+        const rows = [[]];
+        for (let i = 0; i < mapped.length; i++) {
+            rows[rows.length - 1].push(mapped[i]);
+            if (this.newlineBehind[i]) rows.push([]);
+        }
+        return rows.map(trim);
     }
 
     tokens_comma_separated() {
@@ -2060,11 +2150,18 @@ export class LeanArgsCommaSeparated extends LeanArgs {
     }
 }
 
-export class LeanArgsSemicolonSeparated extends LeanArgs {
+export class LeanSemicolon extends LeanArgs {
     static { this.register(); }
 
     get stack_priority() {
         return L.LeanColon.input_priority - 1;
+    }
+
+    /** Keep semicolon notation identity (`K[T;T⁻¹]`) in the JSON fingerprint. */
+    toJSON(ctx = { leaves: new Map() }) {
+        return {
+            [this.constructor.name.replace(/^Lean_?/, '')]: this.args.map((arg) => (arg == null ? arg : arg.toJSON(ctx))),
+        };
     }
 
     insert(caret, func, type) {
@@ -2095,7 +2192,7 @@ export class LeanArgsSemicolonSeparated extends LeanArgs {
             }
             return this.insert_word(caret, type);
         }
-        throw new Error(`LeanArgsSemicolonSeparated.insert_tactic: unexpected for ${this.constructor.name}`);
+        throw new Error(`LeanSemicolon.insert_tactic: unexpected for ${this.constructor.name}`);
     }
 
     is_indented() {
@@ -2114,82 +2211,5 @@ export class LeanArgsSemicolonSeparated extends LeanArgs {
         // is not that notation. Tactic sequences (`simp; exact`) keep the space.
         const tight = this.parent instanceof L.LeanBracket || this.parent instanceof L.LeanGet;
         return Array(this.args.length).fill('%s').join(tight ? ';' : '; ');
-    }
-}
-
-export class LeanArgsCommaNewLineSeparated extends LeanArgs {
-    static { this.register(); }
-
-    get stack_priority() {
-        return 17;
-    }
-
-    /**
-     * @param {Lean} caret
-     * @param {string | typeof Lean} func
-     * @param {string} [type]
-     */
-    insert(caret, func, type) {
-        const last = this.args[this.args.length - 1];
-        if (last === caret && caret instanceof L.LeanCaret) {
-            const Ctor = typeof func === 'string' ? L[func] : func;
-            this.replace(caret, new Ctor(caret, caret.indent, caret.level));
-            return caret;
-        }
-        throw new Error(`LeanArgsCommaNewLineSeparated.insert: unexpected for ${this.constructor.name}`);
-    }
-
-    insert_comma(caret) {
-        const c2 = new L.LeanCaret(caret.indent, caret.level);
-        if (caret instanceof LeanArgsCommaSeparated) {
-            caret.push(c2);
-            return c2;
-        }
-        this.replace(caret, new LeanArgsCommaSeparated([caret, c2], caret.indent, caret.level));
-        return c2;
-    }
-
-    /** When indent increases, also tries `push_args_indented` (multiline `⟨…⟩` / `[…]`). */
-    insert_newline(caret, newline_count, indent, next) {
-        if (this.indent > indent) {
-            return super.insert_newline(caret, newline_count, indent, next);
-        }
-        if (this.indent < indent) {
-            const $new = this.push_args_indented(indent, newline_count, false);
-            if ($new) return $new;
-            const c = new L.LeanCaret(indent, caret.level);
-            this.push(c);
-            return c;
-        }
-        const last = this.args[this.args.length - 1];
-        if (last === caret) {
-            if (caret instanceof LeanArgsCommaSeparated) {
-                if (caret.args[caret.args.length - 1] instanceof L.LeanCaret) caret.args.pop();
-                const lineCaret = new L.LeanCaret(indent, caret.level);
-                const line = new LeanArgsCommaSeparated([lineCaret], indent, caret.level);
-                this.push(line);
-                return lineCaret;
-            }
-            for (let i = 0; i < newline_count - 1; ++i) {
-                caret = new L.LeanCaret(indent, caret.level);
-                this.push(caret);
-            }
-            return caret;
-        }
-        throw new Error(`LeanArgsCommaNewLineSeparated.insert_newline: unexpected for ${this.constructor.name}`);
-    }
-
-    is_indented() {
-        return false;
-    }
-
-    latexFormat() {
-        return Array(this.args.length)
-            .fill('{%s}')
-            .join(',\n');
-    }
-
-    strFormat() {
-        return Array(this.args.length).fill('%s').join(',\n');
     }
 }

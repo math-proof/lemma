@@ -15,7 +15,9 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Ideal.Maps
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.SmoothnessJacobianCriterion.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.SmoothnessJacobianCriterion.Part2
+public import Instance.IsMaximalMaxIdealInQuotient_SJCI
+public import Instance.IsPrimeMaxIdealInQuotient_SJCI
 
 
 @[expose] public noncomputable section

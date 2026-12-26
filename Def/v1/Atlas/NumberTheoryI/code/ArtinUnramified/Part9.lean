@@ -21,7 +21,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lemma247
 public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part6
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean -/
 /-

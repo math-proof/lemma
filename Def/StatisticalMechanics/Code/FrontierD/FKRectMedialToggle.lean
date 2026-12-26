@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusEdgeInserti
 open Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKRectMedialToggle.lean -/
 /-

@@ -30,13 +30,13 @@ noncomputable section
 section QuasiHopfFreenessInstance
 
 variable (k : Type u) (H : Type v) [Field k] [Ring H] [Algebra k H] [QuasiHopfAlgebra k H]
-    [FiniteDimensional k H] (K : SubQuasiHopfAlgebra k H)
+  [FiniteDimensional k H] (K : SubQuasiHopfAlgebra k H)
 
 
 section NicholsZoellerHelpers
 
 variable (k : Type u) (H : Type v) [Field k] [Ring H] [HopfAlgebra k H]
-    [FiniteDimensional k H] (K : SubHopfAlgebra k H)
+  [FiniteDimensional k H] (K : SubHopfAlgebra k H) [NicholsZoellerFreeness k H K]
 
 /-- Extract Nichols-Zoeller freeness from the `NicholsZoellerFreeness` bundle. -/
 theorem NicholsZoeller.free : Module.Free K H :=
@@ -48,7 +48,7 @@ theorem NicholsZoeller.finite : Module.Finite K H :=
 
 /-- Extract dimension divisibility from the `NicholsZoellerFreeness` bundle. -/
 theorem NicholsZoeller.finrank_dvd :
-    Module.finrank k K ∣ Module.finrank k H :=
+  Module.finrank k K ∣ Module.finrank k H :=
   NicholsZoellerFreeness.finrank_dvd
 
 end NicholsZoellerHelpers

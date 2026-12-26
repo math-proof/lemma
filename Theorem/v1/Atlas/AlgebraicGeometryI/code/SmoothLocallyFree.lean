@@ -17,7 +17,7 @@ public import Mathlib.RingTheory.FiniteType
 
 public section
 
-/-- **Proposition 29, forward direction (auxiliary)**: a Noetherian local ring
+/- **Proposition 29, forward direction (auxiliary)**: a Noetherian local ring
 that is regular has its module of Kähler differentials `Ω_{R/k}` free over `R`. -/
 
 

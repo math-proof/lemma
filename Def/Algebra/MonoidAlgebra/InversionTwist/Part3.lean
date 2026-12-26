@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.Algebra.Module.Equiv.Defs
-public import Instance.Algebra.MonoidAlgebra.InversionTwist.Part2
+public import Theorem.Algebra.MonoidAlgebra.InversionTwist.Part2
+public import Instance.Module.MonoidAlgebra.InversionTwist
 
 @[expose] public section
 

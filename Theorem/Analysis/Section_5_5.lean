@@ -2,7 +2,9 @@ module
 
 public import Mathlib
 public import Theorem.Analysis.Section_5_4.Part4
-public import Instance.Analysis.Section_5_1.Part2
+public import Theorem.Analysis.Section_4_3.Part2
+public import Def.Analysis.Section_5_1
+public import Instance.Coe.FunctionNatRat.Sequence
 
 /-!
 # Analysis I, Section 5.5: The least upper bound property

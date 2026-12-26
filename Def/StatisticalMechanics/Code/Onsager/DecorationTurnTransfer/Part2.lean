@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.TorusPrimitiveWinding.Pa
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationTurnTransfer
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationTurnTransfer.lean -/
 /-

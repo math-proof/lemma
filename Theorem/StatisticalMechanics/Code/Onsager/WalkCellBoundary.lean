@@ -52,7 +52,7 @@ theorem leftCell_faceAdj_of_straight (d : Fin (m + 3) → Fin 4)
   generalize hd : d k = a
   fin_cases a
   · have hdn : d (k + 1) = 0 := hstraight.trans hd
-    have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf] using hpos
+    have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     have hnn : pos d (k + 1 + 1) = (x + 2, y) := by
       rw [hn, hdn] at hpos'
       simp only [stepOf] at hpos'
@@ -78,7 +78,7 @@ theorem leftCell_faceAdj_of_straight (d : Fin (m + 3) → Fin 4)
       · have h0 := congrFun h 0; have h1 := congrFun h 1
         simp [posSite, hnn] at h0 h1
   · have hdn : d (k + 1) = 1 := hstraight.trans hd
-    have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf] using hpos
+    have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     have hnn : pos d (k + 1 + 1) = (x, y + 2) := by
       rw [hn, hdn] at hpos'
       simp only [stepOf] at hpos'
@@ -106,7 +106,7 @@ theorem leftCell_faceAdj_of_straight (d : Fin (m + 3) → Fin 4)
       · have h0 := congrFun h 0; have h1 := congrFun h 1
         simp [posSite, hnn] at h0 h1
   · have hdn : d (k + 1) = 2 := hstraight.trans hd
-    have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf] using hpos
+    have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     have hnn : pos d (k + 1 + 1) = (x - 2, y) := by
       rw [hn, hdn] at hpos'
       simp only [stepOf] at hpos'
@@ -138,7 +138,7 @@ theorem leftCell_faceAdj_of_straight (d : Fin (m + 3) → Fin 4)
       · have h0 := congrFun h 0; have h1 := congrFun h 1
         simp [posSite, hnn] at h0 h1
   · have hdn : d (k + 1) = 3 := hstraight.trans hd
-    have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf] using hpos
+    have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     have hnn : pos d (k + 1 + 1) = (x, y - 2) := by
       rw [hn, hdn] at hpos'
       simp only [stepOf] at hpos'
@@ -308,7 +308,7 @@ theorem left_right_flanking (d : Fin (m + 3) → Fin 4)
   obtain ⟨x, y⟩ := p
   generalize hd : d k = a
   fin_cases a
-  · have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf] using hpos
+  · have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     constructor
     · rw [hypercubicLattice_adj, Fin.sum_univ_two]
       simp [leftCell, rightCell, hp, hd]
@@ -319,7 +319,7 @@ theorem left_right_flanking (d : Fin (m + 3) → Fin 4)
       apply Sym2.eq_iff.mpr
       left
       constructor <;> funext i <;> fin_cases i <;> simp [posSite, hp, hn]
-  · have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf] using hpos
+  · have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     constructor
     · rw [hypercubicLattice_adj, Fin.sum_univ_two]
       simp [leftCell, rightCell, hp, hd]
@@ -333,7 +333,7 @@ theorem left_right_flanking (d : Fin (m + 3) → Fin 4)
       apply Sym2.eq_iff.mpr
       left
       constructor <;> funext i <;> fin_cases i <;> simp [posSite, hp, hn]
-  · have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf] using hpos
+  · have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     constructor
     · rw [hypercubicLattice_adj, Fin.sum_univ_two]
       simp [leftCell, rightCell, hp, hd]
@@ -347,7 +347,7 @@ theorem left_right_flanking (d : Fin (m + 3) → Fin 4)
       apply Sym2.eq_iff.mpr
       right
       constructor <;> funext i <;> fin_cases i <;> simp [posSite, hp, hn] <;> ring
-  · have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf] using hpos
+  · have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
     constructor
     · rw [hypercubicLattice_adj, Fin.sum_univ_two]
       simp [leftCell, rightCell, hp, hd]
@@ -423,19 +423,19 @@ theorem cornerCount_at_walkVertex (d : Fin (m + 3) → Fin 4)
     rw [if_neg hnot]
     generalize hd : d k = a
     fin_cases a
-    · have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       rw [cornerCount_eq_indicators S (pos d (k + 1)), hn]
       simp [hlk, hl1, hrk, hr1]
-    · have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       rw [cornerCount_eq_indicators S (pos d (k + 1)), hn]
       simp [hlk, hl1, hrk, hr1]
-    · have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       rw [cornerCount_eq_indicators S (pos d (k + 1)), hn]
       simp [hlk, hl1, hrk, hr1]
-    · have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       rw [cornerCount_eq_indicators S (pos d (k + 1)), hn]
       simp [hlk, hl1, hrk, hr1]
@@ -446,7 +446,7 @@ theorem cornerCount_at_walkVertex (d : Fin (m + 3) → Fin 4)
       not_pinchAt_interiorCells d hclosed hsimple hreflexfree (pos d (k + 1))
     generalize hd : d k = a
     fin_cases a
-    · have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x + 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       have hfour : ((x + 1, y - 1) : ℤ × ℤ) ∉ S := by
         intro hf
@@ -466,7 +466,7 @@ theorem cornerCount_at_walkVertex (d : Fin (m + 3) → Fin 4)
       try ring_nf at hfour
       try ring_nf
       simp [hl1, hrk, hr1, hfour]
-    · have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x, y + 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       have hfour : ((x, y + 1) : ℤ × ℤ) ∉ S := by
         intro hf
@@ -486,7 +486,7 @@ theorem cornerCount_at_walkVertex (d : Fin (m + 3) → Fin 4)
       try ring_nf at hfour
       try ring_nf
       simp [hl1, hrk, hr1, hfour]
-    · have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x - 1, y) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       have hfour : ((x - 2, y) : ℤ × ℤ) ∉ S := by
         intro hf
@@ -506,7 +506,7 @@ theorem cornerCount_at_walkVertex (d : Fin (m + 3) → Fin 4)
       try ring_nf at hfour
       try ring_nf
       simp [hl1, hrk, hr1, hfour]
-    · have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf] using hpos
+    · have hn : pos d (k + 1) = (x, y - 1) := by simpa [hp, hd, stepOf, sub_eq_add_neg] using hpos
       simp [leftCell, rightCell, hd, hdn, hp, hn] at hlk hl1 hrk hr1
       have hfour : ((x - 1, y - 2) : ℤ × ℤ) ∉ S := by
         intro hf
@@ -528,6 +528,7 @@ theorem cornerCount_at_walkVertex (d : Fin (m + 3) → Fin 4)
       simp [hl1, hrk, hr1, hfour]
 
 
+set_option maxHeartbeats 4000000 in
 theorem cornerWeight_zero_of_not_walkVertex (d : Fin (m + 3) → Fin 4)
     (hclosed : ∑ i, stepOf (d i) = 0) (hsimple : Function.Injective (pos d))
     (hreflexfree : ∀ i : Fin (m + 3), d (i + 1) - d i = 0 ∨ d (i + 1) - d i = 1)
@@ -552,19 +553,20 @@ theorem cornerWeight_zero_of_not_walkVertex (d : Fin (m + 3) → Fin 4)
     rw [cornerCount_eq_indicators]
     simp [hNE, hNW, hSE, hSW, cornerWeight]
   · have hNE : (x, y) ∉ S := by
-      intro h; exact h0 ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree _).mp h)
+      intro h
+      exact h0 ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree (x, y)).mp h)
     have hNW : (x - 1, y) ∉ S := by
       intro h
       exact h0 (hc.1.symm.trans
-        ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree _).mp h))
+        ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree (x - 1, y)).mp h))
     have hSE : (x, y - 1) ∉ S := by
       intro h
       exact h0 (hc.2.1.symm.trans
-        ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree _).mp h))
+        ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree (x, y - 1)).mp h))
     have hSW : (x - 1, y - 1) ∉ S := by
       intro h
       exact h0 (hc.2.2.symm.trans
-        ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree _).mp h))
+        ((mem_interiorCells_iff_rayParity d hclosed hsimple hreflexfree (x - 1, y - 1)).mp h))
     rw [cornerCount_eq_indicators]
     simp [hNE, hNW, hSE, hSW, cornerWeight]
 

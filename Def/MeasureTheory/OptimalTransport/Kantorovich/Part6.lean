@@ -17,7 +17,9 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.Topology.Order.Compact
-public import Instance.MeasureTheory.OptimalTransport.Kantorovich.Part2
+public import Theorem.MeasureTheory.OptimalTransport.Kantorovich.Part5
+public import Instance.IsFiniteMeasure.Map_Fst
+public import Instance.IsFiniteMeasure.Map_Snd
 
 
 public section

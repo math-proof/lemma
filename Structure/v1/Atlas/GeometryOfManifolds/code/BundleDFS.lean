@@ -16,7 +16,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.Analysis.Complex.Basic
-public import Instance.v1.Atlas.GeometryOfManifolds.code.BundleDFS.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.BundleDFS.Part2
+public import Instance.Zero.SmoothSections
 
 
 public noncomputable section

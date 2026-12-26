@@ -83,7 +83,7 @@ theorem sixVertexRectangleReflectHorizontal_localWeight {N M : ℕ}
         (ω.horizontal (v.1.rev.castSucc, v.2)).toNat +
             (!ω.horizontal (v.1.rev.succ, v.2)).toNat = 2) := by omega
   rw [if_congr hin (if_congr hc rfl rfl) rfl]
-  split_ifs <;> rfl
+  split_ifs <;> simp_all
 
 theorem sixVertexRectangleReflectVertical_localWeight {N M : ℕ}
     (c : ℝ) (ω : SixVertexRectangleArrows N M) (v : Fin N × Fin M) :
@@ -119,6 +119,6 @@ theorem sixVertexRectangleReflectVertical_localWeight {N M : ℕ}
         (ω.horizontal (v.1.castSucc, v.2.rev)).toNat +
             (!ω.horizontal (v.1.succ, v.2.rev)).toNat = 2) := by omega
   rw [if_congr hin (if_congr hc rfl rfl) rfl]
-  split_ifs <;> rfl
+  split_ifs <;> simp_all
 
 end StatMech.FrontierD

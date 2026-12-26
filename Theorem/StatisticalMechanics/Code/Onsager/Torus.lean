@@ -10,7 +10,9 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.Onsager.Torus.Part2
+public import Def.StatisticalMechanics.Code.Onsager.Torus.Part2
+public import Instance.NeZero.Type
+public import Instance.DecidableRel.AdjOnsTorusGraph
 
 public section
 

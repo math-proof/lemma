@@ -2,9 +2,11 @@ module
 public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import Mathlib.Topology.Algebra.Group.Units
 public import Def.NumberTheory.NumberField.Idele.Part2
-
-
+public import Instance.CommGroup.InfiniteIdeleGroup
+public import Instance.TopologicalSpace.InfiniteIdeleGroup
+public import Instance.IsTopologicalGroup.InfiniteIdeleGroup
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean -/
 /-
@@ -45,15 +47,6 @@ variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
 namespace InfiniteIdeleGroup
-
-instance : CommGroup (InfiniteIdeleGroup K) := inferInstanceAs <|
-  CommGroup <| (v : InfinitePlace K) → (v.Completion)ˣ
-
-instance : TopologicalSpace (InfiniteIdeleGroup K) := inferInstanceAs <|
-  TopologicalSpace <| (v : InfinitePlace K) → (v.Completion)ˣ
-
-instance : IsTopologicalGroup (InfiniteIdeleGroup K) := inferInstanceAs <|
-  IsTopologicalGroup <| (v : InfinitePlace K) → (v.Completion)ˣ
 
 end InfiniteIdeleGroup
 end NumberField

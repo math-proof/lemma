@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalSeries.P
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationFormalEvalAlgebra.lean -/
 /-

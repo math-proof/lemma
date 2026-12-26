@@ -61,7 +61,7 @@ theorem ons_outgoingBoundaryCoeff_divergence
   rw [Fin.sum_univ_four]
   simp only [ons_outgoingBoundaryCoeff]
   unfold ons_signedHorizontalBoundary ons_signedVerticalBoundary
-  ring
+  simp
 
 theorem ons_intVal_sub_eq_zero_of_fin2_add_eq_zero
     (a b : ZMod 2) (h : a + b = 0) :

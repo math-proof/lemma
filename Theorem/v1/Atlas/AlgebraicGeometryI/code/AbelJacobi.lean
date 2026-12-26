@@ -15,7 +15,7 @@ set_option maxHeartbeats 400000
 
 public section
 
-/-- Abel-Jacobi surjectivity: every divisor class in `Pic⁰(W)` is represented by a point of the
+/- Abel-Jacobi surjectivity: every divisor class in `Pic⁰(W)` is represented by a point of the
 elliptic curve `W`. Together with injectivity this gives the bijection `W ≅ Pic⁰(W)` (Thm 17.2,
 Lec 17). -/
 

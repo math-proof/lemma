@@ -3,7 +3,9 @@ module
 public import Mathlib
 public import Theorem.Analysis.Section_5_2.Part2
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Instance.Analysis.Section_5_3.Part6
+public import Theorem.Analysis.Section_5_3.Part7
+public import Instance.OfNat.Real.Type
+public import Instance.NatCast.Real
 
 public section
 /-!

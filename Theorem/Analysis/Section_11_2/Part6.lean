@@ -1,7 +1,20 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Section_11_1.Part8
+public import Theorem.Analysis.Section_11_1.Part12
+public import Theorem.Analysis.Section_11_1
+public import Instance.DecidableEq.BoundedInterval
+public import Theorem.Analysis.Section_11_1.Part2
+public import Instance.Inter.BoundedInterval
+public import Instance.Analysis.Section_11_1
+public import Instance.Membership.Real.BoundedInterval
+public import Structure.Analysis.Section_11_1
+public import Instance.Membership.BoundedInterval.PartitionI
+public import Instance.Bot.PartitionI
+public import Theorem.Analysis.Section_11_1.Part6
+public import Theorem.Analysis.Section_11_1.Part7
+public import Instance.LE.PartitionI
+public import Instance.Max.PartitionI
 public import Abbrev.Analysis.Section_11_2.Part6
 public import Theorem.Analysis.Section_11_2.Part5
 public import Theorem.Analysis.Section_11_2.Part4

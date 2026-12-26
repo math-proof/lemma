@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialRibbonBoundar
 public import Theorem.StatisticalMechanics.Code.FrontierA.PermCycleQuotientCount
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/PermCycleQuotientCount.lean -/
 /-

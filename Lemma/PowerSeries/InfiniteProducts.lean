@@ -1,29 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.PowerSeries.InfiniteProducts
-import Lemma.PowerSeries.Limits
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.RingTheory.PowerSeries.InfiniteProducts
+public import Theorem.PowerSeries.Limits
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open PowerSeries
 open scoped BigOperators
-
-
-section
--- ac-theorems
-
-
-open scoped BigOperators
-
-namespace PowerSeries
-
-variable {R : Type*} [CommRing R]
-variable {I : Type*}
-
 
 
 /-- For a multipliable family, the `x^n`-coefficient of the infinite product
 is well-defined: it equals the `x^n`-coefficient of any finite partial product
 that determines it.
 (Label: prop.fps.multipliable.prod-wd) -/
-lemma multipliable_coeff_eq_of_determines {a : I → PowerSeries R} {M₁ M₂ : Finset I} {n : ℕ}
+@[path]
+private lemma main {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M₁ M₂ : Finset I} {n : ℕ}
     (h₁ : DeterminesCoeffInProd a M₁ n) (h₂ : DeterminesCoeffInProd a M₂ n) :
     (∏ i ∈ M₁, a i).coeff n = (∏ i ∈ M₂, a i).coeff n := by
   classical
@@ -40,31 +31,34 @@ lemma multipliable_coeff_eq_of_determines {a : I → PowerSeries R} {M₁ M₂ :
 /-- The `n`-th coefficient of the infinite product equals the `n`-th coefficient of
 any finite partial product that determines it.
 (Label: def.fps.multipliable part (b)) -/
-lemma tprod_coeff {a : I → PowerSeries R} (ha : Multipliable a) {M : Finset I} {n : ℕ}
+@[path]
+private lemma tprod_coeff_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} (ha : PowerSeries.Multipliable a) {M : Finset I} {n : ℕ}
     (hM : DeterminesCoeffInProd a M n) :
-    (tprod a ha).coeff n = (∏ i ∈ M, a i).coeff n := by
-  unfold tprod
+    (PowerSeries.tprod a ha).coeff n = (∏ i ∈ M, a i).coeff n := by
+  unfold PowerSeries.tprod
   simp only [coeff_mk]
   unfold tprodCoeff
-  exact multipliable_coeff_eq_of_determines (ha n).choose_spec hM
+  exact main (ha n).choose_spec hM
 /-- Helper: (1-a)(1+a) = 1 - a^2 for power series. -/
-lemma one_sub_mul_one_add (a : PowerSeries R) : (1 - a) * (1 + a) = 1 - a^2 := by ring
+@[path]
+private lemma one_sub_mul_one_add_path {R : Type*} [CommRing R] (a : PowerSeries R) : (1 - a) * (1 + a) = 1 - a^2 := by ring
 
 /-- Key induction: (1 - X) * ∏_{i=0}^m (1 + X^{2^i}) = 1 - X^{2^{m+1}}. -/
-lemma one_sub_X_mul_prod_eq (m : ℕ) :
-    (1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ (2 ^ i)) =
-    1 - X ^ (2 ^ (m + 1)) := by
+@[path]
+private lemma one_sub_X_mul_prod_eq_path {R : Type*} [CommRing R] (m : ℕ) :
+    (1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ 2 ^ i) =
+    1 - X ^ 2 ^ (m + 1) := by
   induction m with
   | zero =>
-    have : ∏ i ∈ Finset.range 1, (1 + (X : PowerSeries R) ^ (2 ^ i)) = 1 + X := by
+    have : ∏ i ∈ Finset.range 1, (1 + (X : PowerSeries R) ^ 2 ^ i) = 1 + X := by
       simp [Finset.range_one, pow_zero, pow_one]
     rw [this]
     ring
   | succ n ih =>
     rw [Finset.prod_range_succ, ← mul_assoc, ih]
-    have h : (1 - (X : PowerSeries R) ^ (2 ^ (n + 1))) * (1 + X ^ (2 ^ (n + 1))) =
-             1 - X ^ (2 ^ (n + 2)) := by
-      rw [one_sub_mul_one_add]
+    have h : (1 - (X : PowerSeries R) ^ 2 ^ (n + 1)) * (1 + X ^ 2 ^ (n + 1)) =
+             1 - X ^ 2 ^ (n + 2) := by
+      rw [one_sub_mul_one_add_path]
       congr 1
       rw [← pow_mul, ← pow_succ]
     exact h
@@ -72,21 +66,23 @@ lemma one_sub_X_mul_prod_eq (m : ℕ) :
 /-- The product of `(1 + x^{2^i})` for `i` from `0` to `m` equals `(1 - x^{2^{m+1}}) / (1 - x)`.
 This is the finite version of the binary product identity.
 (Label: eq.fps.prod.binary.1) -/
-lemma prod_one_add_pow_two_eq (m : ℕ) :
-    ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ (2 ^ i)) =
-    (1 - X ^ (2 ^ (m + 1))) * invOfUnit (1 - X) 1 := by
-  have h := one_sub_X_mul_prod_eq (R := R) m
+@[path]
+private lemma prod_one_add_pow_two_eq_path {R : Type*} [CommRing R] (m : ℕ) :
+    ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ 2 ^ i) =
+    (1 - X ^ 2 ^ (m + 1)) * invOfUnit (1 - X) 1 := by
+  have h := one_sub_X_mul_prod_eq_path (R := R) m
   have hconst : constantCoeff (1 - (X : PowerSeries R)) = 1 := by simp
-  calc ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ (2 ^ i))
-      = 1 * ∏ i ∈ Finset.range (m + 1), (1 + X ^ (2 ^ i)) := by ring
-    _ = (invOfUnit (1 - X) 1 * (1 - X)) * ∏ i ∈ Finset.range (m + 1), (1 + X ^ (2 ^ i)) := by
+  calc ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ 2 ^ i)
+      = 1 * ∏ i ∈ Finset.range (m + 1), (1 + X ^ 2 ^ i) := by ring
+    _ = invOfUnit (1 - X) 1 * (1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + X ^ 2 ^ i) := by
         rw [invOfUnit_mul (1 - X) 1 hconst]
-    _ = invOfUnit (1 - X) 1 * ((1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + X ^ (2 ^ i))) := by ring
-    _ = invOfUnit (1 - X) 1 * (1 - X ^ (2 ^ (m + 1))) := by rw [h]
-    _ = (1 - X ^ (2 ^ (m + 1))) * invOfUnit (1 - X) 1 := by ring
+    _ = invOfUnit (1 - X) 1 * ((1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + X ^ 2 ^ i)) := by ring
+    _ = invOfUnit (1 - X) 1 * (1 - X ^ 2 ^ (m + 1)) := by rw [h]
+    _ = (1 - X ^ 2 ^ (m + 1)) * invOfUnit (1 - X) 1 := by ring
 
 /-- If `M₁` determines the `x^n` coefficient and `M₁ ⊆ M₂`, then `M₂` also determines it. -/
-lemma determinesCoeffInProd_mono {a : I → PowerSeries R} {M₁ M₂ : Finset I} {n : ℕ}
+@[path]
+private lemma determinesCoeffInProd_mono_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M₁ M₂ : Finset I} {n : ℕ}
     (h : DeterminesCoeffInProd a M₁ n) (hsub : M₁ ⊆ M₂) : DeterminesCoeffInProd a M₂ n := by
   intro J hJ
   have hM₁J : M₁ ⊆ J := hsub.trans hJ
@@ -94,7 +90,8 @@ lemma determinesCoeffInProd_mono {a : I → PowerSeries R} {M₁ M₂ : Finset I
 
 
 /-- If `M₁` determines the `x^n` coefficient in a sum and `M₁ ⊆ M₂`, then `M₂` also determines it. -/
-lemma determinesCoeffInSum_mono {a : I → PowerSeries R} {M₁ M₂ : Finset I} {n : ℕ}
+@[path]
+private lemma determinesCoeffInSum_mono_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M₁ M₂ : Finset I} {n : ℕ}
     (h : DeterminesCoeffInSum a M₁ n) (hsub : M₁ ⊆ M₂) : DeterminesCoeffInSum a M₂ n := by
   intro J hJ
   have hM₁J : M₁ ⊆ J := hsub.trans hJ
@@ -102,7 +99,8 @@ lemma determinesCoeffInSum_mono {a : I → PowerSeries R} {M₁ M₂ : Finset I}
 
 /-- For a finite index set, every coefficient in a product is finitely determined.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma coeffFinitelyDeterminedInProd_of_finite [Fintype I] (a : I → PowerSeries R) (n : ℕ) :
+@[path]
+private lemma coeffFinitelyDeterminedInProd_of_finite_path {R : Type*} [CommRing R] [Fintype I] (a : I → PowerSeries R) (n : ℕ) :
     CoeffFinitelyDeterminedInProd a n := by
   use Finset.univ
   intro J hJ
@@ -114,7 +112,8 @@ lemma coeffFinitelyDeterminedInProd_of_finite [Fintype I] (a : I → PowerSeries
 
 /-- For a finite index set, every coefficient in a sum is finitely determined.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma coeffFinitelyDeterminedInSum_of_finite [Fintype I] (a : I → PowerSeries R) (n : ℕ) :
+@[path]
+private lemma coeffFinitelyDeterminedInSum_of_finite_path {R : Type*} [CommRing R] [Fintype I] (a : I → PowerSeries R) (n : ℕ) :
     CoeffFinitelyDeterminedInSum a n := by
   use Finset.univ
   intro J hJ
@@ -127,7 +126,8 @@ lemma coeffFinitelyDeterminedInSum_of_finite [Fintype I] (a : I → PowerSeries 
 /-- The empty set determines the `x^n`-coefficient in a sum if and only if
 all terms have zero `x^n`-coefficient.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma determinesCoeffInSum_empty_iff (a : I → PowerSeries R) (n : ℕ) :
+@[path]
+private lemma determinesCoeffInSum_empty_iff_path {R : Type*} [CommRing R] {I : Type*} (a : I → PowerSeries R) (n : ℕ) :
     DeterminesCoeffInSum a ∅ n ↔ ∀ i : I, (a i).coeff n = 0 := by
   constructor
   · intro h i
@@ -145,7 +145,8 @@ lemma determinesCoeffInSum_empty_iff (a : I → PowerSeries R) (n : ℕ) :
 /-- The empty set determines the `x^n`-coefficient in a product if and only if
 the product of any finite subset has the same `x^n`-coefficient as 1.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma determinesCoeffInProd_empty_iff (a : I → PowerSeries R) (n : ℕ) :
+@[path]
+private lemma determinesCoeffInProd_empty_iff_path {R : Type*} [CommRing R] {I : Type*} (a : I → PowerSeries R) (n : ℕ) :
     DeterminesCoeffInProd a ∅ n ↔ ∀ J : Finset I, (∏ i ∈ J, a i).coeff n = (1 : PowerSeries R).coeff n := by
   constructor
   · intro h J
@@ -160,7 +161,8 @@ lemma determinesCoeffInProd_empty_iff (a : I → PowerSeries R) (n : ℕ) :
 /-- The value of the finitely determined coefficient in a sum is unique:
 for any two determining sets, the coefficient values agree.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma coeffFinitelyDeterminedInSum_value_unique {a : I → PowerSeries R} {n : ℕ}
+@[path]
+private lemma coeffFinitelyDeterminedInSum_value_unique_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {n : ℕ}
     {M₁ M₂ : Finset I}
     (hM₁ : DeterminesCoeffInSum a M₁ n) (hM₂ : DeterminesCoeffInSum a M₂ n) :
     (∑ i ∈ M₁, a i).coeff n = (∑ i ∈ M₂, a i).coeff n := by
@@ -172,7 +174,8 @@ lemma coeffFinitelyDeterminedInSum_value_unique {a : I → PowerSeries R} {n : �
 /-- The value of the finitely determined coefficient in a product is unique:
 for any two determining sets, the coefficient values agree.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma coeffFinitelyDeterminedInProd_value_unique {a : I → PowerSeries R} {n : ℕ}
+@[path]
+private lemma coeffFinitelyDeterminedInProd_value_unique_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {n : ℕ}
     {M₁ M₂ : Finset I}
     (hM₁ : DeterminesCoeffInProd a M₁ n) (hM₂ : DeterminesCoeffInProd a M₂ n) :
     (∏ i ∈ M₁, a i).coeff n = (∏ i ∈ M₂, a i).coeff n := by
@@ -184,7 +187,8 @@ lemma coeffFinitelyDeterminedInProd_value_unique {a : I → PowerSeries R} {n : 
 /-- If all but finitely many terms have zero `x^n`-coefficient, then the
 `x^n`-coefficient in the sum is finitely determined.
 (Label: def.fps.xn-coeff-fin-determined) -/
-lemma coeffFinitelyDeterminedInSum_of_finite_support (a : I → PowerSeries R) (n : ℕ)
+@[path]
+private lemma coeffFinitelyDeterminedInSum_of_finite_support_path {R : Type*} [CommRing R] {I : Type*} (a : I → PowerSeries R) (n : ℕ)
     (h : {i : I | (a i).coeff n ≠ 0}.Finite) : CoeffFinitelyDeterminedInSum a n := by
   classical
   use h.toFinset
@@ -200,7 +204,8 @@ lemma coeffFinitelyDeterminedInSum_of_finite_support (a : I → PowerSeries R) (
 
 /-- A family of FPS is summable if and only if each coefficient in its sum is finitely determined.
 (Label: prop.fps.summable=fin-det part (a)) -/
-lemma summable_iff_coeff_finitely_determined (a : I → PowerSeries R) :
+@[path]
+private lemma summable_iff_coeff_finitely_determined_path {R : Type*} [CommRing R] {I : Type*} (a : I → PowerSeries R) :
     (∀ n : ℕ, {i : I | (a i).coeff n ≠ 0}.Finite) ↔
     (∀ n : ℕ, CoeffFinitelyDeterminedInSum a n) := by
   classical
@@ -247,8 +252,9 @@ lemma summable_iff_coeff_finitely_determined (a : I → PowerSeries R) :
 
 /-- For a finite family, the infinite product definition agrees with the finite product.
 (Label: prop.fps.multipliable.prod-wd2) -/
-lemma tprod_eq_finprod [Fintype I] (a : I → PowerSeries R) (ha : Multipliable a) :
-    tprod a ha = ∏ i : I, a i := by
+@[path]
+private lemma tprod_eq_finprod_path {R : Type*} [CommRing R] [Fintype I] (a : I → PowerSeries R) (ha : PowerSeries.Multipliable a) :
+    PowerSeries.tprod a ha = ∏ i : I, a i := by
   ext n
   have huniv : DeterminesCoeffInProd a Finset.univ n := by
     intro J hJ
@@ -257,26 +263,29 @@ lemma tprod_eq_finprod [Fintype I] (a : I → PowerSeries R) (ha : Multipliable 
       simp only [Finset.mem_univ, iff_true]
       exact hJ (Finset.mem_univ x)
     simp [hJeq]
-  rw [tprod_coeff ha huniv]
+  rw [tprod_coeff_path ha huniv]
 
 /-- An `x^n`-approximator is also an `x^m`-approximator for any `m ≤ n`.
 (Label: def.fps.infprod-approx) -/
-lemma isXnApproximator_mono {a : I → PowerSeries R} {M : Finset I} {n m : ℕ}
+@[path]
+private lemma isXnApproximator_mono_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M : Finset I} {n m : ℕ}
     (hM : IsXnApproximator a M n) (hmn : m ≤ n) : IsXnApproximator a M m := by
   intro k hk
   exact hM k (le_trans hk hmn)
 
 /-- If `M` is an `x^n`-approximator and `M ⊆ N`, then `N` is also an `x^n`-approximator.
 (Label: def.fps.infprod-approx) -/
-lemma isXnApproximator_superset {a : I → PowerSeries R} {M N : Finset I} {n : ℕ}
+@[path]
+private lemma isXnApproximator_superset_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M N : Finset I} {n : ℕ}
     (hM : IsXnApproximator a M n) (hMN : M ⊆ N) : IsXnApproximator a N n := by
   intro m hm
-  exact determinesCoeffInProd_mono (hM m hm) hMN
+  exact determinesCoeffInProd_mono_path (hM m hm) hMN
 
 /-- The empty set is an `x^n`-approximator if and only if all `a_i = 1`.
 More precisely, if the family has all entries equal to 1, then ∅ is an approximator.
 (Label: def.fps.infprod-approx) -/
-lemma isXnApproximator_empty_of_forall_eq_one {a : I → PowerSeries R}
+@[path]
+private lemma isXnApproximator_empty_of_forall_eq_one_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R}
     (ha : ∀ i, a i = 1) (n : ℕ) : IsXnApproximator a ∅ n := by
   intro m _ J _
   simp only [Finset.prod_empty]
@@ -288,13 +297,15 @@ lemma isXnApproximator_empty_of_forall_eq_one {a : I → PowerSeries R}
 
 /-- An `x^n`-approximator always determines the `x^n`-coefficient.
 (Label: def.fps.infprod-approx) -/
-lemma isXnApproximator_determines_coeff {a : I → PowerSeries R} {M : Finset I} {n : ℕ}
+@[path]
+private lemma isXnApproximator_determines_coeff_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M : Finset I} {n : ℕ}
     (hM : IsXnApproximator a M n) : DeterminesCoeffInProd a M n :=
   hM n (le_refl n)
 
 /-- For a multipliable family, there exists an `x^n`-approximator for each `n`.
 (Label: lem.fps.mulable.approx) -/
-lemma exists_xn_approximator [DecidableEq I] (a : I → PowerSeries R) (ha : Multipliable a) (n : ℕ) :
+@[path]
+private lemma exists_xn_approximator_path {R : Type*} [CommRing R] [DecidableEq I] (a : I → PowerSeries R) (ha : PowerSeries.Multipliable a) (n : ℕ) :
     ∃ M : Finset I, IsXnApproximator a M n := by
   -- For each m ≤ n, get a finite set that determines the x^m coefficient
   have hM : ∀ m ≤ n, ∃ M : Finset I, DeterminesCoeffInProd a M m := fun m _ => ha m
@@ -305,7 +316,7 @@ lemma exists_xn_approximator [DecidableEq I] (a : I → PowerSeries R) (ha : Mul
   use M
   intro m hm
   -- Show M determines the x^m coefficient
-  apply determinesCoeffInProd_mono (hf m hm)
+  apply determinesCoeffInProd_mono_path (hf m hm)
   -- Show f m hm ⊆ M
   intro i hi
   simp only [M, Finset.mem_biUnion]
@@ -317,7 +328,8 @@ lemma exists_xn_approximator [DecidableEq I] (a : I → PowerSeries R) (ha : Mul
 /-- If `f` has zero coefficients for `x^0, ..., x^n`, then multiplying by `(1 + f)`
 doesn't change the first `n+1` coefficients.
 (Label: lem.fps.prod.irlv.1) -/
-lemma coeff_mul_one_add_eq_of_coeff_zero {a f : PowerSeries R} {n : ℕ}
+@[path]
+private lemma coeff_mul_one_add_eq_of_coeff_zero_path {R : Type*} [CommRing R] {a f : PowerSeries R} {n : ℕ}
     (hf : ∀ m ≤ n, f.coeff m = 0) (m : ℕ) (hm : m ≤ n) :
     (a * (1 + f)).coeff m = a.coeff m := by
   -- Expand: a * (1 + f) = a + a * f
@@ -338,7 +350,8 @@ lemma coeff_mul_one_add_eq_of_coeff_zero {a f : PowerSeries R} {n : ℕ}
 
 /-- Extension of the irrelevant factor lemma to finite products.
 (Label: lem.fps.prod.irlv.fin) -/
-lemma coeff_mul_prod_one_add_eq {a : PowerSeries R} {J : Finset I} {f : I → PowerSeries R}
+@[path]
+private lemma coeff_mul_prod_one_add_eq_path {R : Type*} [CommRing R] {I : Type*} {a : PowerSeries R} {J : Finset I} {f : I → PowerSeries R}
     {n : ℕ} (hf : ∀ i ∈ J, ∀ m ≤ n, (f i).coeff m = 0) (m : ℕ) (hm : m ≤ n) :
     (a * ∏ i ∈ J, (1 + f i)).coeff m = a.coeff m := by
   classical
@@ -357,15 +370,16 @@ lemma coeff_mul_prod_one_add_eq {a : PowerSeries R} {J : Finset I} {f : I → Po
       fun i hi k hk => hf i (Finset.mem_insert_of_mem hi) k hk
     rw [ih hf']
     -- Now apply the single-factor lemma
-    exact coeff_mul_one_add_eq_of_coeff_zero hfj m hm
+    exact coeff_mul_one_add_eq_of_coeff_zero_path hfj m hm
 
 
 /-- If `(f_i)_{i ∈ I}` is a summable family of FPS, then `(1 + f_i)_{i ∈ I}` is multipliable.
 This is the main criterion for multipliability.
 (Label: thm.fps.1+f-mulable) -/
-lemma multipliable_one_add_of_summable {f : I → PowerSeries R}
+@[path]
+private lemma multipliable_one_add_of_summable_path {R : Type*} [CommRing R] {I : Type*} {f : I → PowerSeries R}
     (hf : ∀ n : ℕ, {i : I | (f i).coeff n ≠ 0}.Finite) :
-    Multipliable (fun i => 1 + f i) := by
+    PowerSeries.Multipliable (fun i => 1 + f i) := by
   classical
   intro n
   -- For each m ≤ n, get the finite set of indices with nonzero m-th coefficient
@@ -412,13 +426,14 @@ lemma multipliable_one_add_of_summable {f : I → PowerSeries R}
   intro m hm
   -- Apply the lemma: multiplying by ∏_{i ∈ J \ M} (1 + f_i) doesn't change first n+1 coeffs
   -- because for i ∈ J \ M, (f i).coeff k = 0 for all k ≤ n
-  exact coeff_mul_prod_one_add_eq h_zero m hm
+  exact coeff_mul_prod_one_add_eq_path h_zero m hm
 
 
 /-- If all but finitely many entries of a family equal `1`, the family is multipliable.
 (Label: prop.fps.1-mulable) -/
-lemma multipliable_of_finite_ne_one (a : I → PowerSeries R)
-    (h : {i : I | a i ≠ 1}.Finite) : Multipliable a := by
+@[path]
+private lemma multipliable_of_finite_ne_one_path {R : Type*} [CommRing R] {I : Type*} (a : I → PowerSeries R)
+    (h : {i : I | a i ≠ 1}.Finite) : PowerSeries.Multipliable a := by
   classical
   intro n
   use h.toFinset
@@ -439,8 +454,8 @@ lemma multipliable_of_finite_ne_one (a : I → PowerSeries R)
 /-- The constant 1 family is always multipliable.
 The empty set determines all coefficients since `∏_{i ∈ ∅} 1 = 1`.
 (Label: def.fps.multipliable) -/
-@[simp]
-lemma multipliable_const_one : Multipliable (fun _ : I => (1 : PowerSeries R)) := by
+@[path]
+private lemma multipliable_const_one_path {R : Type*} [CommRing R] {I : Type*} : PowerSeries.Multipliable (fun _ : I => (1 : PowerSeries R)) := by
   intro n
   use ∅
   intro J _
@@ -448,21 +463,21 @@ lemma multipliable_const_one : Multipliable (fun _ : I => (1 : PowerSeries R)) :
 
 /-- The product of all 1s is 1.
 (Label: def.fps.multipliable) -/
-@[simp]
-lemma tprod_const_one (h : Multipliable (fun _ : I => (1 : PowerSeries R)) := multipliable_const_one) :
-    tprod (fun _ : I => (1 : PowerSeries R)) h = 1 := by
+@[path]
+private lemma tprod_const_one_path {R : Type*} [CommRing R] {I : Type*} (h : PowerSeries.Multipliable (fun _ : I => (1 : PowerSeries R)) := multipliable_const_one_path) :
+    PowerSeries.tprod (fun _ : I => (1 : PowerSeries R)) h = 1 := by
   ext n
   have hdet : DeterminesCoeffInProd (fun _ : I => (1 : PowerSeries R)) ∅ n := by
     intro J _
     simp only [Finset.prod_const_one]
-  rw [tprod_coeff h hdet]
+  rw [tprod_coeff_path h hdet]
   simp only [Finset.prod_empty]
 
 /-- For the empty index type, any family is trivially multipliable.
 The empty set determines all coefficients since the product is 1.
 (Label: def.fps.multipliable) -/
-@[simp]
-lemma multipliable_empty (a : Empty → PowerSeries R) : Multipliable a := by
+@[path]
+private lemma multipliable_empty_path {R : Type*} [CommRing R] (a : Empty → PowerSeries R) : PowerSeries.Multipliable a := by
   intro n
   use ∅
   intro J _
@@ -473,10 +488,10 @@ lemma multipliable_empty (a : Empty → PowerSeries R) : Multipliable a := by
 
 /-- For the empty index type, the infinite product is 1.
 (Label: def.fps.multipliable) -/
-@[simp]
-lemma tprod_empty (a : Empty → PowerSeries R)
-    (h : Multipliable a := multipliable_empty a) :
-    tprod a h = 1 := by
+@[path]
+private lemma tprod_empty_path {R : Type*} [CommRing R] (a : Empty → PowerSeries R)
+    (h : PowerSeries.Multipliable a := multipliable_empty_path a) :
+    PowerSeries.tprod a h = 1 := by
   ext n
   have hdet : DeterminesCoeffInProd a ∅ n := by
     intro J _
@@ -484,13 +499,13 @@ lemma tprod_empty (a : Empty → PowerSeries R)
     apply Finset.prod_eq_one
     intro x _
     exact x.elim
-  rw [tprod_coeff h hdet]
+  rw [tprod_coeff_path h hdet]
   simp only [Finset.prod_empty]
 
 /-- For a singleton index type, any family is multipliable.
 (Label: def.fps.multipliable) -/
-@[simp]
-lemma multipliable_singleton [Unique I] (a : I → PowerSeries R) : Multipliable a := by
+@[path]
+private lemma multipliable_singleton_path {R : Type*} [CommRing R] [Unique I] (a : I → PowerSeries R) : PowerSeries.Multipliable a := by
   intro n
   use {default}
   intro J hJ
@@ -504,10 +519,10 @@ lemma multipliable_singleton [Unique I] (a : I → PowerSeries R) : Multipliable
 
 /-- For a singleton index type, the infinite product equals the single element.
 (Label: def.fps.multipliable) -/
-@[simp]
-lemma tprod_singleton [Unique I] (a : I → PowerSeries R)
-    (h : Multipliable a := multipliable_singleton a) :
-    tprod a h = a default := by
+@[path]
+private lemma tprod_singleton_path {R : Type*} [CommRing R] [Unique I] (a : I → PowerSeries R)
+    (h : PowerSeries.Multipliable a := multipliable_singleton_path a) :
+    PowerSeries.tprod a h = a default := by
   ext n
   have hdet : DeterminesCoeffInProd a {default} n := by
     intro J hJ
@@ -518,13 +533,14 @@ lemma tprod_singleton [Unique I] (a : I → PowerSeries R)
       · intro _; exact Unique.eq_default x
       · intro h'; subst h'; exact hJ (Finset.mem_singleton_self default)
     simp [hJ_eq]
-  rw [tprod_coeff h hdet]
+  rw [tprod_coeff_path h hdet]
   simp only [Finset.prod_singleton]
 
 /-- If a family contains `0` as an entry, it is multipliable (and the product is `0`).
 (Label: rmk.fps.0-mulable) -/
-lemma multipliable_of_zero_mem (a : I → PowerSeries R) {j : I} (hj : a j = 0) :
-    Multipliable a := by
+@[path]
+private lemma multipliable_of_zero_mem_path {R : Type*} [CommRing R] {I : Type*} (a : I → PowerSeries R) {j : I} (hj : a j = 0) :
+    PowerSeries.Multipliable a := by
   intro n
   use {j}
   intro J hJ
@@ -537,9 +553,10 @@ lemma multipliable_of_zero_mem (a : I → PowerSeries R) {j : I} (hj : a j = 0) 
 
 
 /-- The family `(1 + x^{2^i})_{i ∈ ℕ}` is multipliable. -/
-lemma multipliable_one_add_pow_two :
-    Multipliable (fun i : ℕ => (1 : PowerSeries R) + X ^ (2 ^ i)) := by
-  apply multipliable_one_add_of_summable
+@[path]
+private lemma multipliable_one_add_pow_two_path {R : Type*} [CommRing R] :
+    PowerSeries.Multipliable (fun i : ℕ => (1 : PowerSeries R) + X ^ 2 ^ i) := by
+  apply multipliable_one_add_of_summable_path
   intro n
   -- Need to show {i : ℕ | (X ^ 2 ^ i).coeff n ≠ 0}.Finite
   -- (X ^ 2^i).coeff n ≠ 0 iff n = 2^i
@@ -564,7 +581,8 @@ lemma multipliable_one_add_pow_two :
   exact hs.finite
 
 /-- Helper lemma: multiplying by (1 + X^k) doesn't change coefficients < k. -/
-lemma coeff_mul_one_add_X_pow' [Nontrivial R] {f : R⟦X⟧} {k n : ℕ} (hk : n < k) :
+@[path]
+private lemma coeff_mul_one_add_X_pow'_path {R : Type*} [CommRing R] [Nontrivial R] {f : R⟦X⟧} {k n : ℕ} (hk : n < k) :
     (f * (1 + X ^ k)).coeff n = f.coeff n := by
   simp only [mul_add, mul_one, map_add]
   have h : (f * X ^ k).coeff n = 0 := by
@@ -574,8 +592,9 @@ lemma coeff_mul_one_add_X_pow' [Nontrivial R] {f : R⟦X⟧} {k n : ℕ} (hk : n
   rw [h, add_zero]
 
 /-- Helper lemma: Finset.range (n + 1) determines the n-th coefficient for the binary product family. -/
-lemma range_determines_coeff_one_add_pow_two' [Nontrivial R] (n : ℕ) :
-    DeterminesCoeffInProd (fun i : ℕ => (1 : R⟦X⟧) + X ^ (2 ^ i))
+@[path]
+private lemma range_determines_coeff_one_add_pow_two'_path {R : Type*} [CommRing R] [Nontrivial R] (n : ℕ) :
+    DeterminesCoeffInProd (fun i : ℕ => (1 : R⟦X⟧) + X ^ 2 ^ i)
       (Finset.range (n + 1)) n := by
   intro J hJ
   have hJeq : J = Finset.range (n + 1) ∪ (J \ Finset.range (n + 1)) := by
@@ -593,9 +612,9 @@ lemma range_determines_coeff_one_add_pow_two' [Nontrivial R] (n : ℕ) :
   conv_lhs => rw [hJeq]
   rw [Finset.prod_union (Finset.disjoint_sdiff)]
   have hprod : ∀ S : Finset ℕ, (∀ i ∈ S, n + 1 ≤ i) →
-      ((∏ i ∈ Finset.range (n + 1), ((1 : R⟦X⟧) + X ^ (2 ^ i))) *
-       (∏ i ∈ S, ((1 : R⟦X⟧) + X ^ (2 ^ i)))).coeff n =
-      (∏ i ∈ Finset.range (n + 1), ((1 : R⟦X⟧) + X ^ (2 ^ i))).coeff n := by
+      ((∏ i ∈ Finset.range (n + 1), ((1 : R⟦X⟧) + X ^ 2 ^ i)) *
+       (∏ i ∈ S, ((1 : R⟦X⟧) + X ^ 2 ^ i))).coeff n =
+      (∏ i ∈ Finset.range (n + 1), ((1 : R⟦X⟧) + X ^ 2 ^ i)).coeff n := by
     intro S
     induction S using Finset.induction_on with
     | empty =>
@@ -605,14 +624,14 @@ lemma range_determines_coeff_one_add_pow_two' [Nontrivial R] (n : ℕ) :
       intro hS
       rw [Finset.prod_insert hnotin]
       conv_lhs =>
-        rw [mul_comm ((1 : R⟦X⟧) + X ^ (2 ^ a)) (∏ x ∈ s, _)]
+        rw [mul_comm ((1 : R⟦X⟧) + X ^ 2 ^ a) (∏ x ∈ s, _)]
         rw [← mul_assoc]
       have hk : n + 1 ≤ a := hS a (Finset.mem_insert_self a s)
       have h2k : n < 2 ^ a := by
         calc n < n + 1 := Nat.lt_succ_self n
           _ ≤ a := hk
           _ < 2 ^ a := Nat.lt_pow_self (by norm_num : 1 < 2)
-      rw [coeff_mul_one_add_X_pow' h2k]
+      rw [coeff_mul_one_add_X_pow'_path h2k]
       apply ih
       intro i hi
       exact hS i (Finset.mem_insert_of_mem hi)
@@ -622,7 +641,8 @@ lemma range_determines_coeff_one_add_pow_two' [Nontrivial R] (n : ℕ) :
   exact hi.2
 
 /-- Helper lemma: (1 - X^k) * f has the same n-th coefficient as f when k > n. -/
-lemma coeff_one_sub_X_pow_mul' [Nontrivial R] {f : R⟦X⟧} {k n : ℕ} (hk : n < k) :
+@[path]
+private lemma coeff_one_sub_X_pow_mul'_path {R : Type*} [CommRing R] [Nontrivial R] {f : R⟦X⟧} {k n : ℕ} (hk : n < k) :
     ((1 - X ^ k) * f).coeff n = f.coeff n := by
   simp only [sub_mul, one_mul, map_sub]
   have h : (X ^ k * f).coeff n = 0 := by
@@ -636,40 +656,42 @@ lemma coeff_one_sub_X_pow_mul' [Nontrivial R] {f : R⟦X⟧} {k n : ℕ} (hk : n
 This relates to the unique binary representation of natural numbers:
 each natural number can be written uniquely as a sum of distinct powers of 2.
 (Label: eq.fps.prod.binary.2) -/
-lemma tprod_one_add_pow_two_eq :
-    tprod (fun i : ℕ => (1 : PowerSeries R) + X ^ (2 ^ i)) multipliable_one_add_pow_two =
+@[path]
+private lemma tprod_one_add_pow_two_eq_path {R : Type*} [CommRing R] :
+    PowerSeries.tprod (fun i : ℕ => (1 : PowerSeries R) + X ^ 2 ^ i) multipliable_one_add_pow_two_path =
     invOfUnit (1 - X) 1 := by
   -- Handle the subsingleton case first
   cases subsingleton_or_nontrivial R with
   | inl h => exact Subsingleton.elim _ _
   | inr h =>
     ext n
-    -- Use tprod_coeff with M = Finset.range (n + 1)
-    have hdet : DeterminesCoeffInProd (fun i : ℕ => (1 : R⟦X⟧) + X ^ (2 ^ i))
-        (Finset.range (n + 1)) n := range_determines_coeff_one_add_pow_two' n
-    rw [tprod_coeff multipliable_one_add_pow_two hdet]
+    -- Use tprod_coeff_path with M = Finset.range (n + 1)
+    have hdet : DeterminesCoeffInProd (fun i : ℕ => (1 : R⟦X⟧) + X ^ 2 ^ i)
+        (Finset.range (n + 1)) n := range_determines_coeff_one_add_pow_two'_path n
+    rw [tprod_coeff_path multipliable_one_add_pow_two_path hdet]
     -- Now we need to show that the finite product has the same coefficient as invOfUnit (1 - X) 1
-    rw [prod_one_add_pow_two_eq n]
+    rw [prod_one_add_pow_two_eq_path n]
     -- The finite product equals (1 - X^{2^{n+1}}) * invOfUnit (1 - X) 1
     -- Since 2^{n+1} > n, the coefficient n of this equals the coefficient n of invOfUnit (1 - X) 1
     have h2n : n < 2 ^ (n + 1) := by
       have hlt : n + 1 < 2 ^ (n + 1) := Nat.lt_pow_self (by norm_num : 1 < 2)
       omega
-    exact coeff_one_sub_X_pow_mul' h2n
+    exact coeff_one_sub_X_pow_mul'_path h2n
 
 
 /-- If the subfamilies over `J` and `I \ J` are multipliable, then the entire family
 is multipliable.
 (Label: prop.fps.union-mulable part (a)) -/
-lemma multipliable_of_union {a : I → PowerSeries R} {J : Set I}
-    (hJ : Multipliable (fun i : J => a i))
-    (hIJ : Multipliable (fun i : ↑(Set.univ \ J) => a i)) :
-    Multipliable a := by
+@[path]
+private lemma multipliable_of_union_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {J : Set I}
+    (hJ : PowerSeries.Multipliable (fun i : J => a i))
+    (hIJ : PowerSeries.Multipliable (fun i : ↑(Set.univ \ J) => a i)) :
+    PowerSeries.Multipliable a := by
   classical
   intro n
   -- Get x^n-approximators for each subfamily
-  obtain ⟨MJ, hMJ⟩ := exists_xn_approximator (fun i : J => a i) hJ n
-  obtain ⟨MIJ, hMIJ⟩ := exists_xn_approximator (fun i : ↑(Set.univ \ J) => a i) hIJ n
+  obtain ⟨MJ, hMJ⟩ := exists_xn_approximator_path (fun i : J => a i) hJ n
+  obtain ⟨MIJ, hMIJ⟩ := exists_xn_approximator_path (fun i : ↑(Set.univ \ J) => a i) hIJ n
   -- Map them to Finset I
   let MJ' : Finset I := MJ.map (Function.Embedding.subtype (· ∈ J))
   let MIJ' : Finset I := MIJ.map (Function.Embedding.subtype (· ∈ (Set.univ \ J)))
@@ -776,16 +798,17 @@ lemma multipliable_of_union {a : I → PowerSeries R} {J : Set I}
 
 /-- The product over `I` equals the product of subproducts over `J` and `I \ J`.
 (Label: prop.fps.union-mulable part (b)) -/
-lemma tprod_eq_tprod_mul_tprod {a : I → PowerSeries R} {J : Set I}
-    (ha : Multipliable a)
-    (hJ : Multipliable (fun i : J => a i))
-    (hIJ : Multipliable (fun i : ↑(Set.univ \ J) => a i)) :
-    tprod a ha = tprod (fun i : J => a i) hJ * tprod (fun i : ↑(Set.univ \ J) => a i) hIJ := by
+@[path]
+private lemma tprod_eq_tprod_mul_tprod_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {J : Set I}
+    (ha : PowerSeries.Multipliable a)
+    (hJ : PowerSeries.Multipliable (fun i : J => a i))
+    (hIJ : PowerSeries.Multipliable (fun i : ↑(Set.univ \ J) => a i)) :
+    PowerSeries.tprod a ha = PowerSeries.tprod (fun i : J => a i) hJ * PowerSeries.tprod (fun i : ↑(Set.univ \ J) => a i) hIJ := by
   classical
   ext n
   -- Get x^n-approximators for each subfamily
-  obtain ⟨MJ, hMJ⟩ := exists_xn_approximator (fun i : J => a i) hJ n
-  obtain ⟨MIJ, hMIJ⟩ := exists_xn_approximator (fun i : ↑(Set.univ \ J) => a i) hIJ n
+  obtain ⟨MJ, hMJ⟩ := exists_xn_approximator_path (fun i : J => a i) hJ n
+  obtain ⟨MIJ, hMIJ⟩ := exists_xn_approximator_path (fun i : ↑(Set.univ \ J) => a i) hIJ n
   -- Map them to Finset I
   let MJ' : Finset I := MJ.map (Function.Embedding.subtype (· ∈ J))
   let MIJ' : Finset I := MIJ.map (Function.Embedding.subtype (· ∈ (Set.univ \ J)))
@@ -881,18 +904,18 @@ lemma tprod_eq_tprod_mul_tprod {a : I → PowerSeries R} {J : Set I}
     have hi : i ≤ n := by omega
     have hj : j ≤ n := by omega
     rw [hJ_approx i hi, hIJ_approx j hj]
-  -- Now use tprod_coeff
-  rw [tprod_coeff ha hM_det]
+  -- Now use tprod_coeff_path
+  rw [tprod_coeff_path ha hM_det]
   rw [Finset.prod_union hM_disj]
   rw [hMJ'_eq, hMIJ'_eq]
   rw [coeff_mul]
-  have hJ_coeff : ∀ m ≤ n, (tprod (fun i : J => a i) hJ).coeff m = (∏ i ∈ MJ, a i).coeff m := by
+  have hJ_coeff : ∀ m ≤ n, (PowerSeries.tprod (fun i : J => a i) hJ).coeff m = (∏ i ∈ MJ, a i).coeff m := by
     intro m hm
-    exact tprod_coeff hJ (hMJ m hm)
-  have hIJ_coeff : ∀ m ≤ n, (tprod (fun i : ↑(Set.univ \ J) => a i) hIJ).coeff m =
+    exact tprod_coeff_path hJ (hMJ m hm)
+  have hIJ_coeff : ∀ m ≤ n, (PowerSeries.tprod (fun i : ↑(Set.univ \ J) => a i) hIJ).coeff m =
       (∏ i ∈ MIJ, a i).coeff m := by
     intro m hm
-    exact tprod_coeff hIJ (hMIJ m hm)
+    exact tprod_coeff_path hIJ (hMIJ m hm)
   rw [coeff_mul]
   apply Finset.sum_congr rfl
   intro ⟨i, j⟩ hij
@@ -911,14 +934,15 @@ The proof follows the detailed proof in Section sec.details.gf.prod:
 3. Show M determines the x^n coefficient for (a_i * b_i)
 4. Use the fact that if two pairs of FPS agree up to degree n,
    their products also agree up to degree n -/
-lemma multipliable_mul {a b : I → PowerSeries R}
-    (ha : Multipliable a) (hb : Multipliable b) :
-    Multipliable (fun i => a i * b i) := by
+@[path]
+private lemma multipliable_mul_path {R : Type*} [CommRing R] {I : Type*} {a b : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a) (hb : PowerSeries.Multipliable b) :
+    PowerSeries.Multipliable (fun i => a i * b i) := by
   classical
   intro n
   -- Get x^n-approximators for a and b
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
-  obtain ⟨V, hV⟩ := exists_xn_approximator b hb n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
+  obtain ⟨V, hV⟩ := exists_xn_approximator_path b hb n
   -- Let M = U ∪ V
   let M := U ∪ V
   use M
@@ -956,15 +980,16 @@ lemma multipliable_mul {a b : I → PowerSeries R}
 
 /-- The product of `(a_i * b_i)` equals the product of products.
 (Label: prop.fps.prod-mulable part (b)) -/
-lemma tprod_mul_eq_mul_tprod {a b : I → PowerSeries R}
-    (ha : Multipliable a) (hb : Multipliable b)
-    (hab : Multipliable (fun i => a i * b i) := multipliable_mul ha hb) :
-    tprod (fun i => a i * b i) hab = tprod a ha * tprod b hb := by
+@[path]
+private lemma tprod_mul_eq_mul_tprod_path {R : Type*} [CommRing R] {I : Type*} {a b : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a) (hb : PowerSeries.Multipliable b)
+    (hab : PowerSeries.Multipliable (fun i => a i * b i) := multipliable_mul_path ha hb) :
+    PowerSeries.tprod (fun i => a i * b i) hab = PowerSeries.tprod a ha * PowerSeries.tprod b hb := by
   classical
   ext n
   -- Get x^n-approximators for a, b
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
-  obtain ⟨V, hV⟩ := exists_xn_approximator b hb n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
+  obtain ⟨V, hV⟩ := exists_xn_approximator_path b hb n
   -- Let M = U ∪ V
   let M := U ∪ V
   have hUM : U ⊆ M := Finset.subset_union_left
@@ -981,12 +1006,12 @@ lemma tprod_mul_eq_mul_tprod {a b : I → PowerSeries R}
         = (∏ i ∈ V, b i).coeff m := hV m hm J (hVM.trans hMJ)
       _ = (∏ i ∈ M, b i).coeff m := (hV m hm M hVM).symm
   -- Use the approximator property: tprod's coefficients match the finite product's coefficients
-  have ha_eq : ∀ m ≤ n, (tprod a ha).coeff m = (∏ i ∈ M, a i).coeff m := by
+  have ha_eq : ∀ m ≤ n, (PowerSeries.tprod a ha).coeff m = (∏ i ∈ M, a i).coeff m := by
     intro m hm
-    exact tprod_coeff ha (hM_a m hm)
-  have hb_eq : ∀ m ≤ n, (tprod b hb).coeff m = (∏ i ∈ M, b i).coeff m := by
+    exact tprod_coeff_path ha (hM_a m hm)
+  have hb_eq : ∀ m ≤ n, (PowerSeries.tprod b hb).coeff m = (∏ i ∈ M, b i).coeff m := by
     intro m hm
-    exact tprod_coeff hb (hM_b m hm)
+    exact tprod_coeff_path hb (hM_b m hm)
   -- For the product (a_i * b_i), M is also an x^n-approximator
   have hM_ab : IsXnApproximator (fun i => a i * b i) M n := by
     intro m hm J hMJ
@@ -1006,8 +1031,8 @@ lemma tprod_mul_eq_mul_tprod {a b : I → PowerSeries R}
     have hk₂ : k₂ ≤ m := by omega
     rw [ha_J_M k₁ hk₁, hb_J_M k₂ hk₂]
   -- Now compute
-  have hab_eq : (tprod (fun i => a i * b i) hab).coeff n = (∏ i ∈ M, (fun i => a i * b i) i).coeff n :=
-    tprod_coeff hab (hM_ab n (le_refl n))
+  have hab_eq : (PowerSeries.tprod (fun i => a i * b i) hab).coeff n = (∏ i ∈ M, (fun i => a i * b i) i).coeff n :=
+    tprod_coeff_path hab (hM_ab n (le_refl n))
   rw [hab_eq]
   simp only [Finset.prod_mul_distrib]
   simp only [coeff_mul]
@@ -1023,18 +1048,19 @@ lemma tprod_mul_eq_mul_tprod {a b : I → PowerSeries R}
 then `(a_i / b_i)` is multipliable.
 (Label: prop.fps.div-mulable part (a))
 
-The proof is similar to multipliable_mul, using the additional fact that
+The proof is similar to multipliable_mul_path, using the additional fact that
 if two FPS agree up to degree n and both have invertible constant terms,
 then their Ring.inverses also agree up to degree n. -/
-lemma multipliable_div {a b : I → PowerSeries R}
-    (ha : Multipliable a) (hb : Multipliable b)
+@[path]
+private lemma multipliable_div_path {R : Type*} [CommRing R] {I : Type*} {a b : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a) (hb : PowerSeries.Multipliable b)
     (hb_inv : ∀ i, IsUnit ((b i).coeff 0)) :
-    Multipliable (fun i => a i * Ring.inverse (b i)) := by
+    PowerSeries.Multipliable (fun i => a i * Ring.inverse (b i)) := by
   classical
   intro n
   -- Get x^n-approximators for a and b
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
-  obtain ⟨V, hV⟩ := exists_xn_approximator b hb n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
+  obtain ⟨V, hV⟩ := exists_xn_approximator_path b hb n
   -- Let M = U ∪ V
   let M := U ∪ V
   use M
@@ -1092,7 +1118,7 @@ lemma multipliable_div {a b : I → PowerSeries R}
   -- For all m ≤ n: (Ring.inverse (∏ J, b)).coeff m = (Ring.inverse (∏ M, b)).coeff m
   -- This follows from the fact that if two FPS agree up to degree n and have invertible
   -- constant terms, their Ring.inverses also agree up to degree n.
-  -- The full proof is in coeff_Ring_inverse_eq_of_coeff_eq below.
+  -- The full proof is in coeff_Ring_inverse_eq_of_coeff_eq_path below.
   have hinv_eq : ∀ m ≤ n, (Ring.inverse (∏ i ∈ J, b i)).coeff m = (Ring.inverse (∏ i ∈ M, b i)).coeff m := by
     -- First, show Ring.inverse equals invOfUnit for units
     have hφ_eq : Ring.inverse (∏ i ∈ J, b i) = invOfUnit (∏ i ∈ J, b i) hprod_b_J.unit := by
@@ -1161,7 +1187,8 @@ lemma multipliable_div {a b : I → PowerSeries R}
   · exact hinv_eq j (by omega)
 
 /-- Key fact: for finite products, inverse distributes (for commutative rings). -/
-lemma finset_prod_inverse [DecidableEq I] {M : Finset I} {b : I → PowerSeries R} :
+@[path]
+private lemma finset_prod_inverse_path {R : Type*} [CommRing R] [DecidableEq I] {M : Finset I} {b : I → PowerSeries R} :
     Ring.inverse (∏ i ∈ M, b i) = ∏ i ∈ M, Ring.inverse (b i) := by
   induction M using Finset.induction_on with
   | empty => rw [Finset.prod_empty, Finset.prod_empty, Ring.inverse_one]
@@ -1171,13 +1198,15 @@ lemma finset_prod_inverse [DecidableEq I] {M : Finset I} {b : I → PowerSeries 
     ring
 
 /-- For finite products with multiplication by inverses. -/
-lemma finset_prod_mul_inverse [DecidableEq I] {M : Finset I} {a b : I → PowerSeries R} :
+@[path]
+private lemma finset_prod_mul_inverse_path {R : Type*} [CommRing R] [DecidableEq I] {M : Finset I} {a b : I → PowerSeries R} :
     (∏ i ∈ M, a i * Ring.inverse (b i)) = (∏ i ∈ M, a i) * Ring.inverse (∏ i ∈ M, b i) := by
-  rw [Finset.prod_mul_distrib, finset_prod_inverse]
+  rw [Finset.prod_mul_distrib, finset_prod_inverse_path]
 
 /-- If two power series agree up to degree n and have invertible constant terms,
 then their Ring.inverses also agree up to degree n. -/
-lemma coeff_invOfUnit_eq_of_coeff_eq {φ ψ : R⟦X⟧} {u : Rˣ} {v : Rˣ} (n : ℕ)
+@[path]
+private lemma coeff_invOfUnit_eq_of_coeff_eq_path {R : Type*} [CommRing R] {φ ψ : R⟦X⟧} {u : Rˣ} {v : Rˣ} (n : ℕ)
     (huv : (u : R) = v)
     (hφψ : ∀ m ≤ n, φ.coeff m = ψ.coeff m) :
     ∀ m ≤ n, (invOfUnit φ u).coeff m = (invOfUnit ψ v).coeff m := by
@@ -1214,7 +1243,8 @@ lemma coeff_invOfUnit_eq_of_coeff_eq {φ ψ : R⟦X⟧} {u : Rˣ} {v : Rˣ} (n :
       · rfl
 
 /-- Corollary for Ring.inverse: if power series agree up to degree n, their inverses do too. -/
-lemma coeff_Ring_inverse_eq_of_coeff_eq {φ ψ : R⟦X⟧} (n : ℕ)
+@[path]
+private lemma coeff_Ring_inverse_eq_of_coeff_eq_path {R : Type*} [CommRing R] {φ ψ : R⟦X⟧} (n : ℕ)
     (hφ : IsUnit (constantCoeff φ))
     (hψ : IsUnit (constantCoeff ψ))
     (hφψ : ∀ m ≤ n, φ.coeff m = ψ.coeff m) :
@@ -1224,7 +1254,7 @@ lemma coeff_Ring_inverse_eq_of_coeff_eq {φ ψ : R⟦X⟧} (n : ℕ)
     have hmul : φ * invOfUnit φ hφ.unit = 1 := by apply mul_invOfUnit; simp [IsUnit.unit_spec]
     calc Ring.inverse φ = Ring.inverse φ * 1 := (mul_one _).symm
       _ = Ring.inverse φ * (φ * invOfUnit φ hφ.unit) := by rw [hmul]
-      _ = (Ring.inverse φ * φ) * invOfUnit φ hφ.unit := by ring
+      _ = Ring.inverse φ * φ * invOfUnit φ hφ.unit := by ring
       _ = 1 * invOfUnit φ hφ.unit := by rw [Ring.inverse_mul_cancel φ hφ_unit]
       _ = invOfUnit φ hφ.unit := one_mul _
   have hψ_eq : Ring.inverse ψ = invOfUnit ψ hψ.unit := by
@@ -1232,7 +1262,7 @@ lemma coeff_Ring_inverse_eq_of_coeff_eq {φ ψ : R⟦X⟧} (n : ℕ)
     have hmul : ψ * invOfUnit ψ hψ.unit = 1 := by apply mul_invOfUnit; simp [IsUnit.unit_spec]
     calc Ring.inverse ψ = Ring.inverse ψ * 1 := (mul_one _).symm
       _ = Ring.inverse ψ * (ψ * invOfUnit ψ hψ.unit) := by rw [hmul]
-      _ = (Ring.inverse ψ * ψ) * invOfUnit ψ hψ.unit := by ring
+      _ = Ring.inverse ψ * ψ * invOfUnit ψ hψ.unit := by ring
       _ = 1 * invOfUnit ψ hψ.unit := by rw [Ring.inverse_mul_cancel ψ hψ_unit]
       _ = invOfUnit ψ hψ.unit := one_mul _
   rw [hφ_eq, hψ_eq]
@@ -1240,10 +1270,11 @@ lemma coeff_Ring_inverse_eq_of_coeff_eq {φ ψ : R⟦X⟧} (n : ℕ)
     simp only [IsUnit.unit_spec]
     rw [← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply]
     exact hφψ 0 (Nat.zero_le n)
-  exact coeff_invOfUnit_eq_of_coeff_eq n huv hφψ
+  exact coeff_invOfUnit_eq_of_coeff_eq_path n huv hφψ
 
 /-- Coefficients of products agree if factors agree up to that degree. -/
-lemma coeff_mul_eq_of_coeff_eq' {φ₁ φ₂ ψ₁ ψ₂ : R⟦X⟧} (n : ℕ)
+@[path]
+private lemma coeff_mul_eq_of_coeff_eq'_path {R : Type*} [CommRing R] {φ₁ φ₂ ψ₁ ψ₂ : R⟦X⟧} (n : ℕ)
     (h₁ : ∀ m ≤ n, φ₁.coeff m = ψ₁.coeff m)
     (h₂ : ∀ m ≤ n, φ₂.coeff m = ψ₂.coeff m) :
     ∀ m ≤ n, (φ₁ * φ₂).coeff m = (ψ₁ * ψ₂).coeff m := by
@@ -1257,17 +1288,19 @@ lemma coeff_mul_eq_of_coeff_eq' {φ₁ φ₂ ψ₁ ψ₂ : R⟦X⟧} (n : ℕ)
   · exact h₂ j (by omega)
 
 /-- Constant coefficient of finite product. -/
-lemma constantCoeff_prod [DecidableEq I] {M : Finset I} {c : I → PowerSeries R} :
+@[path]
+private lemma constantCoeff_prod_path {R : Type*} [CommRing R] [DecidableEq I] {M : Finset I} {c : I → PowerSeries R} :
     constantCoeff (∏ i ∈ M, c i) = ∏ i ∈ M, constantCoeff (c i) := by
   induction M using Finset.induction_on with
   | empty => simp
   | insert x s hxs IH => simp only [Finset.prod_insert hxs, map_mul, IH]
 
 /-- IsUnit of constant coefficient of finite product. -/
-lemma isUnit_constantCoeff_prod [DecidableEq I] {M : Finset I} {c : I → PowerSeries R}
+@[path]
+private lemma isUnit_constantCoeff_prod_path {R : Type*} [CommRing R] [DecidableEq I] {M : Finset I} {c : I → PowerSeries R}
     (h : ∀ i ∈ M, IsUnit (constantCoeff (c i))) :
     IsUnit (constantCoeff (∏ i ∈ M, c i)) := by
-  rw [constantCoeff_prod]
+  rw [constantCoeff_prod_path]
   induction M using Finset.induction_on with
   | empty => simp
   | insert x s hxs IH =>
@@ -1276,18 +1309,19 @@ lemma isUnit_constantCoeff_prod [DecidableEq I] {M : Finset I} {c : I → PowerS
 
 /-- The product of `(a_i / b_i)` equals the quotient of products.
 (Label: prop.fps.div-mulable part (b)) -/
-lemma tprod_div_eq_div_tprod {a b : I → PowerSeries R}
-    (ha : Multipliable a) (hb : Multipliable b)
+@[path]
+private lemma tprod_div_eq_div_tprod_path {R : Type*} [CommRing R] {I : Type*} {a b : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a) (hb : PowerSeries.Multipliable b)
     (hb_inv : ∀ i, IsUnit ((b i).coeff 0))
-    (hab : Multipliable (fun i => a i * Ring.inverse (b i)) := multipliable_div ha hb hb_inv) :
-    tprod (fun i => a i * Ring.inverse (b i)) hab =
-    tprod a ha * Ring.inverse (tprod b hb) := by
+    (hab : PowerSeries.Multipliable (fun i => a i * Ring.inverse (b i)) := multipliable_div_path ha hb hb_inv) :
+    PowerSeries.tprod (fun i => a i * Ring.inverse (b i)) hab =
+    PowerSeries.tprod a ha * Ring.inverse (PowerSeries.tprod b hb) := by
   classical
   ext n
   -- Use x^n-approximators to get finite sets that determine all coefficients up to n
-  obtain ⟨Ma, hMa⟩ := exists_xn_approximator a ha n
-  obtain ⟨Mb, hMb⟩ := exists_xn_approximator b hb n
-  obtain ⟨Mab, hMab⟩ := exists_xn_approximator (fun i => a i * Ring.inverse (b i)) hab n
+  obtain ⟨Ma, hMa⟩ := exists_xn_approximator_path a ha n
+  obtain ⟨Mb, hMb⟩ := exists_xn_approximator_path b hb n
+  obtain ⟨Mab, hMab⟩ := exists_xn_approximator_path (fun i => a i * Ring.inverse (b i)) hab n
   -- Take the union
   let M := Ma ∪ Mb ∪ Mab
   have hMa' : Ma ⊆ M := Finset.subset_union_left.trans Finset.subset_union_left
@@ -1301,30 +1335,31 @@ lemma tprod_div_eq_div_tprod {a b : I → PowerSeries R}
   have hM_ab : IsXnApproximator (fun i => a i * Ring.inverse (b i)) M n := fun m hm J hJ =>
     (hMab m hm J (hMab'.trans hJ)).trans (hMab m hm M hMab').symm
   -- The LHS coefficient
-  rw [tprod_coeff hab (hM_ab n (le_refl n))]
+  rw [tprod_coeff_path hab (hM_ab n (le_refl n))]
   -- Apply the finite product formula
-  rw [finset_prod_mul_inverse]
+  rw [finset_prod_mul_inverse_path]
   -- Get coefficient agreement for all m ≤ n
-  have ha_eq : ∀ m ≤ n, (∏ i ∈ M, a i).coeff m = (tprod a ha).coeff m :=
-    fun m hm => (tprod_coeff ha (hM_a m hm)).symm
-  have hb_eq : ∀ m ≤ n, (∏ i ∈ M, b i).coeff m = (tprod b hb).coeff m :=
-    fun m hm => (tprod_coeff hb (hM_b m hm)).symm
+  have ha_eq : ∀ m ≤ n, (∏ i ∈ M, a i).coeff m = (PowerSeries.tprod a ha).coeff m :=
+    fun m hm => (tprod_coeff_path ha (hM_a m hm)).symm
+  have hb_eq : ∀ m ≤ n, (∏ i ∈ M, b i).coeff m = (PowerSeries.tprod b hb).coeff m :=
+    fun m hm => (tprod_coeff_path hb (hM_b m hm)).symm
   -- IsUnit conditions
   have hprod_b : IsUnit (constantCoeff (∏ i ∈ M, b i)) := by
-    apply isUnit_constantCoeff_prod
+    apply isUnit_constantCoeff_prod_path
     intro i _; rw [← coeff_zero_eq_constantCoeff_apply]; exact hb_inv i
-  have htprod_b : IsUnit (constantCoeff (tprod b hb)) := by
+  have htprod_b : IsUnit (constantCoeff (PowerSeries.tprod b hb)) := by
     rw [← coeff_zero_eq_constantCoeff_apply, ← hb_eq 0 (Nat.zero_le n), coeff_zero_eq_constantCoeff_apply]
     exact hprod_b
   -- Inverse coefficient agreement
-  have hinv_eq : ∀ m ≤ n, (Ring.inverse (∏ i ∈ M, b i)).coeff m = (Ring.inverse (tprod b hb)).coeff m :=
-    coeff_Ring_inverse_eq_of_coeff_eq n hprod_b htprod_b hb_eq
+  have hinv_eq : ∀ m ≤ n, (Ring.inverse (∏ i ∈ M, b i)).coeff m = (Ring.inverse (PowerSeries.tprod b hb)).coeff m :=
+    coeff_Ring_inverse_eq_of_coeff_eq_path n hprod_b htprod_b hb_eq
   -- Final step: use product coefficient lemma
-  exact coeff_mul_eq_of_coeff_eq' n ha_eq hinv_eq n (le_refl n)
+  exact coeff_mul_eq_of_coeff_eq'_path n ha_eq hinv_eq n (le_refl n)
 
 
 /-- Helper: finite product of invertible FPS is invertible. -/
-lemma isUnit_coeff_zero_prod {a : I → PowerSeries R} {M : Finset I}
+@[path]
+private lemma isUnit_coeff_zero_prod_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M : Finset I}
     (h : ∀ i ∈ M, IsUnit ((a i).coeff 0)) :
     IsUnit ((∏ i ∈ M, a i).coeff 0) := by
   classical
@@ -1343,14 +1378,16 @@ lemma isUnit_coeff_zero_prod {a : I → PowerSeries R} {M : Finset I}
     exact h1.mul h2
 
 /-- Helper: isUnit implies invertible as FPS. -/
-lemma isUnit_prod_of_forall_isUnit_coeff {a : I → PowerSeries R} {M : Finset I}
+@[path]
+private lemma isUnit_prod_of_forall_isUnit_coeff_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M : Finset I}
     (h : ∀ i ∈ M, IsUnit ((a i).coeff 0)) :
     IsUnit (∏ i ∈ M, a i) := by
   rw [isUnit_iff_constantCoeff, ← coeff_zero_eq_constantCoeff]
-  exact isUnit_coeff_zero_prod h
+  exact isUnit_coeff_zero_prod_path h
 
 /-- Helper: if M determines coefficient n, then any superset also determines it. -/
-lemma DeterminesCoeffInProd.superset' {a : I → PowerSeries R} {M N : Finset I} {n : ℕ}
+@[path]
+private lemma DeterminesCoeffInProd_superset'_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M N : Finset I} {n : ℕ}
     (hM : DeterminesCoeffInProd a M n) (hMN : M ⊆ N) :
     DeterminesCoeffInProd a N n := by
   intro J hNJ
@@ -1360,7 +1397,8 @@ lemma DeterminesCoeffInProd.superset' {a : I → PowerSeries R} {M N : Finset I}
 
 /-- Helper: if M determines coefficient n for the full family,
 then for any supersets K₁, K₂ of M, (∏ K₁).coeff n = (∏ K₂).coeff n. -/
-lemma coeff_eq_of_both_contain_determining {a : I → PowerSeries R} {M K₁ K₂ : Finset I} {n : ℕ}
+@[path]
+private lemma coeff_eq_of_both_contain_determining_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M K₁ K₂ : Finset I} {n : ℕ}
     (hM : DeterminesCoeffInProd a M n) (hMK₁ : M ⊆ K₁) (hMK₂ : M ⊆ K₂) :
     (∏ i ∈ K₁, a i).coeff n = (∏ i ∈ K₂, a i).coeff n := by
   calc (∏ i ∈ K₁, a i).coeff n = (∏ i ∈ M, a i).coeff n := hM K₁ hMK₁
@@ -1369,7 +1407,8 @@ lemma coeff_eq_of_both_contain_determining {a : I → PowerSeries R} {M K₁ K�
 /-- Helper: if (A * P).coeff m = (B * P).coeff m for all m ≤ n and P.coeff 0 is a unit,
 then A.coeff m = B.coeff m for all m ≤ n. This is useful for "canceling" a common factor
 when comparing products that differ only in one fiber. -/
-lemma coeff_eq_of_mul_eq_unit {A B P : PowerSeries R} {n : ℕ}
+@[path]
+private lemma coeff_eq_of_mul_eq_unit_path {R : Type*} [CommRing R] {A B P : PowerSeries R} {n : ℕ}
     (hP : IsUnit (P.coeff 0))
     (h : ∀ m ≤ n, (A * P).coeff m = (B * P).coeff m) :
     ∀ m ≤ n, A.coeff m = B.coeff m := by
@@ -1423,7 +1462,8 @@ lemma coeff_eq_of_mul_eq_unit {A B P : PowerSeries R} {n : ℕ}
 then U ∩ J is an x^n-approximator for the subfamily J.
 This is Lemma lem.fps.prods-mulable-subfams-appr from the tex source.
 The invertibility assumption is essential for this lemma. -/
-lemma isXnApproximator_inter_subfamily {a : I → PowerSeries R}
+@[path]
+private lemma isXnApproximator_inter_subfamily_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R}
     {U : Finset I} {n : ℕ}
     (hU : IsXnApproximator a U n)
     (ha_inv : ∀ i, IsUnit ((a i).coeff 0))
@@ -1475,7 +1515,7 @@ lemma isXnApproximator_inter_subfamily {a : I → PowerSeries R}
   have hP_eq : ∏ i ∈ U \ K_I, a i = ∏ i ∈ U \ U_J_I, a i := by rw [h_sdiff_eq]
   
   have hP_unit : IsUnit ((∏ i ∈ U \ K_I, a i).coeff 0) := 
-    isUnit_coeff_zero_prod (fun i _ => ha_inv i)
+    isUnit_coeff_zero_prod_path (fun i _ => ha_inv i)
   
   have h_eq_all : ∀ k ≤ n, ((∏ i ∈ K_I, a i) * (∏ i ∈ U \ K_I, a i)).coeff k =
       ((∏ i ∈ U_J_I, a i) * (∏ i ∈ U \ K_I, a i)).coeff k := by
@@ -1498,16 +1538,17 @@ lemma isXnApproximator_inter_subfamily {a : I → PowerSeries R}
     rw [hM'_prod, ← hP_eq] at hM'_eq
     rw [hM_eq, ← hM'_eq]
   
-  exact coeff_eq_of_mul_eq_unit hP_unit h_eq_all m hm
+  exact coeff_eq_of_mul_eq_unit_path hP_unit h_eq_all m hm
 
 /-- If `(a_i)_{i ∈ I}` is a multipliable family of invertible FPS, then any
 subfamily is also multipliable.
 (Label: prop.fps.prods-mulable-subfams) -/
-lemma multipliable_subfamily {a : I → PowerSeries R}
-    (ha : Multipliable a)
+@[path]
+private lemma multipliable_subfamily_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
     (ha_inv : ∀ i, IsUnit ((a i).coeff 0))
     (J : Set I) :
-    Multipliable (fun i : J => a i) := by
+    PowerSeries.Multipliable (fun i : J => a i) := by
   classical
   intro n
   -- Get determining sets for coefficients 0, 1, ..., n and take their union
@@ -1517,7 +1558,7 @@ lemma multipliable_subfamily {a : I → PowerSeries R}
   -- M determines all coefficients up to n
   have hM_all : ∀ k ≤ n, DeterminesCoeffInProd a M k := by
     intro k hk
-    apply (hM_k k).superset'
+    apply DeterminesCoeffInProd_superset'_path (hM_k k)
     intro x hx
     simp only [M, Finset.mem_biUnion, Finset.mem_range]
     exact ⟨k, Nat.lt_succ_of_le hk, hx⟩
@@ -1590,7 +1631,7 @@ lemma multipliable_subfamily {a : I → PowerSeries R}
 
   -- The complement product is invertible
   have h_compl_unit : IsUnit (∏ i ∈ M \ N_I, a i) :=
-    isUnit_prod_of_forall_isUnit_coeff (fun i _ => ha_inv i)
+    isUnit_prod_of_forall_isUnit_coeff_path (fun i _ => ha_inv i)
 
   obtain ⟨u, hu⟩ := h_compl_unit
 
@@ -1625,14 +1666,15 @@ lemma multipliable_subfamily {a : I → PowerSeries R}
   congr 1
   -- (∏ K).coeff i = (∏ K').coeff i follows from hM_all since i ≤ n
   have hi_le_n : i ≤ n := by omega
-  exact coeff_eq_of_both_contain_determining (hM_all i hi_le_n) hMK hMK'
+  exact coeff_eq_of_both_contain_determining_path (hM_all i hi_le_n) hMK hMK'
 
 
 /-- Reindexing a multipliable family via a bijection preserves multipliability.
 (Label: prop.fps.prods-mulable-rules.reindex) -/
-lemma multipliable_reindex {S T : Type*} {f : S → T} (hf : Function.Bijective f)
-    {a : T → PowerSeries R} (ha : Multipliable a) :
-    Multipliable (a ∘ f) := by
+@[path]
+private lemma multipliable_reindex_path {R : Type*} [CommRing R] {S T : Type*} {f : S → T} (hf : Function.Bijective f)
+    {a : T → PowerSeries R} (ha : PowerSeries.Multipliable a) :
+    PowerSeries.Multipliable (a ∘ f) := by
   intro n
   -- Get the determining set for a
   obtain ⟨M_T, hM_T⟩ := ha n
@@ -1687,10 +1729,11 @@ lemma multipliable_reindex {S T : Type*} {f : S → T} (hf : Function.Bijective 
 
 /-- Reindexing a multipliable family via a bijection preserves the product.
 (Label: prop.fps.prods-mulable-rules.reindex) -/
-lemma tprod_reindex {S T : Type*} {f : S → T} (hf : Function.Bijective f)
-    {a : T → PowerSeries R} (ha : Multipliable a)
-    (haf : Multipliable (a ∘ f) := multipliable_reindex hf ha) :
-    tprod (a ∘ f) haf = tprod a ha := by
+@[path]
+private lemma tprod_reindex_path {R : Type*} [CommRing R] {S T : Type*} {f : S → T} (hf : Function.Bijective f)
+    {a : T → PowerSeries R} (ha : PowerSeries.Multipliable a)
+    (haf : PowerSeries.Multipliable (a ∘ f) := multipliable_reindex_path hf ha) :
+    PowerSeries.tprod (a ∘ f) haf = PowerSeries.tprod a ha := by
   classical
   ext n
   -- Get a determining set for a
@@ -1718,8 +1761,8 @@ lemma tprod_reindex {S T : Type*} {f : S → T} (hf : Function.Bijective f)
       rw [Finset.mem_preimage, hs]
       exact ht
     · exact hs
-  -- Use tprod_coeff
-  rw [tprod_coeff haf hM_preimage, tprod_coeff ha hM]
+  -- Use tprod_coeff_path
+  rw [tprod_coeff_path haf hM_preimage, tprod_coeff_path ha hM]
   -- Now show the finite products are equal
   simp only [Function.comp_apply]
   congr 1
@@ -1737,17 +1780,18 @@ fiber products `(tprod_{s : f s = w} a_s)_{w ∈ W}` is also multipliable.
 
 **Note:** The TeX source proof uses Lemma lem.fps.prods-mulable-subfams-appr which
 requires invertibility. This Lean proof uses a different approach that avoids the
-invertibility assumption: instead of showing each fiber's tprod is x^n-equivalent to 1
+invertibility assumption: instead of showing each fiber's PowerSeries.tprod is x^n-equivalent to 1
 (which requires invertibility to "cancel" other fibers), we directly relate the outer
 product to the full product via unions of fiber approximators. -/
-lemma multipliable_prod_fibers {S W : Type*} {f : S → W} {a : S → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_fibers : ∀ w : W, Multipliable (fun s : {s : S // f s = w} => a s)) :
-    Multipliable (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) := by
+@[path]
+private lemma multipliable_prod_fibers_path {R : Type*} [CommRing R] {S W : Type*} {f : S → W} {a : S → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : {s : S // f s = w} => a s)) :
+    PowerSeries.Multipliable (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) := by
   classical
   intro n
   -- Get an x^n-approximator U for the full product
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
   -- The image f(U) is our candidate for the outer product
   let W_U := U.image f
   use W_U
@@ -1778,15 +1822,15 @@ lemma multipliable_prod_fibers {S W : Type*} {f : S → W} {a : S → PowerSerie
       IsXnApproximator (fun s : {s : S // f s = w} => a s) M_w n ∧
       (U.filter (fun s => f s = w)).subtype (fun s => f s = w) ⊆ M_w := by
     intro w
-    obtain ⟨M₀, hM₀⟩ := exists_xn_approximator (fun s : {s : S // f s = w} => a s) (ha_fibers w) n
+    obtain ⟨M₀, hM₀⟩ := exists_xn_approximator_path (fun s : {s : S // f s = w} => a s) (ha_fibers w) n
     let fiberU := (U.filter (fun s => f s = w)).subtype (fun s => f s = w)
     use M₀ ∪ fiberU
-    exact ⟨isXnApproximator_superset hM₀ Finset.subset_union_left, Finset.subset_union_right⟩
+    exact ⟨isXnApproximator_superset_path hM₀ Finset.subset_union_left, Finset.subset_union_right⟩
   choose M_w hM_w using h_get_approx
-  -- tprod(fiber w) and ∏_{s ∈ M_w w} a(s) agree on all coefficients up to n
+  -- PowerSeries.tprod(fiber w) and ∏_{s ∈ M_w w} a(s) agree on all coefficients up to n
   have h_tprod_eq : ∀ w, ∀ m ≤ n,
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
-      (∏ s ∈ M_w w, a s).coeff m := fun w m hm => tprod_coeff (ha_fibers w) ((hM_w w).1 m hm)
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      (∏ s ∈ M_w w, a s).coeff m := fun w m hm => tprod_coeff_path (ha_fibers w) ((hM_w w).1 m hm)
   -- The union ⋃_{w ∈ W_U} (M_w w) contains U
   have h_union_contains_U : U ⊆ W_U.biUnion (fun w => (M_w w).map ⟨Subtype.val, Subtype.val_injective⟩) := by
     intro s hs
@@ -1806,7 +1850,7 @@ lemma multipliable_prod_fibers {S W : Type*} {f : S → W} {a : S → PowerSerie
     exact ⟨w, hJ hw, hs'⟩
   -- Key step: relate product of tprods to product over S
   have h_prod_eq : ∀ T : Finset W,
-      (∏ w ∈ T, tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff n =
+      (∏ w ∈ T, PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff n =
       (∏ w ∈ T, ∏ s ∈ M_w w, a s).coeff n := by
     intro T
     apply prod_coeff_eq_of_coeff_eq T _ _ n (le_refl n)
@@ -1846,22 +1890,23 @@ lemma multipliable_prod_fibers {S W : Type*} {f : S → W} {a : S → PowerSerie
 /-- The family of subproducts indexed by fibers is multipliable (invertible case).
 (Label: prop.fps.prods-mulable-rules.SW1)
 
-This is a version of `multipliable_prod_fibers` with an invertibility assumption that
+This is a version of `multipliable_prod_fibers_path` with an invertibility assumption that
 enables a complete proof. The tex source proof implicitly uses invertibility through
 Lemma `lem.fps.prods-mulable-subfams-appr`.
 
-When all FPS in the family have unit constant term, we can use `coeff_eq_of_mul_eq_unit`
+When all FPS in the family have unit constant term, we can use `coeff_eq_of_mul_eq_unit_path`
 to cancel common factors and relate fiber products. -/
-lemma multipliable_prod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeries R}
-    (ha : Multipliable a)
+@[path]
+private lemma multipliable_prod_fibers_inv_path {R : Type*} [CommRing R] {S W : Type*} {f : S → W} {a : S → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
     (ha_inv : ∀ s, IsUnit ((a s).coeff 0))
-    (ha_fibers : ∀ w : W, Multipliable (fun s : {s : S // f s = w} => a s)
-      := fun w => multipliable_subfamily ha ha_inv {s | f s = w}) :
-    Multipliable (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) := by
+    (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : {s : S // f s = w} => a s)
+      := fun w => multipliable_subfamily_path ha ha_inv {s | f s = w}) :
+    PowerSeries.Multipliable (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) := by
   classical
   intro n
   -- Get an x^n-approximator U for the full product
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
   -- The image f(U) is our candidate for the outer product
   let W_U := U.image f
   use W_U
@@ -1976,8 +2021,8 @@ lemma multipliable_prod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerS
       rw [hU_decomp, Finset.prod_union hU_disj]
     -- The product over U_other has unit constant term
     have h_U_other_unit : IsUnit ((∏ s ∈ U_other, a s).coeff 0) :=
-      isUnit_coeff_zero_prod (fun i _ => ha_inv i)
-    -- Use coeff_eq_of_mul_eq_unit to cancel (∏ U_other)
+      isUnit_coeff_zero_prod_path (fun i _ => ha_inv i)
+    -- Use coeff_eq_of_mul_eq_unit_path to cancel (∏ U_other)
     have h_coeff_eq : ∀ k ≤ n, ((∏ s ∈ K', a s) * (∏ s ∈ U_other, a s)).coeff k =
         ((∏ s ∈ U_w, a s) * (∏ s ∈ U_other, a s)).coeff k := by
       intro k hk
@@ -1985,13 +2030,13 @@ lemma multipliable_prod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerS
         _ = (∏ s ∈ K' ∪ U_other, a s).coeff k := by rw [h_prod_K'_U_other]
         _ = (∏ s ∈ U, a s).coeff k := hU k hk (K' ∪ U_other) hK'_U_other_contains_U
         _ = ((∏ s ∈ U_w, a s) * (∏ s ∈ U_other, a s)).coeff k := by rw [h_prod_U_decomp]
-    exact coeff_eq_of_mul_eq_unit h_U_other_unit h_coeff_eq m hm
+    exact coeff_eq_of_mul_eq_unit_path h_U_other_unit h_coeff_eq m hm
   -- For each w, tprod_w has the same first n+1 coeffs as the finite product
   have h_tprod_approx : ∀ w : W, ∀ m ≤ n,
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
       (∏ s ∈ fiberFinset w, a s).coeff m := by
     intro w m hm
-    exact tprod_coeff (ha_fibers w) (h_fiber_determines w m hm)
+    exact tprod_coeff_path (ha_fibers w) (h_fiber_determines w m hm)
   -- For w ∉ W_U, fiberFinset w = ∅
   have h_empty : ∀ w ∉ W_U, fiberFinset w = ∅ := by
     intro w hw
@@ -2001,7 +2046,7 @@ lemma multipliable_prod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerS
     exact hw (Finset.mem_image.mpr ⟨s, heq.1, hs⟩)
   -- For w ∉ W_U, tprod_w is x^n-equivalent to 1
   have h_one : ∀ w ∉ W_U, ∀ m ≤ n,
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
       (1 : PowerSeries R).coeff m := by
     intro w hw m hm
     rw [h_tprod_approx w m hm, h_empty w hw]; simp
@@ -2014,11 +2059,11 @@ lemma multipliable_prod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerS
   rw [hJ_split, Finset.prod_union (Finset.disjoint_sdiff)]
   -- The product over J \ W_U is x^n-equivalent to 1
   have h_prod_one : ∀ m ≤ n, (∏ w ∈ J \ W_U,
-      tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
       (1 : PowerSeries R).coeff m := by
     intro m hm
     have aux : ∀ T : Finset W, T ⊆ J \ W_U → ∀ k ≤ n,
-        (∏ w ∈ T, tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff k =
+        (∏ w ∈ T, PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff k =
         (1 : PowerSeries R).coeff k := by
       intro T hT
       induction T using Finset.induction_on with
@@ -2044,19 +2089,20 @@ the infinite product within each fiber, and then taking the infinite product of 
 **Proof approach:** Rather than trying to show that `U ∩ fiber(w)` determines the coefficient
 in the fiber product (which requires invertibility to "cancel" other fibers), we use proper
 approximators `M_w` for each fiber from `ha_fibers`, and relate everything through the full
-product approximator. This approach follows `multipliable_prod_fibers`. -/
-lemma tprod_eq_tprod_fibers {S W : Type*} {f : S → W} {a : S → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_fibers : ∀ w : W, Multipliable (fun s : {s : S // f s = w} => a s))
-    (ha_outer : Multipliable (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
-      := multipliable_prod_fibers ha ha_fibers) :
-    tprod a ha = tprod (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
+product approximator. This approach follows `multipliable_prod_fibers_path`. -/
+@[path]
+private lemma tprod_eq_tprod_fibers_path {R : Type*} [CommRing R] {S W : Type*} {f : S → W} {a : S → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : {s : S // f s = w} => a s))
+    (ha_outer : PowerSeries.Multipliable (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
+      := multipliable_prod_fibers_path ha ha_fibers) :
+    PowerSeries.tprod a ha = PowerSeries.tprod (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
       ha_outer := by
   classical
   -- Extensionality: suffices to show coefficients are equal
   ext n
   -- Get an x^n-approximator U for the full product
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
   -- The image f(U) serves as an approximator for the outer product
   let W_U := U.image f
   -- The fiber of U over w (as a finset of the subtype)
@@ -2069,14 +2115,14 @@ lemma tprod_eq_tprod_fibers {S W : Type*} {f : S → W} {a : S → PowerSeries R
       IsXnApproximator (fun s : {s : S // f s = w} => a s) M_w n ∧
       fiberFinset w ⊆ M_w := by
     intro w
-    obtain ⟨M₀, hM₀⟩ := exists_xn_approximator (fun s : {s : S // f s = w} => a s) (ha_fibers w) n
+    obtain ⟨M₀, hM₀⟩ := exists_xn_approximator_path (fun s : {s : S // f s = w} => a s) (ha_fibers w) n
     use M₀ ∪ fiberFinset w
-    exact ⟨isXnApproximator_superset hM₀ Finset.subset_union_left, Finset.subset_union_right⟩
+    exact ⟨isXnApproximator_superset_path hM₀ Finset.subset_union_left, Finset.subset_union_right⟩
   choose M_w hM_w using h_get_approx
-  -- tprod(fiber w) and ∏_{s ∈ M_w w} a(s) agree on all coefficients up to n
+  -- PowerSeries.tprod(fiber w) and ∏_{s ∈ M_w w} a(s) agree on all coefficients up to n
   have h_tprod_eq : ∀ w, ∀ m ≤ n,
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
-      (∏ s ∈ M_w w, a s).coeff m := fun w m hm => tprod_coeff (ha_fibers w) ((hM_w w).1 m hm)
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      (∏ s ∈ M_w w, a s).coeff m := fun w m hm => tprod_coeff_path (ha_fibers w) ((hM_w w).1 m hm)
   -- Helper: products preserve coefficient equality on first n+1 coefficients
   have prod_coeff_eq_of_coeff_eq : ∀ (T : Finset W)
       (t t' : W → PowerSeries R) (m : ℕ) (_ : m ≤ n),
@@ -2111,7 +2157,7 @@ lemma tprod_eq_tprod_fibers {S W : Type*} {f : S → W} {a : S → PowerSeries R
       exact ⟨hs, trivial⟩
   -- Key step: relate product of tprods to product over S
   have h_prod_eq : ∀ T : Finset W,
-      (∏ w ∈ T, tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff n =
+      (∏ w ∈ T, PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff n =
       (∏ w ∈ T, ∏ s ∈ M_w w, a s).coeff n := by
     intro T
     apply prod_coeff_eq_of_coeff_eq T _ _ n (le_refl n)
@@ -2144,7 +2190,7 @@ lemma tprod_eq_tprod_fibers {S W : Type*} {f : S → W} {a : S → PowerSeries R
         exact h_fibers_disjoint w w' (ne_of_mem_of_not_mem hw' hw).symm
   -- W_U determines the outer coefficient
   have hW_U_det : DeterminesCoeffInProd
-      (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) W_U n := by
+      (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) W_U n := by
     intro J hJ
     have h_union_J_contains_U : U ⊆ J.biUnion (fun w => (M_w w).map ⟨Subtype.val, Subtype.val_injective⟩) := by
       intro s hs
@@ -2157,34 +2203,35 @@ lemma tprod_eq_tprod_fibers {S W : Type*} {f : S → W} {a : S → PowerSeries R
     rw [hU n (le_refl n) _ h_union_J_contains_U]
     rw [hU n (le_refl n) _ h_union_contains_U]
   -- Now combine everything
-  rw [tprod_coeff ha (hU n (le_refl n))]
-  rw [tprod_coeff ha_outer hW_U_det]
+  rw [tprod_coeff_path ha (hU n (le_refl n))]
+  rw [tprod_coeff_path ha_outer hW_U_det]
   rw [h_prod_eq W_U, h_prod_biUnion W_U]
   exact (hU n (le_refl n) _ h_union_contains_U).symm
 
 /-- A multipliable product can be broken into subproducts indexed by a map (invertible case).
 (Label: prop.fps.prods-mulable-rules.SW1)
 
-This is a version of `tprod_eq_tprod_fibers` with an invertibility assumption that
+This is a version of `tprod_eq_tprod_fibers_path` with an invertibility assumption that
 enables a complete proof. The tex source proof implicitly uses invertibility through
 Lemma `lem.fps.prods-mulable-subfams-appr`.
 
-When all FPS in the family have unit constant term, we can use `coeff_eq_of_mul_eq_unit`
+When all FPS in the family have unit constant term, we can use `coeff_eq_of_mul_eq_unit_path`
 to cancel common factors and relate fiber products. -/
-lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeries R}
-    (ha : Multipliable a)
+@[path]
+private lemma tprod_eq_tprod_fibers_inv_path {R : Type*} [CommRing R] {S W : Type*} {f : S → W} {a : S → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
     (ha_inv : ∀ s, IsUnit ((a s).coeff 0))
-    (ha_fibers : ∀ w : W, Multipliable (fun s : {s : S // f s = w} => a s)
-      := fun w => multipliable_subfamily ha ha_inv {s | f s = w})
-    (ha_outer : Multipliable (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
-      := multipliable_prod_fibers_inv ha ha_inv ha_fibers) :
-    tprod a ha = tprod (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
+    (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : {s : S // f s = w} => a s)
+      := fun w => multipliable_subfamily_path ha ha_inv {s | f s = w})
+    (ha_outer : PowerSeries.Multipliable (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
+      := multipliable_prod_fibers_inv_path ha ha_inv ha_fibers) :
+    PowerSeries.tprod a ha = PowerSeries.tprod (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w))
       ha_outer := by
   classical
   -- Extensionality: suffices to show coefficients are equal
   ext n
   -- Get an x^n-approximator U for the full product
-  obtain ⟨U, hU⟩ := exists_xn_approximator a ha n
+  obtain ⟨U, hU⟩ := exists_xn_approximator_path a ha n
   -- The image f(U) serves as an approximator for the outer product
   let W_U := U.image f
   -- Key helper: if b is x^n-equivalent to 1, then (a * b).coeff m = a.coeff m for all m ≤ n
@@ -2319,8 +2366,8 @@ lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeri
       rw [hU_decomp, Finset.prod_union hU_disj]
     -- The product over U_other has unit constant term
     have h_U_other_unit : IsUnit ((∏ s ∈ U_other, a s).coeff 0) :=
-      isUnit_coeff_zero_prod (fun i _ => ha_inv i)
-    -- Use coeff_eq_of_mul_eq_unit to cancel (∏ U_other)
+      isUnit_coeff_zero_prod_path (fun i _ => ha_inv i)
+    -- Use coeff_eq_of_mul_eq_unit_path to cancel (∏ U_other)
     have h_coeff_eq : ∀ k ≤ n, ((∏ s ∈ K', a s) * (∏ s ∈ U_other, a s)).coeff k =
         ((∏ s ∈ U_w, a s) * (∏ s ∈ U_other, a s)).coeff k := by
       intro k hk
@@ -2328,19 +2375,19 @@ lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeri
         _ = (∏ s ∈ K' ∪ U_other, a s).coeff k := by rw [h_prod_K'_U_other]
         _ = (∏ s ∈ U, a s).coeff k := hU k hk (K' ∪ U_other) hK'_U_other_contains_U
         _ = ((∏ s ∈ U_w, a s) * (∏ s ∈ U_other, a s)).coeff k := by rw [h_prod_U_decomp]
-    exact coeff_eq_of_mul_eq_unit h_U_other_unit h_coeff_eq m hm
+    exact coeff_eq_of_mul_eq_unit_path h_U_other_unit h_coeff_eq m hm
   have h_tprod_approx : ∀ w : W, ∀ m ≤ n,
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
       (∏ s ∈ fiberFinset w, a s).coeff m := by
-    intro w m hm; exact tprod_coeff (ha_fibers w) (h_fiber_determines w m hm)
+    intro w m hm; exact tprod_coeff_path (ha_fibers w) (h_fiber_determines w m hm)
   -- For w ∉ W_U, tprod_w is x^n-equivalent to 1
   have h_one : ∀ w ∉ W_U, ∀ m ≤ n,
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
       (1 : PowerSeries R).coeff m := by
     intro w hw m hm
     rw [h_tprod_approx w m hm, h_fiber_empty w hw]
-  -- Use tprod_coeff to relate LHS to finite product
-  rw [tprod_coeff ha (hU n (le_refl n))]
+  -- Use tprod_coeff_path to relate LHS to finite product
+  rw [tprod_coeff_path ha (hU n (le_refl n))]
   -- Decompose the product over U into fiber products
   have h_decomp : ∏ s ∈ U, a s = ∏ w ∈ W_U, ∏ s ∈ U.filter (fun s => f s = w), a s := by
     rw [← Finset.prod_biUnion]
@@ -2357,7 +2404,7 @@ lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeri
   rw [h_decomp]
   -- W_U determines the outer coefficient
   have hW_U_det : DeterminesCoeffInProd
-      (fun w : W => tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) W_U n := by
+      (fun w : W => PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)) W_U n := by
     intro J hJ
     have hJ_split : J = W_U ∪ (J \ W_U) := by
       ext x; simp only [Finset.mem_union, Finset.mem_sdiff]
@@ -2366,11 +2413,11 @@ lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeri
       · intro hx; rcases hx with hx | ⟨hx, _⟩ <;> [exact hJ hx; exact hx]
     rw [hJ_split, Finset.prod_union (Finset.disjoint_sdiff)]
     have h_prod_one : ∀ m ≤ n, (∏ w ∈ J \ W_U,
-        tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
+        PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m =
         (1 : PowerSeries R).coeff m := by
       intro m hm
       have aux : ∀ T : Finset W, T ⊆ J \ W_U → ∀ k ≤ n,
-          (∏ w ∈ T, tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff k =
+          (∏ w ∈ T, PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff k =
           (1 : PowerSeries R).coeff k := by
         intro T hT
         induction T using Finset.induction_on with
@@ -2385,13 +2432,13 @@ lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeri
           exact h_one x (Finset.mem_sdiff.mp hx_in).2 k hk
       exact aux (J \ W_U) (Finset.Subset.refl _) m hm
     exact coeff_mul_xn_equiv_one h_prod_one n (le_refl n)
-  -- Use multipliable_coeff_eq_of_determines
-  rw [tprod_coeff ha_outer hW_U_det]
+  -- Use main
+  rw [tprod_coeff_path ha_outer hW_U_det]
   -- Now show the finite products have the same n-th coefficient
   -- Key: for each w ∈ W_U, the factors agree on first n+1 coefficients
   have h_factors_agree : ∀ w ∈ W_U, ∀ m ≤ n,
       (∏ s ∈ U.filter (fun s => f s = w), a s).coeff m =
-      (tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m := by
+      (PowerSeries.tprod (fun s : {s : S // f s = w} => a s) (ha_fibers w)).coeff m := by
     intro w _ m hm
     rw [h_fiber_prod_eq w, h_tprod_approx w m hm]
   -- The n-th coefficient of a product depends only on the first n+1 coefficients of factors
@@ -2424,41 +2471,44 @@ lemma tprod_eq_tprod_fibers_inv {S W : Type*} {f : S → W} {a : S → PowerSeri
   exact h_prod_coeff_eq W_U _ _ h_factors_agree
 
 
-/-- Congruence lemma for tprod: equal families have equal products. -/
-lemma tprod_congr {S : Type*} {a b : S → PowerSeries R} (hab : a = b)
-    (ha : Multipliable a) (hb : Multipliable b) :
-    tprod a ha = tprod b hb := by
+/-- Congruence lemma for PowerSeries.tprod: equal families have equal products. -/
+@[path]
+private lemma tprod_congr_path {R : Type*} [CommRing R] {S : Type*} {a b : S → PowerSeries R} (hab : a = b)
+    (ha : PowerSeries.Multipliable a) (hb : PowerSeries.Multipliable b) :
+    PowerSeries.tprod a ha = PowerSeries.tprod b hb := by
   subst hab
   rfl
 
-/-- The tprod over a fiber of `Prod.fst` equals the tprod over `J`. -/
-lemma tprod_fiber_eq_tprod {I J : Type*} (a : I × J → PowerSeries R) (i : I)
-    (ha_fiber : Multipliable (fun s : {p : I × J // Prod.fst p = i} => a s.val))
-    (ha_I_i : Multipliable (fun j => a (i, j))) :
-    tprod (fun s : {p : I × J // Prod.fst p = i} => a s.val) ha_fiber =
-    tprod (fun j => a (i, j)) ha_I_i := by
+/-- The PowerSeries.tprod over a fiber of `Prod.fst` equals the PowerSeries.tprod over `J`. -/
+@[path]
+private lemma tprod_fiber_eq_tprod_path {R : Type*} [CommRing R] {I J : Type*} (a : I × J → PowerSeries R) (i : I)
+    (ha_fiber : PowerSeries.Multipliable (fun s : {p : I × J // Prod.fst p = i} => a s.val))
+    (ha_I_i : PowerSeries.Multipliable (fun j => a (i, j))) :
+    PowerSeries.tprod (fun s : {p : I × J // Prod.fst p = i} => a s.val) ha_fiber =
+    PowerSeries.tprod (fun j => a (i, j)) ha_I_i := by
   have h : (fun s : {p : I × J // Prod.fst p = i} => a s.val) =
-           (fun j => a (i, j)) ∘ (fiberEquiv I J i) := by
+           (fun j => a (i, j)) ∘ fiberEquiv I J i := by
     ext ⟨⟨i', j⟩, hp⟩
     simp only [Function.comp_apply, fiberEquiv] at hp ⊢
     congr 1
     ext; simp [hp]
   have hbij : Function.Bijective (fiberEquiv I J i) := (fiberEquiv I J i).bijective
-  have hmult : Multipliable ((fun j => a (i, j)) ∘ (fiberEquiv I J i)) := by
+  have hmult : PowerSeries.Multipliable ((fun j => a (i, j)) ∘ fiberEquiv I J i) := by
     rw [← h]
     exact ha_fiber
-  calc tprod (fun s : {p : I × J // Prod.fst p = i} => a s.val) ha_fiber
-      = tprod ((fun j => a (i, j)) ∘ (fiberEquiv I J i)) hmult := by
-        apply tprod_congr h
-    _ = tprod (fun j => a (i, j)) ha_I_i := by
-        exact tprod_reindex hbij ha_I_i
+  calc PowerSeries.tprod (fun s : {p : I × J // Prod.fst p = i} => a s.val) ha_fiber
+      = PowerSeries.tprod ((fun j => a (i, j)) ∘ fiberEquiv I J i) hmult := by
+        apply tprod_congr_path h
+    _ = PowerSeries.tprod (fun j => a (i, j)) ha_I_i := by
+        exact tprod_reindex_path hbij ha_I_i
 
 /-- Fubini rule: the iterated product over `I` then `J` is multipliable.
 (Label: prop.fps.prods-mulable-rules.fubini1) -/
-lemma multipliable_tprod_fubini {I J : Type*} {a : I × J → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_I : ∀ i : I, Multipliable (fun j => a (i, j))) :
-    Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := by
+@[path]
+private lemma multipliable_tprod_fubini_path {R : Type*} [CommRing R] {I J : Type*} {a : I × J → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_I : ∀ i : I, PowerSeries.Multipliable (fun j => a (i, j))) :
+    PowerSeries.Multipliable (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i)) := by
   -- Define the projection f : I × J → I
   let f : I × J → I := Prod.fst
   -- For each i, the fiber {s : I × J // f s = i} is equivalent to J
@@ -2475,7 +2525,7 @@ lemma multipliable_tprod_fubini {I J : Type*} {a : I × J → PowerSeries R}
     · intro j
       exact ⟨⟨⟨i, j⟩, rfl⟩, rfl⟩
   -- For each i, the fiber family is multipliable
-  have ha_fibers : ∀ i : I, Multipliable (fun s : {s : I × J // f s = i} => a s) := by
+  have ha_fibers : ∀ i : I, PowerSeries.Multipliable (fun s : {s : I × J // f s = i} => a s) := by
     intro i
     let e : {s : I × J // f s = i} → J := fun x => x.val.snd
     have heq : (fun s : {s : I × J // f s = i} => a s) = (fun j => a (i, j)) ∘ e := by
@@ -2484,11 +2534,11 @@ lemma multipliable_tprod_fubini {I J : Type*} {a : I × J → PowerSeries R}
       subst hi'
       rfl
     rw [heq]
-    exact multipliable_reindex (he i) (ha_I i)
-  -- For each i, the tprod over fiber equals tprod over J
+    exact multipliable_reindex_path (he i) (ha_I i)
+  -- For each i, the PowerSeries.tprod over fiber equals PowerSeries.tprod over J
   have htprod_eq : ∀ i : I,
-      tprod (fun s : {s : I × J // f s = i} => a s) (ha_fibers i) =
-      tprod (fun j => a (i, j)) (ha_I i) := by
+      PowerSeries.tprod (fun s : {s : I × J // f s = i} => a s) (ha_fibers i) =
+      PowerSeries.tprod (fun j => a (i, j)) (ha_I i) := by
     intro i
     let e : {s : I × J // f s = i} → J := fun x => x.val.snd
     have heq : (fun s : {s : I × J // f s = i} => a s) = (fun j => a (i, j)) ∘ e := by
@@ -2496,15 +2546,15 @@ lemma multipliable_tprod_fubini {I J : Type*} {a : I × J → PowerSeries R}
       simp only [Function.comp_apply, e, f] at *
       subst hi'
       rfl
-    have h := tprod_reindex (he i) (ha_I i)
-    have h2 : tprod (fun s : {s : I × J // f s = i} => a s) (ha_fibers i) =
-              tprod ((fun j => a (i, j)) ∘ e) (multipliable_reindex (he i) (ha_I i)) := by
+    have h := tprod_reindex_path (he i) (ha_I i)
+    have h2 : PowerSeries.tprod (fun s : {s : I × J // f s = i} => a s) (ha_fibers i) =
+              PowerSeries.tprod ((fun j => a (i, j)) ∘ e) (multipliable_reindex_path (he i) (ha_I i)) := by
       congr 1
     rw [h2, h]
-  -- Apply multipliable_prod_fibers and convert
-  have h := multipliable_prod_fibers ha ha_fibers
-  have hfam_eq : (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) =
-      (fun i : I => tprod (fun s : {s : I × J // f s = i} => a s) (ha_fibers i)) := by
+  -- Apply multipliable_prod_fibers_path and convert
+  have h := multipliable_prod_fibers_path ha ha_fibers
+  have hfam_eq : (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i)) =
+      (fun i : I => PowerSeries.tprod (fun s : {s : I × J // f s = i} => a s) (ha_fibers i)) := by
     funext i
     exact (htprod_eq i).symm
   rw [hfam_eq]
@@ -2512,64 +2562,67 @@ lemma multipliable_tprod_fubini {I J : Type*} {a : I × J → PowerSeries R}
 
 /-- Fubini rule: products over `I × J` can be computed as iterated products.
 (Label: prop.fps.prods-mulable-rules.fubini1) -/
-lemma tprod_fubini {I J : Type*} {a : I × J → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_I : ∀ i : I, Multipliable (fun j => a (i, j)))
-    (_ha_J : ∀ j : J, Multipliable (fun i => a (i, j)))
-    (ha_outer_I : Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i))
-      := multipliable_tprod_fubini ha ha_I) :
-    tprod a ha = tprod (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) ha_outer_I := by
+@[path]
+private lemma tprod_fubini_path {R : Type*} [CommRing R] {I J : Type*} {a : I × J → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_I : ∀ i : I, PowerSeries.Multipliable (fun j => a (i, j)))
+    (_ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j)))
+    (ha_outer_I : PowerSeries.Multipliable (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i))
+      := multipliable_tprod_fubini_path ha ha_I) :
+    PowerSeries.tprod a ha = PowerSeries.tprod (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i)) ha_outer_I := by
   -- Step 1: Show that for each i, the fiber family is multipliable
-  have ha_fibers : ∀ i : I, Multipliable (fun s : {p : I × J // Prod.fst p = i} => a s.val) := by
+  have ha_fibers : ∀ i : I, PowerSeries.Multipliable (fun s : {p : I × J // Prod.fst p = i} => a s.val) := by
     intro i
     have h : (fun s : {p : I × J // Prod.fst p = i} => a s.val) =
-             (fun j => a (i, j)) ∘ (fiberEquiv I J i) := by
+             (fun j => a (i, j)) ∘ fiberEquiv I J i := by
       ext ⟨⟨i', j⟩, hp⟩
       simp only [Function.comp_apply, fiberEquiv] at hp ⊢
       congr 1
       ext; simp [hp]
     rw [h]
-    exact multipliable_reindex (fiberEquiv I J i).bijective (ha_I i)
-  -- Step 2: Apply tprod_eq_tprod_fibers with f = Prod.fst
-  have h1 := tprod_eq_tprod_fibers (f := Prod.fst) ha ha_fibers
+    exact multipliable_reindex_path (fiberEquiv I J i).bijective (ha_I i)
+  -- Step 2: Apply tprod_eq_tprod_fibers_path with f = Prod.fst
+  have h1 := tprod_eq_tprod_fibers_path (f := Prod.fst) ha ha_fibers
   -- Step 3: Show that the outer family of fiber tprods equals the outer family of J tprods
-  have h2 : (fun i : I => tprod (fun s : {p : I × J // Prod.fst p = i} => a s.val) (ha_fibers i)) =
-            (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := by
+  have h2 : (fun i : I => PowerSeries.tprod (fun s : {p : I × J // Prod.fst p = i} => a s.val) (ha_fibers i)) =
+            (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i)) := by
     funext i
-    exact tprod_fiber_eq_tprod a i (ha_fibers i) (ha_I i)
+    exact tprod_fiber_eq_tprod_path a i (ha_fibers i) (ha_I i)
   -- Step 4: Use congruence to conclude
   rw [h1]
-  apply tprod_congr h2
+  apply tprod_congr_path h2
 
-/-- The tprod over a fiber of `Prod.snd` equals the tprod over `I`. -/
-lemma tprod_fiber_eq_tprod_snd {I J : Type*} (a : I × J → PowerSeries R) (j : J)
-    (ha_fiber : Multipliable (fun s : {p : I × J // Prod.snd p = j} => a s.val))
-    (ha_J_j : Multipliable (fun i => a (i, j))) :
-    tprod (fun s : {p : I × J // Prod.snd p = j} => a s.val) ha_fiber =
-    tprod (fun i => a (i, j)) ha_J_j := by
+/-- The PowerSeries.tprod over a fiber of `Prod.snd` equals the PowerSeries.tprod over `I`. -/
+@[path]
+private lemma tprod_fiber_eq_tprod_snd_path {R : Type*} [CommRing R] {I J : Type*} (a : I × J → PowerSeries R) (j : J)
+    (ha_fiber : PowerSeries.Multipliable (fun s : {p : I × J // Prod.snd p = j} => a s.val))
+    (ha_J_j : PowerSeries.Multipliable (fun i => a (i, j))) :
+    PowerSeries.tprod (fun s : {p : I × J // Prod.snd p = j} => a s.val) ha_fiber =
+    PowerSeries.tprod (fun i => a (i, j)) ha_J_j := by
   have h : (fun s : {p : I × J // Prod.snd p = j} => a s.val) =
-           (fun i => a (i, j)) ∘ (fiberEquivSnd I J j) := by
+           (fun i => a (i, j)) ∘ fiberEquivSnd I J j := by
     ext ⟨⟨i, j'⟩, hp⟩
     simp only [Function.comp_apply, fiberEquivSnd]
     -- hp : j' = j, so (i, j') = (i, j)
     subst hp
     rfl
   have hbij : Function.Bijective (fiberEquivSnd I J j) := (fiberEquivSnd I J j).bijective
-  have hmult : Multipliable ((fun i => a (i, j)) ∘ (fiberEquivSnd I J j)) := by
+  have hmult : PowerSeries.Multipliable ((fun i => a (i, j)) ∘ fiberEquivSnd I J j) := by
     rw [← h]
     exact ha_fiber
-  calc tprod (fun s : {p : I × J // Prod.snd p = j} => a s.val) ha_fiber
-      = tprod ((fun i => a (i, j)) ∘ (fiberEquivSnd I J j)) hmult := by
-        apply tprod_congr h
-    _ = tprod (fun i => a (i, j)) ha_J_j := by
-        exact tprod_reindex hbij ha_J_j
+  calc PowerSeries.tprod (fun s : {p : I × J // Prod.snd p = j} => a s.val) ha_fiber
+      = PowerSeries.tprod ((fun i => a (i, j)) ∘ fiberEquivSnd I J j) hmult := by
+        apply tprod_congr_path h
+    _ = PowerSeries.tprod (fun i => a (i, j)) ha_J_j := by
+        exact tprod_reindex_path hbij ha_J_j
 
 /-- Fubini rule (J-first version): the iterated product over `J` then `I` is multipliable.
 (Label: prop.fps.prods-mulable-rules.fubini1) -/
-lemma multipliable_tprod_fubini_J {I J : Type*} {a : I × J → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_J : ∀ j : J, Multipliable (fun i => a (i, j))) :
-    Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := by
+@[path]
+private lemma multipliable_tprod_fubini_J_path {R : Type*} [CommRing R] {I J : Type*} {a : I × J → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j))) :
+    PowerSeries.Multipliable (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j)) := by
   -- Define the projection f : I × J → J
   let f : I × J → J := Prod.snd
   -- For each j, the fiber {s : I × J // f s = j} is equivalent to I
@@ -2585,7 +2638,7 @@ lemma multipliable_tprod_fubini_J {I J : Type*} {a : I × J → PowerSeries R}
     · intro i
       exact ⟨⟨⟨i, j⟩, rfl⟩, rfl⟩
   -- For each j, the fiber family is multipliable
-  have ha_fibers : ∀ j : J, Multipliable (fun s : {s : I × J // f s = j} => a s) := by
+  have ha_fibers : ∀ j : J, PowerSeries.Multipliable (fun s : {s : I × J // f s = j} => a s) := by
     intro j
     let e : {s : I × J // f s = j} → I := fun x => x.val.fst
     have heq : (fun s : {s : I × J // f s = j} => a s) = (fun i => a (i, j)) ∘ e := by
@@ -2594,11 +2647,11 @@ lemma multipliable_tprod_fubini_J {I J : Type*} {a : I × J → PowerSeries R}
       subst hj'
       rfl
     rw [heq]
-    exact multipliable_reindex (he j) (ha_J j)
-  -- For each j, the tprod over fiber equals tprod over I
+    exact multipliable_reindex_path (he j) (ha_J j)
+  -- For each j, the PowerSeries.tprod over fiber equals PowerSeries.tprod over I
   have htprod_eq : ∀ j : J,
-      tprod (fun s : {s : I × J // f s = j} => a s) (ha_fibers j) =
-      tprod (fun i => a (i, j)) (ha_J j) := by
+      PowerSeries.tprod (fun s : {s : I × J // f s = j} => a s) (ha_fibers j) =
+      PowerSeries.tprod (fun i => a (i, j)) (ha_J j) := by
     intro j
     let e : {s : I × J // f s = j} → I := fun x => x.val.fst
     have heq : (fun s : {s : I × J // f s = j} => a s) = (fun i => a (i, j)) ∘ e := by
@@ -2606,15 +2659,15 @@ lemma multipliable_tprod_fubini_J {I J : Type*} {a : I × J → PowerSeries R}
       simp only [Function.comp_apply, e, f] at *
       subst hj'
       rfl
-    have h := tprod_reindex (he j) (ha_J j)
-    have h2 : tprod (fun s : {s : I × J // f s = j} => a s) (ha_fibers j) =
-              tprod ((fun i => a (i, j)) ∘ e) (multipliable_reindex (he j) (ha_J j)) := by
+    have h := tprod_reindex_path (he j) (ha_J j)
+    have h2 : PowerSeries.tprod (fun s : {s : I × J // f s = j} => a s) (ha_fibers j) =
+              PowerSeries.tprod ((fun i => a (i, j)) ∘ e) (multipliable_reindex_path (he j) (ha_J j)) := by
       congr 1
     rw [h2, h]
-  -- Apply multipliable_prod_fibers and convert
-  have h := multipliable_prod_fibers ha ha_fibers
-  have hfam_eq : (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) =
-      (fun j : J => tprod (fun s : {s : I × J // f s = j} => a s) (ha_fibers j)) := by
+  -- Apply multipliable_prod_fibers_path and convert
+  have h := multipliable_prod_fibers_path ha ha_fibers
+  have hfam_eq : (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j)) =
+      (fun j : J => PowerSeries.tprod (fun s : {s : I × J // f s = j} => a s) (ha_fibers j)) := by
     funext j
     exact (htprod_eq j).symm
   rw [hfam_eq]
@@ -2623,33 +2676,34 @@ lemma multipliable_tprod_fubini_J {I J : Type*} {a : I × J → PowerSeries R}
 /-- Fubini rule (J-first version): products over `I × J` can be computed as iterated products
 over `J` then `I`.
 (Label: prop.fps.prods-mulable-rules.fubini1) -/
-lemma tprod_fubini_J {I J : Type*} {a : I × J → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_J : ∀ j : J, Multipliable (fun i => a (i, j)))
-    (ha_outer_J : Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j))
-      := multipliable_tprod_fubini_J ha ha_J) :
-    tprod a ha = tprod (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) ha_outer_J := by
+@[path]
+private lemma tprod_fubini_J_path {R : Type*} [CommRing R] {I J : Type*} {a : I × J → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j)))
+    (ha_outer_J : PowerSeries.Multipliable (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j))
+      := multipliable_tprod_fubini_J_path ha ha_J) :
+    PowerSeries.tprod a ha = PowerSeries.tprod (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j)) ha_outer_J := by
   -- Step 1: Show that for each j, the fiber family is multipliable
-  have ha_fibers : ∀ j : J, Multipliable (fun s : {p : I × J // Prod.snd p = j} => a s.val) := by
+  have ha_fibers : ∀ j : J, PowerSeries.Multipliable (fun s : {p : I × J // Prod.snd p = j} => a s.val) := by
     intro j
     have h : (fun s : {p : I × J // Prod.snd p = j} => a s.val) =
-             (fun i => a (i, j)) ∘ (fiberEquivSnd I J j) := by
+             (fun i => a (i, j)) ∘ fiberEquivSnd I J j := by
       ext ⟨⟨i, j'⟩, hp⟩
       simp only [Function.comp_apply, fiberEquivSnd]
       subst hp
       rfl
     rw [h]
-    exact multipliable_reindex (fiberEquivSnd I J j).bijective (ha_J j)
-  -- Step 2: Apply tprod_eq_tprod_fibers with f = Prod.snd
-  have h1 := tprod_eq_tprod_fibers (f := Prod.snd) ha ha_fibers
+    exact multipliable_reindex_path (fiberEquivSnd I J j).bijective (ha_J j)
+  -- Step 2: Apply tprod_eq_tprod_fibers_path with f = Prod.snd
+  have h1 := tprod_eq_tprod_fibers_path (f := Prod.snd) ha ha_fibers
   -- Step 3: Show that the outer family of fiber tprods equals the outer family of I tprods
-  have h2 : (fun j : J => tprod (fun s : {p : I × J // Prod.snd p = j} => a s.val) (ha_fibers j)) =
-            (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := by
+  have h2 : (fun j : J => PowerSeries.tprod (fun s : {p : I × J // Prod.snd p = j} => a s.val) (ha_fibers j)) =
+            (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j)) := by
     funext j
-    exact tprod_fiber_eq_tprod_snd a j (ha_fibers j) (ha_J j)
+    exact tprod_fiber_eq_tprod_snd_path a j (ha_fibers j) (ha_J j)
   -- Step 4: Use congruence to conclude
   rw [h1]
-  apply tprod_congr h2
+  apply tprod_congr_path h2
 
 /-- Full Fubini rule: products over `I × J` can be computed as iterated products in either order.
 
@@ -2658,48 +2712,50 @@ This combines both directions of the Fubini rule:
 - `∏_{(i,j) ∈ I × J} a_{(i,j)} = ∏_{j ∈ J} ∏_{i ∈ I} a_{(i,j)}`
 
 (Label: prop.fps.prods-mulable-rules.fubini1) -/
-lemma tprod_fubini_full {I J : Type*} {a : I × J → PowerSeries R}
-    (ha : Multipliable a)
-    (ha_I : ∀ i : I, Multipliable (fun j => a (i, j)))
-    (ha_J : ∀ j : J, Multipliable (fun i => a (i, j)))
-    (ha_outer_I : Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i))
-      := multipliable_tprod_fubini ha ha_I)
-    (ha_outer_J : Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j))
-      := multipliable_tprod_fubini_J ha ha_J) :
-    tprod (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) ha_outer_I =
-    tprod a ha ∧
-    tprod a ha =
-    tprod (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) ha_outer_J := by
+@[path]
+private lemma tprod_fubini_full_path {R : Type*} [CommRing R] {I J : Type*} {a : I × J → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
+    (ha_I : ∀ i : I, PowerSeries.Multipliable (fun j => a (i, j)))
+    (ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j)))
+    (ha_outer_I : PowerSeries.Multipliable (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i))
+      := multipliable_tprod_fubini_path ha ha_I)
+    (ha_outer_J : PowerSeries.Multipliable (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j))
+      := multipliable_tprod_fubini_J_path ha ha_J) :
+    PowerSeries.tprod (fun i : I => PowerSeries.tprod (fun j => a (i, j)) (ha_I i)) ha_outer_I =
+    PowerSeries.tprod a ha ∧
+    PowerSeries.tprod a ha =
+    PowerSeries.tprod (fun j : J => PowerSeries.tprod (fun i => a (i, j)) (ha_J j)) ha_outer_J := by
   constructor
-  · exact (tprod_fubini ha ha_I ha_J).symm
-  · exact tprod_fubini_J ha ha_J
+  · exact (tprod_fubini_path ha ha_I ha_J).symm
+  · exact tprod_fubini_J_path ha ha_J
 
 /-- Fubini rule for invertible FPS: no additional multipliability assumptions needed.
 (Label: prop.fps.prods-mulable-rules.fubini) -/
-lemma fubini_prod_invertible {I J : Type*} {a : I × J → PowerSeries R}
-    (ha : Multipliable a)
+@[path]
+private lemma fubini_prod_invertible_path {R : Type*} [CommRing R] {I J : Type*} {a : I × J → PowerSeries R}
+    (ha : PowerSeries.Multipliable a)
     (ha_inv : ∀ p, IsUnit ((a p).coeff 0)) :
-    (∀ i : I, Multipliable (fun j => a (i, j))) ∧
-    (∀ j : J, Multipliable (fun i => a (i, j))) := by
+    (∀ i : I, PowerSeries.Multipliable (fun j => a (i, j))) ∧
+    (∀ j : J, PowerSeries.Multipliable (fun i => a (i, j))) := by
   constructor
   · intro i
-    have h : Multipliable (fun p : {p : I × J // p.1 = i} => a p) :=
-      multipliable_subfamily ha ha_inv {p : I × J | p.1 = i}
+    have h : PowerSeries.Multipliable (fun p : {p : I × J // p.1 = i} => a p) :=
+      multipliable_subfamily_path ha ha_inv {p : I × J | p.1 = i}
     let f : J → {p : I × J // p.1 = i} := fun j => ⟨(i, j), rfl⟩
     have hf : Function.Bijective f := ⟨
       fun j1 j2 hj => congrArg (fun x => x.val.2) hj,
       fun ⟨⟨i', j⟩, hi'⟩ => ⟨j, by ext; exact hi'.symm; rfl⟩⟩
-    convert multipliable_reindex hf h using 1
+    convert multipliable_reindex_path hf h using 1
     funext j
     rfl
   · intro j
-    have h : Multipliable (fun p : {p : I × J // p.2 = j} => a p) :=
-      multipliable_subfamily ha ha_inv {p : I × J | p.2 = j}
+    have h : PowerSeries.Multipliable (fun p : {p : I × J // p.2 = j} => a p) :=
+      multipliable_subfamily_path ha ha_inv {p : I × J | p.2 = j}
     let f : I → {p : I × J // p.2 = j} := fun i => ⟨(i, j), rfl⟩
     have hf : Function.Bijective f := ⟨
       fun i1 i2 hi => congrArg (fun x => x.val.1) hi,
       fun ⟨⟨i, j'⟩, hj'⟩ => ⟨i, by ext; rfl; exact hj'.symm⟩⟩
-    convert multipliable_reindex hf h using 1
+    convert multipliable_reindex_path hf h using 1
     funext i
     rfl
 
@@ -2707,18 +2763,20 @@ lemma fubini_prod_invertible {I J : Type*} {a : I × J → PowerSeries R}
 /-- If `M` is an `x^n`-approximator, then any finite superset `J` gives the same
 first `n+1` coefficients.
 (Label: prop.fps.infprod-approx-xneq part (a)) -/
-lemma xn_approximator_superset {a : I → PowerSeries R} {M : Finset I} {n : ℕ}
+@[path]
+private lemma xn_approximator_superset_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M : Finset I} {n : ℕ}
     (hM : IsXnApproximator a M n) {J : Finset I} (hMJ : M ⊆ J) (m : ℕ) (hm : m ≤ n) :
     (∏ i ∈ J, a i).coeff m = (∏ i ∈ M, a i).coeff m := by
   exact hM m hm J hMJ
 
 /-- For a multipliable family, the infinite product's coefficients match those of any approximator.
 (Label: prop.fps.infprod-approx-xneq part (b)) -/
-lemma tprod_coeff_eq_approximator {a : I → PowerSeries R}
-    (ha : Multipliable a) {M : Finset I} {n : ℕ}
+@[path]
+private lemma tprod_coeff_eq_approximator_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a) {M : Finset I} {n : ℕ}
     (hM : IsXnApproximator a M n) (m : ℕ) (hm : m ≤ n) :
-    (tprod a ha).coeff m = (∏ i ∈ M, a i).coeff m :=
-  tprod_coeff ha (hM m hm)
+    (PowerSeries.tprod a ha).coeff m = (∏ i ∈ M, a i).coeff m :=
+  tprod_coeff_path ha (hM m hm)
 
 
 /-- If `M` is an `x^n`-approximator, then any finite superset `J` gives an x^n-equivalent
@@ -2727,10 +2785,11 @@ finite product.
 
 This is the x^n-equivalence form of the approximator property: for any finite
 `J ⊇ M`, we have `∏_{i∈J} a_i ≡[x^n] ∏_{i∈M} a_i`. -/
-lemma xn_approximator_superset_xnEquiv {a : I → PowerSeries R} {M : Finset I} {n : ℕ}
+@[path]
+private lemma xn_approximator_superset_xnEquiv_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R} {M : Finset I} {n : ℕ}
     (hM : IsXnApproximator a M n) {J : Finset I} (hMJ : M ⊆ J) :
     (∏ i ∈ J, a i) ≡[x^n] (∏ i ∈ M, a i) := fun m hm =>
-  xn_approximator_superset hM hMJ m hm
+  xn_approximator_superset_path hM hMJ m hm
 
 /-- For a multipliable family, the infinite product is x^n-equivalent to the product
 over any x^n-approximator.
@@ -2738,34 +2797,34 @@ over any x^n-approximator.
 
 This is the x^n-equivalence form: if `M` is an x^n-approximator for a multipliable
 family `(a_i)_{i∈I}`, then `∏_{i∈I} a_i ≡[x^n] ∏_{i∈M} a_i`. -/
-lemma tprod_xnEquiv_approximator {a : I → PowerSeries R}
-    (ha : Multipliable a) {M : Finset I} {n : ℕ}
+@[path]
+private lemma tprod_xnEquiv_approximator_path {R : Type*} [CommRing R] {I : Type*} {a : I → PowerSeries R}
+    (ha : PowerSeries.Multipliable a) {M : Finset I} {n : ℕ}
     (hM : IsXnApproximator a M n) :
-    (tprod a ha) ≡[x^n] (∏ i ∈ M, a i) := fun m hm =>
-  tprod_coeff_eq_approximator ha hM m hm
+    (PowerSeries.tprod a ha) ≡[x^n] (∏ i ∈ M, a i) := fun m hm =>
+  tprod_coeff_eq_approximator_path ha hM m hm
 
-end PowerSeries
-end
+
 
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_prod_one_add_pow_two_eq
+private lemma ip_prod_one_add_pow_two_eq_path
   [CommRing R]
 -- given
   (m : ℕ) :
 -- imply
-  ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ (2 ^ i)) = (1 - X ^ (2 ^ (m + 1))) * invOfUnit (1 - X) 1 := by
+  ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ 2 ^ i) = (1 - X ^ 2 ^ (m + 1)) * invOfUnit (1 - X) 1 := by
 -- proof
-  apply PowerSeries.prod_one_add_pow_two_eq m
+  apply prod_one_add_pow_two_eq_path m
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_determinesCoeffInProd_mono
+private lemma ip_determinesCoeffInProd_mono_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M₁ M₂ : Finset I}
@@ -2776,13 +2835,13 @@ private lemma ip_determinesCoeffInProd_mono
 -- imply
   DeterminesCoeffInProd a M₂ n := by
 -- proof
-  apply PowerSeries.determinesCoeffInProd_mono h hsub
+  apply determinesCoeffInProd_mono_path h hsub
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_determinesCoeffInSum_mono
+private lemma ip_determinesCoeffInSum_mono_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M₁ M₂ : Finset I}
@@ -2793,13 +2852,13 @@ private lemma ip_determinesCoeffInSum_mono
 -- imply
   DeterminesCoeffInSum a M₂ n := by
 -- proof
-  apply PowerSeries.determinesCoeffInSum_mono h hsub
+  apply determinesCoeffInSum_mono_path h hsub
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeffFinitelyDeterminedInProd_of_finite
+private lemma ip_coeffFinitelyDeterminedInProd_of_finite_path
   [CommRing R]
   [Fintype I]
 -- given
@@ -2808,13 +2867,13 @@ private lemma ip_coeffFinitelyDeterminedInProd_of_finite
 -- imply
   CoeffFinitelyDeterminedInProd a n := by
 -- proof
-  apply PowerSeries.coeffFinitelyDeterminedInProd_of_finite a n
+  apply coeffFinitelyDeterminedInProd_of_finite_path a n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeffFinitelyDeterminedInSum_of_finite
+private lemma ip_coeffFinitelyDeterminedInSum_of_finite_path
   [CommRing R]
   [Fintype I]
 -- given
@@ -2823,13 +2882,13 @@ private lemma ip_coeffFinitelyDeterminedInSum_of_finite
 -- imply
   CoeffFinitelyDeterminedInSum a n := by
 -- proof
-  apply PowerSeries.coeffFinitelyDeterminedInSum_of_finite a n
+  apply coeffFinitelyDeterminedInSum_of_finite_path a n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_determinesCoeffInSum_empty_iff
+private lemma ip_determinesCoeffInSum_empty_iff_path
   [CommRing R]
 -- given
   (a : I → PowerSeries R)
@@ -2837,13 +2896,13 @@ private lemma ip_determinesCoeffInSum_empty_iff
 -- imply
   DeterminesCoeffInSum a ∅ n ↔ ∀ i : I, (a i).coeff n = 0 := by
 -- proof
-  apply PowerSeries.determinesCoeffInSum_empty_iff a n
+  apply determinesCoeffInSum_empty_iff_path a n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_determinesCoeffInProd_empty_iff
+private lemma ip_determinesCoeffInProd_empty_iff_path
   [CommRing R]
 -- given
   (a : I → PowerSeries R)
@@ -2851,13 +2910,13 @@ private lemma ip_determinesCoeffInProd_empty_iff
 -- imply
   DeterminesCoeffInProd a ∅ n ↔ ∀ J : Finset I, (∏ i ∈ J, a i).coeff n = (1 : PowerSeries R).coeff n := by
 -- proof
-  apply PowerSeries.determinesCoeffInProd_empty_iff a n
+  apply determinesCoeffInProd_empty_iff_path a n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeffFinitelyDeterminedInSum_value_unique
+private lemma ip_coeffFinitelyDeterminedInSum_value_unique_path
   [CommRing R]
   {a : I → PowerSeries R}
   {n : ℕ}
@@ -2868,13 +2927,13 @@ private lemma ip_coeffFinitelyDeterminedInSum_value_unique
 -- imply
   (∑ i ∈ M₁, a i).coeff n = (∑ i ∈ M₂, a i).coeff n := by
 -- proof
-  apply PowerSeries.coeffFinitelyDeterminedInSum_value_unique hM₁ hM₂
+  apply coeffFinitelyDeterminedInSum_value_unique_path hM₁ hM₂
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeffFinitelyDeterminedInProd_value_unique
+private lemma ip_coeffFinitelyDeterminedInProd_value_unique_path
   [CommRing R]
   {a : I → PowerSeries R}
   {n : ℕ}
@@ -2885,13 +2944,13 @@ private lemma ip_coeffFinitelyDeterminedInProd_value_unique
 -- imply
   (∏ i ∈ M₁, a i).coeff n = (∏ i ∈ M₂, a i).coeff n := by
 -- proof
-  apply PowerSeries.coeffFinitelyDeterminedInProd_value_unique hM₁ hM₂
+  apply coeffFinitelyDeterminedInProd_value_unique_path hM₁ hM₂
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeffFinitelyDeterminedInSum_of_finite_support
+private lemma ip_coeffFinitelyDeterminedInSum_of_finite_support_path
   [CommRing R]
 -- given
   (a : I → PowerSeries R)
@@ -2900,26 +2959,26 @@ private lemma ip_coeffFinitelyDeterminedInSum_of_finite_support
 -- imply
   CoeffFinitelyDeterminedInSum a n := by
 -- proof
-  apply PowerSeries.coeffFinitelyDeterminedInSum_of_finite_support a n h
+  apply coeffFinitelyDeterminedInSum_of_finite_support_path a n h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_summable_iff_coeff_finitely_determined
+private lemma ip_summable_iff_coeff_finitely_determined_path
   [CommRing R]
 -- given
   (a : I → PowerSeries R) :
 -- imply
   (∀ n : ℕ, {i : I | (a i).coeff n ≠ 0}.Finite) ↔ (∀ n : ℕ, CoeffFinitelyDeterminedInSum a n) := by
 -- proof
-  apply PowerSeries.summable_iff_coeff_finitely_determined a
+  apply summable_iff_coeff_finitely_determined_path a
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_coeff_eq_of_determines
+private lemma ip_multipliable_coeff_eq_of_determines_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M₁ M₂ : Finset I}
@@ -2930,13 +2989,13 @@ private lemma ip_multipliable_coeff_eq_of_determines
 -- imply
   (∏ i ∈ M₁, a i).coeff n = (∏ i ∈ M₂, a i).coeff n := by
 -- proof
-  apply PowerSeries.multipliable_coeff_eq_of_determines h₀ h₁
+  apply main h₀ h₁
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_coeff
+private lemma ip_tprod_coeff_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -2947,13 +3006,13 @@ private lemma ip_tprod_coeff
 -- imply
   (tprod a ha).coeff n = (∏ i ∈ M, a i).coeff n := by
 -- proof
-  apply PowerSeries.tprod_coeff ha hM
+  apply tprod_coeff_path ha hM
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_eq_finprod
+private lemma ip_tprod_eq_finprod_path
   [CommRing R]
   [Fintype I]
 -- given
@@ -2962,13 +3021,13 @@ private lemma ip_tprod_eq_finprod
 -- imply
   tprod a ha = ∏ i : I, a i := by
 -- proof
-  apply PowerSeries.tprod_eq_finprod a ha
+  apply tprod_eq_finprod_path a ha
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_isXnApproximator_mono
+private lemma ip_isXnApproximator_mono_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -2979,13 +3038,13 @@ private lemma ip_isXnApproximator_mono
 -- imply
   IsXnApproximator a M m := by
 -- proof
-  apply PowerSeries.isXnApproximator_mono hM hmn
+  apply isXnApproximator_mono_path hM hmn
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_isXnApproximator_superset
+private lemma ip_isXnApproximator_superset_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M N : Finset I}
@@ -2996,13 +3055,13 @@ private lemma ip_isXnApproximator_superset
 -- imply
   IsXnApproximator a N n := by
 -- proof
-  apply PowerSeries.isXnApproximator_superset hM hMN
+  apply isXnApproximator_superset_path hM hMN
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_isXnApproximator_empty_of_forall_eq_one
+private lemma ip_isXnApproximator_empty_of_forall_eq_one_path
   [CommRing R]
   {a : I → PowerSeries R}
 -- given
@@ -3011,13 +3070,13 @@ private lemma ip_isXnApproximator_empty_of_forall_eq_one
 -- imply
   IsXnApproximator a ∅ n := by
 -- proof
-  apply PowerSeries.isXnApproximator_empty_of_forall_eq_one ha n
+  apply isXnApproximator_empty_of_forall_eq_one_path ha n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_isXnApproximator_determines_coeff
+private lemma ip_isXnApproximator_determines_coeff_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3027,13 +3086,13 @@ private lemma ip_isXnApproximator_determines_coeff
 -- imply
   DeterminesCoeffInProd a M n := by
 -- proof
-  apply PowerSeries.isXnApproximator_determines_coeff hM
+  apply isXnApproximator_determines_coeff_path hM
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_exists_xn_approximator
+private lemma ip_exists_xn_approximator_path
   [CommRing R]
   [DecidableEq I]
 -- given
@@ -3043,13 +3102,13 @@ private lemma ip_exists_xn_approximator
 -- imply
   ∃ M : Finset I, IsXnApproximator a M n := by
 -- proof
-  apply PowerSeries.exists_xn_approximator a ha n
+  apply exists_xn_approximator_path a ha n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeff_mul_one_add_eq_of_coeff_zero
+private lemma ip_coeff_mul_one_add_eq_of_coeff_zero_path
   [CommRing R]
   {a f : PowerSeries R}
   {n : ℕ}
@@ -3060,13 +3119,13 @@ private lemma ip_coeff_mul_one_add_eq_of_coeff_zero
 -- imply
   (a * (1 + f)).coeff m = a.coeff m := by
 -- proof
-  apply PowerSeries.coeff_mul_one_add_eq_of_coeff_zero hf m hm
+  apply coeff_mul_one_add_eq_of_coeff_zero_path hf m hm
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_coeff_mul_prod_one_add_eq
+private lemma ip_coeff_mul_prod_one_add_eq_path
   [CommRing R]
   {a : PowerSeries R}
   {J : Finset I}
@@ -3079,13 +3138,13 @@ private lemma ip_coeff_mul_prod_one_add_eq
 -- imply
   (a * ∏ i ∈ J, (1 + f i)).coeff m = a.coeff m := by
 -- proof
-  apply PowerSeries.coeff_mul_prod_one_add_eq hf m hm
+  apply coeff_mul_prod_one_add_eq_path hf m hm
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_one_add_of_summable
+private lemma ip_multipliable_one_add_of_summable_path
   [CommRing R]
   {f : I → PowerSeries R}
 -- given
@@ -3093,13 +3152,13 @@ private lemma ip_multipliable_one_add_of_summable
 -- imply
   PowerSeries.Multipliable (fun i => 1 + f i) := by
 -- proof
-  apply PowerSeries.multipliable_one_add_of_summable hf
+  apply multipliable_one_add_of_summable_path hf
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_of_finite_ne_one
+private lemma ip_multipliable_of_finite_ne_one_path
   [CommRing R]
 -- given
   (a : I → PowerSeries R)
@@ -3107,64 +3166,64 @@ private lemma ip_multipliable_of_finite_ne_one
 -- imply
   PowerSeries.Multipliable a := by
 -- proof
-  apply PowerSeries.multipliable_of_finite_ne_one a h
+  apply multipliable_of_finite_ne_one_path a h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_const_one
+private lemma ip_multipliable_const_one_path
   [CommRing R] :
 -- imply
   PowerSeries.Multipliable (fun _ : I => (1 : PowerSeries R)) := by
 -- proof
-  apply PowerSeries.multipliable_const_one
+  apply multipliable_const_one_path
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_const_one
+private lemma ip_tprod_const_one_path
   [CommRing R]
 -- given
-  (h : PowerSeries.Multipliable (fun _ : I => (1 : PowerSeries R)) := multipliable_const_one) :
+  (h : PowerSeries.Multipliable (fun _ : I => (1 : PowerSeries R)) := multipliable_const_one_path) :
 -- imply
   tprod (fun _ : I => (1 : PowerSeries R)) h = 1 := by
 -- proof
-  apply PowerSeries.tprod_const_one h
+  apply tprod_const_one_path h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_empty
+private lemma ip_multipliable_empty_path
   [CommRing R]
 -- given
   (a : Empty → PowerSeries R) :
 -- imply
   PowerSeries.Multipliable a := by
 -- proof
-  apply PowerSeries.multipliable_empty a
+  apply multipliable_empty_path a
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_empty
+private lemma ip_tprod_empty_path
   [CommRing R]
 -- given
   (a : Empty → PowerSeries R)
-  (h : PowerSeries.Multipliable a := multipliable_empty a) :
+  (h : PowerSeries.Multipliable a := multipliable_empty_path a) :
 -- imply
   tprod a h = 1 := by
 -- proof
-  apply PowerSeries.tprod_empty a h
+  apply tprod_empty_path a h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_singleton
+private lemma ip_multipliable_singleton_path
   [CommRing R]
   [Unique I]
 -- given
@@ -3172,28 +3231,28 @@ private lemma ip_multipliable_singleton
 -- imply
   PowerSeries.Multipliable a := by
 -- proof
-  apply PowerSeries.multipliable_singleton a
+  apply multipliable_singleton_path a
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_singleton
+private lemma ip_tprod_singleton_path
   [CommRing R]
   [Unique I]
 -- given
   (a : I → PowerSeries R)
-  (h : PowerSeries.Multipliable a := multipliable_singleton a) :
+  (h : PowerSeries.Multipliable a := multipliable_singleton_path a) :
 -- imply
   tprod a h = a default := by
 -- proof
-  apply PowerSeries.tprod_singleton a h
+  apply tprod_singleton_path a h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_of_zero_mem
+private lemma ip_multipliable_of_zero_mem_path
   [CommRing R]
   {j : I}
 -- given
@@ -3202,35 +3261,35 @@ private lemma ip_multipliable_of_zero_mem
 -- imply
   PowerSeries.Multipliable a := by
 -- proof
-  apply PowerSeries.multipliable_of_zero_mem a hj
+  apply multipliable_of_zero_mem_path a hj
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_one_add_pow_two
+private lemma ip_multipliable_one_add_pow_two_path
   [CommRing R] :
 -- imply
-  PowerSeries.Multipliable (fun i : ℕ => (1 : PowerSeries R) + X ^ (2 ^ i)) := by
+  PowerSeries.Multipliable (fun i : ℕ => (1 : PowerSeries R) + X ^ 2 ^ i) := by
 -- proof
-  apply PowerSeries.multipliable_one_add_pow_two
+  apply multipliable_one_add_pow_two_path
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_one_add_pow_two_eq
+private lemma ip_tprod_one_add_pow_two_eq_path
   [CommRing R] :
 -- imply
-  tprod (fun i : ℕ => (1 : PowerSeries R) + X ^ (2 ^ i)) multipliable_one_add_pow_two = invOfUnit (1 - X) 1 := by
+  tprod (fun i : ℕ => (1 : PowerSeries R) + X ^ 2 ^ i) multipliable_one_add_pow_two_path = invOfUnit (1 - X) 1 := by
 -- proof
-  apply PowerSeries.tprod_one_add_pow_two_eq
+  apply tprod_one_add_pow_two_eq_path
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_of_union
+private lemma ip_multipliable_of_union_path
   [CommRing R]
   {a : I → PowerSeries R}
   {J : Set I}
@@ -3240,13 +3299,13 @@ private lemma ip_multipliable_of_union
 -- imply
   PowerSeries.Multipliable a := by
 -- proof
-  apply PowerSeries.multipliable_of_union hJ hIJ
+  apply multipliable_of_union_path hJ hIJ
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_eq_tprod_mul_tprod
+private lemma ip_tprod_eq_tprod_mul_tprod_path
   [CommRing R]
   {a : I → PowerSeries R}
   {J : Set I}
@@ -3257,13 +3316,13 @@ private lemma ip_tprod_eq_tprod_mul_tprod
 -- imply
   tprod a ha = tprod (fun i : J => a i) hJ * tprod (fun i : ↑(Set.univ \ J) => a i) hIJ := by
 -- proof
-  apply PowerSeries.tprod_eq_tprod_mul_tprod ha hJ hIJ
+  apply tprod_eq_tprod_mul_tprod_path ha hJ hIJ
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_mul
+private lemma ip_multipliable_mul_path
   [CommRing R]
   {a b : I → PowerSeries R}
 -- given
@@ -3272,29 +3331,29 @@ private lemma ip_multipliable_mul
 -- imply
   PowerSeries.Multipliable (fun i => a i * b i) := by
 -- proof
-  apply PowerSeries.multipliable_mul ha hb
+  apply multipliable_mul_path ha hb
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_mul_eq_mul_tprod
+private lemma ip_tprod_mul_eq_mul_tprod_path
   [CommRing R]
   {a b : I → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (hb : PowerSeries.Multipliable b)
-  (hab : PowerSeries.Multipliable (fun i => a i * b i) := multipliable_mul ha hb) :
+  (hab : PowerSeries.Multipliable (fun i => a i * b i) := multipliable_mul_path ha hb) :
 -- imply
   tprod (fun i => a i * b i) hab = tprod a ha * tprod b hb := by
 -- proof
-  apply PowerSeries.tprod_mul_eq_mul_tprod ha hb hab
+  apply tprod_mul_eq_mul_tprod_path ha hb hab
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_div
+private lemma ip_multipliable_div_path
   [CommRing R]
   {a b : I → PowerSeries R}
 -- given
@@ -3304,30 +3363,30 @@ private lemma ip_multipliable_div
 -- imply
   PowerSeries.Multipliable (fun i => a i * Ring.inverse (b i)) := by
 -- proof
-  apply PowerSeries.multipliable_div ha hb hb_inv
+  apply multipliable_div_path ha hb hb_inv
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_div_eq_div_tprod
+private lemma ip_tprod_div_eq_div_tprod_path
   [CommRing R]
   {a b : I → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (hb : PowerSeries.Multipliable b)
   (hb_inv : ∀ i, IsUnit ((b i).coeff 0))
-  (hab : PowerSeries.Multipliable (fun i => a i * Ring.inverse (b i)) := multipliable_div ha hb hb_inv) :
+  (hab : PowerSeries.Multipliable (fun i => a i * Ring.inverse (b i)) := multipliable_div_path ha hb hb_inv) :
 -- imply
   tprod (fun i => a i * Ring.inverse (b i)) hab = tprod a ha * Ring.inverse (tprod b hb) := by
 -- proof
-  apply PowerSeries.tprod_div_eq_div_tprod ha hb hb_inv hab
+  apply tprod_div_eq_div_tprod_path ha hb hb_inv hab
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_isXnApproximator_inter_subfamily
+private lemma ip_isXnApproximator_inter_subfamily_path
   [CommRing R]
   {a : I → PowerSeries R}
   {U : Finset I}
@@ -3339,13 +3398,13 @@ private lemma ip_isXnApproximator_inter_subfamily
 -- imply
   IsXnApproximator (fun i : J => a i) (U.preimage Subtype.val Subtype.val_injective.injOn) n := by
 -- proof
-  apply PowerSeries.isXnApproximator_inter_subfamily hU ha_inv J
+  apply isXnApproximator_inter_subfamily_path hU ha_inv J
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_subfamily
+private lemma ip_multipliable_subfamily_path
   [CommRing R]
   {a : I → PowerSeries R}
 -- given
@@ -3355,13 +3414,13 @@ private lemma ip_multipliable_subfamily
 -- imply
   PowerSeries.Multipliable (fun i : J => a i) := by
 -- proof
-  apply PowerSeries.multipliable_subfamily ha ha_inv J
+  apply multipliable_subfamily_path ha ha_inv J
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_reindex
+private lemma ip_multipliable_reindex_path
   [CommRing R]
   {f : S → T}
   {a : T → PowerSeries R}
@@ -3371,30 +3430,30 @@ private lemma ip_multipliable_reindex
 -- imply
   PowerSeries.Multipliable (a ∘ f) := by
 -- proof
-  apply PowerSeries.multipliable_reindex hf ha
+  apply multipliable_reindex_path hf ha
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_reindex
+private lemma ip_tprod_reindex_path
   [CommRing R]
   {f : S → T}
   {a : T → PowerSeries R}
 -- given
   (hf : Function.Bijective f)
   (ha : PowerSeries.Multipliable a)
-  (haf : PowerSeries.Multipliable (a ∘ f) := multipliable_reindex hf ha) :
+  (haf : PowerSeries.Multipliable (a ∘ f) := multipliable_reindex_path hf ha) :
 -- imply
   tprod (a ∘ f) haf = tprod a ha := by
 -- proof
-  apply PowerSeries.tprod_reindex hf ha haf
+  apply tprod_reindex_path hf ha haf
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_prod_fibers
+private lemma ip_multipliable_prod_fibers_path
   [CommRing R]
   {f : S → W}
   {a : S → PowerSeries R}
@@ -3404,65 +3463,65 @@ private lemma ip_multipliable_prod_fibers
 -- imply
   PowerSeries.Multipliable (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) := by
 -- proof
-  apply PowerSeries.multipliable_prod_fibers ha ha_fibers
+  apply multipliable_prod_fibers_path ha ha_fibers
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_prod_fibers_inv
+private lemma ip_multipliable_prod_fibers_inv_path
   [CommRing R]
   {f : S → W}
   {a : S → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (ha_inv : ∀ s, IsUnit ((a s).coeff 0))
-  (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : Subtype (fun (s : S) => f s = w) => a s) := fun w => multipliable_subfamily ha ha_inv {s | f s = w}) :
+  (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : Subtype (fun (s : S) => f s = w) => a s) := fun w => multipliable_subfamily_path ha ha_inv {s | f s = w}) :
 -- imply
   PowerSeries.Multipliable (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) := by
 -- proof
-  apply PowerSeries.multipliable_prod_fibers_inv ha ha_inv ha_fibers
+  apply multipliable_prod_fibers_inv_path ha ha_inv ha_fibers
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_eq_tprod_fibers
+private lemma ip_tprod_eq_tprod_fibers_path
   [CommRing R]
   {f : S → W}
   {a : S → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : Subtype (fun (s : S) => f s = w) => a s))
-  (ha_outer : PowerSeries.Multipliable (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) := multipliable_prod_fibers ha ha_fibers) :
+  (ha_outer : PowerSeries.Multipliable (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) := multipliable_prod_fibers_path ha ha_fibers) :
 -- imply
   tprod a ha = tprod (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) ha_outer := by
 -- proof
-  apply PowerSeries.tprod_eq_tprod_fibers ha ha_fibers ha_outer
+  apply tprod_eq_tprod_fibers_path ha ha_fibers ha_outer
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_eq_tprod_fibers_inv
+private lemma ip_tprod_eq_tprod_fibers_inv_path
   [CommRing R]
   {f : S → W}
   {a : S → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (ha_inv : ∀ s, IsUnit ((a s).coeff 0))
-  (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : Subtype (fun (s : S) => f s = w) => a s) := fun w => multipliable_subfamily ha ha_inv {s | f s = w})
-  (ha_outer : PowerSeries.Multipliable (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) := multipliable_prod_fibers_inv ha ha_inv ha_fibers) :
+  (ha_fibers : ∀ w : W, PowerSeries.Multipliable (fun s : Subtype (fun (s : S) => f s = w) => a s) := fun w => multipliable_subfamily_path ha ha_inv {s | f s = w})
+  (ha_outer : PowerSeries.Multipliable (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) := multipliable_prod_fibers_inv_path ha ha_inv ha_fibers) :
 -- imply
   tprod a ha = tprod (fun w : W => tprod (fun s : Subtype (fun (s : S) => f s = w) => a s) (ha_fibers w)) ha_outer := by
 -- proof
-  apply PowerSeries.tprod_eq_tprod_fibers_inv ha ha_inv ha_fibers ha_outer
+  apply tprod_eq_tprod_fibers_inv_path ha ha_inv ha_fibers ha_outer
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_tprod_fubini
+private lemma ip_multipliable_tprod_fubini_path
   [CommRing R]
   {a : I × J → PowerSeries R}
 -- given
@@ -3471,30 +3530,30 @@ private lemma ip_multipliable_tprod_fubini
 -- imply
   PowerSeries.Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := by
 -- proof
-  apply PowerSeries.multipliable_tprod_fubini ha ha_I
+  apply multipliable_tprod_fubini_path ha ha_I
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_fubini
+private lemma ip_tprod_fubini_path
   [CommRing R]
   {a : I × J → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (ha_I : ∀ i : I, PowerSeries.Multipliable (fun j => a (i, j)))
   (ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j)))
-  (ha_outer_I : PowerSeries.Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := multipliable_tprod_fubini ha ha_I) :
+  (ha_outer_I : PowerSeries.Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := multipliable_tprod_fubini_path ha ha_I) :
 -- imply
   tprod a ha = tprod (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) ha_outer_I := by
 -- proof
-  apply PowerSeries.tprod_fubini ha ha_I ha_J ha_outer_I
+  apply tprod_fubini_path ha ha_I ha_J ha_outer_I
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_multipliable_tprod_fubini_J
+private lemma ip_multipliable_tprod_fubini_J_path
   [CommRing R]
   {a : I × J → PowerSeries R}
 -- given
@@ -3503,47 +3562,47 @@ private lemma ip_multipliable_tprod_fubini_J
 -- imply
   PowerSeries.Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := by
 -- proof
-  apply PowerSeries.multipliable_tprod_fubini_J ha ha_J
+  apply multipliable_tprod_fubini_J_path ha ha_J
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_fubini_J
+private lemma ip_tprod_fubini_J_path
   [CommRing R]
   {a : I × J → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j)))
-  (ha_outer_J : PowerSeries.Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := multipliable_tprod_fubini_J ha ha_J) :
+  (ha_outer_J : PowerSeries.Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := multipliable_tprod_fubini_J_path ha ha_J) :
 -- imply
   tprod a ha = tprod (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) ha_outer_J := by
 -- proof
-  apply PowerSeries.tprod_fubini_J ha ha_J ha_outer_J
+  apply tprod_fubini_J_path ha ha_J ha_outer_J
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_fubini_full
+private lemma ip_tprod_fubini_full_path
   [CommRing R]
   {a : I × J → PowerSeries R}
 -- given
   (ha : PowerSeries.Multipliable a)
   (ha_I : ∀ i : I, PowerSeries.Multipliable (fun j => a (i, j)))
   (ha_J : ∀ j : J, PowerSeries.Multipliable (fun i => a (i, j)))
-  (ha_outer_I : PowerSeries.Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := multipliable_tprod_fubini ha ha_I)
-  (ha_outer_J : PowerSeries.Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := multipliable_tprod_fubini_J ha ha_J) :
+  (ha_outer_I : PowerSeries.Multipliable (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) := multipliable_tprod_fubini_path ha ha_I)
+  (ha_outer_J : PowerSeries.Multipliable (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) := multipliable_tprod_fubini_J_path ha ha_J) :
 -- imply
   tprod (fun i : I => tprod (fun j => a (i, j)) (ha_I i)) ha_outer_I = tprod a ha ∧ tprod a ha = tprod (fun j : J => tprod (fun i => a (i, j)) (ha_J j)) ha_outer_J := by
 -- proof
-  apply PowerSeries.tprod_fubini_full ha ha_I ha_J ha_outer_I ha_outer_J
+  apply tprod_fubini_full_path ha ha_I ha_J ha_outer_I ha_outer_J
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_fubini_prod_invertible
+private lemma ip_fubini_prod_invertible_path
   [CommRing R]
   {a : I × J → PowerSeries R}
 -- given
@@ -3552,13 +3611,13 @@ private lemma ip_fubini_prod_invertible
 -- imply
   (∀ i : I, PowerSeries.Multipliable (fun j => a (i, j))) ∧ (∀ j : J, PowerSeries.Multipliable (fun i => a (i, j))) := by
 -- proof
-  apply PowerSeries.fubini_prod_invertible ha ha_inv
+  apply fubini_prod_invertible_path ha ha_inv
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_xn_approximator_superset
+private lemma ip_xn_approximator_superset_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3572,13 +3631,13 @@ private lemma ip_xn_approximator_superset
 -- imply
   (∏ i ∈ J, a i).coeff m = (∏ i ∈ M, a i).coeff m := by
 -- proof
-  apply PowerSeries.xn_approximator_superset hM hMJ m hm
+  apply xn_approximator_superset_path hM hMJ m hm
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_coeff_eq_approximator
+private lemma ip_tprod_coeff_eq_approximator_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3591,13 +3650,13 @@ private lemma ip_tprod_coeff_eq_approximator
 -- imply
   (tprod a ha).coeff m = (∏ i ∈ M, a i).coeff m := by
 -- proof
-  apply PowerSeries.tprod_coeff_eq_approximator ha hM m hm
+  apply tprod_coeff_eq_approximator_path ha hM m hm
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_xn_approximator_superset_xnEquiv
+private lemma ip_xn_approximator_superset_xnEquiv_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3609,13 +3668,13 @@ private lemma ip_xn_approximator_superset_xnEquiv
 -- imply
   XnEquiv n (∏ i ∈ J, a i) (∏ i ∈ M, a i) := by
 -- proof
-  apply PowerSeries.xn_approximator_superset_xnEquiv hM hMJ
+  apply xn_approximator_superset_xnEquiv_path hM hMJ
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma ip_tprod_xnEquiv_approximator
+private lemma ip_tprod_xnEquiv_approximator_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3626,39 +3685,39 @@ private lemma ip_tprod_xnEquiv_approximator
 -- imply
   XnEquiv n (tprod a ha) (∏ i ∈ M, a i) := by
 -- proof
-  apply PowerSeries.tprod_xnEquiv_approximator ha hM
+  apply tprod_xnEquiv_approximator_path ha hM
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_one_sub_mul_one_add
+private lemma pv_one_sub_mul_one_add_path
   [CommRing R]
 -- given
   (a : PowerSeries R) :
 -- imply
   (1 - a) * (1 + a) = 1 - a^2 := by
 -- proof
-  apply PowerSeries.one_sub_mul_one_add a
+  apply one_sub_mul_one_add_path a
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_one_sub_X_mul_prod_eq
+private lemma pv_one_sub_X_mul_prod_eq_path
   [CommRing R]
 -- given
   (m : ℕ) :
 -- imply
-  (1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ (2 ^ i)) = 1 - X ^ (2 ^ (m + 1)) := by
+  (1 - X) * ∏ i ∈ Finset.range (m + 1), (1 + (X : PowerSeries R) ^ 2 ^ i) = 1 - X ^ 2 ^ (m + 1) := by
 -- proof
-  apply PowerSeries.one_sub_X_mul_prod_eq m
+  apply one_sub_X_mul_prod_eq_path m
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_mul_one_add_X_pow'
+private lemma pv_coeff_mul_one_add_X_pow'_path
   [CommRing R]
   [Nontrivial R]
   {f : R⟦X⟧}
@@ -3668,27 +3727,27 @@ private lemma pv_coeff_mul_one_add_X_pow'
 -- imply
   (f * (1 + X ^ k)).coeff n = f.coeff n := by
 -- proof
-  apply PowerSeries.coeff_mul_one_add_X_pow' hk
+  apply coeff_mul_one_add_X_pow'_path hk
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_range_determines_coeff_one_add_pow_two'
+private lemma pv_range_determines_coeff_one_add_pow_two'_path
   [CommRing R]
   [Nontrivial R]
 -- given
   (n : ℕ) :
 -- imply
-  DeterminesCoeffInProd (fun i : ℕ => (1 : R⟦X⟧) + X ^ (2 ^ i)) (Finset.range (n + 1)) n := by
+  DeterminesCoeffInProd (fun i : ℕ => (1 : R⟦X⟧) + X ^ 2 ^ i) (Finset.range (n + 1)) n := by
 -- proof
-  apply PowerSeries.range_determines_coeff_one_add_pow_two' n
+  apply range_determines_coeff_one_add_pow_two'_path n
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_one_sub_X_pow_mul'
+private lemma pv_coeff_one_sub_X_pow_mul'_path
   [CommRing R]
   [Nontrivial R]
   {f : R⟦X⟧}
@@ -3698,13 +3757,13 @@ private lemma pv_coeff_one_sub_X_pow_mul'
 -- imply
   ((1 - X ^ k) * f).coeff n = f.coeff n := by
 -- proof
-  apply PowerSeries.coeff_one_sub_X_pow_mul' hk
+  apply coeff_one_sub_X_pow_mul'_path hk
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_finset_prod_inverse
+private lemma pv_finset_prod_inverse_path
   [CommRing R]
   [DecidableEq I]
   {M : Finset I}
@@ -3712,13 +3771,13 @@ private lemma pv_finset_prod_inverse
 -- imply
   Ring.inverse (∏ i ∈ M, b i) = ∏ i ∈ M, Ring.inverse (b i) := by
 -- proof
-  apply PowerSeries.finset_prod_inverse
+  apply finset_prod_inverse_path
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_finset_prod_mul_inverse
+private lemma pv_finset_prod_mul_inverse_path
   [CommRing R]
   [DecidableEq I]
   {M : Finset I}
@@ -3726,13 +3785,13 @@ private lemma pv_finset_prod_mul_inverse
 -- imply
   (∏ i ∈ M, a i * Ring.inverse (b i)) = (∏ i ∈ M, a i) * Ring.inverse (∏ i ∈ M, b i) := by
 -- proof
-  apply PowerSeries.finset_prod_mul_inverse
+  apply finset_prod_mul_inverse_path
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_invOfUnit_eq_of_coeff_eq
+private lemma pv_coeff_invOfUnit_eq_of_coeff_eq_path
   [CommRing R]
   {φ ψ : R⟦X⟧}
   {u v : Rˣ}
@@ -3743,13 +3802,13 @@ private lemma pv_coeff_invOfUnit_eq_of_coeff_eq
 -- imply
   ∀ m ≤ n, (invOfUnit φ u).coeff m = (invOfUnit ψ v).coeff m := by
 -- proof
-  apply PowerSeries.coeff_invOfUnit_eq_of_coeff_eq n huv hφψ
+  apply coeff_invOfUnit_eq_of_coeff_eq_path n huv hφψ
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_Ring_inverse_eq_of_coeff_eq
+private lemma pv_coeff_Ring_inverse_eq_of_coeff_eq_path
   [CommRing R]
   {φ ψ : R⟦X⟧}
 -- given
@@ -3760,13 +3819,13 @@ private lemma pv_coeff_Ring_inverse_eq_of_coeff_eq
 -- imply
   ∀ m ≤ n, (Ring.inverse φ).coeff m = (Ring.inverse ψ).coeff m := by
 -- proof
-  apply PowerSeries.coeff_Ring_inverse_eq_of_coeff_eq n hφ hψ hφψ
+  apply coeff_Ring_inverse_eq_of_coeff_eq_path n hφ hψ hφψ
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_mul_eq_of_coeff_eq'
+private lemma pv_coeff_mul_eq_of_coeff_eq'_path
   [CommRing R]
   {φ₁ φ₂ ψ₁ ψ₂ : R⟦X⟧}
 -- given
@@ -3776,13 +3835,13 @@ private lemma pv_coeff_mul_eq_of_coeff_eq'
 -- imply
   ∀ m ≤ n, (φ₁ * φ₂).coeff m = (ψ₁ * ψ₂).coeff m := by
 -- proof
-  apply PowerSeries.coeff_mul_eq_of_coeff_eq' n h₀ h₁
+  apply coeff_mul_eq_of_coeff_eq'_path n h₀ h₁
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_constantCoeff_prod
+private lemma pv_constantCoeff_prod_path
   [CommRing R]
   [DecidableEq I]
   {M : Finset I}
@@ -3790,13 +3849,13 @@ private lemma pv_constantCoeff_prod
 -- imply
   constantCoeff (∏ i ∈ M, c i) = ∏ i ∈ M, constantCoeff (c i) := by
 -- proof
-  apply PowerSeries.constantCoeff_prod
+  apply constantCoeff_prod_path
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_isUnit_constantCoeff_prod
+private lemma pv_isUnit_constantCoeff_prod_path
   [CommRing R]
   [DecidableEq I]
   {M : Finset I}
@@ -3806,13 +3865,13 @@ private lemma pv_isUnit_constantCoeff_prod
 -- imply
   IsUnit (constantCoeff (∏ i ∈ M, c i)) := by
 -- proof
-  apply PowerSeries.isUnit_constantCoeff_prod h
+  apply isUnit_constantCoeff_prod_path h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_isUnit_coeff_zero_prod
+private lemma pv_isUnit_coeff_zero_prod_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3821,13 +3880,13 @@ private lemma pv_isUnit_coeff_zero_prod
 -- imply
   IsUnit ((∏ i ∈ M, a i).coeff 0) := by
 -- proof
-  apply PowerSeries.isUnit_coeff_zero_prod h
+  apply isUnit_coeff_zero_prod_path h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_isUnit_prod_of_forall_isUnit_coeff
+private lemma pv_isUnit_prod_of_forall_isUnit_coeff_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M : Finset I}
@@ -3836,13 +3895,13 @@ private lemma pv_isUnit_prod_of_forall_isUnit_coeff
 -- imply
   IsUnit (∏ i ∈ M, a i) := by
 -- proof
-  apply PowerSeries.isUnit_prod_of_forall_isUnit_coeff h
+  apply isUnit_prod_of_forall_isUnit_coeff_path h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_superset'
+private lemma pv_superset'_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M N : Finset I}
@@ -3853,13 +3912,13 @@ private lemma pv_superset'
 -- imply
   DeterminesCoeffInProd a N n := by
 -- proof
-  apply PowerSeries.DeterminesCoeffInProd.superset' hM hMN
+  apply DeterminesCoeffInProd_superset'_path hM hMN
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_eq_of_both_contain_determining
+private lemma pv_coeff_eq_of_both_contain_determining_path
   [CommRing R]
   {a : I → PowerSeries R}
   {M K₁ K₂ : Finset I}
@@ -3871,13 +3930,13 @@ private lemma pv_coeff_eq_of_both_contain_determining
 -- imply
   (∏ i ∈ K₁, a i).coeff n = (∏ i ∈ K₂, a i).coeff n := by
 -- proof
-  apply PowerSeries.coeff_eq_of_both_contain_determining hM hMK₁ hMK₂
+  apply coeff_eq_of_both_contain_determining_path hM hMK₁ hMK₂
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_coeff_eq_of_mul_eq_unit
+private lemma pv_coeff_eq_of_mul_eq_unit_path
   [CommRing R]
   {A B P : PowerSeries R}
   {n : ℕ}
@@ -3887,13 +3946,13 @@ private lemma pv_coeff_eq_of_mul_eq_unit
 -- imply
   ∀ m ≤ n, A.coeff m = B.coeff m := by
 -- proof
-  apply PowerSeries.coeff_eq_of_mul_eq_unit hP h
+  apply coeff_eq_of_mul_eq_unit_path hP h
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_tprod_congr
+private lemma pv_tprod_congr_path
   [CommRing R]
   {a b : S → PowerSeries R}
 -- given
@@ -3903,13 +3962,13 @@ private lemma pv_tprod_congr
 -- imply
   tprod a ha = tprod b hb := by
 -- proof
-  apply PowerSeries.tprod_congr hab ha hb
+  apply tprod_congr_path hab ha hb
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_tprod_fiber_eq_tprod
+private lemma pv_tprod_fiber_eq_tprod_path
   [CommRing R]
 -- given
   (a : I × J → PowerSeries R)
@@ -3919,13 +3978,13 @@ private lemma pv_tprod_fiber_eq_tprod
 -- imply
   tprod (fun s : Subtype (fun p : I × J => Prod.fst p = i) => a s.val) ha_fiber = tprod (fun j => a (i, j)) ha_I_i := by
 -- proof
-  apply PowerSeries.tprod_fiber_eq_tprod a i ha_fiber ha_I_i
+  apply tprod_fiber_eq_tprod_path a i ha_fiber ha_I_i
 
 /--
 [InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
 -/
 @[path]
-private lemma pv_tprod_fiber_eq_tprod_snd
+private lemma pv_tprod_fiber_eq_tprod_snd_path
   [CommRing R]
 -- given
   (a : I × J → PowerSeries R)
@@ -3935,7 +3994,747 @@ private lemma pv_tprod_fiber_eq_tprod_snd
 -- imply
   tprod (fun s : Subtype (fun p : I × J => Prod.snd p = j) => a s.val) ha_fiber = tprod (fun i => a (i, j)) ha_J_j := by
 -- proof
-  apply PowerSeries.tprod_fiber_eq_tprod_snd a j ha_fiber ha_J_j
+  apply tprod_fiber_eq_tprod_snd_path a j ha_fiber ha_J_j
 
 
 -- created on 2026-10-23
+
+
+
+-- Legacy public API surface: zero-binder aliases to the private path helpers.
+/-- For a multipliable family, the `x^n`-coefficient of the infinite product
+is well-defined: it equals the `x^n`-coefficient of any finite partial product
+that determines it.
+(Label: prop.fps.multipliable.prod-wd) -/
+public abbrev PowerSeries.multipliable_coeff_eq_of_determines := @_root_.main
+
+/-- The `n`-th coefficient of the infinite product equals the `n`-th coefficient of
+any finite partial product that determines it.
+(Label: def.fps.multipliable part (b)) -/
+public abbrev PowerSeries.tprod_coeff := @_root_.tprod_coeff_path
+
+/-- Helper: (1-a)(1+a) = 1 - a^2 for power series. -/
+public abbrev PowerSeries.one_sub_mul_one_add := @_root_.one_sub_mul_one_add_path
+
+/-- Key induction: (1 - X) * ∏_{i=0}^m (1 + X^{2^i}) = 1 - X^{2^{m+1}}. -/
+public abbrev PowerSeries.one_sub_X_mul_prod_eq := @_root_.one_sub_X_mul_prod_eq_path
+
+/-- The product of `(1 + x^{2^i})` for `i` from `0` to `m` equals `(1 - x^{2^{m+1}}) / (1 - x)`.
+This is the finite version of the binary product identity.
+(Label: eq.fps.prod.binary.1) -/
+public abbrev PowerSeries.prod_one_add_pow_two_eq := @_root_.prod_one_add_pow_two_eq_path
+
+/-- If `M₁` determines the `x^n` coefficient and `M₁ ⊆ M₂`, then `M₂` also determines it. -/
+public abbrev PowerSeries.determinesCoeffInProd_mono := @_root_.determinesCoeffInProd_mono_path
+
+/-- If `M₁` determines the `x^n` coefficient in a sum and `M₁ ⊆ M₂`, then `M₂` also determines it. -/
+public abbrev PowerSeries.determinesCoeffInSum_mono := @_root_.determinesCoeffInSum_mono_path
+
+/-- For a finite index set, every coefficient in a product is finitely determined.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.coeffFinitelyDeterminedInProd_of_finite := @_root_.coeffFinitelyDeterminedInProd_of_finite_path
+
+/-- For a finite index set, every coefficient in a sum is finitely determined.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.coeffFinitelyDeterminedInSum_of_finite := @_root_.coeffFinitelyDeterminedInSum_of_finite_path
+
+/-- The empty set determines the `x^n`-coefficient in a sum if and only if
+all terms have zero `x^n`-coefficient.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.determinesCoeffInSum_empty_iff := @_root_.determinesCoeffInSum_empty_iff_path
+
+/-- The empty set determines the `x^n`-coefficient in a product if and only if
+the product of any finite subset has the same `x^n`-coefficient as 1.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.determinesCoeffInProd_empty_iff := @_root_.determinesCoeffInProd_empty_iff_path
+
+/-- The value of the finitely determined coefficient in a sum is unique:
+for any two determining sets, the coefficient values agree.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.coeffFinitelyDeterminedInSum_value_unique := @_root_.coeffFinitelyDeterminedInSum_value_unique_path
+
+/-- The value of the finitely determined coefficient in a product is unique:
+for any two determining sets, the coefficient values agree.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.coeffFinitelyDeterminedInProd_value_unique := @_root_.coeffFinitelyDeterminedInProd_value_unique_path
+
+/-- If all but finitely many terms have zero `x^n`-coefficient, then the
+`x^n`-coefficient in the sum is finitely determined.
+(Label: def.fps.xn-coeff-fin-determined) -/
+public abbrev PowerSeries.coeffFinitelyDeterminedInSum_of_finite_support := @_root_.coeffFinitelyDeterminedInSum_of_finite_support_path
+
+/-- A family of FPS is summable if and only if each coefficient in its sum is finitely determined.
+(Label: prop.fps.summable=fin-det part (a)) -/
+public abbrev PowerSeries.summable_iff_coeff_finitely_determined := @_root_.summable_iff_coeff_finitely_determined_path
+
+/-- For a finite family, the infinite product definition agrees with the finite product.
+(Label: prop.fps.multipliable.prod-wd2) -/
+public abbrev PowerSeries.tprod_eq_finprod := @_root_.tprod_eq_finprod_path
+
+/-- An `x^n`-approximator is also an `x^m`-approximator for any `m ≤ n`.
+(Label: def.fps.infprod-approx) -/
+public abbrev PowerSeries.isXnApproximator_mono := @_root_.isXnApproximator_mono_path
+
+/-- If `M` is an `x^n`-approximator and `M ⊆ N`, then `N` is also an `x^n`-approximator.
+(Label: def.fps.infprod-approx) -/
+public abbrev PowerSeries.isXnApproximator_superset := @_root_.isXnApproximator_superset_path
+
+/-- The empty set is an `x^n`-approximator if and only if all `a_i = 1`.
+More precisely, if the family has all entries equal to 1, then ∅ is an approximator.
+(Label: def.fps.infprod-approx) -/
+public abbrev PowerSeries.isXnApproximator_empty_of_forall_eq_one := @_root_.isXnApproximator_empty_of_forall_eq_one_path
+
+/-- An `x^n`-approximator always determines the `x^n`-coefficient.
+(Label: def.fps.infprod-approx) -/
+public abbrev PowerSeries.isXnApproximator_determines_coeff := @_root_.isXnApproximator_determines_coeff_path
+
+/-- For a multipliable family, there exists an `x^n`-approximator for each `n`.
+(Label: lem.fps.mulable.approx) -/
+public abbrev PowerSeries.exists_xn_approximator := @_root_.exists_xn_approximator_path
+
+/-- If `f` has zero coefficients for `x^0, ..., x^n`, then multiplying by `(1 + f)`
+doesn't change the first `n+1` coefficients.
+(Label: lem.fps.prod.irlv.1) -/
+public abbrev PowerSeries.coeff_mul_one_add_eq_of_coeff_zero := @_root_.coeff_mul_one_add_eq_of_coeff_zero_path
+
+/-- Extension of the irrelevant factor lemma to finite products.
+(Label: lem.fps.prod.irlv.fin) -/
+public abbrev PowerSeries.coeff_mul_prod_one_add_eq := @_root_.coeff_mul_prod_one_add_eq_path
+
+/-- If `(f_i)_{i ∈ I}` is a summable family of FPS, then `(1 + f_i)_{i ∈ I}` is multipliable.
+This is the main criterion for multipliability.
+(Label: thm.fps.1+f-mulable) -/
+public abbrev PowerSeries.multipliable_one_add_of_summable := @_root_.multipliable_one_add_of_summable_path
+
+/-- If all but finitely many entries of a family equal `1`, the family is multipliable.
+(Label: prop.fps.1-mulable) -/
+public abbrev PowerSeries.multipliable_of_finite_ne_one := @_root_.multipliable_of_finite_ne_one_path
+
+@[simp]
+public abbrev PowerSeries.multipliable_const_one := @_root_.multipliable_const_one_path
+
+@[simp]
+public abbrev PowerSeries.tprod_const_one := @_root_.tprod_const_one_path
+
+@[simp]
+public abbrev PowerSeries.multipliable_empty := @_root_.multipliable_empty_path
+
+@[simp]
+public abbrev PowerSeries.tprod_empty := @_root_.tprod_empty_path
+
+@[simp]
+public abbrev PowerSeries.multipliable_singleton := @_root_.multipliable_singleton_path
+
+@[simp]
+public abbrev PowerSeries.tprod_singleton := @_root_.tprod_singleton_path
+
+/-- If a family contains `0` as an entry, it is multipliable (and the product is `0`).
+(Label: rmk.fps.0-mulable) -/
+public abbrev PowerSeries.multipliable_of_zero_mem := @_root_.multipliable_of_zero_mem_path
+
+/-- The family `(1 + x^{2^i})_{i ∈ ℕ}` is multipliable. -/
+public abbrev PowerSeries.multipliable_one_add_pow_two := @_root_.multipliable_one_add_pow_two_path
+
+/-- Helper lemma: multiplying by (1 + X^k) doesn't change coefficients < k. -/
+public abbrev PowerSeries.coeff_mul_one_add_X_pow' := @_root_.coeff_mul_one_add_X_pow'_path
+
+/-- Helper lemma: Finset.range (n + 1) determines the n-th coefficient for the binary product family. -/
+public abbrev PowerSeries.range_determines_coeff_one_add_pow_two' := @_root_.range_determines_coeff_one_add_pow_two'_path
+
+/-- Helper lemma: (1 - X^k) * f has the same n-th coefficient as f when k > n. -/
+public abbrev PowerSeries.coeff_one_sub_X_pow_mul' := @_root_.coeff_one_sub_X_pow_mul'_path
+
+/-- The infinite product `∏_{i ∈ ℕ} (1 + x^{2^i})` equals `1/(1-x)`.
+This relates to the unique binary representation of natural numbers:
+each natural number can be written uniquely as a sum of distinct powers of 2.
+(Label: eq.fps.prod.binary.2) -/
+public abbrev PowerSeries.tprod_one_add_pow_two_eq := @_root_.tprod_one_add_pow_two_eq_path
+
+/-- If the subfamilies over `J` and `I \ J` are multipliable, then the entire family
+is multipliable.
+(Label: prop.fps.union-mulable part (a)) -/
+public abbrev PowerSeries.multipliable_of_union := @_root_.multipliable_of_union_path
+
+/-- The product over `I` equals the product of subproducts over `J` and `I \ J`.
+(Label: prop.fps.union-mulable part (b)) -/
+public abbrev PowerSeries.tprod_eq_tprod_mul_tprod := @_root_.tprod_eq_tprod_mul_tprod_path
+
+/-- If `(a_i)` and `(b_i)` are multipliable, then so is `(a_i * b_i)`.
+(Label: prop.fps.prod-mulable part (a))
+
+The proof follows the detailed proof in Section sec.details.gf.prod:
+1. Get x^n-approximators U and V for families a and b respectively
+2. Let M = U ∪ V
+3. Show M determines the x^n coefficient for (a_i * b_i)
+4. Use the fact that if two pairs of FPS agree up to degree n,
+   their products also agree up to degree n -/
+public abbrev PowerSeries.multipliable_mul := @_root_.multipliable_mul_path
+
+/-- The product of `(a_i * b_i)` equals the product of products.
+(Label: prop.fps.prod-mulable part (b)) -/
+public abbrev PowerSeries.tprod_mul_eq_mul_tprod := @_root_.tprod_mul_eq_mul_tprod_path
+
+/-- If `(a_i)` and `(b_i)` are multipliable and each `b_i` is invertible,
+then `(a_i / b_i)` is multipliable.
+(Label: prop.fps.div-mulable part (a))
+
+The proof is similar to multipliable_mul, using the additional fact that
+if two FPS agree up to degree n and both have invertible constant terms,
+then their Ring.inverses also agree up to degree n. -/
+public abbrev PowerSeries.multipliable_div := @_root_.multipliable_div_path
+
+/-- Key fact: for finite products, inverse distributes (for commutative rings). -/
+public abbrev PowerSeries.finset_prod_inverse := @_root_.finset_prod_inverse_path
+
+/-- For finite products with multiplication by inverses. -/
+public abbrev PowerSeries.finset_prod_mul_inverse := @_root_.finset_prod_mul_inverse_path
+
+/-- If two power series agree up to degree n and have invertible constant terms,
+then their Ring.inverses also agree up to degree n. -/
+public abbrev PowerSeries.coeff_invOfUnit_eq_of_coeff_eq := @_root_.coeff_invOfUnit_eq_of_coeff_eq_path
+
+/-- Corollary for Ring.inverse: if power series agree up to degree n, their inverses do too. -/
+public abbrev PowerSeries.coeff_Ring_inverse_eq_of_coeff_eq := @_root_.coeff_Ring_inverse_eq_of_coeff_eq_path
+
+/-- Coefficients of products agree if factors agree up to that degree. -/
+public abbrev PowerSeries.coeff_mul_eq_of_coeff_eq' := @_root_.coeff_mul_eq_of_coeff_eq'_path
+
+/-- Constant coefficient of finite product. -/
+public abbrev PowerSeries.constantCoeff_prod := @_root_.constantCoeff_prod_path
+
+/-- IsUnit of constant coefficient of finite product. -/
+public abbrev PowerSeries.isUnit_constantCoeff_prod := @_root_.isUnit_constantCoeff_prod_path
+
+/-- The product of `(a_i / b_i)` equals the quotient of products.
+(Label: prop.fps.div-mulable part (b)) -/
+public abbrev PowerSeries.tprod_div_eq_div_tprod := @_root_.tprod_div_eq_div_tprod_path
+
+/-- Helper: finite product of invertible FPS is invertible. -/
+public abbrev PowerSeries.isUnit_coeff_zero_prod := @_root_.isUnit_coeff_zero_prod_path
+
+/-- Helper: isUnit implies invertible as FPS. -/
+public abbrev PowerSeries.isUnit_prod_of_forall_isUnit_coeff := @_root_.isUnit_prod_of_forall_isUnit_coeff_path
+
+/-- Helper: if M determines coefficient n, then any superset also determines it. -/
+public abbrev PowerSeries.DeterminesCoeffInProd.superset' := @_root_.DeterminesCoeffInProd_superset'_path
+
+/-- Helper: if M determines coefficient n for the full family,
+then for any supersets K₁, K₂ of M, (∏ K₁).coeff n = (∏ K₂).coeff n. -/
+public abbrev PowerSeries.coeff_eq_of_both_contain_determining := @_root_.coeff_eq_of_both_contain_determining_path
+
+/-- Helper: if (A * P).coeff m = (B * P).coeff m for all m ≤ n and P.coeff 0 is a unit,
+then A.coeff m = B.coeff m for all m ≤ n. This is useful for "canceling" a common factor
+when comparing products that differ only in one fiber. -/
+public abbrev PowerSeries.coeff_eq_of_mul_eq_unit := @_root_.coeff_eq_of_mul_eq_unit_path
+
+/-- Key lemma: If U is an x^n-approximator for the full family, and all FPS are invertible,
+then U ∩ J is an x^n-approximator for the subfamily J.
+This is Lemma lem.fps.prods-mulable-subfams-appr from the tex source.
+The invertibility assumption is essential for this lemma. -/
+public abbrev PowerSeries.isXnApproximator_inter_subfamily := @_root_.isXnApproximator_inter_subfamily_path
+
+/-- If `(a_i)_{i ∈ I}` is a multipliable family of invertible FPS, then any
+subfamily is also multipliable.
+(Label: prop.fps.prods-mulable-subfams) -/
+public abbrev PowerSeries.multipliable_subfamily := @_root_.multipliable_subfamily_path
+
+/-- Reindexing a multipliable family via a bijection preserves multipliability.
+(Label: prop.fps.prods-mulable-rules.reindex) -/
+public abbrev PowerSeries.multipliable_reindex := @_root_.multipliable_reindex_path
+
+/-- Reindexing a multipliable family via a bijection preserves the product.
+(Label: prop.fps.prods-mulable-rules.reindex) -/
+public abbrev PowerSeries.tprod_reindex := @_root_.tprod_reindex_path
+
+/-- The family of subproducts indexed by fibers is multipliable.
+(Label: prop.fps.prods-mulable-rules.SW1)
+
+This theorem proves that if a family `(a_s)_{s ∈ S}` of power series is multipliable,
+and each fiber `{s : f s = w}` gives a multipliable subfamily, then the family of
+fiber products `(tprod_{s : f s = w} a_s)_{w ∈ W}` is also multipliable.
+
+**Note:** The TeX source proof uses Lemma lem.fps.prods-mulable-subfams-appr which
+requires invertibility. This Lean proof uses a different approach that avoids the
+invertibility assumption: instead of showing each fiber's tprod is x^n-equivalent to 1
+(which requires invertibility to "cancel" other fibers), we directly relate the outer
+product to the full product via unions of fiber approximators. -/
+public abbrev PowerSeries.multipliable_prod_fibers := @_root_.multipliable_prod_fibers_path
+
+/-- The family of subproducts indexed by fibers is multipliable (invertible case).
+(Label: prop.fps.prods-mulable-rules.SW1)
+
+This is a version of `multipliable_prod_fibers` with an invertibility assumption that
+enables a complete proof. The tex source proof implicitly uses invertibility through
+Lemma `lem.fps.prods-mulable-subfams-appr`.
+
+When all FPS in the family have unit constant term, we can use `coeff_eq_of_mul_eq_unit`
+to cancel common factors and relate fiber products. -/
+public abbrev PowerSeries.multipliable_prod_fibers_inv := @_root_.multipliable_prod_fibers_inv_path
+
+/-- A multipliable product can be broken into subproducts indexed by a map.
+(Label: prop.fps.prods-mulable-rules.SW1)
+
+This theorem states that if `(a_s)_{s ∈ S}` is a multipliable family of FPS, then the infinite
+product can be computed by first grouping elements by their image under `f : S → W`, computing
+the infinite product within each fiber, and then taking the infinite product of those results.
+
+**Proof approach:** Rather than trying to show that `U ∩ fiber(w)` determines the coefficient
+in the fiber product (which requires invertibility to "cancel" other fibers), we use proper
+approximators `M_w` for each fiber from `ha_fibers`, and relate everything through the full
+product approximator. This approach follows `multipliable_prod_fibers`. -/
+public abbrev PowerSeries.tprod_eq_tprod_fibers := @_root_.tprod_eq_tprod_fibers_path
+
+/-- A multipliable product can be broken into subproducts indexed by a map (invertible case).
+(Label: prop.fps.prods-mulable-rules.SW1)
+
+This is a version of `tprod_eq_tprod_fibers` with an invertibility assumption that
+enables a complete proof. The tex source proof implicitly uses invertibility through
+Lemma `lem.fps.prods-mulable-subfams-appr`.
+
+When all FPS in the family have unit constant term, we can use `coeff_eq_of_mul_eq_unit`
+to cancel common factors and relate fiber products. -/
+public abbrev PowerSeries.tprod_eq_tprod_fibers_inv := @_root_.tprod_eq_tprod_fibers_inv_path
+
+/-- Congruence lemma for tprod: equal families have equal products. -/
+public abbrev PowerSeries.tprod_congr := @_root_.tprod_congr_path
+
+/-- The tprod over a fiber of `Prod.fst` equals the tprod over `J`. -/
+public abbrev PowerSeries.tprod_fiber_eq_tprod := @_root_.tprod_fiber_eq_tprod_path
+
+/-- Fubini rule: the iterated product over `I` then `J` is multipliable.
+(Label: prop.fps.prods-mulable-rules.fubini1) -/
+public abbrev PowerSeries.multipliable_tprod_fubini := @_root_.multipliable_tprod_fubini_path
+
+/-- Fubini rule: products over `I × J` can be computed as iterated products.
+(Label: prop.fps.prods-mulable-rules.fubini1) -/
+public abbrev PowerSeries.tprod_fubini := @_root_.tprod_fubini_path
+
+/-- The tprod over a fiber of `Prod.snd` equals the tprod over `I`. -/
+public abbrev PowerSeries.tprod_fiber_eq_tprod_snd := @_root_.tprod_fiber_eq_tprod_snd_path
+
+/-- Fubini rule (J-first version): the iterated product over `J` then `I` is multipliable.
+(Label: prop.fps.prods-mulable-rules.fubini1) -/
+public abbrev PowerSeries.multipliable_tprod_fubini_J := @_root_.multipliable_tprod_fubini_J_path
+
+/-- Fubini rule (J-first version): products over `I × J` can be computed as iterated products
+over `J` then `I`.
+(Label: prop.fps.prods-mulable-rules.fubini1) -/
+public abbrev PowerSeries.tprod_fubini_J := @_root_.tprod_fubini_J_path
+
+/-- Full Fubini rule: products over `I × J` can be computed as iterated products in either order.
+
+This combines both directions of the Fubini rule:
+- `∏_{(i,j) ∈ I × J} a_{(i,j)} = ∏_{i ∈ I} ∏_{j ∈ J} a_{(i,j)}`
+- `∏_{(i,j) ∈ I × J} a_{(i,j)} = ∏_{j ∈ J} ∏_{i ∈ I} a_{(i,j)}`
+
+(Label: prop.fps.prods-mulable-rules.fubini1) -/
+public abbrev PowerSeries.tprod_fubini_full := @_root_.tprod_fubini_full_path
+
+/-- Fubini rule for invertible FPS: no additional multipliability assumptions needed.
+(Label: prop.fps.prods-mulable-rules.fubini) -/
+public abbrev PowerSeries.fubini_prod_invertible := @_root_.fubini_prod_invertible_path
+
+/-- If `M` is an `x^n`-approximator, then any finite superset `J` gives the same
+first `n+1` coefficients.
+(Label: prop.fps.infprod-approx-xneq part (a)) -/
+public abbrev PowerSeries.xn_approximator_superset := @_root_.xn_approximator_superset_path
+
+/-- For a multipliable family, the infinite product's coefficients match those of any approximator.
+(Label: prop.fps.infprod-approx-xneq part (b)) -/
+public abbrev PowerSeries.tprod_coeff_eq_approximator := @_root_.tprod_coeff_eq_approximator_path
+
+/-- If `M` is an `x^n`-approximator, then any finite superset `J` gives an x^n-equivalent
+finite product.
+(Label: prop.fps.infprod-approx-xneq part (a))
+
+This is the x^n-equivalence form of the approximator property: for any finite
+`J ⊇ M`, we have `∏_{i∈J} a_i ≡[x^n] ∏_{i∈M} a_i`. -/
+public abbrev PowerSeries.xn_approximator_superset_xnEquiv := @_root_.xn_approximator_superset_xnEquiv_path
+
+/-- For a multipliable family, the infinite product is x^n-equivalent to the product
+over any x^n-approximator.
+(Label: prop.fps.infprod-approx-xneq part (b))
+
+This is the x^n-equivalence form: if `M` is an x^n-approximator for a multipliable
+family `(a_i)_{i∈I}`, then `∏_{i∈I} a_i ≡[x^n] ∏_{i∈M} a_i`. -/
+public abbrev PowerSeries.tprod_xnEquiv_approximator := @_root_.tprod_xnEquiv_approximator_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_prod_one_add_pow_two_eq := @_root_.ip_prod_one_add_pow_two_eq_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_determinesCoeffInProd_mono := @_root_.ip_determinesCoeffInProd_mono_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_determinesCoeffInSum_mono := @_root_.ip_determinesCoeffInSum_mono_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeffFinitelyDeterminedInProd_of_finite := @_root_.ip_coeffFinitelyDeterminedInProd_of_finite_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeffFinitelyDeterminedInSum_of_finite := @_root_.ip_coeffFinitelyDeterminedInSum_of_finite_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_determinesCoeffInSum_empty_iff := @_root_.ip_determinesCoeffInSum_empty_iff_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_determinesCoeffInProd_empty_iff := @_root_.ip_determinesCoeffInProd_empty_iff_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeffFinitelyDeterminedInSum_value_unique := @_root_.ip_coeffFinitelyDeterminedInSum_value_unique_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeffFinitelyDeterminedInProd_value_unique := @_root_.ip_coeffFinitelyDeterminedInProd_value_unique_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeffFinitelyDeterminedInSum_of_finite_support := @_root_.ip_coeffFinitelyDeterminedInSum_of_finite_support_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_summable_iff_coeff_finitely_determined := @_root_.ip_summable_iff_coeff_finitely_determined_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_coeff_eq_of_determines := @_root_.ip_multipliable_coeff_eq_of_determines_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_coeff := @_root_.ip_tprod_coeff_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_eq_finprod := @_root_.ip_tprod_eq_finprod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_isXnApproximator_mono := @_root_.ip_isXnApproximator_mono_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_isXnApproximator_superset := @_root_.ip_isXnApproximator_superset_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_isXnApproximator_empty_of_forall_eq_one := @_root_.ip_isXnApproximator_empty_of_forall_eq_one_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_isXnApproximator_determines_coeff := @_root_.ip_isXnApproximator_determines_coeff_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_exists_xn_approximator := @_root_.ip_exists_xn_approximator_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeff_mul_one_add_eq_of_coeff_zero := @_root_.ip_coeff_mul_one_add_eq_of_coeff_zero_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_coeff_mul_prod_one_add_eq := @_root_.ip_coeff_mul_prod_one_add_eq_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_one_add_of_summable := @_root_.ip_multipliable_one_add_of_summable_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_of_finite_ne_one := @_root_.ip_multipliable_of_finite_ne_one_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_const_one := @_root_.ip_multipliable_const_one_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_const_one := @_root_.ip_tprod_const_one_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_empty := @_root_.ip_multipliable_empty_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_empty := @_root_.ip_tprod_empty_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_singleton := @_root_.ip_multipliable_singleton_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_singleton := @_root_.ip_tprod_singleton_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_of_zero_mem := @_root_.ip_multipliable_of_zero_mem_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_one_add_pow_two := @_root_.ip_multipliable_one_add_pow_two_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_one_add_pow_two_eq := @_root_.ip_tprod_one_add_pow_two_eq_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_of_union := @_root_.ip_multipliable_of_union_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_eq_tprod_mul_tprod := @_root_.ip_tprod_eq_tprod_mul_tprod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_mul := @_root_.ip_multipliable_mul_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_mul_eq_mul_tprod := @_root_.ip_tprod_mul_eq_mul_tprod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_div := @_root_.ip_multipliable_div_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_div_eq_div_tprod := @_root_.ip_tprod_div_eq_div_tprod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_isXnApproximator_inter_subfamily := @_root_.ip_isXnApproximator_inter_subfamily_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_subfamily := @_root_.ip_multipliable_subfamily_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_reindex := @_root_.ip_multipliable_reindex_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_reindex := @_root_.ip_tprod_reindex_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_prod_fibers := @_root_.ip_multipliable_prod_fibers_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_prod_fibers_inv := @_root_.ip_multipliable_prod_fibers_inv_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_eq_tprod_fibers := @_root_.ip_tprod_eq_tprod_fibers_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_eq_tprod_fibers_inv := @_root_.ip_tprod_eq_tprod_fibers_inv_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_tprod_fubini := @_root_.ip_multipliable_tprod_fubini_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_fubini := @_root_.ip_tprod_fubini_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_multipliable_tprod_fubini_J := @_root_.ip_multipliable_tprod_fubini_J_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_fubini_J := @_root_.ip_tprod_fubini_J_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_fubini_full := @_root_.ip_tprod_fubini_full_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_fubini_prod_invertible := @_root_.ip_fubini_prod_invertible_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_xn_approximator_superset := @_root_.ip_xn_approximator_superset_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_coeff_eq_approximator := @_root_.ip_tprod_coeff_eq_approximator_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_xn_approximator_superset_xnEquiv := @_root_.ip_xn_approximator_superset_xnEquiv_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev ip_tprod_xnEquiv_approximator := @_root_.ip_tprod_xnEquiv_approximator_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_one_sub_mul_one_add := @_root_.pv_one_sub_mul_one_add_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_one_sub_X_mul_prod_eq := @_root_.pv_one_sub_X_mul_prod_eq_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_mul_one_add_X_pow' := @_root_.pv_coeff_mul_one_add_X_pow'_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_range_determines_coeff_one_add_pow_two' := @_root_.pv_range_determines_coeff_one_add_pow_two'_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_one_sub_X_pow_mul' := @_root_.pv_coeff_one_sub_X_pow_mul'_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_finset_prod_inverse := @_root_.pv_finset_prod_inverse_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_finset_prod_mul_inverse := @_root_.pv_finset_prod_mul_inverse_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_invOfUnit_eq_of_coeff_eq := @_root_.pv_coeff_invOfUnit_eq_of_coeff_eq_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_Ring_inverse_eq_of_coeff_eq := @_root_.pv_coeff_Ring_inverse_eq_of_coeff_eq_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_mul_eq_of_coeff_eq' := @_root_.pv_coeff_mul_eq_of_coeff_eq'_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_constantCoeff_prod := @_root_.pv_constantCoeff_prod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_isUnit_constantCoeff_prod := @_root_.pv_isUnit_constantCoeff_prod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_isUnit_coeff_zero_prod := @_root_.pv_isUnit_coeff_zero_prod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_isUnit_prod_of_forall_isUnit_coeff := @_root_.pv_isUnit_prod_of_forall_isUnit_coeff_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_superset' := @_root_.pv_superset'_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_eq_of_both_contain_determining := @_root_.pv_coeff_eq_of_both_contain_determining_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_coeff_eq_of_mul_eq_unit := @_root_.pv_coeff_eq_of_mul_eq_unit_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_tprod_congr := @_root_.pv_tprod_congr_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_tprod_fiber_eq_tprod := @_root_.pv_tprod_fiber_eq_tprod_path
+
+/--
+[InfiniteProducts](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/FPS/InfiniteProducts.lean)
+-/
+public abbrev pv_tprod_fiber_eq_tprod_snd := @_root_.pv_tprod_fiber_eq_tprod_snd_path

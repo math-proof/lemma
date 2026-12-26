@@ -1,5 +1,11 @@
 module
-public import Instance.Combinatorics.IsogenyVolcano.Part2
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Def.Combinatorics.IsogenyVolcano.Part2
+public import Instance.DecidablePred.IsSurface
 public import Theorem.Finset.IsogenyVolcano
 public import Mathlib.Tactic.FinCases
 public import Def.MathlibExtTest.Combinatorics.IsogenyVolcano.Part2

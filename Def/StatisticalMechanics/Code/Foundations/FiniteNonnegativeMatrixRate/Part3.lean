@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.Foundations.FiniteNonnegativeMatrixRate.Part2
+public import Def.StatisticalMechanics.Code.Foundations.FiniteNonnegativeMatrixRate.Part2
+public import Instance.Nonempty.MatrixPositiveReachableState
 
 @[expose] public section
 

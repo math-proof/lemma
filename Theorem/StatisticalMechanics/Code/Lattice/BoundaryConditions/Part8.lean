@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
-public import Instance.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part6
+public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part7
+public import Instance.DecidableRel.AdjWiredGraph_Bdry
 open scoped BigOperators
 set_option linter.unusedSectionVars false
 set_option linter.unusedDecidableInType false

@@ -1,0 +1,9 @@
+module
+public import Def.Data.Tensor.Defs.Part2
+public import Instance.HSub.Tensor.Type.Tensor
+@[expose] public section
+
+open Bool Nat Int List Lean
+
+instance instTensorPart2_HSub_Tensor_Tensor_Tensor [Sub α] : HSub (Tensor α s) (Tensor α []) (Tensor α s) where
+  hSub A B := A - B.data[0]

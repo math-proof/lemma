@@ -19,7 +19,8 @@ private lemma main
 -- given
   (h : Flag.isOppositeFlag F F') :
 -- imply
-  let j : Fin F'.len := ⟨F'.len - 1 - i.val, by have := h.1; omega⟩ F.spaces i ⊔ F'.spaces j = ⊤ := by
+  let j : Fin F'.len := ⟨F'.len - 1 - i.val, by have := h.1; omega⟩
+  F.spaces i ⊔ F'.spaces j = ⊤ := by
 -- proof
   obtain ⟨hlen, _, hcompl⟩ := h
   exact (hcompl hlen i).1
@@ -38,7 +39,8 @@ private lemma isOppositeFlag_inf_eq_bot
 -- given
   (h : Flag.isOppositeFlag F F') :
 -- imply
-  let j : Fin F'.len := ⟨F'.len - 1 - i.val, by have := h.1; omega⟩ F.spaces i ⊓ F'.spaces j = ⊥ := by
+  let j : Fin F'.len := ⟨F'.len - 1 - i.val, by have := h.1; omega⟩
+  F.spaces i ⊓ F'.spaces j = ⊥ := by
 -- proof
   obtain ⟨hlen, _, hcompl⟩ := h
   exact (hcompl hlen i).2

@@ -58,15 +58,16 @@ theorem jwn_witness_ring :
     ((whb_faceRegion (jei_pushGraph jkd_ringP ⊥)).deleteEdges
         {s(![(0:ℤ), 0], ![(0:ℤ), -1])}).Reachable ![(0:ℤ), 0] ![(0:ℤ), -1] := by
   have hna : ¬ (⊥ : SimpleGraph jkd_ringP.V).Adj jkd_r0 jkd_r1 := by
-    rw [SimpleGraph.bot_adj]; exact not_false
+    intro h; exact (SimpleGraph.bot_adj _ _).mp h
   have hfg : (hypercubicLattice 2).Adj ![(0:ℤ), 0] ![(0:ℤ), -1] :=
     jkd_latadj (by rw [Fin.sum_univ_two]; norm_num)
   have hnpq : s(jkd_ringP.emb jkd_r0, jkd_ringP.emb jkd_r1) ∉
       (jei_pushGraph jkd_ringP ⊥).edgeSet := jkd_wall_not_mem_pushGraph jkd_ringP ⊥ hna
   have hnr : ¬ (jei_pushGraph jkd_ringP ⊥).Reachable
       (jkd_ringP.emb jkd_r0) (jkd_ringP.emb jkd_r1) := by
-    rw [jei_push_reachable_iff]; intro h
-    rw [SimpleGraph.reachable_bot] at h; exact jkd_r0_ne_r1 h
+    intro h
+    exact jkd_r0_ne_r1 ((SimpleGraph.reachable_bot).mp
+      ((jei_push_reachable_iff jkd_ringP ⊥ jkd_r0 jkd_r1).mp h))
   exact ⟨jkd_ring_Gadj, hnpq, hfg, jkd_ring_shared_bottom, hnr, jkd_ring_witness_reach⟩
 
 

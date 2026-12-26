@@ -31,24 +31,20 @@ attribute [local instance] Classical.propDecidable
 theorem degree_subgraphF_eq_incCount (F : Finset (Sym2 V)) (hF : ∀ e ∈ F, ¬ e.IsDiag) (v : V) :
     (subgraphF F).degree v = incCount F v := by
   classical
+  unfold incCount
   rw [← SimpleGraph.card_incidenceFinset_eq_degree]
-  unfold incCount subgraphF
   apply Finset.card_bij (fun e _ => e)
   · intro e he
     rw [SimpleGraph.mem_incidenceFinset] at he
-    have hmem : e ∈ (SimpleGraph.fromEdgeSet (↑F : Set (Sym2 V))).edgeSet ∧ v ∈ e := he
-    rw [SimpleGraph.edgeSet_fromEdgeSet] at hmem
-    rw [Finset.mem_filter]; exact ⟨hmem.1.1, hmem.2⟩
+    have hmem : e ∈ (subgraphF F).edgeSet ∧ v ∈ e := he
+    rw [mem_edgeSet_subgraphF F hF] at hmem
+    rw [Finset.mem_filter]; exact ⟨hmem.1, hmem.2⟩
   · intro a _ b _ h; exact h
   · intro e he
     rw [Finset.mem_filter] at he
     refine ⟨e, ?_, rfl⟩
     rw [SimpleGraph.mem_incidenceFinset]
-    have : e ∈ (SimpleGraph.fromEdgeSet (↑F : Set (Sym2 V))).edgeSet ∧ v ∈ e := by
-      refine ⟨?_, he.2⟩
-      rw [SimpleGraph.edgeSet_fromEdgeSet]
-      exact ⟨Finset.mem_coe.mpr he.1, by rw [Sym2.mem_diagSet]; exact hF e he.1⟩
-    exact this
+    exact ⟨(mem_edgeSet_subgraphF F hF e).mpr he.1, he.2⟩
 
 theorem subgraphF_even (F : Finset (Sym2 V)) (hF : ∀ e ∈ F, ¬ e.IsDiag)
     (hev : IsEvenSubgraph F) (v : V) : Even ((subgraphF F).degree v) := by

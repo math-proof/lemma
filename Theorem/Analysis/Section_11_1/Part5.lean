@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Section_11_1.Part5
+public import Theorem.Analysis.Section_11_1.Part4
+public import Instance.HasSubset.BoundedInterval
 
 /-!
 # Analysis I, Section 11.1: Partitions

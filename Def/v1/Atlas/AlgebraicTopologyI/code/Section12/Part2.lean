@@ -35,15 +35,17 @@ def identitySimplex (n : ℕ) : SingType (stdSimplexTop n) n :=
 a cone point `b ∈ Δ^n` and a `k`-simplex `τ : Δ^k → Δ^n`, this sends a point
 `x = (t₀, t₁, …, t_{k+1})` of `Δ^{k+1}` to the linear interpolation
 `t₀ · b + (1 - t₀) · τ(x₁, …, x_{k+1})` after renormalizing the tail. -/
-def coneSingularSimplexFun {n k : ℕ} (b : stdSimplex ℝ (Fin (n + 1)))
+def coneSingularSimplexFun {n k : ℕ} (b : Convexity.StdSimplex ℝ (Fin (n + 1)))
     (τ : stdSimplexTop k ⟶ stdSimplexTop n)
     (x : ↑(stdSimplexTop (k + 1))) : ↑(stdSimplexTop n) := by
-  have hnn := x.down.2.1
-  have hsum := x.down.2.2
-  let t₀ := x.down.val 0
+  have hnn : ∀ i : Fin (k + 2), (0 : ℝ) ≤ x.down.weights i :=
+    fun i => x.down.weights_nonneg i
+  have hsum : ∑ i : Fin (k + 2), x.down.weights i = 1 := by
+    simpa using x.down.total_of_fintype
+  let t₀ := x.down.weights 0
   have ht₀_le : t₀ ≤ 1 := by
-    have h1 : t₀ ≤ ∑ i, x.down.val i :=
-      Finset.single_le_sum (f := x.down.val) (fun i _ => hnn i)
+    have h1 : t₀ ≤ ∑ i, x.down.weights i :=
+      Finset.single_le_sum (f := fun i => x.down.weights i) (fun i _ => hnn i)
         (Finset.mem_univ (0 : Fin (k + 2)))
     linarith [hsum]
   exact if h : t₀ = 1 then ULift.up b
@@ -51,25 +53,33 @@ def coneSingularSimplexFun {n k : ℕ} (b : stdSimplex ℝ (Fin (n + 1)))
     have ht₀_lt : t₀ < 1 := lt_of_le_of_ne ht₀_le h
     let s := 1 - t₀
     have hs : (0 : ℝ) < s := sub_pos.mpr ht₀_lt
-    let normTail : stdSimplex ℝ (Fin (k + 1)) :=
-      ⟨fun i => x.down.val (Fin.succ i) / s, by
-        refine ⟨fun i => div_nonneg (hnn _) (le_of_lt hs), ?_⟩
-        have htail : ∑ i : Fin (k + 1), x.down.val (Fin.succ i) = s := by
-          have heq : ∑ i, x.down.val i =
-              x.down.val 0 + ∑ i : Fin (k + 1), x.down.val (Fin.succ i) :=
-            Fin.sum_univ_succ x.down.val
+    let normTail : Convexity.StdSimplex ℝ (Fin (k + 1)) :=
+      ⟨Finsupp.equivFunOnFinite.symm (fun i => x.down.weights (Fin.succ i) / s), by
+        intro i
+        simp only [Finsupp.coe_equivFunOnFinite_symm, Finsupp.coe_zero, Pi.zero_apply]
+        exact div_nonneg (hnn _) (le_of_lt hs), by
+        rw [Finsupp.sum_fintype _ _ (by simp)]
+        simp only [Finsupp.coe_equivFunOnFinite_symm]
+        have htail : ∑ i : Fin (k + 1), x.down.weights (Fin.succ i) = s := by
+          have heq : ∑ i, x.down.weights i =
+              x.down.weights 0 + ∑ i : Fin (k + 1), x.down.weights (Fin.succ i) :=
+            Fin.sum_univ_succ x.down.weights
           linarith [hsum]
         simp_rw [div_eq_mul_inv]
         rw [← Finset.sum_mul, htail, mul_inv_cancel₀ (ne_of_gt hs)]⟩
     let τ_applied := (τ.hom' (ULift.up normTail)).down
-    ULift.up ⟨fun j => t₀ * b.val j + s * τ_applied.val j, by
-      refine ⟨fun j => ?_, ?_⟩
-      · apply add_nonneg
-        · exact mul_nonneg (hnn 0) (b.2.1 j)
-        · exact mul_nonneg (le_of_lt hs) (τ_applied.2.1 j)
-      · simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
-        erw [b.2.2, τ_applied.2.2]
-        linarith⟩
+    ULift.up ⟨Finsupp.equivFunOnFinite.symm
+        (fun j => t₀ * b.weights j + s * τ_applied.weights j), by
+      intro j
+      simp only [Finsupp.coe_equivFunOnFinite_symm, Finsupp.coe_zero, Pi.zero_apply]
+      apply add_nonneg
+      · exact mul_nonneg (hnn 0) (b.weights_nonneg j)
+      · exact mul_nonneg (le_of_lt hs) (τ_applied.weights_nonneg j), by
+      rw [Finsupp.sum_fintype _ _ (by simp)]
+      simp only [Finsupp.coe_equivFunOnFinite_symm]
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+      rw [b.total_of_fintype, τ_applied.total_of_fintype]
+      linarith⟩
 
 /-- The cone map `coneSingularSimplexFun b τ : Δ^{k+1} → Δ^n` is continuous. -/
 def chainGenerator {X : TopCat.{0}} {n : ℕ} (σ : SingType X n) :

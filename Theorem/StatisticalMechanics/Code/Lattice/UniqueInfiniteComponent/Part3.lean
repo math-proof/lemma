@@ -49,7 +49,8 @@ theorem exterior_reachable_beacon (R : ℕ) (hd : 2 ≤ d) (p : Site d)
   have phase1 := exterior_reachable_setOn R p i0 hi0 T hi0T hp' hp1_ext
   
   
-  have hcard : 1 < Fintype.card (Fin d) := by simpa using hd
+  have hcard : 1 < Fintype.card (Fin d) := by
+    rw [Fintype.card_fin]; omega
   obtain ⟨i1, hi1ne⟩ := Fintype.exists_ne_of_one_lt_card hcard i0
   have hi1T : i1 ∈ T := by simp [hT, hi1ne]
   have hp1_i1 : p1 i1 = (R : ℤ) + 1 := by simp [hp1, setOn, hi1T]
@@ -87,7 +88,8 @@ theorem box_exterior_connected (R : ℕ) (hd : 2 ≤ d) (x y : Site d)
 
 
 theorem exterior_infinite (R : ℕ) (hd : 2 ≤ d) : (exterior d R).Infinite := by
-  have hcard : 1 < Fintype.card (Fin d) := by simpa using hd
+  have hcard : 1 < Fintype.card (Fin d) := by
+    rw [Fintype.card_fin]; omega
   obtain ⟨i1, _⟩ := Fintype.exists_ne_of_one_lt_card hcard ⟨0, by omega⟩
   obtain ⟨i0, hi0ne⟩ := Fintype.exists_ne_of_one_lt_card hcard i1
   set b : Site d := beacon d R with hb
@@ -125,7 +127,8 @@ theorem exterior_reachable_compl (F : Set (Site d)) (R : ℕ) (hd : 2 ≤ d)
     (hx : x ∈ exterior d R) (hy : y ∈ exterior d R) :
     ((hypercubicLattice d).induce Fᶜ).Reachable ⟨x, hsub hx⟩ ⟨y, hsub hy⟩ := by
   have h := box_exterior_connected R hd x y hx hy
-  simpa using h.map ((hypercubicLattice d).induceHomOfLE hsub).toHom
+  convert h.map ((hypercubicLattice d).induceHomOfLE hsub).toHom <;>
+    simp [SimpleGraph.induceHomOfLE]
 
 
 theorem unique_infinite_component (hd : 2 ≤ d) (F : Set (Site d)) (hF : F.Finite) :

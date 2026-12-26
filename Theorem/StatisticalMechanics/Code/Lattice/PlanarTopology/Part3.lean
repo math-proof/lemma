@@ -2,7 +2,9 @@ module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
-public import Instance.StatisticalMechanics.Code.Lattice.PlanarTopology.Part3
+public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part2
+public import Instance.DecidableRel.AdjDualLattice
+public import Instance.LocallyFinite.dualLattice
 open Finset Set SimpleGraph
 
 

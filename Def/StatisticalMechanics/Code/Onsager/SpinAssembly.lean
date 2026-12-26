@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.Pressure.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusSpinSectors.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/SpinAssembly.lean -/
 /-

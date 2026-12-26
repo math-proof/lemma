@@ -46,7 +46,7 @@ public theorem exact_kernel__eq
 -- imply
   Function.Exact (kernel.ι f).hom f.hom := by
 -- proof
-  apply SingularCohomology.exact_kernel_ f
+  apply SingularCohomology.exact_kernel_ι_ModuleCat f
 
 
 -- created on 2026-10-23

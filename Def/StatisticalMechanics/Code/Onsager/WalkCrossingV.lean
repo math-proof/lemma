@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.WalkCrossing.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.WalkCrossingV
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/WalkCrossingV.lean -/
 /-

@@ -50,6 +50,7 @@ private lemma main
       (Lt0Sum.Dvd (by simp))
   intro β ζ K'' V'' hlen i t
   refine (h i t).trans (Hyperreal.XEq.of.Eq ?_)
+  dsimp only
   congr! (config := { typeEqs := true })
   all_goals simp [β, K'', V'', GetElem.getElem, unit_start]
 
@@ -96,6 +97,7 @@ private lemma clipped
       (Lt0Sum.Dvd (by simp))
   intro β ζ K' V' K'' V'' unit_start hlen i t
   refine (h i t).trans (Hyperreal.XEq.of.Eq ?_)
+  dsimp only
   congr! (config := { typeEqs := true })
   all_goals simp [β, K'', V'', GetElem.getElem, unit_start]
 
@@ -150,4 +152,4 @@ private lemma indexed
 
 
 -- created on 2021-12-14
--- updated on 2026-12-24
+-- updated on 2026-12-25

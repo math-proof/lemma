@@ -24,7 +24,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.HamSandwich
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.HighFreqMultConv
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.L2MixingSigma1
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LMWY
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.LMWY
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.LargeSieveCorollary
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LargeSieveSize
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LinnikLargeSieve
@@ -51,7 +51,7 @@ public import Theorem.v1.Atlas.ProjectionTheory.code.BKTLemma1
 public import Def.v1.Atlas.ProjectionTheory.code.BKTLemma2
 public import Def.v1.Atlas.ProjectionTheory.code.BKTLemma3
 public import Theorem.v1.Atlas.ProjectionTheory.code.BKTLemma4
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BKTProposition
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.BKTProposition
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BalogSzemerediGowers
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ContagiousStructure
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FareySeparation

@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.ClusterContourBijection.
 open Set Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/ClusterContourBijection.lean -/
 /-

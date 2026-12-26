@@ -1,6 +1,5 @@
 import Lemma.Tensor.Einsum.eq.Bmm
-import Def.Data.Tensor.Bmm
-import Instance.Data.Vector.Basic.Dot
+import Instance.LinearAlgebra.Matrix.Matmul
 open Tensor
 
 
@@ -17,5 +16,19 @@ private lemma main
   rw [Einsum.eq.Bmm]
   rfl
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (A : NDArray α [m, k])
+  (B : NDArray α [k, n]) :
+-- imply
+  A ⬝ᵥ B = A.bmm B := by
+-- proof
+  simp [Dot.dot]
+  rw [Einsum.eq.Bmm.ndarray]
+  rfl
+
 
 -- created on 2026-07-21
+-- updated on 2026-12-25

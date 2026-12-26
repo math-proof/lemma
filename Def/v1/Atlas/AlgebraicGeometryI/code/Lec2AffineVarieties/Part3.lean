@@ -23,7 +23,8 @@ public import Mathlib.RingTheory.NoetherNormalization
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Sheaves.Sheaf
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec2AffineVarieties.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec2AffineVarieties.Part2
+public import Instance.TopologicalSpace.Definition4_ProjectiveSpace
 
 @[expose] public section
 

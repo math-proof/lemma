@@ -8,6 +8,7 @@
  *
  *   node scripts/blast_radius.js Lemma/Nat/Add.lean
  *   node scripts/blast_radius.js --deep Nat.Add
+ *   node scripts/blast_radius.js --count Lemma/Nat/Add.lean
  *   node scripts/blast_radius.js --build Lemma/Nat/Add.lean
  *   node scripts/blast_radius.js --deep --build Lemma/Nat/Add.lean
  */
@@ -22,7 +23,7 @@ const LIBS = [
   'Class', 'Inductive', 'Macro', 'Notation', 'Syntax',
 ];
 const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
-const USAGE = 'Usage: node scripts/blast_radius.js [--deep] [--build] <lean-file-or-module>';
+const USAGE = 'Usage: node scripts/blast_radius.js [--deep] [--count] [--build] <lean-file-or-module>';
 
 const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
 const relPath = (file) => path.relative(ROOT, file).split(path.sep).join('/');
@@ -176,18 +177,20 @@ export function callerFiles(input, { deep = false } = {}) {
 function parseArgs(args) {
   let build = false;
   let deep = false;
+  let count = false;
   let help = false;
   const positional = [];
   for (const arg of args) {
     if (arg === '--build') build = true;
     else if (arg === '--deep') deep = true;
+    else if (arg === '--count') count = true;
     else if (arg === '-h' || arg === '--help') help = true;
     else if (arg.startsWith('--')) return null;
     else positional.push(arg);
   }
   if (help) return { help: true };
   if (positional.length !== 1 || !positional[0]?.trim()) return null;
-  return { build, deep, input: positional[0] };
+  return { build, deep, count, input: positional[0] };
 }
 
 function lakeTarget(file) {
@@ -273,6 +276,10 @@ function main(args) {
     return;
   }
   const report = callerFiles(parsed.input, { deep: parsed.deep });
+  if (parsed.count) {
+    console.log(report.callers);
+    return;
+  }
   if (parsed.deep && report.callers > 0 && report.files.length === 0) {
     console.error(`${report.file} has callers, but every caller is itself imported (cycle).`);
   }

@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.BandPart
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Data.Matrix.Basic
 import Syntax.Term.Pow_List
@@ -21,7 +21,7 @@ private lemma main
   X.band_part l u = X.band_part (min l (m - 1)) u := by
 -- proof
   ext i j
-  simp only [Matrix.band_part, Matrix.of_apply]
+  simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply]
   have hΔ : -(l : ℤ) ≤ (j : ℤ) - (i : ℤ) ↔ -((min l (m - 1) : ℕ) : ℤ) ≤
       (j : ℤ) - (i : ℤ) := by
     if h : l ≤ m - 1 then
@@ -46,3 +46,4 @@ private lemma main
 
 
 -- created on 2022-01-01
+-- updated on 2026-12-25

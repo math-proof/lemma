@@ -17,7 +17,7 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 
 public section
 
-/-- **Smoothness via Kähler differentials**: a Noetherian local `k`-algebra `R`
+/- **Smoothness via Kähler differentials**: a Noetherian local `k`-algebra `R`
 is a regular local ring iff `Ω_{R/k}` is `R`-free. Geometrically, "smooth ⇔ Ω is
 locally free of the expected rank". -/
 

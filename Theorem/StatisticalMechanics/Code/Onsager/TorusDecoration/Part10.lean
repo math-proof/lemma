@@ -152,6 +152,9 @@ theorem ons_decoratedEdges_even (L : ℕ) [Fact (2 < L)]
       fin_cases a <;> simp_all <;> rfl
     simp_rw [hind]
     rw [ons_incidenceFinset_eq_image_neighborFinset]
+    change ((∑ a ∈ image (fun w => s(d, w)) ((ons_decGraph L).neighborFinset d),
+        ons_decEdgeBit P a : Fin 2) : ZMod 2) = 0
+    norm_cast
     rw [Finset.sum_image]
     · simpa only [ons_decEdgeBit_mk] using ons_decNeighborBit_sum_zero L P d
     · intro a ha b hb hab

@@ -3,7 +3,8 @@ public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosureDuality.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanBridgeCycle.Part10
 public import Theorem.StatisticalMechanics.Code.Lattice.NoDiagTouchClose.Part4
-public import Instance.StatisticalMechanics.Code.Lattice.JordanClusterBridge.Part2
+public import Def.StatisticalMechanics.Code.Lattice.JordanClusterBridge.Part3
+public import Instance.DecidableRel.AdjJbc_cyc4
 open SimpleGraph Set
 
 

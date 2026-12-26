@@ -14,7 +14,8 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.PicardProjective.Part2
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.PicardProjective.Part2
+public import Instance.Setoid.HomogFraction
 
 @[expose] public section
 

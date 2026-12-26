@@ -25,7 +25,6 @@ public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.GaussianSpace
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Hardness
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Hypercontractivity
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Influence
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.InfluenceFourier
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Invariance
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Juntas
@@ -130,7 +129,10 @@ public import Def.v1.Atlas.BooleanFunctions.code.NoiseSensitivity
 public import Theorem.v1.Atlas.BooleanFunctions.code.NoiseSensitivityMonotone
 public import Def.v1.Atlas.BooleanFunctions.code.NoisyHypercube.Part2
 public import Def.v1.Atlas.BooleanFunctions.code.OUSemigroup
-public import Instance.v1.Atlas.BooleanFunctions.code.PBiased.Part2
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Def.v1.Atlas.BooleanFunctions.code.PBiased.Part2
+public import Instance.IsProbabilityMeasure.PBiasedMeasure
 public import Def.v1.Atlas.BooleanFunctions.code.PCP.Part5
 public import Def.v1.Atlas.BooleanFunctions.code.Parseval
 public import Theorem.v1.Atlas.BooleanFunctions.code.PendingDefinitions

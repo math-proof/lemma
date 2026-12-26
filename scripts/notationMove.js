@@ -210,7 +210,7 @@ export function moveNotation(filePath, selector, options = {}) {
 
   const existingTarget = fileExists(targetAbs) ? fs.readFileSync(targetAbs, "utf8") : null;
   const targetHasDeclarations = existingTarget != null && !isImportOnly(existingTarget);
-  const context = moveContext(children, index);
+  const context = moveContext(children, index, source);
   const hoistOpens = !targetHasDeclarations && context.topOpens.length > 0;
   const plainOpens = hoistOpens ? context.topOpens : [];
   const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;

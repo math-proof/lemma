@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.IntegrandLimit.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.KWDetLimit
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/KWDetLimit.lean -/
 /-

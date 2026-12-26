@@ -26,6 +26,7 @@ import { REPO_ROOT } from "../server/lean/modulePath.js";
 import { cls, unwrapParen } from "./lemmaSection.js";
 import {
   compileForDefPath,
+  laurentNotationWarnings,
   namespaceName,
   unwrappedCommand,
 } from "./defPath.js";
@@ -239,7 +240,7 @@ export function notationPaths(filePath, options = {}) {
     const suggestion = suggestedNotationPath(signature);
     const entry = {
       name: signature.name,
-      ...declarationWarnings(node, signature.name),
+      ...declarationWarnings(node, signature.name, laurentNotationWarnings(node)),
       keyword: signature.keyword,
       kind: signature.kind,
       target: suggestion?.target ?? signature.target ?? null,

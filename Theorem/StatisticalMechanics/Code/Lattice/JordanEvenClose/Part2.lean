@@ -110,8 +110,11 @@ theorem jce_phi_topStep (E : Finset (Sym2 (Site 2))) (a b : ℤ) :
       (jce_phi E ![a, b] ↔ ¬ jce_phi E ![a, b + 1])) := by
   classical
   rw [jce_phi_def, jce_phi_def]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [jce_filter_succ_card E a b]
+  have h0 : (![a, b] : Site 2) 0 = a := rfl
+  have h1 : (![a, b] : Site 2) 1 = b := rfl
+  have h0' : (![a, b + 1] : Site 2) 0 = a := rfl
+  have h1' : (![a, b + 1] : Site 2) 1 = b + 1 := rfl
+  rw [h0, h1, h0', h1', jce_filter_succ_card E a b]
   set n := (E.filter (fun e => jce_horizBelow a b e)).card with hn
   by_cases hin : s(![a, b + 1], ![a + 1, b + 1]) ∈ E
   · rw [if_pos hin]

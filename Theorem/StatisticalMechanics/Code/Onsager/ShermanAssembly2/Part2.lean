@@ -99,12 +99,12 @@ theorem ons_loopWeight_omega_inv {L n : ℕ} [NeZero L] [NeZero n] (x ω : ℂ)
             = ∑ k : Fin n, ((v k).2 : ZMod 4) :=
           Equiv.sum_comp (Equiv.addRight (1 : Fin n)) (fun k => ((v k).2 : ZMod 4))
         rw [hS, Int.cast_sum]
-        calc (∑ k : Fin n, ((ons_turnPow (v (k + 1)).2 (v k).2 : ℤ) : ZMod 4))
-            = ∑ k : Fin n, (((v k).2 : ZMod 4) - ((v (k + 1)).2 : ZMod 4)) :=
-              Finset.sum_congr rfl (fun k _ => hterm k)
-          _ = (∑ k : Fin n, ((v k).2 : ZMod 4)) - ∑ k : Fin n, ((v (k + 1)).2 : ZMod 4) := by
-              rw [Finset.sum_sub_distrib]
-          _ = 0 := by rw [hshift, sub_self]
+        refine Eq.trans (Finset.sum_congr rfl fun k _ => hterm k) ?_
+        refine Eq.trans (Finset.sum_sub_distrib
+          (fun k => ((v k).2 : ZMod 4))
+          (fun k => ((v (k + 1)).2 : ZMod 4))) ?_
+        rw [hshift, sub_self]
+        rfl
       obtain ⟨m, hm⟩ : ∃ m : ℤ, S = 4 * m := by
         obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd S 4).mp hScast
         exact ⟨m, by exact_mod_cast hm⟩

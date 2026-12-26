@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardIncidentStairPa
 public import Structure.StatisticalMechanics.Code.FrontierA.KacWardStaircaseAssembly
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardStaircaseAssembly.lean -/
 /-

@@ -9,10 +9,6 @@ public import Mathlib.Tactic.NormNum
 
 namespace MathlibExtTest.AlgebraicGeometry.EllipticCurve.HasseBound
 
-open WeierstrassCurve
-
-open MathlibExt.AlgebraicGeometry.EllipticCurve
-
 instance : Fact (Nat.Prime 2) := ⟨by decide⟩
 
 end MathlibExtTest.AlgebraicGeometry.EllipticCurve.HasseBound

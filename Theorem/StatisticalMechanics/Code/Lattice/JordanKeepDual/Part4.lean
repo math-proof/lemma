@@ -84,9 +84,9 @@ theorem jkd_keepResidue_witness_ring :
     ((whb_faceRegion (jei_pushGraph jkd_ringP ⊥)).deleteEdges
         {s(![(0:ℤ), 0], ![(0:ℤ), -1])}).Reachable ![(0:ℤ), 0] ![(0:ℤ), -1] := by
   refine ⟨bot_le, jkd_ring_Gadj, ?_, ?_, jkd_ring_shared_bottom, ?_, jkd_ring_witness_reach⟩
-  · rw [SimpleGraph.bot_adj]; exact not_false
+  · intro h; exact (SimpleGraph.bot_adj _ _).mp h
   · exact jkd_latadj (by rw [Fin.sum_univ_two]; norm_num)
-  · intro h; rw [SimpleGraph.reachable_bot] at h; exact jkd_r0_ne_r1 h
+  · intro h; exact jkd_r0_ne_r1 ((SimpleGraph.reachable_bot).mp h)
 
 
 theorem jkd_keepResidue_witness_ring_consistent (hres : whc_WhitneyColoringResidue) :
@@ -94,11 +94,11 @@ theorem jkd_keepResidue_witness_ring_consistent (hres : whc_WhitneyColoringResid
         {s(![(0:ℤ), 0], ![(0:ℤ), -1])}).Reachable ![(0:ℤ), 0] ![(0:ℤ), -1] := by
   have hkeep := jkd_keepResidue_of_windingColoring hres jkd_ringP
   have hna : ¬ (⊥ : SimpleGraph jkd_ringP.V).Adj jkd_r0 jkd_r1 := by
-    rw [SimpleGraph.bot_adj]; exact not_false
+    intro h; exact (SimpleGraph.bot_adj _ _).mp h
   have hfg : (hypercubicLattice 2).Adj ![(0:ℤ), 0] ![(0:ℤ), -1] :=
     jkd_latadj (by rw [Fin.sum_univ_two]; norm_num)
   have hnr : ¬ (⊥ : SimpleGraph jkd_ringP.V).Reachable jkd_r0 jkd_r1 := by
-    intro h; rw [SimpleGraph.reachable_bot] at h; exact jkd_r0_ne_r1 h
+    intro h; exact jkd_r0_ne_r1 ((SimpleGraph.reachable_bot).mp h)
   exact hkeep ⊥ bot_le jkd_ring_Gadj hna hfg jkd_ring_shared_bottom hnr
 
 end Lattice

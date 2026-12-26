@@ -5,12 +5,14 @@ public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10
 public import Theorem.StatisticalMechanics.Code.Foundations.WeakConvergence
 public import Theorem.StatisticalMechanics.Code.Foundations.Prokhorov
-public import Instance.StatisticalMechanics.Code.Ising.InfiniteVolume.Part2
+public import Theorem.StatisticalMechanics.Code.Ising.InfiniteVolume
+public import Instance.Fintype.BraceInFDiv
+public import Instance.Fintype.FunctionBraceInFDiv
 open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/InfiniteVolume.lean -/
 /-

@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Section_2_1.Part2
+public import Notation.Analysis.Section_2_1
+public import Instance.OfNat.Nat.Type
+public import Instance.One.Nat
 @[expose] public section
 
 /-!

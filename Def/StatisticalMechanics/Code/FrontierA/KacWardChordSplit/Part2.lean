@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardVisibleDiagonal
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardChordSplit
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardChordSplit.lean -/
 /-

@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.KWSpinFourier.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.KWSpectral
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/KWSpectral.lean -/
 /-

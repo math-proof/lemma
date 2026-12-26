@@ -1,7 +1,7 @@
 module
-public import Theorem.Measure.Atlas.v1.Probability.code.AbsolutelyContinuous
-public import Theorem.Measure.Atlas.v1.Probability.code.BorelCantelli
-public import Theorem.Measure.Atlas.v1.Probability.code.BorelCantelliSecond
+public import Lemma.Measure.Atlas.v1.Probability.code.AbsolutelyContinuous
+public import Lemma.Measure.Atlas.v1.Probability.code.BorelCantelli
+public import Lemma.Measure.Atlas.v1.Probability.code.BorelCantelliSecond
 public import Lemma.Measure.Atlas.v1.Probability.code.BoundedConvergence
 public import Theorem.Measure.Atlas.v1.Probability.code.ChebyshevInequality
 public import Theorem.Measure.Atlas.v1.Probability.code.ConvProbSubseq
@@ -113,7 +113,9 @@ public import Def.Probability.LocalCLTLattice
 public import Def.Probability.LocalDeMoivreLaplace
 public import Def.Probability.MGF
 public import Structure.v1.Atlas.Probability.code.MarkovChain
-public import Instance.v1.Atlas.Probability.code.MarkovChainConstruction.Part2
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Def.Probability.MarkovChainConstruction.Part2
+public import Instance.IsProbabilityMeasure.MarkovChainMeasure
 public import Def.Probability.MarkovChainFDD
 public import Def.Probability.MarkovPropertyBM
 public import Def.Probability.MarkovPropertyChain.Part2

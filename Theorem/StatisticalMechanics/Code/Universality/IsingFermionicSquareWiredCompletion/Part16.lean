@@ -83,7 +83,8 @@ theorem fkIsingSquareWiredRawTurnCount_localMate
     .dart (FKIsingMedialDart.localMate omega (e, side))
   have hxy := fkIsingSquareWired_localMate_infix_explorationOrder
     n hn omega e side h
-  have hx : x ∈ p := by simpa [x, p] using h
+  have hx : x ∈ p := by
+    simpa [x, p, fkIsingSquareWiredPathUsesLocalSide] using h
   have hy : y ∈ p := hxy.elim
     (fun hf => hf.mem (by simp [y]))
     (fun hb => hb.mem (by simp [y]))

@@ -3,20 +3,21 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
+public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism
+public import Theorem.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part2
 
 public section
 
-open WeierstrassCurve WeierstrassCurve.Affine in
-open WeierstrassCurve.Affine
+universe u
 
+open WeierstrassCurve WeierstrassCurve.Affine
 
-namespace WeierstrassCurve.Affine
 
 /--
 [multiplicationByN_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma multiplicationByN_apply
+private lemma multiplicationByN_apply
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -28,15 +29,13 @@ lemma multiplicationByN_apply
 -- proof
   rfl
 
-end WeierstrassCurve.Affine
 
-namespace WeierstrassCurve.Affine
 
 /--
 [mem_torsionSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma mem_torsionSubgroup
+private lemma mem_torsionSubgroup
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -48,15 +47,13 @@ lemma mem_torsionSubgroup
 -- proof
   simp [torsionSubgroup, multiplicationByN, AddMonoidHom.mem_ker]
 
-end WeierstrassCurve.Affine
 
-namespace WeierstrassCurve.Affine
 
 /--
 [IsSupersingular.torsion_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma IsSupersingular.torsion_eq_zero
+private lemma torsion_eq_zero
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -71,19 +68,17 @@ lemma IsSupersingular.torsion_eq_zero
 -- imply
   P = 0 := by
 -- proof
-  have : P ∈ torsionSubgroup W (p : ℤ) := by simp [hP]
+  have : P ∈ torsionSubgroup W (p : ℤ) := (mem_torsionSubgroup).2 hP
   rw [h] at this
   exact AddSubgroup.mem_bot.mp this
 
-end WeierstrassCurve.Affine
 
-namespace WeierstrassCurve.Affine
 
 /--
 [isSupersingular_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma isSupersingular_iff
+private lemma isSupersingular_iff
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -95,22 +90,22 @@ lemma isSupersingular_iff
   IsSupersingular W p ↔ ∀ (P : W.Point), (p : ℤ) • P = 0 → P = 0 := by
 -- proof
   constructor
-  · exact fun h P hP => h.torsion_eq_zero P hP
+  · exact fun h P hP => torsion_eq_zero h hP
   · intro h
-    rw [IsSupersingular, AddSubgroup.eq_bot_iff_forall]
-    intro P hP
-    exact h P (by rwa [mem_torsionSubgroup] at hP)
-end Isogeny
+    rw [IsSupersingular]
+    apply le_antisymm
+    · intro P hP
+      rw [AddSubgroup.mem_bot]
+      exact h P ((mem_torsionSubgroup).1 hP)
+    · exact bot_le
 
-end WeierstrassCurve.Affine
 
-namespace WeierstrassCurve.Affine
 
 /--
 [multiplicationByN_comp_hom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma multiplicationByN_comp_hom
+private lemma multiplicationByN_comp_hom
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -122,17 +117,15 @@ lemma multiplicationByN_comp_hom
 -- proof
   ext P
   simp only [AddMonoidHom.comp_apply, multiplicationByN_apply]
-  exact (α.map_zsmul P n).symm
+  exact (α.map_zsmul n P).symm
 
-end WeierstrassCurve.Affine
 
-namespace WeierstrassCurve.Affine
 
 /--
 [multiplicationByN_comm_hom_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma multiplicationByN_comm_hom_apply
+private lemma multiplicationByN_comm_hom_apply
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -143,24 +136,20 @@ lemma multiplicationByN_comm_hom_apply
 -- imply
   n • (α P) = α (n • P) :=
 -- proof
-  (α.map_zsmul P n).symm
-/-- A nonzero integer multiple of a (nonzero) isogeny remains a nonzero homomorphism;
+  (α.map_zsmul n P).symm
+
+/- A nonzero integer multiple of a (nonzero) isogeny remains a nonzero homomorphism;
 expresses the torsion-freeness of `Hom(E₁, E₂)` as a `ℤ`-module. -/
-section Lemma66
 
-end WeierstrassCurve.Affine
-
-namespace WeierstrassCurve.Affine
 
 /--
 [Isogeny.right_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma Isogeny.right_cancel
+private lemma right_cancel
   {F : Type u}
   [Field F]
   [DecidableEq F]
-  {E₁ E₂ : WeierstrassCurve.Affine F}
   {E₀ E₁ E₂ : WeierstrassCurve.Affine F}
   {α β : Isogeny E₁ E₂}
   {γ : Isogeny E₀ E₁}
@@ -174,18 +163,16 @@ lemma Isogeny.right_cancel
   have := DFunLike.congr_fun h P
   simp only [AddMonoidHom.comp_apply] at this
   rwa [hP] at this
-/-- An isogeny composed with a nonzero homomorphism is itself nonzero: pre-composition by
+
+/- An isogeny composed with a nonzero homomorphism is itself nonzero: pre-composition by
 an isogeny `δ` reflects nonzeroness of homomorphisms. -/
-end WeierstrassCurve.Affine
-noncomputable section
-open WeierstrassCurve
 
 
 /--
 [EllipticCurve.torsion_prime_char_supersingular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma EllipticCurve.torsion_prime_char_supersingular
+private lemma torsion_prime_char_supersingular
   {k : Type*}
   [Field k]
   {E : WeierstrassCurve k}
@@ -226,11 +213,9 @@ lemma EllipticCurve.torsion_prime_char_supersingular
         rwa [EllipticCurve.mem_torsionSubgroup]
       rw [hss] at hP_mem
       exact AddSubgroup.mem_bot.mp hP_mem
-/-- Ordinarity propagates to powers of `p`: if `E[p] ≃ ℤ/pℤ` then `E[pᵉ] ≃ ℤ/pᵉℤ`. -/
-end
-section Theorem67
-open WeierstrassCurve.Affine in
-/-- The degree of a composition of isogenies is the product of the degrees:
+
+/- Ordinarity propagates to powers of `p`: if `E[p] ≃ ℤ/pℤ` then `E[pᵉ] ≃ ℤ/pᵉℤ`. -/
+/- The degree of a composition of isogenies is the product of the degrees:
 `deg(ψ ∘ φ) = deg ψ · deg φ`. -/
 @[simp] theorem Isogeny.degree_comp {F : Type u} [Field F] [DecidableEq F]
   {E₁ E₂ E₃ : WeierstrassCurve.Affine F}
@@ -241,7 +226,7 @@ open WeierstrassCurve.Affine in
 [Isogeny.dual_exists_of_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma Isogeny.dual_exists_of_comp
+private lemma dual_exists_of_comp
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -292,7 +277,7 @@ lemma Isogeny.dual_exists_of_comp
 [Isogeny.factor_through_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma Isogeny.factor_through_kernel
+private lemma factor_through_kernel
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -312,16 +297,15 @@ lemma Isogeny.factor_through_kernel
     obtain ⟨x, hx⟩ := ψ.surjective z
     exact ⟨φ.toAddMonoidHom x, by simp [lamHom, hx]⟩
   exact ⟨⟨lamHom, hlam_surj, ψ.degree, ψ.degree_pos⟩, hcomp⟩
-open WeierstrassCurve.Affine in
-/-- Existence of the dual for a prime-degree isogeny: when `deg α` is prime, the dual
+
+/- Existence of the dual for a prime-degree isogeny: when `deg α` is prime, the dual
 exists, by factoring `[deg α]` through `α`. -/
-end Theorem67
 
 /--
 [Isogeny.dual_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma Isogeny.dual_unique
+private lemma dual_unique
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -334,13 +318,13 @@ lemma Isogeny.dual_unique
 -- imply
   αd₁.toAddMonoidHom = αd₂.toAddMonoidHom :=
 -- proof
-  WeierstrassCurve.Affine.Isogeny.right_cancel αd₁ αd₂ α (h₁.trans h₂.symm)
+  right_cancel (α := αd₁) (β := αd₂) (γ := α) (h₁.trans h₂.symm)
 
 /--
 [Isogeny.ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma Isogeny.ext
+private lemma ext
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -355,32 +339,23 @@ lemma Isogeny.ext
   cases α; cases β
   simp only [Isogeny.mk.injEq]
   exact ⟨h_hom, h_deg⟩
-/-- Any isogeny `β` satisfying the dual equation `β ∘ α = [deg α]` automatically has
+
+/- Any isogeny `β` satisfying the dual equation `β ∘ α = [deg α]` automatically has
 `deg β = deg α` — using `deg(β ∘ α) = (deg α)²`. -/
-section Lemma610
-open WeierstrassCurve.Affine
-/-- The dual isogeny has the same degree as the original (part of Lemma 6.10). -/
-end Lemma610
-section Lemma611
-open WeierstrassCurve.Affine
-/-- Lemma 6.11: the dual is additive — `(α + β)̂ = α̂ + β̂` for `α, β ∈ Hom(E₁, E₂)`. -/
-end Lemma611
-section Lemma612
-open WeierstrassCurve.Affine
-/-- Lemma 6.12: the dual of a composition is the reversed composition of duals,
+/- The dual isogeny has the same degree as the original (part of Lemma 6.10). -/
+/- Lemma 6.11: the dual is additive — `(α + β)̂ = α̂ + β̂` for `α, β ∈ Hom(E₁, E₂)`. -/
+/- Lemma 6.12: the dual of a composition is the reversed composition of duals,
 `(α ∘ β)̂ = β̂ ∘ α̂`. -/
-end Lemma612
-section Definition613
-open WeierstrassCurve.Affine
-variable {F : Type u} [Field F] [DecidableEq F]
-variable (E : WeierstrassCurve.Affine F)
 
 /--
 [intToEndRingHom_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma intToEndRingHom_apply
-  {E}
+private lemma intToEndRingHom_apply
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
   {n : ℤ}
   {P : E.Point} :
 -- imply
@@ -392,38 +367,49 @@ lemma intToEndRingHom_apply
 [intToEndRingHom_eq_multiplicationByN](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma intToEndRingHom_eq_multiplicationByN
-  {E}
+private lemma intToEndRingHom_eq_multiplicationByN
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
   {n : ℤ} :
 -- imply
-  intToEndRingHom (E := E) n = multiplicationByN E n :=
+  intToEndRingHom (E := E) n = multiplicationByN E n := by
 -- proof
+  ext P
+  change n • P = n • P
   rfl
 
 /--
 [intCast_comm_endomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma intCast_comm_endomorphism
-  {E}
+private lemma intCast_comm_endomorphism
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
   {n : ℤ}
-  {α : EndRing E} :
+  {α : EndRing (E := E)} :
 -- imply
-  (n : EndRing E) * α = α * (n : EndRing E) := by
+  (n : EndRing (E := E)) * α = α * (n : EndRing (E := E)) := by
 -- proof
   apply AddMonoidHom.ext
   intro P
-  show (n : EndRing E) (α P) = α ((n : EndRing E) P)
+  show (n : EndRing (E := E)) (α P) = α ((n : EndRing (E := E)) P)
   simp only [AddMonoid.End.intCast_def]
-  exact (α.map_zsmul P n).symm
+  exact (α.map_zsmul n P).symm
 
 /--
 [EndRing.mul_apply'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma EndRing.mul_apply'
-  {E}
-  {α β : EndRing E}
+private lemma mul_apply'
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
+  {α β : EndRing (E := E)}
   {P : E.Point} :
 -- imply
   (α * β) P = α (β P) :=
@@ -434,9 +420,12 @@ lemma EndRing.mul_apply'
 [EndRing.add_apply'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma EndRing.add_apply'
-  {E}
-  {α β : EndRing E}
+private lemma add_apply'
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
+  {α β : EndRing (E := E)}
   {P : E.Point} :
 -- imply
   (α + β) P = α P + β P :=
@@ -447,11 +436,14 @@ lemma EndRing.add_apply'
 [EndRing.one_apply'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma EndRing.one_apply'
-  {E}
+private lemma one_apply'
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
   {P : E.Point} :
 -- imply
-  (1 : EndRing E) P = P :=
+  (1 : EndRing (E := E)) P = P :=
 -- proof
   rfl
 
@@ -459,25 +451,19 @@ lemma EndRing.one_apply'
 [EndRing.zero_apply'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
 -/
 @[path]
-lemma EndRing.zero_apply'
-  {E}
+private lemma zero_apply'
+  {F : Type u}
+  [Field F]
+  [DecidableEq F]
+  {E : WeierstrassCurve.Affine F}
   {P : E.Point} :
 -- imply
-  (0 : EndRing E) P = 0 :=
+  (0 : EndRing (E := E)) P = 0 :=
 -- proof
   rfl
-end Definition613
-section Lemma616
-open WeierstrassCurve.Affine
-variable {F : Type u} [Field F] [DecidableEq F]
-variable {E : WeierstrassCurve.Affine F}
-/-- Auxiliary form of Lemma 6.16: if `oneMinusAlpha = [1] - α` as homs, then its dual
+
+/- Auxiliary form of Lemma 6.16: if `oneMinusAlpha = [1] - α` as homs, then its dual
 equals `[1] - α̂`. Used to relate the duals of `α` and `1 - α`. -/
-end Lemma616
-section Definition617
-open WeierstrassCurve.Affine
-variable {F : Type u} [Field F] [DecidableEq F]
-variable {E : WeierstrassCurve.Affine F}
 
 /--
 [map_mem_torsionSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/TorsionEndomorphism.lean)
@@ -535,4 +521,3 @@ private lemma degree_comp_eq
 
 
 -- created on 2026-10-23
-end

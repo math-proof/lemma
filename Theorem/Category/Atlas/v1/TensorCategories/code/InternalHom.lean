@@ -1,25 +1,21 @@
 module
-
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.TensorCategories.code.InternalHom.Part4
-
 public section
 
-open CategoryTheory
-open Category MonoidalCategory LeftModCat
 
+universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory
+open CategoryTheory Category MonoidalCategory LeftModCat
+
 
 /--
 [actWhiskerLeft_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHom.lean)
 -/
 @[path]
-lemma actWhiskerLeft_comp
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
+private lemma actWhiskerLeft_comp
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M]
   {X : C}
   {M₁ M₂ M₃ : M}
   {f : M₁ ⟶ M₂}
@@ -30,18 +26,13 @@ lemma actWhiskerLeft_comp
   have h := LeftModuleCategory.actTensorHom_comp (M := M) (𝟙 X) f (𝟙 X) g
   simp [LeftModuleCategory.actTensorHom_def] at h; exact h.symm
 
-end CategoryTheory
-
-namespace CategoryTheory
-
 /--
 [actWhisker_interchange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHom.lean)
 -/
 @[path]
-lemma actWhisker_interchange
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
+private lemma actWhisker_interchange
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M]
   {X₁ X₂ : C}
   {M₁ M₂ : M}
   {f : X₁ ⟶ X₂}
@@ -55,28 +46,24 @@ lemma actWhisker_interchange
   rw [LeftModuleCategory.actTensorHom_def, LeftModuleCategory.actTensorHom_def] at h2
   simp at h2; rw [← h1, ← h2]
 
-end CategoryTheory
-
-namespace CategoryTheory
-
 /--
 [moduleIHomEquiv_natural_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHom.lean)
 -/
 @[path]
-lemma moduleIHomEquiv_natural_right
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
+private lemma moduleIHomEquiv_natural_right
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M] [HasModuleInternalHom C M]
   {X : C}
-  {m₁ : M}
-  {m₂ m₂' : M}
+  {m₁ m₂ m₂' : M}
   {g : m₂ ⟶ m₂'}
 -- given
   (h : X ⊗ᵐ m₁ ⟶ m₂) :
 -- imply
   moduleIHomEquiv X m₁ m₂' (h ≫ g) = moduleIHomEquiv X m₁ m₂ h ≫ moduleIHomMapRight m₁ g := by
 -- proof
-  rw [moduleIHomMapRight]
+  change moduleIHomEquiv X m₁ m₂' (h ≫ g) =
+    moduleIHomEquiv X m₁ m₂ h ≫
+      moduleIHomEquiv (moduleIHom (C := C) m₁ m₂) m₁ m₂' (moduleIHomEv m₁ m₂ ≫ g)
   rw [← moduleIHomEquiv_natural]
   have key := moduleIHomEquiv_symm_eq X m₁ m₂ (moduleIHomEquiv X m₁ m₂ h)
   rw [Equiv.symm_apply_apply] at key
@@ -84,58 +71,43 @@ lemma moduleIHomEquiv_natural_right
   conv_lhs => rw [key]
   rw [assoc]
 
-end CategoryTheory
-
-namespace CategoryTheory
-
 /--
 [moduleIHomRight_preserves_mono_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHom.lean)
 -/
 @[path]
-lemma moduleIHomRight_preserves_mono_proof
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {M : Type u₂}
-  [Category.{v₂} M]
-  [LeftModuleCategory C M]
-  [HasModuleInternalHom C M]
-  {m₁ : M}
-  {m₂ m₂' : M}
+private lemma moduleIHomRight_preserves_mono_proof
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M] [HasModuleInternalHom C M]
+  {m₁ m₂ m₂' : M}
   {f : m₂ ⟶ m₂'}
 -- given
-  (hf : Mono f) :
+  (h : Mono f) :
 -- imply
   Mono (moduleIHomMapRight (C := C) m₁ f) := by
 -- proof
   constructor
-  intro X g h hgh
+  intro X g₁ g₂ hgg
   apply (moduleIHomEquiv X m₁ m₂).symm.injective
-  have hg := moduleIHomEquiv_natural_right X m₁ f ((moduleIHomEquiv X m₁ m₂).symm g)
+  have hg := moduleIHomEquiv_natural_right (X := X) (m₁ := m₁) (g := f)
+    ((moduleIHomEquiv X m₁ m₂).symm g₁)
   rw [Equiv.apply_symm_apply] at hg
-  have hh := moduleIHomEquiv_natural_right X m₁ f ((moduleIHomEquiv X m₁ m₂).symm h)
+  have hh := moduleIHomEquiv_natural_right (X := X) (m₁ := m₁) (g := f)
+    ((moduleIHomEquiv X m₁ m₂).symm g₂)
   rw [Equiv.apply_symm_apply] at hh
-  have key : (moduleIHomEquiv X m₁ m₂).symm g ≫ f =
-    (moduleIHomEquiv X m₁ m₂).symm h ≫ f := by
-    apply (moduleIHomEquiv X m₁ m₂').injective
-    rw [hg, hh, hgh]
-  exact hf.right_cancellation _ _ key
-/-- In an exact module category, if `f : m₂ ⟶ m₂'` is an epimorphism, then
-`moduleIHomMapRight m₁ f` is also an epimorphism (Corollary 2.10.6, exactness in `m₂`). -/
+  apply h.right_cancellation _ _
+  apply (moduleIHomEquiv X m₁ m₂').injective
+  rw [hg, hh, hgg]
 
-end CategoryTheory
+/- In an exact module category, if `f : m₂ ⟶ m₂'` is an epimorphism, then
+`moduleIHomMapRight m₁ f` is also an epimorphism (Corollary 2.10.6, exactness in `m₂`). -/
 
 /--
 [moduleIHomEquiv_symm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InternalHom.lean)
 -/
 @[path]
 private lemma moduleIHomEquiv_symm_eq_eq
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M] [HasModuleInternalHom C M]
   {X : C}
   {m n : M}
 -- given
@@ -150,9 +122,8 @@ private lemma moduleIHomEquiv_symm_eq_eq
 -/
 @[path]
 private lemma actWhiskerRight_comp_eq
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M]
   {X₁ X₂ X₃ : C}
   {f : X₁ ⟶ X₂}
   {g : X₂ ⟶ X₃}
@@ -167,16 +138,16 @@ private lemma actWhiskerRight_comp_eq
 -/
 @[path]
 private lemma moduleIHom_curry_equiv_symm_natural_eq
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M] [HasModuleInternalHom C M]
   {T₁ T₂ X : C}
   {m n : M}
   {f : T₁ ⟶ T₂}
 -- given
   (g : T₂ ⟶ moduleIHom (C := C) (X ⊗ᵐ m) n) :
 -- imply
-  (moduleIHom_curry_equiv T₁ X m n).symm (f ≫ g) = f ▷ X ≫ (moduleIHom_curry_equiv T₂ X m n).symm g := by
+  (moduleIHom_curry_equiv T₁ X m n).symm (f ≫ g) =
+    f ▷ X ≫ (moduleIHom_curry_equiv T₂ X m n).symm g := by
 -- proof
   apply CategoryTheory.moduleIHom_curry_equiv_symm_natural f g
 
@@ -185,11 +156,9 @@ private lemma moduleIHom_curry_equiv_symm_natural_eq
 -/
 @[path]
 private lemma moduleIHom_tensor_equiv_natural_eq
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {Y₁ Y₂ X : C}
-  [HasRightDual X]
+  {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+  {M : Type u₂} [Category.{v₂} M] [LeftModuleCategory C M] [HasModuleInternalHom C M]
+  {Y₁ Y₂ X : C} [HasRightDual X]
   {m n : M}
   {f : Y₁ ⟶ Y₂}
 -- given

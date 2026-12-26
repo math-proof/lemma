@@ -82,6 +82,7 @@ Ask for endorsement in the primary only (`cs.LG` for ML/RL, `cs.LO` for pure mat
 Audience: Zhihu readers (知乎读者). This file is not the arXiv source.
 
 - **Filename:** Chinese translation of the arXiv title, plus `.md`. Do not use `main.md`.
+- **Math in Markdown:** The site Markdown renderer does not support LaTeX dollar delimiters ($...$ or $$...$$). Use \(...\) for inline math and \[...\] for display math. Open the rendered local page and check the formulas before marking the document complete.
 - **Headings:** only `#` and `##` (no `###` or deeper).
 - **Author line:** omit the arXiv author name (Zhihu anonymity). A project-artifact link is enough.
 - **Hyperlink** `[text](url)`: both sides must be free of markdown special tokens. No LaTeX (`\(`, `$`, `\mathrm`, …), no backtick code spans, and no ASCII apostrophe `'`. A parser can take `'` as the start of a link title, so `[共轭](…RotaryMatrix'.eq…)` is broken. Put math or `code` outside the brackets. The lemma name **is** the `?lemma=` query and the Linux path; do not replace `'` with a lookalike (Unicode prime `′` is a different character and will 404). Write the path apostrophe as `%27` in the URL, and in the label whenever the label is the lemma name: `[RotaryMatrix%27.eq.DotDot_RotaryMatrix](http://www.lemma.cn/lean/?lemma=Tensor.RotaryMatrix%27.eq.DotDot_RotaryMatrix)`. A Chinese word as label is fine: `[共轭](http://www.lemma.cn/lean/?lemma=Tensor.RotaryMatrix%27.eq.DotDot_RotaryMatrix)`.

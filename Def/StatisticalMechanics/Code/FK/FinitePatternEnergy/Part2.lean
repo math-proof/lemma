@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FK.FinitePatternEnergy.Part2
 open MeasureTheory Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/FinitePatternEnergy.lean -/
 /-

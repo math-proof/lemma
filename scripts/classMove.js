@@ -148,7 +148,7 @@ export function moveClass(filePath, selector, options = {}) {
     }
     duplicate = true;
   }
-  const context = moveContext(children, index);
+  const context = moveContext(children, index, source);
   const hoistOpens = context.topOpens.length > 0;
   const plainOpens = hoistOpens ? context.topOpens : [];
   const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;

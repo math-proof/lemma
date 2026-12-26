@@ -63,7 +63,7 @@
         </div>
         <template v-if=proof_available>
             <hr>
-            <a style='font-size: inherit' :href="`?caller=${module}`" title='caller hierarchy' target="_blank">
+            <a style='font-size: inherit' :href="`?caller=${module}`" title='caller hierarchy'>
                 <span class=green><b>-- proof</b></span>
             </a>
             <button type=button class=transparent @click=click_proof :title=proof_button_title>{{proof_button_text}}</button>

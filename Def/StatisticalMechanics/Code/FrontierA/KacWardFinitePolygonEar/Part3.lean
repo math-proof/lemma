@@ -8,7 +8,7 @@ public import Mathlib.Data.List.Rotate
 public import Structure.StatisticalMechanics.Code.FrontierA.KacWardFinitePolygonEar
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardFinitePolygonEar.lean -/
 /-

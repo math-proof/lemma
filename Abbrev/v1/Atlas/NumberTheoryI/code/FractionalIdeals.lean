@@ -16,6 +16,13 @@ public import Mathlib
 open nonZeroDivisors
 
 
+section PrincipalFractionalIdeals
+
+variable (A : Type*) [CommRing A] [IsDomain A]
+  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+
 noncomputable abbrev principalFractionalIdeal (x : K) : FractionalIdeal A⁰ K :=
   FractionalIdeal.spanSingleton A⁰ x
+
+end PrincipalFractionalIdeals
 

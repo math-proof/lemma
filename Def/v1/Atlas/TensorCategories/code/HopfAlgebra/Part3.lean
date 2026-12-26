@@ -36,16 +36,6 @@ section AntipodeComm
 
 variable {R : Type u} {A : Type v} [CommSemiring R] [CommSemiring A] [HopfAlgebra R A]
 
-/-- On a commutative Hopf algebra, the antipode promoted to an algebra homomorphism `A →ₐ[R] A`. -/
-def HopfAlgebra.antipodeAlgHom : A →ₐ[R] A :=
-  { antipode R with
-    toFun := antipode R
-    map_one' := HopfAlgebra.antipode_one
-    map_mul' := HopfAlgebra.antipode_mul_comm
-    map_zero' := map_zero _
-    commutes' := fun r => by
-      simp [Algebra.algebraMap_eq_smul_one, map_smul, HopfAlgebra.antipode_one] }
-
 /-- Sigma-notation representative of `Δ(a * b)` obtained by multiplying termwise the
 representatives of `Δ(a)` and `Δ(b)`. -/
 def Coalgebra.Repr.mulRepr {a b : A} {ι κ : Type*} (ra : Coalgebra.Repr R a ι) (rb : Coalgebra.Repr R b κ) :

@@ -47,7 +47,9 @@ theorem ons_summable_tupleProd {K : Type*} [RCLike K]
         (Fin.consEquiv (fun _ : Fin (k + 1) => alpha)).symm
       have hp := summable_mul_prod hwt ih
       have hs := (split.summable_iff).mpr hp
-      simpa [split, Fin.prod_univ_succ] using hs
+      refine hs.congr ?_
+      intro p
+      simp [split, Fin.consEquiv_symm_apply, Fin.prod_univ_succ, Fin.tail]
 
 
 theorem ons_tsum_tupleProd_eq_pow {K : Type*} [RCLike K]

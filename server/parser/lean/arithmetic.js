@@ -106,7 +106,12 @@ export class LeanMul extends LeanArithmetic {
     }
 
     get pathToken() {
-        if (this.subscript === 'ᵥ') return this.isLeftSubscript ? 'VecMul' : 'MulVec';
+        if (this.subscript === 'ᵥ') {
+            // `ᵥ*ᵥ` is the vector outer product (`OuterProduct.outerProduct` =
+            // `Matrix.vecMulVec`); keep one head instead of `VecMul` + a `ᵥ` atom.
+            if (this.isOuterProduct) return 'VecMulVec';
+            return this.isLeftSubscript ? 'VecMul' : 'MulVec';
+        }
         return 'Mul';
     }
 
@@ -116,6 +121,8 @@ export class LeanMul extends LeanArithmetic {
             const inner = [...this.subscript]
                 .map((ch) => (map[ch] !== undefined ? map[ch] : ch))
                 .join('');
+            if (this.isOuterProduct)
+                return `\\;{}_${inner}\\!{\\color{red}*}_${inner}`;
             return this.isLeftSubscript
                 ? `\\;{}_${inner}\\!{\\color{red}*}`
                 : `{\\color{red}*}_${inner}`;
@@ -133,6 +140,13 @@ export class LeanMul extends LeanArithmetic {
         // an explicit operator; a numeric literal still juxtaposes (`2 x`).
         const letterAtom = (n) =>
             n instanceof L.LeanToken && /^\p{L}(_[\p{L}\p{N}]+)?$/u.test(n.text);
+        // `«W^q»` is one identifier written in guillemets, so `Z «W^q»` would read
+        // as the single symbol `ZW^q`. A bare space is not an option either: in this
+        // grammar it already means application (`Q Z` → `{Q}\ {Z}`), so a product
+        // between identifier-like factors keeps the explicit operator.
+        const quotedAtom = (n) =>
+            n instanceof L.LeanDoubleAngleQuotation && n.arg instanceof L.LeanToken;
+        const factorAtom = (n) => letterAtom(n) || quotedAtom(n);
         const factorialPower = (n) =>
             n instanceof L.LeanArgsSpaceSeparated && !!n.factorialPowerLatexFormat();
         if (
@@ -161,7 +175,7 @@ export class LeanMul extends LeanArithmetic {
             // (`c₀h_k`, `Bn^{\underline{e}}`); same once a cast elides to the access
             lhsShown instanceof L.LeanGet ||
             rhsShown instanceof L.LeanGet ||
-            (letterAtom(lhsShown) && letterAtom(rhsShown)) ||
+            (factorAtom(lhsShown) && factorAtom(rhsShown)) ||
             factorialPower(lhs) ||
             factorialPower(rhs)
         ) {
@@ -181,6 +195,7 @@ export class LeanMul extends LeanArithmetic {
 
     get operator() {
         if (!this.subscript) return '*';
+        if (this.isOuterProduct) return `${this.subscript}*${this.subscript}`;
         return this.isLeftSubscript ? `${this.subscript}*` : `*${this.subscript}`;
     }
 

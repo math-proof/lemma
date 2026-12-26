@@ -1,5 +1,14 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Instance.MeasureTheory.Integral.IntervalIntegral.Integrals.Part4
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.Vector.Basic
+import Mathlib.Topology.UniformSpace.UniformEmbedding
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Lemma.Vector.Zero.eq.Replicate
+import Lemma.Tensor.Eq.is.EqDataS
+import Instance.Data.Tensor.Tensor
+import Def.MeasureTheory.Integral.IntervalIntegral.Integrals.Part4
+import Instance.FiniteDimensional.Real.TensorReal
 
 
 open MeasureTheory

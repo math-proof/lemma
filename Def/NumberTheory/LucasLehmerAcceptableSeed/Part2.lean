@@ -1,10 +1,12 @@
 module
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.NumberTheory.LucasLehmer
-public import Instance.NumberTheory.LucasLehmerAcceptableSeed.Part7
+public import Theorem.NumberTheory.LucasLehmerAcceptableSeed.Part6
+public import Instance.Nontrivial.LucasLehmerSeed_X
+public import Instance.Fintype.LucasLehmerSeed_X
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasLehmerAcceptableSeed.lean -/
 /-

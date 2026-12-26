@@ -19,7 +19,8 @@ public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 public import Mathlib.Analysis.Convex.Jensen
-public import Instance.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheory.Part2
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.InfoTheory.Part2
+public import Instance.IsProbabilityMeasure.Type
 open MeasureTheory InformationTheory Real
 
 

@@ -36,9 +36,11 @@ theorem ons_decEdgeMicroDarts_edges
   letI : Fact (2 < 8 * L) := ⟨by
     have := (Fact.out : 2 < L)
     omega⟩
-  simp [ons_decEdgeMicroDarts, ons_portEdge, ons_decEdgeRoute,
-    ons_fourDirStepWalk, SimpleGraph.Walk.edges,
-    SimpleGraph.Walk.darts]
+  unfold ons_decEdgeRoute ons_fourDirStepWalk ons_decEdgeMicroDarts
+  dsimp only [id]
+  erw [SimpleGraph.Walk.edges_copy]
+  simp [ons_portEdge, SimpleGraph.Walk.edges, SimpleGraph.Walk.darts,
+    SimpleGraph.Dart.edge]
 
 theorem ons_decEdgeMicroDarts_sum_exponentX_external
     (L : ℕ) [Fact (2 < L)] (d e : ons_Dart L)

@@ -17,7 +17,8 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Instance.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.NonnegDependence.Part2
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.NonnegDependence
+public import Instance.Decidable.ExtendsMatching
 
 @[expose] public section
 

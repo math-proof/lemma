@@ -40,11 +40,19 @@ variable {spinc : SpinCStructure M Ω1 Ω2}
 
 /-- The local Dirac sum $D_A \psi = \sum_{i=1}^4 \gamma(e^i)\nabla^A_{e_i}\psi \in \Gamma(S^-)$. -/
 def dirac_sum (D : DiracOperator spinc) (ψ : spinc.SectionsPlus) : spinc.SectionsMinus :=
+  letI := spinc.instACGPlus
+  letI := spinc.instModPlus
+  letI := spinc.instACGMinus
+  letI := spinc.instModMinus
   ∑ i : Fin 4, spinc.γ_plus_to_minus (D.frame i) (D.conn_plus i ψ)
 
 /-- The local adjoint Dirac sum $D_A^- \varphi = \sum_i \gamma(e^i)\nabla^A_{e_i}\varphi
 \in \Gamma(S^+)$ for $\varphi \in \Gamma(S^-)$. -/
 def dirac_sum_adjoint (D : DiracOperator spinc) (φ : spinc.SectionsMinus) : spinc.SectionsPlus :=
+  letI := spinc.instACGPlus
+  letI := spinc.instModPlus
+  letI := spinc.instACGMinus
+  letI := spinc.instModMinus
   ∑ i : Fin 4, spinc.γ_minus_to_plus (D.frame i) (D.conn_minus i φ)
 
 /-- The positive-chirality Dirac operator $D_A^+ : \Gamma(S^+) \to \Gamma(S^-)$. -/

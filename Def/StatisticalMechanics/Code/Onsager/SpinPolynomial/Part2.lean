@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.TorusSpinSectors.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.SpinPolynomial
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/SpinPolynomial.lean -/
 /-

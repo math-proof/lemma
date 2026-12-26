@@ -53,11 +53,37 @@ def FusionRingHom.inducedRingHom
   toFun a := ⟨φ.grMap a.coeff⟩
   map_one' := by
     ext l; show φ.grMap R.grOne l = S.grOne l
-    rw [φ.grMap_one]
+    simp [FusionRingHom.grMap, grOne, φ.map_unit]
   map_mul' a b := by
     ext l
     show φ.grMap (R.grMul a.coeff b.coeff) l = S.grMul (φ.grMap a.coeff) (φ.grMap b.coeff) l
-    rw [φ.grMap_mul]
+    simp only [FusionRingHom.grMap, grMul]
+    calc
+      (∑ x : ι, (∑ i : ι, ∑ j : ι, a.coeff i * b.coeff j * (R.N i j x : ℤ)) * φ.M x l)
+          = ∑ i : ι, ∑ j : ι, ∑ x : ι,
+              a.coeff i * b.coeff j * ((R.N i j x : ℤ) * φ.M x l) := by
+            simp_rw [Finset.sum_mul]
+            rw [Finset.sum_comm]
+            conv_lhs => arg 2; ext i; rw [Finset.sum_comm]
+            congr 1; ext i; congr 1; ext j; congr 1; ext x; ring
+      _ = ∑ i : ι, ∑ j : ι, ∑ p : κ, ∑ q : κ,
+              a.coeff i * b.coeff j * (φ.M i p * φ.M j q * (S.N p q l : ℤ)) := by
+            congr 1; ext i; congr 1; ext j
+            rw [← Finset.mul_sum, φ.map_mul]
+            simp_rw [Finset.mul_sum]
+      _ = ∑ p : κ, ∑ q : κ, ∑ i : ι, ∑ j : ι,
+              a.coeff i * b.coeff j * (φ.M i p * φ.M j q * (S.N p q l : ℤ)) := by
+            conv_lhs => arg 2; ext i; rw [Finset.sum_comm]
+            rw [Finset.sum_comm]
+            conv_lhs => arg 2; ext p; arg 2; ext i; rw [Finset.sum_comm]
+            conv_lhs => arg 2; ext p; rw [Finset.sum_comm]
+      _ = ∑ p : κ, ∑ q : κ,
+              (∑ i : ι, a.coeff i * φ.M i p) * (∑ j : ι, b.coeff j * φ.M j q) *
+                (S.N p q l : ℤ) := by
+            congr 1; ext p; congr 1; ext q
+            simp_rw [Finset.mul_sum, Finset.sum_mul]
+            conv_rhs => rw [Finset.sum_comm]
+            congr 1; ext i; congr 1; ext j; ring
   map_zero' := by
     ext l; show (Finset.univ.sum fun i => (0 : GrRingOf R).coeff i * φ.M i l) = 0
     simp
@@ -65,7 +91,7 @@ def FusionRingHom.inducedRingHom
     ext l
     show φ.grMap (fun k => a.coeff k + b.coeff k) l =
          φ.grMap a.coeff l + φ.grMap b.coeff l
-    rw [φ.grMap_add]
+    simp [FusionRingHom.grMap, add_mul, Finset.sum_add_distrib]
 
 end FusionRing
 

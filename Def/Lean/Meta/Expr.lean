@@ -545,6 +545,30 @@ def Lean.Expr.getElem2get : Expr → Expr
         else
           i
       (const `Tensor.get us).mkApp [α, s, xs.getElem2get, i]
+    | app (app (const `NDArray us) α) s =>
+      -- NDArray reads mirror the Tensor branch: `X[i]` becomes `NDArray.get X ⟨i, h⟩`.
+      -- The Fin index bound is rebuilt against `NDArray.length X`, matching the
+      -- `Fin.instGetElemFinVal` over `instGetElemNDArrayNatTailLtLength`.
+      let n : Option Expr :=
+        match idx with
+        | app (const `Fin _) n =>
+          some n
+        | const `Nat _ =>
+          some default
+        | _ =>
+          panic! s!"Expected a Fin index, but got: {idx}"
+      let i :=
+        if let some n := n then
+          let i :=
+            if n == default then
+              i
+            else
+              (const `Fin.val []).mkApp [n, i]
+          let len := (const `NDArray.length us).mkApp [α, s, xs]
+          (const `Fin.mk []).mkApp [len, i, isLt]
+        else
+          i
+      (const `NDArray.get us).mkApp [α, s, xs.getElem2get, i]
     | app (lam _ _ (app (app (const `List.Vector us) α) n) .default) deBruijn_0 =>
       -- (fun s => List.Vector α (fn s) n) s
       -- change # 0 to deBruijn_0

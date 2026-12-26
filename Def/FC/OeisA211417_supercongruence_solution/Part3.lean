@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.FC.OeisA211417_supercongruence_solution.Part2
+public import Def.FC.OeisA211417_supercongruence_solution.Part2
+public import Instance.DecidableEq.UnitIndex
 
 @[expose] public section
 

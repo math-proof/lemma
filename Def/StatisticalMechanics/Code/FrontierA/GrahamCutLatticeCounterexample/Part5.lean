@@ -1,10 +1,11 @@
 module
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part4
+public import Def.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part4
+public import Instance.Decidable.GrahamK23Adj
 open Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/GrahamCutLatticeCounterexample.lean -/
 /-

@@ -4,7 +4,7 @@ public import Mathlib.Data.Finset.Interval
 open Finset Equiv
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/GenusOneRibbonEulerDefect.lean -/
 /-

@@ -17,9 +17,6 @@ public import Theorem.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 
 set_option autoImplicit false
 
-attribute [reducible, instance] DifferentialFormSpace.instAddCommGroup
-attribute [reducible, instance] DifferentialFormSpace.instModule
-
 attribute [instance] HasComplexScalars.instComplexModule
 attribute [instance] HasComplexScalars.instScalarTower
 attribute [instance] HasComplexScalars.instSMulCommClass
@@ -42,7 +39,11 @@ def deRhamSetoid (p : ℕ) :
     Setoid {α : Ω (p + 1) // IsClosed' VF (inst := inst) α} where
   r α β := IsExact' VF (inst := inst) (α.val - β.val)
   iseqv := {
-    refl := fun _ => ⟨0, by rw [sub_self]; exact d_zero_val.symm⟩
+    refl := fun _ => ⟨0, by
+      rw [sub_self]
+      have h : inst.d (0 : Ω p) = 0 := by
+        simpa using inst.d_smul (p := p) (0 : ℝ) (0 : Ω p)
+      exact h.symm⟩
     symm := by
       intro a b ⟨γ, hγ⟩
       exact ⟨-γ, by rw [d_neg, ← hγ, neg_sub]⟩

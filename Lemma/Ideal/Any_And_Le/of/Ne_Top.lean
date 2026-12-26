@@ -1,26 +1,30 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AlgebraicIntegers
 
 /--
 [ideal_le_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AlgebraicIntegers.lean)
 -/
 @[path]
-lemma ideal_le_maximal
+private lemma main
   [CommRing R]
   [Nontrivial R]
   [IsNoetherianRing R]
   {I : Ideal R}
 -- given
-  (hI : I ≠ ⊤) :
+  (h_I : I ≠ ⊤) :
 -- imply
   ∃ M : Ideal R, M.IsMaximal ∧ I ≤ M :=
 -- proof
-  Ideal.exists_le_maximal I hI
+  I.exists_le_maximal h_I
 
-end AlgebraicIntegers
+/--
+[ideal_le_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AlgebraicIntegers.lean)
+-/
+public abbrev AlgebraicIntegers.ideal_le_maximal := @_root_.main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-26

@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.ShermanAssembly2.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.DetWalkExp
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/ShermanAssembly3.lean -/
 /-

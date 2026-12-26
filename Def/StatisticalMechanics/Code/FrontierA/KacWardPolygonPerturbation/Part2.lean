@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardGenericPolygonR
 public import Structure.StatisticalMechanics.Code.FrontierA.KacWardPolygonPerturbation
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardPolygonPerturbation.lean -/
 /-

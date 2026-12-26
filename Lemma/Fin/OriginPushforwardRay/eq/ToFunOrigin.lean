@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.InfinityMaps.Part7
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.InfinityMaps.Part7
 open AffineBuilding
 
 
@@ -20,8 +21,6 @@ private lemma main
 -- proof
   rfl
 
-
-
 /--
 [BuildingIsometry.inducedMapInfinityCont_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
 -/
@@ -36,8 +35,6 @@ private lemma BuildingIsometry.inducedMapInfinityCont_mk
   φ.inducedMapInfinityCont (Quot.mk _ ρ) = Quot.mk (ContinuousGeodesicRay.Parallel b md) (φ.pushforwardContinuousRay ρ) := by
 -- proof
   rfl
-
-
 
 /--
 [BuildingIsometry.pushforwardContinuousRay_origin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -54,8 +51,6 @@ private lemma BuildingIsometry.pushforwardContinuousRay_origin
 -- proof
   rfl
 
-
-
 /--
 [BuildingIsometry.pushforwardContinuousRay_pointAtInfinity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
 -/
@@ -70,8 +65,6 @@ private lemma BuildingIsometry.pushforwardContinuousRay_pointAtInfinity
   (φ.pushforwardContinuousRay ρ).pointAtInfinity = φ.inducedMapInfinityCont ρ.pointAtInfinity := by
 -- proof
   simp only [ContinuousGeodesicRay.pointAtInfinity, BuildingIsometry.inducedMapInfinityCont_mk]
-
-
 
 /--
 [isometry_ray_formula_cont](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -88,8 +81,6 @@ private lemma isometry_ray_formula_cont
 -- proof
   ⟨φ.pushforwardContinuousRay_origin ρ, φ.pushforwardContinuousRay_pointAtInfinity ρ⟩
 
-
-
 /--
 [BuildingIsometry.pushforwardRay_pointAtInfinity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
 -/
@@ -104,8 +95,6 @@ private lemma BuildingIsometry.pushforwardRay_pointAtInfinity
   (φ.pushforwardRay ρ).pointAtInfinity = φ.inducedMapInfinity ρ.pointAtInfinity := by
 -- proof
   simp only [GeodesicRay.pointAtInfinity, BuildingIsometry.inducedMapInfinity_mk]
-
-
 
 /--
 [inducedSimplexMapOfAuto_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -123,8 +112,6 @@ private lemma inducedSimplexMapOfAuto_points
   (inducedSimplexMapOfAuto f hf σ).points = (isometryOfAutomorphism md f hf).inducedMapInfinity '' σ.points :=
 -- proof
   (inducedSimplexMap_exists f hf σ).choose_spec
-
-
 
 /--
 [induced_automorphism_at_infinity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -150,8 +137,6 @@ private lemma induced_automorphism_at_infinity
     exact ⟨σ', τ', hσ', hτ', by show σ'.points ⊆ τ'.points; rw [hσ', hτ']; exact Set.image_mono hface⟩
   ·
     exact fun ρ => (isometryOfAutomorphism md f hf).inducedMapInfinity_mk ρ
-
-
 
 /--
 [inducedSimplexMap_preserves_apartments](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -197,8 +182,6 @@ private lemma inducedSimplexMap_preserves_apartments
     rw [hS'_verts]
     exact ⟨ρ.toFun n, hρ_in_S n, rfl⟩
 
-
-
 /--
 [stabilizer_maps_sectors_to_same_apartment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
 -/
@@ -220,10 +203,8 @@ private lemma stabilizer_maps_sectors_to_same_apartment
   ∃ (S' : Sector b), S'.vertices = f '' S.vertices ∧ S'.apartment = A := by
 -- proof
   have h_maps : ∀ s ∈ S.apartment.faces, s.image f ∈ A.faces := by
-    intro s hs; exact h_stab s (by rw [hS] at hs; exact hs)
+    intro s hs; exact h_stab s (by rwa [hS] at hs)
   exact automorphism_maps_sectors_apartment f hf S A hA h_maps
-
-
 
 /--
 [stabilizes_implies_stabilizes_infinity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -268,8 +249,6 @@ private lemma stabilizes_implies_stabilizes_infinity
   simp only [BuildingIsometry.pushforwardRay, isometryOfAutomorphism, Function.comp]
   rw [hS'_verts]
   exact ⟨ρ.toFun n, hρ_in_S n, rfl⟩
-
-
 
 /--
 [stabilizer_infinity_implies_stabilizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -333,7 +312,6 @@ private lemma stabilizer_infinity_implies_stabilizer
     apt_faces_subset b A B hA hB D hD_face hD_B hD_bmax
   have hfD_A : D.image f ∈ A.faces := hB_sub_A hfD_B
   exact apt_faces_subset b A A' hA hA' (D.image f) hfD_A hfD_A' hfD_bmax
-
 
 /--
 [isometry_preserves_parallelism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/InfinityMaps.lean)
@@ -523,4 +501,4 @@ private lemma inducedSimplexMap_exists_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-26

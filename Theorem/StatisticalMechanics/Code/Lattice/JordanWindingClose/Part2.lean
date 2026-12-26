@@ -39,6 +39,7 @@ theorem jwc_shared_eval (f0 f1 g0 g1 : ℤ) :
         s(![max f0 g0, f1], ![max f0 g0, f1 + 1]) := by
   unfold sharedPrimalEdge
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+  rfl
 
 
 theorem jwc_shared_NE_NW (c d : ℤ) :

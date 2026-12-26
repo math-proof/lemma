@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.TorusDecoration.Part13
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationSum.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationSum.lean -/
 /-

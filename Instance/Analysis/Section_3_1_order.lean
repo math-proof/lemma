@@ -1,6 +1,13 @@
 module
 
-public import Instance.Analysis.Section_3_1.Part5
+public import Mathlib
+public import Def.Analysis.Section_3_1.Part2
+public import Instance.NatCast.Nat
+public import Instance.Coe.Nat.Nat
+public import Instance.NatCast.Object
+public import Instance.OfNat.Object.Type
+public import Instance.Coe.Set.Set_Object
+public import Instance.OfNat.Nat.Type
 public import Lemma.Set.Subset.of.Subset.Subset_SetTheory_Set_subset_trans
 public import Lemma.Set.In_Inter.is.InAndIn
 public import Abbrev.Analysis.Section_3_1_order

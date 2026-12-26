@@ -8,7 +8,8 @@ module
 
 public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import Mathlib.Topology.Algebra.Group.Units
-public import Instance.NumberTheory.NumberField.Idele.Part2
+public import Theorem.NumberTheory.NumberField.Idele.Part2
+public import Instance.IsTopologicalGroup.FiniteIdeleGroup
 
 @[expose] public section
 

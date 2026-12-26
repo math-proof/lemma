@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.EdgeUnique
 public import Theorem.StatisticalMechanics.Code.Onsager.GeneralInterior
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/GeneralInterior.lean -/
 /-

@@ -3,7 +3,7 @@ public import Def.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveConnectorSc
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveIdealWalk
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardAdaptiveIdealWalk.lean -/
 /-

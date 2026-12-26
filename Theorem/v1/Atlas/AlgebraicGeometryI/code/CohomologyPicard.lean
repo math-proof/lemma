@@ -17,7 +17,7 @@ open scoped nonZeroDivisors
 
 public section
 
-/-- Higher cohomology of a quasi-coherent sheaf on an affine scheme vanishes (Serre's
+/- Higher cohomology of a quasi-coherent sheaf on an affine scheme vanishes (Serre's
 vanishing theorem for affine schemes). -/
 
 

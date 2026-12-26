@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.BeffaraDC.PlanarFKDuality.Part4
 open Finset SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/BeffaraDC/PlanarFKDuality.lean -/
 /-

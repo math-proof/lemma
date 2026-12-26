@@ -29,8 +29,6 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 variable (A : C) [MonObj A]
 
-attribute [reassoc (attr := simp)] RightModObj.act_unit RightModObj.act_assoc
-
 variable {A}
 
 /-- A morphism in the category of right `A`-modules: an underlying morphism `hom` in `C`

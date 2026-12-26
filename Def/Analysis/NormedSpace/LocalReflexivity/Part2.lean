@@ -29,7 +29,12 @@ public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
-public import Instance.Analysis.NormedSpace.LocalReflexivity.Part2
+public import Theorem.Analysis.NormedSpace.LocalReflexivity.Part2
+public import Instance.NormedAddCommGroup.SubtypeMp
+public import Instance.NormedSpace.Type.SubtypeMp
+public import Instance.NormedAddCommGroup.Subtype.Plr_M0
+public import Instance.NormedAddCommGroup.SubtypeC
+public import Instance.ProperSpace.SubtypeMp
 
 @[expose] public section
 

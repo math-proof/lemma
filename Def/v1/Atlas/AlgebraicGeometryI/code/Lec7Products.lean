@@ -18,7 +18,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec7Products.Part2
+public import Class.v1.Atlas.AlgebraicGeometryI.code.Lec7Products
+public import Instance.IsProjective.Proj
 
 @[expose] public section
 

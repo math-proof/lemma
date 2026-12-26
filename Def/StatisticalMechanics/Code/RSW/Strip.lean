@@ -9,7 +9,7 @@ public import Theorem.StatisticalMechanics.Code.RSW.Strip
 open Set MeasureTheory SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/RSW/Strip.lean -/
 /-

@@ -9,7 +9,9 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Independence.Conditional
 public import Def.Probability.SymbolicProbability
-public import Instance.Probability.JointRv.Part2
+public import Class.Probability.JointRv
+public import Instance.AsPathRV.Function.Type.Type
+public import Instance.AsPathRV.FunctionNatFunction.Type.FunctionNat
 open MeasureTheory
 open scoped ProbabilityTheory
 

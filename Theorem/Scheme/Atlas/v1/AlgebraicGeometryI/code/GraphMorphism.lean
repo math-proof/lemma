@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.GraphMorphism.Part2
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.GraphMorphism
+public import Instance.IsImmersion.GraphMor
+public import Instance.IsClosedImmersion.GraphMor
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
 
 

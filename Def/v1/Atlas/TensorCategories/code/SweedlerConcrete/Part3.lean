@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Theorem.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean -/
 /-

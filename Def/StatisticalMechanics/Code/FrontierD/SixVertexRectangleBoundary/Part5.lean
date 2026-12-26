@@ -1,10 +1,11 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertex.Part9
-public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexRectangleBoundary.Part2
+public import Def.StatisticalMechanics.Code.FrontierD.SixVertexRectangleBoundary.Part4
+public import Instance.Decidable.Balanced
 open Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/SixVertexRectangleBoundary.lean -/
 /-

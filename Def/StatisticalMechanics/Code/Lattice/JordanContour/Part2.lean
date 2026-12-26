@@ -13,7 +13,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanContour.Part2
 open Finset Set SimpleGraph Function
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanContour.lean -/
 /-

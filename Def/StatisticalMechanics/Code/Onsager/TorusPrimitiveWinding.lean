@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.TorusIntersection.Part8
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusPrimitiveWinding
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusPrimitiveWinding.lean -/
 /-

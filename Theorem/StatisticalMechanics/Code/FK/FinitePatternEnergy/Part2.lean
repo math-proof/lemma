@@ -89,7 +89,7 @@ theorem inducedBcZ_insert (p q : ℝ) {e : Sym2 V} {I : Finset (Sym2 V)}
       inducedBcZ G C p q I (setClosed e psi) +
         inducedBcZ G C p q I (setOpen e psi) := by
   classical
-  unfold inducedBcZ condFibre AgreesOff
+  unfold inducedBcZ condFibre
   rw [← Finset.sum_filter_add_sum_filter_not _ (fun sigma => sigma e = false)]
   congr 1
   · apply Finset.sum_congr ?_ (fun _ _ => rfl)

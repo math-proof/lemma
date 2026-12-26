@@ -11,13 +11,11 @@ open scoped TensorProduct
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
 
 
-namespace Submodule
-
 /--
 [iSup_isSubcoalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem iSup_isSubcoalgebra
+private theorem submodule_iSup_isSubcoalgebra
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -39,13 +37,11 @@ public theorem iSup_isSubcoalgebra
   · simp [map_zero]
   · intro x y hx hy; rw [map_add]; exact add_mem hx hy
 
-end Submodule
-
 /--
 [coradical_isSubcoalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradical_isSubcoalgebra
+private theorem coradical_isSubcoalgebra
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -56,13 +52,13 @@ public theorem coradical_isSubcoalgebra
   (coradical (R := R) (C := C)).IsSubcoalgebra := by
 -- proof
   unfold coradical; rw [iSup_subtype']
-  exact Submodule.iSup_isSubcoalgebra (fun ⟨_, _, hSub, _⟩ => hSub)
+  exact submodule_iSup_isSubcoalgebra (fun ⟨_, _, hSub, _⟩ => hSub)
 
 /--
 [le_coradical_of_isSimpleCoalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem le_coradical_of_isSimpleCoalgebra
+private theorem le_coradical_of_isSimpleCoalgebra
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -81,7 +77,7 @@ public theorem le_coradical_of_isSimpleCoalgebra
 [coradicalFiltration_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradicalFiltration_zero
+private theorem coradicalFiltration_zero
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -97,7 +93,7 @@ public theorem coradicalFiltration_zero
 [coradicalFiltration_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradicalFiltration_succ
+private theorem coradicalFiltration_succ
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -114,7 +110,7 @@ public theorem coradicalFiltration_succ
 [mem_coradicalFiltration_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem mem_coradicalFiltration_succ
+private theorem mem_coradicalFiltration_succ
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -132,7 +128,7 @@ public theorem mem_coradicalFiltration_succ
 [coradicalFiltration_le_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradicalFiltration_le_succ
+private theorem coradicalFiltration_le_succ
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -146,8 +142,8 @@ public theorem coradicalFiltration_le_succ
   cases n with
   | zero =>
     intro x hx
-    simp only [coradicalFiltration]
-    rwa [Submodule.mem_comap]
+    rw [coradicalFiltration, Submodule.mem_comap]
+    exact le_sup_of_le_left
       (Submodule.map₂_le_map₂_right le_top (coradical_isSubcoalgebra x hx))
   | succ k =>
     apply Submodule.comap_mono
@@ -158,7 +154,7 @@ public theorem coradicalFiltration_le_succ
 [coradicalFiltration_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradicalFiltration_mono
+private theorem coradicalFiltration_mono
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -168,13 +164,13 @@ public theorem coradicalFiltration_mono
 -- imply
   Monotone (coradicalFiltration (R := R) (C := C)) :=
 -- proof
-  monotone_nat_of_le_succ coradicalFiltration_le_succ
+  monotone_nat_of_le_succ (fun k => coradicalFiltration_le_succ (n := k))
 
 /--
 [IsGrouplike.ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem IsGrouplike.ne_zero
+private theorem isGrouplike_ne_zero
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -197,7 +193,7 @@ public theorem IsGrouplike.ne_zero
 [span_grouplike_isSubcoalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem span_grouplike_isSubcoalgebra
+private theorem span_grouplike_isSubcoalgebra
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -222,7 +218,7 @@ public theorem span_grouplike_isSubcoalgebra
 [grouplike_mem_coradical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem grouplike_mem_coradical
+private theorem grouplike_mem_coradical
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -242,7 +238,7 @@ public theorem grouplike_mem_coradical
 [skewPrimitive_mem_coradicalFiltration_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem skewPrimitive_mem_coradicalFiltration_one
+private theorem skewPrimitive_mem_coradicalFiltration_one
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -270,7 +266,7 @@ public theorem skewPrimitive_mem_coradicalFiltration_one
 [comul_coradicalFiltration_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem comul_coradicalFiltration_zero
+private theorem comul_coradicalFiltration_zero
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -291,13 +287,7 @@ public theorem comul_coradicalFiltration_zero
 [pointed_simple_generator_grouplike](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem pointed_simple_generator_grouplike
-  {R : Type u}
-  {C : Type v}
-  [CommRing R]
-  [AddCommGroup C]
-  [Module R C]
-  [Coalgebra R C]
+private theorem pointed_simple_generator_grouplike
   {R : Type u}
   {C : Type v}
   [Field R]
@@ -352,7 +342,7 @@ public theorem pointed_simple_generator_grouplike
 [span_grouplike_simple_in_pointed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem span_grouplike_simple_in_pointed
+private theorem span_grouplike_simple_in_pointed
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -369,7 +359,7 @@ public theorem span_grouplike_simple_in_pointed
   IsPointedCoalgebra (R := R) (C := C) → ∀ (g : C), g ∈ grouplikes (R := R) (C := C) → (Submodule.span R ({g} : Set C)).IsSimpleCoalgebra := by
 -- proof
   intro _ g hg
-  refine ⟨?_, span_grouplike_isSubcoalgebra g hg.1, ?_⟩
+  refine ⟨?_, span_grouplike_isSubcoalgebra hg.1, ?_⟩
   ·
     intro h
     have hg_ne : g ≠ 0 := by
@@ -395,7 +385,7 @@ public theorem span_grouplike_simple_in_pointed
 [iSupIndep_of_projections](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem iSupIndep_of_projections
+private theorem iSupIndep_of_projections
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -436,7 +426,7 @@ public theorem iSupIndep_of_projections
 [coalgebraRightSlice_skewPrim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coalgebraRightSlice_skewPrim
+private theorem coalgebraRightSlice_skewPrim
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -458,7 +448,7 @@ public theorem coalgebraRightSlice_skewPrim
 [coalgebraLeftSlice_skewPrim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coalgebraLeftSlice_skewPrim
+private theorem coalgebraLeftSlice_skewPrim
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -480,7 +470,7 @@ public theorem coalgebraLeftSlice_skewPrim
 [coalgebraLeftSlice_grouplike](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coalgebraLeftSlice_grouplike
+private theorem coalgebraLeftSlice_grouplike
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -502,13 +492,7 @@ public theorem coalgebraLeftSlice_grouplike
 [grouplike_mem_coradical_pointed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem grouplike_mem_coradical_pointed
-  {R : Type u}
-  {C : Type v}
-  [CommRing R]
-  [AddCommGroup C]
-  [Module R C]
-  [Coalgebra R C]
+private theorem grouplike_mem_coradical_pointed
   {R : Type u}
   {C : Type v}
   [Field R]
@@ -522,21 +506,15 @@ public theorem grouplike_mem_coradical_pointed
 -- imply
   g ∈ coradical (R := R) (C := C) :=
 -- proof
-  le_coradical_of_isSimpleCoalgebra
-    (span_grouplike_simple_in_pointed R C hPointed g hg)
+  le_coradical_of_isSimpleCoalgebra (R := R) (C := C)
+    (span_grouplike_simple_in_pointed (R := R) (C := C) hPointed g hg)
     (Submodule.subset_span (Set.mem_singleton _))
 
 /--
 [taftWilson_coradical_eq_span_grouplikes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem taftWilson_coradical_eq_span_grouplikes
-  {R : Type u}
-  {C : Type v}
-  [CommRing R]
-  [AddCommGroup C]
-  [Module R C]
-  [Coalgebra R C]
+private theorem taftWilson_coradical_eq_span_grouplikes
   {R : Type u}
   {C : Type v}
   [Field R]
@@ -553,33 +531,33 @@ public theorem taftWilson_coradical_eq_span_grouplikes
     apply iSup₂_le
     intro S hS
     obtain ⟨g, hg_span⟩ := hPointed S hS
-    obtain ⟨g', hg'_gl, hg'_span⟩ := pointed_simple_generator_grouplike R C S hS g hg_span
+    obtain ⟨g', hg'_gl, hg'_span⟩ := pointed_simple_generator_grouplike hS hg_span
     rw [hg'_span]
     exact le_iSup₂ (f := fun (g : C) (_ : g ∈ grouplikes (R := R) (C := C)) =>
       Submodule.span R {g}) g' hg'_gl
   ·
     apply iSup₂_le
     intro g hg
-    exact le_coradical_of_isSimpleCoalgebra
-      (span_grouplike_simple_in_pointed R C hPointed g hg)
+    exact le_coradical_of_isSimpleCoalgebra (R := R) (C := C)
+      (span_grouplike_simple_in_pointed (R := R) (C := C) hPointed g hg)
 
 /--
 [Coalgebra.sum_smul_counit_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem Coalgebra.sum_smul_counit_right
+private theorem coalgebra_sum_smul_counit_right
   {R : Type u}
   {C : Type v}
   [CommRing R]
   [AddCommGroup C]
   [Module R C]
   [Coalgebra R C]
-  [CommRing R]
   [AddCommGroup A]
   [Module R A]
   [Coalgebra R A]
   {a : A}
-  {repr : Coalgebra.Repr R a} :
+  {ι : Type*}
+  {repr : Coalgebra.Repr R a ι} :
 -- imply
   ∑ x ∈ repr.index, Coalgebra.counit (R := R) (repr.right x) • repr.left x = a := by
 -- proof
@@ -595,7 +573,7 @@ public theorem Coalgebra.sum_smul_counit_right
 [coradicalFiltration_eq_of_C0_eq_C1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradicalFiltration_eq_of_C0_eq_C1
+private theorem coradicalFiltration_eq_of_C0_eq_C1
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -619,7 +597,7 @@ public theorem coradicalFiltration_eq_of_C0_eq_C1
 [ideal_pow_mem_of_sub_mem_higher](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem ideal_pow_mem_of_sub_mem_higher
+private theorem ideal_pow_mem_of_sub_mem_higher
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -643,7 +621,7 @@ public theorem ideal_pow_mem_of_sub_mem_higher
 [lift_from_ideal_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem lift_from_ideal_pow
+private theorem lift_from_ideal_pow
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -688,7 +666,7 @@ public theorem lift_from_ideal_pow
 [algebra_hom_surjective_of_surjective_mod_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem algebra_hom_surjective_of_surjective_mod_sq
+private theorem algebra_hom_surjective_of_surjective_mod_sq
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -730,7 +708,7 @@ public theorem algebra_hom_surjective_of_surjective_mod_sq
 [ext1_subsingleton_of_ses_cov](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem ext1_subsingleton_of_ses_cov
+private theorem ext1_subsingleton_of_ses_cov
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -759,7 +737,7 @@ public theorem ext1_subsingleton_of_ses_cov
 [ext1_subsingleton_of_ses_contra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem ext1_subsingleton_of_ses_contra
+private theorem ext1_subsingleton_of_ses_contra
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -788,7 +766,7 @@ public theorem ext1_subsingleton_of_ses_contra
 [ext1_subsingleton_of_simple_source](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem ext1_subsingleton_of_simple_source
+private theorem ext1_subsingleton_of_simple_source
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -828,7 +806,7 @@ public theorem ext1_subsingleton_of_simple_source
 [ext1_vanishes_for_simples_implies_semisimple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem ext1_vanishes_for_simples_implies_semisimple
+private theorem ext1_vanishes_for_simples_implies_semisimple
   {R : Type u}
   {C : Type v}
   [CommRing R]
@@ -870,14 +848,13 @@ public theorem ext1_vanishes_for_simples_implies_semisimple
 [tensor_submodule_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem tensor_submodule_mul_le
+private theorem tensor_submodule_mul_le
   {R : Type u}
   {C : Type v}
   [CommRing R]
   [AddCommGroup C]
   [Module R C]
   [Coalgebra R C]
-  [CommRing R]
   [Ring H]
   [HopfAlgebra R H]
   {M₁ M₂ N₁ N₂ : Submodule R H} :
@@ -916,14 +893,13 @@ public theorem tensor_submodule_mul_le
 [mul_grouplikes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem mul_grouplikes
+private theorem mul_grouplikes
   {R : Type u}
   {C : Type v}
   [CommRing R]
   [AddCommGroup C]
   [Module R C]
   [Coalgebra R C]
-  [CommRing R]
   [Ring H]
   [HopfAlgebra R H]
 -- given
@@ -941,7 +917,7 @@ public theorem mul_grouplikes
 [coradical_mul_self_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoradicalFiltration.lean)
 -/
 @[path]
-public theorem coradical_mul_self_le
+private theorem coradical_mul_self_le
   {R : Type u}
   {C : Type v}
   [CommRing R]

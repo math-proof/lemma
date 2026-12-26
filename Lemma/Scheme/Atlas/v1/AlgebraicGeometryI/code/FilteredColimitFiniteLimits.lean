@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
+public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
+public import Mathlib.CategoryTheory.Filtered.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
+public import Instance.PreservesLimitsOfShape.Type.Colim
 open CategoryTheory CategoryTheory.Limits
 public section
 

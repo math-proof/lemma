@@ -1,6 +1,4 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.NumberField.Ideal.Counting
 open scoped NumberField
 open NumberField
@@ -15,7 +13,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [two_le_absNorm_of_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem two_le_absNorm_of_prime {P : Ideal (𝓞 K)}
   (hprime : P.IsPrime) (hbot : P ≠ ⊥) : 2 ≤ Ideal.absNorm P := by
   have h0 : Ideal.absNorm P ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr hbot
@@ -30,7 +27,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [card_normalizedFactors_le_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem card_normalizedFactors_le_log (M : ℕ) {I : Ideal (𝓞 K)}
   (hI : I ≠ ⊥) (hle : Ideal.absNorm I ≤ M) :
   (UniqueFactorizationMonoid.normalizedFactors I).card ≤ Nat.log 2 M := by
@@ -63,7 +59,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [card_primesOver_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem card_primesOver_le_finrank {p : ℕ} (hp : p.Prime) :
   Nat.card ↥((Ideal.span ({(p : ℤ)} : Set ℤ)).primesOver (𝓞 K)) ≤
     Module.finrank ℚ K := by
@@ -79,8 +74,9 @@ private theorem card_primesOver_le_finrank {p : ℕ} (hp : p.Prime) :
       (Ideal.span ({(p : ℤ)} : Set ℤ)) (𝓞 K),
     ← Finset.card_univ, Finset.card_eq_sum_ones]
   refine Finset.sum_le_sum fun q _ => ?_
-  have hq : q.1.IsPrime := q.2.1
-  have he : 0 < q.1.ramificationIdx ℤ := Ideal.ramificationIdx_pos q.1 ℤ
+  letI : q.1.IsPrime := q.2.1
+  have he : 0 < q.1.ramificationIdx ℤ :=
+    Ideal.ramificationIdx_pos (R := ℤ) (q := q.1)
   have hf : 0 < q.1.inertiaDeg ℤ := Ideal.inertiaDeg_pos q.1 ℤ
   exact Nat.one_le_iff_ne_zero.mpr (mul_ne_zero he.ne' hf.ne')
 
@@ -92,8 +88,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [fiberMkAux_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
-omit [NumberField K] in
 private theorem fiberMkAux_val {M : ℕ} (p : ℕ) (hprimep : p.Prime)
   (hpleM : p ≤ M) {P : Ideal (𝓞 K)} (hprime : P.IsPrime)
   (hlies : P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))) :
@@ -108,7 +102,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [length_toList_le_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem length_toList_le_log (M : ℕ)
   (x : {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ M}) :
   (UniqueFactorizationMonoid.normalizedFactors x.1).toList.length ≤
@@ -124,7 +117,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [map_encode_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem map_encode_eq (M : ℕ)
   (x : {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ M})
   (i : Fin (Nat.log 2 M)) :
@@ -136,8 +128,8 @@ private theorem map_encode_eq (M : ℕ)
     rw [dite_eq_left h]
     simp only [Option.map_some, fiberMkAux_val, List.getElem?_eq_getElem h]
   · have e0 : encode K M x i = none := by
-    unfold encode
-    exact dite_eq_right h
+      unfold encode
+      exact dite_eq_right h
     rw [e0, Option.map_none]
     exact (List.getElem?_eq_none (le_of_not_gt h)).symm
 
@@ -149,7 +141,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [encode_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem encode_injective (M : ℕ) :
   Function.Injective (encode K M) := by
   intro x y hxy
@@ -186,7 +177,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [card_primeBounds_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem card_primeBounds_le (M : ℕ) :
   Fintype.card {p : ℕ // p.Prime ∧ p ≤ M} ≤ M - 1 := by
   rw [← Fintype.card_fin (M - 1)]
@@ -210,7 +200,6 @@ variable (K : Type*) [Field K] [NumberField K]
 /--
 [card_primeFibers_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
 private theorem card_primeFibers_le (M : ℕ) :
   Fintype.card (primeFibers K M) ≤ Module.finrank ℚ K * (M - 1) := by
   classical
@@ -244,50 +233,49 @@ namespace NumberField.Ideal
 /--
 [card_nonzero_absNorm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
-theorem card_nonzero_absNorm_le
-  [Field K] [NumberField K]
-  {M : ℕ} :
+theorem card_nonzero_absNorm_le (K : Type*) [Field K] [NumberField K]
+  (M : ℕ) :
 -- imply
   Nat.card {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ M} ≤
     (Module.finrank ℚ K * M) ^ Nat.log 2 M := by
 -- proof
   obtain rfl | hMpos := eq_zero_or_pos M
-  · have hempty : IsEmpty
-    {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ 0} := by
-    constructor
-    rintro ⟨I, hbot, hle⟩
-    exact (Ideal.absNorm_eq_zero_iff.not.mpr hbot) (Nat.le_zero.mp hle)
-    have hfin : Fintype
-      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ 0} := Fintype.ofFinite _
+  · letI : IsEmpty
+      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ 0} :=
+      ⟨fun ⟨_, hbot, hle⟩ =>
+        (Ideal.absNorm_eq_zero_iff.not.mpr hbot) (Nat.le_zero.mp hle)⟩
+    letI : Fintype
+      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ 0} := Fintype.ofIsEmpty
     rw [Nat.card_eq_fintype_card, Fintype.card_eq_zero]
     exact Nat.zero_le _
   · have hM1 : 1 ≤ M := hMpos
-    have hfin : Fintype
+    letI : Fintype
       {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ M} := Fintype.ofFinite _
     have hinj : Function.Injective (encode K M) := encode_injective K M
     have hfib := card_primeFibers_le K M
     have hfr : 1 ≤ Module.finrank ℚ K := Module.finrank_pos
+    have hbase : Fintype.card (primeFibers K M) + 1 ≤
+        Module.finrank ℚ K * M := by
+      calc Fintype.card (primeFibers K M) + 1
+        ≤ Module.finrank ℚ K * (M - 1) + 1 := Nat.add_le_add_right hfib 1
+      _ ≤ Module.finrank ℚ K * (M - 1) + Module.finrank ℚ K :=
+        Nat.add_le_add_left hfr _
+      _ = Module.finrank ℚ K * ((M - 1) + 1) := by
+        rw [Nat.mul_add, Nat.mul_one]
+      _ = Module.finrank ℚ K * M := by rw [Nat.sub_add_cancel hM1]
     calc Nat.card {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ M}
       = Fintype.card {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ Ideal.absNorm I ≤ M} :=
         Nat.card_eq_fintype_card
       _ ≤ Fintype.card (Fin (Nat.log 2 M) → Option (primeFibers K M)) :=
         Fintype.card_le_of_injective _ hinj
       _ = Nat.card (Fin (Nat.log 2 M) → Option (primeFibers K M)) :=
-        Nat.card_eq_fintype_card.symm
+        Fintype.card_eq_nat_card
       _ = (Nat.card (Option (primeFibers K M))) ^ Nat.card (Fin (Nat.log 2 M)) :=
         Nat.card_fun
       _ = (Fintype.card (primeFibers K M) + 1) ^ Nat.log 2 M := by
         rw [Finite.card_option, Nat.card_eq_fintype_card, Nat.card_fin]
-      _ ≤ (Module.finrank ℚ K * M) ^ Nat.log 2 M := by
-        apply Nat.pow_le_pow_left _ _
-        calc Fintype.card (primeFibers K M) + 1
-          ≤ Module.finrank ℚ K * (M - 1) + 1 := Nat.add_le_add_right hfib 1
-          _ ≤ Module.finrank ℚ K * (M - 1) + Module.finrank ℚ K :=
-            Nat.add_le_add_left hfr _
-          _ = Module.finrank ℚ K * ((M - 1) + 1) := by
-            rw [Nat.mul_add, Nat.mul_one]
-          _ = Module.finrank ℚ K * M := by rw [Nat.sub_add_cancel hM1]
+      _ ≤ (Module.finrank ℚ K * M) ^ Nat.log 2 M :=
+        Nat.pow_le_pow_left hbase _
 
 end NumberField.Ideal
 
@@ -296,10 +284,8 @@ namespace NumberField.Ideal
 /--
 [card_nonzero_absNorm_le_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
-theorem card_nonzero_absNorm_le_real
-  [Field K] [NumberField K]
-  {M : ℝ} :
+theorem card_nonzero_absNorm_le_real (K : Type*) [Field K] [NumberField K]
+  (M : ℝ) :
 -- imply
   Nat.card {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} ≤
     (Module.finrank ℚ K * ⌊M⌋₊) ^ Nat.log 2 ⌊M⌋₊ := by
@@ -317,15 +303,14 @@ theorem card_nonzero_absNorm_le_real
     rw [Nat.card_congr hequiv]
     exact card_nonzero_absNorm_le K ⌊M⌋₊
   · have hM' : M < 1 := lt_of_not_ge hM
-    have hempty : IsEmpty
-      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} := by
-      constructor
-      rintro ⟨I, hbot, hle⟩
-      have hne : Ideal.absNorm I ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr hbot
-      have h1 : (1 : ℝ) ≤ Ideal.absNorm I := by
-        exact_mod_cast Nat.one_le_iff_ne_zero.mpr hne
-      linarith
-    have hfin : Fintype
+    letI : IsEmpty
+      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} :=
+      ⟨fun ⟨I, hbot, hle⟩ => by
+        have hne : Ideal.absNorm I ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr hbot
+        have h1 : (1 : ℝ) ≤ Ideal.absNorm I := by
+          exact_mod_cast Nat.one_le_iff_ne_zero.mpr hne
+        linarith⟩
+    letI : Fintype
       {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} :=
       Fintype.ofIsEmpty
     rw [Nat.card_eq_fintype_card, Fintype.card_eq_zero]
@@ -338,10 +323,8 @@ namespace NumberField.Ideal
 /--
 [card_nonzero_absNorm_le_real_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Ideal/Counting.lean)
 -/
-@[path]
-theorem card_nonzero_absNorm_le_real_rpow
-  [Field K] [NumberField K]
-  {M : ℝ}
+theorem card_nonzero_absNorm_le_real_rpow (K : Type*) [Field K] [NumberField K]
+  (M : ℝ)
 -- given
   (hM : 0 < M) :
 -- imply
@@ -387,15 +370,14 @@ theorem card_nonzero_absNorm_le_real_rpow
       _ ≤ ((Module.finrank ℚ K : ℝ) * M) ^ (Real.logb 2 M) :=
         Real.rpow_le_rpow_of_exponent_le hbase1 hlog
   · have hM' : M < 1 := lt_of_not_ge h1M
-    have hempty : IsEmpty
-      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} := by
-      constructor
-      rintro ⟨I, hbot, hle⟩
-      have hne : Ideal.absNorm I ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr hbot
-      have h1 : (1 : ℝ) ≤ Ideal.absNorm I := by
-        exact_mod_cast Nat.one_le_iff_ne_zero.mpr hne
-      linarith
-    have hfin : Fintype
+    letI : IsEmpty
+      {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} :=
+      ⟨fun ⟨I, hbot, hle⟩ => by
+        have hne : Ideal.absNorm I ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr hbot
+        have h1 : (1 : ℝ) ≤ Ideal.absNorm I := by
+          exact_mod_cast Nat.one_le_iff_ne_zero.mpr hne
+        linarith⟩
+    letI : Fintype
       {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ M} :=
       Fintype.ofIsEmpty
     have hcard0 : Nat.card
@@ -403,10 +385,8 @@ theorem card_nonzero_absNorm_le_real_rpow
       rw [Nat.card_eq_fintype_card, Fintype.card_eq_zero]
     have hbase : (0 : ℝ) ≤ (Module.finrank ℚ K : ℝ) * M :=
       mul_nonneg (Nat.cast_nonneg _) hM.le
-    have hrhs : (0 : ℝ) ≤
-      ((Module.finrank ℚ K : ℝ) * M) ^ (Real.logb 2 M) :=
-      Real.rpow_nonneg hbase _
-    rwa [hcard0, Nat.cast_zero]
+    rw [hcard0, Nat.cast_zero]
+    exact Real.rpow_nonneg hbase _
 
 end NumberField.Ideal
 

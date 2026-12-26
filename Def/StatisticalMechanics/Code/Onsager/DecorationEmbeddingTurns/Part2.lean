@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.DecorationEmbeddingDisjo
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationEmbeddingTurns
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationEmbeddingTurns.lean -/
 /-

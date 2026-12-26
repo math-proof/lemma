@@ -9,14 +9,25 @@ private lemma main
   {Y : Fin m → Tensor α s'}
 -- given
   (h_m : m > 0)
-  (h : ∀ i : Fin m, X i ≃ Y i) :
+  (h : ∀ i : Fin m, X[i] ≃ Y[i]) :
 -- imply
-  ∑ i < m, X i ≃ ∑ i < m, Y i := by
+  ∑ i < m, X[i] ≃ ∑ i < m, Y[i] := by
 -- proof
-  have h₀ := h ⟨0, by grind⟩
-  have h_s := h₀.left
-  apply SEqSumSStack.of.All_SEq.Eq h_s h
+  apply SEqSumSStack.of.All_SEq.Eq (h ⟨0, h_m⟩).left h
+
+@[path]
+private lemma ndarray
+  [AddMonoid α]
+  {X : Fin m → NDArray α s}
+  {Y : Fin m → NDArray α s'}
+-- given
+  (h_m : m > 0)
+  (h : ∀ i : Fin m, X[i] ≃ Y[i]) :
+-- imply
+  ([i : m] X[i]).sum 0 ≃ ([i : m] Y[i]).sum 0 := by
+-- proof
+  apply SEqSumSStack.of.All_SEq.Eq.ndarray (h ⟨0, h_m⟩).left h
 
 
 -- created on 2026-07-22
--- updated on 2026-07-23
+-- updated on 2026-12-26

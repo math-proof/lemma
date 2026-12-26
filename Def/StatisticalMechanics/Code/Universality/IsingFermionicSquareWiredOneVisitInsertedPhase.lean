@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquar
 open Finset SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredOneVisitInsertedPhase.lean -/
 /-

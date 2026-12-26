@@ -21,7 +21,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lemma247
 public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part8
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean -/
 /-
@@ -43,6 +43,9 @@ attribute [instance] CyclicExtensionData.instGroupG
   CyclicExtensionData.instFiniteG CyclicExtensionData.instCyclicG
   CyclicExtensionData.instCommGroupM CyclicExtensionData.instFiniteM
   CyclicExtensionData.instAction
+
+variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
 
 def tateH0Units [Fintype (L ≃ₐ[K] L)] : Type _ :=
   unitsFixed K L ⧸ (normImageUnitsSubgroup K L).subgroupOf (unitsFixed K L)

@@ -174,7 +174,7 @@ theorem ons_det_blockCirculant (n d : ℕ) [NeZero n] (ω : ℂ) (hω : IsPrimit
     rw [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.blockDiagonal_apply, hDapply]
     simp only [Equiv.prodComm_symm, Equiv.prodComm_apply]
     dsimp only [Prod.swap]
-    split_ifs <;> rfl
+    split_ifs with h <;> simp [h]
   have hdetD : D.det = ∏ j : ZMod n, (S j).det := by
     rw [hDreindex, Matrix.det_reindex_self, Matrix.det_blockDiagonal]
   rw [hcirc, hdetD]

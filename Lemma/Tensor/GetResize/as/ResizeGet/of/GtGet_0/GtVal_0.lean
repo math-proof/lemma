@@ -1,3 +1,4 @@
+import Def.Tactic.Attr.NDArrayFin
 import Lemma.Nat.Ne_0.of.GtMul
 import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
 import Lemma.Nat.ModAddMul.eq.Mod
@@ -283,6 +284,8 @@ private lemma ndarray
             simp only [iX, u']
             ring
 
+#ndarray_fin_providers ndarray
+
 
 -- created on 2026-07-12
--- updated on 2026-12-17
+-- updated on 2026-12-26

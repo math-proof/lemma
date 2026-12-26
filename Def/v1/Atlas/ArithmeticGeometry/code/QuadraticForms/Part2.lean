@@ -17,7 +17,8 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Instance.v1.Atlas.ArithmeticGeometry.code.QuadraticForms.Part2
+public import Def.v1.Atlas.ArithmeticGeometry.code.QuadraticForms
+public import Instance.NormalSquaresSubgroup
 
 @[expose] public section
 

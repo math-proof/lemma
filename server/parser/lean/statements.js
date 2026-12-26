@@ -190,11 +190,11 @@ export class LeanStatements extends LeanArgs {
             }
             if (host) {
                 const neu = new L.LeanCaret(host.indent, host.level);
-                if (host instanceof L.LeanArgsSemicolonSeparated) {
+                if (host instanceof L.LeanSemicolon) {
                     host.push(neu);
                     return neu;
                 }
-                this.replace(host, new L.LeanArgsSemicolonSeparated([host, neu], host.indent, host.level));
+                this.replace(host, new L.LeanSemicolon([host, neu], host.indent, host.level));
                 return neu;
             }
         }

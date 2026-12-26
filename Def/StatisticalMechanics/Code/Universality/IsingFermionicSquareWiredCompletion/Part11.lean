@@ -4,7 +4,7 @@ public import Mathlib.Logic.Equiv.Fintype
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part10
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredCompletion.lean -/
 /-

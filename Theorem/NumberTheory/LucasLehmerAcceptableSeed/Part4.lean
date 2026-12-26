@@ -1,7 +1,9 @@
 module
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.NumberTheory.LucasLehmer
-public import Instance.NumberTheory.LucasLehmerAcceptableSeed.Part4
+public import Theorem.NumberTheory.LucasLehmerAcceptableSeed.Part3
+public import Instance.Monoid.LucasLehmerSeed_X
+public import Instance.NatCast.LucasLehmerSeed_X
 
 
 public section

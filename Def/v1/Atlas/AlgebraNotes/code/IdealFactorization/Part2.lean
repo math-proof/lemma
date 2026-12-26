@@ -20,7 +20,8 @@ public import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.NumberTheory.NumberField.ClassNumber
-public import Instance.v1.Atlas.AlgebraNotes.code.IdealFactorization.Part2
+public import Def.v1.Atlas.AlgebraNotes.code.IdealFactorization
+public import Instance.Finite.ClassGroup
 
 @[expose] public section
 

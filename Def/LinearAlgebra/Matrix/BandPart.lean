@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Matrix.Basic
+public import Def.Matrix_Fin.Matrix_Fin.Int
 
 @[expose] public section
 
@@ -12,9 +12,4 @@ difference plus `l`; every other entry is `0`. `d = 1` is the undilated band.
 -/
 def Matrix.band_part {m n : ℕ} {α : Type*} [Zero α]
     (X : Matrix (Fin m) (Fin n) α) (l u : ℕ) (d : ℕ := 1) : Matrix (Fin m) (Fin n) α :=
-  Matrix.of fun i j =>
-    let Δ : ℤ := (j : ℤ) - (i : ℤ)
-    if -((l : ℤ)) ≤ Δ ∧ Δ ≤ u ∧ (d : ℤ) ∣ Δ + l then
-      X i j
-    else
-      0
+  ((X.tril u).triu (-l)).masked_fill d (fun Δ d => ¬d ∣ Δ + l)

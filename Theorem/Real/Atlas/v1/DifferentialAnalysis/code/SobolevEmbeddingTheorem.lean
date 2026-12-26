@@ -8,13 +8,12 @@ open scoped ZeroAtInfty
 
 public section
 
-namespace SobolevEmbedding
 
 /--
 [sobolevEmbeddingThm_toFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbeddingTheorem.lean)
 -/
 @[path]
-theorem sobolevEmbeddingThm_toFun
+private theorem sobolevEmbeddingThm_toFun
   {n m k : ℕ}
   {u : SobolevSpace n m}
 -- given
@@ -24,7 +23,6 @@ theorem sobolevEmbeddingThm_toFun
   ⇑(sobolevEmbeddingThm hkm hm u).toZeroAtInftyContinuousMap = u.toFun :=
 -- proof
   rfl
-end SobolevEmbedding
 
 
 /--

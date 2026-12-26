@@ -1,4 +1,22 @@
-import Instance.Probability.Process.StochasticProcess.Part3
+import Mathlib.Data.Matrix.Basic
+import Class.Data.Set.Add
+import Class.Data.Nat.GCD.Intfunc
+import Theorem.Probability.Process.StochasticProcessTypes
+import Def.Probability.Process.StochasticProcessTypes
+import Instance.ClosedUnderAdd.Return_times
+import Instance.StochasticVec.VecMul
+import Instance.StochasticVec.Type.uniform_distribution
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Topology.Bornology.Basic
+import Mathlib.Topology.Sequences
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Lemma.Matrix.L1Norm.eq.One.of.StochasticVec
+import Mathlib.Topology.Instances.Matrix
+import Def.Probability.Process.StochasticProcess
+import Instance.Nonempty.Simplex
 open scoped Matrix
 
 

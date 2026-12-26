@@ -38,7 +38,7 @@ theorem sixVertexForwardInterlaced_of_positions {N n : ℕ}
             sixVertexSectorPosition y ⟨i.val, by omega⟩ := by congr
         _ ≤ sixVertexSectorPosition x ⟨i.val + 1, hi⟩ := h.2 i.val hi
         _ ≤ sixVertexSectorPosition x j :=
-          (sixVertexSectorPosition x).monotone (by simpa using hij')
+          (sixVertexSectorPosition x).monotone (Fin.mk_le_mk.mpr hij')
 
 theorem fin_val_le_of_strictMono {N n : ℕ} (f : Fin n → Fin N)
     (hf : StrictMono f) (i : Fin n) : i.val ≤ (f i).val := by

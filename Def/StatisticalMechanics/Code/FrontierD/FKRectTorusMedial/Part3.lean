@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.P
 public import Abbrev.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKRectTorusMedial.lean -/
 /-

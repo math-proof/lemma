@@ -6,7 +6,7 @@ public import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.
 set_option maxHeartbeats 400000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ConcreteInstances.lean -/
 /-

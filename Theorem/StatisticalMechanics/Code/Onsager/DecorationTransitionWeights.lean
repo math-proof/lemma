@@ -140,11 +140,8 @@ theorem norm_ons_decTransitionWeight_le
       ‖∏ i ∈ ons_decChainPathIndices (d₁.2 + 2) d₂.2,
         decWeight (ons_decChainEdge d₂.1 i)‖ ≤ 1 := by
     rw [norm_prod]
-    apply Finset.prod_le_one
-    · intro i hi
-      positivity
-    · intro i hi
-      exact hall _
+    exact Finset.prod_le_one₀ (fun i hi => by positivity)
+      (fun i hi => hall _)
   calc
     ‖decWeight s(d₁, ons_dartRev L d₁)‖ *
         ‖∏ i ∈ ons_decChainPathIndices (d₁.2 + 2) d₂.2,

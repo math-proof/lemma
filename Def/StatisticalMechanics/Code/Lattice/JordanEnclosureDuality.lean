@@ -15,7 +15,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanWindingClose.Part4
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanEnclosureDuality.lean -/
 /-

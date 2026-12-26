@@ -91,8 +91,14 @@ theorem jfc_exterior_sharedEdge_not_mem (H : SimpleGraph (Site 2)) (R : ℕ)
   obtain ⟨i, hi⟩ := hf
   have hfbig : (f 0).natAbs ≥ R + 2 ∨ (f 1).natAbs ≥ R + 2 := by
     fin_cases i
-    · left; simpa using hi
-    · right; simpa using hi
+    ·
+      left
+      have : R + 1 < (f 0).natAbs := hi
+      omega
+    ·
+      right
+      have : R + 1 < (f 1).natAbs := hi
+      omega
   
   obtain ⟨p, q, hpq_eq, _⟩ := sharedPrimalEdge_isLatticeEdge hadj
   rw [hpq_eq, SimpleGraph.mem_edgeSet] at hmem
@@ -123,7 +129,7 @@ theorem jfc_whb_regionComponents_finite (H : SimpleGraph (Site 2)) (hfin : H.edg
     have hconn := box_exterior_connected (R + 1) (by omega) x (beacon 2 (R + 1)) hx hb_ext
     have hmap := hconn.map
       (⟨Subtype.val, ?_⟩ : ((hypercubicLattice 2).induce (exterior 2 (R + 1))) →g RG)
-    · simpa using hmap
+    · convert hmap
     · intro a b hab
       exact jfc_whb_adj_of_exterior H R (fun v hv => hR hv) a.2 hab
   rw [← Set.finite_univ_iff]

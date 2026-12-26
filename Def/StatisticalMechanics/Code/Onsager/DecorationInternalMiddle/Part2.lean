@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationInternalMiddle
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationInternalMiddle.lean -/
 /-

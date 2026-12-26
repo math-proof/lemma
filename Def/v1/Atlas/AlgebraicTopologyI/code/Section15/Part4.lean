@@ -23,6 +23,12 @@ namespace SphereInfty
 /-- The right-shift operator $T : \ell^2 \to \ell^2$, sending $(x_0, x_1, \ldots)$
 to $(0, x_0, x_1, \ldots)$. It is a linear isometry of $\ell^2$ which is *not*
 surjective; this defect drives the contraction of $S^{\infty}$. -/
-def T (x : l2) : l2 := ⟨shiftRight x.1, memℓp_shiftRight x.2⟩
+def T (x : l2) : l2 := ⟨shiftRight x.1, by
+  change Memℓp (shiftRight x.1) 2
+  have hx : Memℓp (x.1 : ℕ → ℝ) 2 := x.2
+  unfold Memℓp at hx ⊢
+  simp only [two_ne_zero, ENNReal.ofNat_ne_top, ↓reduceIte] at hx ⊢
+  rw [← summable_nat_add_iff 1]
+  simpa [shiftRight] using hx⟩
 
 end SphereInfty

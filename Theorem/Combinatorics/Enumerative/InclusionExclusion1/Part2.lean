@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Enumerative.InclusionExclusion1.Part3
+public import Def.Combinatorics.Enumerative.InclusionExclusion1.Part2
+public import Instance.Fintype.Derangement
 
 @[expose] public section
 

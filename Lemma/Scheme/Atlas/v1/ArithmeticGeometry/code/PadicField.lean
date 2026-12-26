@@ -1,22 +1,26 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definition_5_1
 
 /--
 [padic_isFractionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PadicField.lean)
 -/
 @[path]
-lemma padic_isFractionRing
-  {p : ℕ}
-  [Fact p.Prime] :
+private lemma main
+  {p : ℕ} [Fact p.Prime] :
 -- imply
   IsFractionRing ℤ_[p] ℚ_[p] :=
 -- proof
   PadicInt.isFractionRing
 
-end Definition_5_1
+/--
+[padic_isFractionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PadicField.lean)
+-/
+public abbrev Definition_5_1.padic_isFractionRing := @_root_.main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-25

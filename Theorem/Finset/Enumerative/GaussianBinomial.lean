@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import Def.Combinatorics.Enumerative.GaussianBinomial
 
 public section
@@ -75,12 +74,12 @@ public theorem gaussBinom_eq_zero_of_lt
   | zero =>
     cases k with
     | zero => omega
-    | succ k => exact gaussBinom_zero_succ Q k
+    | succ k => exact gaussBinom_zero_succ (k := k)
   | succ M ih =>
     cases k with
     | zero => omega
     | succ k =>
-      rw [gaussBinom_succ_succ, ih k (by omega), ih (k + 1) (by omega)]
+      rw [gaussBinom_succ_succ, ih (k := k) (by omega), ih (k := k + 1) (by omega)]
       simp
 
 end MathlibExt
@@ -98,10 +97,10 @@ public theorem gaussBinom_self
   gaussBinom Q M M = 1 := by
 -- proof
   induction M with
-  | zero => exact gaussBinom_zero_right Q 0
+  | zero => exact gaussBinom_zero_right
   | succ M ih =>
     rw [gaussBinom_succ_succ, ih,
-      gaussBinom_eq_zero_of_lt Q M (M + 1) (Nat.lt_succ_self M)]
+      gaussBinom_eq_zero_of_lt (M := M) (k := M + 1) (Nat.lt_succ_self M)]
     simp
 
 end MathlibExt
@@ -155,26 +154,26 @@ public theorem gaussBinom_mul_qPochFin_mul_qPochFin
   induction M generalizing k with
   | zero =>
     have hk : k = 0 := by omega
-    subst hk
-    simp
+    rw [hk]
+    simp [gaussBinom_zero_right, qPochFin_zero]
   | succ M ih =>
     cases k with
     | zero =>
-      simp
+      simp [gaussBinom_zero_right, qPochFin_zero]
     | succ k =>
       by_cases hjk : k = M
       · rw [hjk]
         rw [gaussBinom_self]
         have hsub0 : M + 1 - (M + 1) = 0 := by omega
         rw [hsub0]
-        simp
+        simp [qPochFin_zero]
       · have h1 : k ≤ M := by omega
         have h2 : k + 1 ≤ M := by omega
         have hsub : M + 1 - (k + 1) = M - k := by omega
         rw [hsub, gaussBinom_succ_succ]
         have hPk : qPochFin Q (k + 1)
           = qPochFin Q k * (1 - Q ^ (k + 1)) :=
-          qPochFin_succ Q k
+          qPochFin_succ (m := k)
         have hMj : M - k = (M - (k + 1)) + 1 := by omega
         have hMj' : (M - (k + 1)) + 1 = M - k := by omega
         have hPm : qPochFin Q (M - k)
@@ -185,8 +184,8 @@ public theorem gaussBinom_mul_qPochFin_mul_qPochFin
           rw [← pow_add]
           congr 1
           omega
-        have ih1 := ih k h1
-        have ih2 := ih (k + 1) h2
+        have ih1 := ih (k := k) h1
+        have ih2 := ih (k := k + 1) h2
         have e1 : gaussBinom Q M k * qPochFin Q (k + 1)
           * qPochFin Q (M - k)
           = (1 - Q ^ (k + 1)) * qPochFin Q M := by
@@ -212,7 +211,7 @@ public theorem gaussBinom_mul_qPochFin_mul_qPochFin
           rw [hexp, ih2]
         have hPM : qPochFin Q (M + 1)
           = qPochFin Q M * (1 - Q ^ (M + 1)) :=
-          qPochFin_succ Q M
+          qPochFin_succ (m := M)
         have hexpand : (gaussBinom Q M k + Q ^ (k + 1)
           * gaussBinom Q M (k + 1)) * qPochFin Q (k + 1)
           * qPochFin Q (M - k)

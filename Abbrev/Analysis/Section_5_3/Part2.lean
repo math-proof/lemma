@@ -2,7 +2,10 @@ module
 
 public import Mathlib
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Instance.Analysis.Section_5_3.Part2
+public import Theorem.Analysis.Section_5_2.Part2
+public import Theorem.Analysis.Section_5_3.Part3
+public import Theorem.Analysis.Section_5_1.Part5
+public import Instance.Zero.CauchySequence
 @[expose] public noncomputable section
 /-!
 # Analysis I, Section 5.3: The construction of the real numbers

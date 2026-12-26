@@ -18,6 +18,7 @@ public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import Mathlib.Topology.MetricSpace.Basic
 public import Def.v1.Atlas.DifferentialAnalysis.code.MeasuresAndSigmaAlgebras.Part2
+public import Instance.IsRadonMeasure.RieszMeasure
 @[expose] public section
 
 open MeasureTheory Set
@@ -31,10 +32,5 @@ namespace MeasuresAndSigmaAlgebras
 
 variable {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
   [MeasurableSpace X] [BorelSpace X] (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ)
-
-/-- The Riesz-Markov-Kakutani measure associated with a positive linear functional
-on `C_c(X, ℝ)` is a Radon measure. -/
-instance rieszMeasure_isRadonMeasure : IsRadonMeasure (rieszMeasure Λ) :=
-  ⟨⟩
 
 end MeasuresAndSigmaAlgebras

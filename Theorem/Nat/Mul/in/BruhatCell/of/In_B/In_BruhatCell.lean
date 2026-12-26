@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellInvProof
-public import Theorem.Nat.In_BruhatCell.of.In_BruhatCell
+public import Lemma.Nat.In_BruhatCell.of.In_BruhatCell
 public import Theorem.Nat.In_BruhatCell1.of.In_B
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
 

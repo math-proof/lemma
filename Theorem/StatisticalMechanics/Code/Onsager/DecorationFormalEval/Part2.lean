@@ -271,9 +271,9 @@ theorem ons_MvSeriesEvalSummable_decFormalLog
     simpa only [norm_div, norm_neg, Complex.norm_ofNat] using hdiv
   have hswap : Summable fun p : (ons_DecEdge L →₀ ℕ) × ℕ ↦
       ‖-term p.2 p.1 / 2‖ := by
-    simpa only [Function.comp_apply] using
-      ((Equiv.prodComm (ons_DecEdge L →₀ ℕ) ℕ).summable_iff.mpr
+    convert ((Equiv.prodComm (ons_DecEdge L →₀ ℕ) ℕ).summable_iff.mpr
         hnormScaled)
+    all_goals first | rfl | (funext p; simp [Function.comp_apply])
   have houter : Summable fun m : ons_DecEdge L →₀ ℕ ↦
       ∑' r : ℕ, ‖-term r m / 2‖ := hswap.prod
   apply Summable.of_nonneg_of_le
@@ -281,9 +281,9 @@ theorem ons_MvSeriesEvalSummable_decFormalLog
     (fun m ↦ ?_) houter
   rw [ons_decFormalLog_evalTerm_eq_bucketTsum]
   have hfixedNorm : Summable fun r : ℕ ↦ ‖-term r m / 2‖ := by
-    simpa only [Function.comp_apply] using
-      hswap.comp_injective (i := fun r : ℕ ↦ (m, r))
+    convert hswap.comp_injective (i := fun r : ℕ ↦ (m, r))
         (fun _ _ h ↦ congrArg Prod.snd h)
+    all_goals first | rfl | (funext r; simp [Function.comp_apply])
   exact norm_tsum_le_tsum_norm hfixedNorm
 
 theorem ons_mvSeriesEval_decFormalLog

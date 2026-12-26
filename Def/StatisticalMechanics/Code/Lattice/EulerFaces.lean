@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.Cyclomatic.Part2
 open Finset Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/EulerFaces.lean -/
 /-

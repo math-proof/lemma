@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.TorusSpinSectors.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.SpinCharacter
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/SpinCharacter.lean -/
 /-

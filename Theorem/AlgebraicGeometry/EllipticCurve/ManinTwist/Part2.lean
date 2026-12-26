@@ -44,6 +44,22 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private lemma cubic_monic (W : WeierstrassCurve F) : (cubic W).Monic := by
+  unfold cubic
+  monicity <;> norm_num
+
+private lemma cubic_natDegree (W : WeierstrassCurve F) : (cubic W).natDegree = 3 := by
+  unfold cubic
+  compute_degree <;> norm_num
+
+private lemma duplicationNumerator_eq (W : WeierstrassCurve F) :
+    duplicationNumerator W =
+      (cubic W).derivative ^ 2 - C 4 * (C W.a₂ + C 2 * X) * cubic W := by
+  simp only [duplicationNumerator, cubic, derivative_add, derivative_pow,
+    derivative_X, derivative_C, derivative_mul, map_ofNat]
+  simp only [C_eq_natCast, C_ofNat, map_mul, map_sub, map_pow]
+  ring
+
 lemma delta_eq_sixteen_mul_cubic_discr
     (W : WeierstrassCurve F) [W.IsCharNeTwoNF] :
     W.Δ = 16 * (cubic W).discr := by

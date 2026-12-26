@@ -30,12 +30,14 @@ theorem fkIsingSquareWiredCompletedLoopGraph_adj_iff
     (fkIsingSquareWiredCompletedLoopGraph n hn omega).Adj x y ↔
       y = fkIsingSquareWiredTransitionEquiv n hn omega x ∨
       y = fkIsingSquareWiredCompletedIncidenceEquiv n x := by
+  change (fkIsingSquareWiredCompletedLoopGraph n hn omega).Adj x y ↔
+      y = fkIsingSquareWiredTransitionMate n hn omega x ∨
+      y = fkIsingSquareWiredCompletedIncidenceEquiv n x
   cases x <;> cases y <;>
     simp [fkIsingSquareWiredCompletedLoopGraph,
-      fkIsingSquareWiredLoopGraph, fkIsingSquareWiredTransitionEquiv,
-      fkIsingSquareWiredCompletedIncidenceEquiv, SimpleGraph.edge_adj,
-      fkIsingSquareWiredTransitionMate, fkIsingSquareWiredIncidenceMate,
-      or_comm]
+      fkIsingSquareWiredLoopGraph, fkIsingSquareWiredCompletedIncidenceEquiv,
+      SimpleGraph.edge_adj, fkIsingSquareWiredTransitionMate,
+      fkIsingSquareWiredIncidenceMate, or_comm]
 
 theorem fkIsingSquareWiredCompletedLoopGraph_adj_color_ne
     (n : Nat) (hn : 0 < n)

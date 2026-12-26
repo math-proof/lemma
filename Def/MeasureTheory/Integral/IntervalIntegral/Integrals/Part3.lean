@@ -9,7 +9,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Lemma.Vector.Zero.eq.Replicate
 public import Lemma.Tensor.Eq.is.EqDataS
 public import Instance.Data.Tensor.Tensor
-public import Instance.MeasureTheory.Integral.IntervalIntegral.Integrals.Part2
+public import Def.MeasureTheory.Integral.IntervalIntegral.Integrals.Part2
+public import Instance.SMul.Type.Tensor
 
 @[expose] public section
 

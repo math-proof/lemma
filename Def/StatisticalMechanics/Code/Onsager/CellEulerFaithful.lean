@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.WalkCellBoundary
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanClusterBridge.Part8
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CellEulerFaithful.lean -/
 /-

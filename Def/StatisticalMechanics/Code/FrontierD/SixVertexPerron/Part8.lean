@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPerron.Part8
 open Finset Matrix
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/SixVertexPerron.lean -/
 /-

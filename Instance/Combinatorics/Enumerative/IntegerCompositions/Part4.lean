@@ -1,11 +1,11 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.IntegerCompositions.Part5
+public import Instance.Fintype.OfSize
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
-
-
 public section
+
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -67,12 +67,6 @@ See the source LaTeX file `AlgebraicCombinatorics/tex/FPS/IntegerCompositions.te
 namespace AlgebraicCombinatorics
 
 namespace Composition
-
-/--
-The set of all compositions of `n` is finite.
--/
-instance fintypeOfSize (n : ℕ) : Fintype (ofSize n) :=
-  Fintype.ofEquiv _ (equivMathlib n).symm
 
 end Composition
 end AlgebraicCombinatorics

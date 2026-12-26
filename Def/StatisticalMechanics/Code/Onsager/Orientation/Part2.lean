@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.WalkCellBridge
 public import Theorem.StatisticalMechanics.Code.Onsager.Orientation
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/Orientation.lean -/
 /-

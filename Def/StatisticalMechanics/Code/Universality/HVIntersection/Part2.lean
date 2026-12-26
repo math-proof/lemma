@@ -12,7 +12,7 @@ open Set MeasureTheory SimpleGraph
 open scoped ENNReal NNReal
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/HVIntersection.lean -/
 /-

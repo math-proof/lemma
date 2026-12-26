@@ -4,7 +4,8 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Instance.NumberTheory.NumberField.RayClass.Modulus.Part2
+public import Theorem.NumberTheory.NumberField.RayClass.Modulus.Part2
+public import Instance.CommMonoid.Modulus
 
 @[expose] public section
 

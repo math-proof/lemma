@@ -13,7 +13,12 @@ module
 public import Mathlib
 public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
 public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
-public import Instance.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
+public import Instance.RigidCategory.Vec
+public import Instance.LeftRigidCategory.Vec
+public import Instance.LocallyFiniteCategory.Type.Vec
+public import Instance.MultitensorCategory.Type.Vec
 
 @[expose] public section
 set_option maxHeartbeats 800000

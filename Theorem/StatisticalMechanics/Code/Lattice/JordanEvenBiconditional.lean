@@ -31,7 +31,7 @@ theorem jeb_degree_induce_eq_of_neighborSet_subset {V : Type*} (H : SimpleGraph 
     @SimpleGraph.degree _ (H.induce s) v (jeb_induceLF H s v) = H.degree ↑v := by
   classical
   have e : ((H.induce s).neighborSet v) ≃ (H.neighborSet ↑v) :=
-    (Equiv.setCongr (H.neighborSet_induce s v)).trans
+    (Set.equivOfEq (H.neighborSet_induce s v)).trans
       { toFun := fun w => ⟨↑(w : s), w.2⟩
         invFun := fun w => ⟨⟨↑(w : V), hsub w.2⟩, w.2⟩
         left_inv := fun w => by ext; rfl
@@ -54,7 +54,7 @@ theorem jeb_degree_induce_eq' {V : Type*} (H : SimpleGraph V) [SimpleGraph.Local
     (H.induce s).degree v = H.degree ↑v := by
   classical
   have e : ((H.induce s).neighborSet v) ≃ (H.neighborSet ↑v) :=
-    (Equiv.setCongr (H.neighborSet_induce s v)).trans
+    (Set.equivOfEq (H.neighborSet_induce s v)).trans
       { toFun := fun w => ⟨↑(w : s), w.2⟩
         invFun := fun w => ⟨⟨↑(w : V), hsub w.2⟩, w.2⟩
         left_inv := fun w => by ext; rfl

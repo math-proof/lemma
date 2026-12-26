@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Def.Matrix_Fin.FunctionFinS
 import Lemma.Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append
 import Lemma.Vector.All_LeGetS.et.All_ImpAll_LeGetS
@@ -36,7 +37,7 @@ private lemma main
   have hx (p : Fin n) : x p =
       if -(l : ℤ) ≤ (p : ℤ) - i ∧ (p : ℤ) - i ≤ u then (A i p : ℝ*) else (A i p : ℝ*) - ∞ := by
     simp only [x, Matrix.add_apply, Matrix.mul_scalar_apply, Matrix.sub_apply,
-      Matrix.band_part, Matrix.of_apply, Nat.cast_one, one_dvd, and_true]
+      BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one, one_dvd, and_true]
     split <;> simp
     exact (_root_.sub_eq_add_neg _ _).symm
   have hy (q : Fin m) : y q = B i q - v i 0 := rfl
@@ -86,3 +87,4 @@ private lemma main
 
 
 -- created on 2026-12-23
+-- updated on 2026-12-25

@@ -1,7 +1,6 @@
 module
 
-public import Mathlib
-public import Theorem.RingTheory.DedekindDomain.AdicCompletionIntegers
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 
 public section
 
@@ -48,9 +47,9 @@ public theorem map_asIdeal_eq_maximalIdeal
     intro r hr
     exact hmem r hr
   · have hspan : Ideal.span {(algebraMap A ↥(v.adicCompletionIntegers K)) π} ≤
-    Ideal.map (algebraMap A ↥(v.adicCompletionIntegers K)) v.asIdeal := by
-    rw [Ideal.span_singleton_le_iff_mem]
-    exact Ideal.mem_map_of_mem _ hπmem
+      Ideal.map (algebraMap A ↥(v.adicCompletionIntegers K)) v.asIdeal := by
+      rw [Ideal.span_singleton_le_iff_mem]
+      exact Ideal.mem_map_of_mem _ hπmem
     have hsub : IsLocalRing.maximalIdeal ↥(v.adicCompletionIntegers K) ≤
       Ideal.span {(algebraMap A ↥(v.adicCompletionIntegers K)) π} := by
       intro x hx

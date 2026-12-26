@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.KWPhaseLemma5
 public import Theorem.StatisticalMechanics.Code.Onsager.KWSpectral.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/ShermanPhaseAssembly.lean -/
 /-

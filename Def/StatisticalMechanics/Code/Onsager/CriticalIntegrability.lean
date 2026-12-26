@@ -6,7 +6,7 @@ open scoped Real
 open MeasureTheory Interval
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CriticalIntegrability.lean -/
 /-

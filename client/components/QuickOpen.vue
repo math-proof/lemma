@@ -54,8 +54,11 @@ const self = new Vue({
       files: filesCache,
       loading: false,
       // Exact repo-relative path validated outside the git index (ignored
-      // files such as tmp/*.md are absent from api/files.json).
+      // files such as tmp/*.md are absent from api/files.json). For a pasted
+      // absolute path, `probedQuery` is the raw query and `probedPath` is the
+      // longest repo-relative suffix that exists on disk.
       probedPath: '',
+      probedQuery: '',
       probedExists: false,
     };
   },
@@ -94,14 +97,14 @@ const self = new Vue({
       }
       scored.sort((a, b) => (a.s - b.s) || (a.len - b.len) || a.p.localeCompare(b.p));
       const out = scored.slice(0, 100).map((x) => x.p);
+      if (this.probedExists && this.probedQuery === raw) {
+        const at = out.indexOf(this.probedPath);
+        if (at >= 0) out.splice(at, 1);
+        out.unshift(this.probedPath);
+      }
       // An absolute path outside the repo (e.g. a Lean toolchain source under
       // ~/.elan) is not in the index; offer the path itself so Enter opens it.
       if (!out.length && raw.startsWith('/')) return [raw];
-      if (this.probedExists && this.probedPath === raw) {
-        const at = out.indexOf(raw);
-        if (at >= 0) out.splice(at, 1);
-        out.unshift(raw);
-      }
       return out;
     },
   },
@@ -121,21 +124,37 @@ const self = new Vue({
   },
 
   methods: {
-    /* Gitignored files are intentionally absent from api/files.json. When the
-       query is an exact repo-relative path, stat it through the same safe
-       endpoint Explorer uses; a hit adds a single row without indexing tmp/. */
+    /* Gitignored files are intentionally absent from api/files.json. Stat an
+       exact repo-relative path through the same safe endpoint Explorer uses;
+       a hit adds a single row without indexing tmp/ or .lake/packages. */
     probeExactPath() {
       const raw = parseTarget(this.query).path;
       const seq = (this._probeSeq || 0) + 1;
       this._probeSeq = seq;
       this.probedPath = '';
+      this.probedQuery = '';
       this.probedExists = false;
-      if (!raw || raw.startsWith('/') || raw.includes('\n')) return;
-      if (!raw.includes('/') && !/\.[A-Za-z0-9]+$/.test(raw)) return;
-      axios.post('api/exists.json', { paths: [raw] }).then(({ data }) => {
+      if (!raw || raw.includes('\n')) return;
+      let paths;
+      if (raw.startsWith('/')) {
+        // An OS-absolute path may still point inside the checkout (e.g. a
+        // gitignored `.lake/packages` source). Only the suffix after the repo
+        // root is a valid api/git/file.json path, so stat every suffix from
+        // longest to shortest. Paths outside the repo have no such hit and
+        // stay absolute for api/file/external.json.
+        const parts = raw.split('/').filter(Boolean);
+        paths = parts.map((_, i) => parts.slice(i).join('/')).filter(Boolean);
+      } else {
+        if (!raw.includes('/') && !/\.[A-Za-z0-9]+$/.test(raw)) return;
+        paths = [raw];
+      }
+      if (!paths.length) return;
+      axios.post('api/exists.json', { paths }).then(({ data }) => {
         if (this._probeSeq !== seq || parseTarget(this.query).path !== raw) return;
-        if (data?.exists?.[raw] === true) {
-          this.probedPath = raw;
+        const hit = paths.find((p) => data?.exists?.[p] === true);
+        if (hit) {
+          this.probedPath = hit;
+          this.probedQuery = raw;
           this.probedExists = true;
         }
       }).catch(() => { /* not a readable path — keep index results */ });

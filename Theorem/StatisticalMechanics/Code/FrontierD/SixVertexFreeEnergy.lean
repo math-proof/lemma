@@ -73,8 +73,11 @@ theorem sixVertexSector_eigenvalues₀_ne_top_of_ne {N n : ℕ} (hn : n ≤ N)
     apply b.orthonormal.ne_zero i0
     exact congrArg Subtype.val hu0
   have hfin : Module.finrank ℝ S = 1 := by
-    simpa [S, T, A, top, hA, i0] using
-      sixVertexSectorTop_eigenspace_finrank hn hc
+    change Module.finrank ℝ (Module.End.eigenspace T top) = 1
+    have htop : top = sixVertexSectorTopEigenvalue N n hn c := by
+      dsimp [top, hA, i0, sixVertexSectorTopEigenvalue]
+    rw [htop]
+    simpa [T, A] using sixVertexSectorTop_eigenspace_finrank hn hc
   have hspan : ℝ ∙ u = ⊤ :=
     (finrank_eq_one_iff_of_nonzero u hune).mp hfin
   have hwspan : w ∈ ℝ ∙ u := by
@@ -113,7 +116,7 @@ theorem sixVertexSector_trace_div_top_pow_tendsto_one
   let i0 := sixVertexSectorTopIndex N n hn
   let top := hA.eigenvalues₀ i0
   have htoppos : 0 < top := by
-    simpa [top, hA, i0] using sixVertexSectorTopEigenvalue_pos hn hc
+    simpa [top, hA, i0, sixVertexSectorTopEigenvalue] using sixVertexSectorTopEigenvalue_pos hn hc
   have htrace (M : ℕ) :
       Matrix.trace (A ^ M) =
         ∑ i : Fin (Fintype.card (SixVertexSector N n)),
@@ -131,12 +134,12 @@ theorem sixVertexSector_trace_div_top_pow_tendsto_one
       Tendsto (fun M : ℕ => (hA.eigenvalues₀ i / top) ^ M)
         atTop (nhds 0) := by
     have hine : hA.eigenvalues₀ i ≠ top := by
-      simpa [hA, top, i0] using
+      simpa [hA, top, i0, sixVertexSectorTopEigenvalue] using
         sixVertexSector_eigenvalues₀_ne_top_of_ne hn hc i hi
     have hei : Module.End.HasEigenvalue T (hA.eigenvalues₀ i) := by
       exact hT.hasEigenvalue_eigenvalues finrank_euclideanSpace i
     have hstrict : |hA.eigenvalues₀ i| < top := by
-      simpa [T, A, hA, top, i0] using
+      simpa [T, A, hA, top, i0, sixVertexSectorTopEigenvalue] using
         sixVertexSector_eigenvalue_abs_lt_top hn hc hei hine
     apply tendsto_pow_atTop_nhds_zero_of_abs_lt_one
     rw [abs_div, abs_of_pos htoppos]
@@ -173,7 +176,7 @@ theorem sixVertexSector_trace_div_top_pow_tendsto_one
     exact Filter.Eventually.of_forall fun M => (hsplit M).symm
   apply hall.congr'
   filter_upwards [] with M
-  simpa [A, top, hA, i0] using (hformula M).symm
+  simpa [A, top, hA, i0, sixVertexSectorTopEigenvalue] using (hformula M).symm
 
 
 theorem sixVertexSector_trace_pow_pos {N n : ℕ} (hn : n ≤ N)
@@ -205,7 +208,7 @@ theorem sixVertexSector_log_trace_div_height_tendsto_log_top
     exact div_pos (sixVertexSector_trace_pow_pos hn hc M) (pow_pos htoppos M)
   have hlognorm : Tendsto (fun M => Real.log (normalized M)) atTop (nhds 0) := by
     have h := (Real.continuousAt_log one_ne_zero).tendsto.comp hnorm
-    simpa using h
+    simpa [Function.comp_def] using h
   have hsmall : Tendsto (fun M : ℕ => Real.log (normalized M) / (M : ℝ))
       atTop (nhds 0) :=
     hlognorm.div_atTop tendsto_natCast_atTop_atTop

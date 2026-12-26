@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part2
+public import Def.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part2
+public import Instance.Decidable.GrahamC4ReachWithin
 
 @[expose] public section
 

@@ -25,6 +25,7 @@ import { cls } from "./lemmaSection.js";
 import {
   classNameOfType,
   compileForDefPath,
+  laurentNotationWarnings,
   namespaceName,
   unwrappedCommand,
 } from "./defPath.js";
@@ -224,7 +225,7 @@ export function classPaths(filePath, options = {}) {
     }
     classes.push({
       name,
-      ...declarationWarnings(node, name),
+      ...declarationWarnings(node, name, laurentNotationWarnings(node)),
       line: node.line,
       namespace: suggestion.namespace,
       typeName: suggestion.typeName,

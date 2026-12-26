@@ -1,6 +1,8 @@
 import Def.Data.Tensor.Repeat
 import Notation.Logic.SEq
-import Instance.HEqual.NDArray.NDArray
+import Def.Data.Tensor.Defs
+import Def.Logic.SEq
+import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual
 
 

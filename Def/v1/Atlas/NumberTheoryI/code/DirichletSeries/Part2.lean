@@ -12,7 +12,8 @@ module
 
 public import Class.v1.Atlas.NumberTheoryI.code.ProductFormula
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ProductFormula
-public import Instance.v1.Atlas.NumberTheoryI.code.DirichletSeries.Part2
+public import Theorem.v1.Atlas.NumberTheoryI.code.DirichletSeries
+public import Instance.CommGroup.ArakelovDivisor_HG
 
 @[expose] public section
 

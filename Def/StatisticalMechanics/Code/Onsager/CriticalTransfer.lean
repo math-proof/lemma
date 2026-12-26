@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Ising.PressureBCIndep
 public import Theorem.StatisticalMechanics.Code.Onsager.CriticalTransfer
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CriticalTransfer.lean -/
 /-

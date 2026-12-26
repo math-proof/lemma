@@ -48,8 +48,14 @@ lemma ofHom_toSpanSingleton_ne_zero (X : FGModuleCat.{u} k) (v : X) (hv : v ≠ 
       (0 : FGModuleCat.of k k ⟶ X) := by
   intro h; apply hv
   have key : LinearMap.toSpanSingleton k (↑X) v = (0 : k →ₗ[k] X) := by
-    have := congr_arg (fun f => f.hom.hom) h
-    simpa using this
+    have h' := congrArg (fun f : FGModuleCat.of k k ⟶ X => f.hom.hom) h
+    change (FGModuleCat.ofHom (LinearMap.toSpanSingleton k (↑X) v)).hom.hom =
+      (0 : FGModuleCat.of k k ⟶ X).hom.hom at h'
+    have h0 : ModuleCat.Hom.hom' (0 : ModuleCat.of k k ⟶ ModuleCat.of k X) =
+        (0 : k →ₗ[k] X) := rfl
+    simpa [FGModuleCat.ofHom, ModuleCat.ofHom, ModuleCat.Hom.hom,
+      ConcreteCategory.hom, ConcreteCategory.ofHom, InducedCategory.Hom.hom,
+      ModuleCat.Hom.hom', h0] using h'
   have := congr_fun (congr_arg DFunLike.coe key) (1 : k)
   simpa [LinearMap.toSpanSingleton_apply] using this
 

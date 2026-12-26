@@ -3,7 +3,7 @@ public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWir
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareExhaustive.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredExhaustive.lean -/
 /-

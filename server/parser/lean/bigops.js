@@ -63,7 +63,7 @@ export class LeanBigOperator extends LeanArgs {
 
     is_indented() {
         const parent = this.parent;
-        return parent instanceof L.LeanArgsCommaNewLineSeparated ||
+        return L.LeanArgsCommaSeparated.startsNewLine(this) ||
             parent instanceof L.LeanArgsNewLineSeparated ||
             parent instanceof L.LeanStatements ||
             L.LeanIte.branchIndented(this);
@@ -319,9 +319,11 @@ export class LeanBigOperator extends LeanArgs {
     }
 
     /** Names bound by this operator (`k ∈ s`, `k : ℕ`, `i < n`, `x = x₀`, or a bare `k`). */
-    binderNames() {
-        let b = this.bound;
-        if (b instanceof L.LeanArgsSpaceSeparated) b = b.args[0];
+    binderNames(b = this.bound) {
+        // In a quantifier, juxtaposed binders introduce names in source order.
+        // Other big operators can carry a domain modifier after a single binder.
+        if (b instanceof L.LeanArgsSpaceSeparated && !(this instanceof L.LeanQuantifier))
+            b = b.args[0];
         if (b instanceof L.LeanParenthesis) b = b.arg;
         if (
             b instanceof L.Lean_in ||
@@ -334,6 +336,8 @@ export class LeanBigOperator extends LeanArgs {
         ) {
             b = b.lhs;
         }
+        if (this instanceof L.LeanQuantifier && b instanceof L.LeanArgsSpaceSeparated)
+            return b.args.flatMap(arg => this.binderNames(arg));
         if (b && typeof b.text === 'string' && b.text !== '') return [b.text];
         return [];
     }
@@ -893,7 +897,7 @@ export class Lean_int extends LeanBigOperator {
         if (node instanceof Lean_int) return null;
         if (node instanceof L.LeanArgsSpaceSeparated ||
             node instanceof L.LeanArgsNewLineSeparated ||
-            node instanceof L.LeanArgsCommaNewLineSeparated) {
+            node instanceof L.LeanArgsCommaSeparated) {
             for (let i = node.args.length - 1; i >= 0; i--) {
                 if (node.args[i] instanceof L.LeanCaret) continue;
                 return Lean_int.trailingPartial(node.args[i]);
@@ -1765,7 +1769,7 @@ export class LeanStack extends LeanBigOperator {
 
     is_indented() {
         const {parent} = this;
-        return parent instanceof L.LeanStatements || L.LeanIte.branchIndented(this) || parent instanceof L.LeanArgsNewLineSeparated || parent instanceof L.LeanArgsCommaNewLineSeparated;
+        return parent instanceof L.LeanStatements || L.LeanIte.branchIndented(this) || parent instanceof L.LeanArgsNewLineSeparated || L.LeanArgsCommaSeparated.startsNewLine(this);
     }
 
     latexArgs(syntax) {

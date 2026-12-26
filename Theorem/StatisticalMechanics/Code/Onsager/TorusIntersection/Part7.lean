@@ -159,24 +159,24 @@ theorem ons_zeroFlux_intersection_eq_zero
           ons_verticalZBit G (p.1, p.2 - 1)) =
         ∑ p : ZMod L × ZMod L,
           ons_zeroFluxPotential F p * ons_verticalZBit G p := by
-    simpa [sub_eq_add_neg] using
-      (Equiv.sum_comp
+    have hshift := Equiv.sum_comp
         (Equiv.prodCongr (Equiv.refl (ZMod L))
           (Equiv.addRight (-1 : ZMod L)))
         (fun p : ZMod L × ZMod L ↦
-          ons_zeroFluxPotential F p * ons_verticalZBit G p))
+          ons_zeroFluxPotential F p * ons_verticalZBit G p)
+    simpa [Prod.map, sub_eq_add_neg] using hshift
   have hhshift :
       (∑ p : ZMod L × ZMod L,
         ons_zeroFluxPotential F (p.1 - 1, p.2) *
           ons_horizontalZBit G (p.1 - 1, p.2)) =
         ∑ p : ZMod L × ZMod L,
           ons_zeroFluxPotential F p * ons_horizontalZBit G p := by
-    simpa [sub_eq_add_neg] using
-      (Equiv.sum_comp
+    have hshift := Equiv.sum_comp
         (Equiv.prodCongr (Equiv.addRight (-1 : ZMod L))
           (Equiv.refl (ZMod L)))
         (fun p : ZMod L × ZMod L ↦
-          ons_zeroFluxPotential F p * ons_horizontalZBit G p))
+          ons_zeroFluxPotential F p * ons_horizontalZBit G p)
+    simpa [Prod.map, sub_eq_add_neg] using hshift
   simp_rw [← ons_zeroFluxPotential_horizontal_boundary L F hF,
     ← ons_zeroFluxPotential_vertical_boundary L F hF, add_mul]
   calc

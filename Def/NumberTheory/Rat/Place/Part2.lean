@@ -4,7 +4,9 @@ module
 
 public import Mathlib.NumberTheory.Ostrowski
 public import Mathlib.NumberTheory.Padics.PadicNumbers
-public import Instance.NumberTheory.Rat.Place.Part2
+public import Abbrev.NumberTheory.Rat.Place
+public import Instance.NormedField.CompletedField
+public import Instance.CompleteSpace.CompletedField
 
 @[expose] public section
 

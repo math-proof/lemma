@@ -4,7 +4,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosureDuality.P
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsHoleFreeBoundary.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.KramersWannierClose.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.fwrfaceregion.Part3
-public import Instance.StatisticalMechanics.Code.Ising.KWGeometricDual.Part5
+public import Def.StatisticalMechanics.Code.Ising.KWGeometricDual.Part7
+public import Instance.LocallyFinite.Kwg_componentBoundaryGraph
 open scoped BigOperators
 open Finset SimpleGraph Set
 

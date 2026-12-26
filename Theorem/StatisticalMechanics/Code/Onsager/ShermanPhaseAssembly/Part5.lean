@@ -102,7 +102,8 @@ theorem ons_spinWalkRoot_eq_eliminationProduct
     ext d2 d1
     simp [ons_maskMatrix]
   rw [hall, hzero, ons_detWalkRoot_zero, one_mul] at hiter
-  simpa [ons_spinWalkRoot, ons_maskMatrix, es] using hiter
+  convert hiter
+  all_goals first | rfl | simp [ons_spinWalkRoot, ons_maskMatrix, es]
 
 
 theorem ons_KWmatPhase_det_eq_A_mul_firstReturn_sq_Sherman_small

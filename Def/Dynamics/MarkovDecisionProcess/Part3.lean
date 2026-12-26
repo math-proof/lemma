@@ -1,7 +1,8 @@
 module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Def.Dynamics.MarkovRewardProcess.Part4
-public import Instance.Dynamics.MarkovDecisionProcess.Part2
+public import Def.Dynamics.MarkovDecisionProcess.Part2
+public import Instance.IsMarkovKernel.Pi_kernel₁
 open MeasureTheory ProbabilityTheory
 
 

@@ -9,7 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Matching
 public import Mathlib.Data.Nat.Fib.Basic
 public import Def.NumberTheory.PellNumberSequence
 public import Mathlib.Tactic.Ring
-public import Instance.Combinatorics.Enumerative.W4PathDominoTilings.Part2
+public import Def.Combinatorics.Enumerative.W4PathDominoTilings.Part2
+public import Instance.Fintype.HorizPairing
 
 @[expose] public section
 

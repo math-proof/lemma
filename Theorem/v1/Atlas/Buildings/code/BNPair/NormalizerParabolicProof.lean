@@ -4,7 +4,7 @@ public import Def.v1.Atlas.Buildings.code.BNPair.ParabolicDefs.Part2
 public import Theorem.Nat.NonemptyBruhatCell
 public import Theorem.Nat.In_BruhatCell1.of.In_B
 public import Lemma.Nat.Simple.ne.One
-public import Theorem.Nat.In_BruhatCell.of.In_BruhatCell
+public import Lemma.Nat.In_BruhatCell.of.In_BruhatCell
 public import Lemma.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellDisjointProof

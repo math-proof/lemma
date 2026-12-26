@@ -1,7 +1,7 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
 public import Theorem.Nat.In_BruhatCell1.of.In_B
-public import Theorem.Nat.In_BruhatCell.of.In_BruhatCell
+public import Lemma.Nat.In_BruhatCell.of.In_BruhatCell
 public import Lemma.Nat.Simple.ne.One
 public import Theorem.Set.SetMul_SetMul
 public import Lemma.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB

@@ -24,11 +24,9 @@ variable {V : Type*} [Finite V] [DecidableEq V]
 
 
 theorem isBridge_iff_not_reachable_deleteEdges (G : SimpleGraph V) {a b : V}
-    (he : s(a, b) ∈ G.edgeSet) :
-    G.IsBridge s(a, b) ↔ ¬ (G.deleteEdges {s(a, b)}).Reachable a b := by
-  rw [isBridge_iff]
-  have hadj : G.Adj a b := by rwa [SimpleGraph.mem_edgeSet] at he
-  simp [hadj]
+    (_he : s(a, b) ∈ G.edgeSet) :
+    G.IsBridge s(a, b) ↔ ¬ (G.deleteEdges {s(a, b)}).Reachable a b :=
+  isBridge_iff
 
 
 theorem faceCount_deleteEdges_of_not_isBridge (G : SimpleGraph V) {a b : V}

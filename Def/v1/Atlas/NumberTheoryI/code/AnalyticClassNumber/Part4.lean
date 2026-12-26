@@ -17,7 +17,8 @@ public import Mathlib.Algebra.Group.Subgroup.Order
 public import Mathlib.RingTheory.Ideal.NatInt
 public import Mathlib.Data.Set.Card.Arithmetic
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-public import Instance.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part3
+public import Instance.NumberField.FixedFieldOfCharacterSubgroup
 open scoped Classical
 open Filter Topology Asymptotics Set MeasureTheory NumberField NNReal Complex
 open NumberField.InfinitePlace NumberField.Units

@@ -1,10 +1,12 @@
 module
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part39
 public import Mathlib.Logic.Equiv.Fintype
-public import Instance.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part3
+public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part15
+public import Instance.DecidableRel.FkIsingSquareWiredBoundaryForward
+public import Instance.DecidableRel.FkIsingSquareWiredBoundaryReverse
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredCompletion.lean -/
 /-

@@ -148,7 +148,7 @@ theorem ons_KWmatPhase_det_eq_prod (L : ℕ) [NeZero L] [Fact (1 < L)]
           intro hdir
           apply hpq
           apply Prod.ext
-          · apply Prod.ext <;> dsimp only at hg ⊢
+          · apply Prod.ext
             · exact sub_eq_zero.mp (congrArg Prod.fst hg)
             · exact sub_eq_zero.mp (congrArg Prod.snd hg)
           · exact hdir

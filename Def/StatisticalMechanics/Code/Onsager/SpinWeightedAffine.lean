@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.SpinWeightedTarget.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.SpinWeightedAffine
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/SpinWeightedAffine.lean -/
 /-

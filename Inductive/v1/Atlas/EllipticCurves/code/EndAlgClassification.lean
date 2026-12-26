@@ -12,18 +12,7 @@ module
 
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.Algebra.Quaternion
-public import Mathlib.Algebra.QuaternionBasis
-public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
-public import Instance.v1.Atlas.EllipticCurves.code.EndomorphismAlgebra.Part2
-public import Mathlib.RingTheory.Flat.Localization
-public import Mathlib.RingTheory.SimpleRing.Basic
-public import Def.v1.Atlas.EllipticCurves.code.EndAlgClassification
 open Module
-open scoped Quaternion TensorProduct
 
 /-- Albert's classification of finite-dimensional positive-definite involution `ℚ`-algebras `A`:
 either `A = ℚ` (dimension `1`), or `A` is an imaginary quadratic field (dimension `2` with a

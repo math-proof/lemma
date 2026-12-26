@@ -162,7 +162,8 @@ public theorem vanish_stirling_sum : ∀ (N t s : ℕ), t < N →
           rw [hB0]
           ring
         · have hNT : (↑N' + 1 : ℤ) = (↑t' + 1 : ℤ) := by
-          exact_mod_cast (by omega : N' + 1 = t' + 1)
+            have hEq : N' = t' := by omega
+            omega
           rw [hNT]
           ring
 
@@ -253,7 +254,7 @@ public theorem rStirlingFirst_succ
     have hQ0 : (((Polynomial.X : Polynomial ℕ) ^ r *
       ∏ k ∈ Finset.Ico r n,
         ((Polynomial.X : Polynomial ℕ) + Polynomial.C k))).coeff 0 = 0 :=
-      rStirlingFirst_zero_of_pos n r hr
+      rStirlingFirst_zero_of_pos (N := n) (r := r) hr
     rw [hQX0, hQ0]
     ring
   | succ m' =>
@@ -301,7 +302,12 @@ public theorem rStirlingFirst_eq_alternating_sum
       ring
     · by_cases hlt : m < r
       · have hLHS0 : (-1 : Int) ^ r * (rStirlingFirst r m r : Int) = 0 := by
-        simp [rStirlingFirst_self m r, heq]
+          have hself : rStirlingFirst r m r = if m = r then 1 else 0 := by
+            unfold rStirlingFirst
+            rw [Finset.Ico_self, Finset.prod_empty, mul_one]
+            exact Polynomial.coeff_X_pow r m
+          rw [hself]
+          simp [heq]
         have hbij : (∑ k ∈ Finset.Icc r (r + r - m),
           ((Nat.stirlingFirst r (m + (k - r)) : Int) *
             (Nat.stirlingSecond (k - 1) (r - 1) : Int) * (-1 : Int) ^ k)) =
@@ -370,7 +376,12 @@ public theorem rStirlingFirst_eq_alternating_sum
         simp
       · have hgt : r < m := by omega
         have hLHS0 : (-1 : Int) ^ r * (rStirlingFirst r m r : Int) = 0 := by
-          simp [rStirlingFirst_self m r, heq]
+          have hself : rStirlingFirst r m r = if m = r then 1 else 0 := by
+            unfold rStirlingFirst
+            rw [Finset.Ico_self, Finset.prod_empty, mul_one]
+            exact Polynomial.coeff_X_pow r m
+          rw [hself]
+          simp [heq]
         have hempty : Finset.Icc r (r + r - m) = ∅ :=
           Finset.Icc_eq_empty (by omega)
         rw [hLHS0, hempty, Finset.sum_empty]
@@ -384,7 +395,7 @@ public theorem rStirlingFirst_eq_alternating_sum
     by_cases hm0 : m = 0
     · subst hm0
       have hL0 : (-1 : Int) ^ r * (rStirlingFirst (n + 1) 0 r : Int) = 0 := by
-        rw [rStirlingFirst_zero_of_pos (n + 1) r hr1, Nat.cast_zero, mul_zero]
+        rw [rStirlingFirst_zero_of_pos (N := n + 1) (r := r) hr1, Nat.cast_zero, mul_zero]
       rw [hL0]
       have hb0 : n + 1 + r - 0 = (n + 1) + r := by omega
       rw [hb0]
@@ -433,7 +444,7 @@ public theorem rStirlingFirst_eq_alternating_sum
       simp
     · obtain ⟨m', hm'⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
       rw [hm']
-      have h5 := rStirlingFirst_succ n (m' + 1) r hr1 hnr
+      have h5 := rStirlingFirst_succ (n := n) (m := m' + 1) (r := r) hr1 hnr
       rw [Nat.add_sub_cancel] at h5
       have hL : (-1 : Int) ^ r * (rStirlingFirst (n + 1) (m' + 1) r : Int) =
         (-1 : Int) ^ r * (rStirlingFirst n m' r : Int) +

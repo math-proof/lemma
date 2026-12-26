@@ -33,7 +33,7 @@ variable (E : WeierstrassCurve.Affine F)
 `End(E) ⊗_ℤ ℚ`. This realises Definition 12.2 of Sutherland's *Elliptic Curves*:
 `End^0(E) := End(E) ⊗_ℤ ℚ`. -/
 noncomputable abbrev EndomorphismAlgebra : Type u :=
-  (EndRing E) ⊗[ℤ] ℚ
+  (EndRing (E := E)) ⊗[ℤ] ℚ
 
 end EndomorphismAlgebra
 end WeierstrassCurve.Affine

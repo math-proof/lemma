@@ -129,7 +129,8 @@ lemma map_fvMeasure_flip (η : ConfigSpace (Site d)) (n : ℕ)
         (fun τ => ENNReal.ofReal (fvProb (flipConfig η) n B β (-h) τ)
           • Measure.dirac (glue (flipConfig η) τ))]
   refine Finset.sum_congr rfl (fun τ _ => ?_)
-  rw [Measure.map_smul, Measure.map_dirac (glue η τ)]
+  rw [Measure.map_smul _ measurable_flipConfig.aemeasurable,
+    Measure.map_dirac' measurable_flipConfig]
   show ENNReal.ofReal (fvProb η n B β h τ) • Measure.dirac (flipConfig (glue η τ))
      = ENNReal.ofReal (fvProb (flipConfig η) n B β (-h) (flipInterior τ))
         • Measure.dirac (glue (flipConfig η) (flipInterior τ))

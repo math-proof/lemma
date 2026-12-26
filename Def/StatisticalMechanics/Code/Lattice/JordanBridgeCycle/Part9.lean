@@ -10,7 +10,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanBridgeCycle.Part9
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanBridgeCycle.lean -/
 /-

@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Section_3_1.Part2
+public import Abbrev.Analysis.Section_3_1
+public import Instance.HasSubset.Set
+public import Instance.HasSSubset.Set
 @[expose] public section
 
 set_option doc.verso.suggestions false

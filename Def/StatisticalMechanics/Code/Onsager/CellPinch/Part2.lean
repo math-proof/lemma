@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.CellEuler.Part3
 public import Instance.StatisticalMechanics.Code.Onsager.CellPinch
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CellPinch.lean -/
 /-

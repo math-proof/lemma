@@ -11,7 +11,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.Umlaufsatz.Part4
 open SimpleGraph Function Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/NoPinchDual.lean -/
 /-

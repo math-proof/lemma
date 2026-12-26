@@ -27,8 +27,9 @@ theorem fkIsingSquareWiredExhaustiveBoundaryDart_endpoint_mem_wiredArc
     fkIsingSquareWiredArc n
       (fkIsingSquareDartEndpoint n
         (fkIsingSquareWiredBoundaryDart n hn i)) := by
-  cases i <;>
-    simp [fkIsingSquareWiredBoundaryDart, fkIsingSquareWiredArc,
+  cases i <;> simp [fkIsingSquareWiredBoundaryDart]
+  all_goals
+    simp [fkIsingSquareDirectionDart_endpoint, fkIsingSquareWiredArc,
       fkIsingSquareMarkedA, fkIsingSquareMarkedB,
       fkIsingSquareLeftVerticalLower, fkIsingSquareLeftVerticalUpper]
 
@@ -50,8 +51,9 @@ theorem fkIsingSquareWiredShiftDart_label_eq_or_wired
     right
     have hs := fkIsingSquareWiredShiftDartEquiv_apply_boundary n hn i
     constructor
-    · simpa only [f, fkIsingSquareWiredBoundaryEmbedding] using
+    · convert
         fkIsingSquareWiredExhaustiveBoundaryDart_endpoint_mem_wiredArc n hn i
+      simp [f, fkIsingSquareWiredBoundaryEmbedding]
     · change fkIsingSquareWiredArc n
         (fkIsingSquareDartEndpoint n
           (fkIsingSquareWiredShiftDartEquiv n hn
@@ -161,7 +163,9 @@ theorem fkIsingSquareWiredTransitionMate_primalLabel_reachable
   | dart d =>
       simpa only [fkIsingSquareWiredExhaustiveCarrierPrimalLabel,
         fkIsingSquareWiredTransitionMate,
-        FKIsingDobrushinDomain.wiring] using
+        FKIsingDobrushinDomain.wiring,
+        fkIsingSquareWiredDobrushinDomain, fkIsingSquareDobrushinDomain,
+        fkIsingSquareCarrierPrimalLabel] using
           fkIsingSquare_localMate_primalLabel_reachable n hn omega d
   | bond d =>
       by_cases ha : d = fkIsingSquareWiredSourceDart n hn

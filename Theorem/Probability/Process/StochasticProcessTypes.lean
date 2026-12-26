@@ -5,7 +5,9 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Data.Matrix.Basic
 public import Class.Data.Set.Add
 public import Class.Data.Nat.GCD.Intfunc
-public import Instance.Probability.Process.StochasticProcessTypes.Part2
+public import Abbrev.Probability.Process.StochasticProcessTypes.Part3
+public import Instance.RowStochastic.Mul
+public import Instance.RowStochastic.Pow
 open Finset Matrix WithLp Set
 open scoped Matrix BigOperators
 

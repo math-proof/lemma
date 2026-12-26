@@ -1,7 +1,9 @@
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Vector.SEq.SEq.SEqUFnS
 import Def.Data.Tensor.Permute
-import Instance.HEqual.NDArray.NDArray
+import Def.Data.Tensor.Defs
+import Def.Logic.SEq
+import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual
 open Bool Vector
 

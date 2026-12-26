@@ -1,7 +1,13 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.Analysis.Section_3_1.Part5
+public import Def.Analysis.Section_3_1.Part2
+public import Instance.NatCast.Nat
+public import Instance.Coe.Nat.Nat
+public import Instance.NatCast.Object
+public import Instance.OfNat.Object.Type
+public import Instance.Coe.Set.Set_Object
+public import Instance.OfNat.Nat.Type
 public import Lemma.Set.In_Set.is.Eq
 public import Lemma.Set.In_Union.is.InOrIn
 open Chapter3.SetTheory.Set Chapter3.SetTheory Set

@@ -37,7 +37,7 @@ theorem pfd_numFaceComponents_eq_faceCount (P : PlanarZ2Subgraph)
     (K : SimpleGraph P.V) (hKP : K ≤ P.G) :
     Nat.card (whb_faceRegion (jei_pushGraph P K)).ConnectedComponent = faceCount K := by
   have h := kwg_card_face_eq_faceCount (pfdOpenPlanar P K hKP)
-  simpa only [kwg_Face, pfdOpenPlanar_imageGraph, pfdOpenPlanar_graph] using h
+  rwa [kwg_Face, pfdOpenPlanar_imageGraph, pfdOpenPlanar_graph] at h
 
 
 theorem pfd_numDualClusters_eq_faceCount (P : PlanarZ2Subgraph)

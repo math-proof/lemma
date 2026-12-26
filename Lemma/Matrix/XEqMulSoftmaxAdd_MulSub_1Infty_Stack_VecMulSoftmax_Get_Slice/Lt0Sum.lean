@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum
 import Def.Matrix.Matrix
 import Def.Matrix.Function
@@ -334,7 +335,7 @@ private lemma main
         Fin 1 → Fin n → ℝ)ᵀ) i k =
         (A.exp).band_part l u d i k / (A[i][β[i]:ζ[i]:d].exp).sum := rfl
     rw [hdiv]
-    simp only [Matrix.band_part, Matrix.of_apply, Matrix.exp, Exp.exp, Set.mem_Icc]
+    simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Matrix.exp, Exp.exp, Set.mem_Icc]
     split_ifs <;> simp_all
   have hMf (k : Fin n) :
     M i k =
@@ -445,4 +446,4 @@ private lemma main
 
 
 -- created on 2021-12-26
--- updated on 2026-12-17
+-- updated on 2026-12-25

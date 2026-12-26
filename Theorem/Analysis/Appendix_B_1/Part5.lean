@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Appendix_B_1.Part3
+public import Def.Analysis.Appendix_B_1.Part2
+public import Instance.Coe.PosintDecimal.Nat
 
 /-!
 # Analysis I, Appendix B.1: The decimal representation of natural numbers

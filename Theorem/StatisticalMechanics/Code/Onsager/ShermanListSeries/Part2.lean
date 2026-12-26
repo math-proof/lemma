@@ -63,7 +63,7 @@ theorem summable_listNormProd {alpha : Type*} (wt : alpha → ℂ)
     have hnonneg : 0 ≤ ∑' a : alpha, ‖wt a‖ :=
       tsum_nonneg (fun a : alpha => norm_nonneg (wt a))
     have hpow := summable_geometric_of_norm_lt_one
-      (K := ℝ) (by
+      (by
         rw [Real.norm_eq_abs, abs_of_nonneg hnonneg]
         exact hsmall)
     convert hpow using 1

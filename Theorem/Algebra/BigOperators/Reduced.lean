@@ -7,7 +7,9 @@ public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Finset.Max
 public import Def.Algebra.BigOperators.Reduced
 public import Instance.Algebra.BigOperators.Reduced
-public import Instance.Algebra.BigOperators.Reduced.Part2
+public import Class.Algebra.BigOperators.Reduced
+public import Instance.Reduce.Function_Real.Real
+public import Instance.Reduce.Function.Function
 public import Instance.Analysis.SpecialFunctions.Exponential
 
 public section

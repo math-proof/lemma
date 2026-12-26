@@ -35,7 +35,7 @@ theorem componentGraph_degree_even (K : Set (Site 2)) (f a : Site 2) :
     have hcard : Fintype.card ((componentGraph K f).neighborSet a)
         = (faceBoundaryGraph K).degree a := by
       rw [← SimpleGraph.card_neighborSet_eq_degree]
-      exact Fintype.card_congr (Equiv.setCongr (componentGraph_neighborSet_eq ha))
+      exact Fintype.card_congr (Set.equivOfEq (componentGraph_neighborSet_eq ha))
     rw [hcard]; exact degree_faceBoundaryGraph_even K a
   · rw [← SimpleGraph.card_neighborSet_eq_degree]
     have hempty : (componentGraph K f).neighborSet a = ∅ := componentGraph_neighborSet_empty ha
@@ -152,13 +152,11 @@ theorem dualCircuit_of_componentCovers {K : Set (Site 2)} {T : Finset (Site 2)}
       c.IsTrail ∧ ∀ e ∈ (faceBoundaryGraph K).edgeSet, e ∈ c.edges := by
   obtain ⟨c, htrail, hccov⟩ := componentEulerCircuit hsupp hf
   refine ⟨c.mapLe (componentGraph_le K f),
-    SimpleGraph.Walk.map_isTrail_of_injective (Function.injective_id) ?_, ?_⟩
-  · 
-    exact htrail
-  · intro e he
-    have hcomp : e ∈ (componentGraph K f).edgeSet := hcov e he
-    rw [SimpleGraph.Walk.edges_mapLe_eq_edges]
-    exact hccov e hcomp
+    SimpleGraph.Walk.IsTrail.map (Function.injective_id) htrail, ?_⟩
+  intro e he
+  have hcomp : e ∈ (componentGraph K f).edgeSet := hcov e he
+  rw [SimpleGraph.Walk.edges_mapLe_eq_edges]
+  exact hccov e hcomp
 
 
 end Lattice

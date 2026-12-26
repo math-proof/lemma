@@ -25,7 +25,9 @@ public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Noetherian
 public import Mathlib.RingTheory.Finiteness.Defs
-public import Instance.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part2
+public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part2
+public import Instance.Injective.Type
+public import Instance.Projective.Type
 public section
 set_option maxHeartbeats 400000
 

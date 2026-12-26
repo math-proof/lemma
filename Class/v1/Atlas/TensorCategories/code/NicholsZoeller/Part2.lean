@@ -18,7 +18,13 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
-public import Instance.v1.Atlas.TensorCategories.code.NicholsZoeller.Part2
+public import Structure.v1.Atlas.TensorCategories.code.NicholsZoeller.Part2
+public import Instance.CoeOut.SubHopfAlgebra.Subalgebra
+public import Instance.CoeSort.SubHopfAlgebra.Type
+public import Instance.Module.Type.Type
+public import Instance.IsScalarTower.Type.Type.Type
+public import Instance.Free.Type.Type
+public import Instance.FiniteDimensional.Type.Type
 public section
 set_option maxHeartbeats 800000
 

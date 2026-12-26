@@ -76,9 +76,8 @@ theorem sixVertexSectorTop_exists_nonnegative_eigenvector {N n : ℕ} (hn : n �
   have hw : w ∈ Metric.sphere (0 : EuclideanSpace ℝ (SixVertexSector N n)) 1 := by
     simp [hwnorm]
   have hle : T'.val.reApplyInnerSelf v ≤ T'.val.reApplyInnerSelf w := by
-    simpa [T', T, A, w, ContinuousLinearMap.reApplyInnerSelf_apply,
-      LinearMap.IsSymmetric.toSelfAdjoint_apply] using
-      matrix_inner_le_abs A (sixVertexSectorTransfer_nonneg (LT.lt.le hc)) v
+    change inner ℝ (T v) v ≤ inner ℝ (T w) w
+    exact matrix_inner_le_abs A (sixVertexSectorTransfer_nonneg hc.le) v
   have heq : T'.val.reApplyInnerSelf w = T'.val.reApplyInnerSelf v :=
     le_antisymm (hmax hw) hle
   have hwmax : IsMaxOn T'.val.reApplyInnerSelf (Metric.sphere 0 1) w := by
@@ -548,7 +547,7 @@ theorem sixVertexLambda_isPerronFrobenius (N r : ℕ) (hN : Even N)
           μ ≠ sixVertexLambda N r hN hr c →
             |μ| < sixVertexLambda N r hN hr c := by
   let hn : N / 2 - r ≤ N := (Nat.sub_le _ _).trans (Nat.div_le_self N 2)
-  simpa only [sixVertexLambda] using
-    (sixVertexSectorTop_isPerronFrobenius hn hc)
+  unfold sixVertexLambda
+  exact sixVertexSectorTop_isPerronFrobenius hn hc
 
 end StatMech.FrontierD

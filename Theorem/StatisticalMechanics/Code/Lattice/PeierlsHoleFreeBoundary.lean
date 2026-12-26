@@ -44,7 +44,8 @@ theorem phb_sharedPrimalEdge_shift_eq_flankFaces {x y : Site 2}
   rcases adj_cases hxy with ⟨h0, hy⟩ | ⟨h1, hx⟩
   · unfold symPrimal flankFaces phb_doubleDualShift
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [if_pos (by omega), if_pos h0]
+    have hshift0 : x 0 - 1 = y 0 - 1 := by omega
+    simp only [hshift0, h0, ite_true]
     rcases hy with hxy | hyx
     · rw [show max (x 1 - 1) (y 1 - 1) = y 1 by omega,
           show min (x 1) (y 1) = y 1 by omega]
@@ -54,7 +55,9 @@ theorem phb_sharedPrimalEdge_shift_eq_flankFaces {x y : Site 2}
       congr 1 <;> ext i <;> fin_cases i <;> simp <;> omega
   · unfold symPrimal flankFaces phb_doubleDualShift
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [if_neg (by omega), if_neg (by omega)]
+    have hshift0 : ¬ x 0 - 1 = y 0 - 1 := by omega
+    have hne0 : ¬ x 0 = y 0 := by omega
+    simp only [hshift0, hne0, ite_false]
     rcases hx with hxy | hyx
     · rw [show max (x 0 - 1) (y 0 - 1) = y 0 by omega,
           show min (x 0) (y 0) = y 0 by omega, h1, min_self]

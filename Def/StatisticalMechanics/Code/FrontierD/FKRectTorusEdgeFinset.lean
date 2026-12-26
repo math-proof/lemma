@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.EulerFaces2.Part2
 open Finset SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKRectTorusEdgeFinset.lean -/
 /-

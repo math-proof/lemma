@@ -3,7 +3,8 @@
 module
 
 public import Mathlib
-public import Instance.CPythonListsort.Code.Transcription.SortSlice.Part2
+public import Def.CPythonListsort.Code.Transcription.SortSlice.Part3
+public import Instance.Decidable.Admissible
 
 @[expose] public section
 

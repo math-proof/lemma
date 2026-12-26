@@ -4,7 +4,7 @@ public import Instance.StatisticalMechanics.Code.FrontierD.FKRectTorusRandomClus
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKRectTorusRandomCluster.lean -/
 /-

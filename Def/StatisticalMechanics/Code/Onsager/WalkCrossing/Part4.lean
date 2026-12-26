@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.NoDoubleWind
 public import Theorem.StatisticalMechanics.Code.Onsager.WalkCrossing.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/WalkCrossing.lean -/
 /-

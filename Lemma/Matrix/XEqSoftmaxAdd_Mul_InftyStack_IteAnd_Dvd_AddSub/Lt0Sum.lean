@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Class.Analysis.SpecialFunctions.Exponential
@@ -236,7 +237,7 @@ private lemma main
     exact ⟨q, decide_eq_true hq⟩
   have hM : (𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d = (Ξ : ℝ* ^ [n, n]) := by
     ext p q
-    simp only [Ξ, Matrix.band_part, Matrix.of_apply]
+    simp only [Ξ, BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply]
     split
     ·
       rename_i h
@@ -309,9 +310,9 @@ private lemma main
   rw [he]
   change ((E i j / (E i).sum : ℝ) : ℝ*) =
     ↑(A.exp.band_part l u d i j / A[i][((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d:ζ i:d].exp.sum)
-  rw [hEsum]
+  rw [hEsum, BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub]
   rfl
 
 
 -- created on 2026-12-17
--- updated on 2026-12-23
+-- updated on 2026-12-25

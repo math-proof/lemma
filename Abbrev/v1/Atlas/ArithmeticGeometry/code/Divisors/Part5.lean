@@ -15,7 +15,9 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
-public import Instance.v1.Atlas.ArithmeticGeometry.code.Divisors.Part2
+public import Structure.v1.Atlas.ArithmeticGeometry.code.Divisors.Part2
+public import Instance.IsPrincipalIdealRing.ValuationSubring
+public import Instance.IsFractionRing.ValuationSubring.Type
 @[expose] public section
 
 attribute [instance] ClosedPointRes.residueFieldField ClosedPointRes.residueFieldAlgebra

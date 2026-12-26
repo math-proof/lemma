@@ -2,7 +2,9 @@ module
 public import Mathlib
 public import Lemma.PowerSeries.InfiniteProducts2
 public import Lemma.Partition.NPartition
-public import Instance.RingTheory.LaurentSeries.Part3
+public import Def.RingTheory.LaurentSeries.Part8
+public import Instance.CommSemiring.Inv
+public import Instance.Algebra.Type.LaurentPolynomial
 open scoped LaurentPolynomial
 
 

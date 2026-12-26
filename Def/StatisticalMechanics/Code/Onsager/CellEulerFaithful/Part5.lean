@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanClusterBridge.Part
 public import Theorem.StatisticalMechanics.Code.Onsager.CellEulerFaithful.Part4
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/CellEulerFaithful.lean -/
 /-

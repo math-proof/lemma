@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.Johnson
-public import Theorem.SimpleGraph.Johnson
+public import Lemma.SimpleGraph.Johnson
 
 public section
 
@@ -10,7 +10,7 @@ namespace SimpleGraph
 
 example (n k : ℕ) (s t : {s : Finset (Fin n) // s.card = k}) :
     (johnsonGraph n k).Adj s t ↔ (s.val ∩ t.val).card + 1 = k :=
-  johnsonGraph_adj_iff n k s t
+  @johnsonGraph_adj_iff n k s t
 
 example : (johnsonGraph 2 1).Adj ⟨{0}, by simp⟩ ⟨{1}, by simp⟩ := by
   rw [johnsonGraph_adj_iff]

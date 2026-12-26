@@ -3,7 +3,8 @@ public import Def.v1.Atlas.DifferentialAnalysis.code.SobolevEmbedding.Part5
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevEmbedding
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.WeightedSobolevSchwartz
 public import Def.v1.Atlas.DifferentialAnalysis.code.WeightedSobolevSchwartz
-public import Instance.v1.Atlas.DifferentialAnalysis.code.CompactSobolevEmbedding.Part2
+public import Structure.v1.Atlas.DifferentialAnalysis.code.CompactSobolevEmbedding.Part2
+public import Instance.CoeFun.MemAllWeightedSobolev
 open MeasureTheory Filter Topology
 open scoped ZeroAtInfty
 

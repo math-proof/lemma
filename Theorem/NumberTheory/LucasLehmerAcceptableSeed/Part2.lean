@@ -7,7 +7,8 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.NumberTheory.LucasLehmer
-public import Instance.NumberTheory.LucasLehmerAcceptableSeed.Part2
+public import Theorem.NumberTheory.LucasLehmerAcceptableSeed
+public import Instance.Mul.LucasLehmerSeed_X
 
 /-!
 # The Lucas-Lehmer test with a general seed

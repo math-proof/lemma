@@ -1,3 +1,4 @@
+import Def.Tactic.Attr.NDArrayFin
 import Theorem.SEq.SEq.Type
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
 import Instance.Data.Tensor.Tensor
@@ -44,6 +45,8 @@ private lemma ndarray
 -- proof
   aesop
 
+#ndarray_fin_providers ndarray
+
 @[path, fin, cast, cast.fin]
 private lemma right
   {s : List ℕ}
@@ -78,4 +81,4 @@ private lemma ndarray_right
 
 
 -- created on 2025-07-04
--- updated on 2026-12-13
+-- updated on 2026-12-26

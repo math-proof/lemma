@@ -3,7 +3,8 @@ public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Onsager.TrivalentCycles
 public import Theorem.StatisticalMechanics.Code.Onsager.TurningTelescope.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.Torus
-public import Instance.StatisticalMechanics.Code.Onsager.TorusDecoration.Part3
+public import Def.StatisticalMechanics.Code.Onsager.TorusDecoration.Part4
+public import Instance.Decidable.Ons_decChainEven
 
 
 public section

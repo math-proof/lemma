@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicEliminat
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardAcyclicElimination.lean -/
 /-

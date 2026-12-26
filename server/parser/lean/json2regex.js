@@ -9,6 +9,8 @@
  *   it is not a hole: `{"Get":["_","0"]}` → `Get_(0)`, `{"Card":["_"]}` → `Card_`.
  * - `{"Get":[obj, {Slice: [lo, hi]}]}` keeps both constructors; the empty lower
  *   bound of `s[:k]` is dropped, so it becomes `Get_(Slice_)`.
+ * - `{Semicolon: […]}` preserves `LeanSemicolon` notation identity:
+ *   `K[T;T⁻¹]` becomes `Get_(Semicolon_(Inv_))`, suggesting `Get_Semicolon_Inv`.
  * - A bare array is a headless JSON node: a compound-head application spine
  *   `[headJson, …rest]` (see `LeanArgsSpaceSeparated.toJSON`) or a list such as
  *   a comma-separated body (`LeanArgs.toJSON`), so it renders as one hole `_`;

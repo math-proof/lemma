@@ -10,7 +10,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part5
 open Finset Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanEnclosure.lean -/
 /-

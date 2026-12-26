@@ -6,7 +6,8 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
 public import Def.NumberTheory.Cyclotomic.CubicResidueSymbol
 public import Theorem.Nat.Cyclotomic.CubicResidueSymbol
-public import Instance.MathlibExtTest.NumberTheory.Cyclotomic.CubicResidueSymbol.Part3
+public import Def.MathlibExtTest.NumberTheory.Cyclotomic.CubicResidueSymbol.Part2
+public import Instance.IsPrincipalIdealRing.RingOfIntegersCyclotomicField3Rat
 
 @[expose] public section
 

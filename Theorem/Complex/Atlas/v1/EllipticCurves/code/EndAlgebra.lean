@@ -8,13 +8,11 @@ open scoped TensorProduct
 
 public section
 
-namespace RingAntiHom
-
 /--
 [coe_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EndAlgebra.lean)
 -/
 @[path]
-theorem coe_mk
+private theorem ringAntiHom_coe_mk
   [Ring R]
   [Ring S]
   {f : R → S}
@@ -24,15 +22,11 @@ theorem coe_mk
 -- proof
   rfl
 
-end RingAntiHom
-
-namespace RingInvolution
-
 /--
 [map_mul_rev'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EndAlgebra.lean)
 -/
 @[path]
-theorem map_mul_rev'
+private theorem ringInvolution_map_mul_rev'
   [Ring R]
   {φ : RingInvolution R}
   {a b : R} :
@@ -41,15 +35,11 @@ theorem map_mul_rev'
 -- proof
   φ.toRingAntiHom.map_mul_rev a b
 
-end RingInvolution
-
-namespace RingInvolution
-
 /--
 [map_one'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EndAlgebra.lean)
 -/
 @[path]
-theorem map_one'
+private theorem ringInvolution_map_one'
   [Ring R]
   {φ : RingInvolution R} :
 -- imply
@@ -57,15 +47,11 @@ theorem map_one'
 -- proof
   φ.toRingAntiHom.map_one
 
-end RingInvolution
-
-namespace RingInvolution
-
 /--
 [map_add'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EndAlgebra.lean)
 -/
 @[path]
-theorem map_add'
+private theorem ringInvolution_map_add'
   [Ring R]
   {φ : RingInvolution R}
   {a b : R} :
@@ -74,15 +60,11 @@ theorem map_add'
 -- proof
   φ.toRingAntiHom.map_add a b
 
-end RingInvolution
-
-namespace RingInvolution
-
 /--
 [bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EndAlgebra.lean)
 -/
 @[path]
-theorem bijective
+private theorem ringInvolution_bijective
   [Ring R]
   {φ : RingInvolution R} :
 -- imply
@@ -90,8 +72,6 @@ theorem bijective
 -- proof
   ⟨fun a b h => by rw [← φ.involution a, ← φ.involution b, h],
     fun b => ⟨φ b, φ.involution b⟩⟩
-
-end RingInvolution
 
 
 -- created on 2026-10-23

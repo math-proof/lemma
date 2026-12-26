@@ -6,7 +6,7 @@ public import Instance.StatisticalMechanics.Code.Lattice.PlanarTopology
 open Finset Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/PlanarTopology.lean -/
 /-

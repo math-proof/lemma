@@ -27,8 +27,10 @@ open Finset SimpleGraph
     apply Prod.ext
     · exact hstep.trans (ons_dartRev_fst_eq_step L d₁).symm
     · simp [ons_dartRev]
-  simp [ons_decTransitionWalk]
-  rw [hstart]
+  unfold ons_decTransitionWalk
+  simp [SimpleGraph.Walk.edges_append, SimpleGraph.Walk.edges_cons,
+    SimpleGraph.Walk.edges_nil, SimpleGraph.Walk.edges_copy, hstart]
+  rfl
 
 theorem ons_decChainEdge_injective
     {L : ℕ} (site : ZMod L × ZMod L) :
@@ -55,13 +57,19 @@ theorem ons_decTransitionWalk_isTrail
   have hchain :=
     (ons_decPortChainPath_isPath L d₂.1 (d₁.2 + 2) d₂.2).isTrail
   rw [SimpleGraph.Walk.isTrail_def] at hchain
-  simp [ons_decTransitionWalk, hchain]
-  intro hedge
-  apply ons_externalEdge_not_mem_chainPath
-    L d₁ d₂.1 (d₁.2 + 2) d₂.2
-  rw [← ons_decPortChainPath_edges_toFinset]
-  apply List.mem_toFinset.mpr
-  simpa [hstep, ons_dartRev] using hedge
+  unfold ons_decTransitionWalk
+  dsimp
+  erw [SimpleGraph.Walk.edges_append, SimpleGraph.Walk.edges_copy,
+    SimpleGraph.Walk.edges_cons, SimpleGraph.Walk.edges_nil]
+  rw [List.singleton_append, List.nodup_cons]
+  constructor
+  · intro hedge
+    apply ons_externalEdge_not_mem_chainPath
+      L d₁ d₂.1 (d₁.2 + 2) d₂.2
+    rw [← ons_decPortChainPath_edges_toFinset]
+    apply List.mem_toFinset.mpr
+    simpa [hstep, ons_dartRev] using hedge
+  · exact hchain
 
 
 theorem ons_decTransitionExponent_eq_walkEdges

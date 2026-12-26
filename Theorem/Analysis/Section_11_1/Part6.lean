@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Abbrev.Analysis.Section_11_1
 public import Instance.Analysis.Section_11_1
-public import Instance.Analysis.Section_11_1.Part4
+public import Instance.Membership.Real.BoundedInterval
 
 /-!
 # Analysis I, Section 11.1: Partitions

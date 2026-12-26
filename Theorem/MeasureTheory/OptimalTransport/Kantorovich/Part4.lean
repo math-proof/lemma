@@ -47,7 +47,7 @@ theorem dual_bddAbove
   refine ⟨∫ p, c p ∂((μ.prod ν) : Measure (X × Y)), ?_⟩
   rintro r ⟨φ, ψ, hfeas, rfl⟩
   obtain ⟨hφ, hψ, hle⟩ := hfeas
-  exact dual_le_primal_of_isCoupling μ ν c hc φ ψ hφ hψ hle _ (isCoupling_prod μ ν)
+  exact dual_le_primal_of_isCoupling μ ν c hc φ ψ hφ hψ hle _ (by simp [IsCoupling])
 
 /-- Primal values are bounded below (by the minimum of `c`). -/
 theorem primal_bddBelow
@@ -89,7 +89,7 @@ theorem key_le
       ⟨(d.1 - BoundedContinuousFunction.const X m).continuous, d.2.continuous, ?_⟩, ?_⟩
     · intro x y
       have h := hm (x, y)
-      rw [PhiLM_apply] at h
+      change d.1 x + d.2 y - c (x, y) ≤ m at h
       have hc1 : (d.1 - BoundedContinuousFunction.const X m) x = d.1 x - m := rfl
       rw [hc1]
       linarith

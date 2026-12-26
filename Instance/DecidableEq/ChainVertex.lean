@@ -1,0 +1,30 @@
+module
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part3
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.Analysis.Convex.Birkhoff
+public import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part3
+public import Instance.DecidableEq.SizedMatching
+public import Instance.Fintype.SizedMatching
+@[expose] public section
+
+
+namespace Matchings.PartialMatching
+
+section
+
+variable {n : ℕ} {G : BipartiteGraph n} (M : PartialMatching G)
+
+instance chainVertexDecEq {n : ℕ} {G : BipartiteGraph n} :
+    DecidableEq (ChainVertex G) :=
+  inferInstanceAs (DecidableEq (SizedMatching G n ⊕ SizedMatching G (n - 1)))
+
+end
+
+end Matchings.PartialMatching

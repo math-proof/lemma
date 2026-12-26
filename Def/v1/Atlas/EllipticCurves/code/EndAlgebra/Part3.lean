@@ -32,7 +32,7 @@ variable (E : WeierstrassCurve.Affine F)
 /-- The canonical ring homomorphism `End(E) → End(E) ⊗_ℤ ℚ` sending an endomorphism
 `α` to `α ⊗ 1`. -/
 noncomputable def EndomorphismAlgebra.ofEndRing :
-    (EndRing E) →+* (EndomorphismAlgebra E) :=
+    (EndRing (E := E)) →+* (EndomorphismAlgebra E) :=
   Algebra.TensorProduct.includeLeftRingHom
 
 end EndomorphismAlgebra

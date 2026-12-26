@@ -1,7 +1,9 @@
 import Lemma.Bool.SEq.is.Eq
 import Def.Data.Tensor.Bmm
 import Lemma.List.Eq.of.Append.Length
-import Instance.HEqual.NDArray.NDArray
+import Def.Data.Tensor.Defs
+import Def.Logic.SEq
+import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual
 open Bool List
 

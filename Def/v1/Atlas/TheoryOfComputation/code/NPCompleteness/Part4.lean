@@ -16,7 +16,8 @@ public import Mathlib.Data.List.Nodup
 public import Def.v1.Atlas.TheoryOfComputation.code.Complexity.Part2
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
 public import Structure.v1.Atlas.TheoryOfComputation.code.Tableau
-public import Instance.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part2
+public import Inductive.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part3
+public import Instance.Fintype.ThreeSATState
 
 @[expose] public section
 

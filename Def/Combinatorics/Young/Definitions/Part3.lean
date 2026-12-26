@@ -2,7 +2,9 @@ module
 public import Mathlib
 public import Instance.GroupTheory.Perm.Basics.Part2
 public import Lemma.PowerSeries.CommutativeRings
-public import Instance.Combinatorics.Young.Definitions.Part2
+public import Theorem.Combinatorics.Young.Definitions.Part2
+public import Instance.CommRing.Type
+public import Instance.Algebra.Type.Type
 open scoped Polynomial
 open MvPolynomial Finset
 

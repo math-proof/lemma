@@ -33,6 +33,8 @@ namespace ManifoldWedgeHelpers
 section WedgeHelpers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H : Type*} [TopologicalSpace H]
+variable (I : ModelWithCorners ℝ E H) {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- Convert a continuous alternating $1$-form $w \in \Lambda^1 E^*$ to a continuous linear
 functional $E \to \mathbb{R}$, using the canonical identification of singleton-indexed
@@ -72,16 +74,18 @@ noncomputable def fixOtherSlots {p : ℕ} (α : ManifoldΩ I M p)
     (i : Fin (p + 1)) (vs : Fin (p + 1) → E) : M → ℝ :=
   fun y => (α y) (Fin.removeNth i vs)
 
-end Operations
+end WedgeHelpers
 
-/-- **The differential-form-space (DFS) structure on a smooth manifold $M$.** This bundles
+/- **The differential-form-space (DFS) structure on a smooth manifold $M$.** This bundles
 the exterior derivative $d$, the interior product $\iota_X$, multiplication by functions,
 wedge with $1$-forms, and the Lie derivative $\mathcal{L}_X$, together with all their
 algebraic identities ($d^2 = 0$, Leibniz, Cartan, nondegeneracy of $\iota$). -/
 
-@[reducible]
-
 section TermB
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H : Type*} [TopologicalSpace H]
+variable (I : ModelWithCorners ℝ E H) {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 open VectorField
 

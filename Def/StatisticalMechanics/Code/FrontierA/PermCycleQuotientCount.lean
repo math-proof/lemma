@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialRibbonBoundar
 public import Abbrev.StatisticalMechanics.Code.FrontierA.PermCycleQuotientCount
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/PermCycleQuotientCount.lean -/
 /-
@@ -27,6 +27,8 @@ noncomputable def permCycleRepresentativeOf (sigma : Perm D) (x : D) :
     Sum.inl ⟨sigma.cycleOf x,
       Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hx⟩
   else
-    Sum.inr ⟨x, by simpa only [Equiv.Perm.notMem_support] using hx⟩
+    Sum.inr ⟨x, by
+      refine Function.mem_fixedPoints.mpr ?_
+      simpa only [Equiv.Perm.notMem_support, Function.IsFixedPt] using hx⟩
 
 end StatMech.FrontierA

@@ -42,7 +42,8 @@ theorem pair_with_localEdgeFlip_eq_closed_add_open
           simp [h]
         · rw [setClosed_of_ne he']
       have hflip : localEdgeFlipEquiv e omega = setOpen e omega := by
-        unfold localEdgeFlipEquiv localEdgeFlip setOpen
+        change localEdgeFlip e omega = setOpen e omega
+        unfold localEdgeFlip setOpen
         simp [h]
       rw [hclosed, hflip]
   | true =>
@@ -53,7 +54,8 @@ theorem pair_with_localEdgeFlip_eq_closed_add_open
           simp [h]
         · rw [setOpen_of_ne he']
       have hflip : localEdgeFlipEquiv e omega = setClosed e omega := by
-        unfold localEdgeFlipEquiv localEdgeFlip setClosed
+        change localEdgeFlip e omega = setClosed e omega
+        unfold localEdgeFlip setClosed
         simp [h]
       rw [hopen, hflip, add_comm]
 

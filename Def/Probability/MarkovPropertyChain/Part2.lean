@@ -1,5 +1,8 @@
 module
-public import Instance.v1.Atlas.Probability.code.MarkovChainConstruction.Part2
+public import Structure.v1.Atlas.Probability.code.MarkovChain
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Def.Probability.MarkovChainConstruction.Part2
+public import Instance.IsProbabilityMeasure.MarkovChainMeasure
 public import Lemma.Measure.Atlas.v1.Probability.code.MarkovChainConstruction
 public import Instance.v1.Atlas.Probability.code.MarkovPropertyChain
 open MeasureTheory ProbabilityTheory

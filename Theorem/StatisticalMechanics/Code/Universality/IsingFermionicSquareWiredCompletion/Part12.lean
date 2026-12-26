@@ -1,7 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part39
 public import Mathlib.Logic.Equiv.Fintype
-public import Instance.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part2
+public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part12
+public import Instance.DecidableRel.AdjFkIsingSquareWiredCompletedLoopGraph
 
 
 public section

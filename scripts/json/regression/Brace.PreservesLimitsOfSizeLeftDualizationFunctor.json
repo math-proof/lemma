@@ -1,0 +1,17 @@
+{
+  "lean": "PreservesLimitsOfSize.{v, v} (leftDualizationFunctor (C := C))",
+  "regex": [
+    "PreservesLimitsOfSize(LeftDualizationFunctor)"
+  ],
+  "suggestion": [
+    "PreservesLimitsOfSizeLeftDualizationFunctor"
+  ],
+  "json": {
+    "PreservesLimitsOfSize": [
+      {
+        "LeftDualizationFunctor": []
+      }
+    ]
+  },
+  "fingerprint": "PreservesLimitsOfSize LeftDualizationFunctor"
+}

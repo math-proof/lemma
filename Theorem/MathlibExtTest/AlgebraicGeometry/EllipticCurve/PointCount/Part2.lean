@@ -3,7 +3,8 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 public import Def.AlgebraicGeometry.EllipticCurve.PointCount
 public import Theorem.Nat.FrobeniusTrace.eq.SubAddCardF1CardPoint.of.AffineF
-public import Instance.MathlibExtTest.AlgebraicGeometry.EllipticCurve.PointCount.Part3
+public import Abbrev.MathlibExtTest.AlgebraicGeometry.EllipticCurve.PointCount
+public import Instance.Fintype.AffineSolution
 
 
 public section

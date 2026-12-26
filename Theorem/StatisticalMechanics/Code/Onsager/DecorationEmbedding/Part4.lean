@@ -21,8 +21,10 @@ namespace StatMech.Onsager
     (ons_decEdgeRoute L d e hde).support =
       ons_decEdgeRouteVertices L d e := by
   letI : Fact (2 < 8 * L) := ⟨by have := (Fact.out : 2 < L); omega⟩
-  simp [ons_decEdgeRoute, ons_fourDirStepWalk,
-    ons_decEdgeRouteVertices, ons_fourDirSteps, SimpleGraph.Walk.support]
+  unfold ons_decEdgeRoute ons_decEdgeRouteVertices ons_fourDirStepWalk
+  dsimp only [id]
+  erw [SimpleGraph.Walk.support_copy]
+  simp [ons_fourDirSteps, SimpleGraph.Walk.support]
 
 @[simp] theorem ons_decEdgeRouteVertices_length
     (L : ℕ) (d e : ons_Dart L) :

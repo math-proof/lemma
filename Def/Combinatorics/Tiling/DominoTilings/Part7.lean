@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Tiling.DominoTilings.Part2
+public import Def.Combinatorics.Tiling.DominoTilings.Part6
+public import Instance.Decidable.HasFaultAt
 
 @[expose] public section
 

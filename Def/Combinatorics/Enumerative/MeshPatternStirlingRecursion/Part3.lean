@@ -18,7 +18,7 @@ namespace MetaMathlibExt
 /-- `Phi` as an equivalence, by injectivity plus a cardinality count. -/
 noncomputable def PhiEquiv (m : ℕ) :
     Fin (m.succ) × Equiv.Perm (Fin m) ≃ Equiv.Perm (Fin (m.succ)) :=
-  Equiv.ofBijective _ (by
+  Equiv.ofBijective (fun pr : Fin (m.succ) × Equiv.Perm (Fin m) => Phi m pr.1 pr.2) (by
     rw [Fintype.bijective_iff_injective_and_card]
     refine ⟨Phi_injective m, ?_⟩
     rw [Fintype.card_prod, Fintype.card_perm, Fintype.card_fin,

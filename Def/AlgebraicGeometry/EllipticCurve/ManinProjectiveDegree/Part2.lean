@@ -3,7 +3,7 @@ module
 public import Mathlib.FieldTheory.RatFunc.Degree
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
-public import Instance.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree.Part2
+public import Instance.DecidableEq.Type
 
 @[expose] public section
 

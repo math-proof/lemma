@@ -13,7 +13,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanFiniteDetour
 open SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanFiniteDetour.lean -/
 /-

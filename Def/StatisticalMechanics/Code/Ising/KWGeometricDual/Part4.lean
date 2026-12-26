@@ -9,7 +9,7 @@ open scoped BigOperators
 open Finset SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/KWGeometricDual.lean -/
 /-
@@ -39,9 +39,7 @@ noncomputable def kwg_dualGraph (P : PlanarZ2Subgraph) :
   vertexSet := Set.univ
   edgeSet := Set.univ
   IsLink e x y := kwg_dualEnds P e = s(x, y)
-  isLink_symm := by
-    intro e _ x y h
-    simpa only [Sym2.eq_swap] using h
+  isLink_symm := fun _ _ => ⟨fun _ _ h => by simpa only [Sym2.eq_swap] using h⟩
   eq_or_eq_of_isLink_of_isLink := by
     intro e x y v w hxy hvw
     rw [hxy] at hvw

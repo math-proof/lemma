@@ -40,6 +40,7 @@ public section
 
 open MeasureTheory ProbabilityTheory Complex Matrix
 open scoped ENNReal NNReal
+open Set
 
 
 namespace GaussianLinearTransform

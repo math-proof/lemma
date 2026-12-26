@@ -111,7 +111,7 @@ public theorem conormalExactSeq_splitInjection
   ∃ l : (B ⊗[A] Ω[A⁄R]) →ₗ[A] (RingHom.ker (algebraMap A B)).Cotangent, l ∘ₗ (KaehlerDifferential.kerCotangentToTensor R A B) = LinearMap.id :=
 -- proof
   (Algebra.FormallySmooth.iff_split_injection h).mp inferInstance
-/-- Dimension formula from the conormal short exact sequence: if `B ⊗_A Ω_{A/R}` has dimension
+/- Dimension formula from the conormal short exact sequence: if `B ⊗_A Ω_{A/R}` has dimension
 `n` and `Ω_{B/R}` has dimension `n - m`, then `I/I²` has dimension `m`. -/
 section Corollary26
 variable (R : Type u) [CommRing R]

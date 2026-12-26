@@ -257,6 +257,8 @@ const self = new Vue({
       // Where to move the editor selection once the status refresh after a
       // stage completes: { from, nextPath } | null.
       pendingStageNav: null,
+      // Same idea for unstage: advance to the next remaining Staged Changes row.
+      pendingUnstageNav: null,
     };
   },
 
@@ -745,6 +747,14 @@ const self = new Vue({
     /* Unstage one path (index → HEAD), keeping its worktree content. */
     async unstageFile(f) {
       if (!f) return;
+      const next = f.directory
+        ? null
+        : nextChangeFile(
+          this.viewAsTree
+            ? this.stagedTreeRows.filter((row) => row.kind === 'file').map((row) => row.file)
+            : this.status.staged,
+          f.path,
+        );
       try {
         const { data } = await axios.post('api/git/unstage', { path: f.path });
         if (!data.ok) { this.$parent?.showNotice?.(data.error || 'unstage failed', 'err'); return; }
@@ -752,6 +762,9 @@ const self = new Vue({
         this.$parent?.showNotice?.(`unstage failed: ${String(e?.message || e)}`, 'err');
         return;
       }
+      this.pendingUnstageNav = f.directory
+        ? null
+        : { from: f.path, nextPath: next ? next.path : null };
       await this.afterMutation();
     },
     async stageAll() {
@@ -856,6 +869,26 @@ const self = new Vue({
       const p = this.$parent;
       if (!p) return;
       p.statusLoaded = true;
+
+      // After unstaging from Staged Changes, keep the review flow moving by
+      // selecting the next remaining staged entry in the same diff pane.
+      if (this.pendingUnstageNav) {
+        const nav = this.pendingUnstageNav;
+        const remainingStaged = data.staged.filter((entry) => entry.path !== nav.from);
+        let nextStaged = nav.nextPath
+          ? remainingStaged.find((entry) => entry.path === nav.nextPath)
+          : null;
+        if (!nextStaged) nextStaged = nextChangeByPathOrder(remainingStaged, nav.from);
+        this.pendingUnstageNav = null;
+        this.pendingStageNav = null;
+        if (nextStaged) {
+          this.scmFocus = { kind: 'file', path: nextStaged.path, staged: true };
+          p.selectFile(nextStaged, true);
+          this.refreshMissingPaths();
+          return;
+        }
+      }
+
       const sel = p.selected;
       // A suggestion only applies while its source file remains active.
       if (this.pendingStageNav && (!sel || sel.path !== this.pendingStageNav.from)) {

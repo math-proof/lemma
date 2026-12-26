@@ -137,14 +137,8 @@ export class Lean extends IndentedNode {
             (host instanceof L.LeanGetElemQuote && host.args?.[1] === child);
         const host = node.parent;
         if (inGet(host, node)) return true;
-        if (
-            host instanceof L.LeanArgsCommaSeparated ||
-            host instanceof L.LeanArgsCommaNewLineSeparated
-        ) {
+        if (host instanceof L.LeanArgsCommaSeparated) {
             if (inGet(host.parent, host)) return true;
-            const lines = host.parent;
-            if (lines instanceof L.LeanArgsCommaNewLineSeparated && inGet(lines.parent, lines))
-                return true;
         }
         return false;
     }
@@ -741,7 +735,7 @@ export class Lean extends IndentedNode {
     is_indented() {
         const p = this.parent;
         if (
-            p instanceof L.LeanArgsCommaNewLineSeparated ||
+            L.LeanArgsCommaSeparated.startsNewLine(this) ||
             p instanceof L.LeanArgsNewLineSeparated ||
             p instanceof L.LeanStatements ||
             L.LeanIte.branchIndented(this)
@@ -1815,9 +1809,18 @@ export class Lean extends IndentedNode {
             case 'ᵥ':
                 if (tokens[self.start_idx + 1] === '*') {
                     self.start_idx++; // consume `*`
+                    // `ᵥ*ᵥ` (`termVecOuterProduct`, `infixl:73` =>
+                    // `OuterProduct.outerProduct`, i.e. `Matrix.vecMulVec`): the
+                    // glued trailing `ᵥ` belongs to the same operator. A space
+                    // (`ᵥ* ᵥ`) stays the left-subscript `ᵥ*` followed by a word.
+                    const outerProduct = tokens[self.start_idx + 1] === 'ᵥ';
+                    if (outerProduct) self.start_idx++; // consume trailing `ᵥ`
                     const caret = this.push_arithmetic('*', 'ᵥ');
                     const node = caret && caret.parent;
-                    if (node instanceof L.LeanMul) node.isLeftSubscript = true;
+                    if (node instanceof L.LeanMul) {
+                        node.isLeftSubscript = true;
+                        if (outerProduct) node.isOuterProduct = true;
+                    }
                     return caret;
                 }
                 return this.parent.insert_word(this, token);
@@ -2511,7 +2514,7 @@ export class Lean extends IndentedNode {
                 return;
             }
             // `let x := v; body` — `x` covers the rest of this sequence only.
-            if (n instanceof L.LeanArgsSemicolonSeparated) {
+            if (n instanceof L.LeanSemicolon) {
                 const mark = letBound.length;
                 for (const k of n.args) walk(k);
                 letBound.length = mark;

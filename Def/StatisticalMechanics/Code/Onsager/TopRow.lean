@@ -5,7 +5,7 @@ public import Def.StatisticalMechanics.Code.Onsager.UmlaufsatzStrip
 public import Theorem.StatisticalMechanics.Code.Onsager.TopRow
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TopRow.lean -/
 /-

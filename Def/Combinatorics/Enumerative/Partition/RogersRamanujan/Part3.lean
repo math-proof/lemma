@@ -18,7 +18,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Def.Combinatorics.Enumerative.GaussianBinomial
 public import Theorem.Finset.Enumerative.GaussianBinomial
-public import Instance.Combinatorics.Enumerative.Partition.RogersRamanujan.Part2
+public import Def.Combinatorics.Enumerative.Partition.RogersRamanujan.Part2
+public import Instance.DecidablePred.rrGap2
 
 @[expose] public section
 

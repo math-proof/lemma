@@ -245,13 +245,13 @@ export function LeanGetElemBase(Base) {
 
         /** `cov[f, g; π]` / `a[i, j; μ]` — measure after `;` inside GetElem index (mirrors Bracket). */
         insert_semicolon(caret) {
-            const {LeanCaret, LeanArgsSemicolonSeparated} = Lean.classes;
+            const {LeanCaret, LeanSemicolon} = Lean.classes;
             const $new = new LeanCaret(this.indent, caret.level);
             const idx = this.args[1];
-            if (idx instanceof LeanArgsSemicolonSeparated) {
+            if (idx instanceof LeanSemicolon) {
                 idx.push($new);
             } else {
-                const semiSep = new LeanArgsSemicolonSeparated([idx, $new], this.indent, $new.level);
+                const semiSep = new LeanSemicolon([idx, $new], this.indent, $new.level);
                 this.args[1] = semiSep;
                 semiSep.parent = this;
             }

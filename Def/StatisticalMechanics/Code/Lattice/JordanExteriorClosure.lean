@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.TwoPathsCrossWinding.Par
 open Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/JordanExteriorClosure.lean -/
 /-

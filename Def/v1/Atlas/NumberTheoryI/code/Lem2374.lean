@@ -10,7 +10,10 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Instance.v1.Atlas.NumberTheoryI.code.Def2371.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.Thm2370
+public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
+public import Def.v1.Atlas.NumberTheoryI.code.Def2371.Part2
+public import Instance.AddCommGroup.ExtGroup_R
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 
 @[expose] public section

@@ -1,6 +1,5 @@
 module
 public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Group.Opposite
 public import Theorem.v1.Atlas.TensorCategories.code.K0Bimodule.Part2

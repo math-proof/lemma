@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.MeasureTheory.Notation.Part2
+public import Theorem.Analysis.MeasureTheory.Notation.Part4
+public import Instance.PosPart.EReal
+public import Instance.NegPart.EReal
 
 @[expose] public section
 

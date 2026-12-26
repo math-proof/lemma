@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part2
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/RSW/Defs.lean -/
 /-

@@ -32,7 +32,9 @@ import { REPO_ROOT } from "../server/lean/modulePath.js";
 import { cls } from "./lemmaSection.js";
 import {
   classNameOfType,
+  receiverAwareTypeToken,
   compileForDefPath,
+  laurentNotationWarnings,
   matrixNotationWarnings,
   namespaceName,
   unwrappedCommand,
@@ -40,6 +42,47 @@ import {
 
 const ROOT = "Instance";
 const IGNORED = new Set(["LeanLineComment", "LeanBlockComment", "LeanCaret"]);
+
+/** Type-notation symbols that can survive structural tokenization. */
+const PATH_SYMBOLS = [
+  ["↥", "Subtype"],
+  ["≃", "Equiv"],
+  ["≅", "Iso"],
+  ["×", "Times"],
+  ["⊕", "DirectSum"],
+  ["⊗", "Tensor"],
+  ["∑", "Sum"],
+  ["∏", "Prod"],
+  ["∫", "Integral"],
+  ["Σ", "Sigma"],
+  ["Π", "Pi"],
+];
+
+const VALID_PATH_COMPONENT = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;
+
+/**
+ * Mathematical alphanumeric digits (U+1D7CE…U+1D7FF, five 10-digit blocks:
+ * bold, double-struck, sans-serif, sans-serif bold, monospace). Lean treats
+ * them as notation, not identifier characters: `Instance.Additive𝟭` is not a
+ * Lake module and its import parses as `Instance.Additive`.
+ */
+const MATH_DIGIT = /[\u{1D7CE}-\u{1D7FF}]/gu;
+const MATH_DIGIT_WORDS = [
+  "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+];
+
+/** A Lake/Lean module component: transliterate notation and strip anything else. */
+export function pathComponent(value) {
+  let text = String(value ?? "");
+  text = text.replace(MATH_DIGIT, (ch) =>
+    MATH_DIGIT_WORDS[(ch.codePointAt(0) - 0x1D7CE) % 10]);
+  if (VALID_PATH_COMPONENT.test(text)) return text;
+  for (const [symbol, word] of PATH_SYMBOLS) text = text.split(symbol).join(word);
+  text = text.replace(/[^\p{L}\p{N}_'!?]+/gu, "_").replace(/^_+|_+$/g, "");
+  if (!text) return "Type";
+  if (!/^[\p{L}_]/u.test(text)) text = "T" + text;
+  return text;
+}
 
 function meaningful(nodes) {
   return (nodes || []).filter((node) => node && !IGNORED.has(cls(node)));
@@ -263,9 +306,10 @@ export function suggestedInstancePath(namespace, signature) {
 
   const argumentTokens = args
     .filter((arg) => !isNonIdentifyingArgument(arg))
-    // `classNameOfType` uses the structural fingerprint for non-type nodes:
-    // `fun _ i => i < n` → `Fun_Lt`, `Fin n → α` → `FunctionFin`.
-    .map((arg) => classNameOfType(arg))
+    // `receiverAwareTypeToken` uses the structural fingerprint for non-type nodes:
+    // `fun _ i => i < n` → `Fun_Lt`, `Fin n → α` → `FunctionFin`, and keeps the
+    // receiver of a bare-identifier projection (`dualLattice.Adj` → `AdjDualLattice`).
+    .map((arg) => receiverAwareTypeToken(arg))
     .filter(Boolean);
   const premises = signature.binders
     .filter((binder) => binder.kind === "instance")
@@ -275,13 +319,15 @@ export function suggestedInstancePath(namespace, signature) {
     .filter(Boolean)
     .sort();
 
-  const components = [className, ...argumentTokens];
+  const safeClassName = pathComponent(className);
+  const safeArguments = argumentTokens.map(pathComponent);
+  const components = [safeClassName, ...safeArguments];
   if (!components.length || components.some((part) => !part)) return null;
   return {
     path: [ROOT, ...components].join("/") + ".lean",
     components,
-    className,
-    arguments: argumentTokens,
+    className: safeClassName,
+    arguments: safeArguments,
     premises,
   };
 }
@@ -303,17 +349,47 @@ function walkModule(ast, visit) {
   }
 }
 
+const ALIAS_DECL = /^\s*(?:(?:public|private|protected|local|scoped|noncomputable|unsafe|partial|nonrec)\s+)*alias\b/;
+
+/** Mask `alias` declarations, including indented continuation lines, without moving lines. */
+function maskAliasDeclarations(source) {
+  const lines = source.split("\n");
+  const indentation = (line) => (String(line ?? "").match(/^[ \t]*/) ?? [""])[0].length;
+  let changed = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (!ALIAS_DECL.test(lines[i])) continue;
+    changed = true;
+    const indent = indentation(lines[i]);
+    lines[i] = "";
+    let j = i + 1;
+    while (j < lines.length) {
+      if (lines[j].trim() === "") {
+        let next = j + 1;
+        while (next < lines.length && lines[next].trim() === "") next++;
+        if (next >= lines.length || indentation(lines[next]) <= indent) break;
+        j = next;
+        continue;
+      }
+      if (indentation(lines[j]) <= indent) break;
+      lines[j] = "";
+      j++;
+    }
+    i = j - 1;
+  }
+  return changed ? lines.join("\n") : source;
+}
+
 /**
  * Parse with positions intact. The original source is preferred: blanking a
  * modifier that the parser already accepts can change its command shape.
- * Masking is only a fallback for unsupported `noncomputable` / `local`
- * modifiers, replacing them with spaces so lines and columns do not move.
+ * Masking is only a fallback for unsupported instance modifiers and `alias`
+ * declarations, clearing whole lines so lines and columns do not move.
  */
 export function compileInstanceSource(source) {
   try {
     return compileForDefPath(source);
   } catch (originalError) {
-    const masked = source
+    const masked = maskAliasDeclarations(source)
       .replace(
         /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec)\s+)*)noncomputable(?=\s+(?:local\s+|scoped\s+)?instance\b)/gm,
         "$1             ",
@@ -353,7 +429,10 @@ export function instancePaths(filePath, options = {}) {
     if (options.instance && options.instance !== fullName && options.instance !== shortName) return;
     const suggestion = suggestedInstancePath(enclosing.join("."), signature);
     const expected = suggestion?.path || null;
-    const warnings = signature ? matrixNotationWarnings(signature) : [];
+    const warnings = [
+      ...(signature ? matrixNotationWarnings(signature) : []),
+      ...laurentNotationWarnings(node),
+    ];
     instances.push({
       name: fullName,
       ...declarationWarnings(node, shortName, warnings),

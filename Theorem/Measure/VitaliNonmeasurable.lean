@@ -2,7 +2,9 @@ module
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.MeasureTheory.Measure.VitaliNonmeasurable.Part2
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Def.MeasureTheory.Measure.VitaliNonmeasurable.Part2
+public import Instance.Infinite.RatIoo
 
 public section
 

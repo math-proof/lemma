@@ -1,10 +1,20 @@
 module
 
-public import Mathlib
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Coalgebra.Convolution
+public import Mathlib.RingTheory.Coalgebra.TensorProduct
+public import Mathlib.RingTheory.Coalgebra.GroupLike
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RingTheory.Artinian.Module
 public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TensorCategories.code.HopfAlgebra.Part3
+public import Theorem.v1.Atlas.TensorCategories.code.HopfAlgebra.Part2
 public import Theorem.v1.Atlas.TensorCategories.code.HopfAlgebra.Part3
 
 public section
+
+set_option maxHeartbeats 800000
 
 open Coalgebra HopfAlgebra WithConv LinearMap
 open scoped TensorProduct
@@ -14,27 +24,26 @@ open scoped TensorProduct
 [Proposition_1_22_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma Proposition_1_22_1
+private lemma Proposition_1_22_1
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A] :
 -- imply
   mul' R A ∘ₗ (antipode R).lTensor A ∘ₗ comul = (Algebra.linearMap R A) ∘ₗ counit ∧ mul' R A ∘ₗ (antipode R).rTensor A ∘ₗ comul = (Algebra.linearMap R A) ∘ₗ counit :=
 -- proof
   ⟨HopfAlgebra.mul_antipode_lTensor_comul, HopfAlgebra.mul_antipode_rTensor_comul⟩
-section AntipodeUniqueness
 
 /--
-[HopfAlgebra.antipode_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[antipode_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.antipode_unique
+private lemma antipode_unique
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [Bialgebra R A]
   {S₁ S₂ : A →ₗ[R] A}
 -- given
@@ -55,17 +64,16 @@ lemma HopfAlgebra.antipode_unique
       _ = 1 * toConv S₂ := by rw [hS₁]
       _ = toConv S₂ := one_mul _
   exact toConv_injective key
-end AntipodeUniqueness
 
 /--
 [Proposition_1_22_4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma Proposition_1_22_4
+private lemma Proposition_1_22_4
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [Bialgebra R A]
   {S₁ S₂ : A →ₗ[R] A}
 -- given
@@ -74,16 +82,13 @@ lemma Proposition_1_22_4
 -- imply
   S₁ = S₂ :=
 -- proof
-  HopfAlgebra.antipode_unique S₁ S₂ hS₁_left hS₂_right
-section AntipodeAntiHom
-noncomputable section
-variable {R : Type u} {A : Type v} [CommSemiring R] [CommSemiring A] [HopfAlgebra R A]
+  antipode_unique (S₁ := S₁) (S₂ := S₂) hS₁_left hS₂_right
 
 /--
 [HopfAlgebra.antipode_sq_eq_id_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.antipode_sq_eq_id_comm
+private lemma antipode_sq_eq_id_comm
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
@@ -126,23 +131,21 @@ lemma HopfAlgebra.antipode_sq_eq_id_comm
       _ = toConv .id := one_mul _
   have key' : (antipode R).comp (antipode R) = (.id : A →ₗ[R] A) := toConv_injective key
   exact LinearMap.congr_fun key' a
-end
-section ConvolutionLemmas
-variable {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [HopfAlgebra R A]
 
 /--
 [HopfAlgebra.sum_antimul_mul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.sum_antimul_mul_eq
+private lemma sum_antimul_mul_eq
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A]
   {a b : A}
-  {ra : Coalgebra.Repr R a}
-  {rb : Coalgebra.Repr R b} :
+  {ι κ : Type*}
+  {ra : Coalgebra.Repr R a ι}
+  {rb : Coalgebra.Repr R b κ} :
 -- imply
   ∑ i ∈ ra.index, ∑ j ∈ rb.index, (antipode R (rb.left j) * antipode R (ra.left i)) * (ra.right i * rb.right j) = algebraMap R A (counit a * counit b) := by
 -- proof
@@ -162,18 +165,19 @@ lemma HopfAlgebra.sum_antimul_mul_eq
   simp [smul_smul, mul_comm (counit (R := R) a)]
 
 /--
-[HopfAlgebra.sum_mul_antimul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[sum_mul_antimul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.sum_mul_antimul_eq
+private lemma sum_mul_antimul_eq
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A]
   {a b : A}
-  {ra : Coalgebra.Repr R a}
-  {rb : Coalgebra.Repr R b} :
+  {ι κ : Type*}
+  {ra : Coalgebra.Repr R a ι}
+  {rb : Coalgebra.Repr R b κ} :
 -- imply
   ∑ i ∈ ra.index, ∑ j ∈ rb.index, (ra.left i * rb.left j) * (antipode R (rb.right j) * antipode R (ra.right i)) = algebraMap R A (counit a * counit b) := by
 -- proof
@@ -190,20 +194,16 @@ lemma HopfAlgebra.sum_mul_antimul_eq
   simp_rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, mul_smul_comm]
   rw [← Finset.smul_sum, sum_mul_antipode_eq_smul ra]
   simp [smul_smul, mul_comm (counit (R := R) b)]
-end ConvolutionLemmas
-section AntipodeAntiHomGeneral
-noncomputable section
-variable {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [HopfAlgebra R A]
 
 /--
-[HopfAlgebra.Smul_conv_mul_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[Smul_conv_mul_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.Smul_conv_mul_general
+private lemma Smul_conv_mul_general
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A] :
 -- imply
   (toConv ((antipode R).comp (mul' R A)) : WithConv (A ⊗[R] A →ₗ[R] A)) * toConv (mul' R A) = 1 := by
@@ -233,14 +233,14 @@ lemma HopfAlgebra.Smul_conv_mul_general
   exact key a b
 
 /--
-[HopfAlgebra.antimul_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[antimul_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.antimul_tmul
+private lemma antimul_tmul
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A]
   {a b : A} :
 -- imply
@@ -249,14 +249,14 @@ lemma HopfAlgebra.antimul_tmul
   simp [HopfAlgebra.antimul, mul'_apply]
 
 /--
-[HopfAlgebra.mul_conv_antimul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[mul_conv_antimul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.mul_conv_antimul
+private lemma mul_conv_antimul
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A] :
 -- imply
   (toConv (mul' R A) : WithConv (A ⊗[R] A →ₗ[R] A)) * toConv (HopfAlgebra.antimul (R := R) (A := A)) = 1 := by
@@ -272,25 +272,25 @@ lemma HopfAlgebra.mul_conv_antimul
     simp only [TensorProduct.tmul_sum, TensorProduct.sum_tmul, map_sum,
       LinearEquiv.coe_coe,
       TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul,
-      TensorProduct.map_tmul, mul'_apply, HopfAlgebra.antimul_tmul]
-    let ra : Coalgebra.Repr R a := ⟨sa, Prod.fst, Prod.snd, hsa.symm⟩
-    let rb : Coalgebra.Repr R b := ⟨sb, Prod.fst, Prod.snd, hsb.symm⟩
+      TensorProduct.map_tmul, mul'_apply, antimul_tmul]
+    let ra : Coalgebra.Repr R a (A × A) := ⟨sa, Prod.fst, Prod.snd, hsa.symm⟩
+    let rb : Coalgebra.Repr R b (A × A) := ⟨sb, Prod.fst, Prod.snd, hsb.symm⟩
     rw [TensorProduct.counit_tmul, smul_eq_mul, mul_comm (counit (R := R) b)]
     rw [Finset.sum_comm]
-    exact HopfAlgebra.sum_mul_antimul_eq ra rb
+    exact sum_mul_antimul_eq (ra := ra) (rb := rb)
   ext a b
   simp only [TensorProduct.AlgebraTensorModule.curry_apply]
   exact key a b
 
 /--
-[HopfAlgebra.antipode_mul_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[antipode_mul_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma HopfAlgebra.antipode_mul_anti
+private lemma antipode_mul_anti
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A]
   {a b : A} :
 -- imply
@@ -302,53 +302,44 @@ lemma HopfAlgebra.antipode_mul_anti
       = toConv ((antipode R).comp (mul' R A)) * 1 := (mul_one _).symm
       _ = toConv ((antipode R).comp (mul' R A)) *
         (toConv (mul' R A) * toConv (HopfAlgebra.antimul (R := R) (A := A))) := by
-        rw [HopfAlgebra.mul_conv_antimul]
+        rw [mul_conv_antimul]
       _ = (toConv ((antipode R).comp (mul' R A)) * toConv (mul' R A)) *
         toConv (HopfAlgebra.antimul (R := R) (A := A)) := (mul_assoc _ _ _).symm
       _ = 1 * toConv (HopfAlgebra.antimul (R := R) (A := A)) := by
-        rw [HopfAlgebra.Smul_conv_mul_general]
+        rw [Smul_conv_mul_general]
       _ = toConv (HopfAlgebra.antimul (R := R) (A := A)) := one_mul _
   have h_eq' := toConv_injective h_eq
   have := LinearMap.congr_fun h_eq' (a ⊗ₜ[R] b)
-  simp [HopfAlgebra.antimul_tmul, mul'_apply] at this
+  simp [antimul_tmul, mul'_apply] at this
   exact this
-end
-end AntipodeAntiHomGeneral
 
-/-- The antipode of a Hopf algebra is a coalgebra antihomomorphism: `Δ ∘ S = τ ∘ (S ⊗ S) ∘ Δ`.
+/- The antipode of a Hopf algebra is a coalgebra antihomomorphism: `Δ ∘ S = τ ∘ (S ⊗ S) ∘ Δ`.
 This is part of Proposition 1.22.5. -/
-section Proposition_1_22_5_consolidated
-variable (R : Type u) [CommSemiring R] (A : Type v) [Semiring A] [HopfAlgebra R A]
-open Coalgebra HopfAlgebra LinearMap in
 
-/-- Proposition 1.22.5: the antipode `S` on a bialgebra `H` is an antihomomorphism of
+/- Proposition 1.22.5: the antipode `S` on a bialgebra `H` is an antihomomorphism of
 algebras with unit and of coalgebras with counit. Packaged as a fourfold conjunction
 covering antimultiplicativity, unit preservation, anti-comultiplicativity, and counit
 preservation. -/
-end Proposition_1_22_5_consolidated
-section DualAction
-variable {k : Type u} [CommSemiring k] {H : Type v} [Semiring H] [Algebra k H] [HopfAlgebra k H]
-variable {V : Type v} [AddCommGroup V] [Module k V] [Module H V] [SMulCommClass k H V]
 
 /--
 [Proposition_1_22_15_algebra_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
-lemma Proposition_1_22_15_algebra_anti
+private lemma Proposition_1_22_15_algebra_anti
   {R : Type u}
   [CommSemiring R]
   {A : Type v}
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A] :
 -- imply
   ∀ (a b : A), HopfAlgebra.antipode R (a * b) = HopfAlgebra.antipode R b * HopfAlgebra.antipode R a :=
 -- proof
-  HopfAlgebra.antipode_mul_anti
+  fun a b => antipode_mul_anti (a := a) (b := b)
 
-/-- Coalgebra-antihomomorphism part of Proposition 1.22.15 / 1.22.5:
+/- Coalgebra-antihomomorphism part of Proposition 1.22.15 / 1.22.5:
 `Δ ∘ S = τ ∘ (S ⊗ S) ∘ Δ`. -/
 
-/-- Descent step: if the iterated ranges of `S` stabilize at index `m`, then they already
+/- Descent step: if the iterated ranges of `S` stabilize at index `m`, then they already
 agreed at index `m - 1`. Used to prove `S` is surjective on a finite-dimensional Hopf algebra. -/
 
 /--
@@ -359,7 +350,7 @@ private lemma antipode_conv_id_eq
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A] :
 -- imply
   (toConv (antipode R) : WithConv (A →ₗ[R] A)) * toConv .id = 1 := by
@@ -374,7 +365,7 @@ private lemma id_conv_antipode_eq
   {R : Type u}
   {A : Type v}
   [CommSemiring R]
-  [Semiring A]
+  [CommSemiring A]
   [HopfAlgebra R A] :
 -- imply
   (toConv (.id : A →ₗ[R] A)) * toConv (antipode R) = 1 := by
@@ -443,7 +434,7 @@ private lemma antimulComm_conv_mul_eq
   apply HopfAlgebra.antimulComm_conv_mul
 
 /--
-[HopfAlgebra.mul_conv_antimulComm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
+[mul_conv_antimulComm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
 -/
 @[path]
 private lemma mul_conv_antimulComm_eq
@@ -455,7 +446,7 @@ private lemma mul_conv_antimulComm_eq
 -- imply
   (toConv (mul' R A) : WithConv (A ⊗[R] A →ₗ[R] A)) * toConv HopfAlgebra.antimulComm = 1 := by
 -- proof
-  apply HopfAlgebra.mul_conv_antimulComm
+  apply mul_conv_antimulComm
 
 /--
 [HopfAlgebra.Smul_conv_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/HopfAlgebra.lean)
@@ -490,4 +481,3 @@ private lemma antipode_mul_comm_eq
 
 
 -- created on 2026-10-23
-end

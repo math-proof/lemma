@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.of.Ge_Sub_1
 import Lemma.Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
 open Hyperreal Matrix Vector
 open scoped Matrix
@@ -14,10 +15,15 @@ private lemma main
   (h : n - 1 ≤ l) :
 -- imply
   ∀ b : Fin m,
-    (((Q[b] * K[b]ᵀ : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V[b] : ℝ* ^ [n, d_z])) ≈
+    (((Q[b] * K[b]ᵀ : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).tril - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V[b] : ℝ* ^ [n, d_z])) ≈
       ↑([i < n] (Q[b][i] ᵥ* K[b][:((i : ℕ) + 1 : ℕ)]ᵀ).softmax ᵥ* V[b][:((i : ℕ) + 1 : ℕ)] : ℝ ^ [n, d_z]) := by
 -- proof
   intro b
+  have hband :
+    (𝟙[n, n] : ℝ* ^ [n, n]).tril =
+      (𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 :=
+    (BandPart.of.Ge_Sub_1 h).symm
+  rw [hband]
   refine (XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1 (l := l) Q[b] K[b] V[b]).trans (XEq.of.Eq ?_)
   refine congrArg (fun A : ℝ ^ [n, d_z] => (A : ℝ* ^ [n, d_z])) ?_
   refine congrArg Matrix.of ?_
@@ -26,3 +32,4 @@ private lemma main
 
 
 -- created on 2024-02-29
+-- updated on 2026-12-25

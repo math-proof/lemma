@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.BandPart
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Ones
@@ -23,7 +23,7 @@ private lemma main
       (↑(Bool.toNat ((j - i : ℤ) ∈ Icc (-(l : ℤ)) u ∧ (d : ℤ) ∣ (j - i : ℤ) + l)) : α) := by
 -- proof
   ext i j
-  simp only [Matrix.band_part, Matrix.of_apply, Nat.cast_one]
+  simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one]
   if h : (j - i : ℤ) ∈ Icc (-(l : ℤ)) u ∧ (d : ℤ) ∣ (j - i : ℤ) + l then
     have hcond : -(l : ℤ) ≤ (j - i : ℤ) ∧ (j - i : ℤ) ≤ (u : ℤ) ∧
         (d : ℤ) ∣ (j - i : ℤ) + l :=
@@ -40,3 +40,4 @@ private lemma main
 
 
 -- created on 2026-12-09
+-- updated on 2026-12-25

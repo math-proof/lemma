@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.TorusLoopCharacter.Part2
 public import Instance.StatisticalMechanics.Code.Onsager.TorusLoopHomology
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusLoopHomology.lean -/
 /-

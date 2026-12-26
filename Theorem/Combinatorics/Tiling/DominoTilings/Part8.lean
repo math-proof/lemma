@@ -1,6 +1,7 @@
 module
 public import Mathlib
-public import Instance.Combinatorics.Tiling.DominoTilings.Part3
+public import Def.Combinatorics.Tiling.DominoTilings.Part10
+public import Instance.Decidable.HasVerticalFirstColumn
 open Finset BigOperators
 
 

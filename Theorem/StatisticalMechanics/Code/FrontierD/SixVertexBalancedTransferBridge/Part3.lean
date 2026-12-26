@@ -55,12 +55,14 @@ theorem svForwardInterlaced_iff_prefix {N : Nat}
     have hpref := sixVertexSectorPrefixForward_of_positions xs ys hpos
     intro k
     have hk := hpref k
-    simpa [svRowPrefixCount_eq_sector, xs, ys, hxsrow, hysrow] using hk
+    rw [svRowPrefixCount_eq_sector y hcount.symm, svRowPrefixCount_eq_sector x rfl]
+    exact hk
   · intro h
     have hpref : SixVertexSectorPrefixForward xs ys := by
       intro k
       have hk := h k
-      simpa [svRowPrefixCount_eq_sector, xs, ys, hxsrow, hysrow] using hk
+      rw [svRowPrefixCount_eq_sector y hcount.symm, svRowPrefixCount_eq_sector x rfl] at hk
+      exact hk
     have hpos := sixVertexPositionsForwardInterlaced_of_prefix xs ys hpref
     simpa [hxsrow, hysrow] using sixVertexForwardInterlaced_of_positions xs ys hpos
 

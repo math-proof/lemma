@@ -17,7 +17,21 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Abelian.Basic
-public import Instance.v1.Atlas.TensorCategories.code.TensorExact.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.TensorExact.Part2
+public import Instance.FaithfulRightDualizationFunctor
+public import Instance.FullRightDualizationFunctor
+public import Instance.EssSurjRightDualizationFunctor
+public import Instance.IsEquivalenceRightDualizationFunctor
+public import Instance.Brace.RightDualizationFunctor
+public import Instance.PreservesFiniteLimits.RightDualizationFunctor
+public import Instance.PreservesFiniteColimits.RightDualizationFunctor
+public import Instance.FaithfulLeftDualizationFunctor
+public import Instance.FullLeftDualizationFunctor
+public import Instance.EssSurjLeftDualizationFunctor
+public import Instance.IsEquivalenceLeftDualizationFunctor
+public import Instance.Brace.LeftDualizationFunctor
+public import Instance.PreservesFiniteLimits.LeftDualizationFunctor
+public import Instance.PreservesFiniteColimits.LeftDualizationFunctor
 
 @[expose] public section
 

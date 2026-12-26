@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.KWPhaseLoops
 public import Theorem.StatisticalMechanics.Code.Onsager.KWLoopWeight
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/TorusContractibleLoop.lean -/
 /-

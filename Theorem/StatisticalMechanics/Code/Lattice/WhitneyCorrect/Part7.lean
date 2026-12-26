@@ -8,6 +8,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyBridge.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanBridgeCycle.Part10
 public import Def.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part5
+public import Def.StatisticalMechanics.Code.Lattice.WhitneyCorrect
+public import Def.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part3
 open SimpleGraph Set
 
 

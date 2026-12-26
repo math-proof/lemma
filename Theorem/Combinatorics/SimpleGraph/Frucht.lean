@@ -10,7 +10,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Order.Interval.Finset.Fin
-public import Instance.Combinatorics.SimpleGraph.Frucht.Part2
+public import Def.Combinatorics.SimpleGraph.Frucht
+public import Instance.DecidableRel.AdjFruchtGraph
 
 public section
 

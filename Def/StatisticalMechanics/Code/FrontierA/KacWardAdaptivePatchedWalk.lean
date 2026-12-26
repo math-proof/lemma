@@ -3,7 +3,7 @@ public import Def.StatisticalMechanics.Code.FrontierA.KacWardRawNonbacktrackingS
 public import Structure.StatisticalMechanics.Code.FrontierA.KacWardAdaptivePatchedWalk
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardAdaptivePatchedWalk.lean -/
 /-

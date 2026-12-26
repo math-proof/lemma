@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Inequalities.IncreasingEvent.Par
 public import Theorem.StatisticalMechanics.Code.Inequalities.Pivotal
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Inequalities/Pivotal.lean -/
 /-

@@ -1,0 +1,25 @@
+{
+  "lean": "K[T;T⁻¹]",
+  "regex": [
+    "Get_(Semicolon_(Inv_))"
+  ],
+  "suggestion": [
+    "Get_Semicolon_Inv"
+  ],
+  "json": {
+    "Get": [
+      "$1",
+      {
+        "Semicolon": [
+          "$2",
+          {
+            "Inv": [
+              "$2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "f₁[f₂; f₂⁻¹]"
+}

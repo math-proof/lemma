@@ -20,7 +20,7 @@ public import Mathlib.Topology.Order.Compact
 public import Theorem.MeasureTheory.OptimalTransport.Kantorovich.Part4
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/OptimalTransport/Kantorovich.lean -/
 /-

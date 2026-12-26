@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
-public import Instance.StatisticalMechanics.Code.Foundations.ProductMeasure.Part2
+public import Def.StatisticalMechanics.Code.Foundations.ProductMeasure.Part2
+public import Instance.IsProbabilityMeasure.BernoulliProductMeasure
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal
 

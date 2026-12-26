@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Enumerative.Partition.NPartition.Part2
+public import Theorem.Combinatorics.Enumerative.Partition.NPartition
+public import Instance.DecidableEq.NPartition
 
 @[expose] public section
 

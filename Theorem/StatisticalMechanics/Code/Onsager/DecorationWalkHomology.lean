@@ -52,8 +52,8 @@ theorem ons_decCycleDartLoop_valid
     (ons_decCycleDartLoop q)
   rw [ons_decCycleDartList_ofFn, ons_decCycleDartLoop_zero]
   rw [ons_decCycleDartList_eq]
-  simpa only [List.cons_append] using
-    ons_decCycleFirstReturn_isChain_KW q hq hsnd
+  convert ons_decCycleFirstReturn_isChain_KW q hq hsnd
+  all_goals first | rfl | simp [ons_decCycleFirstReturn, List.cons_append]
 
 
 theorem ons_decCycleDartLoop_portEdge_injective

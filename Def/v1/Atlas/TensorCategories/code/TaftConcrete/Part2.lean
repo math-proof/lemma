@@ -8,10 +8,11 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import Instance.v1.Atlas.TensorCategories.code.TaftConcrete.Part2
+public import Def.v1.Atlas.TensorCategories.code.TaftConcrete
+public import Instance.Mul.TaftAlgebraType
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TaftConcrete.lean -/
 /-

@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPoly
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry.Part32
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredPortGeometry.lean -/
 /-
@@ -16,15 +16,14 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace StatMech.Universality
-
 open StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
+open StatMech.Universality
 
 open scoped Affine
 
 noncomputable section
 
-def fkIsingSquareWiredMacroGauge
+def Nat.fkIsingSquareWiredMacroGauge
     (n : Nat) (hn : 0 < n)
     (omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V))
     (d : FKIsingMedialDart (fkSquareBoxPlanar n)) : Int :=
@@ -35,7 +34,7 @@ def fkIsingSquareWiredMacroGauge
     (code.head (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega d))
   if 0 < raw then raw + 8 else raw
 
-def fkIsingSquareWiredMacroTurnCoboundaryAt
+def Nat.fkIsingSquareWiredMacroTurnCoboundaryAt
     (n : Nat) (hn : 0 < n)
     (omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V))
     (d : FKIsingMedialDart (fkSquareBoxPlanar n)) : Prop :=
@@ -51,8 +50,7 @@ def fkIsingSquareWiredMacroTurnCoboundaryAt
         (fkIsingSquareWiredBlackOfDart n d).1
         (fkIsingSquareWiredTransitionMate n hn omega
           (fkIsingSquareWiredBlackOfDart n d).1) +
-      fkIsingSquareWiredMacroGauge n hn omega (f d) -
-      fkIsingSquareWiredMacroGauge n hn omega d [ZMOD 16]
+      Nat.fkIsingSquareWiredMacroGauge n hn omega (f d) -
+      Nat.fkIsingSquareWiredMacroGauge n hn omega d [ZMOD 16]
 
 end
-end StatMech.Universality

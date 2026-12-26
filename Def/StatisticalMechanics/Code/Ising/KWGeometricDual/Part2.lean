@@ -4,12 +4,15 @@ public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosureDuality.P
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsHoleFreeBoundary.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.KramersWannierClose.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.fwrfaceregion.Part3
-public import Instance.StatisticalMechanics.Code.Ising.KWGeometricDual.Part2
+public import Theorem.StatisticalMechanics.Code.Ising.KWGeometricDual
+public import Instance.Finite.Kwg_Face
+public import Instance.Fintype.Kwg_Face
+public import Instance.DecidableEq.Kwg_Face
 open scoped BigOperators
 open Finset SimpleGraph Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/KWGeometricDual.lean -/
 /-

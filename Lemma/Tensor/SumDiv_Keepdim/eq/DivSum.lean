@@ -24,7 +24,7 @@ private lemma main
 -- proof
   if h : d < s.length then
     repeat rw [Sum.eq.Sum_Select.of.GtLength (by omega)]
-    rw [DivSum.eq.Sum_Div.All_Eq_AddDivS.All_EqDiv0 EqDiv0_0 DivAdd.eq.AddDivS]
+    rw [DivSum.eq.Sum_Div.All_Eq_AddDivS.All_EqDiv0 Tensor.EqDiv0_0 DivAdd.eq.AddDivS]
     apply @Vector.Sum.All_Eq
     intro i
     rw [SelectDiv.eq.DivSelectS]

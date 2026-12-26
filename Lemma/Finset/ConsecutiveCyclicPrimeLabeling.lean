@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.Combinatorics.ConsecutiveCyclicPrimeLabeling.Part2
+public import Mathlib.Data.Nat.GCD.Basic
+public import Def.Combinatorics.ConsecutiveCyclicPrimeLabeling.Part2
+public import Instance.Decidable.IsConsecutiveCyclicPrimeLabeling
 open MetaMathlibExt
 
 

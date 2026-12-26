@@ -85,7 +85,7 @@ theorem jei_regionComponents_finite (H : SimpleGraph (Site 2)) (hfin : H.edgeSet
     have hconn := box_exterior_connected R (by omega) x (beacon 2 R) hx hb_ext
     have hmap := hconn.map
       (⟨Subtype.val, ?_⟩ : ((hypercubicLattice 2).induce (exterior 2 R)) →g RG)
-    · simpa using hmap
+    · convert hmap
     · intro a b hab
       have haext : (a : Site 2) ∉ box 2 R := mem_box_compl_of_exterior a.2
       exact jei_regionGraph_adj_of_exterior H R (fun v hv => hR hv) haext hab

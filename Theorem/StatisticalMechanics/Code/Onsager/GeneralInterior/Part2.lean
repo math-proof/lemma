@@ -208,8 +208,12 @@ theorem regEdge_of_mem_cellSkeleton_image (S : Finset (ℤ × ℤ))
       obtain ⟨a, b, hab, ha, hb⟩ := he
       change s(a.1, b.1) ∈ StatMech.Euc.regEdges S at hab
       simp only [Sym2.map_mk]
-      have ha' : cellFace a.1 = f := by simpa [cellSkeletonP] using ha
-      have hb' : cellFace b.1 = g := by simpa [cellSkeletonP] using hb
+      have ha' : cellFace a.1 = f := by
+        convert ha
+        all_goals first | rfl | simp [cellSkeletonP, cellFace]
+      have hb' : cellFace b.1 = g := by
+        convert hb
+        all_goals first | rfl | simp [cellSkeletonP, cellFace]
       rw [← ha', ← hb']
       simpa using hab
 
@@ -255,8 +259,11 @@ theorem outside_cell_reaches_beacon_cellSkeleton (d : Fin (m + 3) → Fin 4)
             exact hpar'.trans hbpar
           exact ha ((mem_interiorCells d hclosed (cellFace.symm a)).2 hap)
         have hstep : (whb_faceRegion (imageGraph (cellSkeletonP S))).Adj a b := by
-          simpa using outside_faceAdj_cellSkeleton S (cellFace.symm a) (cellFace.symm b)
+          have hfa := outside_faceAdj_cellSkeleton S (cellFace.symm a) (cellFace.symm b)
             ha hb (by simpa using hab.1)
+          convert hfa
+          · exact (cellFace.apply_symm_apply a).symm
+          · exact (cellFace.apply_symm_apply b).symm
         exact hstep.reachable.trans (ih hb hz)
   apply lift w
   · simpa [S] using hp
@@ -341,7 +348,8 @@ theorem occupiedBoundedFace_surjective (d : Fin (m + 3) → Fin 4)
   intro B
   obtain ⟨g, hg⟩ := Quot.exists_rep B.1
   have hrep : (whb_faceRegion (imageGraph P)).connectedComponentMk g = B.1 := by
-    simpa [P] using hg
+    convert hg
+    all_goals first | rfl | exact Iff.rfl | simp [P]
   let p := cellFace.symm g
   by_cases hp : p ∈ S
   · refine ⟨⟨p, hp⟩, ?_⟩

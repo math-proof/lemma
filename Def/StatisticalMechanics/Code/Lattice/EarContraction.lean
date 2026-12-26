@@ -13,7 +13,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.EarExistence.Part4
 open SimpleGraph Function
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/EarContraction.lean -/
 /-

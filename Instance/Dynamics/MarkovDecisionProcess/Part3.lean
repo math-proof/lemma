@@ -2,10 +2,10 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Def.Dynamics.MarkovRewardProcess.Part4
 public import Def.Dynamics.MarkovDecisionProcess.Part3
+public import Instance.IsMarkovKernel.TransitionKernel
 open MeasureTheory ProbabilityTheory
-
-
 public section
+
 
 universe u v
 
@@ -30,8 +30,5 @@ variable {S : Type u} {A : Type v} [MeasurableSpace S] [MeasurableSpace A]
   [Countable S] [MeasurableSingletonClass S]
 
 variable [Countable A] [MeasurableSingletonClass A] (M : MDPSpec S A)
-
-instance : IsMarkovKernel M.transition_kernel :=
-  ⟨fun sa => (M.P sa).prop⟩
 
 end MDPSpec

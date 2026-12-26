@@ -26,9 +26,20 @@ theorem sixVertexPeriodicRowsFixedSectorEquiv_weight
   rw [sixVertexPeriodicRowWeight, matrixCycleWeight, matrixCycleWeight]
   apply Finset.prod_congr rfl
   intro i hi
-  change sixVertexTransfer N c (x.1.1 i)
-    (x.1.1 (finitePeriodicSucc hM i)) = _
-  simp [sixVertexPeriodicRowsFixedSectorEquiv, sixVertexSectorTransfer]
+  have hcnt (j : Fin M) : sixVertexUpCount (x.1.1 j) = n.val :=
+    (sixVertexPeriodicRows_upCount_eq hM c x.1 j).trans x.2
+  simp only [sixVertexSectorTransfer]
+  refine congrArg₂ (sixVertexTransfer N c) ?_ ?_
+  ·
+    rw [show (sixVertexPeriodicRowsFixedSectorEquiv N M hM c n x).1 i =
+        sixVertexRowInSector (x.1.1 i) (hcnt i) from rfl]
+    exact (sixVertexSectorRow_rowInSector _ _).symm
+  ·
+    rw [show (sixVertexPeriodicRowsFixedSectorEquiv N M hM c n x).1
+          (finitePeriodicSucc hM i) =
+        sixVertexRowInSector (x.1.1 (finitePeriodicSucc hM i))
+          (hcnt (finitePeriodicSucc hM i)) from rfl]
+    exact (sixVertexSectorRow_rowInSector _ _).symm
 
 
 theorem sixVertexPeriodicRowPartitionSum_eq_trace

@@ -16,7 +16,8 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib
-public import Instance.v1.Atlas.ArithmeticGeometry.code.PadicNumbers.Part2
+public import Def.v1.Atlas.ArithmeticGeometry.code.PadicNumbers.Part3
+public import Instance.CommRing.InverseLimitRingZmodRingInverseSystem
 
 
 public section

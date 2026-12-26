@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalSeries.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/DecorationFormalSeries.lean -/
 /-

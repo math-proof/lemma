@@ -4,7 +4,10 @@ public import Mathlib.MeasureTheory.Measure.Count
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Lemma.Measure.Count.eq.ProdCountS
-public import Instance.Probability.Rv.Part2
+public import Class.Probability.Rv
+public import Instance.Probability.Rv
+public import Instance.CountableMeasure.FunctionFin
+public import Instance.CountableMeasure.Prod
 public section
 
 open MeasureTheory

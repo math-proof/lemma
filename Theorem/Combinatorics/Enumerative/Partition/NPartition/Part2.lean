@@ -5,7 +5,9 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Enumerative.Partition.NPartition.Part3
+public import Def.Combinatorics.Enumerative.Partition.NPartition.Part2
+public import Instance.Zero.NPartition
+public import Instance.Inhabited.NPartition
 open Finset BigOperators
 
 public section

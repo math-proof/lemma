@@ -23,7 +23,8 @@ public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.Data.Multiset.Sort
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec10SheavesP1.Part2
+public import Instance.IsLeftAdjointFunctorTilde
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec10SheavesP1.Part2
 public section
 
 

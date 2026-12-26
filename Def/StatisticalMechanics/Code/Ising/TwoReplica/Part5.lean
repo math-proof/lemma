@@ -7,7 +7,7 @@ set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/TwoReplica.lean -/
 /-

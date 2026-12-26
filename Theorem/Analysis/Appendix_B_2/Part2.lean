@@ -2,7 +2,8 @@ module
 
 public import Mathlib
 public import Abbrev.Analysis.Appendix_B_1.Part6
-public import Instance.Analysis.Appendix_B_2.Part2
+public import Inductive.Analysis.Appendix_B_2
+public import Instance.Coe.RealDecimal.Real
 
 @[expose] public section
 

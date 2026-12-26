@@ -8,7 +8,8 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.NumberTheory.LucasLehmer
-public import Instance.NumberTheory.LucasLehmerAcceptableSeed.Part3
+public import Theorem.NumberTheory.LucasLehmerAcceptableSeed.Part2
+public import Instance.One.LucasLehmerSeed_X
 
 @[expose] public section
 

@@ -30,8 +30,6 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 variable (A : C) [MonObj A]
 
-attribute [reassoc (attr := simp)] RightModObj.act_unit RightModObj.act_assoc
-
 variable {A}
 
 /-- A morphism `l : M₁ → M₂` between right `A`-modules `(M₁, p₁)` and `(M₂, p₂)` is an

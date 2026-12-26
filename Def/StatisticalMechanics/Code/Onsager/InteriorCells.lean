@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.JordanParity
 public import Theorem.StatisticalMechanics.Code.Onsager.WalkCrossingV.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/InteriorCells.lean -/
 /-

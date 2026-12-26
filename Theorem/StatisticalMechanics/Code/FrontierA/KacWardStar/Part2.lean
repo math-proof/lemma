@@ -32,7 +32,6 @@ theorem kwStarGraph_isAcyclic (ι : Type) : (kwStarGraph ι).IsAcyclic := by
   letI : Nontrivial (Unit ⊕ ι) :=
     ⟨⟨Sum.inl Unit.unit, Sum.inr leaf, by simp⟩⟩
   rw [SimpleGraph.isBridge_iff]
-  refine ⟨by simp [kwStarGraph], ?_⟩
   apply SimpleGraph.not_reachable_of_neighborSet_right_eq_empty (by simp)
   ext v
   rcases v with centre' | other

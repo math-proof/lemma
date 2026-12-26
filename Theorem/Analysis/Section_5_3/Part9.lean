@@ -3,7 +3,12 @@ module
 public import Mathlib
 public import Theorem.Analysis.Section_5_2.Part2
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Instance.Analysis.Section_5_3.Part7
+public import Theorem.Analysis.Section_5_3.Part8
+public import Theorem.Analysis.Section_5_3.Part7
+public import Instance.IntCast.Real
+public import Instance.Neg.Real
+public import Instance.AddGroup.Real
+public import Instance.CommMonoid.Real
 
 public section
 /-!

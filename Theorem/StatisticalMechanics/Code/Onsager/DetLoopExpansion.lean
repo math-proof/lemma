@@ -44,8 +44,8 @@ theorem trace_pow_endo {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimens
               (φ.mapsTo_maxGenEigenspace_of_comm
                 ((commute_iff_eq _ _).mpr (Algebra.mul_sub_algebraMap_commutes φ μ)) μ) := by
         refine LinearMap.ext (fun x => Subtype.ext ?_)
-        simp [LinearMap.coe_restrict_apply, LinearMap.sub_apply,
-          Module.algebraMap_end_apply]
+        erw [LinearMap.coe_restrict_apply]
+        simp [LinearMap.sub_apply, Module.algebraMap_end_apply]
       rw [heq]; exact h0
     have hpr : ((φ ^ k).restrict (hf μ)) = (φ.restrict hφ) ^ k :=
       (Module.End.pow_restrict k hφ).symm
@@ -65,7 +65,7 @@ theorem trace_pow_endo {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimens
   
   have hfinset : h_fin.toFinset = φ.charpoly.roots.toFinset := by
     ext μ
-    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq, Multiset.mem_toFinset]
+    simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Multiset.mem_toFinset]
     rw [show (φ.maxGenEigenspace μ ≠ ⊥) ↔ (Module.finrank ℂ (φ.maxGenEigenspace μ) ≠ 0) from
           not_congr Submodule.finrank_eq_zero.symm,
         LinearMap.finrank_maxGenEigenspace_eq, ← Polynomial.count_roots, ne_eq,

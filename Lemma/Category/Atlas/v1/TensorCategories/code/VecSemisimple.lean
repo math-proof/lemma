@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.VecSemisimple.Part2
+public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
+public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
+public import Lemma.Category.Atlas.v1.TensorCategories.code.VecInstances
+public import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Def.v1.Atlas.TensorCategories.code.VecSemisimple
+public import Instance.HasFinitelyManySimples.FGModuleCat
 open CategoryTheory MonoidalCategory Limits Module VecSemisimple
 public section
 

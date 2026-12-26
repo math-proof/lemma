@@ -10,7 +10,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.Onsager.ChordCut.Part2
+public import Def.StatisticalMechanics.Code.Onsager.ChordCut.Part4
+public import Instance.Decidable.StopEvent
 
 public section
 

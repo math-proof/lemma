@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngleHomotopy.P
 public import Structure.StatisticalMechanics.Code.FrontierA.KacWardRectilinearHomotopyReduction
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardRectilinearHomotopyReduction.lean -/
 /-

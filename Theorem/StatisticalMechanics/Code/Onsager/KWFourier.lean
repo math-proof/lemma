@@ -148,9 +148,9 @@ theorem ons_KWmat_det_eq_prod (L : ℕ) [NeZero L] [Fact (1 < L)] (x ωt ωL : �
         obtain ⟨ha, hb⟩ := hpair
         apply Prod.ext
         · apply Prod.ext
-          · dsimp only
+          ·
             rw [sub_eq_zero] at ha; exact ha
-          · dsimp only
+          ·
             rw [sub_eq_zero] at hb; exact hb
         · exact h2
       rcases hp1 with h | h

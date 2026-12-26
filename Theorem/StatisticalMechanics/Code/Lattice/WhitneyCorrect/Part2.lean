@@ -37,9 +37,28 @@ theorem whc_dualCross_cons (H : SimpleGraph (Site 2)) {a b c : Site 2}
     whc_dualCross H (Walk.cons hab p) =
       (if whc_isCross H a b then 1 else 0) + whc_dualCross H p := by
   rw [whc_dualCross, whc_dualCross, SimpleGraph.Walk.edges_cons, List.countP_cons]
-  by_cases h : whc_isCross H a b
-  · rw [if_pos (by simp only [Sym2.lift_mk, decide_eq_true_eq]; exact h), if_pos h]; ring
-  · rw [if_neg (by simp only [Sym2.lift_mk, decide_eq_true_eq]; exact h), if_neg h]; ring
+  have hsymm : ∀ x y : Site 2,
+      (sharedPrimalEdge x y ∈ H.edgeSet ∨ sharedPrimalEdge y x ∈ H.edgeSet) =
+        (sharedPrimalEdge y x ∈ H.edgeSet ∨ sharedPrimalEdge x y ∈ H.edgeSet) := by
+    intro x y
+    simp only [eq_iff_iff]
+    tauto
+  if h : whc_isCross H a b then
+    have hdec : decide (Sym2.lift
+        ⟨fun x y => sharedPrimalEdge x y ∈ H.edgeSet ∨
+          sharedPrimalEdge y x ∈ H.edgeSet, hsymm⟩ s(a, b)) = true := by
+      change decide (whc_isCross H a b) = true
+      exact decide_eq_true h
+    rw [ite_eq_left hdec, ite_eq_left h]
+    ring
+  else
+    have hdec : ¬ decide (Sym2.lift
+        ⟨fun x y => sharedPrimalEdge x y ∈ H.edgeSet ∨
+          sharedPrimalEdge y x ∈ H.edgeSet, hsymm⟩ s(a, b)) = true := by
+      change ¬ decide (whc_isCross H a b) = true
+      simp [h]
+    rw [ite_eq_right hdec, ite_eq_right h]
+    ring
 
 
 end Lattice

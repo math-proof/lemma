@@ -26,6 +26,7 @@ open StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false in
 public inductive FKIsingSquareDirection
   | east | north | west | south
 deriving DecidableEq, Fintype

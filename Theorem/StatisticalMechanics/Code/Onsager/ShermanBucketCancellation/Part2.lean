@@ -116,7 +116,8 @@ theorem ons_rootedListSeries_eq_lengthSum (Lambda : Matrix E E ℂ)
         {w : List E | ons_validRootedList e r w}
         (ons_rootedListTerm Lambda e)) :=
       summable_subtype_iff_indicator.mp hroot
-    simpa only [F, rootedIndicator] using hind
+    convert hind
+    all_goals first | rfl | (funext w; rfl)
   have hsigma : Summable (F ∘ equiv) := equiv.summable_iff.mpr hF
   let G : ℕ → ℂ := fun m => ∑' f : Fin m → E, F (List.ofFn f)
   have houter : Summable G := by
@@ -141,9 +142,9 @@ theorem ons_rootedListSeries_eq_lengthSum (Lambda : Matrix E E ℂ)
   calc
     (∑' w : {w : List E // ons_validRootedList e r w},
         ons_rootedListTerm Lambda e w.1) = ∑' w : List E, F w := by
-          simpa only [F, rootedIndicator] using
-            tsum_subtype {w : List E | ons_validRootedList e r w}
+          convert _root_.tsum_subtype {w : List E | ons_validRootedList e r w}
               (ons_rootedListTerm Lambda e)
+          all_goals first | rfl | (funext w; rfl)
     _ = ∑' p : Sigma fun m : ℕ => Fin m → E, F (equiv p) := by
           exact (equiv.tsum_eq F).symm
     _ = ∑' m : ℕ, G m := by
@@ -182,7 +183,8 @@ theorem ons_summable_rootedLengthSum (Lambda : Matrix E E ℂ)
         {w : List E | ons_validRootedList e r w}
         (ons_rootedListTerm Lambda e)) :=
       summable_subtype_iff_indicator.mp hroot
-    simpa only [F, rootedIndicator] using hind
+    convert hind
+    all_goals first | rfl | (funext w; rfl)
   have hsigma : Summable (F ∘ equiv) := equiv.summable_iff.mpr hF
   let G : ℕ → ℂ := fun m => ∑' f : Fin m → E, F (List.ofFn f)
   have houter : Summable G := by

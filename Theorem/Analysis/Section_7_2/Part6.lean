@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Mathlib.Algebra.Field.Power
-public import Instance.Analysis.Section_7_2.Part3
+public import Theorem.Analysis.Section_7_2.Part5
+public import Instance.SMul.Real.Series
 
 
 public section

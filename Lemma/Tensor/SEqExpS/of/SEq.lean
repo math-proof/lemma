@@ -1,6 +1,8 @@
 import Lemma.Vector.SEq.SEq.SEqUFnS
 import Instance.Data.Tensor.Exp
-import Instance.HEqual.NDArray.NDArray
+import Def.Data.Tensor.Defs
+import Def.Logic.SEq
+import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual
 open Bool Exp Vector
 

@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { compile } from '../server/parser/lean.js';
 import { cls } from './lemmaSection.js';
 import { json2pathPatterns } from '../server/parser/lean/json2regex.js';
+import { laurentNotationWarnings } from './defPath.js';
 
 function isHeaderOption(node) {
   if (cls(node) !== 'LeanParenthesis') return false;
@@ -102,7 +103,7 @@ export function syntaxPath(declaration) {
 export function syntaxGrammars(source) {
   const { args } = compile(source);
   return args.flatMap(node => ['LeanSyntax', 'LeanMacro'].includes(cls(node))
-    ? [{ line: node.line, ...(syntaxPath(node) ?? { unsupported: true }), ...declarationWarnings(node) }] : []);
+    ? [{ line: node.line, ...(syntaxPath(node) ?? { unsupported: true }), ...declarationWarnings(node, undefined, laurentNotationWarnings(node)) }] : []);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

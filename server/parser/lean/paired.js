@@ -78,10 +78,10 @@ export class LeanPairedGroup extends Closable(LeanUnary) {
     insert_semicolon(caret) {
         caret = new L.LeanCaret(this.indent, caret.level);
         const a = this.arg;
-        if (a instanceof L.LeanArgsSemicolonSeparated) {
+        if (a instanceof L.LeanSemicolon) {
             a.push(caret);
         } else {
-            this.arg = new L.LeanArgsSemicolonSeparated([a, caret], this.indent, caret.level);
+            this.arg = new L.LeanSemicolon([a, caret], this.indent, caret.level);
         }
         return caret;
     }
@@ -107,11 +107,7 @@ export class LeanPairedGroup extends Closable(LeanUnary) {
                     this.arg = new L.LeanStatements([caret], indent, caret.level);
                     return caret;
                 }
-                this.arg = new L.LeanArgsCommaNewLineSeparated(
-                    [new L.LeanArgsCommaSeparated([caret], indent, caret.level)],
-                    indent,
-                    caret.level,
-                );
+                this.arg = new L.LeanArgsCommaSeparated([caret], indent, caret.level);
                 return caret;
             }
             if (indent === this.indent) return caret;
@@ -424,7 +420,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (leanParenthesisLemmaAssignByMultilineClose(this)) return true;
         if (parent instanceof L.LeanRelational && this.indent > parent.indent && parent.parent instanceof L.LeanArgsNewLineSeparated)
             return true;
-        return parent instanceof L.LeanArgsNewLineSeparated || parent instanceof L.LeanArgsCommaNewLineSeparated || L.LeanIte.branchIndented(this);
+        return parent instanceof L.LeanArgsNewLineSeparated || L.LeanArgsCommaSeparated.startsNewLine(this) || L.LeanIte.branchIndented(this);
     }
 
     isMatMulContext() {
@@ -627,10 +623,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         const arg = this.arg;
         // Inline `(a, b)` and multiline `(a,\n  b)` tuples both need the outer pair —
         // a bare comma list is not a term (incl. joint RV LHS of `∼[π]`).
-        if (
-            arg instanceof L.LeanArgsCommaSeparated ||
-            arg instanceof L.LeanArgsCommaNewLineSeparated
-        ) return true;
+        if (arg instanceof L.LeanArgsCommaSeparated) return true;
         return LeanParenthesis.hasOwnCdot(arg);
     }
 
@@ -1199,7 +1192,7 @@ export class LeanAttributeList extends LeanPairedGroup {
                     .filter((a) => !(a instanceof L.LeanCaret))
                     .map((a) => `{${render(a)}}`)
                     .join('\\ ');
-            if (node instanceof L.LeanArgsCommaSeparated || node instanceof L.LeanArgsCommaNewLineSeparated)
+            if (node instanceof L.LeanArgsCommaSeparated)
                 return node.args
                     .filter((a) => !(a instanceof L.LeanCaret))
                     .map((a) => `{${render(a)}}`)

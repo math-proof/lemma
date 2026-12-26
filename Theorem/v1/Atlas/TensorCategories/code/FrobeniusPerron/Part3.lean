@@ -27,7 +27,9 @@ public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
 public import Lemma.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
-public import Instance.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part3
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part4
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
+public import Instance.HasPerronFrobeniusProperty.Type
 set_option maxHeartbeats 400000
 
 public section

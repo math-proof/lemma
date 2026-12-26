@@ -5,7 +5,7 @@ public import Theorem.StatisticalMechanics.Code.Onsager.SpinPolynomial.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.SpinCoefficientTarget
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/SpinCoefficientTarget.lean -/
 /-

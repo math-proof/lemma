@@ -3,7 +3,9 @@ module
 public import Mathlib
 public import Theorem.Analysis.Section_5_2.Part2
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Instance.Analysis.Section_5_3.Part9
+public import Theorem.Analysis.Section_5_3.Part11
+public import Theorem.Analysis.Section_5_3.Part7
+public import Instance.DivInvMonoid.Real
 public import Theorem.Analysis.Section_5_1.Part6
 
 public section

@@ -31,7 +31,8 @@ theorem ons_weightedRootIdentity_of_edgeCoefficient
     intro S hsub
     induction S using Finset.induction with
     | empty =>
-        simpa [ons_restrictEdgeWeight] using ons_weightedRoot_zero L a b
+        convert ons_weightedRoot_zero L a b
+        all_goals first | rfl | simp [ons_restrictEdgeWeight]
     | @insert edge S hedge ih =>
         have hSsub : S ⊆ (onsTorusGraph L).edgeFinset := by
           intro f hf

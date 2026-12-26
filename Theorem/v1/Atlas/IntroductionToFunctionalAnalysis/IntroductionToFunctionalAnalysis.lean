@@ -10,9 +10,9 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.BaireCategory
+public import Lemma.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.BaireCategory
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.BanachSpace
-public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.BoundedOperators
+public import Lemma.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.BoundedOperators
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.ClosedGraph
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.Integration
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.MeasureTheory

@@ -50,8 +50,9 @@ theorem ons_isChain_closed_ofFn_mk
   · exact .singleton _
   · intro x hx y hy
     have hxlast : x = f (Fin.last m) := by
-      rw [List.getLast?_eq_getLast (by simp), List.getLast_ofFn] at hx
-      simpa using hx.symm
+      rw [List.getLast?_eq_some_getLast (by simp), List.getLast_ofFn] at hx
+      convert hx.symm
+      all_goals first | rfl | simp [Fin.last]
     have hyzero : y = f 0 := by simpa using hy.symm
     subst x
     subst y

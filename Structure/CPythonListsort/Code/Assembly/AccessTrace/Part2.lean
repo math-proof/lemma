@@ -3,7 +3,8 @@
 module
 
 public import Def.CPythonListsort.Code.Transcription.MergeMemory.Part3
-public import Instance.CPythonListsort.Code.Assembly.AccessTrace.Part2
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part2
+public import Instance.Decidable.TempPayloadLive
 /-!
 # Compositional access and pending-push traces
 

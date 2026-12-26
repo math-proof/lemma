@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Johnson
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Johnson
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [johnsonGraph_adj_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Johnson.lean)
 -/
 @[path]
-lemma johnsonGraph_adj_iff
+private lemma main
   {n k : ℕ}
   {s t : {s : Finset (Fin n) // s.card = k}} :
 -- imply
@@ -18,8 +18,11 @@ lemma johnsonGraph_adj_iff
 -- proof
   Iff.rfl
 
-end SimpleGraph
+/--
+[johnsonGraph_adj_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Johnson.lean)
+-/
+public abbrev SimpleGraph.johnsonGraph_adj_iff := @_root_.main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-26

@@ -368,26 +368,6 @@ function isSingletonSection(section, abs) {
   return after <= 1;
 }
 
-function collectTokens(node, out = new Set()) {
-  if (!node || typeof node !== "object") return out;
-  if (cls(node) === "LeanToken" && typeof node.text === "string") {
-    const t = node.text;
-    if (/^[A-Z]/.test(t) || TYPE_TO_SECTION[t]) out.add(t);
-  }
-  if (Array.isArray(node.args)) for (const c of node.args) collectTokens(c, out);
-  return out;
-}
-
-function sectionDepths(node, depth = 0, out = new Map()) {
-  if (!node || typeof node !== "object") return out;
-  if (cls(node) === "LeanToken" && typeof node.text === "string") {
-    const sec = TYPE_TO_SECTION[node.text];
-    if (sec) out.set(sec, Math.max(out.get(sec) ?? -1, depth));
-  }
-  if (Array.isArray(node.args)) for (const c of node.args) sectionDepths(c, depth + 1, out);
-  return out;
-}
-
 function isTrajectorySampleSpace(node) {
   const u = unwrapParen(node);
   if (cls(u) !== "Lean_rightarrow" || (u.args || []).length !== 2) return false;
@@ -414,7 +394,7 @@ function hasRandomAstCues(node) {
   if (bindersTypedAs(node, "Model").size > 0) return true;
   let found = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || found) return;
+    if (!n || typeof n !== "object" || found || containerType(n)) return;
     if (cls(n) === "LeanDistributed") {
       found = true;
       return;
@@ -448,7 +428,7 @@ function hasRandomVariableCues(node) {
   let rv = false;
   let prob = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || (rv && prob)) return;
+    if (!n || typeof n !== "object" || (rv && prob) || containerType(n)) return;
     if (cls(n) === "Lean_rightarrow") {
       if (isSampleSpaceDomain(n.args?.[0])) rv = true;
     }
@@ -469,7 +449,7 @@ function hasMeasureLawCues(node) {
   ]);
   let found = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || found) return;
+    if (!n || typeof n !== "object" || found || containerType(n)) return;
     if (cls(n) === "LeanToken" && typeof n.text === "string" && LAW.has(n.text)) {
       found = true;
       return;
@@ -501,7 +481,7 @@ function hasHyperrealNsaCues(node) {
   const NSA_CONST = new Set(["epsilon", "omega"]);
   let found = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || found) return;
+    if (!n || typeof n !== "object" || found || containerType(n)) return;
     if (cls(n) === "LeanToken" && typeof n.text === "string" && NSA_PRED.has(n.text)) {
       found = true;
       return;
@@ -529,7 +509,7 @@ function hasHyperrealNsaCues(node) {
 function hasComplexICues(node) {
   let found = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || found) return;
+    if (!n || typeof n !== "object" || found || containerType(n)) return;
     if (cls(n) === "LeanToken" && n.text === "I") { found = true; return; }
     if (cls(n) === "LeanProperty" && cls(n.args?.[0]) === "LeanToken" && n.args[0].text === "Complex") {
       const p = n.args[1];
@@ -568,7 +548,7 @@ function typeCodomainHead(typeNode) {
 function hasComplexDataParam(node) {
   let found = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || found) return;
+    if (!n || typeof n !== "object" || found || containerType(n)) return;
     const c = cls(n);
     if ((c === "LeanBrace" || c === "LeanParenthesis") && cls(n.args?.[0]) === "LeanColon") {
       if (COMPLEX_TYPE.has(typeCodomainHead(n.args[0].args?.[1]))) { found = true; return; }
@@ -587,7 +567,7 @@ function hasComplexDataParam(node) {
 function hasComplexOperatorCues(node) {
   let found = false;
   const walk = (n) => {
-    if (!n || typeof n !== "object" || found) return;
+    if (!n || typeof n !== "object" || found || containerType(n)) return;
     if (cls(n) === "LeanConj") { found = true; return; }
     if (cls(n) === "LeanProperty") {
       let head = unwrapParen(n.args?.[0]);
@@ -653,35 +633,65 @@ function conclusionLhsHeadToken(colonNode) {
   return "";
 }
 
-function collectTokenWeights(node, w = 1, out = new Map()) {
-  if (!node || typeof node !== "object") return out;
-  const c = cls(node);
-  const put = (t, x) => out.set(t, Math.max(out.get(t) ?? -1, x));
-  if (c === "LeanToken" && typeof node.text === "string") {
-    const t = node.text;
-    if (/^[A-Z]/.test(t) || TYPE_TO_SECTION[t]) put(t, w);
-    if (t.includes(".")) {
-      const ns = t.slice(0, t.indexOf("."));
-      if (TYPE_TO_SECTION[ns] === ns) put("ns:" + ns, w);
-      else if (structSection(ns)) put("st:" + ns, w);
+// Collect signature evidence once. A container type contributes its head
+// at the position of the entire application. Its parameters do not vote,
+// but the same types in other parts of the signature still do.
+function signatureEvidence(root) {
+  const tokens = new Set();
+  const weights = new Map();
+  const depths = new Map();
+  const boundContainers = new Set();
+  const vectorNames = new Set();
+  function visit(node, w, depth) {
+    if (!node || typeof node !== "object") return;
+    const c = cls(node);
+    if (c === "LeanParenthesis" || c === "LeanBrace") {
+      const annotation = node.args?.[0];
+      if (cls(annotation) === "LeanColon" && !/^(0|1)$/.test(annotation.lhs?.text ?? "")) {
+        const section = binderContainer(annotation.rhs);
+        if (section) boundContainers.add(section);
+        if (section === "Vector") addColonBinderNames(annotation, vectorNames);
+      }
     }
-  }
-  if (c === "LeanProperty" && cls(node.args?.[0]) === "LeanToken" && /^[A-Z]/.test(node.args[0].text || "") && structSection(node.args[0].text)) put("st:" + node.args[0].text, w);
-  if (c === "LeanProperty" && cls(node.args?.[1]) === "LeanToken") {
-    const p = nameToken(node.args[1].text || "");
-    if (TYPE_TO_SECTION[p] === p) put("." + p, w);
-  }
-  if (c === "Lean_rightarrow" && node.args?.length === 2) {
-    const dom = node.args[0];
-    const isType = cls(dom) === "LeanToken" || (cls(dom) === "LeanArgsSpaceSeparated" && cls(dom.args?.[0]) === "LeanToken" && /^[A-Z]/.test(dom.args[0].text || ""));
-    if (isType) {
-      collectTokenWeights(dom, 0, out);
-      collectTokenWeights(node.args[1], w === 0 ? 0 : 2, out);
-      return out;
+    const put = (t) => weights.set(t, Math.max(weights.get(t) ?? -1, w));
+    const container = containerType(node);
+    if (container || c === "LeanToken") {
+      const t = container ?? node.text;
+      if (typeof t !== "string") return;
+      const sec = TYPE_TO_SECTION[t];
+      if (sec) depths.set(sec, Math.max(depths.get(sec) ?? -1, depth));
+      if (/^[A-Z]/.test(t) || sec) {
+        tokens.add(t);
+        put(t);
+      }
+      if (t.includes(".")) {
+        const ns = t.slice(0, t.indexOf("."));
+        if (TYPE_TO_SECTION[ns] === ns) put("ns:" + ns);
+        else if (structSection(ns)) put("st:" + ns);
+      }
+      return;
     }
+    if (c === "LeanProperty") {
+      const [left, right] = node.args;
+      if (cls(left) === "LeanToken" && /^[A-Z]/.test(left.text || "") && structSection(left.text)) put("st:" + left.text);
+      if (cls(right) === "LeanToken") {
+        const p = nameToken(right.text || "");
+        if (TYPE_TO_SECTION[p] === p) put("." + p);
+      }
+    }
+    if (c === "Lean_rightarrow" && node.args?.length === 2) {
+      const [dom, cod] = node.args;
+      const isType = containerType(dom) || cls(dom) === "LeanToken" || (cls(dom) === "LeanArgsSpaceSeparated" && cls(dom.args?.[0]) === "LeanToken" && /^[A-Z]/.test(dom.args[0].text || ""));
+      if (isType) {
+        visit(dom, 0, depth + 1);
+        visit(cod, w === 0 ? 0 : 2, depth + 1);
+        return;
+      }
+    }
+    for (const a of node.args || []) visit(a, w, depth + 1);
   }
-  for (const a of node.args || []) collectTokenWeights(a, w, out);
-  return out;
+  visit(root, 1, 0);
+  return { tokens, weights, depths, boundContainers, vectorNames };
 }
 
 let SECTION_KIND_MAP = null;
@@ -824,59 +834,44 @@ function isPropositionalLogicSignature(sigNode, tokens) {
   return hasNode(sigNode, (n) => cls(n) === "Lean_rightarrow");
 }
 
-/** `Matrix (Fin m) (Fin n) α` or the shape sugar `α ^ [m, n]`. */
-function isMatrixType(h) {
-  const u = unwrapParen(h);
-  if (cls(u) === "LeanArgsSpaceSeparated") {
-    const head = unwrapParen(u.args?.[0]);
-    return cls(head) === "LeanToken" && head.text === "Matrix";
+// Match fully applied type constructors, never namespace methods such as
+// Matrix.of. Only the two-dimensional shape syntax expands to Matrix.
+const CONTAINER_ARITY = new Map([["Matrix", 3], ["Vector", 2], ["Tensor", 2]]);
+function containerType(node) {
+  if (cls(node) === "LeanArgsSpaceSeparated") {
+    const head = node.args[0];
+    if (cls(head) === "LeanToken" && CONTAINER_ARITY.get(head.text) === node.args.length - 1) return head.text;
+  } else if (cls(node) === "LeanPow") {
+    const tail = unwrapParen(node.rhs);
+    if (cls(tail) !== "LeanBracket") return null;
+    const parts = unwrapParen(tail.arg);
+    if (cls(parts) === "LeanArgsCommaSeparated" && parts.args.length === 2) return "Matrix";
   }
-  if (cls(u) === "LeanPow") {
-    const tail = unwrapParen(u.rhs ?? u.args?.[1]);
-    if (cls(tail) !== "LeanBracket") return false;
-    const parts = unwrapParen(tail.arg ?? tail.args?.[0]);
-    return cls(parts) === "LeanArgsCommaSeparated" && (parts.args || []).length === 2;
-  }
-  return false;
+  return null;
 }
 
-/** A declaration binder `(A : α ^ [m, n])`, including a matrix codomain. */
-function signatureBindsMatrix(sigNode) {
-  const isMatrix = (ty) => {
-    let u = unwrapParen(ty);
-    while (cls(u) === "Lean_rightarrow" && (u.args || []).length === 2) u = unwrapParen(u.args[1]);
-    return isMatrixType(u);
-  };
-  let found = false;
-  (function walk(n) {
-    if (found || !n || typeof n !== "object") return;
-    const c = cls(n);
-    if (c === "LeanParenthesis" || c === "LeanBrace") {
-      const a = n.args?.[0];
-      if (cls(a) === "LeanColon") {
-        const binder = a.args?.[0];
-        if (!(cls(binder) === "LeanToken" && /^(0|1)$/.test(binder.text || ""))) {
-          if (isMatrix(a.args?.[1])) { found = true; return; }
-        }
-      }
-    }
-    for (const x of n.args || []) walk(x);
-  })(sigNode);
-  return found;
+// A function returning a container carries the same subject as a direct
+// binder. A Fin-indexed function is weaker evidence for a vector.
+function binderContainer(type) {
+  let result = unwrapParen(type);
+  const finIndexed = cls(result) === "Lean_rightarrow" && binderTypeHead(result.lhs) === "Fin";
+  while (cls(result) === "Lean_rightarrow" && result.rhs) result = unwrapParen(result.rhs);
+  return containerType(result) ?? (finIndexed ? "Vector" : null);
 }
 
 function pickSection(sigNode, sections, extra = {}) {
-  // `Equiv.refl` names the Equiv folder, but `(A : α ^ [m, n])` is the subject.
-  if (extra.custom && !isSingletonSection(extra.custom, extra.file) && !signatureBindsMatrix(sigNode)) {
-    return { section: extra.custom, score: "custom", tokens: [...collectTokens(sigNode)].sort() };
+  const { tokens, weights, depths, boundContainers, vectorNames } = signatureEvidence(sigNode);
+  const bindsMatrix = boundContainers.has("Matrix");
+  if (extra.custom && !isSingletonSection(extra.custom, extra.file) && !bindsMatrix) {
+    return { section: extra.custom, score: "custom", tokens: [...tokens].sort() };
   }
-  const tokens = collectTokens(sigNode);
-  const weights = collectTokenWeights(sigNode);
-  const depths = sectionDepths(sigNode);
   const candidates = [...new Set([...sections, ...DATA_TYPE_SECTIONS])];
   const scores = new Map(candidates.map((s) => [s, 0]));
   const add = (sec, x) => { if (sec && scores.has(sec)) scores.set(sec, scores.get(sec) + x); };
   const structTypes = structBinderTypes(sigNode);
+  // Give a direct binder or result type priority over an incidental type
+  // occurrence. A Fin-indexed function alone is weaker than a named type.
+  for (const section of boundContainers) add(section, weights.has(section) ? 1 : 2);
   for (const [t, w] of weights) {
     let sec;
     let raw;
@@ -908,7 +903,7 @@ function pickSection(sigNode, sections, extra = {}) {
     // in `GaloisRepIsIrreducible ... ℚ (p.freyCurve a b) p`).
     const conclusionScalars = new Set();
     (function walkConclusion(n) {
-      if (!n || typeof n !== "object") return;
+      if (!n || typeof n !== "object" || containerType(n)) return;
       if (cls(n) === "LeanToken") {
         const sec = TYPE_TO_SECTION[n.text];
         if (sec === "Rat" || sec === "Real" || sec === "Complex") conclusionScalars.add(sec);
@@ -954,113 +949,37 @@ function pickSection(sigNode, sections, extra = {}) {
       concl.args.every((a) => { const u = unwrapParen(a); return isBigOp(u) && (u.args || []).some((b) => cls(b) === "Lean_in"); })) {
     add("Finset", 2);
   }
-  const hasVecMul = (n) => !!n && typeof n === "object" && (subscriptedMulAtom(n) !== null || (n.args || []).some(hasVecMul));
-  if (hasVecMul(sigNode) && scores.has("Matrix")) scores.set("Matrix", scores.get("Matrix") + 2);
-  // A matrix identity / zero literal `(1 : Matrix …)` / `(0 : Matrix …)` names the
-  // subject even when the conclusion is a bare `*` / `•` over `Fin` indices.
-  const isMatrixLiteral = (n) => {
-    if (cls(n) !== "LeanParenthesis") return false;
-    const a = n.args?.[0];
-    if (cls(a) !== "LeanColon") return false;
-    const lit = a.args?.[0];
-    if (!(cls(lit) === "LeanToken" && /^(0|1)$/.test(lit.text || ""))) return false;
-    return isMatrixType(a.args?.[1]);
-  };
-  // A matrix identity / zero literal `(1 : Matrix …)` / `(0 : Matrix …)` in the
-  // conclusion names the subject even when the conclusion is a bare `*` / `•` and
-  // only an index section (`Fin` / `Nat`) was winning. Other sections (Tensor,
-  // Ideal, …) keep their own subject even if a matrix literal appears.
-  if (scores.has("Matrix") && hasNode(concl ?? sigNode, isMatrixLiteral)) {
-    const indexDominated = (scores.get("Fin") ?? 0) > 1 || (scores.get("Nat") ?? 0) > 1;
-    if (indexDominated) {
-      add("Matrix", 3);
-      if ((scores.get("Fin") ?? 0) > 1) scores.set("Fin", 1);
-      if ((scores.get("Nat") ?? 0) > 1) scores.set("Nat", 1);
-    }
+  const hasVecMul = hasNode(sigNode, n => subscriptedMulAtom(n) !== null);
+  if (hasVecMul) add("Matrix", 2);
+  // A Fin-indexed function is weak evidence on its own. A vector dot product
+  // using it identifies the subject even when the scalar factors use Real.exp.
+  if (vectorNames.size && !bindsMatrix && !hasVecMul && hasNode(concl, n =>
+    cls(n) === "Lean_cdotp" && n.subscript === "ᵥ" &&
+    hasNode(n, a => cls(a) === "LeanToken" && vectorNames.has(a.text)))) {
+    add("Vector", 3);
   }
-  // Hyperreal scalars can also be the entry type of an explicitly ascribed
-  // matrix term, e.g. `(𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0`. The hyperreal
-  // notation alone otherwise wins over the matrix subject.
-  if (scores.has("Matrix") && (scores.get("Hyperreal") ?? 0) > 1 && !!concl
-      && hasNode(concl, (n) => cls(n) === "LeanColon" && isMatrixType(n.args?.[1]))) {
-    add("Matrix", 3);
-    scores.set("Hyperreal", 1);
-  }
-  // A binder whose whole type is a matrix, tensor, or vector names the subject
-  // when only a scalar/index section leads. `α ^ [m, n]` is the matrix sugar
-  // (no `Matrix` token). Judge the lead from signature points only: an `open
-  // Matrix` import must not hide a real `ℕ` score and then lose to it.
-  // `min` / `max` / `ite` are helpers; a `Nat` token inside one is not the subject.
-  const CONTAINER_HEADS = ["Matrix", "Tensor", "Vector"];
-  const containerOfType = (ty) => {
-    let u = unwrapParen(ty);
-    // `Fin n → α` is the function representation of a vector.
-    const finArrow = cls(u) === "Lean_rightarrow" && (u.args || []).length === 2
-      && binderTypeHead(u.args[0]) === "Fin";
-    // A higher-order operation is still about its result container:
-    // `ℛ : (Fin d → α) → α ^ [d + d, d + d]` has a matrix codomain.
-    while (cls(u) === "Lean_rightarrow" && (u.args || []).length === 2) {
-      u = unwrapParen(u.args[1]);
-    }
-    if (isMatrixType(u)) return "Matrix";
-    const head = binderTypeHead(u);
-    if (CONTAINER_HEADS.includes(head)) return head;
-    return finArrow ? "Vector" : null;
-  };
-  const containerSubjects = new Set();
-  (function walkBinders(n) {
-    if (!n || typeof n !== "object") return;
-    const c = cls(n);
-    if (c === "LeanParenthesis" || c === "LeanBrace") {
-      const a = n.args?.[0];
-      if (cls(a) === "LeanColon") {
-        const binder = a.args?.[0];
-        if (!(cls(binder) === "LeanToken" && /^(0|1)$/.test(binder.text || ""))) {
-          const sec = containerOfType(a.args?.[1]);
-          if (sec) containerSubjects.add(sec);
-        }
-      }
-    }
-    for (const a of n.args || []) walkBinders(a);
-  })(sigNode);
-  for (const sec of conclusionHeadSections(sigNode)) {
-    if (CONTAINER_HEADS.includes(sec)) containerSubjects.add(sec);
-  }
-  const helperApp = (n) => {
-    const u = unwrapParen(n);
-    if (cls(u) !== "LeanArgsSpaceSeparated") return false;
-    let head = unwrapParen(u.args?.[0]);
-    if (cls(head) === "LeanProperty") head = unwrapParen(head.args?.[1]);
-    return cls(head) === "LeanToken" && /^(min|max|ite)$/.test(head.text || "");
-  };
-  if (containerSubjects.size) {
-    const SCALAR_INDEX = ["Real", "Complex", "Rat", "Int", "Nat", "Fin", "Bool", "Hyperreal"];
-    const sig = (s) => (scores.get(s) ?? 0) - (importAdded.get(s) ?? 0);
-    let topSig = -Infinity;
-    for (const s of scores.keys()) topSig = Math.max(topSig, sig(s));
-    const scalarLeads = SCALAR_INDEX.some((s) => sig(s) > 0 && sig(s) >= topSig);
-    // A helper in the conclusion does not make its argument type the subject
-    // when a container head is present and that data type is the signature lead.
-    if (scalarLeads || (topSig <= 0 && hasNode(concl, helperApp))) {
-      for (const sec of containerSubjects) add(sec, 3);
-      for (const s of SCALAR_INDEX) if (sig(s) > 1) scores.set(s, (importAdded.get(s) ?? 0) + 1);
-    }
-  }
-  const LP_EMBED = new Set(["ofL1", "ofLp", "toL1", "toLp"]);
-  if (LP_EMBED.has(conclusionLhsHeadToken(sigNode)) && scores.has("Matrix"))
-    scores.set("Matrix", scores.get("Matrix") + 2);
   // The conclusion's head namespace names the subject matter: `Matrix.rotaryOn u v 0 = 1`
   // stays Matrix even when the signature is dominated by `Fin d` / `Fin (d + d)`.
   if (conclusionHeadSections(sigNode).includes("Matrix") && scores.has("Matrix"))
     scores.set("Matrix", scores.get("Matrix") + 2);
   if (tokens.has("AbsoluteValue") && scores.has("AbsoluteValue"))
     scores.set("AbsoluteValue", scores.get("AbsoluteValue") + 5);
+  // An outer `List.ofFn` / `zipWith` result can be only the output representation
+  // of a matrix computation. Explicit matrix carriers plus matrix-only notation
+  // (transpose or vector/matrix multiplication) make Matrix the subject.
+  const matrixOperationSubject =
+    bindsMatrix &&
+    (hasVecMul || hasNode(sigNode, (n) => cls(n) === "LeanTranspose"));
+  if (matrixOperationSubject && scores.has("Matrix")) {
+    add("Matrix", 6);
+    if ((scores.get("List") ?? 0) > 1) scores.set("List", 1);
+  }
   if (tokens.has("List") && scores.has("List")) scores.set("List", scores.get("List") + 2);
-  if (hasRandomAstCues(sigNode) && scores.has("Random"))
-    scores.set("Random", scores.get("Random") + 5);
-  if (hasRandomVariableCues(sigNode) && scores.has("Random"))
-    scores.set("Random", scores.get("Random") + 4);
-  if (!hasRandomAstCues(sigNode) && !hasRandomVariableCues(sigNode) &&
+  const randomSubject = hasRandomAstCues(sigNode);
+  const randomVariable = hasRandomVariableCues(sigNode);
+  if (randomSubject) add("Random", 5);
+  if (randomVariable) add("Random", 4);
+  if (!randomSubject && !randomVariable &&
       scores.has("Measure") && hasMeasureLawCues(sigNode)) {
     add("Measure", 5);
     if ((scores.get("Real") ?? 0) > 2) scores.set("Real", 2);
@@ -1169,13 +1088,12 @@ function pickSection(sigNode, sections, extra = {}) {
     }
   }
   const matrixExp = (n) => {
-    if (!n || typeof n !== "object") return false;
+    if (!n || typeof n !== "object" || containerType(n)) return false;
     if (cls(n) === "LeanProperty" && cls(n.args?.[0]) === "LeanToken" && /^(Real|Complex)$/.test(n.args[0].text || "")) return false;
     if (cls(n) === "LeanToken" && (n.text === "exp" || n.text === "NormedSpace.exp")) return true;
     return (n.args || []).some(matrixExp);
   };
-  if (scores.has("NormedSpace") && matrixExp(sigNode) &&
-      hasNode(sigNode, (n) => cls(n) === "LeanToken" && n.text === "Matrix")) add("NormedSpace", 8);
+  if (tokens.has("Matrix") && scores.has("NormedSpace") && matrixExp(sigNode)) add("NormedSpace", 8);
   if (concl && tokens.has("ℝ") && hasNode(concl, (n) => cls(n) === "Lean_lim")) add("Real", 3);
   if (concl && tokens.has("ℝ") && hasNode(concl, (n) => cls(n) === "LeanArgsSpaceSeparated" && cls(n.args?.[0]) === "LeanToken" && /^(sSup|sInf)$/.test(n.args[0].text || "") &&
       hasNode(n.args[1], (m) => cls(m) === "LeanToken" && m.text === "''"))) add("Real", 3);
@@ -1217,6 +1135,7 @@ function pickSection(sigNode, sections, extra = {}) {
 function hasNode(node, pred) {
   if (!node || typeof node !== "object") return false;
   if (pred(node)) return true;
+  if (containerType(node)) return false;
   return (node.args || []).some((a) => hasNode(a, pred));
 }
 

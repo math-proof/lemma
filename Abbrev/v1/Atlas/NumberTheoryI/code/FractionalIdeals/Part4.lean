@@ -17,11 +17,10 @@ public import Instance.v1.Atlas.NumberTheoryI.code.FractionalIdeals.Part2
 open nonZeroDivisors
 
 
-section PrincipalFractionalIdealProps
+section IdealClassGroupDef
 
-variable (A : Type*) [CommRing A]
-  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+variable (A : Type*) [CommRing A] [IsDomain A]
 
 noncomputable abbrev PicardGroup : Type _ := IdealClassGroup A
 
-end PrincipalFractionalIdealProps
+end IdealClassGroupDef

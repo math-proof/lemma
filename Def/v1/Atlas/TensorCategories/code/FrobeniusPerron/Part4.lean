@@ -28,7 +28,9 @@ public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
 public import Lemma.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
-public import Instance.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part2
+public import Class.v1.Atlas.TensorCategories.code.FrobeniusPerron
+public import Instance.HasPerronFrobeniusProperty.Fin2
 
 @[expose] public section
 

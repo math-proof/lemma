@@ -6,7 +6,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Matching
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part28
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareBox.lean -/
 /-

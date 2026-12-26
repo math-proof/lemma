@@ -34,6 +34,166 @@ open scoped BoundedContinuousFunction CompactlySupported ENNReal
 
 namespace MathlibExt.MeasureTheory.OptimalTransport.KantorovichWanted
 
+/-- A bounded continuous function on a nonempty compact space attains its maximum. -/
+private theorem exists_max_attain
+    {W : Type*} [TopologicalSpace W] [CompactSpace W] [Nonempty W]
+    (f : W →ᵇ ℝ) : ∃ z₀, ∀ z, f z ≤ f z₀ := by
+  obtain ⟨z₀, -, hz₀⟩ :=
+    isCompact_univ.exists_isMaxOn Set.univ_nonempty f.continuous.continuousOn
+  exact ⟨z₀, fun z => isMaxOn_iff.mp hz₀ z (Set.mem_univ _)⟩
+
+private theorem PhiLM_apply
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [CompactSpace X] [CompactSpace Y] [Nonempty X] [Nonempty Y]
+    (d : (X →ᵇ ℝ) × (Y →ᵇ ℝ)) (z : X × Y) :
+    (PhiLM d) z = d.1 z.1 + d.2 z.2 := rfl
+
+/-- Strictly negative bounded continuous functions form an open set. -/
+private theorem isOpen_negBCF
+    {W : Type*} [TopologicalSpace W] [CompactSpace W] [Nonempty W] :
+    IsOpen {w : W →ᵇ ℝ | ∀ z, w z < 0} := by
+  rw [Metric.isOpen_iff]
+  intro w hw
+  obtain ⟨z₀, hz₀⟩ := exists_max_attain w
+  have hneg : w z₀ < 0 := hw z₀
+  refine ⟨-(w z₀), by linarith, fun w' hw' => ?_⟩
+  rw [Metric.mem_ball, dist_eq_norm] at hw'
+  intro z
+  have h3 : w' z - w z ≤ ‖w' - w‖ := by
+    have hnorm := (w' - w).norm_coe_le_norm z
+    rw [BoundedContinuousFunction.sub_apply, Real.norm_eq_abs] at hnorm
+    exact le_trans (le_abs_self _) hnorm
+  have h4 : w z ≤ w z₀ := hz₀ z
+  linarith
+
+/-- Strictly negative bounded continuous functions form a convex set. -/
+private theorem convex_negBCF
+    {W : Type*} [TopologicalSpace W] :
+    Convex ℝ {w : W →ᵇ ℝ | ∀ z, w z < 0} := by
+  intro w₁ hw₁ w₂ hw₂ a b ha hb hab z
+  have e : (a • w₁ + b • w₂) z = a * w₁ z + b * w₂ z := by
+    rw [BoundedContinuousFunction.add_apply, BoundedContinuousFunction.smul_apply,
+      BoundedContinuousFunction.smul_apply, smul_eq_mul, smul_eq_mul]
+  rw [e]
+  have h1 : a * w₁ z ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha (le_of_lt (hw₁ z))
+  have h2 : b * w₂ z ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hb (le_of_lt (hw₂ z))
+  by_cases ha0 : a = 0
+  · have hb1 : b = 1 := by linarith
+    rw [ha0, hb1]
+    simp only [zero_mul, one_mul, zero_add]
+    exact hw₂ z
+  · have hapos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+    have hlt : a * w₁ z < 0 := mul_neg_of_pos_of_neg hapos (hw₁ z)
+    linarith
+
+private theorem sepMap_apply
+    {W : Type*} [TopologicalSpace W] (cb : W →ᵇ ℝ) (t : ℝ)
+    (p : (W →ᵇ ℝ) × ℝ) (z : W) :
+    sepMap cb t p z = p.1 z - cb z - (p.2 - t) := by
+  change (p.1 - cb - (p.2 - t) • 1) z = _
+  rw [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.sub_apply,
+    BoundedContinuousFunction.smul_apply]
+  congr 1
+  have h1 : (1 : (W →ᵇ ℝ)) z = 1 := rfl
+  rw [h1, smul_eq_mul, mul_one]
+
+private theorem sepMap_continuous
+    {W : Type*} [TopologicalSpace W] (cb : W →ᵇ ℝ) (t : ℝ) :
+    Continuous (sepMap cb t) := by
+  have h1 : Continuous (fun p : (W →ᵇ ℝ) × ℝ => p.1 - cb) :=
+    continuous_fst.sub continuous_const
+  have h2 : Continuous (fun p : (W →ᵇ ℝ) × ℝ => (p.2 - t) • (1 : (W →ᵇ ℝ))) :=
+    (continuous_snd.sub continuous_const).smul continuous_const
+  exact h1.sub h2
+
+private theorem sepSet_mem
+    {W : Type*} [TopologicalSpace W] (cb : W →ᵇ ℝ) (t : ℝ)
+    (p : (W →ᵇ ℝ) × ℝ) :
+    p ∈ sepSet cb t ↔ ∀ z, p.1 z - cb z - (p.2 - t) < 0 := by
+  constructor
+  · intro h z
+    have h2 := h z
+    rwa [sepMap_apply] at h2
+  · intro h z
+    show (sepMap cb t p) z < 0
+    rw [sepMap_apply]
+    exact h z
+
+private theorem isOpen_sepSet
+    {W : Type*} [TopologicalSpace W] [CompactSpace W] [Nonempty W]
+    (cb : W →ᵇ ℝ) (t : ℝ) : IsOpen (sepSet cb t) :=
+  isOpen_negBCF.preimage (sepMap_continuous cb t)
+
+private theorem sepMap_affine
+    {W : Type*} [TopologicalSpace W] (cb : W →ᵇ ℝ) (t : ℝ)
+    (p q : (W →ᵇ ℝ) × ℝ) (a b : ℝ) (hab : a + b = 1) :
+    sepMap cb t (a • p + b • q) = a • sepMap cb t p + b • sepMap cb t q := by
+  apply BoundedContinuousFunction.ext
+  intro z
+  have e1 : ((a • p + b • q).1) z = a • p.1 z + b • q.1 z := rfl
+  have e2 : (a • p + b • q).2 = a • p.2 + b • q.2 := rfl
+  rw [sepMap_apply, e1, e2, BoundedContinuousFunction.add_apply,
+    BoundedContinuousFunction.smul_apply, BoundedContinuousFunction.smul_apply,
+    sepMap_apply, sepMap_apply]
+  simp only [smul_eq_mul]
+  linear_combination (cb z - t) * hab
+
+private theorem convex_sepSet
+    {W : Type*} [TopologicalSpace W] (cb : W →ᵇ ℝ) (t : ℝ) :
+    Convex ℝ (sepSet cb t) := by
+  intro p hp q hq a b ha hb hab
+  have hp' : sepMap cb t p ∈ {w : W →ᵇ ℝ | ∀ z, w z < 0} := hp
+  have hq' : sepMap cb t q ∈ {w : W →ᵇ ℝ | ∀ z, w z < 0} := hq
+  have haff := sepMap_affine cb t p q a b hab
+  change sepMap cb t (a • p + b • q) ∈ {w : W →ᵇ ℝ | ∀ z, w z < 0}
+  rw [haff]
+  exact convex_negBCF hp' hq' ha hb hab
+
+private theorem nonempty_sepSet
+    {W : Type*} [TopologicalSpace W] (cb : W →ᵇ ℝ) (t : ℝ) :
+    (sepSet cb t).Nonempty := by
+  refine ⟨(cb - 1, t + 1), ?_⟩
+  rw [sepSet_mem]
+  intro z
+  have e : (cb - 1) z = cb z - 1 := rfl
+  rw [e]
+  linarith
+
+/-- Disjointness of the open separating set and the graph submodule. -/
+private theorem disjoint_graph_sepSet
+    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    [CompactSpace X] [CompactSpace Y] [Nonempty X] [Nonempty Y]
+    [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X] [BorelSpace Y]
+    (μ : ProbabilityMeasure X) (ν : ProbabilityMeasure Y)
+    (c : X × Y → ℝ) (hc : Continuous c)
+    (Dstar ε : ℝ) (hε : 0 < ε)
+    (hD : ∀ (d : (X →ᵇ ℝ) × (Y →ᵇ ℝ)) (m : ℝ),
+      (∀ z, (PhiLM d) z - c z ≤ m) →
+      (dualValLM (μ : Measure X) (ν : Measure Y) d) - m ≤ Dstar) :
+    Disjoint (sepSet (mkBCF c hc) (Dstar + ε))
+      (↑(graphSub (μ : Measure X) (ν : Measure Y))) := by
+  have eprod : ∀ dd, (LinearMap.prod PhiLM (dualValLM (μ : Measure X) (ν : Measure Y))) dd
+      = (PhiLM dd, dualValLM (μ : Measure X) (ν : Measure Y) dd) := fun dd => rfl
+  rw [Set.disjoint_left]
+  rintro p hpU hpmem
+  obtain ⟨d, rfl⟩ := hpmem
+  rw [eprod] at hpU
+  rw [sepSet_mem] at hpU
+  have hpU' : ∀ z, (PhiLM d) z - (mkBCF c hc) z
+      - ((dualValLM (μ : Measure X) (ν : Measure Y) d) - (Dstar + ε)) < 0 := hpU
+  obtain ⟨z₀, hz₀⟩ := exists_max_attain (PhiLM d - mkBCF c hc)
+  have hmax : ∀ z, (PhiLM d) z - c z ≤ (PhiLM d) z₀ - c z₀ := by
+    intro z
+    have h := hz₀ z
+    have e : ∀ w : X × Y, (PhiLM d - mkBCF c hc) w = (PhiLM d) w - c w :=
+      fun w => rfl
+    rwa [e z, e z₀] at h
+  have hkey := hD d ((PhiLM d) z₀ - c z₀) hmax
+  have hlt := hpU' z₀
+  have e0 : (mkBCF c hc) z₀ = c z₀ := rfl
+  rw [e0] at hlt
+  linarith
+
 /-- Separation produces a positive linear functional dominating the dual objective. -/
 theorem exists_posFunctional
     {X Y : Type*} [MetricSpace X] [MetricSpace Y]

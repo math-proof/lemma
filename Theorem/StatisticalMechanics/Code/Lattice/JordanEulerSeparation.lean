@@ -80,7 +80,7 @@ theorem jes_exists_closing_edge_of_nullity_one {G : SimpleGraph V} (hnull : null
     rw [isAcyclic_iff_forall_adj_isBridge]
     intro a b hab
     rw [isBridge_iff]
-    exact ⟨hab, h a b (by rwa [SimpleGraph.mem_edgeSet])⟩
+    exact h a b (by rwa [SimpleGraph.mem_edgeSet])
   rw [nullity_eq_zero_of_isAcyclic hacyc] at hnull
   exact one_ne_zero hnull.symm
 
@@ -92,7 +92,7 @@ theorem jes_delete_closing_edge_isTree {G : SimpleGraph V} (hconn : G.Connected)
   have hbridge : ¬ G.IsBridge s(a, b) := by
     rw [isBridge_iff_not_reachable_deleteEdges G he]; push Not; exact hr
   have hconn' : (G.deleteEdges {s(a, b)}).Connected :=
-    hconn.connected_delete_edge_of_not_isBridge hbridge
+    hconn.preconnected.connected_deleteEdges_of_not_isBridge hbridge
   refine jes_connected_nullity_zero_isTree hconn' ?_
   obtain ⟨hface, _⟩ := faceCount_deleteEdges_of_not_isBridge G he hr
   unfold faceCount at hface

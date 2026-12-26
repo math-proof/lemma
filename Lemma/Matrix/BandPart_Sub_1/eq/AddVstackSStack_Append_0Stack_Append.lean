@@ -1,6 +1,6 @@
 import Lemma.Matrix.Stack_IteIn_Ioo_Add.eq.AddVstackSStack_Append_0Stack_Append
 import Def.Function.Type
-import Def.LinearAlgebra.Matrix.BandPart
+import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
@@ -207,7 +207,7 @@ private lemma main
   ext i j
   have hband : (A.band_part (l - 1) (u - 1)) i j =
       (if (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ)) then A i j else 0) := by
-    simp only [Matrix.band_part, Matrix.of_apply, Set.mem_Ioo, Nat.cast_one]
+    simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Set.mem_Ioo, Nat.cast_one]
     have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
     have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
     have hcastl : ((l - 1 : ℕ) : ℤ) = (l : ℤ) - 1 := by omega

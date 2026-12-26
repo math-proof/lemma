@@ -10,7 +10,7 @@ set_option linter.unusedFintypeInType false
 set_option linter.unusedDecidableInType false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/GKS.lean -/
 /-

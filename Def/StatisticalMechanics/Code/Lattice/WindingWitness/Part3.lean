@@ -22,7 +22,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.WindingWitness.Part3
 open SimpleGraph Function Set Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Lattice/WindingWitness.lean -/
 /-

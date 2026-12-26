@@ -24,7 +24,9 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
-public import Instance.v1.Atlas.TensorCategories.code.SkewPrimitiveCategorical.Part2
+public import Def.v1.Atlas.TensorCategories.code.SkewPrimitiveCategorical.Part5
+public import Instance.AddCommGroup.ComoduleExt1
+public import Instance.Module.Type.ComoduleExt1
 
 @[expose] public section
 

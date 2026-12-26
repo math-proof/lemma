@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Section_3_1.Part3
+public import Abbrev.Analysis.Section_3_1.Part2
+public import Instance.CoeSort.Set.Type
 
 @[expose] public section
 

@@ -1,7 +1,13 @@
 module
 
 public import Mathlib
-public import Instance.Analysis.Misc.erdos_613.Part2
+public import Def.Analysis.Misc.erdos_613.Part7
+public import Instance.DecidablePred.isA1
+public import Instance.DecidablePred.isB1
+public import Instance.DecidablePred.isA2
+public import Instance.DecidablePred.isB2
+public import Instance.DecidablePred.inBlock1
+public import Instance.DecidablePred.inBlock2
 open Classical
 open scoped BigOperators
 

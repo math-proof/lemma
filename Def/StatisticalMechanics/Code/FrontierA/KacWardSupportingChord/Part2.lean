@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardHalfPlaneSegmen
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardSupportingChord.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/KacWardSupportingChord.lean -/
 /-

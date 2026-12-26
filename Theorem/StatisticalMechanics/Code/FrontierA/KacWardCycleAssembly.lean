@@ -197,9 +197,10 @@ theorem kw_det_one_sub_weightedCycle {E : Type*} [Fintype E]
     else if tau = sigma⁻¹ then -(∏ i, weight i)
     else 0
   change ∑ tau, f tau = 1 - ∏ i, weight i
-  rw [Finset.sum_eq_add_sum_diff_singleton (i := (1 : Equiv.Perm E))
+  rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem (i := (1 : Equiv.Perm E))
     (f := f) (by simp)]
-  rw [Finset.sum_eq_add_sum_diff_singleton (s := Finset.univ \ {(1 : Equiv.Perm E)})
+  rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem
+    (s := Finset.univ \ {(1 : Equiv.Perm E)})
     (i := sigma⁻¹) (f := f) (by simp [hsigmaNeOne])]
   have hrest : ∑ tau ∈ (Finset.univ \ {(1 : Equiv.Perm E)}) \ {sigma⁻¹}, f tau = 0 := by
     apply Finset.sum_eq_zero

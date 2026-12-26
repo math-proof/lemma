@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import Theorem.StatisticalMechanics.Code.Onsager.MvSeriesAnalyticUniqueness.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/MvSeriesAnalyticUniqueness.lean -/
 /-

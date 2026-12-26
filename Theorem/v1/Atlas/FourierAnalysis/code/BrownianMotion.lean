@@ -13,6 +13,7 @@ public import Mathlib.Probability.Distributions.Gaussian.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.CentralLimitTheorem
 public import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -37,6 +38,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import Def.v1.Atlas.FourierAnalysis.code.BrownianMotion.Part3
 open MeasureTheory ProbabilityTheory Complex Matrix
 open scoped ENNReal NNReal
+open Finset
 
 public section
 
@@ -53,7 +55,7 @@ lemma memLp_partialSum {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : ℕ → Ω → ℝ} {v : ℕ → NNReal}
     (hgauss : ∀ k, HasLaw (X k) (gaussianReal 0 (v k)) P) (n : ℕ) :
     MemLp (fun ω => ∑ k ∈ range n, X k ω) 2 P :=
-  memLp_finset_sum _ (fun k _ => memLp_two_of_hasLaw (hgauss k))
+  memLp_finsetSum _ (fun k _ => memLp_two_of_hasLaw (hgauss k))
 
 
 end GaussianLinearTransform

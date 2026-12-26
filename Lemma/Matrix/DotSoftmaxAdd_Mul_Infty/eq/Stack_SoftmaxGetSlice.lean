@@ -25,7 +25,7 @@ private lemma main
   (A : ℝ ^ [n, n])
   (V : ℝ ^ [n, d_z]) :
 -- imply
-  let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0
+  let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).tril
   ∀ i a,
     (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
       ↑(∑ j : Fin n,
@@ -33,9 +33,9 @@ private lemma main
 -- proof
   intro Ξ i a
   have hband :
-    (𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0 =
+    (𝟙[n, n] : ℝ* ^ [n, n]).tril =
       (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 :=
-    BandPart.of.Ge_Sub_1 (Nat.sub_le n 1)
+    (BandPart.of.Ge_Sub_1 (Nat.le_refl (n - 1))).symm
   have hslice :=
     XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
       (n := n) (d_z := d_z) (l := n - 1) (u := 0) A V
@@ -120,4 +120,4 @@ private lemma main
 
 
 -- created on 2026-11-29
--- updated on 2026-12-20
+-- updated on 2026-12-25

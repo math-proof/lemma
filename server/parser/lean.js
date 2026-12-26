@@ -130,8 +130,7 @@ export {
     LeanArgsNewLineSeparated,
     LeanArgsIndented,
     LeanArgsCommaSeparated,
-    LeanArgsSemicolonSeparated,
-    LeanArgsCommaNewLineSeparated,
+    LeanSemicolon,
 } from './lean/args.js';
 export {
     LeanTacticSyntax,

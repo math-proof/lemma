@@ -13,7 +13,7 @@ open Ideal
 [height_principal_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem height_principal_le_one
+private theorem height_principal_le_one
   [CommRing R]
   [IsNoetherianRing R]
   {f : R}
@@ -31,7 +31,7 @@ theorem height_principal_le_one
 [height_le_card_of_minimalPrimes_span](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem height_le_card_of_minimalPrimes_span
+private theorem height_le_card_of_minimalPrimes_span
   [CommRing R]
   [IsNoetherianRing R]
   {P : Ideal R}
@@ -47,7 +47,7 @@ theorem height_le_card_of_minimalPrimes_span
 [exists_generators_card_eq_height](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem exists_generators_card_eq_height
+private theorem exists_generators_card_eq_height
   [CommRing R]
   [IsNoetherianRing R]
   {P : Ideal R}
@@ -61,7 +61,7 @@ theorem exists_generators_card_eq_height
 [dim_quotient_nonZeroDivisor_succ_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem dim_quotient_nonZeroDivisor_succ_le
+private theorem dim_quotient_nonZeroDivisor_succ_le
   [CommRing R]
   {f : R}
 -- given
@@ -75,7 +75,7 @@ theorem dim_quotient_nonZeroDivisor_succ_le
 [height_le_dim_quotient_principal_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem height_le_dim_quotient_principal_succ
+private theorem height_le_dim_quotient_principal_succ
   [CommRing R]
   [IsNoetherianRing R]
   {f : R}
@@ -92,7 +92,7 @@ theorem height_le_dim_quotient_principal_succ
 [height_le_dim_quotient_add_encard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem height_le_dim_quotient_add_encard
+private theorem height_le_dim_quotient_add_encard
   [CommRing R]
   [IsNoetherianRing R]
   {P : Ideal R}
@@ -109,7 +109,7 @@ theorem height_le_dim_quotient_add_encard
 [ringKrullDim_quotient_le_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IntersectionDimension.lean)
 -/
 @[path]
-theorem ringKrullDim_quotient_le_of_le
+private theorem ringKrullDim_quotient_le_of_le
   [CommRing R]
   {I J : Ideal R}
 -- given

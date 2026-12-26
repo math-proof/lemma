@@ -2,7 +2,6 @@ module
 public import Def.v1.Atlas.BooleanFunctions.code.Influence
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Influence
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Juntas
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.InfluenceDerivative
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Talagrand
 public import Def.v1.Atlas.BooleanFunctions.code.Juntas
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierSampling

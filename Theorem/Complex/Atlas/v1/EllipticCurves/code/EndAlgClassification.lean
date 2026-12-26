@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import Inductive.v1.Atlas.EllipticCurves.code.EndAlgClassification
+public import Class.v1.Atlas.EllipticCurves.code.EndAlgClassification
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgClassification
 
 public section
 
@@ -313,7 +315,7 @@ public theorem endAlg_quaternion_finrank_four
   have hNβ_pos : 0 < normMap β := normMap_pos β hβ_ne
   have hNβ_ne : (normMap β : ℚ) ≠ 0 := ne_of_gt hNβ_pos
   have hli : LinearIndependent ℚ ![1, α, β, α * β] :=
-    quaternion_linIndep_four α β hα_ne hα_not_rat hα_sq_val hanticomm hβni hNα_pos
+    quaternion_linIndep_four hα_ne hα_not_rat hα_sq_val hanticomm hβni hNα_pos
   have hsp : Submodule.span ℚ (Set.range ![1, α, β, α * β]) = ⊤ := by
     rw [Submodule.eq_top_iff']
     intro γ
@@ -441,7 +443,7 @@ public theorem endAlg_quaternion_case
       _ = (algebraMap ℚ A) r + (algebraMap ℚ A) sβ + (algebraMap ℚ A) s * α := by abel
       _ = (algebraMap ℚ A) (r + sβ) + (algebraMap ℚ A) s * α := by rw [← map_add]
   obtain ⟨β, hinv_β, hanticomm, hβni, hβ_ne⟩ :=
-    pdi_make_anticommuting α (β_raw - (algebraMap ℚ A) sβ)
+    pdi_make_anticommuting
       hinv_α hinv_β₁ hα_sq hNα_pos inv_add_self hβ₁ni
   clear hinv_β₁ hβ₁ni β_raw hβ_raw sβ hsβ_def
   have hNβ_pos : 0 < normMap β := normMap_pos β hβ_ne
@@ -556,12 +558,12 @@ public theorem endomorphism_algebra_classification
       have hli : LinearIndependent ℚ ![((1 : A)), α] := by
         rw [linearIndependent_fin2]
         refine ⟨hα_ne, fun c hc => ?_⟩
-        simp only [Matrix.cons_val_zero] at hc
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hc
         by_cases hc0 : c = 0
         · simp only [hc0, zero_smul] at hc; exact absurd hc.symm hone_ne
         · have hα_eq : α = (algebraMap ℚ A) c⁻¹ := by
-          have h1 : c⁻¹ • (c • α) = c⁻¹ • (1 : A) := congr_arg (c⁻¹ • ·) hc
-          rwa [inv_smul_smul₀ hc0, ← Algebra.algebraMap_eq_smul_one] at h1
+            have h1 : c⁻¹ • (c • α) = c⁻¹ • (1 : A) := congr_arg (c⁻¹ • ·) hc
+            rwa [inv_smul_smul₀ hc0, ← Algebra.algebraMap_eq_smul_one] at h1
           exact absurd hα_eq (hα_not_rat c⁻¹)
       have hsp : Submodule.span ℚ (Set.range ![((1 : A)), α]) = ⊤ := by
         rw [Submodule.eq_top_iff']
@@ -572,24 +574,13 @@ public theorem endomorphism_algebra_classification
         · rw [show (algebraMap ℚ A) s * α = s • α from by
           rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]]
           exact Submodule.smul_mem _ s (Submodule.subset_span ⟨1, by simp⟩)
-      have hdim : finrank ℚ A = 2 := by
-        rw [finrank_eq_card_basis (Basis.mk hli hsp.ge), Fintype.card_fin]
+      have hdim : Module.finrank ℚ A = 2 := by
+        rw [Module.finrank_eq_card_basis (Basis.mk hli hsp.ge), Fintype.card_fin]
       have hd_neg : -(normMap α) < 0 := by linarith
       exact .imaginaryQuadratic hdim ⟨α, hα_not_rat, -(normMap α), hd_neg, hα_sq_val⟩
     ·
-      exact endAlg_quaternion_case A α hinv_α hα_ne hα_not_rat hNα_pos
+      exact endAlg_quaternion_case hinv_α hα_ne hα_not_rat hNα_pos
         hα_sq_val inv_add_self inv_neg_of_half_trace hall_in_α
-universe u
-namespace WeierstrassCurve.Affine
-variable {F : Type u} [Field F] [DecidableEq F]
-variable (E : WeierstrassCurve.Affine F)
-/-- The endomorphism algebra `End⁰(E) := End(E) ⊗_ℤ ℚ` of an elliptic curve `E` carries a
-positive-definite involution algebra structure: the Rosati involution together with the reduced
-degree-norm. -/
-namespace EndomorphismRing
-/- The endomorphism ring of an elliptic curve is torsion-free as a `ℤ`-module. -/
-end EndomorphismRing
-end WeierstrassCurve.Affine
 
 
 -- created on 2026-10-23

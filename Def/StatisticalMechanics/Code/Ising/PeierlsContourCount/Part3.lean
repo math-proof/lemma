@@ -6,7 +6,7 @@ open MeasureTheory Filter Topology Finset SimpleGraph
 open scoped BigOperators ENNReal
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/PeierlsContourCount.lean -/
 /-
