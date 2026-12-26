@@ -1,6 +1,6 @@
 from util import *
 
-@apply
+@apply(given=True)
 def apply(given):
     from Lemma.Finset.Alpha.gt.Zero import alpha
     from Lemma.Finset.H.eq.Add.definition import H
@@ -12,7 +12,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat
+    from Lemma import Finset, Bool, Nat, List
     from Lemma.Finset.Alpha.gt.Zero import alpha
     from Lemma.Finset.H.eq.Add.definition import H
     from Lemma.Finset.K.eq.Add.definition import K
@@ -49,7 +49,7 @@ def prove(Eq):
     Eq << Eq[-1].this.rhs.rhs.expand()
 
     n_ = Symbol('n', domain=Range(3, oo))
-    Eq << Finset.Eq.Alpha.HK.of.All_Gt_0.induct.apply(Eq[0].subs(n, n_))
+    Eq << List.AlphaMapRange.eq.Div.All_ImpLe1_Imp_Gt_0.Gt_0.induct.apply(Eq[0].subs(n, n_))
 
     Eq << Nat.All.forall_const_of_true.apply(Eq[-1], n_)
 
