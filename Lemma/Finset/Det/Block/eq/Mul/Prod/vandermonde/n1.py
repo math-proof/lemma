@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[0], cond=Equal(x2, 0))
 
-    Eq << Eq[-1].this.lhs.apply(Finset.Eq.Det.Block.eq.Mul.Prod.of.Ne_0.vandermonde.n1, n, x1)
+    Eq << Eq[-1].this.lhs.apply(Matrix.DetOfVecConsFunS.eq.Mul_Prod_Factorial.Ne_0, n, x1)
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 

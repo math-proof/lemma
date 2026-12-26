@@ -71,3 +71,4 @@ from . import Stack_MulSigmoid_Sum_GetOdotSoftmax0
 from . import XEqGetSDotGetSoftmax_Slice_Add
 from . import DistributedFun_ToLp2AppendOfLpS_MultivariateGaussian0
 from . import XEq_Vstack_MulSoftmaxMul_T_VstackGetS
+from . import DetOfVecConsFunS

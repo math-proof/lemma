@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(is_nonzero, n, x2):
     x1 = is_nonzero.of(Unequal[0])
     assert n >= 1
