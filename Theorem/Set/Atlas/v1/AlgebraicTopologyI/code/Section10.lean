@@ -747,11 +747,11 @@ private lemma smallChainInclusionA_comp__eq
 private lemma sigmaConst_map_mono_of_injective_eq
   {J K : Type}
   {f : J → K}
-  {R : AddCommGrpCat}
+  {R : AddCommGrpCat.{0}}
 -- given
   (hf : Function.Injective f) :
 -- imply
-  Mono ((sigmaConst.obj R).map (show J ⟶ K from f)) := by
+  Mono ((sigmaConst.{0} (C := AddCommGrpCat.{0}) |>.obj R).map (↾f)) := by
 -- proof
   apply Excision.sigmaConst_map_mono_of_injective J K f hf R
 
@@ -847,11 +847,11 @@ private lemma secondIso_inv_fwd_id_eq
 private lemma sigmaConst_map_mono_of_injective'_eq
   {J K : Type}
   {f : J → K}
-  {R : AddCommGrpCat}
+  {R : AddCommGrpCat.{0}}
 -- given
   (hf : Function.Injective f) :
 -- imply
-  Mono ((sigmaConst.obj R).map (show J ⟶ K from f)) := by
+  Mono ((sigmaConst.{0} (C := AddCommGrpCat.{0}) |>.obj R).map (↾f)) := by
 -- proof
   apply SphereHomology.sigmaConst_map_mono_of_injective' J K f hf R
 
