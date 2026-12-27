@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_x_bar, eq_σ2):
     (x_bar, n), ((x, (S[0], S[n])), S[n]) = eq_x_bar.of(Equal[Indexed, ReducedSum[Sliced] / Symbol])
     (σ, S[n]), ((diff, limit), S[n]) = eq_σ2.of(Equal[Indexed ** 2, Sum[Expr ** 2] / Symbol])
@@ -12,7 +12,7 @@ def apply(eq_x_bar, eq_σ2):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat, Rat
+    from Lemma import Bool, Nat, Rat, Real
 
     x, σ = Symbol(real=True, shape=(oo,))
     n, k = Symbol(integer=True)
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[1] * n
 
-    Eq << Finset.Eq.Diff.Welford.of.Eq_ReducedSum.Eq_Sum.apply(Eq[0], Eq[-1])
+    Eq << Real.FwdDiff1Fun_Square.eq.MulSubS_Xb.All_EqSquare_Sum_SquareSub_Xb.All_EqXb_DivSum.apply(Eq[0], Eq[-1])
 
     Eq << Eq[-1].this.lhs.doit()
 

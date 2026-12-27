@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_x_bar, eq_M2):
     (x_bar, n), ((x, (S[0], S[n])), S[n]) = eq_x_bar.of(Equal[Indexed, ReducedSum[Sliced] / Symbol])
     (diff, limit), Mn2 = eq_M2.of(Equal[Sum[Expr ** 2]])
@@ -40,5 +40,5 @@ if __name__ == '__main__':
     run()
 # created on 2023-11-07
 
-from . import unbiased
 from . import biased
+from . import unbiased
