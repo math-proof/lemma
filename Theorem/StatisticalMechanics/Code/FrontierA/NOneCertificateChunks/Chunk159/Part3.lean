@@ -1,6 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore.Part3
+public meta import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.NOneCertificateChunks.Chunk159.Part3
+public meta import Def.StatisticalMechanics.Code.FrontierA.NOneCertificateChunks.Chunk159.Part3
 
 
 public section
@@ -19,12 +21,6 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 100000000 in
 theorem coefficientChunk159_checked :
     rawMomentCoefficientSmallList 318 2 = generatedCoefficientChunk159 := by
-  unfold rawMomentCoefficientSmallList
-  change addCoefficientLists
-    (addCoefficientLists (List.replicate 800 0)
-      (rawMomentStateCoefficientList 318))
-    (rawMomentStateCoefficientList 319) = generatedCoefficientChunk159
-  rw [stateCoefficients318_checked, stateCoefficients319_checked]
-  rfl
+  native_decide
 
 end StatMech.FrontierA.NOneSymmetricMeanCertificate

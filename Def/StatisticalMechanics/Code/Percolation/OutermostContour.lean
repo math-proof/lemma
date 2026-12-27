@@ -34,6 +34,7 @@ open StatMech.Lattice
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 def outC_FarAxisHeadsFar (ω : ConfigSpace (Sym2 (Site 2)))
     (_hfin : (cluster 2 ω (origin 2)).Finite) : Prop :=
   ∃ (R : ℕ) (hR : cluster 2 ω (origin 2) ⊆ box 2 R),

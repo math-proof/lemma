@@ -29,6 +29,7 @@ open StatMech.Lattice StatMech.Percolation StatMech.Ising
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def phiBeta (d : ℕ) (β : ℝ) (S : Finset (Site d)) : ℝ :=
   Percolation.phi d (bondParam β) (bondParam_le_one β) S
 

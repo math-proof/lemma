@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- Left whiskering preserves isomorphisms: if `f : A ⟶ B` is an isomorphism in `M` then
 so is `X ◁ᵐ f`. -/

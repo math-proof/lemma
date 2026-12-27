@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexRectangleStraightExtend {N M r q : ℕ}
     (z : Fin r → Bool) (ω : SixVertexRectangleArrows N M) :
     SixVertexRectangleArrows (N + r) (M + q) where

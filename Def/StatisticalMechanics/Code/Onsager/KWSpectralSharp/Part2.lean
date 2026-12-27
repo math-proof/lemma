@@ -23,6 +23,7 @@ open Matrix BigOperators
 open scoped Matrix.Norms.L2Operator
 
 
+@[expose]
 noncomputable def ons_arrivalTurnMatrix (L : ℕ) :
     Matrix (ons_Dart L) (ons_Dart L) ℂ :=
   fun d2 d1 => if d2.1 = d1.1 then ons_turnMatrix ons_turnRoot d2.2 d1.2 else 0

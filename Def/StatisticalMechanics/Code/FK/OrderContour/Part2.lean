@@ -26,6 +26,7 @@ namespace FK
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def peierlsTail (q : ℝ) (N : ℕ) : ℝ :=
   ∑' n, peierlsContourWeight q (n + N)
 

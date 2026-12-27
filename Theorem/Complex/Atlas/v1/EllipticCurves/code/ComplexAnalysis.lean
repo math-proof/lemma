@@ -5,12 +5,11 @@ public import Def.v1.Atlas.EllipticCurves.code.ComplexAnalysis.Part3
 
 public section
 
-open Complex Filter Set SmoothCurve PiecewiseSmoothCurve Residue
+open Complex Filter Set SmoothCurve PiecewiseSmoothCurve
 open scoped Topology
 open Filter
 open Set
 open MeasureTheory
-open parameter interval $(a, b)$. -/
 open MeasureTheory Finset
 open scoped Topology Classical
 
@@ -22,7 +21,7 @@ public theorem liouville_theorem
   {f : ℂ → ℂ}
 -- given
   (hf : IsEntire f)
-  (hb : IsBounded (range f)) :
+  (hb : Bornology.IsBounded (range f)) :
 -- imply
   ∃ c : ℂ, f = Function.const ℂ c :=
 -- proof
@@ -214,10 +213,10 @@ public theorem theorem_14_13
 -- imply
   γ.contourIntegral (deriv F) = F ((γ.pieces ⟨γ.n - 1, Nat.sub_one_lt_of_lt γ.hn⟩).toFun (γ.pieces ⟨γ.n - 1, Nat.sub_one_lt_of_lt γ.hn⟩).b) - F ((γ.pieces ⟨0, γ.hn⟩).toFun (γ.pieces ⟨0, γ.hn⟩).a) := by
 -- proof
-  unfold contourIntegral
-  simp_rw [fun i => SmoothCurve.contourIntegral_eq_sub_of_deriv F (γ.pieces i)
-    (hF i) (hγ i) (hint i)]
-  exact telescoping_sum γ.n γ.hn _ _ (fun i hi => congrArg F (γ.continuous_join i hi))
+  unfold SmoothCurve.PiecewiseSmoothCurve.contourIntegral
+  simp_rw [fun i => SmoothCurve.contourIntegral_eq_sub_of_deriv
+    (F := F) (γ := γ.pieces i) (hF i) (hγ i) (hint i)]
+  simpa only using (telescoping_sum (n := γ.n) γ.hn (fun i hi => congrArg F (γ.continuous_join i hi)))
 
 end PiecewiseSmoothCurve
 
@@ -230,15 +229,15 @@ public theorem theorem_14_14_circle
   {f : ℂ → ℂ}
 -- given
   (hR : 0 ≤ R)
-  (hf : DifferentiableOn ℂ f (closedBall c R)) :
+  (hf : DifferentiableOn ℂ f (Metric.closedBall c R)) :
 -- imply
   (∮ z in C(c, R), f z) = 0 :=
 -- proof
   Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable hR
     Set.countable_empty hf.continuousOn
-    (fun _z ⟨hz, _⟩ => hf.differentiableAt (closedBall_mem_nhds_of_mem hz))
+    (fun _z ⟨hz, _⟩ => hf.differentiableAt (Metric.closedBall_mem_nhds_of_mem hz))
 namespace Residue
-open Complex Filter
+open Complex Filter SmoothCurve.PiecewiseSmoothCurve.SmoothCurve
 open scoped Topology Classical
 
 namespace Residue
@@ -276,37 +275,36 @@ public theorem residue_eq_zero_of_analyticAt
   rw [dite_eq_left hm]
   split_ifs with hn
   · rfl
-  · suffices h0 : iteratedDeriv (hm.choose - 1)
-    (fun z => (z - z₀) ^ hm.choose • f z) z₀ = 0 by
+  · have h0 : (iteratedDeriv (hm.choose - 1)
+        (fun z => (z - z₀) ^ hm.choose • f z) z₀) = 0 := by
+      have smul_eq : (fun z => (z - z₀) ^ hm.choose • f z) =
+        (fun z => (z - z₀) ^ hm.choose * f z) := by
+        ext z; simp [smul_eq_mul]
+      rw [smul_eq]
+      set n := hm.choose
+      have hn' : n ≥ 1 := Nat.one_le_iff_ne_zero.mpr hn
+      have hg : AnalyticAt ℂ (fun z => (z - z₀) ^ n * f z) z₀ := by
+        rw [← smul_eq]; exact hm.choose_spec
+      have hord : (n : ℕ∞) ≤ analyticOrderAt (fun z => (z - z₀) ^ n * f z) z₀ := by
+        rw [show (fun z => (z - z₀) ^ n * f z) = ((fun z => z - z₀) ^ n * f) from by
+          ext; simp [Pi.pow_apply, Pi.mul_apply]]
+        rw [analyticOrderAt_mul
+          (AnalyticAt.pow (by fun_prop : AnalyticAt ℂ (fun z => z - z₀) z₀) n) hf]
+        rw [analyticOrderAt_pow (by fun_prop : AnalyticAt ℂ (fun z => z - z₀) z₀)]
+        have h1 : (1 : ℕ∞) ≤ analyticOrderAt (fun z => z - z₀) z₀ := by
+          rw [show (1 : ℕ∞) = ((1 : ℕ) : ℕ∞) from rfl]
+          rw [natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero
+            (by fun_prop : AnalyticAt ℂ (fun z => z - z₀) z₀)]
+          intro i hi; interval_cases i; simp [iteratedDeriv_zero]
+        calc (n : ℕ∞) = n • 1 + 0 := by simp
+          _ ≤ n • analyticOrderAt (fun z => z - z₀) z₀ + analyticOrderAt f z₀ := by
+            apply add_le_add
+            · exact smul_le_smul_of_nonneg_left h1 (Nat.zero_le n)
+            · exact zero_le
+      exact ((natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hg).mp hord)
+        (n - 1) (by omega)
     rw [h0, zero_div]
-    have smul_eq : (fun z => (z - z₀) ^ hm.choose • f z) =
-      (fun z => (z - z₀) ^ hm.choose * f z) := by
-      ext z; simp [smul_eq_mul]
-    rw [smul_eq]
-    set n := hm.choose
-    have hn' : n ≥ 1 := Nat.one_le_iff_ne_zero.mpr hn
-    have hg : AnalyticAt ℂ (fun z => (z - z₀) ^ n * f z) z₀ := by
-      rw [← smul_eq]; exact hm.choose_spec
-    have hord : (n : ℕ∞) ≤ analyticOrderAt (fun z => (z - z₀) ^ n * f z) z₀ := by
-      rw [show (fun z => (z - z₀) ^ n * f z) = ((fun z => z - z₀) ^ n * f) from by
-        ext; simp [Pi.pow_apply, Pi.mul_apply]]
-      rw [analyticOrderAt_mul
-        (AnalyticAt.pow (by fun_prop : AnalyticAt ℂ (fun z => z - z₀) z₀) n) hf]
-      rw [analyticOrderAt_pow (by fun_prop : AnalyticAt ℂ (fun z => z - z₀) z₀)]
-      have h1 : (1 : ℕ∞) ≤ analyticOrderAt (fun z => z - z₀) z₀ := by
-        rw [show (1 : ℕ∞) = ((1 : ℕ) : ℕ∞) from rfl]
-        rw [natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero
-          (by fun_prop : AnalyticAt ℂ (fun z => z - z₀) z₀)]
-        intro i hi; interval_cases i; simp [iteratedDeriv_zero]
-      calc (n : ℕ∞) = n • 1 + 0 := by simp
-        _ ≤ n • analyticOrderAt (fun z => z - z₀) z₀ + analyticOrderAt f z₀ := by
-          apply add_le_add
-          · exact smul_le_smul_of_nonneg_left h1 (Nat.zero_le n)
-          · exact zero_le _
-    exact ((natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hg).mp hord)
-      (n - 1) (by omega)
 end Residue
-export Residue (residue)
 
 end Residue
 

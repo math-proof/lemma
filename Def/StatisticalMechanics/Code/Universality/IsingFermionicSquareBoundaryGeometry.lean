@@ -2,7 +2,7 @@ module
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part19
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareBoundaryGeometry.lean -/
 /-

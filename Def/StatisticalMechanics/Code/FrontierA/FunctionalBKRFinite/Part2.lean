@@ -20,6 +20,7 @@ open ConfigSpace
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def cylinderMin (f : ConfigSpace E → ℝ) (K : Set E)
     (omega : ConfigSpace E) : ℝ :=
   (agreementFiber K omega).inf' (agreementFiber_nonempty K omega) f

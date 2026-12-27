@@ -1,6 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore.Part3
+public meta import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.NOneStateSumBlocks.Block06
+public meta import Def.StatisticalMechanics.Code.FrontierA.NOneStateSumBlocks.Block06
 
 
 public section
@@ -22,6 +24,6 @@ set_option maxHeartbeats 100000000 in
 theorem directStateBlock6_checked :
     rawMomentDirectBlock 12 2 =
       rawMomentPolyOfCoefficientList generatedDirectCoefficientBlock6 := by
-  rfl
+  native_decide
 
 end StatMech.FrontierA.NOneSymmetricMeanCertificate

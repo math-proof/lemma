@@ -39,7 +39,7 @@ namespace MetaMathlibExt
 theorem ramanujanElevenSection_supported (r : ℕ) (f : PowerSeries (ZMod 11)) :
     ramanujanElevenSupported r (ramanujanElevenSection r f) := by
   intro n hn
-  simp [hn]
+  simp [ramanujanElevenSupported, ramanujanElevenSection, hn]
 
 theorem ramanujanElevenJ_supported (r : ℕ) :
     ramanujanElevenSupported r (ramanujanElevenJ r) := by
@@ -53,7 +53,7 @@ theorem ramanujanElevenSupported_mul {r s : ℕ} {f g : PowerSeries (ZMod 11)}
   apply Finset.sum_eq_zero
   intro ab hab
   obtain ⟨a, b⟩ := ab
-  have habn : a + b = n := Finset.mem_antidiagonal.mp hab
+  have habn : a + b = n := by simpa using hab
   by_cases ha : a ≡ r [MOD 11]
   · have hb : ¬b ≡ s [MOD 11] := by
       intro hb

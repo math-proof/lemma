@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexStraightExtendedToroidalBoundary {N M r : ℕ}
     (q : ℕ) (ξ : SixVertexToroidalBoundary N M) (z : Fin r → Bool) :
     SixVertexToroidalBoundary (N + r) (M + q) :=

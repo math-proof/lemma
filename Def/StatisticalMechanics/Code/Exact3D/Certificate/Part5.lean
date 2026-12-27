@@ -20,11 +20,13 @@ namespace Exact3D
 
 namespace RGCertificate
 
+@[expose]
 def OrbitEntry {ι : Type*} {M : CriticalModel ι}
     (_C : RGCertificate M) : Prop :=
   True
 
 
+@[expose]
 def RGToExponentBridge {ι : Type*} {M : CriticalModel ι}
     (C : RGCertificate M) (correlationLength : ℝ → ℝ) : Prop :=
   HasCriticalNu M correlationLength C.predictedExponent

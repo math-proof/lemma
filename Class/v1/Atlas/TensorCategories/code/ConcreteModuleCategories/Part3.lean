@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ConcreteModuleCategories.lean -/
 
 /-
@@ -50,11 +51,12 @@ public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
-public import Instance.EnoughProjectives.Brace
-public import Instance.FiniteTensorCategory.Type.Brace
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 public import Abbrev.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part2
+public import Class.CategoryTheory.BimoduleCategory.Type.Category.MonoidalCategory.Type.Category.MonoidalCategory.Type.Category
 public section
 set_option maxHeartbeats 800000
 
@@ -65,45 +67,6 @@ namespace CategoryTheory
 open Category MonoidalCategory LeftModCat
 
 section BimoduleCategory
-
-/-- A `(C, D)`-bimodule category: a category `M` equipped with compatible left `C`- and right
-`D`-actions satisfying the pentagon, triangle, and middle interchange coherence axioms. -/
-class BimoduleCategory
-    (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]
-    (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D]
-    (M : Type*) [Category M] extends BimoduleCategoryStruct C D M where
-  left_pentagon : ∀ (X Y Z : C) (N : M),
-    (lactWhiskerRight (α_ X Y Z).hom N) ≫
-    (lactAssociator X (Y ⊗ Z) N).hom ≫
-    (lactWhiskerLeft X (lactAssociator Y Z N).hom) =
-    (lactAssociator (X ⊗ Y) Z N).hom ≫
-    (lactAssociator X Y (lactObj Z N)).hom
-  right_pentagon : ∀ (N : M) (X Y Z : D),
-    (ractWhiskerLeft (ractAssociator N X Y).hom Z) ≫
-    (ractAssociator N (X ⊗ Y) Z).hom ≫
-    (ractWhiskerRight N (α_ X Y Z).hom) =
-    (ractAssociator (ractObj N X) Y Z).hom ≫
-    (ractAssociator N X (Y ⊗ Z)).hom
-  middle_assoc : ∀ (X Y : C) (N : M) (Z : D),
-    (ractWhiskerLeft (lactAssociator X Y N).hom Z) ≫
-    (middleInterchange X (lactObj Y N) Z).hom ≫
-    (lactWhiskerLeft X (middleInterchange Y N Z).hom) =
-    (middleInterchange (X ⊗ Y) N Z).hom ≫
-    (lactAssociator X Y (ractObj N Z)).hom
-  left_unit : ∀ (X : C) (N : M),
-    (lactAssociator X (𝟙_ C) N).hom ≫
-    (lactWhiskerLeft X (lactLeftUnitor N).hom) =
-    (lactWhiskerRight (ρ_ X).hom N)
-  right_unit : ∀ (N : M) (Y : D),
-    (ractAssociator N (𝟙_ D) Y).hom ≫
-    (ractWhiskerRight N (λ_ Y).hom) =
-    (ractWhiskerLeft (ractRightUnitor N).hom Y)
-  right_middle_pentagon : ∀ (X : C) (N : M) (Y Z : D),
-    (ractWhiskerLeft (middleInterchange X N Y).hom Z) ≫
-    (middleInterchange X (ractObj N Y) Z).hom ≫
-    (lactWhiskerLeft X (ractAssociator N Y Z).hom) =
-    (ractAssociator (lactObj X N) Y Z).hom ≫
-    (middleInterchange X N (Y ⊗ Z)).hom
 
 /-- The EGNO definition of a bimodule category (over a field `k`) yields the underlying
 plain `BimoduleCategory` structure by forgetting the linearity/abelian conditions. -/

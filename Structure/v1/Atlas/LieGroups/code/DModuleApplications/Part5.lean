@@ -13,7 +13,7 @@ module
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
-public import Mathlib.Algebra.Lie.Basic
+public import Mathlib.Algebra.Lie.Subalgebra
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 public import Def.v1.Atlas.LieGroups.code.DModuleApplications.Part4

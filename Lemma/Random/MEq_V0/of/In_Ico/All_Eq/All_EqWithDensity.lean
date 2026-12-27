@@ -6,7 +6,7 @@ import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Theorem.Probability.CondExpectation
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
@@ -86,7 +86,7 @@ private lemma integral_Kf_clip_stage
             (M.stageK θ ∘ₘ M.trans (sₜ, u)) :=
         Integrable.of_bound hKf.1.aestronglyMeasurable _ (Filter.Eventually.of_forall hKf.2)
       rw [hconst, MeasureTheory.integral_const, probReal_univ, one_smul,
-        Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
+        Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
       exact integral_congr_ae (Filter.Eventually.of_forall fun y => ih y)
     refine eS.trans ?_
     change ∫ u, M.prob θ sₜ u •
@@ -202,7 +202,7 @@ private lemma integral_phi_r_eq_Wkd
     simp_rw [hscale]
     rw [integral_const_mul, ← eS0, integral_Kf_clip_stage]
   refine e1.trans (e3.trans (e2.trans (e4.trans ?_)))
-  rw [hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
+  rw [hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
   exact integral_congr_ae (Filter.Eventually.of_forall hx)
 
 /--

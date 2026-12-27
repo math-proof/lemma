@@ -1,4 +1,4 @@
-import Lemma.Finset.Eq.of.In.In.In_Conditionset
+import Lemma.Finset.Eq.In.In.In_Conditionset
 open Finset
 
 
@@ -21,7 +21,7 @@ private lemma main
   obtain ⟨j, hju, hj⟩ : ∃ j : Fin (k + 1), j ∈ Finset.univ ∧ n ∈ x j :=
     Finset.mem_biUnion.mp hnU
   have hout : ∀ i, i ≠ j → n ∉ x i := fun i hi hni =>
-    hi (Eq.of.In.In.In_Conditionset hx hni hj)
+    hi (Eq.In.In.In_Conditionset hx hni hj)
   let a : Fin (k + 1) → Finset ℕ := fun i => (x i).erase n
   have ha_def : ∀ i, a i = (x i).erase n := fun i => rfl
   have hupd : ∀ i, x i = if i = j then insert n (a i) else a i := by

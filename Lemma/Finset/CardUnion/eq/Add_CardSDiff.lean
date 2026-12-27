@@ -1,4 +1,4 @@
-import Lemma.Finset.CardUnion.eq.AddCardS.of.Inter.eq.Empty
+import Lemma.Finset.CardUnion.eq.AddCardS.EqInter
 open Finset
 
 
@@ -12,7 +12,7 @@ private lemma main
   _ = ((A \ B) ∪ B).card := by
     rw [← sdiff_union_self_eq_union]
   _ = (A \ B).card + B.card :=
-    CardUnion.eq.AddCardS.of.Inter.eq.Empty (by simp)
+    CardUnion.eq.AddCardS.EqInter (by simp)
 
 
 -- created on 2020-07-05

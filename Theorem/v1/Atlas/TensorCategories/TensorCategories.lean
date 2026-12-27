@@ -149,7 +149,8 @@ public import Abbrev.v1.Atlas.TensorCategories.code.DualDefinitions
 public import Instance.v1.Atlas.TensorCategories.code.EndTensorProduct
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCatEquiv.Part3
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
-public import Abbrev.v1.Atlas.TensorCategories.code.ExactModuleCriteria.Part2
+public import Def.v1.Atlas.TensorCategories.code.ExactModuleCriteria
+public import Abbrev.CategoryTheory.ExactModuleCategory.InternalHomExactInSecondVar
 public import Class.v1.Atlas.TensorCategories.code.Ext1UnitVanishing.Part2
 public import Def.v1.Atlas.TensorCategories.code.FPdimCategory
 public import Theorem.v1.Atlas.TensorCategories.code.FPdimCosine
@@ -188,8 +189,8 @@ public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
-public import Instance.EnoughProjectives.Brace
-public import Instance.FiniteTensorCategory.Type.Brace
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Theorem.v1.Atlas.TensorCategories.code.FittingAlgebraLocalRing
 public import Instance.v1.Atlas.TensorCategories.code.FittingLemmaInstance
 public import Class.v1.Atlas.TensorCategories.code.FittingLemmaLocalEnd
@@ -240,7 +241,9 @@ public import Theorem.v1.Atlas.TensorCategories.code.ModuleFunctorCategory
 public import Def.v1.Atlas.TensorCategories.code.ModuleFunctorCategoryAbelianInstance
 public import Class.v1.Atlas.TensorCategories.code.ModuleFunctorDefs
 public import Theorem.v1.Atlas.TensorCategories.code.ModuleFunctorFinite
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleOverAlgebra.Part2
+public import Mathlib.CategoryTheory.Monoidal.Mon_
+public import Def.v1.Atlas.TensorCategories.code.ModuleOverAlgebra.Part2
+public import Abbrev.CategoryTheory.Prop.Hom.Type
 public import Instance.v1.Atlas.TensorCategories.code.ModuleRigidityCompat
 public import Abbrev.v1.Atlas.TensorCategories.code.MonoidalFunctorDef
 public import Mathlib.CategoryTheory.Monoidal.Functor
@@ -298,7 +301,10 @@ public import Def.v1.Atlas.TensorCategories.code.SocleFiltration
 public import Def.v1.Atlas.TensorCategories.code.SubquotientRelation
 public import Class.v1.Atlas.TensorCategories.code.SurjectiveFunctor
 public import Class.v1.Atlas.TensorCategories.code.SurjectiveTensorFunctor
-public import Instance.v1.Atlas.TensorCategories.code.SweedlerHopfInstance.Part4
+public import Theorem.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part4
+public import Theorem.Category.Atlas.v1.TensorCategories.code.SweedlerConcrete
+public import Theorem.v1.Atlas.TensorCategories.code.SweedlerHopfInstance.Part8
+public import Instance.SweedlerHopfAlgebra.Type.SweedlerH4
 public import Theorem.v1.Atlas.TensorCategories.code.TaftWilsonComponentGrouplike
 public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
 public import Def.v1.Atlas.TensorCategories.code.TensorDualAdj

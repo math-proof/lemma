@@ -16,10 +16,10 @@ private lemma main
 -- given
   (i j : Fin (d + d)) :
 -- imply
-  d.interleave (α := α) i j = (KroneckerDelta (i : ℕ) (j.toSplit : ℕ) : α) := by
+  d.interleave (α := α) i j = (Bool.toNat ((i : ℕ) = (j.toSplit : ℕ)) : α) := by
 -- proof
   have hof :
-    d.interleave (α := α) i j = (KroneckerDelta (j : ℕ) (i.ofSplit : ℕ) : α) := by
+    d.interleave (α := α) i j = (Bool.toNat ((j : ℕ) = (i.ofSplit : ℕ)) : α) := by
     simp only [Nat.interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
     split_ifs <;> rfl
   rw [hof]

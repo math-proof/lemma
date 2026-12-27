@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LaurentSeries.X0
+import Lemma.PowerSeries.X0
 import Lemma.Polynomial.KroneckerTransport
 import Def.ModularCurve_LambdaSeries
 

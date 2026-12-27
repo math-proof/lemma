@@ -8,8 +8,9 @@ public import Abbrev.Analysis.Misc.UnitsSystem
 public section
 
 set_option doc.verso.suggestions false
+set_option allowUnsafeReducibility true
 
-attribute [implicit_reducible, instance] UnitsSystem.addCommGroup
+attribute [local implicit_reducible, instance] UnitsSystem.addCommGroup
 
 
 namespace UnitsSystem

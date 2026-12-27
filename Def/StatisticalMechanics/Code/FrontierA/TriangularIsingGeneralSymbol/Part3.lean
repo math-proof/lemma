@@ -18,12 +18,14 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 def triangularIsingCornerFactorConst
     (e1 e2 : Fin 2) (t2 t3 : Real) : Real :=
   let s1 := triangularIsingZ2Sign e1
   let s2 := triangularIsingZ2Sign e2
   1 - s2 * t2 - s1 * s2 * t3 - s1 * t2 * t3
 
+@[expose]
 def triangularIsingCornerFactorCoeff
     (e1 e2 : Fin 2) (t2 t3 : Real) : Real :=
   -(triangularIsingZ2Sign e1) -

@@ -26,6 +26,7 @@ open StatMech.Lattice
 open StatMech.TwoDim
 
 
+@[expose]
 def rp5_P5a (μ : ℕ → Set (ConfigSpace (Sym2 (Site 2))) → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, c ≤ μ n (annulusEvent n)
 

@@ -9,7 +9,7 @@ import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral_V0.In_Ico01
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel Finset Filter
@@ -211,7 +211,7 @@ private lemma main
             (if z.2.1 = sₜ then (1 : ℝ) else 0) * clip z.1 (-R) R)
           (M.stageK θ ∘ₘ (M θ).map (s t)) :=
         Integrable.of_bound hfι.aestronglyMeasurable _ (Filter.Eventually.of_forall hCι)
-      rw [Integral.eq.Integral_Integral.of.Integrable_Bind hint]
+      rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hint]
       have hy : ∀ y,
           ∫ z, (if z.2.1 = sₜ then (1 : ℝ) else 0) * clip z.1 (-R) R
             ∂(M.stageK θ y) =

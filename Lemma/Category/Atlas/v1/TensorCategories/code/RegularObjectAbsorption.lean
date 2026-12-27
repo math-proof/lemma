@@ -37,8 +37,8 @@ import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 import Instance.RigidCategory.Vec
 import Instance.Projective.Type
-import Instance.EnoughProjectives.Brace
-import Instance.FiniteTensorCategory.Type.Brace
+import Instance.EnoughProjectives.FGModuleCat
+import Instance.FiniteTensorCategory.Type.FGModuleCat
 import Lemma.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
 open Finset CategoryTheory
 

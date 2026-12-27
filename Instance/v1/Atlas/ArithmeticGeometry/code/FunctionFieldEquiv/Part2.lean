@@ -14,6 +14,7 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part10
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CurveTheory
 public import Structure.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv.Part2
+public import Instance.Category.FunctionFieldCat
 @[expose] public section
 
 noncomputable section
@@ -29,11 +30,6 @@ namespace Thm19_2
 variable (k : Type u) [Field k] [PerfectField k]
 
 attribute [instance] FunctionFieldCat.fieldInst FunctionFieldCat.algInst
-
-instance : Category (FunctionFieldCat k) where
-  Hom F₁ F₂ := FunctionFieldCat.Hom k F₁ F₂
-  id F := ⟨AlgHom.id k F.carrier⟩
-  comp f g := ⟨g.toAlgHom.comp f.toAlgHom⟩
 
 end Thm19_2
 end ArithmeticGeometry

@@ -27,12 +27,14 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def offClusterCrossing (d : ℕ) (C : Set (Site d)) (y : Site d) (n : ℕ)
     (ω : ConfigSpace (Sym2 (Site d))) : Prop :=
   ∃ v, v ∉ box d (n - 1) ∧ ∃ (hy : y ∉ C) (hv : v ∉ C),
     ConnectedWithin d ω {z | z ∉ C} ⟨y, hy⟩ ⟨v, hv⟩
 
 
+@[expose]
 def boundaryOpen (d : ℕ) (C : Set (Site d)) (x y : Site d)
     (ω : ConfigSpace (Sym2 (Site d))) : Prop :=
   x ∈ C ∧ y ∉ C ∧ IsOpenEdge d ω x y

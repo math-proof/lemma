@@ -44,7 +44,7 @@ variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
 class IsSemisimpleCategory : Prop where
   semisimple : ∀ (X : C), IsSemisimpleObject C X
 
-variable {C}
+variable [MonoidalCategory C]
 
 class IsMultitensorCategory : Type max u v extends RigidCategory C
 

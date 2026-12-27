@@ -19,12 +19,12 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
-public import Instance.AlgebraicGeometry.EllipticCurve.ManinTwist.Part3
+public import Def.AlgebraicGeometry.EllipticCurve.ManinTwist.Part7
 open Polynomial
 open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinTwist.lean -/
 /-

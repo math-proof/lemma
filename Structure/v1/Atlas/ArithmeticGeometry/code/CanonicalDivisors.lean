@@ -30,7 +30,7 @@ variable (hdeg : PrincDiv ≤ deg.ker)
 
 omit [AddCommGroup Div] in
 
-structure IsDivOmegaMaximal [PartialOrder Div] (ω : Ω) : Prop where
+structure IsDivOmegaMaximal {Ω : Type*} [PartialOrder Div] (divΩ : Ω → Div) (omegaD : Ω → Div → Prop) (ω : Ω) : Prop where
   mem : omegaD ω (divΩ ω)
   le_divΩ : ∀ D : Div, omegaD ω D → D ≤ divΩ ω
 

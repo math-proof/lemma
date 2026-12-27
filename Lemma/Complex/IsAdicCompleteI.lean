@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.AdicCompletion.Support.IsAdicCompleteM
+import Lemma.Ideal.Support.IsAdicCompleteM
 
 open AdicCompletionSupport
 

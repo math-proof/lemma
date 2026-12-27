@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/FourManifoldsSW.lean -/
 
 /-
@@ -20,6 +21,7 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
 public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW
+public import Class.AreHomeomorphic4Manifolds.Type.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4.Has4ManifoldTopology.Has4ManifoldTopology
 public section
 
 open Manifold
@@ -33,17 +35,5 @@ noncomputable section
 class IsCompactSimplyConnected4Manifold
     (M : Type*) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] : Prop where
   compact : CompactSpace M
-
-/-- Two 4-manifolds have the same homeomorphism type (à la Freedman) if their intersection
-forms agree in rank, signature, and parity. -/
-class AreHomeomorphic4Manifolds
-    (M₁ M₂ : Type*)
-    [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M₁]
-    [TopologicalSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M₂]
-    [htop₁ : Has4ManifoldTopology M₁] [htop₂ : Has4ManifoldTopology M₂] where
-  b₂_eq : htop₁.Q.b₂ = htop₂.Q.b₂
-  signature_eq : htop₁.Q.signature = htop₂.Q.signature
-  parity_eq : htop₁.Q.isEven = htop₂.Q.isEven
-
 
 end

@@ -4,6 +4,13 @@ PyTorch classifier whose nodes carry a tree positional embedding of fixed width 
 
 ## Preparing data
 
+New classifiers use the 25 alphabetical labels in `sections.LEMMA_SECTIONS`.
+Rebuild training data after section moves. Keep SimpleGraph for files still there.
+When migrating a checkpoint, copy classifier weight and bias rows by saved label
+name, initialize any new rows, and fine-tune on regenerated labels. Drop retired
+rows and reset the classifier optimizer state. Loading an old label map preserves
+its original order and does not migrate the weights.
+
 Run `node scripts/buildTraining.js` from the repository root to write comment-free
 signature trees with `head` and `args` to `patch/training.jsonl`. To inspect one
 section without replacing that file, run `node scripts/buildTraining.js --probe Lemma/Vector`.
@@ -23,7 +30,7 @@ to the same training filename, so choose separate output directories to keep bot
 - The root embedding `x[0]` is a learned vector of shape `(d,)`.
 - The tree has two kinds of directed edges: parent to its first child, and child to its right sibling.
 - The first child applies the typed map `D`. A later child applies the typed map `S` to its left sibling.
-- `K` is the number of Lean* classes, 232, including `Lean` and `LeanToken`.
+- `K` is the number of Lean* constructors, 231, including `Lean` and `LeanToken`.
 - The weights are factorized by input type `t_i` and output type `t_o`:
   - weight of `D` = `I_d[t_i] @ O_d[t_o]`
   - weight of `S` = `I_s[t_i] @ O_s[t_o]`

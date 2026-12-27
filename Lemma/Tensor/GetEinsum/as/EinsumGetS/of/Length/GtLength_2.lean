@@ -28,10 +28,16 @@ private lemma main
   (X.einsum Y)[i]'(GtLengthEinsum.of.GeLengthS.GeLength_2 (by grind) (by grind) X Y ⟨i, by grind⟩) ≃ X'[i].einsum Y'[i] := by
 -- proof
   intros X' Y'
+  have h_i : i < X'.length := by
+    simp only [X', Tensor.length]
+    omega
+  have h_i' : i < Y'.length := by
+    simp only [Y', Tensor.length]
+    omega
   simp only [GetElem.getElem]
   have h_cast := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by grind) (by grind) X Y
   erw [Get.of.Eq.GtLength_0 (by grind [matmul_shape]) h_cast ⟨i, by grind [matmul_shape, broadcast_shape]⟩]
-  erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by grind) (by grind) (X'.get ⟨i, by grind⟩) (Y'.get ⟨i, by grind⟩)]
+  erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by grind) (by grind) (X'.get ⟨i, h_i⟩) (Y'.get ⟨i, h_i'⟩)]
   rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.right.fin (by grind [matmul_shape, broadcast_shape]) (by grind [matmul_shape, broadcast_shape])]
   apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by grind [matmul_shape, broadcast_shape]) (by grind [matmul_shape, broadcast_shape])
   simp
@@ -91,3 +97,4 @@ private lemma main
 
 
 -- created on 2026-07-20
+-- updated on 2026-12-27

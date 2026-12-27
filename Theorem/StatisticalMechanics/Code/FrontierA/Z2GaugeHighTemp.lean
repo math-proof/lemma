@@ -12,7 +12,7 @@ module
 public import Mathlib
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeHighTemp
 open scoped BigOperators
-open Finset
+open Finset Classical
 
 public section
 

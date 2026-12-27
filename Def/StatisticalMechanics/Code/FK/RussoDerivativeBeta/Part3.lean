@@ -23,6 +23,7 @@ open Finset ConfigSpace
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def fkNumerW (pf : Sym2 V → ℝ) (q : ℝ) (g : ConfigSpace (Sym2 V) → ℝ) : ℝ :=
   ∑ ω : ConfigSpace (Sym2 V), g ω * fkWeightW G pf q ω
 

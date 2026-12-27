@@ -25,10 +25,12 @@ open ConfigSpace
 variable {E F : Type*}
 
 
+@[expose]
 def slice {n : ℕ} (C : Set (ConfigSpace (Fin (n + 1)))) (x : Bool) :
     Set (ConfigSpace (Fin n)) := {ω' | Fin.cons x ω' ∈ C}
 
 
+@[expose]
 def sliceSet {n : ℕ} (K : Set (Fin (n + 1))) : Set (Fin n) := {j | j.succ ∈ K}
 
 end StatMech

@@ -1,6 +1,11 @@
 module
 
-public import Inductive.Lean.Expr.Part3
+public import Initialize.Lean.Meta.CtorName
+public import Class.Lean.Meta.CtorName
+public import Def.Lean.Meta.Expr
+public import Def.Lean.Expr.Singleton
+public import Def.Lean.Expr.Part6
+public import Inductive.Operator.BinaryInfixBinaryInfix.UnaryPrefixUnaryPrefix.UnaryPostfixUnaryPostfix.ExprWithLimitsExprWithLimits.SpecialSpecial.ExprWithAttrExprWithAttr
 
 @[expose] public section
 

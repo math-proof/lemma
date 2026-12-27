@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.Inequalities.Pivotal.Part2
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/DensityBounds.lean -/
 /-

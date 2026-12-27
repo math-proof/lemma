@@ -23,6 +23,7 @@ open Finset ConfigSpace
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def edgeProductWOff (pf : Sym2 V → ℝ) (e₀ : Sym2 V)
     (ω : ConfigSpace (Sym2 V)) : ℝ :=
   ∏ j ∈ G.edgeFinset.erase e₀, (if ω j then pf j else 1 - pf j)

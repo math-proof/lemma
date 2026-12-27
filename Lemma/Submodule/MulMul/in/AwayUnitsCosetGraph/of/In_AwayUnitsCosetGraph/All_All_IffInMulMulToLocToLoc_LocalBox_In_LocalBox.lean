@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Polynomial.DrinfeldHolomorphic
-import Lemma.ValuationSubring.CompletionRatClosure
+import Lemma.Ideal.CompletionRatClosure
 import Def.FLTPrelim_Ramification
 import Lemma.Complex.CosetGraphAtPrime
 import Theorem.Int.P2MUtil

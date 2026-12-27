@@ -29,6 +29,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def boxCrossProb (d : ℕ) (p : NNReal) (hp : p ≤ 1) (n : ℕ) : ℝ :=
   (bernoulliProductMeasure (E := Sym2 (Site d)) p hp).real (boxCrossingEvent d n)
 

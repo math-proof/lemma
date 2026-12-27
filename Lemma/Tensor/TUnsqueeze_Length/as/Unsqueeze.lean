@@ -208,6 +208,7 @@ private lemma ndarray
         simp
         have h_r := r.isLt
         simp only [ProdRotate.eq.MulProdS] at h_r
+        simp only [Function.map]
         rw [GetCast.eq.Get.of.Eq.fun]
         ·
           let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_r

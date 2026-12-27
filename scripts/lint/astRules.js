@@ -20,6 +20,7 @@ AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-pi');
 AST_RULES.add('prefer-sin-cos');
+AST_RULES.add('prefer-factorial-dot');
 AST_RULES.add('prefer-infix-heq');
 AST_RULES.add('paren-redundant-proj');
 AST_RULES.add('have-outside-and');
@@ -31,6 +32,13 @@ AST_RULES.add('unused-tactic-option');
 AST_RULES.add('tactic-intro-underscores');
 AST_RULES.add('set-option-header');
 AST_RULES.add('fin-getelem-proof');
+AST_RULES.add('singleton-row-coercion');
+AST_RULES.add('matrix-transpose');
+AST_RULES.add('matrix-of-stack');
+AST_RULES.add('matrix-binder-name');
+AST_RULES.add('matrix-veccons-vstack');
+AST_RULES.add('matrix-mulvec');
+AST_RULES.add('dot-product');
 AST_RULES.add(attributeRule);
 
 /**
@@ -846,6 +854,78 @@ function matrixShapeNotation(ctx, sink, decl) {
         sink.warnAst('matrix-shape-notation', n,
             `\`${written}\` should be simplified to \`${sug}\`${importHint}`,
             1);
+    }
+}
+
+/**
+ * `matrix-binder-name`: the two Fin-entry binders in matrix notation are the
+ * row and column indices, so they use the canonical names `i` and `j`.
+ * Covers both `[i < m] [j < n] body` and `[i < m, j < n] body`. A binder that
+ * is already `_` stays anonymous; a requested rename is skipped when the
+ * canonical name is already bound/used in its scope, avoiding a shadowing fix.
+ * Warn-only, no automatic rename.
+ */
+function matrixBinderName(ctx, sink, decl) {
+    if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return;
+    const { LeanStack, Lean_lt, LeanToken } = Lean.classes;
+
+    const binder = (rel) => {
+        if (!(rel instanceof Lean_lt) || !(rel.lhs instanceof LeanToken)) return null;
+        return { name: rel.lhs.text, nameNode: rel.lhs, dim: String(rel.rhs).trim() };
+    };
+    const hasTokenExcept = (root, name, excluded) => {
+        for (const n of walk(root)) {
+            if (n !== excluded && n instanceof LeanToken && n.text === name) return true;
+        }
+        return false;
+    };
+
+    for (const node of walk(decl)) {
+        if (!(node instanceof LeanStack)) continue;
+        let first = null;
+        let second = null;
+        let secondScope = node;
+        let comma = false;
+
+        const commaBinders = node.matrixFinBinders?.();
+        if (commaBinders) {
+            first = binder(commaBinders[0]);
+            second = binder(commaBinders[1]);
+            comma = true;
+        } else {
+            first = binder(node.bound);
+            const inner = node.scope;
+            if (first && inner instanceof LeanStack) {
+                second = binder(inner.bound);
+                secondScope = inner;
+            }
+        }
+        if (!first || !second) continue;
+
+        const checks = [
+            { role: 'row', index: 0, current: first, canonical: 'i', scope: node },
+            { role: 'column', index: 1, current: second, canonical: 'j', scope: secondScope },
+        ];
+        for (const check of checks) {
+            const { role, index, current, canonical, scope } = check;
+            if (current.name === canonical || current.name === '_') continue;
+            const other = index === 0 ? second : first;
+            if (other.name === canonical) continue;
+            if (hasTokenExcept(scope, canonical, current.nameNode)) continue;
+
+            const row = index === 0
+                ? `[${canonical} < ${first.dim}]`
+                : `[${first.name} < ${first.dim}]`;
+            const col = index === 1
+                ? `[${canonical} < ${second.dim}]`
+                : `[${second.name} < ${second.dim}]`;
+            const separator = comma ? ', ' : ' ';
+            sink.warnAst('matrix-binder-name', node,
+                `matrix ${role} index binder \`${current.name}\` should be named \`${canonical}\`; ` +
+                `rename \`${current.name}\` and its uses in this matrix entry: ` +
+                `\`${row}${separator}${col} …\``,
+                1);
+        }
     }
 }
 
@@ -2025,6 +2105,80 @@ function preferSqrtNotation(ctx, sink, node, scope) {
 }
 
 /**
+ * A `Nat.factorial x` argument is a `Fin` when either:
+ * - the nearest enclosing `∑` / `∏` / stack binder for `x` is an unannotated
+ *   `x < n` domain (the repository treats these index binders as `Fin`-shaped); or
+ * - `x` is a bare identifier whose scoped explicit binder type has head `Fin`.
+ * A nearer `Finset.range` (`x ∈ s`), quantifier `<` binder, or explicit `x : ℕ`
+ * binder shadows a synthetic or outer Fin type.
+ */
+function finArgNameHead(arg, scope, node) {
+    const {
+        LeanBigOperator, LeanQuantifier, LeanToken, LeanColon, LeanArgsSpaceSeparated,
+        LeanArgsCommaSeparated, Lean_lt,
+    } = Lean.classes;
+    if (!(arg instanceof LeanToken) || !arg.text || arg.text === '_') return null;
+    const name = arg.text;
+
+    for (let parent = node?.parent, child = node; parent; child = parent, parent = parent.parent) {
+        if (!(parent instanceof LeanBigOperator) || child !== parent.scope) continue;
+        let bound = parent.bound;
+        while (bound instanceof LeanArgsSpaceSeparated && bound.args.length === 1) bound = bound.args[0];
+        const binders = [];
+        const collect = (n) => {
+            if (!n || typeof n !== 'object') return;
+            if (n instanceof LeanArgsCommaSeparated) {
+                for (const a of n.args) collect(a);
+                return;
+            }
+            if (n instanceof LeanColon) {
+                const lhs = n.lhs instanceof LeanArgsSpaceSeparated ? n.lhs.args : [n.lhs];
+                if (lhs.length && lhs.every((x) => x instanceof LeanToken)) {
+                    for (const x of lhs) binders.push({ name: x.text, type: n.rhs });
+                }
+                return;
+            }
+            if (n instanceof Lean_lt) {
+                if (n.lhs instanceof LeanToken) binders.push({ name: n.lhs.text, relation: true });
+                return;
+            }
+            if (n instanceof LeanToken) binders.push({ name: n.text });
+        };
+        collect(bound);
+        const hit = binders.findLast((b) => b.name === name);
+        if (!hit) continue;
+        if (hit.type) return typeHeadName(hit.type) === 'Fin' ? name : null;
+        if (hit.relation) return parent instanceof LeanQuantifier ? null : name;
+        return null;
+    }
+
+    const explicit = scope.get(name);
+    return explicit != null && typeHeadName(explicit) === 'Fin' ? name : null;
+}
+
+/**
+ * `Nat.factorial i` → `(i : ℕ).factorial` when `i` is a `Fin` index. A bare
+ * `Nat` argument is left alone. Lemma names such as `Nat.factorial_succ` are not
+ * applications and stay silent.
+ */
+function preferFactorialDot(sink, node, scope) {
+    const { LeanArgsSpaceSeparated, LeanProperty, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || node.args?.length !== 2 || scope.has('Nat')) return;
+    const [head, arg] = node.args;
+    if (!(head instanceof LeanProperty) || !(head.lhs instanceof LeanToken) || head.lhs.text !== 'Nat' ||
+        !(head.rhs instanceof LeanToken) || head.rhs.text !== 'factorial') return;
+    const name = finArgNameHead(arg, scope, node);
+    if (!name) return;
+    const operand = String(arg ?? '').replace(/\s+/g, ' ').trim();
+    if (!operand) return;
+    const shown = String(node).replace(/\s+/g, ' ').trim();
+    const suggested = `(${operand} : ℕ).factorial`;
+    sink.warnAst('prefer-factorial-dot', node,
+        `\`${shown}\` should be simplified to: \`${suggested}\``,
+        1, null, shown, null, true);
+}
+
+/**
  * The two operand types of `A ⊕ B` → `[A, B]`. The grammar nests `A ⊕ B ≃ C` as
  * `A ⊕ (B ≃ C)` (the `≃` lands in the `⊕` right operand), so that shape is normalized
  * back to `A ⊕ B` — the `toFun` of the enclosing equivalence then has scrutinee `A ⊕ B`.
@@ -2086,13 +2240,118 @@ function sumPatternBindings(value, type) {
  * declared type *head* is compared (no elaboration); `simp [Fin.ropeEven]` has no argument and is
  * therefore never flagged. Not an AGENTS.md rule (user request).
  */
-function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqrt, heq, finProof }) {
+function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqrt, factorialDot, heq, finProof, transpose, mulvec, product, matrixOf, vecCons }) {
     if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by render.js --echo
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
         LeanBigOperator, Lean_forall, Lean_exists, LeanFun, LeanLet, LeanHave, LeanRightarrow, LeanTactic,
     } = Lean.classes;
     const env = new Map();
+
+    const checkMatrixOf = (node, scope) => {
+        const [head, fn] = node.args;
+        if (node.args.length !== 2 || !(head instanceof LeanProperty) ||
+            head.lhs.text !== 'Matrix' || head.rhs.text !== 'of' ||
+            scope.has('Matrix') || scope.has('Fin')) return;
+        const rows = unwrapParens(fn);
+        if (vecCons) {
+            const opensMatrixVecCons = () => {
+                if (scope.has('vecCons')) return false;
+                const scan = ctx.scan ?? {};
+                if (scan.namespaces?.has('Matrix')) return true;
+                for (const e of scan.openEntries ?? []) {
+                    if (e.name !== 'Matrix') continue;
+                    const code = String(e.code ?? '')
+                        .replace(/^\s*(?:public|private)\s+/, '')
+                        .replace(/^open\s+/, '')
+                        .replace(/^(?:scoped|local)\s+/, '')
+                        .replace(/\s*\bin\s+.*$/, '')
+                        .trim();
+                    const tail = new RegExp(`^Matrix\\s+([^\\n]*)`).exec(code)?.[1]?.trim() ?? '';
+                    if (!tail) return true;
+                    if (/^hiding\b/.test(tail)) {
+                        if (/(^|[\s,(])vecCons(?=$|[\s,)])/.test(tail)) continue;
+                        return true;
+                    }
+                    if (/^renaming\b/.test(tail)) {
+                        if (/(^|[\s,])\S+\s*→\s*vecCons(?=$|[\s,])/.test(tail)) return true;
+                        if (/(^|[\s,])vecCons\s*→/.test(tail)) continue;
+                        return true;
+                    }
+                    if (e.selective || tail.startsWith('(')) {
+                        return /(^|[\s,(])vecCons(?=$|[\s,)])/.test(tail);
+                    }
+                    return true;
+                }
+                return false;
+            };
+            const unwrapArg = (expr) => {
+                const { LeanArgsIndented, LeanArgsNewLineSeparated } = Lean.classes;
+                let n = unwrapParens(expr);
+                while ((n instanceof LeanArgsNewLineSeparated || n instanceof LeanArgsIndented) && n.args?.length === 1) {
+                    n = unwrapParens(n.args[0]);
+                }
+                return n;
+            };
+            const flattenCons = (expr) => {
+                const app = unwrapArg(expr);
+                if (!app?.args) return null;
+                if (app.args.length === 3) return { node: app, args: app.args };
+                if (app.args.length === 2) {
+                    const [first, second] = app.args;
+                    if (first?.args?.length === 2) return { node: app, args: [...first.args, second] };
+                    const tail = unwrapArg(second);
+                    if ((first instanceof LeanToken || first instanceof LeanProperty) && tail?.args?.length === 2) {
+                        return { node: app, args: [first, ...tail.args] };
+                    }
+                }
+                return null;
+            };
+            const isMatrixVecCons = (head) => {
+                if (head instanceof LeanProperty) {
+                    return head.lhs.text === 'Matrix' && head.rhs.text === 'vecCons';
+                }
+                return head instanceof LeanToken && head.text === 'vecCons' && opensMatrixVecCons();
+            };
+            let consExpr = rows;
+            while (consExpr) {
+                const consApp = flattenCons(consExpr);
+                if (consApp?.args.length !== 3 || !isMatrixVecCons(consApp.args[0])) break;
+                const cons = consApp.args[0];
+                const shown = String(cons).replace(/\s+/g, ' ').trim();
+                sink.warnAst('matrix-veccons-vstack', cons,
+                    'prefer `Matrix.vstack (row : Fin 1 → Fin p → α) rows` for prepending a row with p columns. ' +
+                    'If the result needs n + 1 rows, cast the row dimension from 1 + n using `Nat.add_comm 1 n`',
+                    1, null, shown, null, true);
+                consExpr = consApp.args[2];
+            }
+        }
+        if (!matrixOf || !(fn instanceof LeanFun)) return;
+        const arrow = fn.arg;
+        if (!(arrow instanceof LeanRightarrow)) return;
+        const finDim = type => type instanceof LeanArgsSpaceSeparated && type.args.length === 2 &&
+            type.args[0].text === 'Fin' ? type.args[1] : null;
+        const lhs = arrow.lhs;
+        let i, j, m, n;
+        if (lhs instanceof LeanColon && lhs.lhs instanceof LeanArgsSpaceSeparated && lhs.lhs.args.length === 2) {
+            [i, j] = lhs.lhs.args;
+            m = n = finDim(lhs.rhs);
+        } else if (lhs instanceof LeanArgsSpaceSeparated && lhs.args.length === 2) {
+            const [row, col] = lhs.args.map(b => b instanceof Lean.classes.LeanParenthesis ? b.args[0] : null);
+            if (!(row instanceof LeanColon && col instanceof LeanColon)) return;
+            i = row.lhs;
+            j = col.lhs;
+            m = finDim(row.rhs);
+            n = finDim(col.rhs);
+        } else return;
+        if (!(i instanceof LeanToken && j instanceof LeanToken) || !m || !n) return;
+        // Avoid capture in grouped binders and dependent column dimensions.
+        if (i.text !== '_' && [...n.traverse()].some(t => t instanceof LeanToken && t.text === i.text)) return;
+        const header = `Matrix.of fun ${arrow.lhs} ${arrow.operator}`;
+        sink.warnAst('matrix-of-stack', node,
+            `replace \`${header}\` with \`[${i} < ${m}] [${j} < ${n}]\` and keep the body unchanged`,
+            1, null, header, null, true);
+    };
 
     // Indexing a concatenation is safe when both sides have real elements.
     const realElementType = (expr, scope) => {
@@ -2125,6 +2384,42 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         return null;
     };
 
+    // Track the matrix head only. The shape may change under transpose.
+    const matrixType = (expr, scope) => {
+        const t = unwrapParens(expr);
+        if (t instanceof Lean.classes.LeanInv || t instanceof Lean.classes.LeanTranspose)
+            return matrixType(t.arg, scope);
+        if (t instanceof LeanProperty && t.rhs.text === 'transpose') return matrixType(t.lhs, scope);
+        if (t instanceof Lean.classes.LeanAdd || t instanceof Lean.classes.LeanSub)
+            return matrixType(t.lhs, scope) && matrixType(t.rhs, scope);
+        const type = t instanceof LeanToken ? scope.get(t.text) : t instanceof LeanColon ? t.rhs : null;
+        return typeHeadName(type) === 'Matrix' ? type : null;
+    };
+    const matrixWarning = (rule, node, replacement) => {
+        const shown = String(node).replace(/\s+/g, ' ').trim();
+        const hint = rule === 'dot-product' ? '' : ' (requires `open scoped Matrix`)';
+        sink.warnAst(rule, node, `\`${shown}\` can be written \`${replacement}\`${hint}`, 1, null, shown, null, true);
+    };
+    const checkProduct = (node, scope) => {
+        const [head, arg, last] = node.args;
+        let replacement, rule;
+        if (product && node.args.length === 3 && head instanceof LeanToken &&
+            head.text === 'dotProduct' && !scope.has('dotProduct')) {
+            rule = 'dot-product';
+            replacement = `${arg} ⬝ᵥ ${last}`;
+        } else if (mulvec && node.args.length === 2 && head instanceof LeanProperty &&
+            head.rhs.text === 'mulVec' && matrixType(head.lhs, scope)) {
+            rule = 'matrix-mulvec';
+            replacement = `${head.lhs} *ᵥ ${arg}`;
+        } else return;
+        if (node.args.some(a => unwrapParens(a) instanceof LeanAssign)) return;
+        // Both products bind more tightly than addition and multiplication.
+        const L = Lean.classes;
+        const loose = [L.LeanParenthesis, L.LeanAssign, L.LeanEq, L.LeanAdd, L.LeanSub, L.LeanMul]
+            .some(C => node.parent instanceof C);
+        matrixWarning(rule, node, loose ? replacement : `(${replacement})`);
+    };
+
     const checkApplication = (node, scope) => {
         const args = node.args;
         if (!args || args.length < 2) return;
@@ -2151,6 +2446,20 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
             const term = unwrapParens(arg);
             return term instanceof LeanColon ? term.rhs : null;
         };
+        // Comparisons need the expected Bool type to insert the Prop coercion
+        // before field lookup. Keep any existing ascription on the operand.
+        if (ns === 'Bool' && field === 'toNat') {
+            if (args.length !== 2) return;
+            const arg = args[1];
+            const term = unwrapParens(arg);
+            if (!term || term instanceof LeanAssign || term.text === '_') return;
+            const annotated = ascribedType(arg);
+            const operand = String(annotated ? arg : term).replace(/\s+/g, ' ').trim();
+            const recv = typeHeadName(annotated) === 'Bool' ? operand : `(${operand} : Bool)`;
+            const shown = String(node).replace(/\s+/g, ' ').trim();
+            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${recv}.toNat\``, 1, null, shown, null, true);
+            return;
+        }
         // A plain ascription can leave the original function type visible to
         // field lookup. The shape macro instead emits "show ... from ...".
         const annotationHead = (arg, type) => {
@@ -2256,8 +2565,9 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         if (item instanceof LeanTactic && item.tacticName === 'intro') return item.args.flatMap(typedBinders);
         if (!(item instanceof LeanLet) && !(item instanceof LeanHave)) return [];
         const head = item.args?.[0];
-        if (dot && item instanceof LeanLet && head instanceof LeanAssign && head.lhs instanceof LeanToken)
-            return [{ name: head.lhs.text, type: realType(head.rhs, scope) }];
+        if ((dot || transpose || mulvec) && item instanceof LeanLet && head instanceof LeanAssign && head.lhs instanceof LeanToken)
+            return [{ name: head.lhs.text, type: realType(head.rhs, scope) ??
+                ((transpose || mulvec) ? matrixType(head.rhs, scope) : null) }];
         return typedBinders(head instanceof LeanAssign ? head.lhs : head);
     };
 
@@ -2280,11 +2590,14 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
     const walkTerm = (node, scope) => {
         if (!node || typeof node !== 'object') return;
         if (finProof && node instanceof LeanGet) finGetElemProof(ctx, sink, node, scope);
+        if (transpose && node instanceof LeanProperty && node.rhs.text === 'transpose' && matrixType(node.lhs, scope))
+            matrixWarning('matrix-transpose', node, `${node.lhs}ᵀ`);
         if (cube && node instanceof Lean.classes.LeanPow) preferCubeRoot(ctx, sink, node, scope);
         if (imaginary && node instanceof LeanProperty) preferImaginaryUnit(sink, node, scope);
         if (pi && node instanceof LeanProperty) preferPi(sink, node, scope);
         if (node instanceof LeanArgsSpaceSeparated) {
             if (sincos) preferSinCos(sink, node, scope);
+            if (factorialDot) preferFactorialDot(sink, node, scope);
             if (sqrt) preferSqrtNotation(ctx, sink, node, scope);
             if (heq && node.args.length === 3) {
                 const [head, lhs, rhs] = node.args;
@@ -2295,6 +2608,8 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
                 }
             }
             if (dot) checkApplication(node, scope);
+            if (matrixOf || vecCons) checkMatrixOf(node, scope);
+            if (mulvec || product) checkProduct(node, scope);
             for (const a of node.args || []) walkTerm(a, scope);
             return;
         }
@@ -2919,11 +3234,18 @@ export function astRules(ctx, tree) {
         imaginary: enabled('prefer-imaginary-unit'),
         pi: enabled('prefer-pi'),
         sincos: enabled('prefer-sin-cos'),
+        factorialDot: enabled('prefer-factorial-dot'),
         sqrt: enabled('prefer-sqrt-notation'),
         heq: enabled('prefer-infix-heq'),
         finProof: enabled('fin-getelem-proof'),
+        transpose: enabled('matrix-transpose'),
+        matrixOf: enabled('matrix-of-stack'),
+        vecCons: enabled('matrix-veccons-vstack'),
+        mulvec: enabled('matrix-mulvec'),
+        product: enabled('dot-product'),
     };
     const checkNotation = Object.values(notation).some(Boolean);
+    const singletonRow = enabled('singleton-row-coercion');
     const editedTerms = new Map();
     const parseEditedTerm = (text) => {
         if (!editedTerms.has(text)) editedTerms.set(text, parseTermNode(text));
@@ -2948,6 +3270,14 @@ export function astRules(ctx, tree) {
     } };
     for (const node of walk(tree)) {
         order.set(node, order.size);
+        if (singletonRow && node instanceof Lean.classes.LeanStack) {
+            const bound = node.bound;
+            if (bound instanceof Lean.classes.Lean_lt && bound.lhs.text === '_' && bound.rhs.text === '1') {
+                // Availability of the coercion is deliberately not assumed.
+                sink.warnAst('singleton-row-coercion', node,
+                    'use an existing or pending `Coe α (Fin 1 → α)` instance to lift `v : α` to `Fin 1 → α`', 1);
+            }
+        }
         if (node instanceof LeanDef) {
             const anchor = declName(node);
             found.push({ anchor, node });
@@ -2976,6 +3306,7 @@ export function astRules(ctx, tree) {
             }
             if (enabled('fin-getelem-app')) finGetElemApp(ctx, sink, node);
             if (enabled('matrix-shape-notation')) matrixShapeNotation(ctx, sink, node);
+            if (enabled('matrix-binder-name')) matrixBinderName(ctx, sink, node);
             if (checkNotation) scopedNotation(ctx, sink, node, notation);
         }
         else if (node instanceof LeanDef) {

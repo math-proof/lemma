@@ -47,13 +47,13 @@ set_option maxHeartbeats 3200000
 
 /-- The underlying linear map of the zeroth coboundary
 `d^0 : C^0(X; N) → C^1(X; N)`. -/
-abbrev d0Hom (X : TopCat.{0}) (N : ModuleCat.{0} ℤ) :=
+noncomputable abbrev d0Hom (X : TopCat.{0}) (N : ModuleCat.{0} ℤ) :=
   ((singularCochainComplex ℤ X N).sc' 0 0 1).g.hom
 
 end KerD0EquivPi0
 
 /-- The integral singular chain complex `C_*(X; ℤ)` of `X`. -/
-abbrev singularChainZ (X : TopCat.{0}) : ChainComplex (ModuleCat.{0} ℤ) ℕ :=
+noncomputable abbrev singularChainZ (X : TopCat.{0}) : ChainComplex (ModuleCat.{0} ℤ) ℕ :=
   ((singularChainComplexFunctor.{0} (ModuleCat.{0} ℤ)).obj (ModuleCat.of ℤ ℤ)).obj X
 
 end SingularCohomology

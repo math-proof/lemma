@@ -21,7 +21,7 @@ public section
 
 set_option autoImplicit false
 
-universe u_chart v_chart
+universe u_M v_M u_X v_X
 
 open Module FiniteDimensional Finset
 open SymplecticLinearAlgebra

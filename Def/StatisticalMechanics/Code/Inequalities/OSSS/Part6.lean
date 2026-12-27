@@ -26,6 +26,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 open DecisionTree
 
+@[expose]
 def flipAt (e : E) (ω : ConfigSpace E) : ConfigSpace E := Function.update ω e (!(ω e))
 
 end OSSS

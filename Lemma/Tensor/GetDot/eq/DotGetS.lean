@@ -1,6 +1,3 @@
-import Def.Data.Tensor.Unsqueeze
-import Def.Data.Tensor.Repeat
-import Notation.Data.Tensor.Permute
 import Lemma.Nat.EqMod_1'0
 import Lemma.Nat.Mul.of.Eq.Eq
 import Lemma.Tensor.Dot.eq.SumMul
@@ -11,8 +8,6 @@ import Lemma.Tensor.GetMul.eq.MulGetS
 import Lemma.Tensor.GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0
 import Lemma.Tensor.GetSum_2.eq.SumGet__0
 import Lemma.Tensor.GetUnsqueeze.as.UnsqueezeGet.of.GtGet_0.GtLength_0
-import Def.Data.Tensor.Sum
-import Instance.Data.Vector.Basic.Dot
 open Bool Nat Tensor
 set_option maxHeartbeats 625000
 
@@ -32,6 +27,20 @@ private lemma get_mul
   simp [GetElem.getElem] at h1 h2
   exact (congrArg (fun t => t.get ⟨j, j.isLt⟩) h1).trans h2
 
+private lemma ndarray_get_mul
+  [Mul α]
+-- given
+  (A B : NDArray α [m, n, k])
+  (i : Fin m)
+  (j : Fin n) :
+-- imply
+  ((A * B).get i).get j =
+    (A.get i).get j * (B.get i).get j := by
+-- proof
+  have h1 := GetMul.eq.MulGetS.ndarray A B i
+  have h2 := GetMul.eq.MulGetS.ndarray (A.get i) (B.get i) j
+  simp [GetElem.getElem] at h1 h2
+  exact (congrArg (fun t => t.get j) h1).trans h2
 
 private lemma factor_a
   [Mul α]
@@ -63,6 +72,42 @@ private lemma factor_a
   apply SEq.of.Eq
   apply EqGetUnsqueeze_0
 
+private lemma ndarray_factor_a
+  [Mul α]
+-- given
+  (A : NDArray α [m, k])
+  (i : Fin m)
+  (j : Fin n) :
+-- imply
+  (((cast (congrArg (NDArray α) (by simp)) ((A.unsqueeze 1).repeat ⟨1, by simp⟩ n)
+      : NDArray α [m, n, k]).get i).get j)
+    = A.get i := by
+-- proof
+  apply Eq.of.SEq
+  let U := A.unsqueeze 1
+  let R := U.repeat ⟨1, by simp⟩ n
+  let C : NDArray α [m, n, k] := cast (congrArg (NDArray α) (by simp)) R
+  let X := U.get ⟨i.val, i.isLt⟩
+  let W := (A.get i).unsqueeze 0
+  have hc :=
+    GetCast.as.Get.of.Eq.GtLength_0.ndarray_right
+      (s' := [m, n, k]) (by simp) (by simp) R i
+  have hr :=
+    GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0.ndarray
+      (s := [m, 1, k]) (d := (1 : Fin 3)) Nat.zero_lt_one i.isLt U n
+  have hm :=
+    GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.ndarray
+      (s := [1, k]) (n := n) (i := j.val)
+      (by simp) (by grind) X
+  simp [EqMod_1'0] at hm
+  exact
+    ((SEqGetS.of.SEq.GtLength.ndarray
+        (A := C.get i) (i := j.val) j.isLt (hc.trans hr)).trans hm).trans
+      ((SEqGetS.of.SEq.GtLength.ndarray
+          (A := W) (i := 0) Nat.zero_lt_one
+          (GetUnsqueeze.as.UnsqueezeGet.of.GtGet_0.GtLength_0.ndarray
+            (s := [m, k]) (by simp) i.isLt A 0).symm).symm.trans
+        (SEq.of.Eq (EqGetUnsqueeze_0.ndarray (A.get i))))
 
 private lemma factor_b
   [Mul α]
@@ -87,9 +132,37 @@ private lemma factor_b
   apply SEq.of.Eq
   apply EqGetUnsqueeze_0
 
+private lemma ndarray_factor_b
+  [Mul α]
+-- given
+  (B : NDArray α [k, n])
+  (i : Fin m)
+  (j : Fin n) :
+-- imply
+  (((cast (congrArg (NDArray α) (by simp)) ((B.T.unsqueeze 0).repeat ⟨0, by simp⟩ m)
+      : NDArray α [m, n, k]).get i).get j)
+    = B.T.get j := by
+-- proof
+  apply Eq.of.SEq
+  let Bt := B.T
+  let U := Bt.unsqueeze 0
+  let R := U.repeat ⟨0, by simp⟩ m
+  let C : NDArray α [m, n, k] := cast (congrArg (NDArray α) (by simp)) R
+  have hc :=
+    GetCast.as.Get.of.Eq.GtLength_0.ndarray_right
+      (s' := [m, n, k]) (by simp) (by simp) R i
+  have hm := GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.ndarray
+    (s := [1, n, k]) (n := m) (i := i.val)
+    (by simp) (by grind) U
+  simp [EqMod_1'0] at hm
+  exact SEqGetS.of.SEq.GtLength.ndarray
+    (A := C.get i) (B := Bt) (i := j.val) j.isLt
+    (hc.trans (hm.trans (SEq.of.Eq (EqGetUnsqueeze_0.ndarray Bt))))
 
 /--
-tensor version of Matrix.mul_apply
+attribute generated:
+- [path](?lemma=Tensor.GetDot.eq.DotGetS)
+- [fin](?lemma=Tensor.GetDot.eq.DotGetS.fin)
 -/
 @[path, fin]
 private lemma main
@@ -118,6 +191,32 @@ private lemma main
   refine hmul.trans ?_
   exact Mul.of.Eq.Eq (factor_a A i j) (factor_b B i j)
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (A : NDArray α [m, k])
+  (B : NDArray α [k, n])
+  (i : Fin m)
+  (j : Fin n) :
+-- imply
+  (A ⬝ᵥ B)[i][j] = A[i] ⬝ᵥ B.T[j] := by
+-- proof
+  rw [Dot.eq.SumMul.ndarray]
+  let Ab : NDArray α [m, n, k] :=
+    cast (congrArg (NDArray α) (by simp)) ((A.unsqueeze 1).repeat ⟨1, by simp⟩ n)
+  let Bb : NDArray α [m, n, k] :=
+    cast (congrArg (NDArray α) (by simp)) ((B.T.unsqueeze 0).repeat ⟨0, by simp⟩ m)
+  let Ai := A[i]
+  let Bj := B.T[j]
+  have hsm := Dot.eq.SumMul__0.ndarray Ai Bj
+  simp [Ai, Bj] at hsm
+  erw [hsm]
+  erw [GetSum_2.eq.SumGet__0.ndarray (X := Ab * Bb) (i := i) (j := j)]
+  apply Sum.of.Eq.ndarray (i := 0)
+  refine (ndarray_get_mul Ab Bb i j).trans ?_
+  exact Mul.of.Eq.Eq (ndarray_factor_a A i j) (ndarray_factor_b B i j)
+
 
 -- created on 2025-06-22
--- updated on 2026-12-07
+-- updated on 2026-12-26

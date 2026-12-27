@@ -24,6 +24,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def MergeWitness (d : ℕ) (F : Finset (Sym2 (Site d))) (k : ℕ∞) :
     Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | numInfiniteClusters d ω = k ∧

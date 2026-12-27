@@ -39,6 +39,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 variable {V : Type*} [DecidableEq V]
 
 
+@[expose]
 def ConnOpenSet (endU endV : E → V) (ω : ConfigSpace E) (x : V) (B : Set V) : Prop :=
   ∃ b ∈ B, ReachOpen endU endV ω x b
 

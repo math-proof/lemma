@@ -1,14 +1,18 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-递推式：[KV-cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)
+递推式：[KV-cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)
+
+递推式：[滑动窗口线性注意力（S、Z、Y）](/lean/?lemma=Matrix.Eq_Sub_MulVecMulVecGetS_Sub.et.Eq_Sub_Mul_ToNatLe.et.Eq_Vstack_DivVecMulGet.All_Eq_SumGet_SliceSub.All_Eq_MulT_Get_SliceSub.All_Eq_MulDiv_TSum₁_Get_Slice.All_Eq_TriuTrilMulGet_Slice_T_Sub1)
+
+Softmax 注意力缓存窗口内的键和值，并对当前查询的打分进行 softmax 归一化。线性注意力维护键值外积之和 \(S\) 和键向量之和 \(Z\)，窗口总宽度 \(l\ge1\) 包含当前 token。在第 \(n\) 步加入新的键值外积与键向量，当 \(l\le n\) 时减去下标 \(n-l\) 对应的旧贡献，最后用更新后的两个状态计算新输出行并拼接到 \(Y\)。
 
 # 摘要
 
 生产级 GPT 式解码器依赖 key–value（KV）cache，以避免在每一步自回归解码中重复计算过去的 key 与 value。Hugging Face Transformers、vLLM 及相关系统将 cache 张量与新 token 拼接，并在滑动因果窗口上计算注意力，但这一增量更新靠测试验证，而非证明为矩阵恒等式。
 
-我们在 `lemma` 库中陈述并机器检验如下恒等式：若每个前缀输出 \(Z(n)\) 等于滑动窗口 masked scaled dot-product attention，则 \(Z(n+1)\) 等于 \(Z(n)\) 再拼接一行——该行由 cache 窗口与新 key/value 算出的 attention 行。证明于 Lean 4 中检验完成。
+我们在 `lemma` 库中陈述并机器检验如下恒等式：若每个前缀输出 \(Z(n)\) 等于滑动窗口 masked dot-product attention，则 \(Z(n+1)\) 等于 \(Z(n)\) 再拼接一行——该行由 cache 窗口与新 key/value 算出的 attention 行。证明于 Lean 4 中检验完成。
 
-正文公式采用标准的缩放写法。Lean 将缩放吸收到查询矩阵中。当 \(d_z>0\) 时，取 \(Q_{\mathrm{Lean}}=Q/\sqrt{d_z}\)，于是 \(Q_{\mathrm{Lean}}K^\top=QK^\top/\sqrt{d_z}\)。因此 Lean 定理直接使用点积，掩码与缓存的键和值沿用正文的定义。
+本文约定将注意力缩放因子吸收到查询矩阵 \(Q\) 中，全文直接使用点积。
 
 掩码通过 `band_part` 在超实数上使用 \(-\infty\)（命名与语义取自 TensorFlow 算子 [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part)，在 Lean 中为对 \(j-i\) 的索引谓词，而非由张量算子复合）；相等性为本库在 \(\mathbb{R}^*\) 上全定义的 closeness 关系 \(\approx\)，设计上 mimic [`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html)。
 
@@ -19,7 +23,7 @@
 GPT-2、GPT-3、GPT-4 以及 Hugging Face 的每个 `AutoModelForCausalLM` 均逐 token 解码。每一步，自注意力层将隐状态映射为 query、key、value（\(Q,K,V\)）。对位置 \(n\) 的新 token，因果注意力为
 
 \[
-\operatorname{softmax}\!\left(\frac{q_n K_{:n+1}^{\top}}{\sqrt{d_z}}+M\right)V_{:n+1},
+\operatorname{softmax}\!\left(q_n K_{:n+1}^{\top}+M\right)V_{:n+1},
 \]
 
 其中 \(K_{:n+1}\)、\(V_{:n+1}\) 收集迄今全部 token 的 key 与 value，\(M\) 屏蔽未来位置。产生 \(K,V\) 的线性映射不依赖后续 token，故前 \(n\) 行 key/value 永不改变；每步 generate 对前缀重算的成本随前缀长度平方增长，纯属浪费。
@@ -34,7 +38,7 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 这是实现。本文贡献是缺失的代数恒等式：若 \(Z(n)\) 已是前缀的 masked attention，则「将 cache 与新 \(k,v\) 拼接并取最后一行」恰为 \(Z(n+1)\)，而非另一算法。我们在语义等价于 PyTorch 张量的实矩阵类型中，将其证明为机器检验引理；因果 mask 为超实数 \(\mathbb{R}^*\) 上的 \((\operatorname{band\_part}-1)\cdot\infty\)，使被 mask 位置在 \(\exp\) 后为 0，而非浮点替身 \(-10^9\)。
 
-公开交互陈述见 lemma.cn 的 [Lean 4](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)；源码文件为 `All_XEq_MulSoftmax_Get_Slice.lean`（[GitHub](https://github.com/math-proof/lemma)）。
+公开交互陈述见 lemma.cn 的 [Lean 4](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)；源码文件为 `All_XEq_MulSoftmax_Get_Slice.lean`（[GitHub](https://github.com/math-proof/lemma)）。
 
 # 2 相关工作
 
@@ -129,12 +133,12 @@ a\approx b
 \[
 \begin{align*}
 &\operatorname{softmax}\!\left(
-\frac{QK^{\top}}{\sqrt{d_z}}
+QK^{\top}
 +\bigl((1_{[n,n]}).\operatorname{band\_part}(\ell-1,0)-1\bigr)\infty
 \right)V \\
 &\qquad\approx\;
 [i<n]\;
-\operatorname{softmax}\!\left(\frac{Q[i]\,K[(i+1-\ell):(i+1)]^{\top}}{\sqrt{d_z}}\right)
+\operatorname{softmax}\!\left(Q[i]\,K[(i+1-\ell):(i+1)]^{\top}\right)
 V[(i+1-\ell):(i+1)].
 \end{align*}
 \]
@@ -143,12 +147,12 @@ V[(i+1-\ell):(i+1)].
 
 # 4 主结果
 
-**定理 4.1**（KV cache 增量，[lemma_kv_cache_lean](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
+**定理 4.1**（KV cache 增量，[lemma_kv_cache_lean](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
 
 \[
 Z(n)\;\approx\;
 \operatorname{softmax}\!\left(
-\frac{Q_{:n}K_{:n}^{\top}}{\sqrt{d_z}}
+Q_{:n}K_{:n}^{\top}
 +\bigl((1_{[n,n]}).\operatorname{band\_part}(\ell-1,0)-1\bigr)\cdot\infty
 \right)
 V_{:n}.
@@ -171,7 +175,7 @@ torch.ones(n, n).tril(0).triu(-(l - 1))
 K_w&=K_{:n}[(n+1-\ell):n],&
 V_w&=V_{:n}[(n+1-\ell):n],\\
 \operatorname{row}&=
-\operatorname{softmax}\!\left(\frac{Q(n)\,(K_w^{\top}\mathbin{+\mkern-4mu+} K(n)^{\top})}{\sqrt{d_z}}\right)
+\operatorname{softmax}\!\left(Q(n)\,(K_w^{\top}\mathbin{+\mkern-4mu+} K(n)^{\top})\right)
 (V_w\mathbin{+\mkern-4mu+}[V(n)]).
 \end{align*}
 \]
@@ -188,7 +192,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}].
 当 \(\ell>n+1\) 时，切片 \([(n+1-\ell):n]\) 为全前缀，新行为全因果 attention
 
 \[
-\operatorname{softmax}\!\left(\frac{Q[n]\,[K[:n]^{\top}\mid K[n]]}{\sqrt{d_z}}\right)[V[:n]\mid V[n]].
+\operatorname{softmax}\!\left(Q[n]\,[K[:n]^{\top}\mid K[n]]\right)[V[:n]\mid V[n]].
 \]
 
 # 5 证明思路
@@ -201,7 +205,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}].
 \begin{array}{c}
 Z(n)\;\approx\;
 \operatorname{softmax}\!\left(
-\dfrac{Q_{:n}K_{:n}^{\top}}{\sqrt{d_{z}}}
+Q_{:n}K_{:n}^{\top}
 +\bigl((1).\operatorname{band\_part}(\ell-1,0)-1\bigr)\infty
 \right)V_{:n}
 \quad(\forall n)
@@ -211,7 +215,7 @@ Z(n)\;\approx\;
 Z(n+1)\;\approx\;
 [i<n+1]\;
 \operatorname{softmax}\!\left(
-\dfrac{Q[i]\,K[(i+1-\ell):(i+1)]^{\top}}{\sqrt{d_{z}}}
+Q[i]\,K[(i+1-\ell):(i+1)]^{\top}
 \right)
 V[(i+1-\ell):(i+1)]
 \\[1.1em]
@@ -221,7 +225,7 @@ V[(i+1-\ell):(i+1)]
 [i<n]\,f(i) & \qquad[f(n)] \\[0.5em]
 \Big\downarrow\ \scriptstyle h(n)+\text{引理 3.4} & \qquad\Big\downarrow\ \scriptstyle\text{slice}=\text{window}\mathbin{+\mkern-4mu+}\text{new token} \\[0.5em]
 Z(n) &
-\qquad\operatorname{softmax}\!\left(\dfrac{Q(n)\,(K_{w}^{\top}\mathbin{+\mkern-4mu+} K(n)^{\top})}{\sqrt{d_{z}}}\right)(V_{w}\mathbin{+\mkern-4mu+}[V(n)])
+\qquad\operatorname{softmax}\!\left(Q(n)\,(K_{w}^{\top}\mathbin{+\mkern-4mu+} K(n)^{\top})\right)(V_{w}\mathbin{+\mkern-4mu+}[V(n)])
 \end{array}
 \\[1.6em]
 Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
@@ -238,13 +242,13 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 # 6 形式化工件
 
-已完成陈述的交互可视化：[kv_cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)。Lean 页展示 `@[path] private lemma main`，含普通 binder `{l n d_z : ℕ}`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
+已完成陈述的交互可视化：[kv_cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)。Lean 页展示 `@[path] private lemma main`，含普通 binder `{l n d_z : ℕ}`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
 
 源码：[GitHub](https://github.com/math-proof/lemma)（Lean 4 在 `main`）。
 
 ## 6.1 引理依赖
 
-定理 4.1 的 Lean 证明依赖图：[引理依赖图](/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)
+定理 4.1 的 Lean 证明依赖图：[引理依赖图](/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)
 
 # 7 讨论与局限
 

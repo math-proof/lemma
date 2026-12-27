@@ -1,5 +1,8 @@
 import Lemma.Vector.GetCast.eq.Get.of.Eq
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
@@ -47,7 +50,7 @@ private lemma ndarray
 -- imply
   X.permuteTail 0 ≃ X := by
 -- proof
-  unfold NDArray.permuteTail
+  unfold NDArray.permuteTail Function.map
   apply SEq.of.SEqDataS.Eq.ndarray
   ·
     simp

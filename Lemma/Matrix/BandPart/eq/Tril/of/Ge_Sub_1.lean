@@ -1,4 +1,4 @@
-import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
+import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Syntax.Term.Pow_List
 open Matrix
@@ -21,7 +21,7 @@ private lemma main
   X.band_part l u = X.tril u := by
 -- proof
   ext i j
-  simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.tril, Matrix.masked_fill,
+  simp only [BandPart.eq.Stack_IteAnd_And_Dvd_AddSub, Matrix.tril, Matrix.masked_fill,
     Matrix.of_apply, Nat.cast_one, one_dvd, and_true, decide_eq_true_eq]
   have hi : (i : ℤ) ≤ ↑(m - 1 : ℕ) := by
     simp only [Nat.cast_le]

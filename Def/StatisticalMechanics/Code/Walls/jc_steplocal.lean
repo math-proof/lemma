@@ -25,12 +25,15 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 def jc_travel (e : Dart) : Site 2 := -rot90Fun e.dir
 
 
+@[expose]
 def jc_headTravel (e : Dart) : Site 2 := e.head + jc_travel e
 
 
+@[expose]
 def jc_tailTravel (e : Dart) : Site 2 := e.tail + jc_travel e
 
 end Walls

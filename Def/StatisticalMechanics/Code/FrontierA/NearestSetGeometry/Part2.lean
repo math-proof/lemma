@@ -22,6 +22,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def nearestSourceSet (A B : Set (Site d)) : Set (Site d) :=
   {x | x ∈ A ∧ ∃ y ∈ B, l1dist d x y = setL1Distance A B}
 

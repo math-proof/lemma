@@ -26,6 +26,7 @@ namespace RSW
 
 namespace CrossingDuality
 
+@[expose]
 def rcd_dualBox (a b c d : ℤ) : Set (ConfigSpace (Sym2 (Site 2))) :=
   dualVerticalCrossingEvent (a + 1) (b - 1) c d
 

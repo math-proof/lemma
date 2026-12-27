@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LinearMap.TateCohomology
-import Lemma.Rep.TateSeam
+import Lemma.Submodule.TateCohomology
+import Lemma.Category.TateSeam
 import Theorem.Int.P2MUtil
 open CategoryTheory Rep
 

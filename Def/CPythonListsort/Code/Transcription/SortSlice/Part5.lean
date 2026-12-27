@@ -3,7 +3,8 @@
 module
 
 public import Mathlib
-public import Inductive.CPythonListsort.Code.Transcription.SortSlice.Part2
+public import Def.CPythonListsort.Code.Transcription.SortSlice.Part4
+public import Inductive.CPythonListsort.SortSlice.MovementDirection.forward.backward
 
 @[expose] public section
 

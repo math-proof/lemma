@@ -26,6 +26,7 @@ variable {V : Type u} [DecidableEq V]
 variable {G : SimpleGraph V}
 
 
+@[expose]
 def bc18_AReach (G : SimpleGraph V) (A S : Set V) : Set V :=
   {v | ∃ (a : V), a ∈ A ∧ ∃ p : G.Walk a v, ∀ z ∈ p.support, z ∈ S → z = v}
 

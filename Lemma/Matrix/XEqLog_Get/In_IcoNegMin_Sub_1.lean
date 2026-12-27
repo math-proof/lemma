@@ -1,4 +1,4 @@
-import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
+import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Lemma.Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append
 import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDivBandPartExp
 import Lemma.Matrix.Lt0SumExpGet
@@ -41,7 +41,7 @@ private lemma log_entry
     simp only
     omega
   have hkeep : (A.exp.band_part (l - 1) 0) i j = Real.exp (A i j) := by
-    simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one]
+    simp only [BandPart.eq.Stack_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one]
     rw [ite_eq_left ⟨by omega, by omega, one_dvd _⟩]
     rfl
   have hs : A[i][((i : ℕ) - (l - 1) : ℕ):(n ⊓ ((i : ℕ) + 0 + 1) : ℕ)].exp.sum =

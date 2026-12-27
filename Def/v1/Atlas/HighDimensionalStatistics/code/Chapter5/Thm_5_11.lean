@@ -7,7 +7,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.I
 open MeasureTheory InformationTheory Real Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Thm_5_11.lean -/
 /-

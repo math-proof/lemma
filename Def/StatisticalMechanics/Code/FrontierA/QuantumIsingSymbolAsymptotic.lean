@@ -19,6 +19,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def quantumIsingReducedParameterAtScale
     (h k t : Real) : Real :=
   Real.cosh t * ((1 + (h * t) ^ 2) / (1 - (h * t) ^ 2)) +

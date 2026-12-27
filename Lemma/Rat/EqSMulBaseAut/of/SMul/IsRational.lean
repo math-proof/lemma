@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Valuation.DivisorClassGroup
+import Lemma.Ideal.DivisorClassGroup
 import Lemma.Scheme.AlgebraicCurveBaseChangeGalois
 import Def.AlgebraicCurve_PlaceEvaluation
 import Theorem.Int.P2MUtil

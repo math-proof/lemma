@@ -31,6 +31,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def ofEdgeFun (m : ↥G.edgeFinset → ℕ) : Current V :=
   fun e => if h : e ∈ G.edgeFinset then m ⟨e, h⟩ else 0
 

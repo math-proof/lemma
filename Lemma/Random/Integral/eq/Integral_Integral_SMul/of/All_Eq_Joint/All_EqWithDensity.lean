@@ -1,4 +1,4 @@
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
@@ -62,7 +62,7 @@ private lemma main
   have hInt : Integrable (fun z : ℝ × 𝒮 × 𝒜 => φ z.2.1 z.2.2)
       (M.stageK θ ∘ₘ (M θ).map (s t)) :=
     Integrable.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hCb)
-  rw [Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+  rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   congr 1
   funext y
   have e₁ :=

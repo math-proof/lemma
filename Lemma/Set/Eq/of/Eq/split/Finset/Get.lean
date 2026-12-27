@@ -8,7 +8,7 @@ private lemma main
 -- given
   (h : ({x, y} : Finset ℂ) = {a 0, a 1}) :
 -- imply
-  (x, y) = (a (1 - KroneckerDelta (a 0) x), a (KroneckerDelta (a 0) x)) := by
+  (x, y) = (a (1 - Bool.toNat ((a 0) = x)), a (Bool.toNat ((a 0) = x))) := by
 -- proof
   have hx : x = a 0 ∨ x = a 1 := by
     have : x ∈ ({x, y} : Finset ℂ) := by simp

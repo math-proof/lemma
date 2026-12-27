@@ -22,6 +22,7 @@ open ConfigSpace Function Finset
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def influence (p : ℝ) (A : Set (ConfigSpace E)) (e : E) : ℝ :=
   pivotalProb p A e
 

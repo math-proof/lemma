@@ -24,6 +24,7 @@ open ConfigSpace
 variable {E : Type*}
 
 
+@[expose]
 def cfgEquivFinset [Fintype E] [DecidableEq E] : ConfigSpace E ≃ Finset E where
   toFun := cfgSupport
   invFun := supportCfg

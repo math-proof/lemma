@@ -19,6 +19,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def boxSV_boundaryCard (d n : ℕ) : ℕ :=
   (vertexBoundary_finite d n).toFinset.card
 

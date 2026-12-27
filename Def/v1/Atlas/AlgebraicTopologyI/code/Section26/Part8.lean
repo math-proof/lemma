@@ -64,9 +64,25 @@ noncomputable def kerD0EquivPathConstant (X : TopCat.{0}) (N : ModuleCat.{0} ℤ
        show cochainEvalN X N 0 f ((sing0EquivX X).symm x) =
             cochainEvalN X N 0 f ((sing0EquivX X).symm y)
        conv_lhs => rw [show (sing0EquivX X).symm x = face₁ X σ from by
-             rw [Equiv.symm_apply_eq]; exact (face₁_oneSimplexOfPath X γ).symm]
+             rw [Equiv.symm_apply_eq]
+             change x = sing0EquivX X (face₁ X (oneSimplexOfPath X γ))
+             simp only [face₁, oneSimplexOfPath]
+             rw [sing0EquivX_face_eq]
+             simp only [Equiv.apply_symm_apply, ContinuousMap.coe_mk, Function.comp]
+             rw [Subsingleton.elim default (Convexity.StdSimplex.single (0 : Fin 1))]
+             simp [Convexity.StdSimplex.map_single, SimplexCategory.δ, mkHom,
+               Hom.toOrderHom_mk, Fin.succAboveOrderEmb, Fin.succAbove,
+               Convexity.StdSimplex.homeomorphI_single_zero, γ.source']]
        conv_rhs => rw [show (sing0EquivX X).symm y = face₀ X σ from by
-             rw [Equiv.symm_apply_eq]; exact (face₀_oneSimplexOfPath X γ).symm]
+             rw [Equiv.symm_apply_eq]
+             change y = sing0EquivX X (face₀ X (oneSimplexOfPath X γ))
+             simp only [face₀, oneSimplexOfPath]
+             rw [sing0EquivX_face_eq]
+             simp only [Equiv.apply_symm_apply, ContinuousMap.coe_mk, Function.comp]
+             rw [Subsingleton.elim default (Convexity.StdSimplex.single (0 : Fin 1))]
+             simp [Convexity.StdSimplex.map_single, SimplexCategory.δ, mkHom,
+               Hom.toOrderHom_mk, Fin.succAboveOrderEmb, Fin.succAbove,
+               Convexity.StdSimplex.homeomorphI_single_one, γ.target']]
        exact hσ.symm⟩
 
   invFun := fun ⟨g, hg⟩ =>

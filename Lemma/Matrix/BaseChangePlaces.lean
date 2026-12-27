@@ -1,5 +1,5 @@
 import Theorem.Measure.TwistedOrbital
-import Lemma.ContinuousMap.GenuineDescent
+import Lemma.Real.GenuineDescent
 
 set_option autoImplicit false
 

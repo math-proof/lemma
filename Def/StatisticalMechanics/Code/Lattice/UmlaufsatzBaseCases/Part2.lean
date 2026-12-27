@@ -30,6 +30,7 @@ namespace Lattice
 open Real in
 
 
+@[expose]
 noncomputable def totalTurnAngle (K : Set (Site 2)) (e : Dart) (p : ℕ) : ℝ :=
   ∑ i ∈ Finset.range p, turnAngle K ((dartNext K)^[i] e)
 

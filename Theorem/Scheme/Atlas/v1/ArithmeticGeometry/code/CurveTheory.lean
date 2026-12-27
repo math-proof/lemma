@@ -10,13 +10,12 @@ open Module IsDiscreteValuationRing Ideal ArithmeticGeometry ArithmeticGeometry.
 open Ideal
 
 
-namespace ArithmeticGeometry
 
 /--
 [dvr_isInteger_or_isInteger](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma dvr_isInteger_or_isInteger
+private theorem dvr_isInteger_or_isInteger
   [CommRing R]
   [IsDomain R]
   [IsDiscreteValuationRing R]
@@ -30,15 +29,13 @@ lemma dvr_isInteger_or_isInteger
   haveI : ValuationRing R := of_isDiscreteValuationRing R
   exact ValuationRing.isInteger_or_isInteger R x
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [dvr_exists_normalizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma dvr_exists_normalizer
+private theorem dvr_exists_normalizer
   [CommRing R]
   [IsDomain R]
   [IsDiscreteValuationRing R]
@@ -65,7 +62,7 @@ lemma dvr_exists_normalizer
         obtain ⟨i, hi⟩ := hne
         have hil : i ≠ Fin.last (n + 1) := fun h => hi (h ▸ hlast)
         exact ⟨i.castPred hil, by simp [Function.comp, Fin.castSucc_castPred i hil]; exact hi⟩
-      obtain ⟨j, hj_ne, hj_int⟩ := ih (f ∘ Fin.castSucc) hne'
+      obtain ⟨j, hj_ne, hj_int⟩ := ih (f := f ∘ Fin.castSucc) hne'
       simp only [Function.comp_apply] at hj_ne hj_int
       refine ⟨Fin.castSucc j, hj_ne, fun i => ?_⟩
       by_cases hi : i = Fin.last (n + 1)
@@ -73,10 +70,10 @@ lemma dvr_exists_normalizer
       · rw [(Fin.castSucc_castPred i hi).symm]; exact hj_int _
     ·
       by_cases hne' : ∃ i : Fin (n + 1), (f ∘ Fin.castSucc) i ≠ 0
-      · obtain ⟨j, hj_ne, hj_int⟩ := ih (f ∘ Fin.castSucc) hne'
+      · obtain ⟨j, hj_ne, hj_int⟩ := ih (f := f ∘ Fin.castSucc) hne'
         simp only [Function.comp_apply] at hj_ne hj_int
         rcases dvr_isInteger_or_isInteger (R := R)
-          (f (Fin.last (n + 1)) * (f (Fin.castSucc j))⁻¹) with h | h
+          (x := f (Fin.last (n + 1)) * (f (Fin.castSucc j))⁻¹) with h | h
         ·
           refine ⟨Fin.castSucc j, hj_ne, fun i => ?_⟩
           by_cases hi : i = Fin.last (n + 1)
@@ -104,15 +101,13 @@ lemma dvr_exists_normalizer
         · rw [hi, mul_inv_cancel₀ hlast]; exact ⟨1, map_one _⟩
         · rw [(Fin.castSucc_castPred i hi).symm, hne', zero_mul]; exact ⟨0, map_zero _⟩
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[RationalMapToProj.isRegularAt_of_isDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[rationalMapToProj_isRegularAt_of_isDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma RationalMapToProj.isRegularAt_of_isDVR
+private theorem rationalMapToProj_isRegularAt_of_isDVR
   [Field K]
   {n : ℕ}
   {φ : RationalMapToProj K n}
@@ -125,17 +120,15 @@ lemma RationalMapToProj.isRegularAt_of_isDVR
 -- imply
   φ.IsRegularAt R :=
 -- proof
-  dvr_exists_normalizer φ.coords φ.coords_ne_zero
+  dvr_exists_normalizer (f := φ.coords) φ.coords_ne_zero
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[SmoothProjectiveCurve.rational_map_to_projective_variety_is_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[smoothProjectiveCurve_rational_map_to_projective_variety_is_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma SmoothProjectiveCurve.rational_map_to_projective_variety_is_morphism
+private theorem smoothProjectiveCurve_rational_map_to_projective_variety_is_morphism
   [Field K]
   {n : ℕ}
   {V : Set (Fin (n + 1) → K)}
@@ -151,18 +144,13 @@ lemma SmoothProjectiveCurve.rational_map_to_projective_variety_is_morphism
 -- proof
   SmoothProjectiveCurve.rational_map_is_morphism φ.toRationalMapToProj R
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry.FunctionField_k
 
 /--
-[Subfield.eq_top_of_finrank_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[subfield_eq_top_of_finrank_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma Subfield.eq_top_of_finrank_eq_one
-  [Field k]
-  [Field F₁]
-  [Field F₂]
+private theorem subfield_eq_top_of_finrank_eq_one
   [Field F]
   {K : Subfield F}
 -- given
@@ -188,18 +176,13 @@ lemma Subfield.eq_top_of_finrank_eq_one
   rw [hx]
   exact K.mul_mem r.2 (K.inv_mem s.2)
 
-end ArithmeticGeometry.FunctionField_k
 
-namespace ArithmeticGeometry.FunctionField_k
 
 /--
 [finrank_eq_one_of_subfield_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma finrank_eq_one_of_subfield_eq_top
-  [Field k]
-  [Field F₁]
-  [Field F₂]
+private theorem finrank_eq_one_of_subfield_eq_top
   [Field F]
   {K : Subfield F}
 -- given
@@ -215,15 +198,13 @@ lemma finrank_eq_one_of_subfield_eq_top
   rw [← hle.finrank_eq]
   exact Module.finrank_self _
 
-end ArithmeticGeometry.FunctionField_k
 
-namespace ArithmeticGeometry.FunctionField_k
 
 /--
-[Morphism.isIso_iff_degree_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[morphism_isIso_iff_degree_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma Morphism.isIso_iff_degree_eq_one
+private theorem morphism_isIso_iff_degree_eq_one
   [Field k]
   [Field F₁]
   [Field F₂]
@@ -236,26 +217,20 @@ lemma Morphism.isIso_iff_degree_eq_one
     intro hsurj
     unfold Morphism.degree
     have htop : φ.fieldRange = ⊤ := RingHom.fieldRange_eq_top_iff.mpr hsurj
-    exact finrank_eq_one_of_subfield_eq_top φ.fieldRange htop
+    exact finrank_eq_one_of_subfield_eq_top (K := φ.fieldRange) htop
   ·
     intro hdeg
     rw [← RingHom.fieldRange_eq_top_iff]
-    exact Subfield.eq_top_of_finrank_eq_one φ.fieldRange hdeg
+    exact subfield_eq_top_of_finrank_eq_one (K := φ.fieldRange) hdeg
 open Ideal
-namespace ArithmeticGeometry
 
-end ArithmeticGeometry.FunctionField_k
 
-namespace ArithmeticGeometry
 
 /--
 [dvr_valuation_subring_eq_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma dvr_valuation_subring_eq_of_le
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem dvr_valuation_subring_eq_of_le
   [Field K]
   {R₁ R₂ : ValuationSubring K}
   [IsDiscreteValuationRing R₁]
@@ -276,15 +251,13 @@ lemma dvr_valuation_subring_eq_of_le
   rw [h1, h2] at hdim
   norm_num at hdim
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[Subalgebra.inv_mem_of_isUnit'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[subalgebra_inv_mem_of_isUnit'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma Subalgebra.inv_mem_of_isUnit'
+private theorem subalgebra_inv_mem_of_isUnit'
   [Field k]
   [Field F]
   [Algebra k F]
@@ -305,15 +278,13 @@ lemma Subalgebra.inv_mem_of_isUnit'
   have hinv : ((u⁻¹ : Rˣ).val : R).val = x⁻¹ := eq_inv_of_mul_eq_one_right hmul
   rw [← hinv]; exact ((u⁻¹ : Rˣ).val : R).2
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [localization_subset_of_complement_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma localization_subset_of_complement_units
+private theorem localization_subset_of_complement_units
   [Field k]
   [Field F]
   [Algebra k F]
@@ -335,21 +306,19 @@ lemma localization_subset_of_complement_units
     intro h0
     have hinj := IsFractionRing.injective S F
     have := hinj (by rw [h0, map_zero] : algebraMap S F b.1 = algebraMap S F 0)
-    simp at this; exact b.2 (this ▸ 𝔭.zero_mem)
+    exact b.2 (this ▸ 𝔭.zero_mem)
   have hx_eq : x = algebraMap S F a * (algebraMap S F b.1)⁻¹ := by
     rw [← hab, mul_assoc, mul_inv_cancel₀ hb_ne, mul_one]
   rw [hx_eq]
-  exact R.mul_mem ha_mem (Subalgebra.inv_mem_of_isUnit' hb_mem hb_unit)
+  exact R.mul_mem ha_mem (subalgebra_inv_mem_of_isUnit' hb_mem hb_unit)
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [dvr_subalgebra_set_eq_of_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma dvr_subalgebra_set_eq_of_subset
+private theorem dvr_subalgebra_set_eq_of_subset
   [Field k]
   [Field F]
   [Algebra k F]
@@ -366,7 +335,7 @@ lemma dvr_subalgebra_set_eq_of_subset
   (R₁ : Set F) = (R₂ : Set F) := by
 -- proof
   have hle : dvrSubalgebraToValuationSubring R₁ ≤ dvrSubalgebraToValuationSubring R₂ := h
-  have heq := dvr_valuation_subring_eq_of_le hle
+  have heq := dvr_valuation_subring_eq_of_le (K := F) hle
   ext x
   constructor
   · intro hx
@@ -376,15 +345,13 @@ lemma dvr_subalgebra_set_eq_of_subset
     have : x ∈ (dvrSubalgebraToValuationSubring R₂ : Set F) := hx
     rw [← heq] at this; exact this
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [adjoin_image_inv_or_self_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma adjoin_image_inv_or_self_eq
+private theorem adjoin_image_inv_or_self_eq
   [Field k]
   [Field F]
   [Algebra k F]
@@ -411,15 +378,13 @@ lemma adjoin_image_inv_or_self_eq
     · have : x = (f x)⁻¹ := by rw [h, inv_inv]
       rw [this]; exact IntermediateField.inv_mem _ hfx_mem
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [exists_generators_in_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma exists_generators_in_dvr
+private theorem exists_generators_in_dvr
   [Field k]
   [Field F]
   [Algebra k F]
@@ -446,23 +411,19 @@ lemma exists_generators_in_dvr
       obtain ⟨a, ha⟩ | ⟨a, ha⟩ := ValuationRing.isInteger_or_isInteger R x
       · exfalso; exact h (by rw [← ha]; exact a.2)
       · rw [← ha]; exact a.2
-  · rw [adjoin_image_inv_or_self_eq S f, hS_gen]
-    intro x _
-    simp only [f]
-    split_ifs <;> [left; right] <;> rfl
+  · have hf : ∀ x ∈ S, f x = x ∨ f x = x⁻¹ := by
+      intro x _
+      simp only [f]
+      split_ifs <;> [left; right] <;> rfl
+    rw [adjoin_image_inv_or_self_eq (S := S) (f := f) hf, hS_gen]
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [isFractionRing_adjoin_of_field_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma isFractionRing_adjoin_of_field_generators
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem isFractionRing_adjoin_of_field_generators
   [Field k]
   [Field F]
   [Algebra k F]
@@ -479,18 +440,13 @@ lemma isFractionRing_adjoin_of_field_generators
   obtain ⟨r, hr, s, hs, hzrs⟩ := hz
   exact ⟨⟨r, hr⟩, ⟨s, hs⟩, by simp [hzrs]⟩
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [exists_generators_in_dvr_of_function_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma exists_generators_in_dvr_of_function_field
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem exists_generators_in_dvr_of_function_field
   [Field k]
   [Field F]
   [Algebra k F]
@@ -503,20 +459,15 @@ lemma exists_generators_in_dvr_of_function_field
   ∃ T : Set F, T.Finite ∧ (∀ t ∈ T, t ∈ (R : Set F)) ∧ IntermediateField.adjoin k T = ⊤ := by
 -- proof
   obtain ⟨S, hS_fin, hS_gen⟩ := IntermediateField.fg_def.mp (FunctionField_k.finitelyGenerated (k := k) (F := F))
-  exact exists_generators_in_dvr R S hS_fin hS_gen
+  exact exists_generators_in_dvr (R := R) (S := S) hS_fin hS_gen
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [exists_maximal_with_complement_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma exists_maximal_with_complement_units
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem exists_maximal_with_complement_units
   [Field k]
   [Field F]
   [Algebra k F]
@@ -569,20 +520,16 @@ lemma exists_maximal_with_complement_units
   have hb_not_in_max : ι b ∉ 𝔪 := fun h => hb' (Ideal.mem_comap.mpr h)
   have hunit : IsUnit (ι b) := by
     rwa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hb_not_in_max
-  convert hunit
+  change IsUnit (ι b)
+  exact hunit
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [localization_embeds_as_dvr_subalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma localization_embeds_as_dvr_subalgebra
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem localization_embeds_as_dvr_subalgebra
   [Field k]
   [Field F]
   [Algebra k F]
@@ -594,7 +541,7 @@ lemma localization_embeds_as_dvr_subalgebra
   (hnotfield : ¬IsField S)
   (hmax : 𝔭.IsMaximal) :
 -- imply
-  ∃ (L : Subalgebra k F), ∃ (_ : IsDomain L), ∃ (_ : IsDiscreteValuationRing L), ∃ (_ : IsFractionRing L F), (L : Set F) = @localizationSubalgebraCarrier k F _ _ _ S hfrac 𝔭 (@Ideal.IsMaximal.isPrime S _ 𝔭 hmax) := by
+  ∃ (L : Subalgebra k F), ∃ (_ : IsDomain L), ∃ (_ : IsDiscreteValuationRing L), ∃ (_ : IsFractionRing L F), (L : Set F) = @localizationSubalgebraCarrier k _ F _ _ S hfrac 𝔭 (Ideal.IsMaximal.isPrime hmax) := by
 -- proof
   haveI : 𝔭.IsPrime := hmax.isPrime
   set oF := Localization.subalgebra.ofField F 𝔭.primeCompl
@@ -610,8 +557,8 @@ lemma localization_embeds_as_dvr_subalgebra
     have hAtPrime : IsLocalization.AtPrime oF 𝔭 :=
       Localization.subalgebra.isLocalization_ofField F 𝔭.primeCompl
         𝔭.primeCompl_le_nonZeroDivisors
-    exact @IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain ↥S _ _ _ _
-      h𝔭ne _ oF _ _ _ hAtPrime
+    letI : IsLocalization.AtPrime oF 𝔭 := hAtPrime
+    exact IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain S h𝔭ne oF
   ·
     change IsFractionRing oF F
     infer_instance
@@ -636,18 +583,13 @@ lemma localization_embeds_as_dvr_subalgebra
         algebraMap ↥S F a * (algebraMap ↥S F s)⁻¹ := by rw [h]
       rwa [mul_assoc, mul_inv_cancel₀ hsne, mul_one] at this
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[AbstractCurve.regularFunctions_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[abstractCurve_regularFunctions_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma AbstractCurve.regularFunctions_mem
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem abstractCurve_regularFunctions_mem
   [Field k]
   [Field F]
   [Algebra k F]
@@ -661,43 +603,33 @@ lemma AbstractCurve.regularFunctions_mem
 -- proof
   f.2 P hP
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[AbstractCurve.globalRegularFunctions_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[abstractCurve_globalRegularFunctions_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma AbstractCurve.globalRegularFunctions_eq
+private theorem abstractCurve_globalRegularFunctions_eq
   [Field k]
   [Field F]
   [Algebra k F]
-  [Field k]
-  [Field F]
   [Algebra k F] :
 -- imply
   (AbstractCurve.regularFunctions (Set.univ : Set (DVROfFunctionField k F))).carrier = {f : F | ∀ P : DVROfFunctionField k F, f ∈ P.valRing} := by
 -- proof
   ext f
-  simp only [regularFunctions, Set.mem_setOf_eq, Set.mem_univ, true_implies]
+  simp only [AbstractCurve.regularFunctions, Set.mem_setOf_eq, Set.mem_univ, true_implies]
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[AbstractCurveMorphism.pullback_regular_on_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[abstractCurveMorphism_pullback_regular_on_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma AbstractCurveMorphism.pullback_regular_on_open
+private theorem abstractCurveMorphism_pullback_regular_on_open
   [Field k]
   [Field F]
   [Algebra k F]
-  [Field k]
-  [Field F]
-  [Algebra k F]
-  [Field k]
   [Field F₁]
   [Field F₂]
   [Algebra k F₁]
@@ -713,21 +645,13 @@ lemma AbstractCurveMorphism.pullback_regular_on_open
   intro Q hQ
   exact φ.pullback_regular Q f (hf (φ.toFun Q) hQ)
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[SmoothProjectiveCurveData.pointToDVR_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[smoothProjectiveCurveData_pointToDVR_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma SmoothProjectiveCurveData.pointToDVR_injective
-  [Field k]
-  [Field F]
-  [Algebra k F]
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem smoothProjectiveCurveData_pointToDVR_injective
   {k K : Type u}
   [Field k]
   [Field K]
@@ -741,21 +665,13 @@ lemma SmoothProjectiveCurveData.pointToDVR_injective
   apply C.localRing_injective p₁ p₂
   exact congrArg ValuationSubring.toSubring (congrArg DVROfFunctionField.valRing h)
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[SmoothProjectiveCurveData.pointToDVR_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[smoothProjectiveCurveData_pointToDVR_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma SmoothProjectiveCurveData.pointToDVR_surjective
-  [Field k]
-  [Field F]
-  [Algebra k F]
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem smoothProjectiveCurveData_pointToDVR_surjective
   {k K : Type u}
   [Field k]
   [Field K]
@@ -775,21 +691,13 @@ lemma SmoothProjectiveCurveData.pointToDVR_surjective
   subst h_eq
   rfl
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [smooth_projective_curve_isomorphic_abstract_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma smooth_projective_curve_isomorphic_abstract_curve
-  [Field k]
-  [Field F]
-  [Algebra k F]
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem smooth_projective_curve_isomorphic_abstract_curve
   {k K : Type u}
   [Field k]
   [Field K]
@@ -799,12 +707,12 @@ lemma smooth_projective_curve_isomorphic_abstract_curve
 -- imply
   Nonempty (AbstractCurveIsomorphism C) := by
 -- proof
-  let φ := Equiv.ofBijective C.pointToDVR
-    ⟨C.pointToDVR_injective, C.pointToDVR_surjective⟩
+  let φ := Equiv.ofBijective C.pointToDVR (by
+    constructor
+    · exact smoothProjectiveCurveData_pointToDVR_injective
+    · exact smoothProjectiveCurveData_pointToDVR_surjective)
   have hlr : ∀ p, Set.range (algebraMap (C.R p) K) = ((φ p).valRing : Set K) := by
     intro p
-    show Set.range (algebraMap (C.R p) K) = ↑(Equiv.ofBijective C.pointToDVR _ p).valRing
-    simp only [Equiv.ofBijective_apply]
     rfl
   have hcont : @Continuous C.P (DVROfFunctionField k K) C.zariskiTopology
     AbstractCurve.zariskiTopology φ := by
@@ -819,7 +727,7 @@ lemma smooth_projective_curve_isomorphic_abstract_curve
     ext p
     simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_setOf_eq,
       AbstractCurve.zeroLocus, Set.mem_singleton_iff, forall_eq,
-      DVROfFunctionField.vanishesAt, SmoothProjectiveCurveData.vanishesAt,
+      DVROfFunctionField.vanishesAt, ArithmeticGeometry.SmoothProjectiveCurveData.vanishesAt,
       show (C.pointValSubring p : Set K) = ((φ p).valRing : Set K) from rfl]
     exact Iff.rfl
   have hreg : ∀ (U : Set (DVROfFunctionField k K)),
@@ -828,7 +736,7 @@ lemma smooth_projective_curve_isomorphic_abstract_curve
     intro U
     ext f
     simp only [AbstractCurve.regularFunctions, Set.mem_setOf_eq,
-      SmoothProjectiveCurveData.regularFunctions]
+      ArithmeticGeometry.SmoothProjectiveCurveData.regularFunctions]
     constructor
     · intro hf p hp
       obtain ⟨Q, hQU, hQp⟩ := hp
@@ -846,21 +754,13 @@ lemma smooth_projective_curve_isomorphic_abstract_curve
       rwa [this, show (φ (φ.symm Q)).valRing = Q.valRing from by simp [Equiv.apply_symm_apply]] at hmem
   exact ⟨⟨φ, hlr, hcont, hreg⟩⟩
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [smooth_projective_curve_isomorphic_abstract_curve_as_curves](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma smooth_projective_curve_isomorphic_abstract_curve_as_curves
-  [Field k]
-  [Field F]
-  [Algebra k F]
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem smooth_projective_curve_isomorphic_abstract_curve_as_curves
   {k K : Type u}
   [Field k]
   [Field K]
@@ -870,16 +770,16 @@ lemma smooth_projective_curve_isomorphic_abstract_curve_as_curves
 -- imply
   ∃ (φ : C.P ≃ DVROfFunctionField k K), IsAbstractCurveIsomorphism C φ := by
 -- proof
-  let φ := Equiv.ofBijective C.pointToDVR
-    ⟨C.pointToDVR_injective, C.pointToDVR_surjective⟩
+  let φ := Equiv.ofBijective C.pointToDVR (by
+    constructor
+    · exact smoothProjectiveCurveData_pointToDVR_injective
+    · exact smoothProjectiveCurveData_pointToDVR_surjective)
   refine ⟨φ, ?_⟩
   have hlr : ∀ p, Set.range (algebraMap (C.R p) K) = ((φ p).valRing : Set K) := by
     intro p
-    show Set.range (algebraMap (C.R p) K) = ↑(Equiv.ofBijective C.pointToDVR _ p).valRing
-    simp only [Equiv.ofBijective_apply]
     rfl
   exact ⟨hlr, fun U f => by
-    simp only [SmoothProjectiveCurveData.regularFunctions, AbstractCurve.regularFunctions,
+    simp only [ArithmeticGeometry.SmoothProjectiveCurveData.regularFunctions, AbstractCurve.regularFunctions,
       Set.mem_setOf_eq, Set.mem_image]
     constructor
     ·
@@ -892,18 +792,13 @@ lemma smooth_projective_curve_isomorphic_abstract_curve_as_curves
       rw [← hlr p] at hmem
       exact hmem⟩
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[ValuationSubring.eq_top_of_isField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[valuationSubring_eq_top_of_isField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma ValuationSubring.eq_top_of_isField
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem valuationSubring_eq_top_of_isField
   [Field K]
   {V : ValuationSubring K}
 -- given
@@ -918,7 +813,8 @@ lemma ValuationSubring.eq_top_of_isField
   · rcases V.mem_or_inv_mem x with h | h
     · exact h
     · have hxinv_ne : (⟨x⁻¹, h⟩ : V) ≠ 0 := by
-      simp [Subtype.ext_iff, inv_ne_zero hx]
+        intro h0
+        exact (inv_ne_zero hx) (congrArg Subtype.val h0)
       obtain ⟨y, hy⟩ := hField.mul_inv_cancel hxinv_ne
       have hval : x⁻¹ * (y : K) = 1 := by
         have := congr_arg Subtype.val hy; simpa using this
@@ -927,30 +823,26 @@ lemma ValuationSubring.eq_top_of_isField
         rw [← inv_inj, h1]
       exact heq ▸ y.prop
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
-[ValuationSubring.isDVR_of_isNoetherianRing_of_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
+[valuationSubring_isDVR_of_isNoetherianRing_of_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
 -/
 @[path]
-lemma ValuationSubring.isDVR_of_isNoetherianRing_of_ne_top
-  [Field k]
-  [Field F]
-  [Algebra k F]
+private theorem valuationSubring_isDVR_of_isNoetherianRing_of_ne_top
   [Field K]
   {V : ValuationSubring K}
 -- given
   (hNoeth : IsNoetherianRing V)
   (hV : V ≠ ⊤) :
 -- imply
-  IsDiscreteValuationRing V :=
+  IsDiscreteValuationRing V := by
 -- proof
-  ((IsDiscreteValuationRing.TFAE (↑V) (fun hField => hV (ValuationSubring.eq_top_of_isField V hField))).out 0 1).mpr
+  letI : IsNoetherianRing V := hNoeth
+  exact ((IsDiscreteValuationRing.TFAE (↑V)
+    (fun hField => hV (valuationSubring_eq_top_of_isField hField))).out 2 1).mp
     (inferInstance : ValuationRing V)
 
-end ArithmeticGeometry
 
 /--
 [SmoothProjectiveCurve.rational_map_is_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveTheory.lean)
@@ -976,12 +868,6 @@ private lemma rational_map_is_morphism_eq
 -/
 @[path]
 private lemma contains_k_eq
-  [Field k]
-  [Field F]
-  [Algebra k F]
-  [Field k]
-  [Field F]
-  [Algebra k F]
   {k K : Type u}
   [Field k]
   [Field K]

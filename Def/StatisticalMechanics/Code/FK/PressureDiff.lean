@@ -25,9 +25,11 @@ section ConvexFunction
 variable {g : ℝ → ℝ}
 
 
+@[expose]
 noncomputable def pressureRightDeriv (g : ℝ → ℝ) (x : ℝ) : ℝ := derivWithin g (Ioi x) x
 
 
+@[expose]
 noncomputable def pressureLeftDeriv (g : ℝ → ℝ) (x : ℝ) : ℝ := derivWithin g (Iio x) x
 
 

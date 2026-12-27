@@ -1,8 +1,8 @@
 import Mathlib
-import Lemma.LinearMap.DatumAndHonda
-import Lemma.RingHom.WittVectorHom
+import Lemma.Submodule.DatumAndHonda
+import Lemma.Ideal.WittVectorHom
 import Lemma.Int.WittHomColimit
-import Lemma.AlgHom.WittGroupHopf
+import Lemma.Submodule.WittGroupHopf
 import Class.HopfAlgebra_HopfIdealQuotient
 import Instance.Dieudonne_WittKernelHopf
 import Notation.Dieudonne_WittKernelHopf

@@ -57,15 +57,15 @@ report the results of $Assignee's task as inputs to $Assigner's subsequent work.
 ```
 
 ## Operation Privilege
+- When migrating open-source projects, consult read-only Lean projects under `/mnt/e/github/` for missing definitions. Leave `sorry` if a proof is too difficult to complete.
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
 - Stay on `main`. Do not switch to any other branch; merge changes into `main` instead.
 - Keep ignored files out of the Git index. Never run `git add -f -N` or use any equivalent forced intent-to-add operation, including reordered, combined (`-fN`), or long options (`--force --intent-to-add`).
 - Never edit lean-toolchain, lakefile.toml, .lake/ manually.
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
-- lake build $leanModule / lake lean $leanPath / lake env lean -j 2 $leanPath
-  - compile the lemma or report Lean errors
-  - don't run `lake env lean $leanPath` directly
-  - in agent environment, export LEAN_NUM_THREADS=2
+- Compile within `~/github/lean` using `export LEAN_NUM_THREADS=2`.
+  - Use `lake build $leanModule`, `lake lean $leanPath` or `lake env lean -j 2 $leanPath`.
+  - If queued or killed, check `tmp/lean-build-guard.log`. Wait for queued builds. Report the cause of termination, if known, before retrying.
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
   - coordinate with the agent that owns that scope (via inter-session protocol above), or
   - run a prebuilt `scripts/` tool that applies the change algorithmically.

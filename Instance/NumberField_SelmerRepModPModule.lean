@@ -1,7 +1,7 @@
 -- Carved out of Instance/NumberField_SelmerRepModP.lean so the MulDistribMulAction
 -- instance and this ZMod module instance are not in the same file.
 -- Registers `instModuleZModSelmer` from `selmerRepIntZModModule` in
--- `Lemma.Rep.SelmerRepModP`. The lemma must not import this module (cycle).
+-- `Lemma.Category.SelmerRepModP`. The lemma must not import this module (cycle).
 module
 
 public import Mathlib

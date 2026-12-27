@@ -24,6 +24,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def removeSite (x : Site d) (ω : ConfigSpace (Sym2 (Site d))) :
     ConfigSpace (Sym2 (Site d)) :=
   fun e => if x ∈ e then false else ω e

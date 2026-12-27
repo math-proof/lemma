@@ -1,7 +1,7 @@
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Fintype.Pi
-import Lemma.Finset.Eq.of.In.In.In_Conditionset
+import Lemma.Finset.Eq.In.In.In_Conditionset
 import Lemma.Finset.Subset_Range.of.In_Conditionset
 open Finset Function
 
@@ -91,7 +91,7 @@ private lemma main
     refine Set.disjoint_left.mpr fun y hy₁ hy₂ => ?_
     obtain ⟨x₁, hx₁, rfl⟩ := hy₁
     obtain ⟨x₂, hx₂, heq⟩ := hy₂
-    exact hj₁₂ (Eq.of.In.In.In_Conditionset (hmem_cs hx₁)
+    exact hj₁₂ (Eq.In.In.In_Conditionset (hmem_cs hx₁)
       (show n ∈ update x₁ j₁ (insert n (x₁ j₁)) j₁ by simp [update_self])
       (by rw [show update x₁ j₁ (insert n (x₁ j₁)) = update x₂ j₂ (insert n (x₂ j₂)) from heq.symm]; simp [update_self]))
   have h := Set.ncard_iUnion_of_finite (s := A) hAfin (fun {a b} hab => hdisj hab)

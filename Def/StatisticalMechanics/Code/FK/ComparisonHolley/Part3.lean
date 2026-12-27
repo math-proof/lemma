@@ -33,6 +33,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 open StatMech
 
 
+@[expose]
 noncomputable def reducedDensity (p q : ℝ) : ℝ := p / (p + q * (1 - p))
 
 

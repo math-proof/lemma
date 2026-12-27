@@ -24,6 +24,7 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def internalEdgesFinset (S : Finset (Site d)) : Finset (Sym2 (Site d)) :=
   (S ×ˢ S).image (fun p => s(p.1, p.2))
 

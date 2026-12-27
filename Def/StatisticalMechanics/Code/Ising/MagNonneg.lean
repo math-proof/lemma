@@ -25,6 +25,7 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def spinBCF (x : Site d) : ConfigSpace (Site d) →ᵇ ℝ :=
   ⟨⟨fun ω => spin ω x, continuous_spinObs x⟩,
     ⟨2, fun ω ω' => by

@@ -22,6 +22,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def nearestSourceFinset (A B : Set (Site d)) : Finset (Site d) :=
   by
     classical

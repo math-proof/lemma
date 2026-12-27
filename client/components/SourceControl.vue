@@ -294,7 +294,6 @@ const self = new Vue({
       handler() { this.revealSelected(); },
     },
     viewAsTree() { this.revealSelected(); },
-    changesOpen(open) { if (open) this.revealSelected(); },
   },
 
   computed: {
@@ -463,9 +462,11 @@ const self = new Vue({
       return i >= 0 ? p.slice(0, i) : '';
     },
     isSelected(path, staged) {
+      if (this.scmFocus) return this.isScmFocus('file', path, staged);
       return this.selected?.path === path && this.selected?.staged === staged;
     },
     revealSelected() {
+      this.scmFocus = null;
       if (!this.selected) return;
       // A newly selected file may be under folders that were collapsed earlier.
       if (this.viewAsTree) {
@@ -478,6 +479,9 @@ const self = new Vue({
         }
         this.treeOpen = next;
       }
+      this.scrollScmFocus();
+    },
+    scrollScmFocus() {
       this.$nextTick(() => {
         const row = this.$el?.querySelector('.file-item.active, .tree-folder.active, .group-title.active');
         const scroller = this.$el?.querySelector('.groups');
@@ -601,9 +605,8 @@ const self = new Vue({
     applyScmRow(row) {
       if (!row) return;
       this.scmFocus = { kind: row.kind, path: row.path, staged: row.staged };
-      if (row.kind === 'file') this.selectFile(row.file, row.staged);
       this.focusGroups();
-      this.$nextTick(() => this.revealSelected());
+      this.scrollScmFocus();
     },
     /* Up/Down over visible rows, including from Staged Changes into Changes. */
     moveScmFocus(delta) {
@@ -638,7 +641,7 @@ const self = new Vue({
       if (row.kind !== 'folder') return;
       if (!this.isFolderOpen(row.path)) {
         this.treeOpen = { ...this.treeOpen, [row.path]: true };
-        this.$nextTick(() => this.revealSelected());
+        this.scrollScmFocus();
         return;
       }
       const child = rows[i + 1];
@@ -678,6 +681,16 @@ const self = new Vue({
     },
     onGroupsKeydown(e) {
       if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]')) return;
+      if (e.key === 'Enter' && e.target === e.currentTarget) {
+        const rows = this.scmRows;
+        const row = rows[this.scmRowIndex(rows)];
+        if (!row) return;
+        e.preventDefault();
+        if (row.kind === 'file') this.selectFile(row.file, row.staged);
+        else if (row.kind === 'folder') this.toggleFolder(row.path);
+        else this.onScmGroupClick(row.staged);
+        return;
+      }
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
         e.preventDefault();
         this.moveScmFocus(e.key === 'ArrowUp' ? -1 : 1);
@@ -1215,7 +1228,7 @@ const {
   user-select: none;
   position: relative;
 }
-.group-title:hover { background: #2a2d2e; }
+.group-title:hover:not(.active) { background: #2a2d2e; }
 .caret {
   display: inline-flex;
   align-items: center;
@@ -1309,7 +1322,7 @@ const {
   white-space: nowrap;
   overflow: hidden;
 }
-.tree-folder:hover { background: #2a2d2e; }
+.tree-folder:hover:not(.active) { background: #2a2d2e; }
 .tree-folder .caret { flex-shrink: 0; }
 .folder-name {
   flex: 1;

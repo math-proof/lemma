@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- Monoidal category structure on `DualCatObj C M` packaging together the data of
 `dualMonoidalCategoryStruct` with the coherence axioms (pentagon, triangle, etc.). -/

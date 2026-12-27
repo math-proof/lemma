@@ -27,10 +27,12 @@ open StatMech.Lattice StatMech.ConfigSpace
 variable {d : ℕ}
 
 
+@[expose]
 def infiniteClusters (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) : Set (Set (Site d)) :=
   {C | C.Infinite ∧ ∃ x, C = cluster d ω x}
 
 
+@[expose]
 noncomputable def numInfiniteClusters (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) : ℕ∞ :=
   (infiniteClusters d ω).encard
 

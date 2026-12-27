@@ -33,6 +33,7 @@ section Countable
 variable [Countable V]
 
 
+@[expose]
 noncomputable def PeriodicGraph.wiredInfiniteVolume (P : PeriodicGraph V)
     {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
     ProbabilityMeasure (ConfigSpace (Sym2 V)) :=

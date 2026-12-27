@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.AlgHom.Basic
+import Lemma.Submodule.Basic
 import Abbrev.PDivisibleGroup_Dimension
 
 set_option autoImplicit false

@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Instance.v1.Atlas.NumberTheoryI.code.FractionalIdeals.Part2
+public import Abbrev.v1.Atlas.NumberTheoryI.code.FractionalIdeals.Part3
+public import Instance.CommGroup.IdealClassGroup
 @[expose] public section
 
 open nonZeroDivisors

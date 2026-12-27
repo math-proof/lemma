@@ -8,7 +8,7 @@ private lemma main
 -- given
   (x y : α) :
 -- imply
-  KroneckerDelta x y = if x = y then
+  Bool.toNat (x = y) = if x = y then
     1
   else
     0 := by

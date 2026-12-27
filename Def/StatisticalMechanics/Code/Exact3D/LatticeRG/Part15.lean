@@ -25,11 +25,13 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def cubicInverseTranslation {d : ℕ} (v : Site d) (σ : Equiv.Perm (Fin d))
     (ε : CoordinateReflection d) : Site d :=
   -reflectCoordinatesSite (fun i => ε (σ i)) (permuteCoordinatesSite σ.symm v)
 
 
+@[expose]
 def cubicTransform {d : ℕ} (P : PolymerSupport d) (v : Site d)
     (σ : Equiv.Perm (Fin d)) (ε : CoordinateReflection d) :
     PolymerSupport d where

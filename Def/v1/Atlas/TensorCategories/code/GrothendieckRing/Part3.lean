@@ -21,7 +21,9 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Ring.Defs
 public import Structure.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
-public import Instance.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing
+public import Instance.Ring.GrRingOfLemmas
+public import Instance.Ring.GrRingOf
 
 @[expose] public section
 

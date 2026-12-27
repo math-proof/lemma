@@ -25,6 +25,7 @@ namespace HexWalk
 noncomputable def endMid (w : HexWalk) : ℂ := (w.mids).getLast (by simp [length_mids, List.ne_nil_of_length_pos])
 
 
+@[expose]
 def turnCount (w : HexWalk) : ℤ := w.turns.sum
 
 end HexWalk

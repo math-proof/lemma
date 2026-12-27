@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldRectanglePreference.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.InterfaceConnected.Part8
-public import Inductive.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldPreferenceInterface.Part2
+public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldPreferenceInterface.Part9
+public import Inductive.StatMech.FK.PeriodicPlanar.PreferenceRightFlagChain.last.cons
 open Set SimpleGraph
 
 

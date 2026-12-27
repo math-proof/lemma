@@ -28,6 +28,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {T : α → α} {X 
 variable [IsFiniteMeasure μ]
 
 
+@[expose]
 noncomputable def remDom (X : ℕ → α → ℝ) (k : ℕ) (y : α) : ℝ :=
   ∑ r ∈ Finset.range k, (X r y)⁺
 

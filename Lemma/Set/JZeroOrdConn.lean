@@ -1,5 +1,5 @@
 import Structure.ModularCurve_JZeroGoodReductionV3
-import Lemma.LinearMap.EichlerShimuraData
+import Lemma.Submodule.EichlerShimuraData
 import Def.ModularCurve_JZeroOrdConn
 import Structure.ModularCurve_JZeroOrdConn
 

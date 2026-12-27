@@ -39,6 +39,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 variable {V : Type*} [DecidableEq V]
 
 
+@[expose]
 def geomGuard (endU endV : E → V) (disc : Finset V) (e : E) : Bool :=
   decide (endU e ∈ disc ∨ endV e ∈ disc)
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Theorem.MvPolynomial.BinaryFormRep
-import Lemma.Representation.Main
+import Lemma.Submodule.Representation.Main
 import Initialize.Tactic.Attr.Basic
 open HeckeEis MvPolynomial
 open MvPolynomial

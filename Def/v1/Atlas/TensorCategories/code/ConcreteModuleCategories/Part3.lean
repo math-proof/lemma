@@ -52,11 +52,12 @@ public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
-public import Instance.EnoughProjectives.Brace
-public import Instance.FiniteTensorCategory.Type.Brace
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Opposite
-public import Instance.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part2
+public import Def.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part2
+public import Instance.BimoduleCategory.Type.Type.Type
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ private lemma main
 -- given
   (k j : Fin (d + d)) :
 -- imply
-  KroneckerDelta (j : ℕ) k.ofSplit = KroneckerDelta (k : ℕ) j.toSplit := by
+  Bool.toNat ((j : ℕ) = k.ofSplit) = Bool.toNat ((k : ℕ) = j.toSplit) := by
 -- proof
   rw [Delta.eq.Ite, Delta.eq.Ite]
   congr 1

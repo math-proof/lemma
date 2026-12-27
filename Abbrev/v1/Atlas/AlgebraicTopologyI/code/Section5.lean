@@ -8,7 +8,10 @@ public import Mathlib.Algebra.Homology.AlternatingConst
 public import Def.v1.Atlas.AlgebraicTopologyI.code.ContractibleHomology.Part2
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ContractibleHomology
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part3
-public import Instance.CategoryStruct.Brace
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part2
+public import Instance.CoeSort.Brace.Type
+public import Instance.TopologicalSpace.Type
+public import Instance.CategoryStruct.HoTop
 public import Instance.Category.HoTop
 open CategoryTheory
 

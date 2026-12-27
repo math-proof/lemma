@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexRectangleStraightExtendBalancedFibers
     {N M r : ℕ} (hN : Even (N + 1)) (hr : Even r) (q : ℕ) :
     SixVertexRectangleBalancedBoundaryFibers (N + 1) (M + 1) →

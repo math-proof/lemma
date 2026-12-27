@@ -3625,5 +3625,5 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
   exact biased_lower_triangle_tf (l := l) (n := n) (A := Q * W * Kᵀ) (H := H)
 
 
--- created on 2022-03-17
+-- created on 2022-01-02
 -- updated on 2026-12-25

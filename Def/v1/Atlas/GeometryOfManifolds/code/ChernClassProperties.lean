@@ -35,6 +35,7 @@ noncomputable def complexStrIntertwiner (J₀ J₁ : V →ₗ[ℝ] V) : V →ₗ
 
 /-- A representative of the first Chern class $c_1(L) = \tfrac{1}{2\pi} R^\nabla$ obtained from a
 curvature 2-form. -/
-noncomputable def firstChernClassRepManifold (curvature : Ω₂) : Ω₂ :=
+noncomputable def firstChernClassRepManifold (Ω₂ : Type*) [AddCommGroup Ω₂] [Module ℝ Ω₂]
+    (curvature : Ω₂) : Ω₂ :=
   (1 / (2 * Real.pi)) • curvature
 

@@ -27,6 +27,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def pivotalEvent (e : Sym2 (Site d)) (A : Set (ConfigSpace (Sym2 (Site d)))) :
     Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | IsPivotal e A ω}

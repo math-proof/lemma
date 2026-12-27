@@ -48,9 +48,9 @@ theorem exists_symplectic_pair [FiniteDimensional ℝ V]
   have he₁_P : e₁ ∈ P := Submodule.subset_span (Set.mem_insert e₁ {f₁})
   have hf₁_P : f₁ ∈ P := Submodule.subset_span (Set.mem_insert_iff.mpr (Or.inr rfl))
   have hΩe₁v : Ω e₁ v = 0 := by
-    have h := hv_orth e₁ he₁_P; change Ω.IsOrtho e₁ v at h; exact h
+    exact hv_orth e₁ he₁_P
   have hΩf₁v : Ω f₁ v = 0 := by
-    have h := hv_orth f₁ hf₁_P; change Ω.IsOrtho f₁ v at h; exact h
+    exact hv_orth f₁ hf₁_P
   rw [← hab] at hΩe₁v hΩf₁v
   simp only [map_add, map_smul, smul_eq_mul] at hΩe₁v hΩf₁v
   rw [hΩ.alt e₁, hΩef] at hΩe₁v

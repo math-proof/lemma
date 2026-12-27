@@ -103,9 +103,9 @@ private lemma main
     rw [Keepdim.eq.Cast.of.LeLength h]
     simp [Max.eq.Cast.of.LeLength h]
     rw [Keepdim.eq.Cast.of.LeLength h]
-    simp [Sum.eq.Cast_Sum.of.LeLength h]
+    simp [Sum.eq.Cast.of.LeLength h]
     apply @Tensor.EqLogExp
 
 
 -- created on 2025-12-03
--- updated on 2026-10-26
+-- updated on 2026-12-27

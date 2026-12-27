@@ -24,6 +24,12 @@ variable {V : Type*} [DecidableEq V]
 
 namespace ChamberComplex
 
+/-- Two chambers lie on opposite sides of the wall of a folding `f`: one is fixed and the other
+is moved. -/
+def OppositeSides {K : ChamberComplex V} (f : Folding K) (C D : Finset V) : Prop :=
+  (C.image f.morph.toFun = C ∧ D.image f.morph.toFun ≠ D) ∨
+  (D.image f.morph.toFun = D ∧ C.image f.morph.toFun ≠ C)
+
 /-- *Wall-crossing properties*: in a minimal gallery, two same-side endpoints give no wall
 crossings, opposite-side endpoints give at least one wall crossing, and minimal galleries cross
 each wall at most once. -/

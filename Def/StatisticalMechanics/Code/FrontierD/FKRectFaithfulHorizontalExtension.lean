@@ -22,6 +22,7 @@ open StatMech.RSW.Box
 
 noncomputable section
 
+@[expose]
 def fkRectFaithfulHorizontalExtension
     (alpha beta : Int) {x y : Site 2}
     (W : (hypercubicLattice 2).Walk x y) :

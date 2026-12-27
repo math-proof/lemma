@@ -9,13 +9,11 @@ public section
 open Module FiniteDimensional SymplecticLinearAlgebra
 
 
-namespace SymplecticLinearAlgebra
-
 /--
 [IsComplexStructure.apply_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
 -/
 @[path]
-lemma IsComplexStructure.apply_apply
+private theorem isComplexStructure_apply_apply
   [AddCommGroup V]
   [Module ℝ V]
   {J : V →ₗ[ℝ] V}
@@ -29,15 +27,11 @@ lemma IsComplexStructure.apply_apply
   simp [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.id_apply] at this
   exact this
 
-end SymplecticLinearAlgebra
-
-namespace SymplecticLinearAlgebra
-
 /--
 [compatible_forms_convex_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
 -/
 @[path]
-lemma compatible_forms_convex_linear
+private theorem compatible_forms_convex_linear
   [AddCommGroup V]
   [Module ℝ V]
   {Ω₀ Ω₁ : LinearMap.BilinForm ℝ V}
@@ -69,8 +63,6 @@ lemma compatible_forms_convex_linear
       have term1 : 0 < (1 - t) * Ω₀ u (J u) := mul_pos h1t_pos h0_pos
       have term2 : 0 < t * Ω₁ u (J u) := mul_pos ht_pos h1_pos
       linarith
-
-end SymplecticLinearAlgebra
 
 /--
 [exists_compatible_complex_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)

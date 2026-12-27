@@ -24,6 +24,7 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def connWithinEvent (d : ℕ) (S : Set (Site d)) (o x : Site d) :
     Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | ∃ (ho : o ∈ S) (hx : x ∈ S), ConnectedWithin d ω S ⟨o, ho⟩ ⟨x, hx⟩}

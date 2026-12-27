@@ -36,11 +36,13 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def ttf_WindsAtMostOnce (K : Set (Site 2))
     (a : {e : Dart // IsBoundaryDart (ndt_StarHull K) e}) : Prop :=
   |totalTurnZ (ndt_StarHull K) a.1 (dartOrbitPeriod (ndt_StarHull K) a)| ≤ 4
 
 
+@[expose]
 def ttf_WindsAtLeastOnce (K : Set (Site 2))
     (a : {e : Dart // IsBoundaryDart (ndt_StarHull K) e}) : Prop :=
   totalTurnZ (ndt_StarHull K) a.1 (dartOrbitPeriod (ndt_StarHull K) a) ≠ 0

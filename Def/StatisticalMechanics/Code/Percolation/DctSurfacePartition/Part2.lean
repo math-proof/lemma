@@ -28,11 +28,13 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def connBdry (d n : ℕ) (ω : ConfigSpace (Sym2 (Site d))) (x : Site d) : Prop :=
   ∃ (hx : x ∈ box d n) (y : Site d) (hy : y ∈ box d n),
     y ∈ vertexBoundary d n ∧ ConnectedWithin d ω (box d n) ⟨x, hx⟩ ⟨y, hy⟩
 
 
+@[expose]
 noncomputable def surfaceSet (d n : ℕ) (ω : ConfigSpace (Sym2 (Site d))) : Finset (Site d) := by
   classical
   exact (boxFinset d n).filter (fun x => ¬ connBdry d n ω x)

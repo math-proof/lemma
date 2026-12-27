@@ -39,6 +39,7 @@ open StatMech.Percolation (origin percolationEvent mem_percolationEvent)
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 noncomputable def canonicalFaceWalk (hfin : (cluster 2 ω (origin 2)).Finite) :
     (faceBoundaryGraph (cluster 2 ω (origin 2))).Walk
       (exitFaceUp (ω := ω) hfin) (exitFaceUp (ω := ω) hfin) := by

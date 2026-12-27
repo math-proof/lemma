@@ -29,6 +29,7 @@ open StatMech.Lattice StatMech.Percolation StatMech.Ising
 variable {d : ℕ}
 
 
+@[expose]
 def tildeBetaCPercoSet (d : ℕ) : Set ℝ :=
   {β : ℝ | 0 ≤ β ∧ ∃ S : Finset (Site d), origin d ∈ S ∧ phiBeta d β S < 1}
 

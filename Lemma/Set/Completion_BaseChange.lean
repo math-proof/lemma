@@ -5,8 +5,8 @@ import Def.Mathlib_Topology_Algebra_UniformRing
 import Def.Mathlib_RightActionInstances
 import Instance.DedekindDomain_Completion_BaseChange
 import Notation.DedekindDomain_Completion_BaseChange
-import Lemma.AlgHom.changeScalars_apply
-import Lemma.LinearMap.t2Space'
+import Lemma.Submodule.changeScalars_apply
+import Lemma.Submodule.t2Space'
 
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 400000
@@ -121,7 +121,7 @@ theorem SemialgHom.baseChangeRightOfAlgebraMap_apply [Algebra R S] [CommSemiring
     [CommSemiring B] [Algebra S B]
     (ψ : A →ₛₐ[algebraMap R S] B) (x : S ⊗[R] A) :
     baseChangeRightOfAlgebraMap ψ x = baseChange_of_algebraMap ψ x := by
-  simp [baseChangeRightOfAlgebraMap, AlgHom.changeScalars_apply]
+  simp [baseChangeRightOfAlgebraMap, Submodule.changeScalars_apply]
 
 open scoped TensorProduct.RightActions in
 @[simp]
@@ -535,7 +535,7 @@ open scoped TensorProduct.RightActions in
 lemma baseChangeRight_isOpenQuotientMap [FiniteDimensional K L] :
     IsOpenQuotientMap (baseChangeRight K L B v) := by
   have : T2Space (L ⊗[K] adicCompletion K v) :=
-    LinearMap.t2Space' (K := (adicCompletion K v))
+    Submodule.t2Space' (K := (adicCompletion K v))
   have hsurj := baseChangeRight_surjective K L B v
   rw [← AlgHom.coe_toLinearMap]
   exact ⟨hsurj, LinearMap.continuous_of_finiteDimensional _,

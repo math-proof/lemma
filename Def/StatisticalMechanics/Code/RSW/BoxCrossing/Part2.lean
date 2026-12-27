@@ -39,6 +39,7 @@ def rectangleCrossingEvent (n : ℤ) : Set (ConfigSpace (Sym2 (Site 2))) :=
   horizontalCrossingEvent 0 (2 * n) 0 n
 
 
+@[expose]
 def rectLeftHalfEvent (n : ℤ) (hn : 0 ≤ n) {z : Site 2} (hz0 : z 0 = n) (hzc : 0 ≤ z 1)
     (hzd : z 1 ≤ n) : Set (ConfigSpace (Sym2 (Site 2))) :=
   leftHalfCrossingEvent 0 n 0 n z

@@ -8,7 +8,7 @@ private lemma Comm
 -- given
   (x y : α) :
 -- imply
-  KroneckerDelta x y = KroneckerDelta y x := by
+  Bool.toNat (x = y) = Bool.toNat (y = x) := by
 -- proof
   simp [Delta.eq.Ite]
   grind

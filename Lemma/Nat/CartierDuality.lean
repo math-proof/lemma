@@ -1,6 +1,6 @@
 import Mathlib
-import Lemma.AlgHom.Points
-import Lemma.LinearMap.CartierDual
+import Lemma.Submodule.Points
+import Lemma.Submodule.CartierDual
 import Instance.HopfAlgebra_CartierDualInstances
 import Structure.PDivisibleGroup_CartierDuality
 

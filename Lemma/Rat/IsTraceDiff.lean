@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LaurentSeries.QExpansionDiff
+import Lemma.PowerSeries.QExpansionDiff
 import Theorem.Int.P2MUtil
 open HahnSeries ModularCurve AlgebraicCurve LaurentSeries
 

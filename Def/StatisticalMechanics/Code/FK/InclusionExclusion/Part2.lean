@@ -23,6 +23,7 @@ namespace FK
 variable {E : Type*}
 
 
+@[expose]
 def SignedIncreasingCombo (f : ConfigSpace E → ℝ) : Prop :=
   f ∈ Submodule.span ℝ (incrIndicators E)
 

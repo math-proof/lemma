@@ -23,7 +23,7 @@ open scoped TensorProduct
 open SingularCohomology
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean -/
 /-
@@ -41,7 +41,7 @@ open Opposite SimplexCategory
 
 /-- Evaluate a singular `n`-cochain `f : C^n(X; N)` on a singular `n`-simplex
 `σ`, returning the corresponding element of `N`. -/
-def cochainEvalN (X : TopCat.{0}) (N : ModuleCat.{0} ℤ) (n : ℕ)
+noncomputable def cochainEvalN (X : TopCat.{0}) (N : ModuleCat.{0} ℤ) (n : ℕ)
     (f : (singularCochainComplex ℤ X N).X n) (σ : Sing n X) : N :=
   (Sigma.ι (fun (_ : Sing n X) => ModuleCat.of ℤ ℤ) σ ≫ f).hom (1 : ℤ)
 

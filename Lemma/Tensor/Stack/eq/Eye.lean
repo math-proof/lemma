@@ -5,7 +5,7 @@ import Def.Data.Tensor.Eye
 private lemma main
   [AddMonoidWithOne α] [CharZero α] :
 -- imply
-  [i < n] [j < n] (KroneckerDelta i j) = Tensor.eye (α := α) n := by
+  [i < n] [j < n] (Bool.toNat (i = j)) = Tensor.eye (α := α) n := by
 -- proof
   unfold Tensor.eye
   rfl
@@ -14,7 +14,7 @@ private lemma main
 private lemma ndarray
   [AddMonoidWithOne α] [CharZero α] :
 -- imply
-  [i : n] [j : n] (↑(KroneckerDelta i j) : NDArray α []) = NDArray.eye (α := α) n := by
+  [i : n] [j : n] (↑(Bool.toNat (i = j)) : NDArray α []) = NDArray.eye (α := α) n := by
 -- proof
   apply ndarray_data_injective
   funext k

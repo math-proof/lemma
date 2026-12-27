@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def union {d : ℕ} (P Q : PolymerSupport d) : PolymerSupport d where
   carrier := P.carrier ∪ Q.carrier
 

@@ -23,10 +23,12 @@ open ConfigSpace
 variable {E : Type*}
 
 
+@[expose]
 def cfgSupport [Fintype E] [DecidableEq E] (ω : ConfigSpace E) : Finset E :=
   Finset.univ.filter (fun i => ω i = true)
 
 
+@[expose]
 def supportCfg [DecidableEq E] (s : Finset E) : ConfigSpace E := fun i => decide (i ∈ s)
 
 end StatMech

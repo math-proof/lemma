@@ -30,6 +30,7 @@ namespace FK
 open StatMech.Lattice
 
 
+@[expose]
 def innerBdry (d n : ℕ) (v : boxVerts d (n+1)) : Prop :=
   IsInnerVert d n v ∧ (v : Site d) ∈ vertexBoundary d n
 

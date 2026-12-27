@@ -2,7 +2,10 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part4
+import all Def.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part3
 open DifferentialFormSpace SymplecticLinearAlgebra
+attribute [local instance_reducible, local instance] HasTangentSpaces.instACG HasTangentSpaces.instMod
+attribute [local instance] HasTangentSpaces.instFD
 
 
 public abbrev polar_decomp_compatible_acs
@@ -544,4 +547,4 @@ private lemma pointwise_form_is_symplectic_eq_path
 
 
 -- created on 2026-10-23
--- updated on 2026-12-19
+-- updated on 2026-12-27

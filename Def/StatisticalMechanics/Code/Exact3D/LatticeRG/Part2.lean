@@ -23,6 +23,7 @@ namespace Exact3D
 open StatMech.Lattice
 
 
+@[expose]
 def blockRemainder {d : ℕ} (scale : BlockScale) (x : Site d) : Site d :=
   fun i => x i % (scale.L : ℤ)
 

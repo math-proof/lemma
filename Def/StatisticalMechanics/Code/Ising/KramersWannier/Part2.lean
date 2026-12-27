@@ -20,6 +20,7 @@ namespace StatMech
 
 namespace Ising
 
+@[expose]
 noncomputable def selfDualPoint : ℝ := (1 / 2) * Real.arsinh 1
 
 

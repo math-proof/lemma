@@ -1,6 +1,9 @@
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul

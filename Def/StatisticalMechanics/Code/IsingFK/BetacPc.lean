@@ -19,9 +19,11 @@ namespace StatMech
 
 namespace IsingFK
 
+@[expose]
 noncomputable def pToBeta (q p : ℝ) : ℝ := -((q - 1) / q) * Real.log (1 - p)
 
 
+@[expose]
 noncomputable def betaToP (q β : ℝ) : ℝ := 1 - Real.exp (-(q / (q - 1)) * β)
 
 

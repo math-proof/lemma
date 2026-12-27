@@ -23,6 +23,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def jc_shiftX (c : Site 2) (j : ℤ) : Site 2 := c + ![j, 0]
 
 

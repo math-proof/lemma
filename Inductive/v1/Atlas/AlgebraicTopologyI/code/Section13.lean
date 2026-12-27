@@ -21,6 +21,8 @@ open Finset BigOperators Set Metric
 
 namespace AlgebraicTopologyI
 
+variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
+
 /-- Inductive predicate `IsSubdivSimplex v τ` characterising the vertex
 sets `τ ⊆ E` of simplices arising in the barycentric subdivision of the
 affine simplex with vertices `v`. The base case is a single point; the

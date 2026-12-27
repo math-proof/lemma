@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Lemma.Finset.Eq.of.In.In.Lt.Lt.EqBiUnion.EqSum_Card
+import Lemma.Finset.Eq.In.In.Lt.Lt.EqBiUnionRange.EqSum_Card
 open Finset
 
 
@@ -23,7 +23,7 @@ private lemma main
     ·
       intro b hb hne
       rw [ite_eq_right (fun hb' =>
-        hne (Eq.of.In.In.Lt.Lt.EqBiUnion.EqSum_Card
+        hne (Eq.In.In.Lt.Lt.EqBiUnionRange.EqSum_Card
           h₀ h₁ (Finset.mem_Iio.mp hb) hi0 hb' hj)), mul_zero]
     ·
       intro h

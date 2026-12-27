@@ -135,7 +135,7 @@ private lemma main
                 rw [GetCast.eq.Get.of.Eq.fin]
                 ·
                   simp [h_cast.symm]
-                  simp [ValCast.eq.Val.of.Eq h_cast]
+                  simp [Nat.ValCast.eq.Val.of.Eq h_cast]
                   simp [EqAddSub.of.Ge (show k ≥ 1 by omega)]
                   simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega)]
                   let h_lt : (↑q' * s[k] + ↑j) * (s.drop (k + 1)).prod + ↑r' < ((⟨↑↑i, ↑(s.take (↑d + 1)).prod, s[d]⟩ : Slice).length (s.take (↑d + 1)).prod) * (s.drop (↑d + 1)).prod := by

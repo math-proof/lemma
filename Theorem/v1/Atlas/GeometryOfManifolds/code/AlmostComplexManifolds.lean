@@ -22,9 +22,6 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
-attribute [reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
-
-
 /-- Injectivity of right-composition by a symplectic form: if $\omega(\cdot, J_1\cdot) = \omega(\cdot, J_2\cdot)$
 then $J_1 = J_2$, using nondegeneracy of $\omega$. -/
 lemma compRight_injective_of_symplectic

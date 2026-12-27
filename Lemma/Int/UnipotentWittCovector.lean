@@ -1,6 +1,6 @@
 import Mathlib
-import Lemma.LinearMap.DatumAndHonda
-import Lemma.RingHom.WittVectorHom
+import Lemma.Submodule.DatumAndHonda
+import Lemma.Ideal.WittVectorHom
 import Lemma.Int.WittHomColimit
 import Lemma.Ideal.FontaineHodge
 import Instance.Dieudonne_UnipotentWittCovector

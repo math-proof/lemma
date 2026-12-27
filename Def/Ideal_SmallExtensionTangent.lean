@@ -1,10 +1,9 @@
 module
 public import Mathlib
-public import Instance.IsLocalRing_SmallExtensionTangent
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 noncomputable section
 

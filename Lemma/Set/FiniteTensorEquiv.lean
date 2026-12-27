@@ -1,6 +1,6 @@
-import Lemma.Filter.FiniteConorm
-import Lemma.Filter.FiniteAdeleRing_TensorRestrictedProduct
-import Lemma.Filter.Algebra.RestrictedProduct.Equiv
+import Lemma.Set.FiniteConorm
+import Lemma.Set.FiniteAdeleRing_TensorRestrictedProduct
+import Lemma.Set.Algebra.RestrictedProduct.Equiv
 import Mathlib.RingTheory.Flat.TorsionFree
 
 noncomputable section

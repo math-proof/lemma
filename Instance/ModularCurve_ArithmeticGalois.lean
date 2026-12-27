@@ -3,7 +3,6 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Theorem.LaurentSeries.ArithmeticGalois
-public import Def.ModularCurve_ArithmeticGalois
 @[expose] public section
 
 set_option autoImplicit false

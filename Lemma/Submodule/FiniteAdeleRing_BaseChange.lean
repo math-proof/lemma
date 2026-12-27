@@ -1,7 +1,7 @@
 import Instance.DedekindDomain_Completion_BaseChange
-import Lemma.ContinuousMap.of_isOpenMap_surjective
-import Lemma.Filter.FiniteAdeleRing_TensorRestrictedProduct
-import Lemma.Filter.Algebra.RestrictedProduct.TopologicalSpace
+import Lemma.Real.of_isOpenMap_surjective
+import Lemma.Set.FiniteAdeleRing_TensorRestrictedProduct
+import Lemma.Set.Algebra.RestrictedProduct.TopologicalSpace
 import Notation.DedekindDomain_FiniteAdeleRing_BaseChange
 import Instance.DedekindDomain_FiniteAdeleRing_BaseChange
 import Class.DedekindDomain_FiniteAdeleRing_BaseChange
@@ -237,7 +237,7 @@ theorem isModuleTopology (hBOpen : ∀ i, IsOpen (B i : Set (R i)))
   have (i : ι) : ContinuousSMul (R i) (M i) := IsModuleTopology.toContinuousSMul (R i) (M i)
   have := moduleToplogy_of_prod (Fin n) hBOpen
   have hsurj : Function.Surjective g := hf.comp g'.surjective
-  apply ContinuousMap.of_isOpenMap_surjective (f := g) ?_ hsurj
+  apply Real.of_isOpenMap_surjective (f := g) ?_ hsurj
   · classical
     apply isOpenMap_linearMap_of_surjective (isOpen_piSubringSubmodule (Fin n) hBOpen) hCOpen
     · intro i

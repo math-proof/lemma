@@ -24,6 +24,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def backbone (n : Current V) (x y : V)
     [LinearOrder (IsBackbonePath G n x y)]
     (h : Nonempty (IsBackbonePath G n x y)) : IsBackbonePath G n x y :=

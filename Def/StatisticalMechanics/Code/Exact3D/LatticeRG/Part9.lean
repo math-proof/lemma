@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def permuteCoordinates {d : ℕ} (P : PolymerSupport d)
     (σ : Equiv.Perm (Fin d)) : PolymerSupport d where
   carrier := P.carrier.image (permuteCoordinatesSite σ)

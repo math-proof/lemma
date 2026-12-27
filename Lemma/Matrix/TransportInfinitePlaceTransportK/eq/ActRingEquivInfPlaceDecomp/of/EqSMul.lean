@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.AbsoluteValue.ArchimedeanIdeleModule
-import Lemma.AlgEquiv.InfinitePlaceTransport
+import Lemma.Real.ArchimedeanIdeleModule
+import Lemma.Real.InfinitePlaceTransport
 
 
 /--

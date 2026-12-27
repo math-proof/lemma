@@ -28,6 +28,7 @@ open Lattice
 variable {V : Type*} [DecidableEq V]
 
 
+@[expose]
 noncomputable def PeriodicGraph.orbitBox (P : PeriodicGraph V) (n : ℕ) : Finset V :=
   (((box_finite 2 n).toFinset ×ˢ P.fundamentalDomain)).image
     (fun zu => P.shift zu.1 zu.2)

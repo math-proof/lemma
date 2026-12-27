@@ -23,8 +23,8 @@ namespace SphereInfty
 /-- The affine combination `v_id_T p` is finitely supported, since both
 $x$ and $T x$ are. -/
 lemma v_id_T_mem_RInfty (p : I × Sphere) : v_id_T p ∈ RInfty :=
-  RInfty.add_mem (RInfty.smul_mem _ p.2.mem_RInfty)
-    (RInfty.smul_mem _ (T_mem_RInfty p.2.mem_RInfty))
+  RInfty.add_mem (RInfty.smul_mem _ p.2.2.1)
+    (RInfty.smul_mem _ (T_mem_RInfty p.2.2.1))
 
 /-- The straight-line family `v_id_T` depends continuously on $(t, x)$. -/
 lemma continuous_v_id_T : Continuous v_id_T := by

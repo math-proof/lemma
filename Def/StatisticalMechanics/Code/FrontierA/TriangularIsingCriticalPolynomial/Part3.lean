@@ -15,6 +15,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def triangularIsingCriticalRate (x y : ℝ) : ℝ :=
   Real.sinh (2 * x) ^ 2 +
     2 * Real.sinh (2 * x) * Real.sinh (2 * y)

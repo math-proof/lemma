@@ -590,6 +590,7 @@ private lemma ndarray
     dsimp only [TailShape]
     rw [hS0sub, hS0take, hS0drop, hrot]
   simp only [NDArray.permuteTail]
+  unfold Function.map
   have hWprod_eq : W.prod = (U.drop d).prod * (U.take d).prod := by
     rw [hWdef, List.prod_append]
   have hS1drop_prod : (s1.drop iFin.val).prod = W.prod * V.prod := by
@@ -762,4 +763,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-26
--- updated on 2026-12-19
+-- updated on 2026-12-27

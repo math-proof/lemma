@@ -26,6 +26,7 @@ variable {V : Type u} [DecidableEq V]
 
 variable {G : SimpleGraph V}
 
+@[expose]
 def bc17_restr (G : SimpleGraph V) (W : Set V) : SimpleGraph V where
   Adj u v := G.Adj u v ∧ u ∈ W ∧ v ∈ W
   symm := by constructor; rintro u v ⟨h, hu, hv⟩; exact ⟨h.symm, hv, hu⟩

@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
-public import Instance.Combinatorics.Enumerative.MeshPatternRStirling.Part2
+public import Def.Combinatorics.Enumerative.MeshPatternRStirling.Part2
+public import Instance.Decidable.MeshWantedZero
 
 
 public section

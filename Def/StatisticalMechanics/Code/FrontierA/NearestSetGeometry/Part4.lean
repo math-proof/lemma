@@ -22,6 +22,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def translateSiteSet (a : Site d) (A : Set (Site d)) : Set (Site d) :=
   (fun x => a + x) '' A
 

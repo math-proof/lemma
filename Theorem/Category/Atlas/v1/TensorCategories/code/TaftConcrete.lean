@@ -7,13 +7,11 @@ open TaftAlgebraType
 
 public section
 
-namespace TaftAlgebraType
-
 /--
 [e_zero_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TaftConcrete.lean)
 -/
 @[path]
-theorem e_zero_eq_one
+private theorem e_zero_eq_one
   [Field k]
   {n : ℕ}
   [NeZero n]
@@ -23,8 +21,6 @@ theorem e_zero_eq_one
   (e zp : TaftAlgebraType n q k) = 1 := by
 -- proof
   ext m; simp only [coeff_e, coeff_one, eq_comm]
-
-end TaftAlgebraType
 
 /--
 [coeff_zero'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TaftConcrete.lean)

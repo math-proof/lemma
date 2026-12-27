@@ -27,6 +27,7 @@ open StatMech.Lattice StatMech.ConfigSpace
 variable {d : ℕ}
 
 
+@[expose]
 def repSet (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) : Set (Site d) :=
   {x | (cluster d ω x).Infinite ∧
         ∀ y, Connected d ω x y → Encodable.encode x ≤ Encodable.encode y}

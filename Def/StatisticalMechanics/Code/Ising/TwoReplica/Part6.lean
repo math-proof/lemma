@@ -26,6 +26,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (E : Finset (Sym2 V))
 
 
+@[expose]
 def reflect (m : Current V) (P : Finset (Sym2 V)) (n : Current V) : Current V :=
   fun e => if e ∈ P then m e - n e else n e
 

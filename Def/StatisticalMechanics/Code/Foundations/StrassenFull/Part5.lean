@@ -27,6 +27,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 open ConfigSpace Transport
 
 
+@[expose]
 noncomputable def kappaOfVec
     (c : {p : ConfigSpace E × ConfigSpace E // p.1 ≤ p.2} → ℝ) :
     Measure (ConfigSpace E × ConfigSpace E) :=

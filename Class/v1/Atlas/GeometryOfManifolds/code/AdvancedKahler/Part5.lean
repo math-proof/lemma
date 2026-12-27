@@ -13,6 +13,7 @@ LICENSE file in the root directory of this source tree.
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part3
+public import Class.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
 public section
 set_option autoImplicit false
 

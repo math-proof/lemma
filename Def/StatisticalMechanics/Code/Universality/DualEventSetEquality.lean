@@ -26,6 +26,7 @@ namespace Universality
 variable {ω : ConfigSpace (Sym2 (Site 2))} {n : ℤ}
 
 
+@[expose]
 def des_negConfig (ω : ConfigSpace (Sym2 (Site 2))) : ConfigSpace (Sym2 (Site 2)) :=
   fun e => !(ω e)
 

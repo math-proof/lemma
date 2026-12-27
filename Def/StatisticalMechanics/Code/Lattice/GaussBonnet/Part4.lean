@@ -28,6 +28,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def EulerCharOne (K : Set (Site 2)) (a : {e : Dart // IsBoundaryDart K e}) : Prop :=
   revCount K a = (contourEulerChar (dartOrbitPeriod K a) : ℤ) ∨
     revCount K a = -(contourEulerChar (dartOrbitPeriod K a) : ℤ)

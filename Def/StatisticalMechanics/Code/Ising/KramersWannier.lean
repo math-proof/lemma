@@ -19,6 +19,7 @@ namespace StatMech
 
 namespace Ising
 
+@[expose]
 noncomputable def dualTemp (β : ℝ) : ℝ := (1 / 2) * Real.arsinh (1 / Real.sinh (2 * β))
 
 

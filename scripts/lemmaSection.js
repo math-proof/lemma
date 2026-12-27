@@ -6,9 +6,27 @@ import { loadSectionKindMap } from "../server/lemmaSectionKind.js";
 const LEMMA_ROOT = path.join(REPO_ROOT, "Lemma");
 
 const TYPE_TO_SECTION = {
-  AbsoluteValue: "AbsoluteValue",
-  IsNontrivial: "AbsoluteValue",
-  IsEquiv: "AbsoluteValue",
+  AbsoluteValue: "Real",
+  IsNontrivial: "Real",
+  IsEquiv: "Real",
+  ContinuousMap: "Real",
+  ModularForm: "Complex",
+  CuspForm: "Complex",
+  Subalgebra: "Submodule",
+  AlgHom: "Submodule",
+  LinearMap: "Submodule",
+  Representation: "Submodule",
+  Rep: "Category",
+  Equiv: "Set",
+  Partition: "Set",
+  Valuation: "Ideal",
+  ValuationSubring: "Ideal",
+  AdicCompletion: "Ideal",
+  RingHom: "Ideal",
+  ResidueField: "Scheme",
+  IntermediateField: "Rat",
+  FormalGroup: "PowerSeries",
+  LaurentSeries: "PowerSeries",
   ProbabilityMeasure: "Random",
   IsProbabilityMeasure: "Random",
   MeasureSpace: "Random",
@@ -18,9 +36,9 @@ const TYPE_TO_SECTION = {
   MeasurableSet: "Measure",
   MeasurableSpace: "Measure",
   Measure: "Measure",
-  Kernel: "Kernel",
-  ENNReal: "ENNReal",
-  NNReal: "ENNReal",
+  Kernel: "Measure",
+  ENNReal: "Real",
+  NNReal: "Real",
   Real: "Real",
   "ℝ": "Real",
   Complex: "Complex",
@@ -40,13 +58,13 @@ const TYPE_TO_SECTION = {
   "ℚ": "Rat",
   Fin: "Fin",
   Finset: "Finset",
-  Multiset: "Multiset",
-  Finsupp: "Finsupp",
-  CurveDivisor: "Finsupp",
+  Multiset: "Set",
+  Finsupp: "Submodule",
+  CurveDivisor: "Scheme",
 
   List: "List",
   Set: "Set",
-  Filter: "Filter",
+  Filter: "Set",
   Matrix: "Matrix",
   Tensor: "Tensor",
   Vector: "Vector",
@@ -54,7 +72,7 @@ const TYPE_TO_SECTION = {
   MvPolynomial: "MvPolynomial",
   LaurentPolynomial: "LaurentPolynomial",
   PowerSeries: "PowerSeries",
-  MvPowerSeries: "MvPowerSeries",
+  MvPowerSeries: "PowerSeries",
   Ideal: "Ideal",
   l1Space: "Matrix",
   L1Space: "Matrix",
@@ -343,6 +361,7 @@ function existingSections() {
     .filter((d) => d.isDirectory()).map((d) => d.name).sort();
 }
 
+// For a prospective singleton check, a second source settles the answer.
 function sectionLemmaFiles(section) {
   const dir = path.join(LEMMA_ROOT, section);
   const out = [];
@@ -354,6 +373,7 @@ function sectionLemmaFiles(section) {
       const fp = path.join(d, e.name);
       if (e.isDirectory()) walk(fp);
       else if (e.isFile() && e.name.endsWith(".lean") && !e.name.endsWith(".echo.lean")) out.push(fp);
+      if (out.length >= 2) return;
     }
   };
   walk(dir);
@@ -944,7 +964,7 @@ function pickSection(sigNode, sections, extra = {}) {
     add(s, 1.5);
     importAdded.set(s, (importAdded.get(s) ?? 0) + 1.5);
   }
-  if (concl && (cls(concl) === "LeanEq" || cls(concl) === "Lean_le") && concl.superscript === "ᶠ") add("Filter", 3);
+  if (concl && (cls(concl) === "LeanEq" || cls(concl) === "Lean_le") && concl.superscript === "ᶠ") add(TYPE_TO_SECTION.Filter, 3);
   if (concl && CLASS_TOKEN[cls(concl)] && (concl.args || []).length === 2 &&
       concl.args.every((a) => { const u = unwrapParen(a); return isBigOp(u) && (u.args || []).some((b) => cls(b) === "Lean_in"); })) {
     add("Finset", 2);
@@ -962,8 +982,7 @@ function pickSection(sigNode, sections, extra = {}) {
   // stays Matrix even when the signature is dominated by `Fin d` / `Fin (d + d)`.
   if (conclusionHeadSections(sigNode).includes("Matrix") && scores.has("Matrix"))
     scores.set("Matrix", scores.get("Matrix") + 2);
-  if (tokens.has("AbsoluteValue") && scores.has("AbsoluteValue"))
-    scores.set("AbsoluteValue", scores.get("AbsoluteValue") + 5);
+  if (tokens.has("AbsoluteValue")) add(TYPE_TO_SECTION.AbsoluteValue, 5);
   // An outer `List.ofFn` / `zipWith` result can be only the output representation
   // of a matrix computation. Explicit matrix carriers plus matrix-only notation
   // (transpose or vector/matrix multiplication) make Matrix the subject.

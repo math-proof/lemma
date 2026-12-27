@@ -21,11 +21,13 @@ open StatMech.Lattice
 
 noncomputable section
 
+@[expose]
 def squareOuterComponent (S : Set (Site 2)) (hS : S.Finite) : Set (Site 2) :=
   {x | (latticeMinusBarrier S).Reachable
     (beacon 2 (squareHoleFillRadius S hS)) x}
 
 
+@[expose]
 def squareHoleFill (S : Set (Site 2)) (hS : S.Finite) : Set (Site 2) :=
   (squareOuterComponent S hS)ᶜ
 

@@ -1,13 +1,15 @@
 module
 public import Mathlib
-public import Lemma.SpecialLinearGroup.ProjectiveLine
-public import Instance.ProjectiveLineMatrixAction
-public import Abbrev.ProjectiveLineMatrixAction
+public import Lemma.Matrix.ProjectiveLine
+@[expose] public section
 
-
-public section
 
 namespace SpecialLinearGroup.ProjectiveLine
+
+open ModularCurve
+
+local instance (R : Type*) [CommRing R] : Setoid (UnimodularRow R) :=
+  unimodularRowSetoid R
 
 variable {R : Type*} [CommRing R]
 
@@ -74,6 +76,11 @@ namespace HeckeEis
 open ModularCurve SpecialLinearGroup
 open scoped MatrixGroups
 
+abbrev ProjectiveLineAction.redMat (N : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
+  M.map (Int.castRingHom (ZMod N))
+
+open ProjectiveLineAction
+
 noncomputable def projLineAct (N : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) :
     ProjectiveLine (ZMod N) → ProjectiveLine (ZMod N) :=
   open scoped Classical in
@@ -82,7 +89,7 @@ noncomputable def projLineAct (N : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) :
 theorem projLineAct_of_isUnit (N : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) (h : IsUnit (redMat N M).det) :
     projLineAct N M = ProjectiveLine.vecMul (redMat N M) h := by
   classical
-  rw [projLineAct, dif_pos h]
+  rw [projLineAct, dite_eq_left h]
 
 theorem isUnit_det_redMat_coe (N : ℕ) (g : SL(2, ℤ)) : IsUnit (redMat N (g : Matrix (Fin 2) (Fin 2) ℤ)).det := by
   have : (redMat N (g : Matrix (Fin 2) (Fin 2) ℤ)).det = 1 := by

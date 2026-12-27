@@ -2,7 +2,6 @@ import Lemma.Random.Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_MulIteEq12.eq.MulKroneckerDelta.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
-import Def.Nat.Type.Type
 import Lemma.Real.LeNorm_Mul1.of.All_LeNorm
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -48,14 +47,14 @@ private lemma main
       (LeNorm_Mul1.of.All_LeNorm (p := (fun z : ℝ × 𝒮 × 𝒜 => z.2.1 = sₜ)) hC)]
   simp_rw [Integral_MulIteEq12.eq.MulKroneckerDelta.All_LeNorm.StronglyMeasurable
     (M := M) hg hC θ sₜ]
-  have h₂ : ∀ y', (KroneckerDelta y' sₜ : ℝ) * ∫ z, g z ∂(M.stageK θ y') =
-      (KroneckerDelta y' sₜ : ℝ) * ∫ z, g z ∂(M.stageK θ sₜ) := by
-    intro y'; by_cases h : y' = sₜ <;> simp [h, KroneckerDelta]
+  have h₂ : ∀ y', (Bool.toNat (y' = sₜ) : ℝ) * ∫ z, g z ∂(M.stageK θ y') =
+      (Bool.toNat (y' = sₜ) : ℝ) * ∫ z, g z ∂(M.stageK θ sₜ) := by
+    intro y'; by_cases h : y' = sₜ <;> simp [h]
   simp_rw [h₂]
   rw [integral_mul_const]
   congr 1
-  have h₃ : (fun y' : 𝒮 => (KroneckerDelta y' sₜ : ℝ)) = ({sₜ} : Set 𝒮).indicator 1 := by
-    funext y'; by_cases h : y' = sₜ <;> simp [h, KroneckerDelta]
+  have h₃ : (fun y' : 𝒮 => (Bool.toNat (y' = sₜ) : ℝ)) = ({sₜ} : Set 𝒮).indicator 1 := by
+    funext y'; by_cases h : y' = sₜ <;> simp [h]
   rw [h₃, integral_indicator_one (measurableSet_singleton sₜ), measureReal_def, measureReal_def,
     Measure.map_apply (Random.Measurable.of.All_Eq.snd.fst h₀ t) (measurableSet_singleton sₜ)]
 

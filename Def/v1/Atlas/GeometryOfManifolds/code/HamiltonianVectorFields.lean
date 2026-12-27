@@ -10,8 +10,10 @@ LICENSE file in the root directory of this source tree.
 
 module
 
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part2
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 public import Structure.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part2
 
 @[expose] public section
@@ -25,7 +27,7 @@ open DifferentialFormSpace
 $\rho_{-t}$ as the inverse. -/
 def HamiltonianFlow.toSymplectomorphism
     {Ω : ℕ → Type*} {VF : Type*}
-    [DifferentialFormSpace Ω VF]
+    [inst : DifferentialFormSpace Ω VF]
     {S : SymplecticManifold Ω VF}
     {H : Ω 0} {hv : HamiltonianVectorField S H}
     (flow : HamiltonianFlow S H hv)
@@ -35,7 +37,15 @@ def HamiltonianFlow.toSymplectomorphism
   invMorphism := flow.ρ_t (-t)
   left_inv := flow.flow_inv t
   right_inv := flow.flow_inv' t
-  pullback_symplectic := flow.preserves_symplectic_form t
+  pullback_symplectic := by
+    apply flow.deriv_zero_const S.ω
+    intro t
+    rw [flow.flow_ode t S.ω]
+    have hL : inst.L hv.X S.ω = (0 : Ω 2) := by
+      rw [cartan_formula hv.X S.ω]
+      rw [hv.defining_eq, inst.d_squared, S.closed, ι_zero_val, add_zero]
+    rw [hL]
+    simpa using (flow.ρ_t t).pullback_smul (0 : ℝ) (0 : Ω 2)
 
 
 /-- **Definition 1** (symplectic part): a vector field $X$ is **symplectic** if

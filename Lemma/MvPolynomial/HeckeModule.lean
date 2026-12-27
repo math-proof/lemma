@@ -1,4 +1,4 @@
-import Lemma.LaurentSeries.HeckeOperatorTotal
+import Lemma.PowerSeries.HeckeOperatorTotal
 import Def.HeckeGalois_EichlerShimura
 
 set_option autoImplicit false

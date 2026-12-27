@@ -1,5 +1,5 @@
 import Theorem.Probability.CondExpectation
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
@@ -60,7 +60,7 @@ private lemma avg_Kf_clip
       have hbind : M.K θ z = (M.trans z.2).toMeasure.bind (M.stageK θ) := by
         rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
         simp [Model.transK]
-      rw [hbind, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+      rw [hbind, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
       refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
       exact ih y
     have hfun : (fun z : ℝ × 𝒮 × 𝒜 =>
@@ -104,7 +104,7 @@ private lemma Kf_succ_eq_Wkd
   have hbind : M.K θ z = (M.trans z.2).toMeasure.bind (M.stageK θ) := by
     rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
     simp [Model.transK]
-  rw [hbind, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+  rw [hbind, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   exact avg_Kf_clip (M := M) R θ j y
 
@@ -154,7 +154,7 @@ private lemma joint_disint
     exact (integral_map (μ := M θ) (φ := fun ω : ℕ → ℝ × 𝒮 × 𝒜 => ω 0)
       (f := fun z : ℝ × 𝒮 × 𝒜 => ι z * g z)
       (measurable_pi_apply 0).aemeasurable hf.aestronglyMeasurable).symm
-  rw [e1, hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+  rw [e1, hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   have hinner : ∀ y, ∫ z, ι z * g z ∂(M.stageK θ y) =
       if y = sₜ then
         M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} * ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))

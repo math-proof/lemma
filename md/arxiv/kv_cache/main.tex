@@ -28,7 +28,7 @@
 \author{LiZhi Zhou\\[0.3em]
 \small Project artifact: \url{https://github.com/math-proof/lemma}\\[0.2em]
 \small KV-cache:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice}{Lean~4}}
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{Lean~4}}
 \date{}
 
 \begin{document}
@@ -37,9 +37,9 @@
 \begin{abstract}
 Production GPT-style decoders rely on a key--value (KV) cache to avoid recomputing past keys and values at every autoregressive step.
 Implementations in Hugging Face Transformers, vLLM, and related systems concatenate cached tensors with the new token and attend over a sliding causal window, but this incremental update is validated by tests rather than proved as a matrix identity.
-We state and machine-check such an identity in the \texttt{lemma} library: if every prefix output $Z(n)$ equals sliding-window masked scaled dot-product attention, then $Z(n{+}1)$ equals $Z(n)$ concatenated with one new attention row computed from the cached window plus the new key and value.
+We state and machine-check such an identity in the \texttt{lemma} library: if every prefix output $Z(n)$ equals sliding-window masked dot-product attention, then $Z(n{+}1)$ equals $Z(n)$ concatenated with one new attention row computed from the cached window plus the new key and value.
 
-The displayed formulas use the conventional scaling. In Lean, the query is pre-scaled: for $d_z>0$, set $Q_{\mathrm{Lean}}=Q/\sqrt{d_z}$. Then $Q_{\mathrm{Lean}}K^\top=QK^\top/\sqrt{d_z}$, so the Lean statements use the plain dot product. The mask and the cached keys and values are the same.
+By convention, we absorb the attention scaling factor into the query matrix $Q$ and use plain dot products throughout.
 The proof is checked in Lean~4.
 Masking uses hyperreal $-\infty$ via a \texttt{band\_part} mask (named after TensorFlow's \texttt{tf.linalg.band\_part}~\cite{tensorflow_band_part}; in Lean it is an index predicate on $j-i$ rather than a composition of tensor ops), and equality is the library's total hyperreal closeness relation $\XEq$, designed to mimic \texttt{torch.isclose} on $\Rstar$.
 We give the formal statement, a proof sketch, the lemma dependency structure, and limitations of what is and is not claimed.
@@ -53,7 +53,7 @@ GPT-2, GPT-3, GPT-4, and every Hugging Face \texttt{AutoModelForCausalLM} decode
 At each step a self-attention layer maps hidden states to queries, keys, and values $Q,K,V$.
 For the new token at position $n$, causal attention is
 \[
-\operatorname{softmax}\!\left(\frac{q_n K_{:n+1}^{\top}}{\sqrt{d_z}}+M\right)V_{:n+1},
+\operatorname{softmax}\!\left(q_n K_{:n+1}^{\top}+M\right)V_{:n+1},
 \]
 where $K_{:n+1}$ and $V_{:n+1}$ collect keys and values of all tokens seen so far and $M$ hides future positions~\cite{vaswani2017attention}.
 The linear maps producing $K$ and $V$ do not depend on later tokens, so the first $n$ key/value rows never change; recomputing them at every generate step is quadratic in prefix length and wasted work.
@@ -205,12 +205,12 @@ Fix sliding-window width $\ell\ge 1$.
 For $Q,K,V\in\mathbb{R}^{n\times d_z}$,
 \begin{align*}
 &\operatorname{softmax}\!\left(
-\frac{QK^{\top}}{\sqrt{d_z}}
+QK^{\top}
 +\bigl((1_{[n,n]}).\bandpart(\ell-1,0)-1\bigr)\infty
 \right)V \\
 &\qquad\XEq\;
 [i<n]\;
-\operatorname{softmax}\!\left(\frac{Q[i]\,K[(i+1-\ell):(i+1)]^{\top}}{\sqrt{d_z}}\right)
+\operatorname{softmax}\!\left(Q[i]\,K[(i+1-\ell):(i+1)]^{\top}\right)
 V[(i+1-\ell):(i+1)].
 \end{align*}
 The left-hand side is batched masked attention with a causal band of width~$\ell$ (mask $\bandpart(\ell-1,0)$).
@@ -228,7 +228,7 @@ Assume $\ell\ge 1$ and for every $n$,
 \label{eq:hyp}
 Z(n)\;\XEq\;
 \operatorname{softmax}\!\left(
-\frac{Q_{:n}K_{:n}^{\top}}{\sqrt{d_z}}
+Q_{:n}K_{:n}^{\top}
 +\bigl((1_{[n,n]}).\bandpart(\ell-1,0)-1\bigr)\cdot\infty
 \right)
 V_{:n}.
@@ -247,7 +247,7 @@ Let
 K_w&=K_{:n}[(n+1-\ell):n],&
 V_w&=V_{:n}[(n+1-\ell):n],\\
 \rowop&=
-\operatorname{softmax}\!\left(\frac{Q(n)\,(K_w^{\top}\concat K(n)^{\top})}{\sqrt{d_z}}\right)
+\operatorname{softmax}\!\left(Q(n)\,(K_w^{\top}\concat K(n)^{\top})\right)
 (V_w\concat[V(n)]).
 \end{align*}
 Then
@@ -261,7 +261,7 @@ Thus one new query attends only to the cached window plus the new key/value; the
 
 When $\ell>n+1$, slice $[(n+1-\ell):n]$ is the whole prefix and the new row is full-causal attention
 \[
-\operatorname{softmax}\!\left(\frac{Q[n]\,[K[:n]^{\top}\mid K[n]]}{\sqrt{d_z}}\right)[V[:n]\mid V[n]].
+\operatorname{softmax}\!\left(Q[n]\,[K[:n]^{\top}\mid K[n]]\right)[V[:n]\mid V[n]].
 \]
 
 \section{Proof sketch}
@@ -276,7 +276,7 @@ Figure~\ref{fig:reduction} summarizes the reduction.
 \begin{array}{c}
 Z(n)\;\XEq\;
 \operatorname{softmax}\!\left(
-\dfrac{Q_{:n}K_{:n}^{\top}}{\sqrt{d_{z}}}
+Q_{:n}K_{:n}^{\top}
 +\bigl((1).\bandpart(\ell-1,0)-1\bigr)\infty
 \right)V_{:n}
 \quad(\forall n)
@@ -286,7 +286,7 @@ Z(n)\;\XEq\;
 Z(n+1)\;\XEq\;
 [i<n+1]\;
 \operatorname{softmax}\!\left(
-\dfrac{Q[i]\,K[(i+1-\ell):(i+1)]^{\top}}{\sqrt{d_{z}}}
+Q[i]\,K[(i+1-\ell):(i+1)]^{\top}
 \right)
 V[(i+1-\ell):(i+1)]
 \\[1.1em]
@@ -296,7 +296,7 @@ V[(i+1-\ell):(i+1)]
 [i<n]\,f(i) & \qquad[f(n)] \\[0.5em]
 \Big\downarrow\ \scriptstyle h(n)+\text{Lemma~\ref{lem:gpt}} & \qquad\Big\downarrow\ \scriptstyle\text{slice}=\text{window}\concat\text{new token} \\[0.5em]
 Z(n) &
-\qquad\operatorname{softmax}\!\left(\dfrac{Q(n)\,(K_{w}^{\top}\concat K(n)^{\top})}{\sqrt{d_{z}}}\right)(V_{w}\concat[V(n)])
+\qquad\operatorname{softmax}\!\left(Q(n)\,(K_{w}^{\top}\concat K(n)^{\top})\right)(V_{w}\concat[V(n)])
 \end{array}
 \\[1.6em]
 Z(n+1)\;\XEq\; Z(n)\concat[\rowop]
@@ -325,7 +325,7 @@ Composing with softmax-scale-matmul yields $\rowop$, giving~\eqref{eq:conc}.
 \label{sec:artifact}
 
 The interactive visualization is
-\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice}{the incremental KV-cache lemma}.
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{the incremental KV-cache lemma}.
 The Lean page displays \texttt{@[path] private lemma main} with ordinary binders \texttt{\{l n d\_z : $\mathbb{N}$\}}, universal hypothesis on $Z(n)$, the \texttt{let} chain \texttt{KT, kT, block}, and conclusion $Z(n+1)\;\XEq\;\operatorname{vstack}(Z(n),\,\operatorname{block})$.
 
 Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
@@ -334,7 +334,7 @@ Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
 \label{sec:deps}
 
 The Lean proof of Theorem~\ref{thm:kv-cache} imports the lemmas shown in
-\href{http://www.lemma.cn/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice}{the caller graph of the main lemma}
+\href{http://www.lemma.cn/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{the caller graph of the main lemma}
 (private helpers in the same file omitted).
 
 \section{Discussion and limitations}

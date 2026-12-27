@@ -31,10 +31,12 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def partitionJ (β : ℝ) (J : Sym2 V → ℝ) : ℝ :=
   ∑ s : ConfigSpace V, boltzmannJ G β J s
 
 
+@[expose]
 noncomputable def expectationJ (β : ℝ) (J : Sym2 V → ℝ) (A : Finset V) : ℝ :=
   (∑ s : ConfigSpace V, spinProd A s * boltzmannJ G β J s) / partitionJ G β J
 

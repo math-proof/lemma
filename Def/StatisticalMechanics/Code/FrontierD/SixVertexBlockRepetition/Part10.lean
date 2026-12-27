@@ -16,12 +16,14 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexHalfFilledStraightRectangle (N M : ℕ) :
     SixVertexRectangleArrows N M where
   horizontal _ := false
   vertical ik := sixVertexHalfFilledRow N ik.1
 
 
+@[expose]
 def sixVertexHalfFilledStraightBoundary (N M : ℕ) :
     SixVertexToroidalBoundary N M :=
   (fun _ => false, sixVertexHalfFilledRow N)

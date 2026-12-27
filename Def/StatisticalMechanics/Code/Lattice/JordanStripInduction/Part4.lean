@@ -28,6 +28,7 @@ open StatMech.RSW.Box
 open StatMech.Universality
 
 
+@[expose]
 noncomputable def jsi_hconn (k k' r : ℤ) (h : k - k' = 1 ∨ k - k' = 0 ∨ k - k' = -1) :
     (hypercubicLattice 2).Walk (jsi_cell k r) (jsi_cell k' r) := by
   classical

@@ -1,6 +1,6 @@
 import Mathlib
 import Lemma.Measure.IsHaarMeasure_Comap.of.IsOpenEmbedding
-import Lemma.Filter.Algebra.RestrictedProduct.TopologicalSpace
+import Lemma.Set.Algebra.RestrictedProduct.TopologicalSpace
 import Instance.Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
 import Def.HaarMeasure_HaarChar_AddEquiv
 

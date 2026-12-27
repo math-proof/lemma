@@ -30,6 +30,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def isingExpectation (β h : ℝ) (f : ConfigSpace V → ℝ) : ℝ :=
   ∑ s : ConfigSpace V, isingProb G β h s * f s
 

@@ -2,7 +2,7 @@
 
 module
 
-public import Mathlib
+public import Lemma.Scheme.FGSubalgebra
 
 @[expose] public section
 

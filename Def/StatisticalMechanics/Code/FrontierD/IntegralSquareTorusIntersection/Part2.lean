@@ -26,11 +26,13 @@ namespace IntegralSquareTorusCycle
 variable {L : Nat} [Fact (2 < L)]
 
 
+@[expose]
 def zeroFluxHorizontal (C : IntegralSquareTorusCycle L)
     (p : ZMod L × ZMod L) : Int :=
   C.horizontal p - if p.2 = 0 then C.xFlux (-1) else 0
 
 
+@[expose]
 def zeroFluxVertical (C : IntegralSquareTorusCycle L)
     (p : ZMod L × ZMod L) : Int :=
   C.vertical p - if p.1 = 0 then C.yFlux (-1) else 0

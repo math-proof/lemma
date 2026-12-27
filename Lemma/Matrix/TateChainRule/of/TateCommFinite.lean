@@ -1,17 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Valuation.DivisorClassGroup
+import Lemma.Ideal.DivisorClassGroup
 import Theorem.Ideal.RatFuncPlaces
 import Lemma.Scheme.IsCurveOver
 import Lemma.Scheme.CanonicalDivisor
 import Lemma.Scheme.CanonicalDivisorUniformizer
 import Lemma.Submodule.Repartitions
 import Lemma.Submodule.AdelicIndex
-import Lemma.Valuation.CanonicalDivisor
+import Lemma.Ideal.CanonicalDivisor
 import Lemma.Scheme.LocalResidue
 import Lemma.Matrix.DivisorPushPull
 import Lemma.Ideal.AdicValuation_InlineSpecific
-import Lemma.Valuation.PlaceCompletion
+import Lemma.Ideal.PlaceCompletion
 import Def.AlgebraicCurve_TateResidueCurrency
 import Theorem.Int.P2MUtil
 

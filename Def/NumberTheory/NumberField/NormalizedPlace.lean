@@ -5,7 +5,7 @@ module
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Def.Analysis.AbsoluteValue.Rpow.Part2
-public import Lemma.AbsoluteValue.Rpow
+public import Lemma.Real.Rpow
 
 @[expose] public section
 

@@ -30,6 +30,7 @@ namespace Lattice
 open Real in
 
 
+@[expose]
 noncomputable def turnAngle (K : Set (Site 2)) (e : Dart) : ℝ :=
   (turnZ K e : ℝ) * (Real.pi / 2)
 

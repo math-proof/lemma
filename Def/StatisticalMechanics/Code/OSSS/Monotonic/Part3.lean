@@ -21,6 +21,7 @@ namespace OSSS.Monotonic
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def OpenAt (e : E) : Set (ConfigSpace E) := {ω | ω e = true}
 
 end OSSS.Monotonic

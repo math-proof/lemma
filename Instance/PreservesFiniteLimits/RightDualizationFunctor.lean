@@ -1,5 +1,7 @@
 module
-public import Instance.Brace.RightDualizationFunctor
+public import Instance.IsEquivalenceRightDualizationFunctor
+public import Instance.PreservesLimitsOfSize.RightDualizationFunctor
+public import Instance.PreservesColimitsOfSize.RightDualizationFunctor
 @[expose] public section
 open CategoryTheory MonoidalCategory Limits Opposite
 

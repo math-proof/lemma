@@ -116,7 +116,6 @@ theorem sixVertexRectangleBalancedPartitionSum_pow_blockCount_le
               (sixVertexToroidalRectangleBoundary η)
           else 0)
         (fun η hη => by
-          dsimp
           split_ifs
           · exact sixVertexRectangleBoundaryPartitionSum_nonneg _ _ hc _
           · exact le_rfl)

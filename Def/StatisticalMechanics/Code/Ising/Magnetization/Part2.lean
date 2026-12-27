@@ -26,6 +26,7 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def positiveMagnetizationSet (d : ℕ) : Set ℝ :=
   {β : ℝ | 0 ≤ β ∧ 0 < magnetization d β}
 

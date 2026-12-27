@@ -19,6 +19,7 @@ noncomputable section
 
 variable {A : Type*} [Fintype A] [DecidableEq A]
 
+@[expose]
 def finiteFirstReturnOccurrenceIndexSucc
     (sigma : Equiv.Perm A) (selected : A -> Prop)
     [DecidablePred selected] (states : List {a : A // selected a})

@@ -21,6 +21,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def interfaceField (i : Fin d) : ConfigSpace (Site d) :=
   fun x => decide (0 ≤ x i)
 

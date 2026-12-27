@@ -10,7 +10,7 @@ private lemma main
   (f : ι → α)
   (x y : ι) :
 -- imply
-  f x * (KroneckerDelta x y : α) = f y * (KroneckerDelta x y : α) := by
+  f x * (Bool.toNat (x = y) : α) = f y * (Bool.toNat (x = y) : α) := by
 -- proof
   rw [Delta.eq.Ite]
   split_ifs with h

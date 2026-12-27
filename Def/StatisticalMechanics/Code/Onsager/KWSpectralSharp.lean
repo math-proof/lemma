@@ -22,6 +22,7 @@ open Matrix BigOperators
 open scoped Matrix.Norms.L2Operator
 
 
+@[expose]
 noncomputable def ons_turnMatrix (omega : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   fun nu mu => ons_turnW omega mu nu
 

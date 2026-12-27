@@ -18,12 +18,15 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 def triangularIsingZ2Sign (e : Fin 2) : Real :=
   if e = 0 then 1 else -1
 
+@[expose]
 noncomputable def triangularIsingCornerMomentum (e : Fin 2) : Real :=
   e.val * Real.pi
 
+@[expose]
 def triangularIsingCornerFactor
     (e1 e2 : Fin 2) (t1 t2 t3 : Real) : Real :=
   let s1 := triangularIsingZ2Sign e1

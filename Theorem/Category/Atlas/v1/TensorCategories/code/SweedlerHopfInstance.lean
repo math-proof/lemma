@@ -1,7 +1,11 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.SweedlerHopfInstance.Part4
+public import Theorem.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part4
+public import Theorem.Category.Atlas.v1.TensorCategories.code.SweedlerConcrete
+public import Def.v1.Atlas.TensorCategories.code.HopfAlgebraExamples.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.SweedlerHopfInstance.Part8
+public import Instance.SweedlerHopfAlgebra.Type.SweedlerH4
 open Coalgebra HopfAlgebra SweedlerH4
 open scoped TensorProduct
 

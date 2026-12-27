@@ -28,6 +28,7 @@ namespace Lattice
 variable {a : Site 2}
 
 
+@[expose]
 def oc_supportSet (Vc : (hypercubicLattice 2).Walk a a) : Set (Site 2) :=
   {z | z ∈ Vc.support}
 

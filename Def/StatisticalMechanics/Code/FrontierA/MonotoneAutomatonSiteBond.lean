@@ -20,6 +20,7 @@ open StatMech.Lattice StatMech.ConfigSpace StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def siteToBond (eta : ConfigSpace (Site d)) :
     ConfigSpace (Sym2 (Site d)) :=
   Sym2.lift ⟨fun x y => eta x && eta y, fun _ _ => Bool.and_comm _ _⟩

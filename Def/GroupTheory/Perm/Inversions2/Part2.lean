@@ -10,7 +10,8 @@ module
 
 public import Mathlib
 public import Def.GroupTheory.Perm.Inversions1
-public import Instance.GroupTheory.Perm.Basics.Part2
+public import Def.GroupTheory.Perm.Basics.Part4
+public import Instance.Decidable.IsInvolution
 public import Notation.GroupTheory.Perm.Inversions2
 
 @[expose] public section

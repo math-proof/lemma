@@ -19,6 +19,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
+@[expose]
 def sixVertexDelta (c : ℝ) : ℝ := (2 - c ^ 2) / 2
 
 end

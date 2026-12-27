@@ -1,5 +1,5 @@
 <template>
-    <div v-finish @click.left.stop=click_left @keydown=keydown>
+    <div v-finish class="lemma-page" @click.left.stop=click_left @keydown=keydown>
         <form name=form spellcheck=false method=post :action=action>
             <input type=hidden name=module :value=module />
             <input type=hidden name=imports :value=JSON.stringify(imports) />
@@ -748,7 +748,7 @@ order by depth desc`);
                 var [index, attr] = indices;
                 switch (attr) {
                 case 'proof':
-                    var a = this.$el.querySelectorAll('a[title="caller hierarchy"]')[index];
+                    var a = this.$el.querySelectorAll('a[data-hierarchy="caller"]')[index];
                     if (a) {
                         a.focus();
                         this.select_span(a.firstChild);
@@ -759,7 +759,7 @@ order by depth desc`);
                         this.select_span(span);
                     break;
                 case 'imply':
-                    var a = this.$el.querySelectorAll('a[title="callee hierarchy"]')[index];
+                    var a = this.$el.querySelectorAll('a[data-hierarchy="callee"]')[index];
                         a.focus();
                         this.select_span(a.firstChild);
                     break;
@@ -1881,6 +1881,10 @@ const { action, href_switch, click_left, keydown } = self.globals;
 </script>
 
 <style scoped>
+.lemma-page:has(.hierarchy-link) {
+    /* Allow the last proof to scroll above its preview, even with a collapsed proof. */
+    padding-bottom: min(344px, 50vh);
+}
 .warning {
   color: #B5A642;
 }

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LinearMap.EichlerShimuraData
+import Lemma.Submodule.EichlerShimuraData
 import Theorem.LaurentSeries.ArithmeticGalois
 import Lemma.Submodule.Repartitions
 import Theorem.Int.P2MUtil

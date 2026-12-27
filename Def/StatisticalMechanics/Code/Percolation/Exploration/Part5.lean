@@ -28,6 +28,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def incidentWithinFinset (K S : Finset (Site d)) : Finset (Sym2 (Site d)) :=
   (K ×ˢ S).image (fun p => s(p.1, p.2))
 

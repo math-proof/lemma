@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LinearMap.DatumAndHonda
+import Lemma.Submodule.DatumAndHonda
 import Instance.Dieudonne_HondaSelfExt
 import Def.Dieudonne_HondaSelfExt
 

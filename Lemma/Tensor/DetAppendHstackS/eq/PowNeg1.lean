@@ -47,9 +47,9 @@ private lemma main
   _ = ([i < m + n] [j < m + n]
         (if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : Tensor α [])
-          else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
         else
-          if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
           else 0)).toMatrix.det := by
     apply congrArg Matrix.det
     apply congrArg Tensor.toMatrix
@@ -58,19 +58,16 @@ private lemma main
     apply Eq.of.All_EqGetS.fin
     intro j
     have hs : [m + n, n + m] = [m + n, m + n] := by grind
-    have delta_fin_nat {N : ℕ} (i j : Fin N) :
-      KroneckerDelta i j = KroneckerDelta (i : ℕ) (j : ℕ) := by
-      simp [KroneckerDelta, Fin.ext_iff]
     have get_block (i : Fin (m + n)) (j : Fin (n + m)) :
       id (α := Tensor α []) (blockSwap α m n)[(i : ℕ)][(j : ℕ)] =
           if (i : ℕ) < m then
             if (j : ℕ) < n then
               (0 : Tensor α [])
             else
-              ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+              ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
           else
             if (j : ℕ) < n then
-              ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+              ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
             else
               0 := by
       if hi : (i : ℕ) < m then
@@ -98,7 +95,6 @@ private lemma main
           apply Eq.trans hcell
           simp [GetElem.getElem] at he ⊢
           apply he.trans
-          simp [delta_fin_nat]
           rfl
       else
         have hrow :=
@@ -115,7 +111,6 @@ private lemma main
           apply Eq.trans hcell
           simp [GetElem.getElem] at he ⊢
           apply he.trans
-          simp [delta_fin_nat]
           rfl
         else
           have him : (i : ℕ) - m < n := by grind
@@ -136,9 +131,9 @@ private lemma main
           [j < m + n]
             (if (i : ℕ) < m then
               if (j : ℕ) < n then (0 : Tensor α [])
-              else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+              else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
             else
-              if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+              if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
               else 0))
         i
     have hR' :=
@@ -146,9 +141,9 @@ private lemma main
         (fun j : Fin (m + n) =>
           if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : Tensor α [])
-            else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
           else
-            if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
             else 0)
         j
     rw [show cast (congrArg (fun t => Tensor α [m + n, t]) (Nat.add_comm n m)) (blockSwap α m n) = cast (congrArg (Tensor α) hs) (blockSwap α m n) by congr 1]
@@ -198,18 +193,18 @@ private lemma main
         [j < m + n]
           (if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : Tensor α [])
-            else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
           else
-            if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
             else 0))
       i
     have hj := EqGetStack.fin
       (fun j : Fin (m + n) =>
         if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : Tensor α [])
-          else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
         else
-          if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
           else 0)
       j
     simp [GetElem.getElem] at hi hj ⊢
@@ -298,9 +293,9 @@ private lemma ndarray
   _ = ([i : m + n] [j : m + n]
         (if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : NDArray α [])
-          else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
         else
-          if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
           else 0)).toMatrix.det := by
     apply congrArg Matrix.det
     apply congrArg NDArray.toMatrix
@@ -309,19 +304,16 @@ private lemma ndarray
     apply Eq.of.All_EqGetS.ndarray
     intro j
     have hs : [m + n, n + m] = [m + n, m + n] := by grind
-    have delta_fin_nat {N : ℕ} (i j : Fin N) :
-      KroneckerDelta i j = KroneckerDelta (i : ℕ) (j : ℕ) := by
-      simp [KroneckerDelta, Fin.ext_iff]
     have get_block (i : Fin (m + n)) (j : Fin (n + m)) :
       id (α := NDArray α []) (ndarray_blockSwap α m n)[(i : ℕ)][(j : ℕ)] =
           if (i : ℕ) < m then
             if (j : ℕ) < n then
               (0 : NDArray α [])
             else
-              ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+              ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
           else
             if (j : ℕ) < n then
-              ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+              ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
             else
               0 := by
       if hi : (i : ℕ) < m then
@@ -349,7 +341,6 @@ private lemma ndarray
           apply Eq.trans hcell
           simp [GetElem.getElem] at he ⊢
           apply he.trans
-          simp [delta_fin_nat]
           rfl
       else
         have hrow :=
@@ -366,7 +357,6 @@ private lemma ndarray
           apply Eq.trans hcell
           simp [GetElem.getElem] at he ⊢
           apply he.trans
-          simp [delta_fin_nat]
           rfl
         else
           have him : (i : ℕ) - m < n := by grind
@@ -387,9 +377,9 @@ private lemma ndarray
           [j : m + n]
             (if (i : ℕ) < m then
               if (j : ℕ) < n then (0 : NDArray α [])
-              else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+              else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
             else
-              if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+              if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
               else 0))
         i
     have hR' :=
@@ -397,9 +387,9 @@ private lemma ndarray
         (fun j : Fin (m + n) =>
           if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : NDArray α [])
-            else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
           else
-            if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
             else 0)
         j
     rw [show cast (congrArg (fun t => NDArray α [m + n, t]) (Nat.add_comm n m)) (ndarray_blockSwap α m n) = cast (congrArg (NDArray α) hs) (ndarray_blockSwap α m n) by congr 1]
@@ -457,18 +447,18 @@ private lemma ndarray
         [j : m + n]
           (if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : NDArray α [])
-            else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
           else
-            if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
             else 0))
       i
     have hj := EqGetStack.ndarray
       (fun j : Fin (m + n) =>
         if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : NDArray α [])
-          else ↑(KroneckerDelta (i : ℕ) ((j : ℕ) - n))
+          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
         else
-          if (j : ℕ) < n then ↑(KroneckerDelta ((i : ℕ) - m) (j : ℕ))
+          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
           else 0)
       j
     simp [GetElem.getElem] at hi hj ⊢
@@ -520,4 +510,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-06
--- updated on 2026-12-24
+-- updated on 2026-12-27

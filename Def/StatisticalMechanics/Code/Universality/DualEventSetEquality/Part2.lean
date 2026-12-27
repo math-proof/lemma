@@ -26,6 +26,7 @@ namespace Universality
 variable {ω : ConfigSpace (Sym2 (Site 2))} {n : ℤ}
 
 
+@[expose]
 noncomputable def des_inducedHom (n : ℤ) (ω : ConfigSpace (Sym2 (Site 2))) :
     (openSubgraphInduce 2 (dualConfig ω) (rect 0 n 0 n)) →g
       (openSubgraphInduce 2 (des_negConfig ω) (rect 0 n (-n) 0)) where
@@ -37,6 +38,7 @@ noncomputable def des_inducedHom (n : ℤ) (ω : ConfigSpace (Sym2 (Site 2))) :
     exact (des_isOpenEdge_dual_iff ω (x : Site 2) (y : Site 2)).1 hxy
 
 
+@[expose]
 noncomputable def des_inducedHomInv (n : ℤ) (ω : ConfigSpace (Sym2 (Site 2))) :
     (openSubgraphInduce 2 (des_negConfig ω) (rect 0 n (-n) 0)) →g
       (openSubgraphInduce 2 (dualConfig ω) (rect 0 n 0 n)) where

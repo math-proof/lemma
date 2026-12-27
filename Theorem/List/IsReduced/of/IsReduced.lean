@@ -3,7 +3,8 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ReflectionIdentificationGenuine
 public import Theorem.Nat.StrongExchangeForBruhat
-public import Lemma.List.IsReducedDrop.of.IsReduced
+public import Lemma.List.IsReduced_Drop.of.IsReduced
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionWiring
 open CoxeterReflectionId
 
 

@@ -40,6 +40,7 @@ noncomputable def square : PeriodicGraph (Site 2) where
   locallyFinite := Lattice.instLocallyFinite 2
 
 
+@[expose]
 def triangularStep (i : Fin 3) : Site 2 :=
   ![![1, 0], ![0, 1], ![-1, 1]] i
 

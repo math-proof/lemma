@@ -25,6 +25,7 @@ open StatMech.Ising
 variable {d k : Nat}
 
 
+@[expose]
 noncomputable def isingTorusShiftedPartitionLineDeriv
     (beta : Real) (h : IsingDyadicTorus d k → Real) (t : Real) : Real :=
   ∑ sigma : ConfigSpace (IsingDyadicTorus d k),

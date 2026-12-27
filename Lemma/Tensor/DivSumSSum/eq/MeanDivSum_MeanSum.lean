@@ -1,8 +1,9 @@
 import Lemma.Tensor.MeanDiv.eq.DivMean
 import Lemma.Tensor.Sum.eq.Zero
 import Lemma.Tensor.Div.eq.DivDivS.of.Ne_0
-import Def.Data.Tensor.Mean
-import Def.Data.Tensor.Sum
+import Lemma.Nat.Div.eq.HDiv
+import Instance.Coe.Tensor.Tensor
+import Instance.Data.Nat.Nat
 open Tensor Vector Bool Nat
 set_option maxHeartbeats 250000
 
@@ -56,4 +57,4 @@ private lemma main
 
 
 -- created on 2025-08-29
--- updated on 2026-10-26
+-- updated on 2026-12-27

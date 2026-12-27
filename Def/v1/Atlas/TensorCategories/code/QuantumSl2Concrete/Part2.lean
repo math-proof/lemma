@@ -11,10 +11,12 @@ public import Mathlib.Algebra.RingQuot
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Def.v1.Atlas.TensorCategories.code.QuantumSl2.Part2
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2
-public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part3
+public import Def.v1.Atlas.TensorCategories.code.QuantumSl2Concrete
+public import Instance.Finite.Type.SmallQuantumSl2
+public import Instance.FiniteDimensional.Type.SmallQuantumSl2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean -/
 /-

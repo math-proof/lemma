@@ -23,6 +23,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def atLeastTwoInfinite (d : ℕ) : Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | 2 ≤ numInfiniteClusters d ω}
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.ValuationSubring.ResidueValuationSubring
+import Lemma.Ideal.ResidueValuationSubring
 import Theorem.Int.P2MUtil
 open IsLocalRing
 

@@ -25,6 +25,7 @@ namespace FK
 open StatMech.Lattice StatMech.Percolation
 
 
+@[expose]
 noncomputable def fkThetaFree (d : ℕ) {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) : ℝ :=
   ((freeInfiniteVolume d hp hp1 hq : ProbabilityMeasure (ConfigSpace (Sym2 (Site d)))) :
       Measure (ConfigSpace (Sym2 (Site d)))).real (percolationEvent d)

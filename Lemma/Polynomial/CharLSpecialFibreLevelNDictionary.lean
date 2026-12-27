@@ -1,7 +1,7 @@
 import Mathlib
 import Theorem.HahnSeries.QAdicPlaceMod
-import Lemma.LaurentSeries.CharLFrobeniusGeomLevel
-import Lemma.Finsupp.SpecializeModuli
+import Lemma.PowerSeries.CharLFrobeniusGeomLevel
+import Lemma.Scheme.SpecializeModuli
 import Def.AlgebraicCurve_PlaceEvaluation
 import Def.ModularCurve_CharLSpecialFibreLevelNDictionary
 

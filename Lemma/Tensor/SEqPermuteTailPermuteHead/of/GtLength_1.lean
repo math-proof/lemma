@@ -1,5 +1,8 @@
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.List.RotateRotate.eq.Rotate_Add
@@ -130,7 +133,7 @@ private lemma ndarray
 -- imply
   (X.permuteHead s.length).permuteTail s.length ≃ X := by
 -- proof
-  unfold NDArray.permuteTail NDArray.permuteHead
+  unfold NDArray.permuteTail NDArray.permuteHead Function.map
   simp
   apply SEq.of.SEqDataS.Eq.ndarray
   ·

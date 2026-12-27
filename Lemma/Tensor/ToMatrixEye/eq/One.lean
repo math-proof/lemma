@@ -34,7 +34,6 @@ private lemma ndarray
     fin_cases k
     simp only [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.eye]
     congr 2
-    all_goals apply Fin.ext
     all_goals simp [List.prod_cons]
   rw [h]
   apply Eq.trans (GetEye.eq.Delta.ndarray (α := α) i j)
@@ -57,4 +56,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-05
--- updated on 2026-12-20
+-- updated on 2026-12-27

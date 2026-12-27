@@ -1,6 +1,6 @@
 import Lemma.Bool.Function.All
 import Lemma.Bool.Imp.Imp
-import Syntax.Logic.Quantifier.Part4
+import Syntax.Logic.Quantifier.ExistsInWhere
 open Bool
 
 

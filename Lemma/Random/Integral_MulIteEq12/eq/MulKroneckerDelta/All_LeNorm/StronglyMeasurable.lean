@@ -1,4 +1,3 @@
-import Def.Nat.Type.Type
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Real.LeNorm_Mul1.of.All_LeNorm
 import Lemma.Real.StronglyMeasurable_Eq12
@@ -23,14 +22,14 @@ private lemma main
   (y y' : 𝒮) :
 -- imply
   ∫ z, (if z.2.1 = y then (1:ℝ) else 0) * g z ∂(M.stageK θ y') =
-    (KroneckerDelta y' y : ℝ) * ∫ z, g z ∂(M.stageK θ y') := by
+    (Bool.toNat (y' = y) : ℝ) * ∫ z, g z ∂(M.stageK θ y') := by
 -- proof
   have hm : StronglyMeasurable (fun z : ℝ × 𝒮 × 𝒜 => (if z.2.1 = y then (1:ℝ) else 0) * g z) :=
     (StronglyMeasurable_Eq12 y).mul h₀
   rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable (M := M) hm
     (LeNorm_Mul1.of.All_LeNorm (p := (fun z : ℝ × 𝒮 × 𝒜 => z.2.1 = y)) hC) θ,
     Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable (M := M) h₀ hC θ]
-  by_cases h : y' = y <;> simp [h, KroneckerDelta]
+  by_cases h : y' = y <;> simp [h]
 
 
 -- created on 2026-11-04

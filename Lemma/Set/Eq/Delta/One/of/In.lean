@@ -10,7 +10,7 @@ private lemma main
 -- given
   (h : x ∈ ({0, 1} : Set ℕ)) :
 -- imply
-  KroneckerDelta 1 x = x := by
+  Bool.toNat (1 = x) = x := by
 -- proof
   rw [Delta.eq.Ite]
   obtain rfl | rfl := OrEqS.of.In_Finset h

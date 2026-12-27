@@ -24,9 +24,11 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def ghost : Option V := none
 
 
+@[expose]
 def withGhost : SimpleGraph (Option V) where
   Adj a b :=
     match a, b with

@@ -26,6 +26,7 @@ open DecisionTree
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def revealment (ν : E → Bool → ℝ) (T : DecisionTree E) (e : E) : ℝ :=
   reveal ν T e
 

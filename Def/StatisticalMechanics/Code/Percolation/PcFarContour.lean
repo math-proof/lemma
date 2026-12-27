@@ -40,6 +40,7 @@ open StatMech.Lattice
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 def pcFar_ExitHeadsFar (ω : ConfigSpace (Sym2 (Site 2)))
     (hfin : (cluster 2 ω (origin 2)).Finite) : Prop :=
   ∃ R : ℕ, cluster 2 ω (origin 2) ⊆ box 2 R ∧

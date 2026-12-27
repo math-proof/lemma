@@ -29,11 +29,13 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def umEar_windowRight (K : Set (Site 2)) (e : Dart) (a b : ℕ) : ℤ := by
   classical
   exact (((Finset.Ico a b).filter (fun i => turnZ K ((dartNext K)^[i] e) = 1)).card : ℤ)
 
 
+@[expose]
 noncomputable def umEar_windowLeft (K : Set (Site 2)) (e : Dart) (a b : ℕ) : ℤ := by
   classical
   exact (((Finset.Ico a b).filter (fun i => turnZ K ((dartNext K)^[i] e) = -1)).card : ℤ)

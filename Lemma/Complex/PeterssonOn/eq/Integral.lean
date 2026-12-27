@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.CuspForm.PeterssonOn
+import Lemma.Complex.PeterssonOn
 open MeasureTheory Matrix
 open scoped MatrixGroups ModularForm
 open CuspForm

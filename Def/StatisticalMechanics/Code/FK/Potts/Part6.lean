@@ -21,6 +21,7 @@ namespace Potts
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def pottsPMF (q : ℕ) [NeZero q] (β J : ℝ) : PMF (V → Fin q) :=
   PMF.ofFintype (fun σ => ENNReal.ofReal (pottsProb G q β J σ)) <| by
     rw [← ENNReal.ofReal_sum_of_nonneg fun σ _ => pottsProb_nonneg G q β J σ,

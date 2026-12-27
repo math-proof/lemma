@@ -26,6 +26,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {T : α → α} {f 
 variable [IsFiniteMeasure μ]
 
 
+@[expose]
 noncomputable def birkhoffLimit (T : α → α) (f : α → ℝ) (x : α) : ℝ := (fStar T f x).toReal
 
 

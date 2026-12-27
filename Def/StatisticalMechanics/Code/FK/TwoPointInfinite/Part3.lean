@@ -29,6 +29,7 @@ open StatMech.Lattice
 variable {E : Type*} [Countable E]
 
 
+@[expose]
 def boxConnEvent (d n : ℕ) (x y : boxVerts d n) : Set (ConfigSpace (Sym2 (Site d))) :=
   boxRestrict d n ⁻¹' (connEvent (boxGraph d n) x y)
 

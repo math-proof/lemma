@@ -129,7 +129,7 @@ private lemma main
               rw [GetCast.eq.Get.of.Eq.fin]
               ·
                 simp [h_cast.symm]
-                simp [ValCast.eq.Val.of.Eq h_cast]
+                simp [Nat.ValCast.eq.Val.of.Eq h_cast]
                 simp [DropEraseIdx.eq.AppendDropTake.of.Ge h_k]
                 let h_lt : (↑q * s[k] + ↑j) * (((s.take ↑d).drop (k + 1)).prod * (s.drop (↑d + 1)).prod) + ↑r < (⟨↑↑i, ↑(s.take (↑d + 1)).prod, ↑s[d]⟩ : Slice).length (s.take (↑d + 1)).prod * (s.drop (↑d + 1)).prod := by
                   simp
@@ -169,33 +169,29 @@ private lemma main
                 repeat rw [Add_Add.eq.AddAdd]
                 rw [AddAdd.eq.Add_Add.comm]
                 conv_rhs => rw [AddAdd.eq.Add_Add.comm]
-                simp
-                rw [Mul_Mul.eq.MulMul] at h_qₐ_div h_rₐ_mod
-                rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₐ_div
+                rw [Nat.AddAdd.eq.Add_Add]
+                rw [Nat.Mul_Mul.eq.MulMul] at h_qₐ_div h_rₐ_mod
+                rw [Nat.DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₐ_div
                 simp at h_rₐ_mod
                 simp [h_rₐ_mod]
                 simp [DropEraseIdx.eq.AppendDropTake.of.Ge h_k] at h_q_div h_r_mod
                 rw [DropEraseIdx.eq.Drop.of.Lt h_k] at h_q'_div h_r'_mod
                 simp [h_r_mod, h_r'_mod]
-                rw [AddMulS.eq.MulAdd]
-                rw [Mul_Mul.eq.MulMul]
-                simp [AddMulS.eq.MulAdd]
-                left
-                rw [Mul_Mul.eq.MulMul]
-                simp [AddMulS.eq.MulAdd]
-                left
+                rw [Nat.AddMulS.eq.MulAdd]
+                rw [Nat.Mul_Mul.eq.MulMul]
                 simp [h_qₐ_div]
-                repeat rw [MulAdd.eq.AddMulS]
-                rw [AddAdd.eq.Add_Add.comm]
-                conv_rhs => rw [AddAdd.eq.Add_Add.comm]
+                repeat rw [Nat.MulAdd.eq.AddMulS]
+                rw [Nat.AddAdd.eq.Add_Add.comm]
+                conv_rhs => rw [Nat.AddAdd.eq.Add_Add.comm]
                 simp [h_q_div, h_r_mod]
                 simp [h_qₑ_div]
                 simp [h_q'_div, h_r'_mod]
-                simp [Div.eq.Zero.of.Lt h_i]
-                simp [DivDiv.eq.Div_Mul.comm]
+                simp [Nat.Div.eq.Zero.of.Lt h_i]
+                simp [Nat.DivDiv.eq.Div_Mul.comm]
                 rw [DivMod_Mul.eq.ModDiv.comm]
+                ring
               ·
-                simp [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength d.isLt i.isLt]
+                convert MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength d.isLt i.isLt using 2 <;> simp
             ·
               exact h_qₑrₑ
           ·
@@ -213,4 +209,5 @@ private lemma main
 
 
 -- created on 2025-11-28
+-- updated on 2026-12-27
 -- updated on 2026-10-26

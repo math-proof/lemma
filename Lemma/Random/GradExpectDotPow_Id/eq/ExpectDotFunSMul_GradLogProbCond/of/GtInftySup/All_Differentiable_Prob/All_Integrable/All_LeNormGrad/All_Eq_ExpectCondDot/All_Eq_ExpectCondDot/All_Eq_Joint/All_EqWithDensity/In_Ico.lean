@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Def.Data.List.List.Basic
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Expect_DotPow_Id.eq.Integral_DotPow_Id_Deriv
@@ -85,7 +85,7 @@ private lemma avg_Kf_clip
       have hbind : M.K θ z = (M.trans z.2).toMeasure.bind (M.stageK θ) := by
         rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
         simp [Model.transK]
-      rw [hbind, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+      rw [hbind, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
       refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
       exact ih y
     have hfun : (fun z : (ℝ × 𝒮 × 𝒜) =>
@@ -129,7 +129,7 @@ private lemma Kf_succ_eq_Wkd
   have hbind : M.K θ z = (M.trans z.2).toMeasure.bind (M.stageK θ) := by
     rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
     simp [Model.transK]
-  rw [hbind, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+  rw [hbind, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   exact avg_Kf_clip (M := M) R θ j y
 
@@ -158,7 +158,7 @@ private lemma integral_comp_stageK
   have : IsProbabilityMeasure ((M θ).map (s t)) := inferInstance
   rw [← integral_map (μ := M θ) ht.aemeasurable hf.aestronglyMeasurable,
       Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity (M := M) h₀ θ t,
-      Integral.eq.Integral_Integral.of.Integrable_Bind
+      Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
         (Integrable.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hC))]
 
 /--

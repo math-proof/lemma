@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.GroupTheory.Perm.Basics.Part2
+public import Def.GroupTheory.Perm.Basics.Part4
+public import Instance.Decidable.IsInvolution
 public import Def.Combinatorics.Young.Definitions
 
 public section

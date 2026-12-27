@@ -20,6 +20,7 @@ namespace StatMech
 
 namespace IsingFK
 
+@[expose]
 noncomputable def isingBetaC (d : ℕ) : ℝ :=
   betaC (Ising.magnetization d)
 

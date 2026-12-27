@@ -39,6 +39,7 @@ open StatMech.Lattice
 open Classical in
 
 
+@[expose]
 noncomputable def jc10core_topWallCount (c : Site 2) {x y : Site 2}
     (w : (hypercubicLattice 2).Walk x y) : ℕ :=
   w.edges.countP (fun e => decide (jc10core_topWallEdge c e))

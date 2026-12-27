@@ -65,6 +65,7 @@ function firstMeaningful(nodes) {
 
 function nameText(node) {
   if (!node) return "";
+  if (cls(node) === "LeanProperty" && node.isUniverseApplication) return nameText(node.lhs);
   if (cls(node) === "LeanToken") return node.text || "";
   if (cls(node) === "LeanProperty" || cls(node) === "LeanGet")
     return (node.args || []).map(nameText).filter(Boolean).join(".");
@@ -107,6 +108,8 @@ const UNICODE_TYPE_ALIASES = {
   "ℚ": "Rat",
   "ℂ": "Complex",
   "ℝ*": "Hyperreal",
+  "𝟙_": "TensorUnit",
+  "𝟙": "Id",
 };
 
 function tokenClassName(text) {
@@ -150,14 +153,16 @@ function withElidedTokens(node, names, fn) {
     if (cls(n) === "LeanToken") {
       const parent = n.parent;
       const isFieldName = parent && cls(parent) === "LeanProperty" && parent.rhs === n;
-      if (!isFieldName && bound.has(n.text) && isElidedTypeVariable(n.text)) tokens.push(n);
+      // Preserve the distinction before fingerprinting strips trailing underscores.
+      if (!isFieldName && (n.text === "𝟙_" || n.text === "𝟙" ||
+          (bound.has(n.text) && isElidedTypeVariable(n.text)))) tokens.push(n);
       return;
     }
     seen.add(n);
     for (const child of n.args || []) collect(child);
   })(node);
   const saved = tokens.map((token) => token.text);
-  for (const token of tokens) token.text = "_α";
+  for (const token of tokens) token.text = UNICODE_TYPE_ALIASES[token.text] ?? "_α";
   try {
     return fn();
   } finally {
@@ -169,7 +174,7 @@ function withElidedTokens(node, names, fn) {
 
 function fingerprintToken(node, binders) {
   if (typeof node.toJSON !== "function") return "";
-  const json = binders?.length
+  const json = binders?.length || String(node).includes("𝟙")
     ? withElidedTokens(node, binders, () => node.toJSON())
     : node.toJSON();
   try {

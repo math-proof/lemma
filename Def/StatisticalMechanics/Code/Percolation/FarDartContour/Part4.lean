@@ -40,6 +40,7 @@ open StatMech.Lattice
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 noncomputable def fdc_farLeftExitDart (hfin : (cluster 2 ω (origin 2)).Finite) (R : ℕ) : Dart where
   tail := leftAxisSite (fdc_leftExitIdx (ω := ω) hfin R)
   head := leftAxisSite (fdc_leftExitIdx (ω := ω) hfin R + 1)

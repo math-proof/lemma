@@ -54,10 +54,13 @@ public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
-public import Instance.EnoughProjectives.Brace
-public import Instance.FiniteTensorCategory.Type.Brace
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
-public import Instance.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part2
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
+public import Theorem.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
+public import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part2
+public import Instance.HasNonZeroUnit.Type
 public section
 set_option maxHeartbeats 800000
 

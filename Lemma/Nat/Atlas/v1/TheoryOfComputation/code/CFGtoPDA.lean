@@ -1,6 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.ContextFree.Part4
+public import Def.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
+public import Inductive.CFGtoPDA.DerivesIn'.refl.stepProducesDerivesIn'
+public import Inductive.CFGtoPDA.StepCount.refl.stepStep_C1C2StepCount
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 set_option maxHeartbeats 800000

@@ -21,10 +21,12 @@ namespace OSSS.Monotonic
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def condNorm (μ : ConfigSpace E → ℝ) (F : Finset E) (η : ConfigSpace E) : ℝ :=
   ∑ ω, if Agree F η ω then μ ω else 0
 
 
+@[expose]
 noncomputable def condMass (μ : ConfigSpace E → ℝ) (F : Finset E) (η : ConfigSpace E) :
     ConfigSpace E → ℝ :=
   fun ω => (if Agree F η ω then μ ω else 0) / condNorm μ F η

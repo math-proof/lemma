@@ -1,8 +1,5 @@
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.LinearAlgebra.Vandermonde
-import Lemma.Matrix.DetOfVecCons2_FunPow.eq.MulMulMulPowSProd
-open Matrix Finset Nat
+import Lemma.Matrix.DetVstack_Stack_MulPowS.eq.MulMulMul_Pow_Choose_2_Prod_Factorial
+open Matrix Nat
 
 
 @[path]
@@ -12,14 +9,15 @@ private lemma vandermonde_n2
 -- given
   (_h : n > 0) :
 -- imply
-  (Matrix.of (Matrix.vecCons (fun j : Fin (n + 2) => r ^ (j : ℕ)) (Matrix.vecCons (fun j : Fin (n + 2) => (j : ℝ) * r ^ (j : ℕ))
-      (fun (i : Fin n) (j : Fin (n + 2)) => (j : ℝ) ^ (i : ℕ))))).det =
+  have : Fact (2 + n = n + 2) := ⟨Nat.add_comm 2 n⟩
+  (Matrix.vstack (m := 2) (m' := n)
+    ([i < 2] [j < n + 2] (j : ℝ) ^ (i : ℕ) * r ^ (j : ℕ))
+    ([i < n] [j < n + 2] (j : ℝ) ^ (i : ℕ)) : ℝ ^ [n + 2, n + 2]).det =
     r * (1 - r) ^ (2 * n) * ∏ j < n, (j ! : ℝ) := by
 -- proof
-  have := DetOfVecCons2_FunPow.eq.MulMulMulPowSProd (n := n) (x₁ := r) (x₂ := 1)
-  simp only [one_pow, mul_one] at this
-  linear_combination this
+  simpa only [one_pow, mul_one] using
+    DetVstack_Stack_MulPowS.eq.MulMulMul_Pow_Choose_2_Prod_Factorial (n := n) (x₁ := r) (x₂ := 1)
 
 
 -- created on 2026-09-27
--- updated on 2026-11-21
+-- updated on 2026-12-27

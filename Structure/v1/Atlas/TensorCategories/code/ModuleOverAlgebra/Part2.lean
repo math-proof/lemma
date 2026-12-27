@@ -26,8 +26,6 @@ open Category MonoidalCategory MonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-attribute [reassoc (attr := simp)] Definition_2_9_5.act_assoc Definition_2_9_5.act_unit
-
 /-- A bundled module hom between two `A`-modules `(M₁, p₁)` and `(M₂, p₂)`: a morphism
 `hom : M₁ ⟶ M₂` together with the commutativity condition with the actions. -/
 @[ext]

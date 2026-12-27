@@ -28,6 +28,7 @@ open StatMech.RSW.Box
 open StatMech.Universality
 
 
+@[expose]
 def jsi_leftRegion (col : ℤ → ℤ) (α β c d : ℤ) : Set (Site 2) :=
   {z | z ∈ rect α β c d ∧ z 0 ≤ col (z 1)}
 

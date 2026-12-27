@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 open Set SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierB/BoxGraphPath.lean -/
 /-

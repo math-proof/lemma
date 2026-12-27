@@ -1,6 +1,6 @@
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel
 
 
@@ -62,7 +62,7 @@ private lemma main
       ((M.trans w.2).toMeasure.bind (M.stageK θ)) :=
     Integrable.of_bound hg.aestronglyMeasurable ((1 - γ)⁻¹ * |R|)
       (Filter.Eventually.of_forall fun z => hV0b z.2.1)
-  rw [Integral.eq.Integral_Integral.of.Integrable_Bind (κ := M.stageK θ)
+  rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind (κ := M.stageK θ)
     (μ := (M.trans w.2 : Measure 𝒮)) hint]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   apply integral_V0_stageK (M := M) R θ y

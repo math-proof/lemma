@@ -1,4 +1,4 @@
-import Lemma.Finset.Eq.of.In.In.In_Conditionset
+import Lemma.Finset.Eq.In.In.In_Conditionset
 open Finset Stirling.conditionset
 
 
@@ -15,7 +15,7 @@ private lemma main
   ·
     rintro ⟨⟨x, hx, rfl⟩, hmem⟩
     obtain ⟨j, -, hj⟩ := Finset.mem_image.mp hmem
-    have hout : ∀ i, i ≠ j → n ∉ x i := fun i hi hni => hi (Eq.of.In.In.In_Conditionset hx hni (by rw [hj]; exact Finset.mem_singleton_self n))
+    have hout : ∀ i, i ≠ j → n ∉ x i := fun i hi hni => hi (Eq.In.In.In_Conditionset hx hni (by rw [hj]; exact Finset.mem_singleton_self n))
     refine ⟨Finset.univ.image (fun i : Fin k => x (j.succAbove i)), ⟨fun i => x (j.succAbove i), ⟨?_, ?_, ?_⟩, rfl⟩, ?_⟩
     ·
       ext a

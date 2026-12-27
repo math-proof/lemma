@@ -1,6 +1,6 @@
 module
-public import Lemma.ENNReal.In.inf.EReal.eq.In_SetOfAnd_Sum.eq.One_And.inf.ToEReal.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0
-public import Lemma.ENNReal.LowerSemicontinuous.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0
+public import Lemma.Real.In.inf.EReal.eq.In_SetOfAnd_Sum.eq.One_And.inf.ToEReal.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0
+public import Lemma.Real.LowerSemicontinuous.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0
 public import Lemma.Real.Limsup.le.NegIn_SetOfAll_Ge_0AndSum.eq.OneAndIn.inf.ToEReal.of.All_GtToReal_0
 public import Lemma.Real.Negν.in.SetOfAll_Geν0AndSum_ν.eq.OneAndInν.inf.ToEReal.le.Liminf.of.IsOpen.All_GtToReal_0
 public import Structure.v1.Atlas.Probability.code.LargeDeviations
@@ -17,10 +17,10 @@ private lemma satisfiesLDP [Fintype α] [DecidableEq α] [MeasurableSpace α] [M
   SatisfiesLDP (fun n => Measure.map (fun ω : Fin n → α => fun a => (countVec ω a : ℝ) / n) (Measure.pi fun _ : Fin n => μ.toMeasure)) I := by
 -- proof
   refine ⟨?_, ?_, ?_⟩
-  · exact ⟨LowerSemicontinuous.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 h_μ h_on h_out⟩
+  · exact ⟨Real.LowerSemicontinuous.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 h_μ h_on h_out⟩
   ·
     intro U hU
-    rw [In.inf.EReal.eq.In_SetOfAnd_Sum.eq.One_And.inf.ToEReal.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 h_μ h_on h_out]
+    rw [Real.In.inf.EReal.eq.In_SetOfAnd_Sum.eq.One_And.inf.ToEReal.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 h_μ h_on h_out]
     have heq : (fun n : ℕ => ((n : ℕ) : EReal)⁻¹ * ENNReal.log ((Measure.map (fun ω : Fin n → α => fun a => (countVec ω a : ℝ) / n) (Measure.pi fun _ : Fin n => μ.toMeasure)) U)) = (fun n : ℕ => (n : EReal)⁻¹ * ENNReal.log ((Measure.pi fun _ : Fin n => μ.toMeasure) {ω : Fin n → α | (fun a => (countVec ω a : ℝ) / n) ∈ U})) := by
       ext n
       have hf : Measurable (fun ω : Fin n → α => fun a => (countVec ω a : ℝ) / n) := measurable_of_finite _
@@ -29,7 +29,7 @@ private lemma satisfiesLDP [Fintype α] [DecidableEq α] [MeasurableSpace α] [M
     simpa [heq] using Negν.in.SetOfAll_Geν0AndSum_ν.eq.OneAndInν.inf.ToEReal.le.Liminf.of.IsOpen.All_GtToReal_0 h_μ hU
   ·
     intro F hF
-    rw [In.inf.EReal.eq.In_SetOfAnd_Sum.eq.One_And.inf.ToEReal.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 h_μ h_on h_out]
+    rw [Real.In.inf.EReal.eq.In_SetOfAnd_Sum.eq.One_And.inf.ToEReal.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 h_μ h_on h_out]
     have heq : (fun n : ℕ => ((n : ℕ) : EReal)⁻¹ * ENNReal.log ((Measure.map (fun ω : Fin n → α => fun a => (countVec ω a : ℝ) / n) (Measure.pi fun _ : Fin n => μ.toMeasure)) F)) = (fun n : ℕ => (n : EReal)⁻¹ * ENNReal.log ((Measure.pi fun _ : Fin n => μ.toMeasure) {ω : Fin n → α | (fun a => (countVec ω a : ℝ) / n) ∈ F})) := by
       ext n
       have hf : Measurable (fun ω : Fin n → α => fun a => (countVec ω a : ℝ) / n) := measurable_of_finite _

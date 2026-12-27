@@ -1,6 +1,7 @@
 module
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part6
+public import Def.StatisticalMechanics.Code.FrontierA.GrahamCutLatticeCounterexample.Part6
+public import Instance.Decidable.GrahamK23RootCutSupported
 open Finset
 
 

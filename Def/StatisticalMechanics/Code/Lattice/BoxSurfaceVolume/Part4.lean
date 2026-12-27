@@ -19,6 +19,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def boxSV_edgeF (d n : ℕ) : Finset (Site d × Site d) :=
   ((boxSV_boxF d n) ×ˢ (boxSV_boxF d n)).filter
     (fun p => (∑ i, (p.1 i - p.2 i).natAbs) = 1)

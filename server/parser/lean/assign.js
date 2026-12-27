@@ -43,6 +43,19 @@ export class LeanAssign extends LeanBinary {
         return '';
     }
 
+    get isLocalLet() {
+        // LeanHave and LeanSet also inherit from LeanLet.
+        return this.parent?.constructor === L.LeanLet && !this.parent.inst;
+    }
+
+    latexArgs(syntax) {
+        const signature = this.lhs;
+        if (this.isLocalLet && signature instanceof L.LeanColon &&
+            !(signature.lhs instanceof L.LeanCaret) && !signature.rhs.isProp({}))
+            return [signature.lhs.toLatex(syntax), this.rhs.toLatex(syntax)];
+        return super.latexArgs(syntax);
+    }
+
     echo() {
         this.rhs.echo();
         if (this.lhs && typeof this.lhs.echo === 'function') this.lhs.echo();
@@ -70,6 +83,11 @@ export class LeanAssign extends LeanBinary {
     }
 
     insert_newline(caret, newline_count, indent, next) {
+        // An aligned term body closes the assignment before argument continuation.
+        if (caret === this.rhs && !(caret instanceof L.LeanCaret) &&
+            this.parent instanceof L.LeanLet && this.parent.letColumn === indent &&
+            this.parent.args.length === 1 && next !== ')')
+            return this.parent.startTermBody(indent, newline_count);
         // `lemma … :=\nby` with `by` back at the declaration column.
         // `lemma … :=\n-- proof\nvariational` — the lookahead skips the comment,
         // so `next` is the proof term. Keep the hole; a new declaration does not.

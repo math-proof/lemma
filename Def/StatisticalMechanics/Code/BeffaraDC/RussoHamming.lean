@@ -23,6 +23,7 @@ open ConfigSpace Function Finset
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def expect (p : ℝ) (f : ConfigSpace E → ℝ) : ℝ :=
   ∑ ω, f ω * configWeight p ω
 

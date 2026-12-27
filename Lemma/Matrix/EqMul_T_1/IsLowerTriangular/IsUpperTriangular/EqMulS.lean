@@ -20,7 +20,7 @@ private noncomputable def pluU {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : Matr
 private lemma swapMatrix_mul_apply
   {n : ℕ} (i j : Fin n) (A : Matrix (Fin n) (Fin n) ℂ) (a b : Fin n) :
   (swapMatrix (α := ℂ) i j * A) a b = A (Equiv.swap i j a) b := by
-  simp only [swapMatrix, Matrix.mul_apply, Matrix.of_apply, KroneckerDelta]
+  simp only [swapMatrix, Matrix.mul_apply, Matrix.of_apply]
   rw [Finset.sum_eq_single (Equiv.swap i j a)
     (fun k _ hk => by simp [hk.symm, Bool.toNat])
     (fun h => absurd (Finset.mem_univ _) h)]
@@ -31,7 +31,7 @@ private lemma swapMatrix_mul_self
   swapMatrix (α := ℂ) i j * swapMatrix (α := ℂ) i j =
     (1 : Matrix (Fin n) (Fin n) ℂ) := by
   ext a b
-  simp only [swapMatrix, Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply, KroneckerDelta]
+  simp only [swapMatrix, Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply]
   rw [Finset.sum_eq_single (Equiv.swap i j a)
     (fun k _ hk => by simp [hk.symm, Bool.toNat])
     (fun h => absurd (Finset.mem_univ _) h)]
@@ -271,7 +271,7 @@ private lemma swapMatrix_transpose_eq
   {n : ℕ} (i j : Fin n) :
   (swapMatrix (α := ℂ) i j)ᵀ = swapMatrix (α := ℂ) i j := by
   ext a b
-  simp only [swapMatrix, Matrix.transpose_apply, Matrix.of_apply, KroneckerDelta]
+  simp only [swapMatrix, Matrix.transpose_apply, Matrix.of_apply]
   have hiff : Equiv.swap i j b = a ↔ Equiv.swap i j a = b := by
     constructor
     ·

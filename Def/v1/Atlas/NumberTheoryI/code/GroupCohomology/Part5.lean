@@ -11,6 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
+public import Mathlib.RepresentationTheory.Induced
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.ExactFunctor

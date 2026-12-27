@@ -442,7 +442,7 @@ private lemma ndarray
           rw [flatten_apply_cast (i := qₑ) (j := rₑ) (hz := h_qₑrₑ)]
           rw [flatten_apply_cast (i := qₐ) (j := rₐ) (hz := h_qₐrₐ)]
           unfold NDArray.rotate
-          dsimp only
+          dsimp only [Function.map]
           repeat rw [cast_apply_any]
           all_goals (try (simp [List.prod_append, Rotate.eq.AppendDrop__Take]; done))
           simp only [GetElem.fin]

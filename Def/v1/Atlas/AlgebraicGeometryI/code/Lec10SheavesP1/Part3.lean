@@ -39,7 +39,6 @@ def AlgebraicGeometry.Scheme.IsLocallyFreeSheaf (X : Scheme.{u})
     (F : X.Modules) (n : ℕ) : Prop :=
   ∃ (𝒰 : @Scheme.OpenCover.{u} X), Nonempty (∀ (i : 𝒰.I₀),
     F.restrict (𝒰.f i) ≅
-      @SheafOfModules.free.{u} (Opens (𝒰.X i)) _ _ (𝒰.X i).ringCatSheaf _ _ _
-        (ULift.{u} (Fin n)))
+      SheafOfModules.free (ULift.{u} (Fin n)))
 
 end

@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.AlgHom.Points
+import Lemma.Submodule.Points
 import Instance.PDivisibleGroup_CompletedPoints
 
 set_option autoImplicit false

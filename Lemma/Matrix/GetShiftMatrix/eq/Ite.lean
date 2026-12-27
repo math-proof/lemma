@@ -12,27 +12,27 @@ private lemma main
 -- imply
   (shiftMatrix (α := α) i₀ j₀) i j =
     if (i₀ : ℕ) = (j₀ : ℕ) then
-      (KroneckerDelta (i : ℕ) (j : ℕ) : α)
+      (Bool.toNat ((i : ℕ) = (j : ℕ)) : α)
     else if (i₀ : ℕ) < (j₀ : ℕ) then
       if (i : ℕ) = (j₀ : ℕ) then
-        (KroneckerDelta (i₀ : ℕ) (j : ℕ) : α)
+        (Bool.toNat ((i₀ : ℕ) = (j : ℕ)) : α)
       else if (i₀ : ℕ) ≤ (i : ℕ) ∧ (i : ℕ) < (j₀ : ℕ) then
-        (KroneckerDelta ((i : ℕ) + 1) (j : ℕ) : α)
+        (Bool.toNat (((i : ℕ) + 1) = (j : ℕ)) : α)
       else
-        (KroneckerDelta (i : ℕ) (j : ℕ) : α)
+        (Bool.toNat ((i : ℕ) = (j : ℕ)) : α)
     else
       if (j : ℕ) = (i₀ : ℕ) then
-        (KroneckerDelta (i : ℕ) (j₀ : ℕ) : α)
+        (Bool.toNat ((i : ℕ) = (j₀ : ℕ)) : α)
       else if (j₀ : ℕ) ≤ (j : ℕ) ∧ (j : ℕ) < (i₀ : ℕ) then
-        (KroneckerDelta (i : ℕ) ((j : ℕ) + 1) : α)
+        (Bool.toNat ((i : ℕ) = ((j : ℕ) + 1)) : α)
       else
-        (KroneckerDelta (i : ℕ) (j : ℕ) : α) := by
+        (Bool.toNat ((i : ℕ) = (j : ℕ)) : α) := by
 -- proof
   rw [GetShiftMatrix.eq.DeltaShiftRow i₀ j₀ i j]
   have hδ :
-    KroneckerDelta (i.shiftRow i₀ j₀) j =
-      KroneckerDelta (i.shiftRow i₀ j₀ : ℕ) (j : ℕ) := by
-    simp [KroneckerDelta, Bool.toNat, Fin.ext_iff]
+    Bool.toNat ((i.shiftRow i₀ j₀) = j) =
+      Bool.toNat ((i.shiftRow i₀ j₀ : ℕ) = (j : ℕ)) := by
+    simp [ Bool.toNat, Fin.ext_iff]
   have hrow :
     (i.shiftRow i₀ j₀ : ℕ) =
       if (i : ℕ) = (j₀ : ℕ) then

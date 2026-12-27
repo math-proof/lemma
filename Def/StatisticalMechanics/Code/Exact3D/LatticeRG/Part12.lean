@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def reflectCoordinatesSite {d : ℕ} (ε : CoordinateReflection d) (x : Site d) :
     Site d :=
   fun i => if ε i then -x i else x i

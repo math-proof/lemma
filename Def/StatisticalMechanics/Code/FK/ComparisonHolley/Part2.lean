@@ -33,6 +33,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 open StatMech
 
 
+@[expose]
 noncomputable def diffSet (b c : ConfigSpace (Sym2 V)) : Finset (Sym2 V) :=
   G.edgeFinset.filter (fun e => b e = false ∧ c e = true)
 

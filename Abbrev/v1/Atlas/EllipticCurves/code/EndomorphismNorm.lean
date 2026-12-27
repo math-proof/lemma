@@ -13,6 +13,7 @@ module
 public import Inductive.v1.Atlas.EllipticCurves.code.EndAlgClassification
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EndAlgClassification
 public import Instance.v1.Atlas.EllipticCurves.code.EndomorphismNorm
+public import Abbrev.v1.Atlas.EllipticCurves.code.EndAlgebra
 @[expose] public section
 
 open scoped TensorProduct
@@ -20,10 +21,12 @@ open scoped TensorProduct
 
 namespace PositiveDefiniteInvolutionAlgebra
 
-variable {A : Type*} [Ring A] [Algebra ℚ A] [PositiveDefiniteInvolutionAlgebra A]
+universe u
+
+variable {F : Type u} [Field F] [DecidableEq F] (E : WeierstrassCurve.Affine F)
 
 /-- The rational endomorphism algebra `End⁰(E) = End(E) ⊗_ℤ ℚ` of an elliptic
 curve `E`, an abbreviation for `EndomorphismAlgebra E`. -/
-abbrev End0 := EndomorphismAlgebra E
+noncomputable abbrev End0 := WeierstrassCurve.Affine.EndomorphismAlgebra E
 
 end PositiveDefiniteInvolutionAlgebra

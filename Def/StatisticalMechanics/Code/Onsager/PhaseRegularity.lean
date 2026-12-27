@@ -15,21 +15,25 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Onsager
 
+@[expose]
 noncomputable def ons_gIntBetaDeriv (beta k1 k2 : ℝ) : ℝ :=
   2 * Real.cosh (2 * beta) *
     (2 * Real.sinh (2 * beta) - Real.cos k1 - Real.cos k2)
 
 
+@[expose]
 noncomputable def ons_gIntBetaDeriv2 (beta k1 k2 : ℝ) : ℝ :=
   4 * Real.sinh (2 * beta) *
       (2 * Real.sinh (2 * beta) - Real.cos k1 - Real.cos k2) +
     8 * Real.cosh (2 * beta) ^ 2
 
 
+@[expose]
 noncomputable def ons_logGIntBetaDeriv (beta k1 k2 : ℝ) : ℝ :=
   ons_gIntBetaDeriv beta k1 k2 / ons_gInt beta k1 k2
 
 
+@[expose]
 noncomputable def ons_logGIntBetaDeriv2 (beta k1 k2 : ℝ) : ℝ :=
   (ons_gIntBetaDeriv2 beta k1 k2 * ons_gInt beta k1 k2 -
       ons_gIntBetaDeriv beta k1 k2 ^ 2) /

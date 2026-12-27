@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FK.Potts.Part4
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/Potts.lean -/
 /-

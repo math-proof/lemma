@@ -293,7 +293,7 @@ private lemma ndarray
                 have h_qₐ := qₐ.isLt
                 simp only [ProdAppend.eq.MulProdS] at h_qₐ
                 rw [flatten_at _ _ qₐ rₐ h_qₐrₐ]
-                unfold NDArray.permuteTail
+                unfold NDArray.permuteTail Function.map
                 dsimp
                 rw [hcastEval]
                 ·
@@ -364,4 +364,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-26
--- updated on 2026-12-19
+-- updated on 2026-12-27

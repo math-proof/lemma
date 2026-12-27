@@ -20,6 +20,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def sw_lshape (x0 y0 x1 y1 : ℤ) :
     (hypercubicLattice 2).Walk ![x0, y0] ![x1, y1] :=
   (sw_horizSeg y0 x0 x1).append (sw_vertSeg x1 y0 y1)

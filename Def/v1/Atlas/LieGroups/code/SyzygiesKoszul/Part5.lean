@@ -51,6 +51,10 @@ variable (k : Type*) [Field k] (n : ℕ)
 
 local notation "R" => MvPolynomial (Fin n) k
 
+section KoszulHelpers
+
+variable {A : Type*} [CommRing A]
+
 noncomputable def freeModuleGradingEquiv (m d : ℕ) :
     freeModuleGrading k n (m := m) d ≃ₗ[k]
     (Fin m → ↥(homogeneousSubmodule (Fin n) k d)) where

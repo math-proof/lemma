@@ -23,6 +23,7 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def internalEdges (S : Set (Site d)) : Set (Sym2 (Site d)) :=
   {e | ∃ x ∈ S, ∃ y ∈ S, e = s(x, y)}
 

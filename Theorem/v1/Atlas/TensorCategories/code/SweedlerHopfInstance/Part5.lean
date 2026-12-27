@@ -45,6 +45,11 @@ namespace SweedlerH4
 /-- Right multiplication by `e 0 = 1` is the identity. -/
 @[simp] lemma mul_e0 (a : SweedlerH4 k) : a * e 0 = a := by rw [e_zero_eq_one, mul_one]
 
+private lemma gen_g_sq [Field k] :
+    (gen_g : SweedlerH4 k) * gen_g = 1 := by
+  ext m; simp only [gen_g, coeff_mul, coeff_e, coeff_one, Fin4_sum, basisMul]
+  fin_cases m <;> simp
+
 /-- Basis multiplication: `g · g = 1`. -/
 lemma e1_mul_e1 : (e 1 : SweedlerH4 k) * e 1 = e 0 := by
   rw [show e 1 = (gen_g : SweedlerH4 k) from rfl, gen_g_sq, e_zero_eq_one]

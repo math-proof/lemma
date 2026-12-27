@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def spinMeshRenormalization
     (iota : Type*) [Fintype iota] (delta : Real) : Real :=
   delta ^ (-(Fintype.card iota : Real) * isingSpinScalingDimension)

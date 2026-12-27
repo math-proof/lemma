@@ -29,6 +29,7 @@ namespace Ising
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 
+@[expose]
 def dblFun (p : ConfigSpace V × ConfigSpace V) : ConfigSpace V × ConfigSpace V :=
   (p.1, xnor p.1 p.2)
 

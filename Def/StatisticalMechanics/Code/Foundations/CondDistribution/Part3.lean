@@ -21,7 +21,7 @@ section ConfigSpace
 variable {E : Type*} [Countable E]
 
 
-@[reducible] noncomputable def outsideSigma (Λ : Set E) : MeasurableSpace (ConfigSpace E) :=
+@[expose, reducible] noncomputable def outsideSigma (Λ : Set E) : MeasurableSpace (ConfigSpace E) :=
   ⨆ e ∈ Λᶜ, MeasurableSpace.comap (ConfigSpace.eval e) inferInstance
 
 end ConfigSpace

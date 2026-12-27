@@ -43,7 +43,7 @@ lemma shift_mul (g h : G) :
 
 
 theorem measurable_shift (g : G) : Measurable (shift g : ConfigSpace E → ConfigSpace E) :=
-  measurable_pi_lambda _ fun e => measurable_pi_apply (g⁻¹ • e)
+  Measurable.of_eval fun e => measurable_pi_apply (g⁻¹ • e)
 
 
 theorem continuous_shift (g : G) : Continuous (shift g : ConfigSpace E → ConfigSpace E) :=

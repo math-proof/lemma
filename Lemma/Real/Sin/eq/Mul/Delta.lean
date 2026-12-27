@@ -10,8 +10,8 @@ private lemma main
   {x : ℂ}
   {i j : α} :
 -- imply
-  Complex.sin (x * (KroneckerDelta i j : ℂ)) =
-      (KroneckerDelta i j : ℂ) * Complex.sin x := by
+  Complex.sin (x * (Bool.toNat (i = j) : ℂ)) =
+      (Bool.toNat (i = j) : ℂ) * Complex.sin x := by
 -- proof
   simp only [Delta.eq.Ite i j, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
   split_ifs <;> simp

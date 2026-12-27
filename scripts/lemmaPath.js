@@ -313,7 +313,13 @@ function readPathSignature(filePath, lemmaName, options) {
       `Topic/unknown or illegal section "${section}" - leave in Definitions (not a Lemma/ rename candidate)`
     );
   }
-  return { sig, section, givens, lemma };
+  return { sig, section, givens, lemma, score: picked.score };
+}
+
+/** Classify the signature without building the expression naming DAG. */
+export function suggestLemmaSection(filePath, lemmaName, options = {}) {
+  const { section, score } = readPathSignature(filePath, lemmaName, options);
+  return { section, score };
 }
 
 
@@ -858,9 +864,15 @@ function relationPathToken(part) {
 /** Marker inserted between top-level conjunct tokens (e.g. `A.et.B`). */
 const CONJUNCTION_MARKER = "et";
 
+function implicationPathToken(part, prefixOnly = false) {
+  if (prefixOnly) return part.flat?.token || relationPathToken(part);
+  return relationPathToken(part);
+}
+
 /** Join the conclusion's conjunct tokens, placing the `et` marker between them. */
 function joinImplyTokens(parts) {
-  return parts.map(relationPathToken).join(`.${CONJUNCTION_MARKER}.`);
+  const prefixOnly = parts.length > 1;
+  return parts.map((part) => implicationPathToken(part, prefixOnly)).join(`.${CONJUNCTION_MARKER}.`);
 }
 
 function modulePath(section, implyParts, givenParts) {
@@ -1262,9 +1274,15 @@ export function checkExpressionPath(filePath, candidate, lemmaName, options = {}
   const notes = [];
   let ok = section === suggestion.section;
   if (!ok) notes.push(`section "${section}" ≠ "${suggestion.section}"`);
-  // A binary-relation unit consumes `left.relation.right`; other units consume
-  // one token.
-  const consume = (part, label, segmentAt) => {
+  // A single binary-relation conclusion consumes `left.relation.right`; a
+  // top-level conjunction consumes one prefix token per conjunct; other units
+  // consume one token.
+  const prefixOnlyImplies = suggestion.implyParts.length > 1;
+  const consume = (part, label, segmentAt, prefixOnly = false) => {
+    if (prefixOnly) {
+      match(label, segmentAt(), part.flat ?? part);
+      return;
+    }
     if (isSelfInfix(part)) {
       const got = segmentAt();
       row(label, got, part.left?.regex, got === selfInfixToken(part), part.left?.node);
@@ -1282,7 +1300,7 @@ export function checkExpressionPath(filePath, candidate, lemmaName, options = {}
   let index = 0;
   const nextPart = () => parts[index++];
   suggestion.implyParts.forEach((part, i) => {
-    consume(part, `Conclusion ${i + 1}`, nextPart);
+    consume(part, `Conclusion ${i + 1}`, nextPart, prefixOnlyImplies);
     if (i < suggestion.implyParts.length - 1 && parts[index] === CONJUNCTION_MARKER) index++;
   });
   // Everything after the conclusion tokens is the givens (no `of` marker).
@@ -1344,7 +1362,12 @@ export function checkProposedPath(filePath, candidate, lemmaName, options = {}) 
       detail: ok ? undefined : segment ? `expected relation "${part.relation}"` : `missing ${label} segment`,
     });
   };
-  const consume = (part, label, segmentAt) => {
+  const prefixOnlyImplies = suggestion.implyParts.length > 1;
+  const consume = (part, label, segmentAt, prefixOnly = false) => {
+    if (prefixOnly) {
+      addRow(segmentAt.next(), part.flat ?? part, label);
+      return;
+    }
     if (isSelfInfix(part)) {
       const seg = segmentAt.next();
       rows.push({ token: seg, lean: lean(part), regex: part.left?.patterns?.[0]?.regex, ok: seg === selfInfixToken(part), mode: "self" });
@@ -1360,7 +1383,7 @@ export function checkProposedPath(filePath, candidate, lemmaName, options = {}) 
   };
   const partAt = { next: () => proposed[index++], peek: () => proposed[index] };
   suggestion.implyParts.forEach((part, i) => {
-    consume(part, `conclusion ${i + 1}`, partAt);
+    consume(part, `conclusion ${i + 1}`, partAt, prefixOnlyImplies);
     if (i < suggestion.implyParts.length - 1 && partAt.peek() === CONJUNCTION_MARKER) index++;
   });
   const givenSegments = proposed.slice(index);

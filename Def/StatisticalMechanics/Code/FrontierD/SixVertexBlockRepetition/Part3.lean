@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexRectangleTileBlocksBoundaryFiber
     {N M a b : ℕ} {ξ : SixVertexToroidalBoundary (N + 1) (M + 1)} :
     SixVertexRectangleBlockCopies ξ a b →

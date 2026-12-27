@@ -27,6 +27,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 open ConfigSpace Transport
 
 
+@[expose]
 noncomputable def mass (μ : Measure (ConfigSpace E)) (ω : ConfigSpace E) : ℝ :=
   (μ {ω}).toReal
 

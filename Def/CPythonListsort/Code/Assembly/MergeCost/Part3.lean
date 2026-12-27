@@ -5,7 +5,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Algebra.BigOperators.Ring.List
 public import Mathlib.Tactic
-public import Inductive.CPythonListsort.Code.Assembly.MergeCost.Part2
+public import Theorem.CPythonListsort.Code.Assembly.MergeCost
+public import Inductive.CPythonListsort.MergeTree.MergePlan.empty.treeMergeTree
 
 @[expose] public section
 

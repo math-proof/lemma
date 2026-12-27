@@ -29,6 +29,7 @@ attribute [local instance] Classical.propDecidable
 variable {d : ℕ}
 
 
+@[expose]
 def pc1_ContourInjection (d n ℓ : ℕ) : Prop :=
   ∃ f : Finset (Sym2 (Site d)) → Σ v : Site d, (hypercubicLattice d).Walk v v,
     (∀ F ∈ realisedContours d n ℓ, f F ∈ pc1_axisWalks d ℓ) ∧

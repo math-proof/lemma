@@ -29,18 +29,18 @@ private lemma main
   have hL := Eq.trans rfl (GetDot.eq.Sum_MulGetS (Tensor.eye (α := α) d * [_ < d] a) (Tensor.eye (α := α) d * [_ < d] b) i j)
   simp only [id] at hL ⊢
   refine hL.trans ?_
-  have hterm (k : Fin d) : id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] a)[i][k]) * id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] b)[k][j]) = Mul.mul (Mul.mul (↑(KroneckerDelta i k) : Tensor α []) (id (α := Tensor α []) a[k])) (Mul.mul (↑(KroneckerDelta k j) : Tensor α []) (id (α := Tensor α []) b[j])) := by
-    have ha := (GetMulEye_Stack.eq.MulDelta a i k).trans (Tensor.Mul (↑(KroneckerDelta i k) : Tensor α []) (id (α := Tensor α []) a[k]))
-    have hb := (GetMulEye_Stack.eq.MulDelta b k j).trans (Tensor.Mul (↑(KroneckerDelta k j) : Tensor α []) (id (α := Tensor α []) b[j]))
+  have hterm (k : Fin d) : id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] a)[i][k]) * id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] b)[k][j]) = Mul.mul (Mul.mul (↑(Bool.toNat (i = k)) : Tensor α []) (id (α := Tensor α []) a[k])) (Mul.mul (↑(Bool.toNat (k = j)) : Tensor α []) (id (α := Tensor α []) b[j])) := by
+    have ha := (GetMulEye_Stack.eq.MulDelta a i k).trans (Tensor.Mul (↑(Bool.toNat (i = k)) : Tensor α []) (id (α := Tensor α []) a[k]))
+    have hb := (GetMulEye_Stack.eq.MulDelta b k j).trans (Tensor.Mul (↑(Bool.toNat (k = j)) : Tensor α []) (id (α := Tensor α []) b[j]))
     simp only [id] at ha hb ⊢
     rw [ha, hb]
     exact Tensor.Mul (id (α := Tensor α []) _) (id (α := Tensor α []) _)
-  have hsum : (∑ k : Fin d, id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] a)[i][k]) * id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] b)[k][j])) = ∑ k : Fin d, Mul.mul (Mul.mul (↑(KroneckerDelta k i) : Tensor α []) (id (α := Tensor α []) a[i])) (Mul.mul (↑(KroneckerDelta k j) : Tensor α []) (id (α := Tensor α []) b[j])) := by
+  have hsum : (∑ k : Fin d, id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] a)[i][k]) * id (α := Tensor α []) ((Tensor.eye (α := α) d * [_ < d] b)[k][j])) = ∑ k : Fin d, Mul.mul (Mul.mul (↑(Bool.toNat (k = i)) : Tensor α []) (id (α := Tensor α []) a[i])) (Mul.mul (↑(Bool.toNat (k = j)) : Tensor α []) (id (α := Tensor α []) b[j])) := by
     apply Finset.sum_congr rfl
     intro k _
     refine (hterm k).trans ?_
     refine congrArg₂ Mul.mul ?_ rfl
-    refine Eq.trans ?_ (congrArg (fun δ => Mul.mul δ (id (α := Tensor α []) a[i])) (by simp [KroneckerDelta, Fin.ext_iff, eq_comm] : (↑(KroneckerDelta i k) : Tensor α []) = ↑(KroneckerDelta k i)))
+    refine Eq.trans ?_ (congrArg (fun δ => Mul.mul δ (id (α := Tensor α []) a[i])) (by simp [ Fin.ext_iff, eq_comm] : (↑(Bool.toNat (i = k)) : Tensor α []) = ↑(Bool.toNat (k = i))))
     if h : i = k then
       simp [h]
     else
@@ -52,13 +52,13 @@ private lemma main
       have hz : (0 : Tensor α []).data = (0 : List.Vector α [].prod) := rfl
       rw [hz, zero_mul, zero_mul]
   refine hsum.trans ?_
-  erw [sum_congr rfl fun u _ => mul_mul_mul_comm (↑(KroneckerDelta u i) : Tensor α []) (id (α := Tensor α []) a[i]) (↑(KroneckerDelta u j) : Tensor α []) (id (α := Tensor α []) b[j])]
+  erw [sum_congr rfl fun u _ => mul_mul_mul_comm (↑(Bool.toNat (u = i)) : Tensor α []) (id (α := Tensor α []) a[i]) (↑(Bool.toNat (u = j)) : Tensor α []) (id (α := Tensor α []) b[j])]
   erw [Sum_Mul.eq.MulSum]
   erw [Sum_MulDeltaS.eq.Delta]
-  have hR := (GetMulEye_Stack.eq.MulDelta (a * b) i j).trans (Tensor.Mul (↑(KroneckerDelta i j) : Tensor α []) (id (α := Tensor α []) (a * b)[j]))
+  have hR := (GetMulEye_Stack.eq.MulDelta (a * b) i j).trans (Tensor.Mul (↑(Bool.toNat (i = j)) : Tensor α []) (id (α := Tensor α []) (a * b)[j]))
   simp only [id] at hR
   refine Eq.trans ?_ hR.symm
-  have hidx : Mul.mul (↑(KroneckerDelta i j) : Tensor α []) (Mul.mul (id (α := Tensor α []) a[i]) (id (α := Tensor α []) b[j])) = Mul.mul (↑(KroneckerDelta i j) : Tensor α []) (Mul.mul (id (α := Tensor α []) a[j]) (id (α := Tensor α []) b[j])) := by
+  have hidx : Mul.mul (↑(Bool.toNat (i = j)) : Tensor α []) (Mul.mul (id (α := Tensor α []) a[i]) (id (α := Tensor α []) b[j])) = Mul.mul (↑(Bool.toNat (i = j)) : Tensor α []) (Mul.mul (id (α := Tensor α []) a[j]) (id (α := Tensor α []) b[j])) := by
     if h : i = j then
       simp [h]
     else
@@ -71,7 +71,7 @@ private lemma main
       change (0 : List.Vector α [].prod) * _ = (0 : List.Vector α [].prod) * _
       rw [zero_mul, zero_mul]
   refine hidx.trans ?_
-  refine congrArg (fun x => Mul.mul (↑(KroneckerDelta i j) : Tensor α []) x) ?_
+  refine congrArg (fun x => Mul.mul (↑(Bool.toNat (i = j)) : Tensor α []) x) ?_
   have hmul : id (α := Tensor α []) (Mul.mul a b)[j] = Mul.mul (id (α := Tensor α []) a[j]) (id (α := Tensor α []) b[j]) := by
     have h := GetMul.eq.MulGetS.fin (A := a) (B := b) (i := j)
     simp only [id]

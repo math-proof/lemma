@@ -1,6 +1,7 @@
 module
 public import Theorem.WeierstrassCurve.FrobeniusTrace
 public import Def.FLTPrelim_Modularity
+public import Def.FLTPrelim_Ramification
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Determinant

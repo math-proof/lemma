@@ -20,7 +20,7 @@ private lemma main
     intro a c y
     funext r
     rw [Matrix.mulVec, dotProduct]
-    simp only [swapMatrix, Matrix.of_apply, KroneckerDelta]
+    simp only [swapMatrix, Matrix.of_apply]
     rw [Finset.sum_eq_single (Equiv.swap a c r)]
     · simp
     ·

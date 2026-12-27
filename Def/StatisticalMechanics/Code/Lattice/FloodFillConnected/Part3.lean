@@ -23,6 +23,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def ffc_floodFill (B : Set (Site 2)) (seed : Site 2) : Set (Site 2) :=
   {z | (ffc_offSupportLattice B).Reachable seed z}
 

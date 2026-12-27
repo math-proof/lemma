@@ -50,8 +50,8 @@ public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
-public import Instance.EnoughProjectives.Brace
-public import Instance.FiniteTensorCategory.Type.Brace
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
 public import Def.v1.Atlas.TensorCategories.code.ProjectiveCoverInfra
 set_option maxHeartbeats 800000

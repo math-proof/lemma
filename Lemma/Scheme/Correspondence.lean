@@ -136,6 +136,7 @@ variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra 
 variable [HasPrincipalDivisors K F']
 variable (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
 
+@[expose]
 def correspondence : Divisor K F →+ Divisor K F :=
   (pushforwardAlong ψ hψ).comp (pullbackAlong φ hφ)
 
@@ -170,6 +171,7 @@ variable (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRi
 variable (hFI : FundamentalIdentityAlong K φ hφ)
 variable (hfin : FiniteAlong K ψ) (hN : NormFormulaAlong K ψ hfin)
 
+@[expose]
 def degZeroCorrespondence :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F) :=
   ((Divisor.correspondence φ ψ hφ hψ).domRestrict
@@ -182,6 +184,7 @@ theorem coe_degZeroCorrespondence (D : Divisor.degZero (K := K) (F := F)) :
       Divisor.correspondence φ ψ hφ hψ (D : Divisor K F) :=
   rfl
 
+@[expose]
 def correspondence : Pic0 K F →+ Pic0 K F :=
   QuotientAddGroup.map _ _ (degZeroCorrespondence φ ψ hφ hψ hFI) (by
     rintro ⟨D, hD0⟩ hD

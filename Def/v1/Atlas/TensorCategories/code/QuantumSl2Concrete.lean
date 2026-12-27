@@ -22,7 +22,9 @@ public import Mathlib.Algebra.RingQuot
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Def.v1.Atlas.TensorCategories.code.QuantumSl2.Part2
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2
-public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.QuantumSl2Concrete
+public import Instance.AddCommGroup.SmallQuantumSl2
+public import Instance.Module.Type.SmallQuantumSl2
 
 @[expose] public section
 

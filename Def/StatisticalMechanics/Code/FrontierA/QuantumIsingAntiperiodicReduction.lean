@@ -17,6 +17,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def quantumIsingSpectralRoot (a : Real) : Real :=
   a + Real.sqrt (a ^ 2 - 1)
 

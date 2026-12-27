@@ -20,6 +20,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
+@[expose]
 def sixVertexThetaDenominator (c x y : ℝ) : ℝ :=
   Real.cos x + Real.cos y - 2 * sixVertexDelta c
 

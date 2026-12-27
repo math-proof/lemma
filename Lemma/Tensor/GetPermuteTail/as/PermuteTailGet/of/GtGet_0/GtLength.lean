@@ -42,7 +42,7 @@ private lemma main
       omega
   ·
     simp
-    rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, ?_⟩)]
+    rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, _⟩)]
     ·
       apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       ·
@@ -97,7 +97,7 @@ private lemma main
           repeat rw [GetTranspose.eq.Get.fin]
           repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
           simp
-          rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, ?_⟩)]
+          rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, _⟩)]
           ·
             rw [GetCast.eq.Get.of.Eq.fin]
             ·
@@ -130,6 +130,7 @@ private lemma main
           ·
             omega
           ·
+            intro _
             simpa
           ·
             rw [Rotate.eq.AppendDrop__Take]
@@ -150,6 +151,7 @@ private lemma main
     ·
       rw [GetAppend.eq.Get.of.GtLength]
       ·
+        intro _
         rwa [GetTake.eq.Get.of.GtLengthTake]
       ·
         simp
@@ -179,7 +181,7 @@ private lemma ndarray
   have split_apply : ∀ {β : Type u_1} {s : List ℕ} {d : ℕ} (v : Fin s.prod → β)
     (i : Fin (s.take d).prod) (j : Fin (s.drop d).prod),
     have h_lt : i.val * (s.drop d).prod + j.val < s.prod := by
-      rw [← List.prod_take_mul_prod_drop s d]
+      rw [← s.prod_take_mul_prod_drop d]
       exact AddMul.lt.Mul i j
     Function.splitAt v d i j = v ⟨i.val * (s.drop d).prod + j.val, h_lt⟩ := by
     intro β s d v i j h_lt
@@ -276,7 +278,7 @@ private lemma ndarray
       let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
       change Function.splitAt (X.permuteTail d).data 1 i₁ t = _
       rw [split_apply (s := s.take (s.length - d) ++ (s.drop (s.length - d)).rotate (d ⊓ s.length - 1)) (d := 1) (X.permuteTail d).data i₁ t]
-      unfold NDArray.permuteTail
+      unfold NDArray.permuteTail Function.map
       dsimp only
       rw [cast_apply]
       simp only [GetElem.fin]
@@ -368,4 +370,4 @@ private lemma ndarray
 
 
 -- created on 2025-12-02
--- updated on 2026-12-16
+-- updated on 2026-12-27

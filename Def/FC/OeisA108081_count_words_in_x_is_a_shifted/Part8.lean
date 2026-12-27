@@ -12,7 +12,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Inductive.FC.OeisA108081_count_words_in_x_is_a_shifted.Part4
+public import Def.FC.OeisA108081_count_words_in_x_is_a_shifted.Part7
+public import Inductive.OeisA108081.CoordForest.nil.consReflTransGenCoordExpandCoordForest
 
 @[expose] public section
 

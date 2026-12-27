@@ -42,8 +42,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- Identity morphism on `F` in the dual category, given by the identity natural
 transformation. -/
 def Hom.id (F : DualCatObj C M) : Hom F F where

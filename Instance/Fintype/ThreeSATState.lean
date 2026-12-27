@@ -1,5 +1,11 @@
 module
-public import Inductive.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part3
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.List.Nodup
+public import Def.v1.Atlas.TheoryOfComputation.code.Complexity.Part2
+public import Structure.v1.Atlas.TheoryOfComputation.code.Tableau
+public import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part3
+public import Inductive.CookLevin.ThreeSATState.start.accept.reject
 @[expose] public section
 
 

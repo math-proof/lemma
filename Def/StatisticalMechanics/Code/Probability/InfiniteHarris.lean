@@ -21,6 +21,7 @@ namespace StatMech
 
 variable {E : Type*} [Countable E] [DecidableEq E]
 
+@[expose]
 def ih_fill (F : Finset E) (eta : ConfigSpace F) : ConfigSpace E :=
   fun e => if h : e ∈ F then eta ⟨e, h⟩ else false
 

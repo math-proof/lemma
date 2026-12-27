@@ -1,9 +1,9 @@
 module
 
 public import Theorem.Matrix.UnitFactorizableOfType
-public import Lemma.ContinuousMap.topologicalRing
-public import Lemma.LinearMap.t2Space
-public import Lemma.ContinuousMap.locallyCompactSpaceOfFinite
+public import Lemma.Real.topologicalRing
+public import Lemma.Submodule.t2Space
+public import Lemma.Real.locallyCompactSpaceOfFinite
 public import Instance.DedekindDomain_Completion_BaseChange
 public import Theorem.Kernel.SigmaCentralizer
 public import Def.M4aHerbrand_ArchSemilocal
@@ -25,15 +25,15 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A]
 
 public theorem isTopologicalRing_tensor : IsTopologicalRing (L ⊗[K] A) :=
-  ContinuousMap.topologicalRing (R := A) (D := L ⊗[K] A)
+  Real.topologicalRing (R := A) (D := L ⊗[K] A)
 
 
 public theorem t2Space_tensor [T2Space A] : T2Space (L ⊗[K] A) :=
-  LinearMap.t2Space (R := A)
+  Submodule.t2Space (R := A)
 
 
 public theorem locallyCompactSpace_tensor [LocallyCompactSpace A] : LocallyCompactSpace (L ⊗[K] A) :=
-  ContinuousMap.locallyCompactSpaceOfFinite (R := A) (M := L ⊗[K] A)
+  Real.locallyCompactSpaceOfFinite (R := A) (M := L ⊗[K] A)
 
 
 public theorem isTopologicalGroup_tensorGL : IsTopologicalGroup (GL (Fin 2) (L ⊗[K] A)) := by

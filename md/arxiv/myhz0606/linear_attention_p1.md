@@ -84,9 +84,9 @@ y_t =\frac{\sum_{j=1}^{t} e^{ \frac{q_{t}k_j^T}{\sqrt{d}} } v_j }
 \tag{7}
 \]
 
-> Lean 注：[追加 token 保持已有 causal attention 输出不变](/lean/?lemma=Matrix.All_EqGetSMul.All_EqGetS.All_EqGetS.All_EqGetS.Le)。
+> Lean 注：[追加 token 保持已有 causal attention 输出不变](/lean/?lemma=Matrix.GetMul_Vstack.eq.Mul)。
 
-在generation阶段，时刻\(t\)下，可以[复用过去时间步计算的key，value](/lean/?lemma=Matrix.VecMulSoftmaxVecMul_T.eq.SMulInvAddSum_Exp_Exp_AddSum_SMul_Get)
+在generation阶段，时刻\(t\)下，可以[复用过去时间步计算的key，value](/lean/?lemma=Matrix.VecMulSoftmaxVecMul_T_Vstack.eq.DivAddS)
 
 \[
 K_{<t}=
@@ -119,7 +119,7 @@ y_t =\frac{\sum_{j=1}^{t} e^{ \frac{q_{t}k_j^T}{\sqrt{d}} } v_j }
 \tag{9}
 \]
 
-其可以[抽象](/lean/?lemma=Matrix.GetMul.eq.SMulInv_Sum_SMul_Get)为
+其可以[抽象](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivSumS)为
 
 \[
 y_t =\frac{\sum_{j=1}^{t}\mathrm{sim}(q_t, k_j) v_j }
@@ -137,7 +137,7 @@ y_t =\frac{\sum_{j=1}^{t} \phi(q_t) \phi(k_j)^T  v_j }
 \tag{11}
 \]
 
-这样设计有一个很大的好处，此时可以将\(\phi(q_t)\)[移出求和符号](/lean/?lemma=Matrix.SMulInv_Sum_SMulDot_Get.eq.SMulInv_VecMul_Sum_VecMulVecGetS)
+这样设计有一个很大的好处，此时可以将\(\phi(q_t)\)[移出求和符号](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMul_MulTGet_SliceAdd_1_Dot_Sum)
 
 \[
 y_t =\frac{ \phi(q_t)\sum_{j=1}^{t}  \phi(k_j)^T  v_j }
@@ -155,7 +155,7 @@ y_t =\frac{ \phi(q_t)\sum_{j=1}^{t}  \phi(k_j)^T  v_j }
 
 > Lean 注： [ELU+1 严格为正](/lean/?lemma=Real.GtAddElu_10)。
 
-从上式可见，在generation阶段，时刻\(t\)下，可以[复用过去时间步的状态](/lean/?lemma=Matrix.EqOfFnFun_GetMul)
+从上式可见，在generation阶段，时刻\(t\)下，可以[复用过去时间步的状态](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0)
 
 \[
 \begin{aligned}
@@ -165,7 +165,7 @@ Z_{<t}=Z_{t-1} &= \sum_{j=1}^{t-1}  \phi(k_j)^T, \quad &Z_{t-1} \in \mathbb{R}^{
 \tag{14}
 \]
 
-[式子12](/lean/?lemma=Matrix.SMulInv_Sum_SMulDot_Get.eq.SMulInv_VecMul_Sum_VecMulVecGetS)可写作
+[式子12](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMul_MulTGet_SliceAdd_1_Dot_Sum)可写作
 
 \[
 \begin{aligned}
@@ -184,7 +184,7 @@ y_t &= \frac{ \phi(q_t)S_t}
 > 注意，论文中的公式与本文差一个转置，这是因为本文将\(q_t\)定义成行向量。  
 > 通常为了数值稳定性，分母会加一个\(\epsilon\)
 
-在训练阶段，当然也可以类似softmax attention，写成[矩阵乘法的形式](/lean/?lemma=Matrix.GetMulMulInvDiagonalMulVec_1.eq.SMulInv_VecMulGet)并行计算，如：
+在训练阶段，当然也可以类似softmax attention，写成[矩阵乘法的形式](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMul_MulTGet_SliceAdd_1_Dot_Sum)并行计算，如：
 
 \[
 \begin{aligned}
@@ -225,7 +225,7 @@ v_T
 \tag{16}
 \]
 
-令 \(A = \phi(Q) \phi(K)^T \odot M\),上式可以[简写](/lean/?lemma=Matrix.Stack_DivGetS.eq.MulInvDiagonal.All_NeAddSum_Get)为
+令 \(A = \phi(Q) \phi(K)^T \odot M\),上式可以简写为
 
 \[
 \mathrm{LinearAttention}(X) = \mathrm{Diag}(A\mathbf{1})^{-1}AV \tag{17}
@@ -240,7 +240,7 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 > 这里需要注意与softmax based attention的区别，softmax based attention是加性的mask，linear attention是乘性的mask。这是因为：  
 > softmax有指数运算，因此设置\(m_{ij}=0 \quad \text{if} \; j\leq i \; \text{else} \; -\infty\)，从而\(e^{0}=1, e^{-\infty}=0\)
 
-式16的算式时空复杂度为\(\mathcal{O}(T^2)\)。因此，实际实现中，还是会采用[递推的方式计算](/lean/?lemma=Matrix.EqOfFnFun_GetMul)\(y_t\)，此时
+式16的算式时空复杂度为\(\mathcal{O}(T^2)\)。因此，实际实现中，还是会采用[递推的方式计算](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0)\(y_t\)，此时
 
 \[
 \begin{aligned}
@@ -254,7 +254,7 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 \tag{19}
 \]
 
-如果考虑[整个transformer block](/lean/?lemma=Matrix.Circ_AddMul.eq.Circ_AddStack_SMulInv_VecMul_1Get) (忽略layernorm，multi-head)
+如果考虑[整个transformer block](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0) (忽略layernorm，multi-head)
 
 \[
 \begin{aligned}
@@ -277,13 +277,15 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 > [http://myhz0606.com/article/flash_attn](http://myhz0606.com/article/flash_attn)  
 > 或者论文：[https://arxiv.org/abs/1805.02867](https://arxiv.org/abs/1805.02867)
 
-算法流程20用RNN的形式，重写了transformer block的计算流程。也映射了论文的标题《Transformers Are RNNs》，即带 causal mask 的 Linear Attention 可以[等价写成一个拥有矩阵状态的 RNN](/lean/?lemma=Matrix.Circ_AddMul.eq.Circ_AddStack_SMulInv_VecMul_1Get)。
+算法流程20用RNN的形式，重写了transformer block的计算流程。也映射了论文的标题《Transformers Are RNNs》，即带 causal mask 的 Linear Attention 可以[等价写成一个拥有矩阵状态的 RNN](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0)。
 
-注意⚠️，虽然写成了上述递归形式，但并不意味着训练时需要串行计算（也无需用式16的矩阵形式）。显然\(S_t, Z_t\)从计算上本质都是求前缀和，因此可以用[并行扫描](/lean/?lemma=Matrix.All_Eq_Foldl_Fun_Add_Get)来实现并行化。前缀扫描相关的知识可以参考我之前的blog：[http://myhz0606.com/article/mini_rnn](http://myhz0606.com/article/mini_rnn)
+注意⚠️，虽然写成了上述递归形式，但并不意味着训练时需要串行计算（也无需用式16的矩阵形式）。显然\(S_t, Z_t\)从计算上本质都是求前缀和，因此可以用并行扫描来实现并行化。前缀扫描相关的知识可以参考我之前的blog：[http://myhz0606.com/article/mini_rnn](http://myhz0606.com/article/mini_rnn)
+
+> Lean 注：[分块并行线性注意力](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.VstackMulDiv_TSum₁_Get_Slice_Stack_DivVecMulGet_Add)与完整的因果线性注意力给出相同的输出。分块前的历史状态与块内各位置的局部前缀状态可以独立计算，再相加并归一化。
 
 ## Classic Linear Attention的局限性
 
-**1 短序列场景下，缓存和[计算未必占优](/lean/?lemma=Nat.GtSumS_Add.is.Lt_Add_1.et.EqSumS_Add.is.Eq_Add_1.et.LtSumS_Add.is.Gt_Add_1.Ge_1.Ge_1)**
+**1 短序列场景下，缓存和计算未必占优**
 
 > Lean 注：这里的计算量比较仅统计递推计算与两个稠密矩阵乘法的标量乘法次数，未计入特征映射、投影、加法、取倒数或实际运行耗时。
 
@@ -294,7 +296,7 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 | Linear Attention | \(S_{<t} \in \mathbb{R}^{d\times d},Z_{<t} \in \mathbb{R}^{d}\) | \(d^2+d\) |
 | Softmax Attention | \(K_{<t}, V_{<t} \in \mathbb{R}^{(t-1)\times d}\) | \(2(t-1)d\) |
 
-[临界点](/lean/?lemma=Nat.Gt_MulMul2Sub_1.is.LtMul2_Add_3.Ge_1.Ge_1)：
+临界点：
 
 \[
 d^2+d>2(t-1)d
@@ -302,19 +304,19 @@ d^2+d>2(t-1)d
 t<\frac{d+3}{2}
 \]
 
-从中可见，若序列较短(约小于\(d/2\))时，linear attention[需要的cache反而更多](/lean/?lemma=Matrix.GtFinrankS_ProdPowReal.is.LtMul2_Add_3.Ge_1.Ge_1)。
+从中可见，若序列较短(约小于\(d/2\))时，linear attention需要的cache反而更多。
 
 **2 长序列表达能力受限**
 
 随生成序列长度的增加，经典的linear attention会持续将外积\(\phi{(k_t)}^Tv_t\)用累加的方式更新到state。这至少有2个问题：
 
-> Lean 注：[外积之和等于矩阵乘积](/lean/?lemma=Matrix.Sum_VecMulVecGetS.eq.MulT)。公式 (15) 的状态读取等式见[单行输出](/lean/?lemma=Matrix.GetMul.eq.SMulInv_VecMul_Add_VecMulVecGetS)。
+> Lean 注：[外积之和等于矩阵乘积](/lean/?lemma=Matrix.Sum_VecMulVecGetS.eq.MulT)。公式 (15) 的状态读取等式见[单行输出](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMul_MulTGet_SliceAdd_1_Dot_Sum)。
 
 1. Linear attention的memory是有限的，随着序列的增长，这个[有限的memory](/lean/?lemma=Matrix.NotInjectiveFun_Sum_VecMulVecGetS.Lt)会成为瓶颈。
 
    Lean 注：固定键矩阵，若 token 数 \(n\) 大于键特征维度 \(r\)，且值维度 \(p>0\)，不同值序列可能产生相同状态。该定理刻画映射的非单射性。
 
-2. linear attention的memory更新机制太过“粗暴”。直接用累加的方式对整个memory进行更新，新旧信息很难无损叠加，易产生[memory collision](/lean/?lemma=Matrix.Any_And_All_And_All_EqReadS.Lt).
+2. linear attention的memory更新机制太过“粗暴”。直接用累加的方式对整个memory进行更新，新旧信息很难无损叠加，易产生[memory collision](/lean/?lemma=Matrix.NotInjectiveFun_Sum_VecMulVecGetS.Lt).
 
 针对第一点，目前较多的解决方案是采用linear attention和softmax attention交替的hybrid transformer架构。目前较多采用3:1的配比（如[qwen3.5](https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json)），即3层linear attention后，插入1层full attention。相关研究可以参考[《A Systematic Analysis of Hybrid Linear Attention》](https://arxiv.org/abs/2507.06457)
 

@@ -36,6 +36,7 @@ def SWSolution.isReducible
     {Ω1 Ω2 : Type*} [AddCommGroup Ω1] [Module ℝ Ω1] [AddCommGroup Ω2] [Module ℝ Ω2]
     {spinc : SpinCStructure M Ω1 Ω2}
     (sol : SWSolution spinc) : Prop :=
+  letI := spinc.instACGPlus
   sol.ψ = 0
 
 end

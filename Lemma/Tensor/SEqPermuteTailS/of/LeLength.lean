@@ -1,5 +1,8 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
@@ -97,7 +100,7 @@ private lemma ndarray
 -- imply
   X.permuteTail n ≃ X.permuteTail s.length := by
 -- proof
-  unfold NDArray.permuteTail
+  unfold NDArray.permuteTail Function.map
   simp
   apply SEq.of.SEqDataS.Eq.ndarray
   ·

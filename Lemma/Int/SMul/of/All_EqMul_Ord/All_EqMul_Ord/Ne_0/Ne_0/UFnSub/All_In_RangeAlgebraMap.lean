@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Valuation.DivisorClassGroup
+import Lemma.Ideal.DivisorClassGroup
 open KaehlerDifferential
 open AlgebraicCurve Valuation
 

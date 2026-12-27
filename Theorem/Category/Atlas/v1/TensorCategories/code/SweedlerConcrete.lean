@@ -9,13 +9,11 @@ public section
 open SweedlerH4
 
 
-namespace SweedlerH4
-
 /--
 [gen_g_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem gen_g_sq
+private theorem sweedlerH4_gen_g_sq
   [Field k] :
 -- imply
   (gen_g : SweedlerH4 k) * gen_g = 1 := by
@@ -23,15 +21,11 @@ public theorem gen_g_sq
   ext m; simp only [gen_g, coeff_mul, coeff_e, coeff_one, Fin4_sum, basisMul]
   fin_cases m <;> simp
 
-end SweedlerH4
-
-namespace SweedlerH4
-
 /--
 [gen_x_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem gen_x_sq
+private theorem sweedlerH4_gen_x_sq
   [Field k] :
 -- imply
   (gen_x : SweedlerH4 k) * gen_x = 0 := by
@@ -39,13 +33,11 @@ public theorem gen_x_sq
   ext m; simp only [gen_x, coeff_mul, coeff_e, coeff_zero', Fin4_sum, basisMul]
   fin_cases m <;> simp
 
-end SweedlerH4
-
 /--
 [coeff_zero'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_zero'_eq
+private theorem coeff_zero'_eq
   [Field k]
   {i : Fin 4} :
 -- imply
@@ -57,7 +49,7 @@ public theorem coeff_zero'_eq
 [coeff_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_add_eq
+private theorem coeff_add_eq
   [Field k]
   {a b : SweedlerH4 k}
   {i : Fin 4} :
@@ -70,7 +62,7 @@ public theorem coeff_add_eq
 [coeff_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_neg_eq
+private theorem coeff_neg_eq
   [Field k]
   {a : SweedlerH4 k}
   {i : Fin 4} :
@@ -83,7 +75,7 @@ public theorem coeff_neg_eq
 [coeff_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_sub_eq
+private theorem coeff_sub_eq
   [Field k]
   {a b : SweedlerH4 k}
   {i : Fin 4} :
@@ -96,7 +88,7 @@ public theorem coeff_sub_eq
 [coeff_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_smul_eq
+private theorem coeff_smul_eq
   [Field k]
   {r : k}
   {a : SweedlerH4 k}
@@ -110,7 +102,7 @@ public theorem coeff_smul_eq
 [coeff_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_mul_eq
+private theorem coeff_mul_eq
   [Field k]
   {a b : SweedlerH4 k}
   {m : Fin 4} :
@@ -123,7 +115,7 @@ public theorem coeff_mul_eq
 [coeff_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_one_eq
+private theorem coeff_one_eq
   [Field k]
   {m : Fin 4} :
 -- imply
@@ -135,7 +127,7 @@ public theorem coeff_one_eq
 [coeff_natCast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_natCast_eq
+private theorem coeff_natCast_eq
   [Field k]
   {n : ℕ}
   {m : Fin 4} :
@@ -148,7 +140,7 @@ public theorem coeff_natCast_eq
 [coeff_intCast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_intCast_eq
+private theorem coeff_intCast_eq
   [Field k]
   {n : ℤ}
   {m : Fin 4} :
@@ -161,7 +153,7 @@ public theorem coeff_intCast_eq
 [Fin4_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem Fin4_sum_eq
+private theorem Fin4_sum_eq
   [Field k]
   {f : Fin 4 → k} :
 -- imply
@@ -173,7 +165,7 @@ public theorem Fin4_sum_eq
 [finrank_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem finrank_eq_eq
+private theorem finrank_eq_eq
   [Field k] :
 -- imply
   Module.finrank k (SweedlerH4 k) = 4 := by
@@ -184,7 +176,7 @@ public theorem finrank_eq_eq
 [coeff_e](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_e_eq
+private theorem coeff_e_eq
   [Field k]
   {i j : Fin 4} :
 -- imply
@@ -196,7 +188,7 @@ public theorem coeff_e_eq
 [coeff_gen_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_gen_g_eq
+private theorem coeff_gen_g_eq
   [Field k]
   {j : Fin 4} :
 -- imply
@@ -208,7 +200,7 @@ public theorem coeff_gen_g_eq
 [coeff_gen_x](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem coeff_gen_x_eq
+private theorem coeff_gen_x_eq
   [Field k]
   {j : Fin 4} :
 -- imply
@@ -220,7 +212,7 @@ public theorem coeff_gen_x_eq
 [gen_gx_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem gen_gx_comm_eq
+private theorem gen_gx_comm_eq
   [Field k] :
 -- imply
   (gen_g : SweedlerH4 k) * gen_x = -(gen_x * gen_g) := by
@@ -231,7 +223,7 @@ public theorem gen_gx_comm_eq
 [gen_g_mul_x](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem gen_g_mul_x_eq
+private theorem gen_g_mul_x_eq
   [Field k] :
 -- imply
   (gen_g : SweedlerH4 k) * gen_x = e 3 := by
@@ -242,7 +234,7 @@ public theorem gen_g_mul_x_eq
 [e_zero_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerConcrete.lean)
 -/
 @[path]
-public theorem e_zero_eq_one_eq
+private theorem e_zero_eq_one_eq
   [Field k] :
 -- imply
   (e 0 : SweedlerH4 k) = 1 := by

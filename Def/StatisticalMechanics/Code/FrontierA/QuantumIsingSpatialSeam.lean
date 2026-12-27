@@ -32,11 +32,13 @@ def quantumIsingRightBlock {A B : Nat} (sigma : QuantumIsingChainConfig (A + B))
     QuantumIsingChainConfig B :=
   fun i => sigma (Fin.natAdd A i)
 
+@[expose]
 def quantumIsingLeftSpatialBlock (L M : Nat)
     (sigma : QuantumIsingChainConfig (L + M + 2)) :
     QuantumIsingChainConfig (L + 1) :=
   fun i => sigma ⟨i.val, by omega⟩
 
+@[expose]
 def quantumIsingRightSpatialBlock (L M : Nat)
     (sigma : QuantumIsingChainConfig (L + M + 2)) :
     QuantumIsingChainConfig (M + 1) :=
@@ -46,6 +48,7 @@ def quantumIsingSpatialSumEquiv (L M : Nat) :
     Fin (L + 1) ⊕ Fin (M + 1) ≃ Fin (L + M + 2) :=
   finSumFinEquiv.trans (finCongr (by omega))
 
+@[expose]
 def quantumIsingSpatialJoin (L M : Nat)
     (sigma : QuantumIsingChainConfig (L + 1))
     (tau : QuantumIsingChainConfig (M + 1)) :

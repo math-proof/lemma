@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexRepeatToroidalBoundary {N M a b : ℕ}
     (ξ : SixVertexToroidalBoundary N M) :
     SixVertexToroidalBoundary ((a + 1) * N) ((b + 1) * M) :=

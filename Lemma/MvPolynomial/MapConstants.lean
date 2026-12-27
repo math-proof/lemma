@@ -1,4 +1,4 @@
-import Lemma.RingHom.FunctionField
+import Lemma.Ideal.FunctionField
 import Lemma.Scheme.Correspondence
 import Instance.DrinfeldCurve_MapConstants
 

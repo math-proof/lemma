@@ -4,7 +4,7 @@ import Lemma.Random.Any_Ge_0AndAll_All_LeNormG
 import Lemma.Matrix.Any_Gt_0AndLt_1AndGe_0AndAll_LeSum_AbsSubMul_Pow
 import Lemma.Matrix.GetPowKernelMatAugChainMarkov.eq.MulGetPowPSub_1P.of.Ge_1
 import Lemma.Real.AdaptedOnSamplePath.IteratesOfResidual
-import Lemma.Kernel.IntegralPow.eq.Sum_SMulPowKernelMat
+import Lemma.Measure.IntegralPow.eq.Sum_SMulPowKernelMat
 import Lemma.Measure.MEqCondExpIteratesUpdate.of.Measurable.Any_All_LeNorm.Measurable.Le
 import Initialize.Tactic.Attr.Basic
 open Finset MeasureTheory Filter Real Measure Preorder
@@ -40,7 +40,7 @@ private lemma main
     rw [he]
     refine (MEqCondExpIteratesUpdate.of.Measurable.Any_All_LeNorm.Measurable.Le (φ := Function.uncurry sk.G) hi' (sk.hFm.sub measurable_fst) ⟨C, fun ω s => by rw [Function.uncurry_apply_pair, ← hxn]; exact hC ω s⟩ hxnm sk.mrp.aug_chain_markov).trans (ae_of_all _ fun ω => ?_)
     show ∫ s, Function.uncurry sk.G (xn (frestrictLe (sk.anc.t n) ω), s) ∂(sk.mrp.aug_chain_markov.kernel ^ (i + 1 - sk.anc.t n)) (ω (sk.anc.t n)) = _
-    rw [Kernel.IntegralPow.eq.Sum_SMulPowKernelMat]
+    rw [Measure.IntegralPow.eq.Sum_SMulPowKernelMat]
     refine sum_congr rfl fun y _ => ?_
     rw [Matrix.GetPowKernelMatAugChainMarkov.eq.MulGetPowPSub_1P.of.Ge_1 (by omega), show i + 1 - sk.anc.t n - 1 = i - sk.anc.t n by omega, Function.uncurry_apply_pair, ← hxn]
   filter_upwards [(eventually_all_finset _).2 hcond] with ω hω

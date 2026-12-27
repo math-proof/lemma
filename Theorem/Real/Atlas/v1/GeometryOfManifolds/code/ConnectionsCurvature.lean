@@ -41,8 +41,8 @@ theorem gauge_transformation_curvature
       _ = d A * g - A * dg + A * (g * A') := by noncomm_ring
       _ = d A * g - A * dg + A * (A * g + dg) := by rw [h_gauge]
       _ = (d A + A * A) * g := by noncomm_ring
-  calc d A' + A' * A'
-    = g_inv * (g * (d A' + A' * A')) := by
+  calc
+    d A' + A' * A' = g_inv * (g * (d A' + A' * A')) := by
       rw [← mul_assoc, hg_left, one_mul]
     _ = g_inv * ((d A + A * A) * g) := by rw [step2]
     _ = g_inv * (d A + A * A) * g := by rw [mul_assoc]
@@ -121,7 +121,7 @@ theorem chernClassWithScalar_homog
 -- imply
   IsGradedFormAlgebra.IsHomog (chernClassWithScalar curvMatrix j) (2 * j) :=
 -- proof
-  chernClass_homog curvMatrix _ j ht hR
+  chernClass_homog (curvMatrix := curvMatrix) (j := j) ht hR
 
 /--
 [firstChernClassRep_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)

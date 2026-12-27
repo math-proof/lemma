@@ -40,6 +40,7 @@ open StatMech.Percolation (origin)
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 def exitDart_headSameComponent (ω : ConfigSpace (Sym2 (Site 2)))
     (hfin : (cluster 2 ω (origin 2)).Finite) : Prop :=
   ((hypercubicLattice 2).induce (cluster 2 ω (origin 2))ᶜ).Reachable

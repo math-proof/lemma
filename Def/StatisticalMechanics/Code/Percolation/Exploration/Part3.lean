@@ -28,11 +28,13 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def clusterWithin (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) (S : Set (Site d)) (o : Site d) :
     Set (Site d) :=
   {y | ∃ (hy : y ∈ S) (ho : o ∈ S), ConnectedWithin d ω S ⟨o, ho⟩ ⟨y, hy⟩}
 
 
+@[expose]
 def incidentWithin (K S : Set (Site d)) : Set (Sym2 (Site d)) :=
   {e | ∃ x ∈ K, ∃ y ∈ S, e = s(x, y)}
 

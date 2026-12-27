@@ -26,6 +26,7 @@ namespace FK
 open StatMech.Lattice StatMech.Percolation
 
 
+@[expose]
 def IsFirstOrderTransition (d : ℕ) {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) : Prop :=
   fkThetaFree d hp hp1 hq (q := q) = 0 ∧ 0 < fkTheta d hp hp1 hq (q := q)
 

@@ -28,6 +28,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def surfaceEvent (d n : ℕ) (S : Finset (Site d)) : Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | surfaceSet d n ω = S}
 

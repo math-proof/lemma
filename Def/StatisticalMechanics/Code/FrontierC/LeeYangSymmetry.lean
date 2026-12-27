@@ -23,6 +23,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def leeYangFlip (s : ConfigSpace V) : ConfigSpace V := fun x => !(s x)
 
 end StatMech.FrontierC

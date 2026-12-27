@@ -21,6 +21,7 @@ namespace StatMech.Onsager.WindingAssembly
 open StatMech.Onsager.SplitConstruction
 
 
+@[expose]
 def concretePolyData
     (hbase : ∀ V : List Pt, simplePred V → rcCount V = 0 → ccCount V = 4)
     (hchord : ∀ V : List Pt, simplePred V → 0 < rcCount V →

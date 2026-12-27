@@ -1,12 +1,11 @@
 module
-public import Theorem.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionSymmetricMeanSwitching.Part2
+public import Mathlib.Data.Nat.Choose.Basic
 public import Std.Data.TreeMap.Basic
 public import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore
-open Finset
 open Std
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/IsingSurfaceTensionNOneCertificateCore.lean -/
 /-
@@ -20,7 +19,6 @@ namespace StatMech.FrontierA
 
 namespace NOneSymmetricMeanCertificate
 
-open StatMech StatMech.Ising
 
 abbrev BiTermMap := TreeMap (Int × Int) Int biExponentCompare
 

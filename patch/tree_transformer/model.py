@@ -13,6 +13,7 @@ from transformers.modeling_outputs import SequenceClassifierOutput
 
 from .embed import TreePositionEmbedding
 from .lean_types import NUM_TYPES
+from .sections import LEMMA_SECTIONS
 
 
 class TreeTransformerConfig(PretrainedConfig):
@@ -24,7 +25,7 @@ class TreeTransformerConfig(PretrainedConfig):
         self,
         in_features: int = 64,
         num_classes: int | None = None,
-        num_labels: int = 2,
+        num_labels: int | None = None,
         d_model: int = 64,
         hidden_size: int | None = None,
         pos_dim: int | None = None,
@@ -48,6 +49,16 @@ class TreeTransformerConfig(PretrainedConfig):
     ):
         if num_classes is not None:
             num_labels = num_classes
+        # Preserve the row order of saved classifiers, including retired labels.
+        labels = kwargs.get("id2label")
+        if labels is None and kwargs.get("label2id") is not None:
+            labels = {int(i): name for name, i in kwargs["label2id"].items()}
+        if labels is None and num_labels in (None, len(LEMMA_SECTIONS)):
+            labels = dict(enumerate(LEMMA_SECTIONS))
+        if labels is not None:
+            kwargs["id2label"] = labels
+            kwargs["label2id"] = {name: int(i) for i, name in labels.items()}
+            num_labels = len(labels)
         if hidden_size is not None:
             d_model = hidden_size
         if pos_dim is None:

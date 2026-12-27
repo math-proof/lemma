@@ -24,6 +24,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def percolationField (n : Current V) : Sym2 V → Bool :=
   fun e => decide (1 ≤ n e)
 

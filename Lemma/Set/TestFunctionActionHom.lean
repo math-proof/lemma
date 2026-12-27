@@ -1,6 +1,6 @@
 import Lemma.Measure.TestFunctionAction
 import Abbrev.LanglandsTunnell_SchwartzBruhatSpace
-import Lemma.LinearMap.SmoothAdmissibleSchurCommutant
+import Lemma.Submodule.SmoothAdmissibleSchurCommutant
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.Algebra.GroupWithZero.Action.End
 import Mathlib.Algebra.Module.LinearMap.End

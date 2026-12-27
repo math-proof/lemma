@@ -31,6 +31,26 @@ theorem Convergesto.iff (X:Set ℝ) (f: ℝ → ℝ) (L:ℝ) (x₀:ℝ) :
   specialize h (show x ∈ .Ioo l u by simp; grind)
   simpa [hxX] using h
 
+theorem Convergesto.iff_conv {E:Set ℝ} (f: ℝ → ℝ) (L:ℝ) {x₀:ℝ} :
+  Convergesto E f L x₀ ↔ ∀ a:ℕ → ℝ, (∀ n:ℕ, a n ∈ E) →
+  Filter.atTop.Tendsto a (nhds x₀) →
+  Filter.atTop.Tendsto (fun n ↦ f (a n)) (nhds L) := by
+  rw [Convergesto.iff]
+  constructor
+  · intro h a ha hconv
+    exact h.comp (tendsto_nhdsWithin_iff.mpr ⟨hconv, Filter.Eventually.of_forall ha⟩)
+  · intro h
+    apply Filter.tendsto_iff_seq_tendsto.mpr
+    intro a ha
+    obtain ⟨hconv, hE⟩ := tendsto_nhdsWithin_iff.mp ha
+    obtain ⟨n, hn⟩ := Filter.eventually_atTop.1 hE
+    let b := fun i => a (max i n)
+    have hb : b =ᶠ[Filter.atTop] a := by
+      filter_upwards [Filter.eventually_ge_atTop n] with i hi
+      exact congrArg a (max_eq_left hi)
+    exact (h b (fun i => hn _ (le_max_right i n)) (hconv.congr' hb.symm)).congr'
+      (hb.mono fun i hi => congrArg f hi)
+
 theorem Convergesto.comp {E:Set ℝ} {f: ℝ → ℝ} {L:ℝ} {x₀:ℝ} (hf: Convergesto E f L x₀) {a:ℕ → ℝ}
   (ha: ∀ n:ℕ, a n ∈ E) (hconv: Filter.atTop.Tendsto a (nhds x₀)) :
   Filter.atTop.Tendsto (fun n ↦ f (a n)) (nhds L) := by

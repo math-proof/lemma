@@ -11,6 +11,7 @@ LICENSE file in the root directory of this source tree.
 -/
 
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticCapacity
 public section
 set_option autoImplicit false

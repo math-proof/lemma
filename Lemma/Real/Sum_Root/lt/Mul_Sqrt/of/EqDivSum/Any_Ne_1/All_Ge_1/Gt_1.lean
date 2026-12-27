@@ -1,4 +1,4 @@
-import Lemma.Finset.Any_Gt.of.All_Ge.Any_Ne
+import Lemma.Finset.Any_Gt.Any_Ne.All_Ge
 import Lemma.Set.Lt.of.In_Range
 import Lemma.Real.Sum_Root.lt.Mul_Sqrt.of.EqDivSum.All_Ge_1.Gt_1.Gt_1
 open Set Finset Real Nat
@@ -20,7 +20,7 @@ private lemma main
 -- imply
   ∑ i ∈ range n, (x i) ^ (1 / (i + 2) : ℝ) < n * √(x n) := by
 -- proof
-  have := Any_Gt.of.All_Ge.Any_Ne h₁ h₂
+  have := Any_Gt.Any_Ne.All_Ge h₁ h₂
   let ⟨i, h⟩ := this
   let ⟨h_In, h_Gt⟩ := h
   have := Lt.of.In_Range h_In

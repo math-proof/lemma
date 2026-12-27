@@ -1,7 +1,7 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Syntax.Order.Sup
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
@@ -76,7 +76,7 @@ private lemma integral_rkd_smul
     have e₂ := integral_map (μ := M θ) (measurable_pi_apply t).aemeasurable
       (f := fun z : ℝ × 𝒮 × 𝒜 => clip z.1 (-R) R • ψ z.2.1 z.2.2)
       hf.aestronglyMeasurable
-    exact e₁.trans (e₂.symm.trans (by rw [hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]))
+    exact e₁.trans (e₂.symm.trans (by rw [hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]))
   have hinner : ∀ y,
       ∫ z, clip z.1 (-R) R • ψ z.2.1 z.2.2 ∂(M.stageK θ y) =
         ∫ u, M.prob θ y u • (M.rkd R y u • ψ y u) ∂ReferenceMeasure.measure := by
@@ -182,7 +182,7 @@ private lemma integral_Vkd_succ_smul
           rw [norm_smul]
           exact mul_le_mul (hBV w.2.1) (hMs z.2.1 z.2.2) (norm_nonneg _)
             ((norm_nonneg _).trans (hBV w.2.1)))
-    rw [Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
+    rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
     have hstage : ∀ y,
         ∫ w, M.V0 R θ γ w.2.1 • ψ z.2.1 z.2.2 ∂(M.stageK θ y) =
           M.V0 R θ γ y • ψ z.2.1 z.2.2 := by

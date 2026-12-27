@@ -23,6 +23,7 @@ noncomputable def quantumIsingQuantumPartition
   (NormedSpace.exp (quantumIsingBoltzmannGenerator beta h L)).trace
 
 
+@[expose]
 noncomputable def quantumIsingTrotterStep
     (beta h : Real) (L : Nat) (t : Real) :
     Matrix (QuantumIsingChainConfig L) (QuantumIsingChainConfig L) Complex :=

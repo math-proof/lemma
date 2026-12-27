@@ -27,6 +27,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def gbCurvature (K : Set (Site 2)) (e : Dart) : ℤ := turnZ K e
 
 

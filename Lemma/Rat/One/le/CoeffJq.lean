@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LaurentSeries.X0
+import Lemma.PowerSeries.X0
 import Theorem.Int.P2MUtil
 open scoped PowerSeries.WithPiTopology
 open PowerSeries Finset

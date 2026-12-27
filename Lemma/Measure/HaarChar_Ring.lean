@@ -1,7 +1,7 @@
 import Mathlib
 import Class.Mathlib_IsModuleTopology
 import Instance.Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
-import Lemma.Filter.Algebra.RestrictedProduct.Equiv
+import Lemma.Set.Algebra.RestrictedProduct.Equiv
 import Lemma.Measure.HaarChar_AddEquiv
 
 section

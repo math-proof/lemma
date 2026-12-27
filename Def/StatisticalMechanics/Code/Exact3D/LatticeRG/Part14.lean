@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def cubicTransformSite {d : ℕ} (v : Site d) (σ : Equiv.Perm (Fin d))
     (ε : CoordinateReflection d) (x : Site d) : Site d :=
   reflectCoordinatesSite ε (permuteCoordinatesSite σ x) + v

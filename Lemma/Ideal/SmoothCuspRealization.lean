@@ -1,6 +1,6 @@
 module
 public import Theorem.Matrix.SmoothAutomorphicFnAt
-public import Lemma.RingHom.HeckeEigensystemMap
+public import Lemma.Ideal.HeckeEigensystemMap
 public import Theorem.Set.HeckePair
 public import Structure.LocalLanglands_HeckeCosetSystem
 public import Structure.AutomorphicForm_SmoothCuspRealization

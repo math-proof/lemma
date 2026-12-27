@@ -4,14 +4,14 @@ import Lemma.Matrix.PrincipalLevel
 import Theorem.Measure.TateGlobalZeta
 import Theorem.Finset.ConverseData
 import Theorem.Matrix.HeckeCosetLocal
-import Lemma.ContinuousMap.GenuineDescent
+import Lemma.Real.GenuineDescent
 import Theorem.Matrix.TwistedNormClasses
 import Def.AdelicDock_LocalEmbedding
 import Lemma.Matrix.GL2ConjugacyCells
 import Lemma.Measure.TruncationOperator
-import Lemma.Kernel.TwistedAdelicKernel
+import Lemma.Complex.TwistedAdelicKernel
 import Def.NumberField_AdelicHeight
-import Lemma.Filter.HalfLineIntercept
+import Lemma.Set.HalfLineIntercept
 
 set_option autoImplicit false
 

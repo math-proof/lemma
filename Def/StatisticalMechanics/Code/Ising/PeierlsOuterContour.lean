@@ -32,6 +32,7 @@ attribute [local instance] Classical.propDecidable
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def twoPeierlsBound (d : ℕ) (β : ℝ) : ℝ := 2 * peierlsBound d β
 
 

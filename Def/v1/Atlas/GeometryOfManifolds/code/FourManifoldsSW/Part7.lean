@@ -19,7 +19,8 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Class.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part3
+public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part7
+public import Class.HasScalarCurvature.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4
 
 @[expose] public section
 

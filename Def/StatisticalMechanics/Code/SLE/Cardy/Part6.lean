@@ -18,15 +18,19 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.SLE
 
+@[expose]
 def kappaPercolation : ℝ := 6
 
 
+@[expose]
 def kappaIsing : ℝ := 3
 
 
+@[expose]
 noncomputable def kappaFKIsing : ℝ := 16 / 3
 
 
+@[expose]
 noncomputable def centralCharge (κ : ℝ) : ℝ := (3 * κ - 8) * (6 - κ) / (2 * κ)
 
 

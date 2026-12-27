@@ -26,6 +26,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def ons_lowTempPathNumerator (beta : Real)
     {u v : V} (path : G.Walk u v) : Real :=
   ∑ config : ConfigSpace V,

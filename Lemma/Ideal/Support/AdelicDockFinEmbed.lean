@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.AdicCompletion.IsCompact.LocalLevelOne
+import Lemma.Ideal.IsCompact.LocalLevelOne
 import Lemma.Fin.MulFinEmbedS.Ne
 
 open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Matrix
@@ -249,7 +249,7 @@ noncomputable def finiteLevelOne : Subgroup (GL (Fin 2) (FiniteAdeleRing R K)) w
   mul_mem' {a b} ha hb := ⟨by
       rw [Units.val_mul]
       apply ha.1.mul hb.1, by
-      rw [mul_inv_rev, Units.val_mul]
+      rw [_root_.mul_inv_rev, Units.val_mul]
       apply hb.2.mul ha.2⟩
   inv_mem' {a} ha := ⟨ha.2, by
       rw [inv_inv]

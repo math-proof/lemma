@@ -18,6 +18,7 @@ namespace StatMech.Universality
 
 noncomputable section
 
+@[expose]
 def isingPrimitiveIncrement (F : Complex) : Real := Complex.normSq F
 
 

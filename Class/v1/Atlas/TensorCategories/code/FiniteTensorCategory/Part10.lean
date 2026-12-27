@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean -/
 
 /-
@@ -40,6 +41,7 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part4
+public import Class.CategoryTheory.HasK0BimoduleStructure.Type.Category.MonoidalCategory.HasZeroMorphisms
 public section
 set_option maxHeartbeats 800000
 
@@ -58,16 +60,6 @@ variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [FiniteTensorCateg
 section SimpleLemmas
 
 variable {C : Type u} [Category.{v} C]
-
-attribute [instance] FiniteTensorCategoryData.ι_fintype
-  FiniteTensorCategoryData.ι_decidableEq FiniteTensorCategoryData.ι_nonempty
-
-/-- A bimodule structure on the Grothendieck group `K₀`: tensoring with a projective
-object on either side stays in the projective ideal. -/
-class HasK0BimoduleStructure (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] [HasZeroMorphisms C] : Prop where
-  tensor_proj_in_K0_left : ∀ (P X : C) [Projective P], Projective (P ⊗ X)
-  tensor_proj_in_K0_right : ∀ (X P : C) [Projective P], Projective (X ⊗ P)
 
 end SimpleLemmas
 end FiniteTensorCategoryLemmas

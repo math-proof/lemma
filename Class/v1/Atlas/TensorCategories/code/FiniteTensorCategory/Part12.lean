@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean -/
 
 /-
@@ -39,6 +40,7 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
+public import Class.CategoryTheory.HasRegularObjectRegularity.Type.Category.MonoidalCategory.HasRegularObject
 public section
 set_option maxHeartbeats 800000
 
@@ -56,17 +58,6 @@ variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [FiniteTensorCateg
 section SimpleLemmas
 
 variable {C : Type u} [Category.{v} C]
-
-attribute [instance] FiniteTensorCategoryData.ι_fintype
-  FiniteTensorCategoryData.ι_decidableEq FiniteTensorCategoryData.ι_nonempty
-
-/-- Regularity of the regular object: all coefficients are positive and the FP-dimension
-of the regular object is nonzero. -/
-class HasRegularObjectRegularity (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] [h : HasRegularObject C] : Prop where
-  regularCoeff_allPos : ∀ i : h.fpData.I,
-    h.regularCoeff i > 0
-  fpdimRegular_ne_zero : HasRegularObject.fpdimRegular (C := C) ≠ 0
 
 end SimpleLemmas
 end FiniteTensorCategoryLemmas

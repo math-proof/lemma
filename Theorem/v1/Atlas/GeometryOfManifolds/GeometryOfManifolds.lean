@@ -107,7 +107,9 @@ public import Structure.v1.Atlas.GeometryOfManifolds.code.MoserDarboux.Part2
 public import Def.v1.Atlas.GeometryOfManifolds.code.NijenhuisGoals.Part2
 public import Def.v1.Atlas.GeometryOfManifolds.code.OmitIndex
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ParametrixOnManifold
-public import Instance.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS.Part3
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS.Part2
+public import Instance.Nontrivial.PolyΩ0
+public import Instance.Nontrivial.PolyΩ1
 public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part7
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SWModuliGoal62
 public import Def.v1.Atlas.GeometryOfManifolds.code.SWModuliQuotient

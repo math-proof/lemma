@@ -28,6 +28,7 @@ open Lattice
 variable {V : Type*} [DecidableEq V]
 
 
+@[expose]
 noncomputable def PeriodicGraph.freeFiniteMeasure (P : PeriodicGraph V) (n : ℕ)
     {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
     ProbabilityMeasure (ConfigSpace (Sym2 V)) :=
@@ -35,6 +36,7 @@ noncomputable def PeriodicGraph.freeFiniteMeasure (P : PeriodicGraph V) (n : ℕ
     inferInstance⟩
 
 
+@[expose]
 noncomputable def PeriodicGraph.wiredFiniteMeasure (P : PeriodicGraph V) (n : ℕ)
     {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
     ProbabilityMeasure (ConfigSpace (Sym2 V)) :=
@@ -46,6 +48,7 @@ section Countable
 variable [Countable V]
 
 
+@[expose]
 noncomputable def PeriodicGraph.freeInfiniteVolume (P : PeriodicGraph V)
     {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
     ProbabilityMeasure (ConfigSpace (Sym2 V)) :=

@@ -36,6 +36,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 def jc10core_topWallEdge (c : Site 2) (e : Sym2 (Site 2)) : Prop := by
   classical
   exact Sym2.lift ⟨fun x y =>

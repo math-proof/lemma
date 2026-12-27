@@ -36,6 +36,7 @@ def InteriorAssignment : Type :=
   (u : Site 2) → (hypercubicLattice 2).Walk u u → Finset (Site 2)
 
 
+@[expose]
 def OuterContourMap (n : ℕ) : Prop :=
   ∃ interiorOf : InteriorAssignment,
     
@@ -53,11 +54,13 @@ def OuterContourMap (n : ℕ) : Prop :=
         ContourEvent (↑(interiorOf u γ)) (bondFinsetTouch 2 n) (glue (plusField 2) τ))
 
 
+@[expose]
 noncomputable def poc_circuitFamily (M : ℕ) :
     Finset (Σ _ℓ : ℕ, Σ u : Site 2, (hypercubicLattice 2).Walk u u) :=
   (Finset.range M).sigma (fun ℓ => Percolation.cyclesAtLen ℓ)
 
 
+@[expose]
 noncomputable def poc_circuitSummand (n : ℕ) (β : ℝ) (interiorOf : InteriorAssignment)
     (σ : Σ _ℓ : ℕ, Σ u : Site 2, (hypercubicLattice 2).Walk u u) : ℝ :=
   probContour (↑(interiorOf σ.2.1 σ.2.2)) (plusField 2) n (bondFinsetTouch 2 n) β

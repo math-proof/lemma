@@ -15,7 +15,8 @@ public import Mathlib.Computability.Language
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Set.Finite.Lattice
-public import Inductive.v1.Atlas.TheoryOfComputation.code.ContextFree.Part3
+public import Def.v1.Atlas.TheoryOfComputation.code.ContextFree.Part3
+public import Inductive.ChomskyNormalForm.CNFParseTree.leaf.node
 
 @[expose] public section
 

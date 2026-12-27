@@ -19,9 +19,9 @@ private lemma main
   simp only [mul_apply, one_apply, GetShiftMatrix.eq.DeltaShiftRow]
   have hsum :
     (∑ k : Fin n,
-        (KroneckerDelta (i.shiftRow j₀ i₀) k : α) *
-          (KroneckerDelta (k.shiftRow i₀ j₀) j : α)) =
-      (KroneckerDelta ((i.shiftRow j₀ i₀).shiftRow i₀ j₀) j : α) := by
+        (Bool.toNat ((i.shiftRow j₀ i₀) = k) : α) *
+          (Bool.toNat ((k.shiftRow i₀ j₀) = j) : α)) =
+      (Bool.toNat (((i.shiftRow j₀ i₀).shiftRow i₀ j₀) = j) : α) := by
     refine Eq.trans (Finset.sum_eq_single (i.shiftRow j₀ i₀) ?_ ?_) ?_
     ·
       intro k _ hk

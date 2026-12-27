@@ -20,6 +20,7 @@ open StatMech.Lattice
 
 noncomputable section
 
+@[expose]
 noncomputable def squareHoleFillRadius (S : Set (Site 2)) (hS : S.Finite) : Nat :=
   (finite_subset_box S hS).choose
 

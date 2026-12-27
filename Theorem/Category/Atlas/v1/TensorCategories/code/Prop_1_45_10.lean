@@ -18,7 +18,7 @@ open Finset BigOperators FusionRing FusionRing.FPdimData
 [FPdim_preserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Prop_1_45_10.lean)
 -/
 @[path]
-public theorem FPdim_preserved
+private theorem FPdim_preserved
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -98,13 +98,13 @@ public theorem FPdim_preserved
     obtain hi | hi := (hχ_nonneg i).eq_or_lt
     · exfalso; linarith [mul_eq_zero_of_left hi.symm (χ (R.star i))]
     · exact hi
-  exact (fpDim_unique_character fpd_R χ hχ_unit hχ_pos hχ_mul i).symm
+  exact (fpDim_unique_character R fpd_R χ hχ_unit hχ_pos hχ_mul i).symm
 
 /--
 [Proposition_1_45_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Prop_1_45_10.lean)
 -/
 @[path]
-public theorem Proposition_1_45_10
+private theorem Proposition_1_45_10
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -124,16 +124,14 @@ public theorem Proposition_1_45_10
 -- imply
   fpd_R.d i = ∑ l : κ, (φ.M i l : ℝ) * fpd_S.d l :=
 -- proof
-  FPdim_preserved R S φ fpd_R fpd_S hM_nonneg i
+  FPdim_preserved (R := R) (S := S) (φ := φ) (fpd_R := fpd_R) (fpd_S := fpd_S) (i := i) hM_nonneg
 section Regularity
-variable [Nonempty ι] [Nonempty κ]
-variable [HasPerronFrobeniusProperty ι] [HasPerronFrobeniusProperty κ]
 
 /--
 [map_mul_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Prop_1_45_10.lean)
 -/
 @[path]
-public theorem map_mul_real
+private theorem map_mul_real
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -162,7 +160,7 @@ public theorem map_mul_real
 [fReg_eigenvec_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Prop_1_45_10.lean)
 -/
 @[path]
-public theorem fReg_eigenvec_eq
+private theorem fReg_eigenvec_eq
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -204,7 +202,7 @@ public theorem fReg_eigenvec_eq
       apply Finset.sum_congr rfl; intro l _
       apply Finset.sum_congr rfl; intro Y _; ring
     · apply Finset.sum_congr rfl; intro i _
-      exact map_mul_real R S φ i j k
+      exact map_mul_real (R := R) (S := S) (φ := φ) (a := i) (b := j) (k' := k)
   simp_rw [h_inner]
   simp only [Finset.mul_sum]
   simp_rw [show ∀ (x x_1 i : ι),
@@ -224,7 +222,7 @@ public theorem fReg_eigenvec_eq
 [reg2_eigenvec_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Prop_1_45_10.lean)
 -/
 @[path]
-public theorem reg2_eigenvec_eq
+private theorem reg2_eigenvec_eq
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -260,7 +258,7 @@ public theorem reg2_eigenvec_eq
     reg₂.r k * ((∑ i : ι, (φ.M i l : ℝ)) * fpd_S.d l) from by intro l; ring]
   rw [← Finset.mul_sum, mul_comm]
   congr 1
-  conv_rhs => arg 2; ext i; rw [FPdim_preserved R S φ fpd_R fpd_S hM_nonneg i]
+  conv_rhs => arg 2; ext i; rw [FPdim_preserved (R := R) (S := S) (φ := φ) (fpd_R := fpd_R) (fpd_S := fpd_S) (i := i) hM_nonneg]
   rw [Finset.sum_comm]
   congr 1; ext l
   rw [Finset.sum_mul]

@@ -1201,6 +1201,8 @@ class SequenceClassification(AutoModel):
 
     @computed
     def label2id(self):
+        if isinstance(self.id2label, dict):
+            return {label: int(index) for index, label in self.id2label.items()}
         return {label: id for id, label in enumerate(self.id2label)}
 
     @computed

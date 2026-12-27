@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LinearMap.TateCohomology
-import Lemma.Representation.EqIndBotMk
+import Lemma.Submodule.TateCohomology
+import Lemma.Submodule.EqIndBotMk
 open CategoryTheory Rep
 
 

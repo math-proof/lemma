@@ -40,11 +40,13 @@ open Matrix
 
 open Classical
 
+@[expose]
 noncomputable def rb2_M2 {m : ℕ} (body : rbt_Q m → rbt_Q m) (T : Finset (rbt_Q m)) :
     Matrix T T (ZMod 2) :=
   fun y z => ∏ i, ((rb2_Cz (body (y : rbt_Q m) i) ((y : rbt_Q m) i) ((z : rbt_Q m) i) : ZMod 2))
 
 
+@[expose]
 noncomputable def rb2_blab {m : ℕ} (T : Finset (rbt_Q m)) : T → LinearExtension (rbt_Q m) :=
   fun y => toLinearExtension (y : rbt_Q m)
 

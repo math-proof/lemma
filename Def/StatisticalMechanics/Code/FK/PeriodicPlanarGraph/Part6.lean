@@ -28,6 +28,7 @@ open Lattice
 variable {V : Type*} [DecidableEq V]
 
 
+@[expose]
 noncomputable def PeriodicGraph.extendEdge (P : PeriodicGraph V) (n : ℕ)
     (omega : ConfigSpace (Sym2 (P.OrbitVertex n))) : ConfigSpace (Sym2 V) :=
   fun e => if h : e ∈ Set.range (P.edgeIncl n) then omega h.choose else false

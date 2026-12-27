@@ -1,5 +1,5 @@
-import Lemma.RingHom.FunctionField
-import Lemma.Valuation.DivisorClassGroup
+import Lemma.Ideal.FunctionField
+import Lemma.Ideal.DivisorClassGroup
 import Lemma.WeierstrassCurve.JZeroTateModule
 import Initialize.Tactic.Attr.Basic
 set_option autoImplicit false

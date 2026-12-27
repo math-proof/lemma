@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LinearMap.Localization.BaseChange
+import Lemma.Submodule.Localization.BaseChange
 
 section
 

@@ -22,6 +22,7 @@ private lemma dense_inverseLimit_of_forall_image_dense
   rintro U ⟨t, ht, rfl⟩ ⟨x, hx⟩
   obtain ⟨I, u, hu₁, hu₂⟩ := isOpen_pi_iff.mp ht _ hx
   obtain ⟨i, hi⟩ := Finset.exists_le (α := ιᵒᵈ) I
+  change ι at i
   let U : Set (α i) := ⋂ (j : I), (f _ _ (hi j.1 j.2)) ⁻¹' u _
   have hU : IsOpen U := isOpen_iInter_of_finite fun j ↦ (hu₁ j.1 j.2).1.preimage (hf ..)
   obtain ⟨_, hz₁, z, hz₂, rfl⟩ := dense_iff_inter_open.mp (hs i) U hU
@@ -60,6 +61,8 @@ lemma hasBasis_maximalIdeal_pow :
 lemma compactSpace_of_finite_residueField [IsNoetherianRing R] [Finite (ResidueField R)]
     [IsAdicComplete (maximalIdeal R) R] :
     CompactSpace R := by
+  have : ∀ n : ℕ, DiscreteTopology (R ⧸ maximalIdeal R ^ n) := fun n ↦
+    QuotientAddGroup.discreteTopology (isOpen_maximalIdeal_pow'' R n)
   let f : R →+* Π i : ℕ, R ⧸ (maximalIdeal R) ^ i := algebraMap _ _
   have : Finite (R ⧸ maximalIdeal R) := ‹_›
   have : ∀ i, Finite (R ⧸ (maximalIdeal R) ^ i) := fun i ↦
@@ -101,7 +104,7 @@ lemma compactSpace_of_finite_residueField [IsNoetherianRing R] [Finite (ResidueF
         f] at hx
       obtain ⟨hx₁, hx₂⟩ := hx
       apply_fun Ideal.quotientMap (maximalIdeal R ^ i) (.id R) (Ideal.pow_le_pow_right e) at hx₁
-      simp [hx₂, H] at hx₁
+      exact H (hx₂.symm.trans hx₁)
   exact this.compactSpace
 
 lemma Continuous.of_isLocalHom {R S : Type*} [CommRing R] [IsLocalRing R] [TopologicalSpace R]
@@ -111,10 +114,10 @@ lemma Continuous.of_isLocalHom {R S : Type*} [CommRing R] [IsLocalRing R] [Topol
   unfold ContinuousAt
   rw [map_zero]
   apply ((hasBasis_maximalIdeal_pow R).tendsto_iff (hasBasis_maximalIdeal_pow S)).mpr ?_
-  simp only [SetLike.mem_coe, true_and, forall_const, ← SetLike.le_def, ← Ideal.mem_comap,
+  simp only [SetLike.mem_coe, true_and, forall_const, ← IsConcreteLE.le_iff, ← Ideal.mem_comap,
     ← Ideal.map_le_iff_le_comap, Ideal.map_pow]
   intro n
-  exact ⟨n, Ideal.pow_right_mono (((local_hom_TFAE f).out 0 2).mp ‹_›) _⟩
+  exact ⟨n, Ideal.pow_right_mono (((local_hom_TFAE f).out 1 3).mp ‹_›) _⟩
 
 end IsLocalRing
 
@@ -140,8 +143,11 @@ variable [IsLocalRing R] [IsLocalRing S]
 
 lemma isOpen_maximalIdeal_of_isProartinian [IsProartinian R] :
     IsOpen (X := R) (maximalIdeal R) := by
-  obtain ⟨I, hI, hI'⟩ := IsLinearTopology.exists_ideal_isMaximal_and_isOpen R
-  exact (isMaximal_iff _).mp hI ▸ hI'
+  obtain ⟨I, hI, hI'⟩ := IsLinearTopology.hasBasis_open_ideal.mem_iff.mp
+    ((isClosed_singleton (x := (1 : R))).isOpen_compl.mem_nhds (x := 0) (by simp))
+  have hle := le_maximalIdeal (J := I) (by simpa [Ideal.eq_top_iff_one] using hI')
+  exact AddSubgroup.isOpen_mono (H₁ := I.toAddSubgroup)
+    (H₂ := (maximalIdeal R).toAddSubgroup) hle hI
 
 lemma exists_maximalIdeal_pow_le_of_isProartinian [IsProartinian R]
     (I : Ideal R) (hI : IsOpen (X := R) I) :
@@ -167,7 +173,7 @@ lemma isContinuous_of_isProartinian_of_isLocalHom
     (IsLinearTopology.hasBasis_open_ideal (R := S))]
   intro I hI
   obtain ⟨n, hn⟩ := exists_maximalIdeal_pow_le_of_isProartinian I hI
-  replace hn := (Ideal.pow_right_mono (((local_hom_TFAE f).out 0 2).mp ‹_›) n).trans hn
+  replace hn := (Ideal.pow_right_mono (((local_hom_TFAE f).out 1 3).mp ‹_›) n).trans hn
   rw [← Ideal.map_pow, Ideal.map_le_iff_le_comap] at hn
   exact ⟨n, trivial, hn⟩
 

@@ -1,7 +1,11 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS.Part2
+public import Instance.Nontrivial.PolyΩ0
+public import Instance.Nontrivial.PolyΩ1
 @[expose] public section
 
 

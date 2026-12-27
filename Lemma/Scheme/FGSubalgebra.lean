@@ -1,7 +1,10 @@
-import Mathlib
-import Abbrev.AlgebraicGeometry_FGSubalgebra
+module
+public import Mathlib
+public import Abbrev.AlgebraicGeometry_FGSubalgebra
 
 set_option autoImplicit false
+
+@[expose] public section
 
 universe u
 

@@ -13,7 +13,7 @@ private lemma main
   (swapMatrix (α := α) i j)ᵀ = swapMatrix (α := α) i j := by
 -- proof
   ext a b
-  simp only [swapMatrix, transpose_apply, of_apply, KroneckerDelta]
+  simp only [swapMatrix, transpose_apply, of_apply]
   have hiff : Equiv.swap i j b = a ↔ Equiv.swap i j a = b := by
     constructor
     ·

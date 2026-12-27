@@ -282,7 +282,7 @@ private lemma ndarray
           have h_r' := r'.isLt
           simp [ProdRotate.eq.Prod] at h_r'
           let ⟨_, h_r'_div⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
-          unfold NDArray.permuteTail
+          unfold NDArray.permuteTail Function.map
           dsimp only
           rw [GetCast.eq.Get.of.Eq.fun]
           ·

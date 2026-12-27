@@ -23,6 +23,7 @@ open Matrix BigOperators
 open scoped Matrix.Norms.L2Operator
 
 
+@[expose]
 def ons_headDartEquiv (L : ℕ) : Equiv.Perm (ons_Dart L) where
   toFun d := (ons_dirStep L d.2 d.1, d.2)
   invFun d := (ons_dirStep L (d.2 + 2) d.1, d.2)
@@ -34,6 +35,7 @@ def ons_headDartEquiv (L : ℕ) : Equiv.Perm (ons_Dart L) where
     rcases d with ⟨p, mu⟩
     fin_cases mu <;> simp [ons_dirStep]
 
+@[expose]
 def ons_tailDartEquiv (L : ℕ) : Equiv.Perm (ons_Dart L) :=
   (ons_headDartEquiv L).symm
 

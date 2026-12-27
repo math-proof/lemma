@@ -28,6 +28,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def umEar_windowTurn (K : Set (Site 2)) (e : Dart) (a b : ℕ) : ℤ :=
   ∑ i ∈ Finset.Ico a b, turnZ K ((dartNext K)^[i] e)
 

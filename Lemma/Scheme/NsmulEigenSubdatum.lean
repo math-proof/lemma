@@ -1,6 +1,6 @@
 import Mathlib
 import Lemma.Scheme.RelativeGroupLawTranslate
-import Lemma.LinearMap.OModulePresheafConstructions
+import Lemma.Submodule.OModulePresheafConstructions
 
 set_option autoImplicit false
 

@@ -1,0 +1,46 @@
+module
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Simple
+public import Mathlib.CategoryTheory.Preadditive.Schur
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import Mathlib.Algebra.Category.FGModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Module.Projective
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
+public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
+@[expose] public section
+open scoped TensorProduct
+
+
+namespace CategoryTheory
+
+open MonoidalCategory in
+/-- Regularity of the regular object: all coefficients are positive and the FP-dimension
+of the regular object is nonzero. -/
+class HasRegularObjectRegularity (C : Type u) [Category.{v} C]
+    [MonoidalCategory C] [h : HasRegularObject C] : Prop where
+  regularCoeff_allPos : ∀ i : h.fpData.I,
+    h.regularCoeff i > 0
+  fpdimRegular_ne_zero : HasRegularObject.fpdimRegular (C := C) ≠ 0
+
+end CategoryTheory

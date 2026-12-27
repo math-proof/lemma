@@ -1,7 +1,7 @@
 module
 public import Def.Analysis.MeasureTheory.Notation.Part2
 public import Theorem.Analysis.Section_9_1.Part3
-public import Macro.Analysis.MeasureTheory.Section_1_1_1.Part2
+public import Macro.Term.Volume
 public import Abbrev.Analysis.MeasureTheory.Section_1_1_1.Part2
 public import Abbrev.Analysis.MeasureTheory.Section_1_1_1.Part4
 public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part2

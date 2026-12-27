@@ -13,29 +13,44 @@ module
 public import Inductive.v1.Atlas.EllipticCurves.code.EndAlgClassification
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EndAlgClassification
 public import Abbrev.v1.Atlas.EllipticCurves.code.EndomorphismNorm
+public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part3
 
 @[expose] public section
 
 open scoped TensorProduct
 
 
+namespace WeierstrassCurve.Affine.EndomorphismAlgebra
+
+/-- The Rosati positive-definite involution algebra structure on `End⁰(E)`. -/
+noncomputable def instPDInvAlgebra {F : Type*} [Field F] [DecidableEq F]
+    (E : WeierstrassCurve.Affine F) :
+    PositiveDefiniteInvolutionAlgebra (PositiveDefiniteInvolutionAlgebra.End0 E) := by
+  -- upstream gap: the Rosati involution and positive-definite reduced norm on
+  -- `End⁰(E)` are not yet constructed in Def/Instance scope.
+  sorry
+
+end WeierstrassCurve.Affine.EndomorphismAlgebra
+
 namespace PositiveDefiniteInvolutionAlgebra
 
-variable {A : Type*} [Ring A] [Algebra ℚ A] [PositiveDefiniteInvolutionAlgebra A]
+variable {F : Type*} [Field F] [DecidableEq F]
 
 /-- The Rosati dual / canonical involution of an element of `End⁰(E)`,
 obtained from the PD-involution algebra structure on the endomorphism algebra. -/
-noncomputable def End0.dual (α : End0 E) : End0 E :=
+noncomputable def End0.dual (E : WeierstrassCurve.Affine F) (α : End0 E) : End0 E :=
   @PositiveDefiniteInvolutionAlgebra.invol (End0 E)
-    (EndomorphismAlgebra.instRing E) (EndomorphismAlgebra.instAlgebra E)
-    (EndomorphismAlgebra.instPDInvAlgebra E) α
+    (WeierstrassCurve.Affine.EndomorphismAlgebra.instRing E)
+    (WeierstrassCurve.Affine.EndomorphismAlgebra.instAlgebra E)
+    (WeierstrassCurve.Affine.EndomorphismAlgebra.instPDInvAlgebra E) α
 
 /-- The reduced norm `N : End⁰(E) → ℚ` of an endomorphism, obtained from the
 PD-involution algebra structure on `End⁰(E)`. Geometrically this is the
 degree of an isogeny (extended ℚ-linearly). -/
-noncomputable def End0.N (α : End0 E) : ℚ :=
+noncomputable def End0.N (E : WeierstrassCurve.Affine F) (α : End0 E) : ℚ :=
   @PositiveDefiniteInvolutionAlgebra.normMap (End0 E)
-    (EndomorphismAlgebra.instRing E) (EndomorphismAlgebra.instAlgebra E)
-    (EndomorphismAlgebra.instPDInvAlgebra E) α
+    (WeierstrassCurve.Affine.EndomorphismAlgebra.instRing E)
+    (WeierstrassCurve.Affine.EndomorphismAlgebra.instAlgebra E)
+    (WeierstrassCurve.Affine.EndomorphismAlgebra.instPDInvAlgebra E) α
 
 end PositiveDefiniteInvolutionAlgebra

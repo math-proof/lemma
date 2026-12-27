@@ -28,6 +28,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def OrbitTraceSurjective (K : Set (Site 2)) : Prop :=
   ∀ (e f : Dart) (he : IsBoundaryDart K e) (hf : IsBoundaryDart K f),
     ((hypercubicLattice 2).induce Kᶜ).Reachable ⟨e.head, he.2⟩ ⟨f.head, hf.2⟩ →

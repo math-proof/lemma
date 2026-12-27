@@ -25,6 +25,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def IsTrifurcation (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) (x : Site d) : Prop :=
   ∃ a₁ a₂ a₃ : Site d,
     (a₁ ≠ a₂ ∧ a₁ ≠ a₃ ∧ a₂ ≠ a₃) ∧

@@ -1,7 +1,7 @@
 import Mathlib
-import Lemma.MvPowerSeries.TateSlots
+import Lemma.PowerSeries.TateSlots
 import Theorem.LaurentSeries.LaurentCoeff
-import Lemma.LaurentSeries.KatzLevelPCusps
+import Lemma.PowerSeries.KatzLevelPCusps
 import Lemma.WeierstrassCurve.Velu
 import Lemma.WeierstrassCurve.VeluPointMap
 import Def.WeierstrassCurve_VariableChangePointEquiv

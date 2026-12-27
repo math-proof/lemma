@@ -24,6 +24,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def leeYangFlipEquiv : ConfigSpace V ≃ ConfigSpace V where
   toFun := leeYangFlip
   invFun := leeYangFlip

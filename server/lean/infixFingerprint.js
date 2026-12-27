@@ -18,6 +18,7 @@ const INFIX = {
   // `infixl:100`, tighter than application, so `Exp f₁ ⊙ f₂` is `(Exp f₁) ⊙ f₂`.
   Odot: { op: '⊙', prec: 92, assoc: 'left' },
   Dot: { op: '⬝', prec: 82, assoc: 'left' },
+  DotProduct: { op: '⬝ᵥ', prec: 72, assoc: 'left' },
   Mul: { op: '*', prec: 80, assoc: 'left' },
   Div: { op: '/', prec: 80, assoc: 'left' },
   Mod: { op: '%', prec: 75, assoc: 'left' },

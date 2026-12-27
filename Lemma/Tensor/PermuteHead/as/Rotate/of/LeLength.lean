@@ -2,7 +2,10 @@ import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Tensor.SEqPermuteHead_0
 import Lemma.Tensor.SEqPermuteHead_1
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Vector.FlattenCast.as.Flatten.of.Eq.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq

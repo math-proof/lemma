@@ -40,6 +40,7 @@ open Matrix
 
 open Classical
 
+@[expose]
 def rb2_Cz (x y w : Bool) : ℤ :=
   match x, y, w with
   | false, false, false => 1
@@ -51,6 +52,7 @@ def rb2_Cz (x y w : Bool) : ℤ :=
   | true,  true,  false => 2
   | true,  true,  true  => -1
 
+@[expose]
 def rb2_C (x y w : Bool) : ℝ := (rb2_Cz x y w : ℝ)
 
 end rb2_part6

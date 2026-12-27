@@ -21,6 +21,7 @@ namespace StatMech.FrontierA
 open StatMech StatMech.Ising StatMech.Lattice
 
 
+@[expose]
 noncomputable def spinProdBCF {d : Nat} (A : Finset (Site d)) :
     ConfigSpace (Site d) →ᵇ Real :=
   ∏ x ∈ A, spinBCF x

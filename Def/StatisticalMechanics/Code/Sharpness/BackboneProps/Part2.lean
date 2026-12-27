@@ -28,6 +28,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 variable {H : SimpleGraph V}
 
 
+@[expose]
 def removeWalk {a b : V} (n : Current V) (p : H.Walk a b) : Current V :=
   fun e => n e - p.edges.count e
 

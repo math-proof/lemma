@@ -13,7 +13,6 @@ public section
 /--
 [maxUnique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem maxUnique (m : ℕ) (σ : Equiv.Perm (Fin m)) (a b : Fin m)
   (ha : ∀ t : Fin m, σ t ≤ σ a) (hb : ∀ t : Fin m, σ t ≤ σ b) : a = b := by
   have h1 : σ b ≤ σ a := ha b
@@ -25,7 +24,6 @@ private theorem maxUnique (m : ℕ) (σ : Equiv.Perm (Fin m)) (a b : Fin m)
 /--
 [maxExists](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem maxExists (m : ℕ) (mpos : 0 < m) (σ : Equiv.Perm (Fin m)) :
   ∃ M : Fin m, ∀ t : Fin m, σ t ≤ σ M := by
   have hne : (Finset.univ : Finset (Fin m)).Nonempty := by
@@ -34,14 +32,11 @@ private theorem maxExists (m : ℕ) (mpos : 0 < m) (σ : Equiv.Perm (Fin m)) :
   obtain ⟨M, _, hM⟩ := Finset.exists_max_image Finset.univ (fun t => σ t) hne
   exact ⟨M, fun t => hM t (Finset.mem_univ t)⟩
 
-end MetaMathlibExt
-
 namespace MetaMathlibExt
 
 /--
 [zero_of_max](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem zero_of_max (m : ℕ) (r : ℕ) (σ : Equiv.Perm (Fin m))
   (M : Fin m) (hM : ∀ t : Fin m, σ t ≤ σ M) :
   ZeroPred r σ ↔ r ≤ M.val + 1 := by
@@ -60,7 +55,6 @@ namespace MetaMathlibExt
 /--
 [match_of_max](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem match_of_max (m : ℕ) (r : ℕ) (σ : Equiv.Perm (Fin m))
   (M : Fin m) (hM : ∀ t : Fin m, σ t ≤ σ M) (i : Fin m) :
   MatchPred r σ i ↔
@@ -81,7 +75,6 @@ namespace MetaMathlibExt
 /--
 [vanish_meshN](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem vanish_meshN (m k : ℕ) (σ : Equiv.Perm (Fin m))
   (M : Fin m) (hM : ∀ t : Fin m, σ t ≤ σ M) (hMb : M.val + 2 ≤ k) :
   meshN k σ = 0 := by
@@ -113,7 +106,6 @@ namespace MetaMathlibExt
 /--
 [base_poly](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem base_poly (k : ℕ) (hk : 1 < k) :
   PolyN (k - 1) k = Polynomial.C (Nat.factorial (k - 1)) := by
   have mpos : 0 < k - 1 := by omega
@@ -142,7 +134,6 @@ namespace MetaMathlibExt
 /--
 [coeff_rec_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem coeff_rec_succ (c j' : ℕ) (Q : Polynomial ℕ) :
   ((Polynomial.X + Polynomial.C c) * Q).coeff (j' + 1)
     = Q.coeff j' + c * Q.coeff (j' + 1) := by
@@ -156,7 +147,6 @@ namespace MetaMathlibExt
 /--
 [coeff_rec_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem coeff_rec_zero (c : ℕ) (Q : Polynomial ℕ) :
   ((Polynomial.X + Polynomial.C c) * Q).coeff 0 = c * Q.coeff 0 := by
   rw [add_mul, Polynomial.coeff_add, Polynomial.coeff_X_mul_zero,
@@ -169,7 +159,6 @@ namespace MetaMathlibExt
 /--
 [poly_reindex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem poly_reindex (m k : ℕ) : PolyN (m.succ) k
   = ∑ _pr : Fin (m.succ) × Equiv.Perm (Fin m),
     (Polynomial.X : Polynomial ℕ) ^ meshN k (Phi m _pr.1 _pr.2) := by
@@ -187,7 +176,6 @@ namespace MetaMathlibExt
 /--
 [succAbove_val_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem succAbove_val_add (m : ℕ) (p : Fin (m.succ)) (i : Fin m) :
   (p.succAbove i).val = i.val + (if p.val ≤ i.val then 1 else 0) := by
   by_cases h : p.val ≤ i.val
@@ -208,7 +196,6 @@ namespace MetaMathlibExt
 /--
 [maxPos_max](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem maxPos_max (t : ℕ) (τ : Equiv.Perm (Fin (t.succ))) :
   ∀ x : Fin (t.succ), τ x ≤ τ (maxPos t τ) := by
   intro x
@@ -223,7 +210,6 @@ namespace MetaMathlibExt
 /--
 [fiber_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem fiber_card_eq (t u₁ u₂ : ℕ) (h₁ : u₁ < t.succ) (h₂ : u₂ < t.succ) :
   (Finset.univ.filter (fun τ : Equiv.Perm (Fin (t.succ)) => (maxPos t τ).val = u₁)).card
     = (Finset.univ.filter (fun τ : Equiv.Perm (Fin (t.succ)) => (maxPos t τ).val = u₂)).card := by
@@ -268,7 +254,6 @@ namespace MetaMathlibExt
 /--
 [fiber_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem fiber_card (t u : ℕ) (hu : u < t.succ) :
   (Finset.univ.filter (fun τ : Equiv.Perm (Fin (t.succ)) => (maxPos t τ).val = u)).card
     = Nat.factorial t := by
@@ -300,7 +285,6 @@ namespace MetaMathlibExt
 /--
 [filter_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem filter_le_card (t a : ℕ) (h : a ≤ t) :
   (Finset.univ.filter (fun p : Fin ((t.succ).succ) => p.val ≤ a)).card = a + 1 := by
   have hF : Finset.univ.filter (fun p : Fin ((t.succ).succ) => p.val ≤ a)
@@ -319,7 +303,6 @@ namespace MetaMathlibExt
 /--
 [filter_card_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem filter_card_add (t a : ℕ) (h : a ≤ t) :
   (Finset.univ.filter (fun p : Fin ((t.succ).succ) => ¬ p.val ≤ a)).card + (a + 1)
     = (t.succ).succ := by
@@ -337,7 +320,6 @@ namespace MetaMathlibExt
 /--
 [aggregate_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternStirlingRecursion.lean)
 -/
-@[path]
 private theorem aggregate_identity (a T K Fc : ℕ) (X Cm : Polynomial ℕ)
   (hC : ((T : ℕ) : Polynomial ℕ) = Cm)
   (hK : K + (a + 1) = T + 1) :

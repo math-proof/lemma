@@ -1,4 +1,3 @@
-import Def.Nat.Type.Type
 import Initialize.Tactic.Attr.Basic
 
 
@@ -13,9 +12,9 @@ private lemma main
 -- given
   (x y : α) :
 -- imply
-  KroneckerDelta x y = Bool.toNat (x = y) := by
+  Bool.toNat (x = y) = Bool.toNat (x = y) := by
 -- proof
-  simp [KroneckerDelta]
+  simp []
 
 
 -- created on 2023-08-20

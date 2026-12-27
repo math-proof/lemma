@@ -17,6 +17,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 noncomputable def sixVertexWidthMaxSectorCount (N : ℕ) (c : ℝ) : ℝ :=
   ∑ n : Fin (N + 1),
     if sixVertexWidthSectorTopEigenvalue N c n = sixVertexWidthTopEigenvalue N c

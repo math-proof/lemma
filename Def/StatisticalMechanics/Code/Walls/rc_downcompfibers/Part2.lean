@@ -22,6 +22,7 @@ open StatMech ConfigSpace
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def ind (p : Prop) [Decidable p] : ℕ := if p then 1 else 0
 
 

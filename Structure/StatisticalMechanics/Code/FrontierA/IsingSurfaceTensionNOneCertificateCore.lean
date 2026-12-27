@@ -11,11 +11,10 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Theorem.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionSymmetricMeanSwitching.Part2
+public import Mathlib.Data.Nat.Choose.Basic
 public import Std.Data.TreeMap.Basic
-public section
+@[expose] public section
 
-open Finset
 open Std
 
 
@@ -23,7 +22,6 @@ namespace StatMech.FrontierA
 
 namespace NOneSymmetricMeanCertificate
 
-open StatMech StatMech.Ising
 
 structure BiTerm where
   ex : Int

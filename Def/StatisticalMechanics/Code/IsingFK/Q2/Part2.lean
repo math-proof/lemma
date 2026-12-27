@@ -27,9 +27,11 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def betaOfP (p : ℝ) : ℝ := -(1 / 2) * Real.log (1 - p)
 
 
+@[expose]
 noncomputable def pOfBeta (β : ℝ) : ℝ := 1 - Real.exp (-2 * β)
 
 

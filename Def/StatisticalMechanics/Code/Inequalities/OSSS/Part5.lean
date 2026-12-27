@@ -24,6 +24,7 @@ namespace OSSS
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def reveal (ν : E → Bool → ℝ) (T : DecisionTree E) (e : E) : ℝ :=
   expect ν (fun ω => if e ∈ T.queried ω then (1 : ℝ) else 0)
 

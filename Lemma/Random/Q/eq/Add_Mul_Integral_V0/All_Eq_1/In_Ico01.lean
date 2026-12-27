@@ -1,7 +1,7 @@
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Theorem.Probability.CondExpectation
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.Wkd.eq.Integral_Kf
@@ -91,7 +91,7 @@ private lemma joint_disint
     exact (integral_map (μ := M θ) (φ := fun ω : ℕ → ℝ × 𝒮 × 𝒜 => ω t)
       (f := fun z : ℝ × 𝒮 × 𝒜 => ι z * g z)
       (measurable_pi_apply t).aemeasurable hf.aestronglyMeasurable).symm
-  rw [e1, hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+  rw [e1, hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   have hinner : ∀ y, ∫ z, ι z * g z ∂(M.stageK θ y) =
       if y = sₜ then
         M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} * ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))

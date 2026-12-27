@@ -2,6 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part2
 open Manifold
+attribute [local instance] SpinCStructure.instACGPlus SpinCStructure.instModPlus SpinCStructure.instACGMinus SpinCStructure.instModMinus
 
 
 /--

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.RingHom.MumfordQuotient
+import Lemma.Ideal.MumfordQuotient
 import Theorem.Int.P2MUtil
 open CerednikDrinfeld.Mumford
 

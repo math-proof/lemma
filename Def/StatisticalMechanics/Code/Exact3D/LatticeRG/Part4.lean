@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def Contains {d : ℕ} (P : PolymerSupport d) (x : Site d) : Prop :=
   x ∈ P.carrier
 

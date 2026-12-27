@@ -38,10 +38,14 @@ attribute [instance] IsAlgebraicGroup.toIsTopologicalGroup
 
 
 theorem IsProjectiveVariety.complete (k : Type u) [Field k] (V : Type u) [TopologicalSpace V]
-    [h : IsProjectiveVariety k V] : IsCompleteVariety V := by
-  obtain ⟨hac, algV, hcarrier, htop, ⟨hproj⟩⟩ := h.exists_algVariety_projective
+  [IsProjectiveVariety k V] : IsCompleteVariety V := by
+  obtain ⟨_, algV, hcarrier, htop, _⟩ := IsProjectiveVariety.exists_algVariety_projective (k := k) (V := V)
   subst hcarrier
   have : ‹TopologicalSpace algV.carrier› = algV.topInst := htop.symm
   subst this
-  exact AlgebraicGeometry.CompletenessValuationCriterion.projective_variety_isComplete algV hproj
-
+  have := algV.noethProduct (ULift.{u} Unit)
+  have : TopologicalSpace.NoetherianSpace algV.carrier :=
+    TopologicalSpace.noetherianSpace_of_surjective
+      (Prod.fst : algV.carrier × ULift.{u} Unit → algV.carrier)
+      continuous_fst (fun x => ⟨(x, ⟨()⟩), rfl⟩)
+  exact ⟨inferInstance, fun _ _ _ => isClosedMap_snd_of_compactSpace⟩

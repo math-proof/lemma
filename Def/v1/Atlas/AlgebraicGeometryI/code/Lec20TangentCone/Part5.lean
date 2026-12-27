@@ -10,7 +10,7 @@ public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone
 open Polynomial
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean -/
 /-

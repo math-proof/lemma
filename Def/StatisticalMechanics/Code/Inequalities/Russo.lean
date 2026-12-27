@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Inequalities.Pivotal.Part2
 public import Theorem.StatisticalMechanics.Code.Foundations.ProductMeasure.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Inequalities/Russo.lean -/
 /-

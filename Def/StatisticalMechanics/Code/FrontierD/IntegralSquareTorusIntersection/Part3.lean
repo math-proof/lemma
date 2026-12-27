@@ -26,6 +26,7 @@ namespace IntegralSquareTorusCycle
 variable {L : Nat} [Fact (2 < L)]
 
 
+@[expose]
 def streamPotential (C : IntegralSquareTorusCycle L)
     (p : ZMod L × ZMod L) : Int :=
   ons_zmodPrefix (fun y => C.zeroFluxHorizontal (0, y)) p.2 -

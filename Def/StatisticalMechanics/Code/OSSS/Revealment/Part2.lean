@@ -27,6 +27,7 @@ open DecisionTree
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def depth : DecisionTree E → ℕ
   | leaf _ => 0
   | node _ t f => 1 + max (depth t) (depth f)

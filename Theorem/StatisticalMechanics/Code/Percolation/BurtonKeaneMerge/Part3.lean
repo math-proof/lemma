@@ -37,7 +37,7 @@ theorem mergeWitness_subset_force_lt (F : Finset (Sym2 (Site d))) {k : ℕ∞} (
 
 theorem measurableSet_numInfiniteClusters_lt (k : ℕ∞) :
     MeasurableSet {ω : ConfigSpace (Sym2 (Site d)) | numInfiniteClusters d ω < k} :=
-  measurable_numInfiniteClusters (MeasurableSet.of_discrete)
+  measurable_numInfiniteClusters (d := d) (MeasurableSet.of_discrete (s := {n : ℕ∞ | n < k}))
 
 
 theorem numInfiniteClusters_lt_null

@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LinearMap.ExteriorPower
+import Lemma.Submodule.ExteriorPower
 import Abbrev.AlgebraicGeometry_ModulesDet
 import Instance.SheafOfModules_Monoidal
 

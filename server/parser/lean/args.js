@@ -434,16 +434,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         }
     }
 
-    is_Bool() {
-        const args = this.args;
-        const func = args[0];
-        return func instanceof L.LeanProperty &&
-            func.rhs instanceof L.LeanToken &&
-            func.rhs.text === 'toNat' &&
-            func.lhs instanceof L.LeanToken &&
-            func.lhs.text === 'Bool';
-    }
-
     is_Sum() {
         const [func, zero] = this.args;
         return func instanceof L.LeanProperty && 
@@ -1068,13 +1058,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         if (func instanceof L.LeanToken) {
             const fn = func.text;
             if (syntax) syntax[fn] = true;
-            if (fn === 'KroneckerDelta') {
-                // `KroneckerDelta (α := Fin d) i j` has extra named nodes; its
-                // mathematical operands are exactly the two positional args.
-                const positional = this.latexPositionalArgs();
-                if (positional.length === 3)
-                    return [positional[1].toLatex(syntax), positional[2].toLatex(syntax)];
-            }
             switch (args.length) {
                 case 2:
                     switch (fn) {
@@ -1122,8 +1105,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     break;
                 case 3:
                     switch (fn) {
-                        case 'KroneckerDelta':
-                            return [args[1].toLatex(syntax), args[2].toLatex(syntax)];
                         case 'gaussianReal':
                         case 'multivariateGaussian':
                         case 'fisherReal': {
@@ -1142,9 +1123,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     break;
                 default:
             }
-        } else if (this.is_Bool()) {
-            const stripped = this.strip_parenthesis();
-            return [stripped[1].toLatex(syntax)];
         } else if (this.is_Sum() || this.is_Prod()) {
             return this.args[0].lhs.arg.latexArgs();
         } else if (this.isBinomialChoose()) {
@@ -1270,8 +1248,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         const factorialPower = this.factorialPowerLatexFormat();
         if (factorialPower) return factorialPower;
         if (func instanceof L.LeanToken) {
-            if (func.text === 'KroneckerDelta' && this.latexPositionalArgs().length === 3)
-                return '\\delta_{%s %s}';
             switch (args.length) {
                 case 2:
                     switch (func.text) {
@@ -1309,8 +1285,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     break;
                 case 3:
                     switch (func.text) {
-                        case 'KroneckerDelta':
-                            return '\\delta_{%s %s}';
                         case 'gaussianReal':
                         case 'multivariateGaussian':
                             // LaTeX: `\mathcal{N}%s` with `%s` = `\left(μ, σ\right)` (one atom; no space before the paren).
@@ -1323,8 +1297,6 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     break;
                 default:
             }
-        } else if (this.is_Bool()) {
-            return '\\left|{%s}\\right|';
         } else if (this.is_Sum() || this.is_Prod()) {
             return `\\${this.args[0].rhs.text}\\limits_{\\substack{%s}} {%s}`;
         } else if (func instanceof L.LeanProperty && func.rhs instanceof L.LeanToken) {

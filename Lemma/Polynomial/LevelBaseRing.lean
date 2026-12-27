@@ -1,5 +1,5 @@
-import Lemma.LaurentSeries.CharPReduction
-import Lemma.LaurentSeries.LaurentDescent
+import Lemma.PowerSeries.CharPReduction
+import Lemma.PowerSeries.LaurentDescent
 import Mathlib.RingTheory.Polynomial.IsIntegral
 
 noncomputable section

@@ -15,6 +15,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def triangularIsingCriticalFactor (x y : ℝ) : ℝ :=
   -triangularIsingCriticalCompanion (Real.tanh x) (Real.tanh y) /
     ((1 - Real.tanh x ^ 2) ^ 2 * (1 - Real.tanh y ^ 2))

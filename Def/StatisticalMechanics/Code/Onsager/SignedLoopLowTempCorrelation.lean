@@ -25,6 +25,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def ons_lowTempPathSign (config : ConfigSpace V)
     {u v : V} (path : G.Walk u v) : Real :=
   if Even (kwd_crossCount (kwd_sideBoundary config) path) then 1 else -1

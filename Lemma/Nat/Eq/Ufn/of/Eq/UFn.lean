@@ -1,4 +1,3 @@
-import Def.Nat.Type.Type
 import Initialize.Tactic.Attr.Basic
 
 
@@ -11,10 +10,10 @@ private lemma main
   (h₀ : x = y)
   (h₁ : g 1) :
 -- imply
-  x = y ∧ g (KroneckerDelta x y) := by
+  x = y ∧ g (Bool.toNat (x = y)) := by
 -- proof
   rw [h₀]
-  simpa [KroneckerDelta]
+  simpa []
 
 
 -- created on 2019-02-27

@@ -9,7 +9,7 @@ import Instance.ClosedUnderAdd.Return_times
 import Instance.StochasticVec.VecMul
 import Instance.StochasticVec.Type.uniform_distribution
 import Instance.Probability.Process.StochasticProcessTypes
-import Class.Probability.Process.StochasticProcessTypes.Part3
+import Class.Aperiodic.Type.Fintype.DecidableEq.Matrix.RowStochastic
 import Lemma.Set.Any_All_In.of.ClosedUnderAdd.FiniteGCDOne
 
 

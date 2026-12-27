@@ -35,6 +35,7 @@ open scoped Classical
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def buildTree {State : Type*} (guard : State → E → Bool) (step : State → E → Bool → State)
     (base : State → Bool) : List E → State → DecisionTree E
   | [], σ => DecisionTree.leaf (base σ)

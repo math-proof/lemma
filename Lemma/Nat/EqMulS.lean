@@ -1,18 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraNotes.code.ProductGroups
-open ProductGroups
+module
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace ProductGroups
 
 /--
 [prod_group_mul_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/ProductGroups.lean)
 -/
 @[path]
-private lemma prod_group_mul_def
+private lemma main
   [Group G]
   [Group H]
   {g₁ g₂ : G}
@@ -23,7 +19,11 @@ private lemma prod_group_mul_def
 -- proof
   rfl
 
-end ProductGroups
+/--
+[prod_group_mul_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/ProductGroups.lean)
+-/
+public abbrev ProductGroups.prod_group_mul_def := @_root_.main
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-26

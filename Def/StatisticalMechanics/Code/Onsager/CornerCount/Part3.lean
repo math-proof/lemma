@@ -21,6 +21,7 @@ open StatMech.Onsager.WindingAssembly
 open StatMech.Onsager.SplitConstruction
 
 
+@[expose]
 def stepList (V : List Pt) : List Pt :=
   List.zipWith (fun p q : Pt => ((q.1 - p.1 : ℤ), (q.2 - p.2 : ℤ))) V (V.rotate 1)
 

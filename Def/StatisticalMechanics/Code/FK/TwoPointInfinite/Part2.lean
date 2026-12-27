@@ -29,6 +29,7 @@ open StatMech.Lattice
 variable {E : Type*} [Countable E]
 
 
+@[expose]
 def boxRestrict (d n : ℕ) (ω : ConfigSpace (Sym2 (Site d))) :
     ConfigSpace (Sym2 (boxVerts d n)) :=
   fun eb => ω (edgeIncl d n eb)

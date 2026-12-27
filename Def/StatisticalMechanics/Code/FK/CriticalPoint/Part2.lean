@@ -23,6 +23,7 @@ namespace FK
 open StatMech.Lattice StatMech.Percolation
 
 
+@[expose]
 def fkSubcriticalSet (d : ℕ) (q : ℝ) : Set ℝ :=
   {p : ℝ | ∃ (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q), fkTheta d hp hp1 hq (q := q) = 0}
 

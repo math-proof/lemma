@@ -1,5 +1,5 @@
 import Lemma.Real.Sum_Root.lt.Mul_Sqrt.of.EqDivSum.Any_Ne_1.All_Ge_1.Gt_1
-import Lemma.Finset.Any_Not.of.NotAll
+import Lemma.Finset.Any_Not.NotAll
 open Finset Real Nat Bool
 
 

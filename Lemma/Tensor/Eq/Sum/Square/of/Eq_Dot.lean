@@ -24,11 +24,11 @@ private lemma main
         intro hswap
         apply he
         rw [← hswap, Equiv.swap_apply_self]
-      simp [KroneckerDelta, hne]
+      simp [ hne]
     ·
       apply absurd (Finset.mem_univ _) h
     ·
-      simp [KroneckerDelta, Equiv.swap_apply_self]
+      simp [ Equiv.swap_apply_self]
   rw [← h, vm]
   exact (Equiv.sum_comp (Equiv.swap i j) (fun k => x k ^ 2)).symm
 
@@ -52,11 +52,11 @@ private lemma double_limits
         intro hswap
         apply he
         rw [← hswap, Equiv.swap_apply_self]
-      simp [KroneckerDelta, hne]
+      simp [ hne]
     ·
       apply absurd (Finset.mem_univ _) h
     ·
-      simp [KroneckerDelta, Equiv.swap_apply_self]
+      simp [ Equiv.swap_apply_self]
   have key : ∀ z : Fin n → ℂ, ∑ a, ∑ b ∈ Finset.univ.filter (· < a), (z a - z b) ^ 2 = (∑ a, ∑ b, (z a - z b) ^ 2) / 2 := by
     intro z
     simp only [Finset.sum_filter]
@@ -111,11 +111,11 @@ private lemma offset
         intro hswap
         apply he
         rw [← hswap, Equiv.swap_apply_self]
-      simp [KroneckerDelta, hne]
+      simp [ hne]
     ·
       apply absurd (Finset.mem_univ _) h
     ·
-      simp [KroneckerDelta, Equiv.swap_apply_self]
+      simp [ Equiv.swap_apply_self]
   rw [← h, vm]
   exact (Equiv.sum_comp (Equiv.swap i j) (fun k => (x k - a) ^ 2)).symm
 

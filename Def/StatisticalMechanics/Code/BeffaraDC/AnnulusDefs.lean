@@ -23,6 +23,7 @@ namespace StatMech
 
 namespace BeffaraDC
 
+@[expose]
 def annulus (n N : ℕ) : Set (Site 2) := box 2 N \ box 2 n
 
 end BeffaraDC

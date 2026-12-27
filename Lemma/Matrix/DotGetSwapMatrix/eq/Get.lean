@@ -16,11 +16,11 @@ private lemma main
   simp only [mulVec, dotProduct, swapMatrix, of_apply, Function.comp_apply]
   rw [Finset.sum_eq_single (Equiv.swap i j k)
     (fun e _ he => by
-      have : KroneckerDelta (Equiv.swap i j k) e = 0 := by
-        simp [KroneckerDelta, he.symm, Bool.toNat]
+      have : Bool.toNat ((Equiv.swap i j k) = e) = 0 := by
+        simp [ he.symm, Bool.toNat]
       simp [this])
     (fun h => absurd (Finset.mem_univ _) h)]
-  simp [KroneckerDelta, Bool.toNat]
+  simp [ Bool.toNat]
 
 
 -- created on 2026-10-31

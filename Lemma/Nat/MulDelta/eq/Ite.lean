@@ -15,7 +15,7 @@ private lemma main
   (x : α)
   (i j : ι) :
 -- imply
-  (KroneckerDelta i j : α) * x =
+  (Bool.toNat (i = j) : α) * x =
     if i = j then
       x
     else

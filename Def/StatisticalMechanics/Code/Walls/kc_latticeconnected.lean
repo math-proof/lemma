@@ -25,6 +25,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def kc_merge (x y : Site d) (k : ℕ) : Site d :=
   fun i => if (i : ℕ) < k then y i else x i
 

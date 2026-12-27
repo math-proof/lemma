@@ -4,7 +4,7 @@ import Theorem.WeierstrassCurve.FrobeniusTrace
 import Theorem.WeierstrassCurve.TateModule
 import Lemma.MvPolynomial.X1HeckeModule
 import Lemma.WeierstrassCurve.X1PrimitiveSpecialization
-import Lemma.LaurentSeries.QExpFrobeniusModL
+import Lemma.PowerSeries.QExpFrobeniusModL
 import Def.ModularCurve_X1PrimitiveSpecializationAtP
 import Structure.ModularCurve_X1PrimitiveSpecializationAtP
 

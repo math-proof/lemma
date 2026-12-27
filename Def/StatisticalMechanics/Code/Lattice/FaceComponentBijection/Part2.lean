@@ -25,6 +25,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def fcb_OffComplJordanRegion {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a) : Prop :=
   (∃ x, x ∈ jec_leftRegion Vc ∧ x ∉ Vc.support) ∧
     (∃ y, y ∉ jec_leftRegion Vc ∧ y ∉ Vc.support) ∧

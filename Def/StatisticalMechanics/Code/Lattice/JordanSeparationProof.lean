@@ -30,6 +30,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def jsp_OrbitWinds (K : Set (Site 2)) (hK : K.Finite)
     (a : {e : Dart // IsBoundaryDart K e}) : Prop :=
   ∃ (i : ℕ) (z₀ : Site 2) (p : (hypercubicLattice 2).Walk ((dartNext K)^[i] a.1).tail z₀),

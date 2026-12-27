@@ -36,6 +36,7 @@ open StatMech.RSW.Strip
 open StatMech.Universality
 
 
+@[expose]
 def leftReach (ω : ConfigSpace (Sym2 (Site 2))) (x₀ : Site 2) : Set (Site 2) :=
   cluster 2 ω x₀
 

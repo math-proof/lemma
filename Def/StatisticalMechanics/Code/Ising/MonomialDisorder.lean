@@ -25,11 +25,13 @@ variable {V P : Type*} [Fintype V] [DecidableEq V]
   [Fintype P] [DecidableEq P]
 
 
+@[expose]
 def monomialInteractionPartition
     (K : P -> Real) (fac : P -> ConfigSpace V -> Real) : Real :=
   ∑ sigma : ConfigSpace V, Real.exp (∑ p : P, K p * fac p sigma)
 
 
+@[expose]
 def reverseInteractionCoupling (K : P -> Real) (D : Finset P) : P -> Real :=
   fun p => if p ∈ D then -K p else K p
 

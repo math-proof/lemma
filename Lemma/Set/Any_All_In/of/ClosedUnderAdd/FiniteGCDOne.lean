@@ -2,7 +2,7 @@ import Mathlib.Data.Int.GCD
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Lemma.Set.Sum_Mul.of.Nonempty.All_In.Gt_0.In
-import Lemma.Finset.Any_EqGcd.of.Nonempty
+import Lemma.Finset.Any_EqGcd_IdSum_Mul.Nonempty
 import Class.Data.Nat.GCD.Intfunc
 open Set Finset
 
@@ -14,7 +14,7 @@ private lemma main
   ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → n ∈ A := by
 -- proof
   obtain ⟨s, hsa, hgcd1, h0, hs⟩ := (inferInstance : FiniteGCDOne A).finite_gcd_one
-  obtain ⟨c, hgcd⟩ := Finset.Any_EqGcd.of.Nonempty hs
+  obtain ⟨c, hgcd⟩ := Finset.Any_EqGcd_IdSum_Mul.Nonempty hs
   rw [hgcd1] at hgcd
   let m : ℤ := (s.sum id : ℕ)
   have hmpos : 0 < m := by

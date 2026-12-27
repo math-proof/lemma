@@ -19,6 +19,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Walls
 
+@[expose]
 def kwd_sideBoundary {V : Type*} (S : V → Bool) : Sym2 V → Bool :=
   Sym2.lift ⟨fun x y => S x != S y, by
     intro x y

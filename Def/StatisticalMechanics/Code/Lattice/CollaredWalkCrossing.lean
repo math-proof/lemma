@@ -21,6 +21,7 @@ open StatMech.RSW.Box
 
 noncomputable section
 
+@[expose]
 def horizontalWallExtension (alpha beta : Int) {x y : Site 2}
     (W : (hypercubicLattice 2).Walk x y) :
     (hypercubicLattice 2).Walk ![alpha, x 1] ![beta, y 1] :=

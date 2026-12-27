@@ -1,5 +1,5 @@
 module
-public import Lemma.Valuation.DivisorClassGroup
+public import Lemma.Ideal.DivisorClassGroup
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Class.AlgebraicCurve_IsCurveOver

@@ -2,7 +2,7 @@ import Theorem.Probability.CondExpectation
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel
 
 
@@ -217,7 +217,7 @@ private lemma main
       integral_map (μ := M θ) (measurable_pi_apply t).aemeasurable
         (f := fClip) hfS.aestronglyMeasurable
     refine e.symm.trans ?_
-    rw [hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+    rw [hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   have hI : ∀ y,
     ∫ z, fClip z ∂(M.stageK θ y) =
       (if y = sₜ then (1 : ℝ) else 0) * MeasureTheory.integral ReferenceMeasure.measure (fun v => M.prob θ y v * (if v = aₜ then (1 : ℝ) else 0) ) * M.rkd R y aₜ :=
@@ -241,7 +241,7 @@ private lemma main
       integral_map (μ := M θ) (measurable_pi_apply t).aemeasurable
         (f := fInd) hIndS.aestronglyMeasurable
     refine e.symm.trans ?_
-    rw [hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt1]
+    rw [hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt1]
   have hmass :
     ∫ ω, fInd (ω t) ∂(M θ) =
       (M θ).real ((fun ω => (s t ω, a t ω)) ⁻¹' {(sₜ, aₜ)}) := by

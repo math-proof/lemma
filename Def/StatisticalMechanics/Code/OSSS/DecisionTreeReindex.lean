@@ -21,12 +21,14 @@ open DecisionTree
 variable {I E : Type*}
 
 
+@[expose]
 def restrictConfig (iota : I -> E) (omega : ConfigSpace E) : ConfigSpace I :=
   fun i => omega (iota i)
 
 namespace DecisionTree
 
 
+@[expose]
 def reindex (iota : I -> E) : DecisionTree I -> DecisionTree E
   | .leaf b => .leaf b
   | .node i t f => .node (iota i) (reindex iota t) (reindex iota f)

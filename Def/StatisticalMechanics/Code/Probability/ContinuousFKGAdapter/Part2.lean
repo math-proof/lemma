@@ -22,6 +22,7 @@ namespace Probability
 set_option linter.unusedSectionVars false
 
 
+@[expose]
 def restrictCoords {n : ℕ} (S : Finset (Fin n)) (x : Fin n → ℝ) : {i // i ∈ S} → ℝ :=
   fun i => x (i : Fin n)
 

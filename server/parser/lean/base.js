@@ -796,8 +796,12 @@ export class Lean extends IndentedNode {
         };
         return rows.flat().map((cell) => {
             const n = factor(cell);
-            if (n instanceof L.LeanParenthesis && n.isLatexArgAscription())
+            if (n instanceof L.LeanParenthesis && n.isLatexArgAscription()) {
+                // A whole matrix cell already delimits the fraction.
+                const value = L.LeanParenthesis.peelNestedTermAscription(n.latexContentArg().lhs);
+                if (value instanceof L.LeanDiv) return value.toLatex(syntax);
                 return n.toLatex(syntax);
+            }
             return cell.peelParen().toLatex(syntax);
         });
     }
@@ -1115,7 +1119,17 @@ export class Lean extends IndentedNode {
             case 'show': {
                 const asPropertyField = self.parseKeywordAsPropertyField(this, token);
                 if (asPropertyField) return asPropertyField;
-                return this.append(capClassName(token), 'tactic');
+                const caret = this.append(capClassName(token), 'tactic');
+                // In `(let x := …` the keyword starts after the opening delimiter.
+                // Its column, not the line indentation, anchors the term body.
+                if (token === 'let' && caret.parent instanceof L.LeanLet &&
+                    caret.parent.parent instanceof L.LeanParenthesis) {
+                    let column = 0;
+                    for (let j = self.start_idx - 1; j >= 0 && tokens[j] !== '\n'; j--)
+                        column += [...tokens[j]].length;
+                    caret.parent.letColumn = column;
+                }
+                return caret;
             }
             case 'lim': {
                 const asPropertyField = self.parseKeywordAsPropertyField(this, token);

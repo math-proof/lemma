@@ -1,6 +1,6 @@
 import Mathlib
 import Lemma.MvPolynomial.ProjSpaceCover
-import Lemma.LinearMap.ProjSpaceCechGradedModule
+import Lemma.Submodule.ProjSpaceCechGradedModule
 import Instance.AlgebraicGeometry_ProjTwistDatum
 import Structure.AlgebraicGeometry_ProjTwistDatum
 import Notation.AlgebraicGeometry_ProjTwistDatum

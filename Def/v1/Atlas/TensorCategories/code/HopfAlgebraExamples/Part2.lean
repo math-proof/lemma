@@ -18,7 +18,8 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Adjoin.Basic
 public import Mathlib.Algebra.Lie.UniversalEnveloping
-public import Class.v1.Atlas.TensorCategories.code.HopfAlgebraExamples.Part2
+public import Def.v1.Atlas.TensorCategories.code.HopfAlgebraExamples
+public import Class.TaftAlgebra.Type.Field.Type.Ring.HopfAlgebra
 
 @[expose] public section
 
@@ -37,6 +38,6 @@ variable {k : Type u} [Field k] {A : Type v} [Ring A] [HopfAlgebra k A]
 
 /-- The proposition that the Taft algebra is pointed as a coalgebra. -/
 def isPointed_statement : Prop :=
-  IsPointedCoalgebra (R := k) (C := A)
+  Submodule.IsPointedCoalgebra (R := k) (C := A)
 
 end TaftAlgebra

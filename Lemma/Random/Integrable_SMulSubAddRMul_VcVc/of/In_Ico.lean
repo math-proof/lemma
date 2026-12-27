@@ -1,4 +1,4 @@
-import Lemma.Random.AeNormSub.le.DeltaBound.of.In_Ico
+import Lemma.Random.AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Instance.Dynamics.PolicyTrajectory
@@ -61,11 +61,11 @@ private lemma main
   refine Integrable.of_bound (C := (3 / (1 - γ) - 1) * |R| * Ms)
     ((delta_meas h₁ hV γ j).stronglyMeasurable.smul
       (hψ.comp_measurable hX)).aestronglyMeasurable ?_
-  filter_upwards [AeNormSub.le.DeltaBound.of.In_Ico (M := M) h₀ h₁ θ] with ω h
+  filter_upwards [AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity (M := M) h₀ h₁ θ] with ω h
   rw [norm_smul]
   exact mul_le_mul (h j) (hMs (s t ω) (a t ω)) (norm_nonneg _)
     ((norm_nonneg _).trans (h j))
 
 
 -- created on 2026-10-06
--- updated on 2026-12-19
+-- updated on 2026-12-27

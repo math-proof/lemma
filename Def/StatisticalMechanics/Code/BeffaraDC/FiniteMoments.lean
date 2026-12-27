@@ -22,6 +22,7 @@ open ConfigSpace Function Finset
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def hammingMoment (p : ℝ) (A : Set (ConfigSpace E)) (d : ℕ) : ℝ :=
   expect p (fun ω => (hammingToSet A ω : ℝ) ^ d)
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LaurentSeries.X0
+import Lemma.PowerSeries.X0
 import Lemma.Polynomial.PhiGen
 import Theorem.Int.P2MUtil
 

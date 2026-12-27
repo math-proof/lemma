@@ -35,6 +35,7 @@ def modeEquivCompatibleArrows (pairing : FKMedialLoopPairing T) :
     apply Subtype.ext
     exact arrowsOfMode_modeOfArrows pairing a.1 a.2
 
+@[expose]
 noncomputable def componentTurn (pairing : FKMedialLoopPairing T)
     (a : SixVertexArrows T) (C : FKMedialLoop T pairing) : Int := by
   classical
@@ -44,6 +45,7 @@ noncomputable def componentTurn (pairing : FKMedialLoopPairing T)
     (if (fkMedialLoopGraph T pairing).connectedComponentMk (v, .east) = C
       then turnSign (pairing v) (fkMedialDartIncoming a (v, .east)) else 0))
 
+@[expose]
 def canonicalComponentTurn (pairing : FKMedialLoopPairing T)
     (C : FKMedialLoop T pairing) : Int :=
   componentTurn pairing (arrowsOfMode pairing fun _ => false) C

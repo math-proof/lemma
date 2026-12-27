@@ -1,4 +1,4 @@
-import Lemma.Finsupp.SpecializeModuli
+import Lemma.Scheme.SpecializeModuli
 
 set_option autoImplicit false
 

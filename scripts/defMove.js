@@ -75,15 +75,15 @@ export function moveContext(children, defIndex, source = null) {
   const lines = typeof source === "string"
     ? source.replace(/\r\n/g, "\n").split("\n")
     : Array.isArray(source) ? source : null;
-  const scopes = [{ opens: [], variables: [], scoped: false }];
+  const scopes = [{ opens: [], variables: [], universes: [], scoped: false }];
   for (const node of children.slice(0, defIndex)) {
     switch (cls(node)) {
       case "LeanNamespace":
-        scopes.push({ namespace: namespaceName(node), opens: [], variables: [], scoped: true });
+        scopes.push({ namespace: namespaceName(node), opens: [], variables: [], universes: [], scoped: true });
         break;
       case "LeanSection": {
         const publicSection = PUBLIC_SECTION.test(String(node).trim());
-        scopes.push({ opens: [], variables: [], scoped: scopes.at(-1).scoped || !publicSection });
+        scopes.push({ opens: [], variables: [], universes: [], scoped: scopes.at(-1).scoped || !publicSection });
         break;
       }
       case "LeanEnd":
@@ -93,6 +93,8 @@ export function moveContext(children, defIndex, source = null) {
         if (!node.local) scopes.at(-1).opens.push(String(node));
         break;
       default:
+        if (cls(node) === "LeanArgsSpaceSeparated" && node.args?.[0]?.text === "universe")
+          scopes.at(-1).universes.push(String(node).trim());
         if (isVariableCommand(node) && !node.local) {
           scopes.at(-1).variables.push(variableCommandText(node, lines));
         }
@@ -108,8 +110,11 @@ export function moveContext(children, defIndex, source = null) {
     topOpens,
     scopedOpens,
     variables: [...topVariables, ...scopedVariables],
+    variableScopes: scopes.map(scope => scope.variables.filter(v => !/\bin\s*$/.test(v)))
+      .filter(group => group.length),
     topVariables,
     scopedVariables,
+    universes: scopes.flatMap(scope => scope.universes),
     namespace: scopes.map(scope => scope.namespace).filter(Boolean).join("."),
   };
 }

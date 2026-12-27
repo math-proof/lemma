@@ -144,6 +144,8 @@ export const RULES = {
     'prefer-imaginary-unit': null,
     'prefer-pi': null,
     'prefer-sin-cos': null,
+    // not an AGENTS.md rule (user request via Matrix): `Nat.factorial i` -> `(i : ℕ).factorial` for a Fin index
+    'prefer-factorial-dot': null,
     'prefer-infix-heq': null,
     // Notation/AGENTS.md: prefer `√` (`Root.sqrt`) over `Real.sqrt` at call sites
     'prefer-sqrt-notation': null,
@@ -231,6 +233,12 @@ export const RULES = {
     'lemma-main-name': 'Lemma convention: every Lemma file must have a `lemma main` attributed with `@[path]` (helpers keep their descriptive names)',
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     'fin-getelem-proof': "Prefer X[i]'(hi) over an explicit Fin constructor in a matrix or function lookup",
+    'singleton-row-coercion': 'Prefer a coercion from α to Fin 1 → α for anonymous singleton stacks',
+    'matrix-transpose': 'Prefer Aᵀ for matrix transpose',
+    'matrix-of-stack': 'Prefer nested stacks for Matrix.of with two Fin indices',
+    'matrix-veccons-vstack': 'Prefer Matrix.vstack for prepending a matrix row',
+    'matrix-mulvec': 'Prefer A *ᵥ b for matrix-vector multiplication',
+    'dot-product': 'Prefer b ⬝ᵥ x for dot products',
     // not an AGENTS.md rule (user request): explicit `getElem a i h` → `a[i]'h`
     'getelem-explicit-app': null,
     // not an AGENTS.md rule (user request via Tensor): `if decide p then a else b` → `if p then a else b`
@@ -241,6 +249,8 @@ export const RULES = {
     'unused-tactic-option': null,
     // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ [m, n]`
     'matrix-shape-notation': null,
+    // not an AGENTS.md rule (user request): matrix entry binders use canonical row/column names `i`, `j`
+    'matrix-binder-name': null,
     // not an AGENTS.md rule (user request): `Fin.append a b` → `a ++ b` (`instHAppendFinFun`)
     'fin-append-infix': null,
     'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ℝ₊ / NNRat / ℕ⁺',

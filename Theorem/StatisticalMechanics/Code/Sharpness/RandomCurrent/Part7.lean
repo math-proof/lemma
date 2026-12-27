@@ -1,6 +1,7 @@
 module
 public import Mathlib
-public import Instance.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part2
+public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part6
+public import Instance.DecidableRel.AdjOddSubgraph
 open SimpleGraph Finset
 set_option linter.unusedSectionVars false
 

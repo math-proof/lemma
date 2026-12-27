@@ -21,7 +21,8 @@ public import Mathlib.Tactic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
-public import Class.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part4
+public import Class.IsGradedFormAlgebra.Type.CommRing
 
 @[expose] public section
 

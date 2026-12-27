@@ -2,10 +2,15 @@ import Lemma.Tensor.SelectDiv.eq.DivSelectS
 import Lemma.Tensor.SelectExp.eq.ExpSelect
 import Lemma.Tensor.SelectKeepdim.eq.KeepdimCast_Select.of.Gt
 import Lemma.Tensor.SelectSum.as.SumSelect.of.Gt
-import Lemma.Tensor.Softmax.eq.One.of.LeLength
-open Bool List Nat Tensor
+import Lemma.Tensor.Softmax.eq.DivExp_KeepdimSumExp
+open Bool Exp List Nat Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.SelectSoftmax.eq.SoftmaxSelect.of.Gt)
+- [comm](?lemma=Tensor.SoftmaxSelect.eq.SelectSoftmax.of.Gt)
+-/
 @[path, comm]
 private lemma main
   [Exp α]
@@ -34,4 +39,4 @@ private lemma main
 
 
 -- created on 2025-11-17
--- updated on 2025-11-28
+-- updated on 2026-12-27

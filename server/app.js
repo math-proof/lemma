@@ -56,6 +56,8 @@ import { buildSearchPayload, leanGetWantsSearch } from './lean/buildSearchPayloa
 import { resolveMissingModuleRedirect } from './lean/moduleResolve.js';
 import {
   establishHierarchyGraph,
+  selectHierarchyFromDb,
+  hierarchyPreview,
   detectCycleTraceback,
   buildHierarchyTraceback,
 } from './lean/hierarchyData.js';
@@ -635,6 +637,22 @@ app.post('/:userSegment/request/segment_detection', ensureProjectUser, (req, res
   } catch (e) {
     console.error('[segment_detection]', e);
     res.json({ error: String(e?.message || e) });
+  }
+});
+
+app.post('/:userSegment/request/hierarchy', ensureProjectUser, async (req, res) => {
+  const { module, keyInput, includeExpandable } = req.body ?? {};
+  if (typeof module !== 'string' || !module.trim() || !['callee', 'caller'].includes(keyInput)) {
+    return res.status(400).json({ error: 'Expected module and keyInput (callee or caller)' });
+  }
+  try {
+    const name = module.trim().replace(/\//g, '.');
+    const lookup = includeExpandable === '1' || includeExpandable === 1
+      ? hierarchyPreview : selectHierarchyFromDb;
+    res.json(await lookup(name, keyInput === 'callee'));
+  } catch (err) {
+    console.error('[hierarchy]', err);
+    res.status(500).json({ error: 'Hierarchy lookup failed' });
   }
 });
 

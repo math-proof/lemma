@@ -24,6 +24,7 @@ open ConfigSpace
 variable {E : Type*}
 
 
+@[expose]
 def DependsOn (A : Set (ConfigSpace E)) (S : Set E) : Prop :=
   ∀ ω ω', agreeOn S ω ω' → (ω ∈ A ↔ ω' ∈ A)
 

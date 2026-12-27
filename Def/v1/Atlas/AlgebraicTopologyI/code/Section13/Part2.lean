@@ -23,6 +23,7 @@ public import Inductive.v1.Atlas.AlgebraicTopologyI.code.Section13
 @[expose] public section
 
 open Finset BigOperators Set Metric
+open scoped CategoryTheory
 
 
 namespace AlgebraicTopologyI

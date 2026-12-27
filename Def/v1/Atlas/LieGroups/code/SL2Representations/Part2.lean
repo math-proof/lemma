@@ -6,7 +6,8 @@ public import Def.v1.Atlas.LieGroups.code.GKModule.Part2
 public import Def.v1.Atlas.LieGroups.code.KTypeDecomposition.Part3
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Lie.OfAssociative
-public import Inductive.v1.Atlas.LieGroups.code.SL2Representations.Part2
+public import Structure.v1.Atlas.LieGroups.code.SL2Representations
+public import Inductive.KTypeBoundedness.boundedBoth.unboundedBoth.boundedBelow.boundedAbove
 
 
 public section

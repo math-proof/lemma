@@ -25,6 +25,7 @@ namespace FK
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def peierlsContourWeight (q : ℝ) (n : ℕ) : ℝ := (4 / q) ^ n
 
 end FK

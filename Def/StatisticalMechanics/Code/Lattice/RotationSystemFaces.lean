@@ -25,6 +25,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def rsf_facialOrbit (C : Set (Site 2)) (e : {d : Dart // IsBoundaryDart C d}) :
     (dartSuccGraph C).ConnectedComponent :=
   (dartSuccGraph C).connectedComponentMk e

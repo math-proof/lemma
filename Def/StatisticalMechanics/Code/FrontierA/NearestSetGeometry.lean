@@ -21,10 +21,12 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def realizedL1Distances (A B : Set (Site d)) : Set ℕ :=
   {n | ∃ x ∈ A, ∃ y ∈ B, l1dist d x y = n}
 
 
+@[expose]
 noncomputable def setL1Distance (A B : Set (Site d)) : ℕ :=
   sInf (realizedL1Distances A B)
 

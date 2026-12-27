@@ -20,6 +20,7 @@ namespace StatMech.Ising
 
 noncomputable section
 
+@[expose]
 def rectangularPrismInteractionMonomial {m n h : Nat} :
     RectangularPrismInteraction m n h ->
       RectangularPrismConfig m n h -> Real
@@ -35,6 +36,7 @@ def rectangularPrismInteractionMonomial {m n h : Nat} :
   | .inr (.inr (.inr v)), sigma => spin sigma v
 
 
+@[expose]
 def rectangularPrismInteractionCoupling
     (J beta : Real) {m n h : Nat} :
     RectangularPrismInteraction m n h -> Real

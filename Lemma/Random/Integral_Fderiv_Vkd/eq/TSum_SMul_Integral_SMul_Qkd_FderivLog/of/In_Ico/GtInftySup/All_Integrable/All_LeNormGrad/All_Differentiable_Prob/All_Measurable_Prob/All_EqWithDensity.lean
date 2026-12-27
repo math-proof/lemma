@@ -8,7 +8,7 @@ import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.MeasurableRkd
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Real.StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -184,7 +184,7 @@ private lemma main
             ∂((M θ).map (fun ω ↦ (s t ω, a t ω))) := hpath
       _ = ∫ x, fderiv ℝ (fun θ => M.V0 R θ γ x) θ
             ∂(M.transK ∘ₘ (M θ).map (fun ω ↦ (s t ω, a t ω))) :=
-        (Integral.eq.Integral_Integral.of.Integrable_Bind hInt).symm
+        (Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt).symm
       _ = _ := by rw [hlaw]
   have hI₁ : Integrable
     (fun sₜ => ∫ aₜ, Qf sₜ aₜ • fderiv ℝ (fun θ => M.prob θ sₜ aₜ) θ

@@ -40,8 +40,10 @@ structure CliffordIsomorphisms
     [AddCommGroup Ω0] [Module ℝ Ω0] [AddCommGroup Ω3] [Module ℝ Ω3]
     [AddCommGroup Ω4] [Module ℝ Ω4]
     (spinc : SpinCStructure M Ω1 Ω2) where
-  [instModCPlus : Module ℂ spinc.SectionsPlus]
-  [instModCMinus : Module ℂ spinc.SectionsMinus]
+  [instModCPlus : letI := spinc.instACGPlus; letI := spinc.instModPlus
+    Module ℂ spinc.SectionsPlus]
+  [instModCMinus : letI := spinc.instACGMinus; letI := spinc.instModMinus
+    Module ℂ spinc.SectionsMinus]
   Ω2plus : Type
   Ω2minus : Type
   [instΩ2plus_acg : AddCommGroup Ω2plus]
@@ -54,17 +56,22 @@ structure CliffordIsomorphisms
     IsSelfDual spinc.hodge_star (incl_plus ω)
   anti_self_dual_condition : ∀ (ω : Ω2minus),
     IsAntiSelfDual spinc.hodge_star (incl_minus ω)
-  γ_full_equiv :
+  γ_full_equiv : letI := spinc.instACGPlus; letI := spinc.instModPlus
+    letI := spinc.instACGMinus; letI := spinc.instModMinus
     (Ω0 × Ω1 × Ω2 × Ω3 × Ω4) ≃ₗ[ℝ]
     ((spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsPlus) × (spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsMinus)) ×
     ((spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsMinus) × (spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsPlus))
-  even_clifford_equiv : (Ω0 × Ω2 × Ω4) ≃ₗ[ℝ]
+  even_clifford_equiv : letI := spinc.instACGPlus; letI := spinc.instModPlus
+    letI := spinc.instACGMinus; letI := spinc.instModMinus
+    (Ω0 × Ω2 × Ω4) ≃ₗ[ℝ]
     (spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsPlus) × (spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsMinus)
-  odd_clifford_equiv : (Ω1 × Ω3) ≃ₗ[ℝ]
+  odd_clifford_equiv : letI := spinc.instACGPlus; letI := spinc.instModPlus
+    letI := spinc.instACGMinus; letI := spinc.instModMinus
+    (Ω1 × Ω3) ≃ₗ[ℝ]
     (spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsMinus) × (spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsPlus)
-  endSplus_decomp :
+  endSplus_decomp : letI := spinc.instACGPlus; letI := spinc.instModPlus
     (spinc.SectionsPlus →ₗ[ℝ] spinc.SectionsPlus) ≃ₗ[ℝ] ℂ × Ω2plus
-  endSminus_decomp :
+  endSminus_decomp : letI := spinc.instACGMinus; letI := spinc.instModMinus
     (spinc.SectionsMinus →ₗ[ℝ] spinc.SectionsMinus) ≃ₗ[ℝ] ℂ × Ω2minus
 
 

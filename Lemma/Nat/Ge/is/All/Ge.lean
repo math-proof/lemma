@@ -17,8 +17,9 @@ private lemma main
     exact All_Ge.is.Ge.Stack.mpr h
   ·
     intro h
-    have := All_Ge.is.Ge.Stack.mp h
+    have this : [i<n]x[i] ≥ [i<n]y[i] := All_Ge.is.Ge.Stack.mp h
     rwa [EqStack_Get, EqStack_Get] at this
 
 
 -- created on 2022-03-31
+-- updated on 2026-12-27

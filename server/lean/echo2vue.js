@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { exec, spawn } from 'child_process';
 import { promisify } from 'util';
+import { guardedArgs } from './buildGuard.js';
 import { REPO_ROOT } from './modulePath.js';
 import { leanEchoPath } from './fetchLemmaMysql.js';
 import { Lean, LeanModule, LeanTactic, LeanToken } from '../../server/parser/lean.js';
@@ -249,7 +250,7 @@ export function spawnLakeLean(command, args, { cwd, env, windowsHide = true }) {
     ? [args[0], args[1], '-j', '2', ...args.slice(2)]
     : args;
   return new Promise((resolve) => {
-    const child = spawn(command, leanArgs, {
+    const child = spawn(command, guardedArgs(leanArgs), {
       cwd,
       env: { ...env, LEAN_NUM_THREADS: '2' },
       windowsHide,

@@ -21,6 +21,7 @@ open ConfigSpace Function Finset StatMech
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def openInd (ω : ConfigSpace E) (e : E) : ℝ := if ω e then 1 else 0
 
 end Sharpness

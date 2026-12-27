@@ -37,6 +37,6 @@ variable {k : Type u} [Field k] {A : Type v} [Ring A] [HopfAlgebra k A]
 
 /-- The proposition that the Sweedler Hopf algebra is pointed as a coalgebra. -/
 def isPointed_statement : Prop :=
-  IsPointedCoalgebra (R := k) (C := A)
+  Submodule.IsPointedCoalgebra (R := k) (C := A)
 
 end SweedlerHopfAlgebra

@@ -1,4 +1,4 @@
-import Lemma.Matrix.BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub
+import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Instance.LinearAlgebra.Matrix.Order
 import Syntax.LinearAlgebra.Matrix.Ones
@@ -22,7 +22,7 @@ private lemma main
   0 ≤ (𝟙[n, n] : Matrix (Fin n) (Fin n) α).band_part l u := by
 -- proof
   intro i j
-  simp only [BandPart.eq.OfFun_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one]
+  simp only [BandPart.eq.Stack_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one]
   split_ifs
   ·
     exact zero_le_one

@@ -8,7 +8,7 @@ public import Abbrev.AlgebraicCurve_DivisorClassGroup
 Full Divisor / degZero / Pic0 / HasPrincipalDivisors API.
 
 Hosted here so `Class.AlgebraicCurve_DivisorClassGroup` does not import
-`Lemma.Valuation.DivisorClassGroup` (that import cycles through
+`Lemma.Ideal.DivisorClassGroup` (that import cycles through
 `Instance.AlgebraicCurve_DivisorClassGroup` back into this module).
 
 TEMP: non-`class` decls belong in `Def/` / `Abbrev/` once those modules

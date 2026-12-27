@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def sixVertexHalfFilledRow (r : ℕ) : Fin r → Bool :=
   fun i => decide (i.val < r / 2)
 

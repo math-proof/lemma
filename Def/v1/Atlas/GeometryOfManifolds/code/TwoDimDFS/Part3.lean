@@ -14,7 +14,8 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
-public import Instance.v1.Atlas.GeometryOfManifolds.code.TwoDimDFS.Part2
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.TwoDimDFS
+public import Instance.DifferentialFormSpace.Symp2Ω.Symp2VF
 
 @[expose] public section
 

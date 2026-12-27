@@ -40,6 +40,7 @@ open Matrix
 
 open Classical
 
+@[expose]
 noncomputable def rb2_Mr {m : ℕ} (body : rbt_Q m → rbt_Q m) (T : Finset (rbt_Q m)) :
     Matrix T T ℝ :=
   fun y z => ∏ i, rb2_C (body (y : rbt_Q m) i) ((y : rbt_Q m) i) ((z : rbt_Q m) i)

@@ -8,7 +8,7 @@ open MeasureTheory Filter Topology
 open scoped ZeroAtInfty
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/CompactSobolevEmbedding.lean -/
 /-

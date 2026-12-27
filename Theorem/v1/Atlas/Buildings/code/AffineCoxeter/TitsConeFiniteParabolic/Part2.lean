@@ -57,7 +57,7 @@ theorem sigma_preserves_pos {B : Type*} [DecidableEq B] [Fintype B]
       rw [hα_ws]; rfl
 
     set w := cs.wordProd (s :: ws.reverse)
-    obtain ⟨rw, hrw_red, hrw_prod⟩ := cs.exists_reduced_word w
+    obtain ⟨rw, hrw_red, hrw_prod⟩ := cs.exists_isReduced w
 
     have h_wordsigma_eq : ∀ (v : B → ℝ),
         CoxeterGroup.wordSigma M (s :: ws.reverse) v =

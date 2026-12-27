@@ -29,6 +29,7 @@ def isingTorusStep (i : Fin d) : IsingDyadicTorus d k :=
   Pi.single i 1
 
 
+@[expose]
 noncomputable def isingTorusDirichletBilinear
     (u v : IsingDyadicTorus d k → Real) : Real :=
   ∑ x : IsingDyadicTorus d k, ∑ i : Fin d,
@@ -36,6 +37,7 @@ noncomputable def isingTorusDirichletBilinear
       (v x - v (x + isingTorusStep i))
 
 
+@[expose]
 noncomputable def isingTorusDirichlet
     (u : IsingDyadicTorus d k → Real) : Real :=
   isingTorusDirichletBilinear u u
@@ -47,6 +49,7 @@ def isingTorusSpinField
   fun x => spin sigma x
 
 
+@[expose]
 noncomputable def isingTorusShiftedPartition
     (beta : Real) (h : IsingDyadicTorus d k → Real) : Real :=
   ∑ sigma : ConfigSpace (IsingDyadicTorus d k),

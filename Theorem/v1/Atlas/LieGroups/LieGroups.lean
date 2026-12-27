@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
-public import Lemma.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
+public import Lemma.Submodule.EqContinuousLinearEquivOfBijective.of.Bijective
 public import Theorem.Submodule.Any_And_All_Eq_GetToMonoidHomAndAll_In_Span.of.IsMaximalCompactSubgroup.IsSemisimpleLieGroupG
 public import Theorem.Int.All_Eq_0.of.EqCompositionLengthO_0.IsCategoryO
 public import Lemma.Int.ExtVanishesCategoryO1.of.IsCategoryO.IsProjectiveInO.IsCategoryO
@@ -85,8 +85,8 @@ public import Def.v1.Atlas.LieGroups.code.CompactMeasures
 public import Def.v1.Atlas.LieGroups.code.CompositionSeries
 public import Def.v1.Atlas.LieGroups.code.ContinuousRep.Part3
 public import Theorem.Fin.All_AreNatIsoOnGenInfCharAndAll_Any_And_All_EqObjAndIsDirectSumDecompAndAll_Any_And_AreNatIsoTheta
-public import Lemma.RingHom.Any_EqLengthAndAsIdealLast.of.EqLength.Ker.eq.Bot
-public import Lemma.LinearMap.IsSemisimpleEndSub_SMul_Id.IsSemisimpleEnd
+public import Lemma.Ideal.Any_EqLengthAndAsIdealLast.of.EqLength.Ker.eq.Bot
+public import Lemma.Submodule.IsSemisimpleEndSub_SMul_Id.IsSemisimpleEnd
 public import Structure.v1.Atlas.LieGroups.code.Corollary30_20
 public import Structure.v1.Atlas.LieGroups.code.CoxeterTheory.Part2
 public import Structure.v1.Atlas.LieGroups.code.DModuleApplications.Part5

@@ -1,7 +1,8 @@
 module
 
 public import Initialize.Tactic.Attr.Basic
-public import Notation.Algebra.BigOperators.PrefixSum.AllPrefixSums.Part3
+public import Class.Algebra.ODot
+public import Notation.Infixl.Odot
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Rep.LocallyConstantClasses
+import Lemma.Category.LocallyConstantClasses
 open CategoryTheory Module groupCohomology
 
 

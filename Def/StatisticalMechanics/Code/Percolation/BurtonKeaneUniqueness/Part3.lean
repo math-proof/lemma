@@ -30,6 +30,7 @@ noncomputable def boxFinsetBK (d n : ℕ) : Finset (Site d) := (box_finite d n).
 open Classical in
 
 
+@[expose]
 noncomputable def Tcount (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) (n : ℕ) : ℕ :=
   ((boxFinsetBK d n).filter (fun x => IsTrifurcation d ω x)).card
 

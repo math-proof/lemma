@@ -27,6 +27,7 @@ def fkMedialLocalMateEquiv (pairing : FKMedialLoopPairing T) :
   right_inv := fkMedialLocalMate_involutive pairing
 
 
+@[expose]
 def fkMedialBondMateEquiv (T : EvenTorus) :
     FKMedialDart T ≃ FKMedialDart T where
   toFun := fkMedialBondMate T
@@ -35,6 +36,7 @@ def fkMedialBondMateEquiv (T : EvenTorus) :
   right_inv := fkMedialBondMate_involutive T
 
 
+@[expose]
 def fkMedialBoundaryStep (pairing : FKMedialLoopPairing T) :
     Perm (FKMedialDart T) :=
   (fkMedialLocalMateEquiv pairing).trans (fkMedialBondMateEquiv T)

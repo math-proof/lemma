@@ -1,6 +1,6 @@
-import Lemma.ValuationSubring.FinitePlaceLift
+import Lemma.Ideal.FinitePlaceLift
 import Theorem.Ideal.RatFuncPlaces
-import Lemma.Valuation.RatFuncPlaceInfty
+import Lemma.Ideal.RatFuncPlaceInfty
 import Theorem.ValuationSubring.SemistableCharts
 
 namespace AlgebraicCurve.GaussReduction

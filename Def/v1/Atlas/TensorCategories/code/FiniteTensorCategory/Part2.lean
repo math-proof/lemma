@@ -43,7 +43,9 @@ public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part4
+public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import Theorem.v1.Atlas.TensorCategories.code.FiniteTensorCategory
+public import Class.CategoryTheory.HasProjectiveCoversOfSimples.Type.Category.HasZeroMorphisms
 
 @[expose] public section
 set_option maxHeartbeats 800000

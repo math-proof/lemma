@@ -22,6 +22,7 @@ open StatMech StatMech.FK StatMech.Lattice StatMech.BeffaraDC
 
 noncomputable section
 
+@[expose]
 def fkIsingSquareWiredEulerDefect (n : Nat) (hn : 0 < n)
     (omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)) : Int :=
   2 * (numClustersBC (fkSquareBoxPlanar n).G

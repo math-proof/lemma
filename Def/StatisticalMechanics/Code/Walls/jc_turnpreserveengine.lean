@@ -22,6 +22,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def jc_windowTurn (K : Set (Site 2)) (e : Dart) (a b : ℕ) : ℤ :=
   umEar_windowTurn K e a b
 

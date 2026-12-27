@@ -28,6 +28,7 @@ attribute [local instance] Classical.propDecidable
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def pc1_axisWalks (d ℓ : ℕ) :
     Finset (Σ v : Site d, (hypercubicLattice d).Walk v v) :=
   (axisAnchorPool d ℓ).sigma (fun v => (hypercubicLattice d).finsetWalkLength ℓ v v)

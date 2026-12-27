@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Onsager
 
+@[expose]
 noncomputable def ons_signedLoopCriticalWeight : ℝ := Real.sqrt 2 - 1
 
 end StatMech.Onsager

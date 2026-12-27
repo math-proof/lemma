@@ -66,6 +66,7 @@ function unwrapSingleton(node) {
 
 function headerName(node) {
   const kind = cls(node);
+  if (kind === "LeanProperty" && node.isUniverseApplication) return headerName(node.lhs);
   if (kind === "LeanToken") return (node.text || "").trim();
   if (kind === "LeanProperty" || kind === "LeanGet") {
     return (node.args || []).map(headerName).filter(Boolean).join(".");
@@ -132,7 +133,11 @@ function collectHeader(node, state) {
 
 function classDeclarationHeader(node) {
   const args = node.args || [];
-  const where = args.find((a) => cls(a) === "LeanWhere");
+  // Each default field value can wrap the preceding declaration in :=.
+  // Only follow the left spine, never a where inside a default proof.
+  let where = args.find((a) => cls(a) === "LeanWhere" || cls(a) === "LeanAssign");
+  while (cls(where) === "LeanAssign") where = where.lhs;
+  if (cls(where) !== "LeanWhere") where = null;
   let header = where?.args?.[0] ?? null;
   if (!header) {
     header = args.find((a) =>
@@ -155,7 +160,16 @@ export function classSignature(node) {
   if (!typeName) return null;
   const bound = state.binders.flatMap((binder) => binder.names);
   const parameters = state.binders.flatMap((binder) => {
-    const token = classNameOfType(binder.typeNode, bound);
+    // Explicit application is not part of the name. A dependent type
+    // such as Ω 2 can leave only its numeric index after variable elision.
+    let token = classNameOfType(binder.typeNode, bound)
+      .replace(/^@/, "").replaceAll("⥤", "Functor").replace(/^(?=\d)/, "_");
+    // Dᴹᵒᵖ is MonoidalOpposite D. The superscript is a notation token,
+    // and a bound D should disappear just as it does in prefix form.
+    if (token.includes("ᴹᵒᵖ")) {
+      for (const name of bound) token = token.replaceAll(name + "ᴹᵒᵖ", "MonoidalOpposite");
+      token = token.replaceAll("ᴹᵒᵖ", "MonoidalOpposite");
+    }
     return Array.from({ length: binder.count }, () => token);
   });
   return { typeName, parameters };
@@ -197,6 +211,65 @@ export function suggestedClassPath(namespace, signature) {
   };
 }
 
+// A split field type can create nested LeanArgsIndented nodes when the
+// following command closes the class. Fold the field type continuations in the
+// parser input, keeping line numbers for classMove's original source slices.
+export function compileForClassPath(source) {
+  let failure;
+  try {
+    const ast = compileForDefPath(source);
+    // A field can absorb the next class or the enclosing scope's end.
+    // Restore those siblings before classMove computes source boundaries.
+    if (!ast.args.some(n => ["LeanArgsIndented", "LeanClass"].includes(cls(n)) &&
+        [...n.traverse()].some(child => child !== n && ["LeanClass", "LeanEnd"].includes(cls(child))))) return ast;
+  } catch (err) {
+    if (!String(err?.message ?? err).includes("LeanArgsIndented.insert_newline is unexpected for LeanArgsIndented")) throw err;
+    failure = err;
+  }
+  return retrySplitFields(source, failure);
+}
+
+function retrySplitFields(source, failure) {
+  const lines = source.split("\n");
+  let header = -1, field = -1, changed = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], indent = line.search(/\S/);
+    if (indent < 0 || line.trimStart().startsWith("--")) continue;
+    if (indent <= header) header = field = -1;
+    if (/^\s*(?:(?:public|private|protected|noncomputable)\s+)*class\s+/.test(line)) header = indent;
+    if (header < 0) continue;
+    if (field < 0) {
+      // An extends-only class may consume the following declaration.
+      // Give it a terminator in the parser copy only.
+      if (/\bextends\b/.test(line)) {
+        let last = i;
+        while (last + 1 < lines.length && lines[last + 1].search(/\S/) > header) last++;
+        if (!lines.slice(i, last + 1).some(s => /\bwhere\b/.test(s))) {
+          lines[last] += " where";
+          changed = true;
+          i = last;
+          continue;
+        }
+      }
+      if (/\bwhere\s*(?:--.*)?$/.test(line)) field = i;
+      continue;
+    }
+    if (i + 1 < lines.length && /^\s+[\p{L}_][\p{L}\p{N}_'?!]*\s*:/u.test(line) && !/--|\/-/.test(line) &&
+        lines[i + 1].search(/\S/) > indent && !/^\s*(?:--|\/-)/.test(lines[i + 1])) {
+      const start = i;
+      while (i + 1 < lines.length && lines[i + 1].search(/\S/) > indent &&
+          !/--|\/-/.test(lines[i + 1])) {
+        lines[start] = lines[start].trimEnd() + " " + lines[i + 1].trimStart();
+        lines[++i] = "";
+      }
+      if (i === start) continue;
+      changed = true;
+    }
+  }
+  if (!changed) throw failure ?? Error("Nested class in an indented field");
+  return compileForDefPath(lines.join("\n"));
+}
+
 /**
  * Every `class` declaration in a Lean file with its canonical path label.
  *
@@ -209,7 +282,7 @@ export function classPaths(filePath, options = {}) {
   const source = options.source != null
     ? String(options.source)
     : fs.readFileSync(abs, "utf8");
-  const ast = compileForDefPath(source);
+  const ast = compileForClassPath(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const classes = [];
   walkModule(ast, (node, enclosing) => {

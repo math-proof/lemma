@@ -17,16 +17,19 @@ namespace StatMech.Universality
 
 noncomputable section
 
+@[expose]
 def IsingSquareSHolomorphicQuad (A B C D : Complex) : Prop :=
   A - B = (starRingEnd Complex) A - (starRingEnd Complex) B ∧
   C - D = (starRingEnd Complex) D - (starRingEnd Complex) C ∧
   A - C = Complex.I * (D - B)
 
 
+@[expose]
 def isingPrimitiveSquareCombination (A B C D : Complex) : Complex :=
   A ^ 2 + Complex.I * B ^ 2 - C ^ 2 - Complex.I * D ^ 2
 
 
+@[expose]
 def isingPrimalPrimitiveLaplacian (A B C D : Complex) : Real :=
   (((1 + Complex.I) / 2) *
     isingPrimitiveSquareCombination A B C D).im
@@ -36,6 +39,7 @@ def isingDualPrimitiveLaplacian (A B C D : Complex) : Real :=
   -isingPrimalPrimitiveLaplacian A B C D
 
 
+@[expose]
 noncomputable def isingPrimalProjectionDivergence
     (north east south west : Complex) : Real :=
   Complex.normSq (isingProj (-Complex.I) north) -
@@ -48,6 +52,7 @@ noncomputable def isingPrimalProjectionDivergence
       Complex.normSq (isingProj Complex.I west)
 
 
+@[expose]
 noncomputable def isingPrimalProjectionDivergenceWithoutSouth
     (north east west : Complex) : Real :=
   Complex.normSq (isingProj (-Complex.I) north) -

@@ -21,6 +21,7 @@ namespace StatMech
 variable {E : Type*} [Countable E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def extendOff (F : Finset E) (ω : ConfigSpace E) (η : ConfigSpace ↥F) :
     ConfigSpace E := fun j => if h : j ∈ F then η ⟨j, h⟩ else ω j
 

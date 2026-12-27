@@ -90,6 +90,7 @@ private lemma ndarray
           funext b
           simp only [hrow]
           rfl
+        unfold Function.map
         rw [hflat]
         exact congrFun (hcast (s' := s.permute i (Int.ofNat (d + 1)))
           (List.ProdPermute.eq.MulProd_ProdAppend i (d + 1)).symm) j

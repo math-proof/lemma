@@ -26,12 +26,12 @@ private lemma main
   apply Eq.of.All_EqGetS.fin
   intro j
   conv_lhs => erw [EqGetT.fin]
-  have hL := (GetMulEye_Stack.eq.MulDelta x j i).trans (Tensor.Mul (↑(KroneckerDelta j i) : Tensor α []) (id (α := Tensor α []) x[i]))
-  have hR := (GetMulEye_Stack.eq.MulDelta x i j).trans (Tensor.Mul (↑(KroneckerDelta i j) : Tensor α []) (id (α := Tensor α []) x[j]))
+  have hL := (GetMulEye_Stack.eq.MulDelta x j i).trans (Tensor.Mul (↑(Bool.toNat (j = i)) : Tensor α []) (id (α := Tensor α []) x[i]))
+  have hR := (GetMulEye_Stack.eq.MulDelta x i j).trans (Tensor.Mul (↑(Bool.toNat (i = j)) : Tensor α []) (id (α := Tensor α []) x[j]))
   simp only [id, M, I] at hL hR ⊢
   refine hL.trans (Eq.trans ?_ hR.symm)
-  have hδ : (↑(KroneckerDelta j i) : Tensor α []) = (↑(KroneckerDelta i j) : Tensor α []) := by
-    simp [KroneckerDelta, Fin.ext_iff, eq_comm]
+  have hδ : (↑(Bool.toNat (j = i)) : Tensor α []) = (↑(Bool.toNat (i = j)) : Tensor α []) := by
+    simp [ Fin.ext_iff, eq_comm]
   rw [hδ]
   if hij : i = j then
     simp [hij]
@@ -62,12 +62,12 @@ private lemma ndarray
   apply Eq.of.All_EqGetS.ndarray
   intro j
   conv_lhs => erw [EqGetT.ndarray]
-  have hL := (GetMulEye_Stack.eq.MulDelta.ndarray x j i).trans (Tensor.Mul.ndarray (↑(KroneckerDelta j i) : NDArray α []) (id (α := NDArray α []) x[i]))
-  have hR := (GetMulEye_Stack.eq.MulDelta.ndarray x i j).trans (Tensor.Mul.ndarray (↑(KroneckerDelta i j) : NDArray α []) (id (α := NDArray α []) x[j]))
+  have hL := (GetMulEye_Stack.eq.MulDelta.ndarray x j i).trans (Tensor.Mul.ndarray (↑(Bool.toNat (j = i)) : NDArray α []) (id (α := NDArray α []) x[i]))
+  have hR := (GetMulEye_Stack.eq.MulDelta.ndarray x i j).trans (Tensor.Mul.ndarray (↑(Bool.toNat (i = j)) : NDArray α []) (id (α := NDArray α []) x[j]))
   simp only [id, M, I] at hL hR ⊢
   refine hL.trans (Eq.trans ?_ hR.symm)
-  have hδ : (↑(KroneckerDelta j i) : NDArray α []) = (↑(KroneckerDelta i j) : NDArray α []) := by
-    simp [KroneckerDelta, Fin.ext_iff, eq_comm]
+  have hδ : (↑(Bool.toNat (j = i)) : NDArray α []) = (↑(Bool.toNat (i = j)) : NDArray α []) := by
+    simp [ Fin.ext_iff, eq_comm]
   rw [hδ]
   if hij : i = j then
     simp [hij]

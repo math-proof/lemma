@@ -29,6 +29,7 @@ namespace Ising
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 
+@[expose]
 def xnor (σ q : ConfigSpace V) : ConfigSpace V := fun y => σ y == q y
 
 end Ising

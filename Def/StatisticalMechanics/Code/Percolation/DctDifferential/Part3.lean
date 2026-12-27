@@ -29,6 +29,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def boxCrossingEvent (d n : ℕ) : Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | ∃ (x : Site d) (hx : x ∈ box d n), x ∈ vertexBoundary d n ∧
        ∃ (h0 : origin d ∈ box d n),

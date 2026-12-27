@@ -8,7 +8,7 @@ private lemma main
 -- given
   (h : x ∈ ({0, 1} : Set ℕ)) :
 -- imply
-  KroneckerDelta (0 : ℕ) x = 1 - x := by
+  Bool.toNat ((0 : ℕ) = x) = 1 - x := by
 -- proof
   rw [Delta.eq.Ite]
   rcases OrEqS.of.In_Finset h with rfl | rfl <;> simp

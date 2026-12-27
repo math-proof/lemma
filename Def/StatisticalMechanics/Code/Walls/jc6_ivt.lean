@@ -23,6 +23,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def jc6_vArc : (hypercubicLattice 2).Walk (![0, 0] : Site 2) (![0, 2] : Site 2) :=
   (SimpleGraph.Walk.nil.cons (by
       rw [hypercubicLattice_adj]; rw [Fin.sum_univ_two]; simp)

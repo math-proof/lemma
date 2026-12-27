@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LaurentSeries.X0
+import Lemma.PowerSeries.X0
 open ModularCurve IntermediateField HahnSeries
 
 

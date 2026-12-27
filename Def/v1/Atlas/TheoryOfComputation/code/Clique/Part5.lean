@@ -7,6 +7,7 @@ public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NPCompleteness
 public import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part8
 public import Abbrev.v1.Atlas.TheoryOfComputation.code.Clique.Part2
+import all Def.v1.Atlas.TheoryOfComputation.code.Clique.Part4
 
 
 public section
@@ -38,10 +39,9 @@ def reductionGraph (φ : ThreeCNF) :
     v₁.1 ≠ v₂.1 ∧
     ¬((φ.get v₁.1).literalAt v₁.2).IsContradictory
       ((φ.get v₂.1).literalAt v₂.2)
-  symm v₁ v₂ := by
-    rintro ⟨hne, hcl, hnc⟩
-    exact ⟨hne.symm, hcl.symm, fun h => hnc h.symm'⟩
-  loopless := ⟨fun v ⟨hne, _, _⟩ => hne rfl⟩
+  symm := ⟨fun _ _ ⟨hne, hcl, hnc⟩ =>
+    ⟨hne.symm, hcl.symm, fun h => hnc ⟨h.1.symm, h.2.symm⟩⟩⟩
+  loopless := ⟨fun _ ⟨hne, _, _⟩ => hne rfl⟩
 
 /-- Given a satisfying assignment `σ` for a clause `c`, choose (using
 classical choice) one position `j : Fin 3` whose literal evaluates to `true`. -/

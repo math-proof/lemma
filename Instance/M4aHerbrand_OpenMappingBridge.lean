@@ -2,6 +2,7 @@
 
 module
 
+public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import Mathlib.Topology.Algebra.Group.OpenMapping
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.RingTheory.TensorProduct.Free

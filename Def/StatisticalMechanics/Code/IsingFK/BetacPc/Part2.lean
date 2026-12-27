@@ -20,6 +20,7 @@ namespace StatMech
 
 namespace IsingFK
 
+@[expose]
 noncomputable def betaC (mStar : ℝ → ℝ) : ℝ :=
   sSup {β : ℝ | 0 < β ∧ mStar β = 0}
 

@@ -47,9 +47,9 @@
             <renderLean v-if=default :text=default :index="[index, 'default']"></renderLean>
         </div>
         <hr>
-        <a style='font-size: inherit' :href="module? `?callee=${module}`: `?mathlib=${name}`" title='callee hierarchy'>
+        <HierarchyLink :key="module" :module="module" direction="callee" :fallback="`?mathlib=${name}`">
             <span v-clipboard class=green :data-clipboard-text=lemmaName><b>-- imply</b></span>
-        </a>
+        </HierarchyLink>
         <div @keydown=keydown_div @click.left.stop=click_select :class=class_imply tabindex="1000">
             <renderLean v-if=imply.insert :text=imply.lean :index="[index, 'imply']"></renderLean>
             <template v-else>
@@ -63,9 +63,9 @@
         </div>
         <template v-if=proof_available>
             <hr>
-            <a style='font-size: inherit' :href="`?caller=${module}`" title='caller hierarchy'>
+            <HierarchyLink :key="'caller:' + module" :module="module" direction="caller">
                 <span class=green><b>-- proof</b></span>
-            </a>
+            </HierarchyLink>
             <button type=button class=transparent @click=click_proof :title=proof_button_title>{{proof_button_text}}</button>
             <template v-if="proof_show && proof">
                 <div v-for="(code, i) in get_proof_list(proof)" :key="`${refresh}-${index}-proof-${i}`" class="proof-step">
@@ -82,6 +82,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import HierarchyLink from "./HierarchyLink.vue";
 import { form_post } from "../js/http.js";
 import { clipboard } from "../js/clipboard.js";
 import { renderMathInElement } from "../js/katex.js";

@@ -1,6 +1,5 @@
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
 import Lemma.Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
-import Theorem.Matrix.EqGet.Type
 open Hyperreal Matrix Vector
 set_option maxHeartbeats 500000
 
@@ -23,6 +22,7 @@ private lemma main
       (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 :=
     (BandPart.of.Ge_Sub_1 (Nat.le_refl (n - 1))).symm
   rw [hband]
+  rw [BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ [n, n])]
   refine (XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
     (l := n - 1) Q K V).trans (XEq.of.Eq ?_)
   refine congrArg (fun A : ℝ ^ [n, d_z] => (A : ℝ* ^ [n, d_z])) ?_
@@ -33,4 +33,4 @@ private lemma main
 
 
 -- created on 2023-06-18
--- updated on 2026-12-25
+-- updated on 2026-12-26

@@ -10,16 +10,16 @@ private lemma main
   (h : s.length > d)
   (f : Fin n → Tensor α s) :
 -- imply
-  ([k < n] f k).softmax (d + 1) = [k < n] (f k).softmax d := by
+  ([k < n] f[k]).softmax (d + 1) = [k < n] f[k].softmax d := by
 -- proof
   apply Eq.of.All_EqGetS
   intro i
-  rw [EqGetStack]
+  conv_rhs => rw [EqGetStack (fun k => f[k].softmax d) i]
   apply Eq.of.SEq
-  erw [GetSoftmax.eq.SoftmaxGet.of.GtGet_0.LtAdd_1Length (i := i) (d := d) (by simpa) (by simp) ([k < n] f k)]
+  erw [GetSoftmax.eq.SoftmaxGet.of.GtGet_0.LtAdd_1Length (i := i) (d := d) (by simpa using Nat.succ_lt_succ h) (by simp) ([k < n] f[k])]
   simp [GetElem.getElem]
   erw [EqGetStack.fin]
-  rfl
 
 
 -- created on 2025-11-30
+-- updated on 2026-12-27

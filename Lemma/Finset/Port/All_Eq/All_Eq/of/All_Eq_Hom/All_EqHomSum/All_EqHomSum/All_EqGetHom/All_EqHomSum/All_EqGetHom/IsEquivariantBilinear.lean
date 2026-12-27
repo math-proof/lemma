@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Rep.CupProduct
+import Lemma.Category.CupProduct
 open CategoryTheory
 
 

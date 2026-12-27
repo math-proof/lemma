@@ -443,6 +443,7 @@ private lemma ndarray
     exact hAraw.trans (by congr 1)
   rw [hAc]
   simp only [c, tail, NDArray.permuteTail]
+  unfold Function.map
   rw [ndCastData hQ]
   dsimp only
   have hmod1 : 1 % R.length = 1 := Nat.mod_eq_of_lt (by rw [hRlen]; omega)
@@ -555,4 +556,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-26
--- updated on 2026-12-19
+-- updated on 2026-12-27

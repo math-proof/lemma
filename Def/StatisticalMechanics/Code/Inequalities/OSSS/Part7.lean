@@ -26,6 +26,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 open DecisionTree
 
+@[expose]
 noncomputable def bernoulliWeight (p : ℝ) : E → Bool → ℝ :=
   fun _ b => if b then p else 1 - p
 

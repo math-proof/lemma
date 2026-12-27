@@ -16,7 +16,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-public import Class.v1.Atlas.TensorCategories.code.PivotalSpherical.Part2
+public import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part2
+public import Class.TensorCategories.SphericalCategory
 @[expose] public section
 
 set_option maxHeartbeats 800000

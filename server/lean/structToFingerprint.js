@@ -138,9 +138,6 @@ function node(head, children) {
 /** `HAdd.hAdd` -> `Add`, `Union.union` -> `Union`, `Set.Subset` -> `Subset`. */
 function infixHead(op) {
   const seg = lastSegment(op);
-  // `u ⬝ᵥ v` elaborates to `dotProduct`, while the source parser stores `Dot`
-  // for both `⬝` and `⬝ᵥ`.
-  if (seg === 'dotProduct') return 'Dot';
   if (/^h[A-Z]/.test(seg)) return seg.slice(1);
   return cap(seg);
 }

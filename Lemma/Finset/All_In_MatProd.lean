@@ -1,6 +1,7 @@
 import Def.LinearAlgebra.Matrix.Permutation
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
+import Lemma.Nat.Delta.eq.Ite
 open Matrix
 
 
@@ -15,9 +16,16 @@ private lemma permutation
   have vm : ∀ (y : Fin n → ℂ) (i j : Fin n), y ᵥ* swapMatrix i j = y ∘ Equiv.swap i j := by
     intro y i j
     funext c
-    simp only [Matrix.vecMul, dotProduct, swapMatrix, Matrix.of_apply, mul_ite, mul_one, mul_zero, Function.comp_apply]
-    rw [Finset.sum_eq_single (Equiv.swap i j c) (fun e _ he => ite_eq_right (fun h => he (by rw [h, Equiv.swap_apply_self])))
-      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left (Equiv.swap_apply_self i j c).symm]
+    simp only [Matrix.vecMul, dotProduct, swapMatrix, Matrix.of_apply]
+    simp only [Nat.Delta.eq.Ite, Nat.cast_ite, Nat.cast_one, Nat.cast_zero,
+      mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_eq_single (Equiv.swap i j c)]
+    · simp [Equiv.swap_apply_self]
+    · intro b _ hb
+      exact ite_eq_right (fun h => hb (by
+        simpa [Equiv.swap_apply_self] using congrArg (Equiv.swap i j) h))
+    · intro h
+      exact absurd (Finset.mem_univ _) h
   intro x hx
   induction m with
   | zero =>

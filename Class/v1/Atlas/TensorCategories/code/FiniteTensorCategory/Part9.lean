@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean -/
 
 /-
@@ -39,6 +40,7 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part3
+public import Class.CategoryTheory.HasGrothendieckFusionRing.Type.Category.MonoidalCategory
 public section
 set_option maxHeartbeats 800000
 
@@ -56,24 +58,7 @@ section SimpleLemmas
 
 variable {C : Type u} [Category.{v} C]
 
-attribute [instance] FiniteTensorCategoryData.ι_fintype
-  FiniteTensorCategoryData.ι_decidableEq FiniteTensorCategoryData.ι_nonempty
-
 section GrothendieckFPdim
-
-/-- A monoidal category equipped with a Grothendieck fusion ring structure and a
-compatible Frobenius-Perron dimension function lifted from the abstract fusion ring data.
--/
-class HasGrothendieckFusionRing (C : Type u) [Category.{v} C] [MonoidalCategory C] where
-  ι : Type*
-  [ι_decidableEq : DecidableEq ι]
-  [ι_fintype : Fintype ι]
-  [ι_nonempty : Nonempty ι]
-  [ι_hasPF : FusionRing.HasPerronFrobeniusProperty ι]
-  fusionRing : FusionRing ι
-  liftFPdimData : fusionRing.FPdimData → FPdimFunction (C := C)
-  fpDimFunction_eq : ∀ (fpd : fusionRing.FPdimData) (d : FPdimFunction (C := C)) (X : C),
-    d.fpDim X = (liftFPdimData fpd).fpDim X
 
 end GrothendieckFPdim
 end SimpleLemmas

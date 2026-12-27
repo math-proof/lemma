@@ -22,6 +22,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def ffc_offSupportLattice (B : Set (Site 2)) : SimpleGraph (Site 2) where
   Adj x y := (hypercubicLattice 2).Adj x y ∧ x ∉ B ∧ y ∉ B
   symm := by

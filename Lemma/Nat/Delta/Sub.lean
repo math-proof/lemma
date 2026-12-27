@@ -6,7 +6,7 @@ open Nat
 private lemma main
   {x y : ℤ} :
 -- imply
-  KroneckerDelta x y = KroneckerDelta (x - y) 0 := by
+  Bool.toNat (x = y) = Bool.toNat ((x - y) = 0) := by
 -- proof
   rw [Delta.eq.Ite, Delta.eq.Ite]
   simp only [sub_eq_zero]

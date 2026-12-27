@@ -18,6 +18,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.SLE
 
+@[expose]
 noncomputable def sleDimension (κ : ℝ) : ℝ := 1 + κ / 8
 
 end StatMech.SLE

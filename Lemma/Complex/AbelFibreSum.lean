@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.CuspForm.PeriodLattice
+import Lemma.Complex.PeriodLattice
 import Def.ModularCurve_AbelFibreSum
 
 open UpperHalfPlane

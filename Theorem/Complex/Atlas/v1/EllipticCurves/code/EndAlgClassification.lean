@@ -7,9 +7,8 @@ public import Def.v1.Atlas.EllipticCurves.code.EndAlgClassification
 
 public section
 
-open Module PositiveDefiniteInvolutionAlgebra in
+open Module PositiveDefiniteInvolutionAlgebra
 open scoped Quaternion TensorProduct
-open PositiveDefiniteInvolutionAlgebra
 
 
 /--
@@ -363,7 +362,7 @@ public theorem endAlg_quaternion_finrank_four
         _ = -(β * (-(γ₁ * α))) := by rw [hanticomm_γ₁]
         _ = β * (γ₁ * α) := by rw [mul_neg, neg_neg]
         _ = (β * γ₁) * α := by rw [mul_assoc]
-    obtain ⟨r, s, hβγ₁⟩ := commuting_elements_in_subfield α (β * γ₁) hcomm_βγ₁ hα_not_rat
+    obtain ⟨r, s, hβγ₁⟩ := commuting_elements_in_subfield (α := α) (β := β * γ₁) hcomm_βγ₁ hα_not_rat
     have hsolve_γ₁ : (-(normMap β)) • γ₁ = r • β + s • (-(α * β)) := by
       have lhs_eq : β * (β * γ₁) = (-(normMap β)) • γ₁ := by
         rw [← mul_assoc, hβ_sq_val, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
@@ -401,7 +400,7 @@ public theorem endAlg_quaternion_finrank_four
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, by simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const]⟩)
     · rw [Algebra.algebraMap_eq_smul_one]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, by simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const]⟩)
-  rw [finrank_eq_card_basis (Basis.mk hli hsp.ge), Fintype.card_fin]
+  rw [Module.finrank_eq_card_basis (Module.Basis.mk hli hsp.ge), Fintype.card_fin]
 set_option maxHeartbeats 800000 in
 
 /--
@@ -467,8 +466,8 @@ public theorem endAlg_quaternion_case
       rw [smul_smul] at h2
       exact hβni 0 ((-normMap α)⁻¹ * q) (by
         rw [h2, map_zero, zero_add, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul])
-  have hdim : finrank ℚ A = 4 :=
-    endAlg_quaternion_finrank_four A α β hα_ne hβ_ne hinv_α hinv_β hα_not_rat
+  have hdim : Module.finrank ℚ A = 4 :=
+    endAlg_quaternion_finrank_four hα_ne hβ_ne hinv_α hinv_β hα_not_rat
       hα_sq_val hβ_sq_val hanticomm hβni hαβ_not_rat inv_add_self inv_neg_of_ht
   exact .quaternionAlgebra hdim
     ⟨α, β, ⟨-(normMap α), hNα_neg, hα_sq_val⟩, ⟨-(normMap β), hNβ_neg, hβ_sq_val⟩, hanticomm⟩
@@ -575,7 +574,7 @@ public theorem endomorphism_algebra_classification
           rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]]
           exact Submodule.smul_mem _ s (Submodule.subset_span ⟨1, by simp⟩)
       have hdim : Module.finrank ℚ A = 2 := by
-        rw [Module.finrank_eq_card_basis (Basis.mk hli hsp.ge), Fintype.card_fin]
+        rw [Module.finrank_eq_card_basis (Module.Basis.mk hli hsp.ge), Fintype.card_fin]
       have hd_neg : -(normMap α) < 0 := by linarith
       exact .imaginaryQuadratic hdim ⟨α, hα_not_rat, -(normMap α), hd_neg, hα_sq_val⟩
     ·

@@ -18,6 +18,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 noncomputable def sixVertexAntiferroelectricLambda (c : ℝ) : ℝ :=
   Real.arcosh ((c ^ 2 - 2) / 2)
 

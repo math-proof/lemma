@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LinearMap.CartierDual
+import Lemma.Submodule.CartierDual
 
 set_option autoImplicit false
 

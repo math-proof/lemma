@@ -10,7 +10,6 @@ namespace QuantumSl2
 /--
 [comul_Kinv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2.lean)
 -/
-@[path]
 lemma comul_Kinv
   {k : Type u}
   [Field k]
@@ -40,7 +39,6 @@ namespace QuantumSl2
 /--
 [counit_Kinv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2.lean)
 -/
-@[path]
 lemma counit_Kinv
   {k : Type u}
   [Field k]
@@ -62,7 +60,6 @@ namespace QuantumSl2
 /--
 [antipode_Kinv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2.lean)
 -/
-@[path]
 lemma antipode_Kinv
   {k : Type u}
   [Field k]
@@ -94,7 +91,6 @@ namespace QuantumSl2
 /--
 [Theorem_1_25_2_Uq_sl2_Hopf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2.lean)
 -/
-@[path]
 lemma Theorem_1_25_2_Uq_sl2_Hopf
   {k : Type u}
   [Field k]
@@ -113,3 +109,4 @@ end QuantumSl2
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-27

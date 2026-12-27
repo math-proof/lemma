@@ -14,7 +14,7 @@ private lemma main
 -- given
   (x y : β) :
 -- imply
-  (↑(KroneckerDelta x y) : Tensor α []) =
+  (↑(Bool.toNat (x = y)) : Tensor α []) =
     if x = y then (1 : Tensor α []) else (0 : Tensor α []) := by
 -- proof
   rw [Nat.Delta.eq.Ite]
@@ -29,7 +29,7 @@ private lemma ndarray
 -- given
   (x y : β) :
 -- imply
-  (↑(KroneckerDelta x y) : NDArray α []) =
+  (↑(Bool.toNat (x = y)) : NDArray α []) =
     if x = y then (1 : NDArray α []) else (0 : NDArray α []) := by
 -- proof
   rw [Nat.Delta.eq.Ite]

@@ -13,7 +13,7 @@ public import Mathlib.Tactic.Ring
 public import Instance.Combinatorics.Enumerative.MeshPatternRStirling
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternRStirling.lean -/
 section

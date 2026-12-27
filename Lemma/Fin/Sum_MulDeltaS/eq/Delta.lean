@@ -13,7 +13,7 @@ private lemma main
 -- given
   (i j : Fin d) :
 -- imply
-  ∑ u : Fin d, (KroneckerDelta u i : α) * (KroneckerDelta u j : α) = (KroneckerDelta i j : α) := by
+  ∑ u : Fin d, (Bool.toNat (u = i) : α) * (Bool.toNat (u = j) : α) = (Bool.toNat (i = j) : α) := by
 -- proof
   refine Eq.trans (Finset.sum_eq_single i ?off ?mem) ?_
   ·

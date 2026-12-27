@@ -39,8 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- Category structure on `DualCatObj C M` whose morphisms are the module-compatible
 natural transformations between module endofunctors of `M`. -/
 instance categoryInstance : Category (DualCatObj C M) where

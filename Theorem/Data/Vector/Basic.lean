@@ -10,7 +10,8 @@ public import Theorem.Algebra.Power.Part2
 public import Instance.Data.Vector.Basic.Dot
 public import Instance.Data.Vector.Basic.OuterProduct
 public import Notation.Data.Dot
-public import Notation.Data.Vector.Basic.Part2
+public import Class.Data.Vector.Basic.Part2
+public import Notation.Infixl.Outer
 open Nat Lean
 open scoped BigOperators
 

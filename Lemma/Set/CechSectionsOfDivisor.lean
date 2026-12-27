@@ -1,5 +1,5 @@
 import Lemma.Submodule.Repartitions
-import Lemma.LinearMap.TwoChartCech
+import Lemma.Submodule.TwoChartCech
 
 set_option autoImplicit false
 

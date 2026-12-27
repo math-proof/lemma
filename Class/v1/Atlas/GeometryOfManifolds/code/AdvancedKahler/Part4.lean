@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean -/
 
 /-
@@ -13,6 +14,7 @@ LICENSE file in the root directory of this source tree.
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part2
+public import Class.ManifoldDist.Type
 public section
 set_option autoImplicit false
 
@@ -49,15 +51,3 @@ class PointwiseEval
   peval_nonneg : ∀ (x : VF) (s : Ω 0), 0 ≤ peval x s
   peval_le_supnorm : ∀ (wdn : WeightedDerivSupNorm Ω (inst := inst))
     (x : VF) (k : ℕ) (s : Ω 0), peval x s ≤ wdn.weighted_supnorm k 0 s
-
-/-- A distance function on the manifold (representing the Riemannian/Kähler
-metric distance), satisfying the standard axioms of a pseudo-metric:
-nonnegativity, symmetry, $d(p,p) = 0$, and the triangle inequality. -/
-class ManifoldDist
-    (VF : Type*) where
-  mdist : VF → VF → ℝ
-  mdist_nonneg : ∀ (p q : VF), 0 ≤ mdist p q
-  mdist_symm : ∀ (p q : VF), mdist p q = mdist q p
-  mdist_self : ∀ (p : VF), mdist p p = 0
-  mdist_triangle : ∀ (p q r : VF), mdist p r ≤ mdist p q + mdist q r
-

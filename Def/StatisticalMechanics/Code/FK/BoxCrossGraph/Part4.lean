@@ -30,6 +30,7 @@ namespace FK
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def crossExt (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n))) :
     ConfigSpace (Sym2 (boxVerts d (n+1))) :=
   fun e => if h : e ∈ Set.range (innerEdge d n) then ω h.choose else false

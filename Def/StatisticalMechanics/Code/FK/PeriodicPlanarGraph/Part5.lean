@@ -40,6 +40,7 @@ noncomputable def PeriodicGraph.wiredFinitePMF (P : PeriodicGraph V) (n : ℕ)
   FK.wiredFkPMF (P.orbitGraph n) (P.orbitBoundary n) hp hp1 hq
 
 
+@[expose]
 def PeriodicGraph.edgeIncl (P : PeriodicGraph V) (n : ℕ) :
     Sym2 (P.OrbitVertex n) → Sym2 V :=
   Sym2.map (Subtype.val : P.OrbitVertex n → V)

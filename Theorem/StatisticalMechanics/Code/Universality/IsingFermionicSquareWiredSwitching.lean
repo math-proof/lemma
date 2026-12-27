@@ -1,5 +1,6 @@
 module
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredCompletion.Part19
+public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part21
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareExhaustive.Part2
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredSwitching
 open Finset Complex
@@ -30,17 +31,21 @@ theorem fkIsingSquareWiredBoundaryDart_endpoint_mem_wiredArc
         (fkIsingSquareWiredBoundaryDart n hn i)) := by
   cases i with
   | bottom =>
-      simp [fkIsingSquareWiredBoundaryDart,
-        fkIsingSquareMarkedA, fkIsingSquareWiredArc]
+      simp only [fkIsingSquareWiredBoundaryDart]
+      rw [fkIsingSquareDirectionDart_endpoint]
+      simp [fkIsingSquareMarkedA, fkIsingSquareWiredArc]
   | west k =>
-      simp [fkIsingSquareWiredBoundaryDart,
-        fkIsingSquareLeftVerticalLower, fkIsingSquareWiredArc]
+      simp only [fkIsingSquareWiredBoundaryDart]
+      rw [fkIsingSquareDirectionDart_endpoint]
+      simp [fkIsingSquareLeftVerticalLower, fkIsingSquareWiredArc]
   | north k =>
-      simp [fkIsingSquareWiredBoundaryDart,
-        fkIsingSquareLeftVerticalUpper, fkIsingSquareWiredArc]
+      simp only [fkIsingSquareWiredBoundaryDart]
+      rw [fkIsingSquareDirectionDart_endpoint]
+      simp [fkIsingSquareLeftVerticalUpper, fkIsingSquareWiredArc]
   | top =>
-      simp [fkIsingSquareWiredBoundaryDart,
-        fkIsingSquareMarkedB, fkIsingSquareWiredArc]
+      simp only [fkIsingSquareWiredBoundaryDart]
+      rw [fkIsingSquareDirectionDart_endpoint]
+      simp [fkIsingSquareMarkedB, fkIsingSquareWiredArc]
 
 theorem fkIsingSquareWiredShiftDart_primalLabel_reachable
     (n : Nat) (hn : 0 < n)
@@ -153,8 +158,9 @@ theorem fkIsingSquareWiredTransitionMate_primalLabel_reachable
         fkIsingSquareWiredBoundaryDart]
   | dart d =>
       simpa [fkIsingSquareWiredCarrierPrimalLabel,
+        fkIsingSquareWiredTransitionMate, fkIsingSquareCarrierPrimalLabel,
         FKIsingDobrushinDomain.wiring,
-        fkIsingSquareWiredDobrushinDomain] using
+        fkIsingSquareDobrushinDomain] using
         (fkIsingSquare_localMate_primalLabel_reachable n hn omega d)
   | bond d =>
       by_cases ha : d = fkIsingSquareWiredSourceDart n hn

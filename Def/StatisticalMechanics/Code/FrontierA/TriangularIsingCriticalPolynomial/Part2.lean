@@ -15,6 +15,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 def triangularIsingCriticalCompanion (t r : ℝ) : ℝ :=
   1 + 2 * t - t ^ 2 + (1 - 2 * t - t ^ 2) * r
 

@@ -24,17 +24,21 @@ namespace OSSS
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def cov (ν : E → Bool → ℝ) (f g : ConfigSpace E → ℝ) : ℝ :=
   expect ν (fun ω => f ω * g ω) - expect ν f * expect ν g
 
 
+@[expose]
 noncomputable def var (ν : E → Bool → ℝ) (g : ConfigSpace E → ℝ) : ℝ := cov ν g g
 
 
+@[expose]
 noncomputable def infl (ν : E → Bool → ℝ) (g : ConfigSpace E → ℝ) (e : E) : ℝ :=
   expect ν (fun ω => |g (setOpen e ω) - g (setClosed e ω)|)
 
 
+@[expose]
 noncomputable def condMean (ν : E → Bool → ℝ) (e : E) (g : ConfigSpace E → ℝ) :
     ConfigSpace E → ℝ :=
   fun ω => ν e true * g (setOpen e ω) + ν e false * g (setClosed e ω)

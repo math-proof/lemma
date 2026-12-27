@@ -15,6 +15,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def fkRectMedialDartPrimalLabel (R : FKRectTorus)
     (d : FKMedialDart R.medialTorus) : R.Vertex :=
   let e := fkRectTorusMedialEdgeEquiv R d.1
@@ -31,6 +32,7 @@ def fkRectMedialDartPrimalLabel (R : FKRectTorus)
       else fkRectMedialWestPrimal R e
 
 
+@[expose]
 def fkRectClosedMedialPairing (R : FKRectTorus) :
     FKMedialLoopPairing R.medialTorus :=
   fun v => fkRectClosedPairingAtEdge (fkRectTorusMedialEdgeEquiv R v)

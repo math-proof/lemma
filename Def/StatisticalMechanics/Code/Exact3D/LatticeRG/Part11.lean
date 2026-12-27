@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def containedInBox {d : ℕ} (P : PolymerSupport d) (R : ℕ) : Prop :=
   ∀ x ∈ P, coordinateRadiusBound R x
 

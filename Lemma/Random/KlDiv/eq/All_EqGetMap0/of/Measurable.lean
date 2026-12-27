@@ -1,5 +1,5 @@
 module
-public import Lemma.ENNReal.KlDiv.eq.All_Eq_0
+public import Lemma.Real.KlDiv.eq.All_Eq_0
 open ENNReal InformationTheory MeasureTheory Real
 
 
@@ -26,7 +26,7 @@ private lemma main
   have hμ : (μ.map φ).toPMF.toMeasure = μ.map φ := Measure.toPMF_toMeasure (μ.map φ)
   have hν : (ν.map φ).toPMF.toMeasure = ν.map φ := Measure.toPMF_toMeasure (ν.map φ)
   conv_lhs => rw [← hν, ← hμ]
-  rw [KlDiv.eq.All_Eq_0 (μ.map φ).toPMF (ν.map φ).toPMF]
+  rw [Real.KlDiv.eq.All_Eq_0 (μ.map φ).toPMF (ν.map φ).toPMF]
   rfl
 
 

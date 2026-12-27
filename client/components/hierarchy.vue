@@ -1,16 +1,14 @@
 <template>
-	<div @pointerover="preview" @pointerout="dismiss">
+	<div v-conclusion>
 		<hierarchyInformation :key-input=keyInput :deep=!deep></hierarchyInformation>
 		<br>
 		<hierarchyModule :ref="$refs.hierarchyModule" :module=module></hierarchyModule>
-		<div v-if="conclusion" :ref="$refs.tooltip" role="tooltip" class="hierarchy-tooltip"></div>
 	</div>
 </template>
 
 <script setup>
 import Vue from "../js/vue.js";
-import { katex } from "../js/katex.js";
-import { form_post } from "../js/http.js";
+import { vConclusion } from "../js/conclusionTooltip.js";
 import hierarchyInformation from "./hierarchyInformation.vue";
 import hierarchyModule from "./hierarchyModule.vue";
 
@@ -27,14 +25,11 @@ const self = new Vue({
 			// auto-expand; later mentions start collapsed but »»» still expands in place;
 			// leaf dups stay plain link.
 			_hierarchySeen: new Set(),
-			conclusion: '',
-			previewId: 0,
 		};
 	},
 
 	$refs: {
 		hierarchyModule: null,
-		tooltip: null,
 	},
 
 	computed: {
@@ -58,39 +53,6 @@ const self = new Vue({
 		},
 	},
 
-	methods: {
-		dismiss() {
-			this.previewId++;
-			this.conclusion = '';
-		},
-
-		async preview(event) {
-			const link = event.target.closest('a.result-title');
-			if (!link || event.pointerType === 'touch') return;
-			const request = ++this.previewId;
-			try {
-				const { latex } = await form_post('request/conclusion', { module: link.dataset.clipboardText });
-				if (this.previewId !== request || !latex) return;
-				this.conclusion = latex;
-				await this.$nextTick();
-				if (this.previewId !== request) return;
-				const el = this.$refs.tooltip.value;
-				katex.render(latex, el, { displayMode: true, throwOnError: false, strict: false });
-				const rect = link.getBoundingClientRect();
-				el.style.left = Math.max(8, Math.min(rect.left, innerWidth - el.offsetWidth - 8)) + 'px';
-				el.style.top = (rect.bottom + el.offsetHeight + 16 <= innerHeight
-					? rect.bottom + 6 : Math.max(8, rect.top - el.offsetHeight - 6)) + 'px';
-			} catch (error) {
-				if (this.previewId === request) this.dismiss();
-				console.warn('Cannot preview lemma', error);
-			}
-		},
-	},
-
-	unmounted() {
-		this.dismiss();
-	},
-
 	mounted() {
 		var hierarchyModule = this.hierarchyModule;
 		if (this.deep){
@@ -102,13 +64,14 @@ const self = new Vue({
 	},
 });
 
-const { $refs, deep, conclusion, preview, dismiss } = self.globals;
+const { $refs, deep } = self.globals;
 </script>
 
 <style>
 .hierarchy-tooltip {
+	width: max-content;
 	position: fixed;
-	z-index: 1000;
+	z-index: 1001;
 	pointer-events: none;
 	background: Canvas;
 	color: CanvasText;

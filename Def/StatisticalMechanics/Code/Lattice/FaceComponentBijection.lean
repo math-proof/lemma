@@ -24,6 +24,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def fcb_offComplGraph {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a) :
     SimpleGraph {z : Site 2 // z ∉ Vc.support} :=
   (ffc_offSupportLattice {z | z ∈ Vc.support}).induce {z : Site 2 | z ∉ Vc.support}

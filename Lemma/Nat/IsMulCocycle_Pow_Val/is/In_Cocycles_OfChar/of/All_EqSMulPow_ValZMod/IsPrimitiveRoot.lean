@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Rep.ExtConditions
+import Lemma.Category.ExtConditions
 import Theorem.Int.P2MUtil
 
 open CategoryTheory groupCohomology

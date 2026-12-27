@@ -31,6 +31,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def bcEventMass (C : SimpleGraph V) [DecidableRel C.Adj] (p q : ℝ)
     (A : Set (ConfigSpace (Sym2 V))) : ℝ :=
   ∑ ω : ConfigSpace (Sym2 V), A.indicator (fun _ => (1 : ℝ)) ω * bcProb G C p q ω

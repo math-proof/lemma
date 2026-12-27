@@ -18,7 +18,33 @@ public import Mathlib.Tactic.ReduceModChar
 public import Mathlib.Tactic.Ring
 public import Def.Combinatorics.Enumerative.Partition.RamanujanPartitionCongruence
 public import Theorem.Finset.Enumerative.Partition.RamanujanPartitionCongruence
-public import Instance.Combinatorics.Enumerative.Partition.RamanujanPartitionCongruenceModEleven.Part2
+public import Class.Combinatorics.Enumerative.Partition.RamanujanPartitionCongruenceModEleven
+public import Instance.RamanujanElevenHomogeneous.Type.RamanujanElevenJ
+public import Instance.RamanujanElevenHomogeneous.Add.Mul
+public import Instance.RamanujanElevenHomogeneous.Mul.Pow
+public import Instance.RamanujanElevenHomogeneous.T0.C
+public import Instance.RamanujanElevenHomogeneous.T0.Type
+public import Instance.RamanujanElevenHomogeneous.T0.T2
+public import Instance.RamanujanElevenHomogeneous.T0.T3
+public import Instance.RamanujanElevenHomogeneous.T0.T4
+public import Instance.RamanujanElevenHomogeneous.T0.T5
+public import Instance.RamanujanElevenHomogeneous.T0.T6
+public import Instance.RamanujanElevenHomogeneous.T0.T7
+public import Instance.RamanujanElevenHomogeneous.T0.T8
+public import Instance.RamanujanElevenHomogeneous.T0.T9
+public import Instance.RamanujanElevenHomogeneous.T0.T10
+public import Instance.RamanujanElevenHomogeneous.T0.T12
+public import Instance.RamanujanElevenHomogeneous.T0.T24
+public import Instance.RamanujanElevenHomogeneous.T0.T21
+public import Instance.RamanujanElevenHomogeneous.T0.T35
+public import Instance.RamanujanElevenHomogeneous.T0.T42
+public import Instance.RamanujanElevenHomogeneous.T0.T105
+public import Instance.RamanujanElevenHomogeneous.T0.T140
+public import Instance.RamanujanElevenHomogeneous.T0.T210
+public import Instance.RamanujanElevenHomogeneous.T0.T420
+public import Instance.RamanujanElevenHomogeneous.T0.T630
+public import Instance.RamanujanElevenHomogeneous.T0.T840
+public import Instance.RamanujanElevenHomogeneous.T0.T1260
 
 @[expose] public section
 

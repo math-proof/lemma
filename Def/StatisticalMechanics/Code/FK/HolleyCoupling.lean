@@ -23,6 +23,7 @@ namespace FK
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def measOfMass (μ : ConfigSpace E → ℝ) : Measure (ConfigSpace E) :=
   ∑ ω : ConfigSpace E, (ENNReal.ofReal (μ ω)) • Measure.dirac ω
 

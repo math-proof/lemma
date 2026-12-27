@@ -2,7 +2,8 @@ module
 public import Theorem.StatisticalMechanics.Code.Exact3D.FiniteCombinatorics
 public import Theorem.StatisticalMechanics.Code.Exact3D.BoxPathWitness.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7componenteven
-public import Inductive.StatisticalMechanics.Code.Exact3D.ComponentThirdSplit.Part3
+public import Def.StatisticalMechanics.Code.Exact3D.ComponentThirdSplit.Part128
+public import Inductive.StatMech.Exact3D.UnpaidRemainderReservoirSplitBranch.nonpositive.mainGap.emptyGap.mixedGap
 open Filter
 open scoped symmDiff
 

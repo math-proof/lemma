@@ -7,6 +7,7 @@ public import Class.v1.Atlas.GeometryOfManifolds.code.TangentBundleDFS
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 set_option autoImplicit false
 open DifferentialFormSpace SymplecticLinearAlgebra
 
@@ -21,9 +22,6 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-
-attribute [reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
-
 
 /-- The path of compatible complex structures from $J_0$ to $J_1$ obtained by linearly
 interpolating the graphs $\omega(\cdot, J_i\cdot)$ and applying the polar retraction. -/
@@ -110,7 +108,9 @@ def acs_submanifold_symplectic_DFS
 
   ω := i.pullback S.ω
 
-  closed := i.pullback_closed' S.ω S.closed
+  closed := by
+    rw [← i.pullback_comm_d S.ω]
+    simpa [S.closed] using (i.pullback_smul (0 : ℝ) (inst_M.d S.ω))
 
   nondegenerate := by
     intro v w hvw
@@ -131,12 +131,12 @@ def acs_submanifold_symplectic_DFS
         inst_X.ι jv (inst_X.ι v (i.pullback S.ω) - inst_X.ι w (i.pullback S.ω)) := by
       rw [← naturality jv (inst_M.ι (push v) S.ω - inst_M.ι (push w) S.ω)]
       congr 1
-      rw [i.pullback_sub', ← naturality v S.ω, ← naturality w S.ω]
+      rw [pullback_sub (φ := i), ← naturality v S.ω, ← naturality w S.ω]
 
     have hzero : inst_X.ι v (i.pullback S.ω) - inst_X.ι w (i.pullback S.ω) = 0 :=
       sub_eq_zero.mpr hvw
 
-    rw [hzero, ι_zero_val] at hpb
+    rw [hzero, DifferentialFormSpace.ι_zero_val] at hpb
 
     have hpos_X := pullback_pos _ hpos_M
     rw [hpb] at hpos_X

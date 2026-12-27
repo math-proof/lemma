@@ -1,11 +1,12 @@
+import Syntax.Term.Pow_List
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Lemma.Finset.AddSumIio.eq.SumIic
-import Lemma.Finset.Any_In_IcoSumIio_SumIic.of.Eq_Sum
-import Lemma.Finset.Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic
+import Lemma.Finset.Any_In_IcoSumS_Get.EqSum_Get
+import Lemma.Finset.Eq.In_IcoSumS_Get.In_IcoSumS_Get
 import Lemma.Matrix.DetStack_Sum_Ite.eq.Prod_MulMulProdS.of.EqSum
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Polynomial.FieldDivision
@@ -26,35 +27,31 @@ private lemma falling_det_mul_Q
   {x : Fin r → ℂ}
   {d : Fin r → ℕ}
 -- given
-  (hsum : ∑ k : Fin r, d k = n) :
+  (h₀ : ∑ k : Fin r, d[k] = n) :
 -- imply
   ([t < n][i < n]
     ∑ k : Fin r,
-      if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-        (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d j) *
-          x k ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d j))
-      else 0).det *
-    (∏ k : Fin r, x k ^ (d k).choose 2) =
-  (∏ k : Fin r, ∏ j ∈ Finset.Iio k, (x k - x j) ^ (d k * d j)) *
-    (∏ k : Fin r, ∏ j < (d k), (Nat.factorial j : ℂ)) *
-    (∏ k : Fin r, x k ^ (d k).choose 2) := by
+      if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+        (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d[j]) * x[k] ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d[j]))
+      else 0).det * (∏ k : Fin r, x[k] ^ d[k].choose 2) =
+  (∏ k : Fin r, ∏ j ∈ Finset.Iio k, (x[k] - x[j]) ^ (d[k] * d[j])) * (∏ k : Fin r, ∏ j < d[k], ((j : ℕ).factorial : ℂ)) * (∏ k : Fin r, x[k] ^ d[k].choose 2) := by
 -- proof
   classical
-  let Q : ℂ := ∏ k : Fin r, x k ^ (d k).choose 2
-  let Vand : ℂ := ∏ k : Fin r, ∏ j ∈ Finset.Iio k, (x k - x j) ^ (d k * d j)
-  let Fact : ℂ := ∏ k : Fin r, ∏ j < (d k), (Nat.factorial j)
-  let off (k : Fin r) : ℕ := ∑ j ∈ Finset.Iio k, d j
-  let slot (p : Σ k : Fin r, Fin (d k)) : Fin n :=
-    ⟨off p.1 + p.2.val, by
-      have hlt : p.2.val < d p.1 := p.2.isLt
-      have hle : off p.1 + d p.1 ≤ n := by
-        rw [show off p.1 + d p.1 = ∑ j ∈ Finset.Iic p.1, d j by
+  let Q : ℂ := ∏ k : Fin r, x[k] ^ d[k].choose 2
+  let Vand : ℂ := ∏ k : Fin r, ∏ j ∈ Finset.Iio k, (x[k] - x[j]) ^ (d[k] * d[j])
+  let Fact : ℂ := ∏ k : Fin r, ∏ j < d[k], ((j : ℕ).factorial)
+  let off (k : Fin r) : ℕ := ∑ j ∈ Finset.Iio k, d[j]
+  let slot (p : Σ k : Fin r, Fin d[k]) : Fin n :=
+    have h : off p.1 + p.2.val < n := by
+      have hlt : p.2.val < d[p.1] := p.2.isLt
+      have hle : off p.1 + d[p.1] ≤ n := by
+        rw [show off p.1 + d[p.1] = ∑ j ∈ Finset.Iic p.1, d[j] by
           have h := AddSumIio.eq.SumIic d p.1
-          dsimp only [GetElem.getElem] at h
           simpa [off] using h]
-        rw [← hsum]
+        rw [← h₀]
         exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
-      omega⟩
+      omega
+    ⟨off p.1 + p.2.val, h⟩
   have slot_inj : Function.Injective slot := by
     intro p q hpq
     obtain ⟨k₁, a₁⟩ := p
@@ -64,17 +61,16 @@ private lemma falling_det_mul_Q
       simpa [slot] using this
     let i : Fin n := slot ⟨k₁, a₁⟩
     have hi₁ :
-      (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k₁, d j) (∑ j ∈ Finset.Iic k₁, d j) := by
+      (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k₁, d[j]) (∑ j ∈ Finset.Iic k₁, d[j]) := by
       simp only [Finset.mem_Ico, i, slot]
       constructor
       · exact Nat.le_add_right _ _
       ·
         have h := AddSumIio.eq.SumIic d k₁
-        dsimp only [GetElem.getElem] at h
         rw [← h]
         exact Nat.add_lt_add_left a₁.isLt _
     have hi₂ :
-      (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k₂, d j) (∑ j ∈ Finset.Iic k₂, d j) := by
+      (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k₂, d[j]) (∑ j ∈ Finset.Iic k₂, d[j]) := by
       simp only [Finset.mem_Ico]
       constructor
       ·
@@ -85,20 +81,17 @@ private lemma falling_det_mul_Q
         simpa [off] using this
       ·
         have h := AddSumIio.eq.SumIic d k₂
-        dsimp only [GetElem.getElem] at h
         rw [← h]
         have : i = off k₂ + a₂.val := by
           simpa [i, slot] using hval
         rw [this]
         exact Nat.add_lt_add_left a₂.isLt _
     have hk : k₁ = k₂ := by
-      refine Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic
+      refine Eq.In_IcoSumS_Get.In_IcoSumS_Get
         (d := d) (t := i) (k₁ := k₁) (k₂ := k₂) ?_ ?_
       ·
-        dsimp only [GetElem.getElem]
         apply hi₁
       ·
-        dsimp only [GetElem.getElem]
         apply hi₂
     subst hk
     have ha : a₁.val = a₂.val := by
@@ -109,34 +102,32 @@ private lemma falling_det_mul_Q
   have slot_surj : Function.Surjective slot := by
     intro i
     obtain ⟨k, hk⟩ := show
-      ∃ k : Fin r, (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) by
-        have hsumd : ∑ k : Fin r, d k = n := by
-          simpa using hsum
-        obtain ⟨k, hk⟩ := Any_In_IcoSumIio_SumIic.of.Eq_Sum (d := d) hsumd i
+      ∃ k : Fin r, (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) by
+        have hsumd : ∑ k : Fin r, d[k] = n := by
+          simpa using h₀
+        obtain ⟨k, hk⟩ := Any_In_IcoSumS_Get.EqSum_Get (d := d) hsumd i
         refine ⟨k, ?_⟩
-        dsimp only [GetElem.getElem] at hk
         apply hk
     simp only [Finset.mem_Ico] at hk
     have hle : off k ≤ i := by
       simpa [off] using hk.1
-    have hupper : i < off k + d k := by
-      have heq : off k + d k = ∑ j ∈ Finset.Iic k, d j := by
+    have hupper : i < off k + d[k] := by
+      have heq : off k + d[k] = ∑ j ∈ Finset.Iic k, d[j] := by
         have h := AddSumIio.eq.SumIic d k
-        dsimp only [GetElem.getElem] at h
         simpa [off] using h
-      simpa [heq] using hk.2
-    have hlt : i - off k < d k := (Nat.sub_lt_iff_lt_add' hle).mpr hupper
+      simpa only [heq] using hk.2
+    have hlt : i - off k < d[k] := (Nat.sub_lt_iff_lt_add' hle).mpr hupper
     refine ⟨⟨k, ⟨i - off k, hlt⟩⟩, ?_⟩
     apply Fin.ext
     simp only [slot]
     exact Nat.add_sub_of_le hle
-  let ξ : (Σ k : Fin r, Fin (d k)) ≃ Fin n :=
+  let ξ : (Σ k : Fin r, Fin d[k]) ≃ Fin n :=
     Equiv.ofBijective slot ⟨slot_inj, slot_surj⟩
   let block (i : Fin n) : Fin r := (ξ.symm i).1
   let ex (i : Fin n) : ℕ := (ξ.symm i).2.val
-  have block_ξ (p : Σ k : Fin r, Fin (d k)) : block (ξ p) = p.1 := by
+  have block_ξ (p : Σ k : Fin r, Fin d[k]) : block (ξ p) = p.1 := by
     simp [block, Equiv.symm_apply_apply]
-  have ex_ξ (p : Σ k : Fin r, Fin (d k)) : ex (ξ p) = p.2.val := by
+  have ex_ξ (p : Σ k : Fin r, Fin d[k]) : ex (ξ p) = p.2.val := by
     unfold ex
     rw [Equiv.symm_apply_apply]
   have off_ex (i : Fin n) : off (block i) + ex i = i := by
@@ -145,9 +136,9 @@ private lemma falling_det_mul_Q
       exact ξ.apply_symm_apply i
     have := congrArg Fin.val hslot
     simpa [slot, block, ex] using this
-  have ex_lt (i : Fin n) : ex i < d (block i) := (ξ.symm i).2.isLt
+  have ex_lt (i : Fin n) : ex i < d[block i] := (ξ.symm i).2.isLt
   have hmem (i : Fin n) :
-    (i : ℕ) ∈ Finset.Ico (off (block i)) (∑ j ∈ Finset.Iic (block i), d j) := by
+    (i : ℕ) ∈ Finset.Ico (off (block i)) (∑ j ∈ Finset.Iic (block i), d[j]) := by
     simp only [Finset.mem_Ico]
     constructor
     · exact (Nat.le_add_right (off (block i)) (ex i)).trans_eq (off_ex i)
@@ -155,28 +146,31 @@ private lemma falling_det_mul_Q
       have hex := off_ex i
       have hlt := ex_lt i
       have h := AddSumIio.eq.SumIic d (block i)
-      dsimp only [GetElem.getElem] at h
       rw [← hex, ← h]
       exact Nat.add_lt_add_left hlt _
-  let Φ : Matrix (Fin n) (Fin n) ℂ :=
+  have hnot (i : Fin n) {k : Fin r} (hk : k ≠ block i) :
+    (i : ℕ) ∉ Finset.Ico (off k) (∑ j ∈ Finset.Iic k, d[j]) := by
+    intro hi
+    exact hk (Eq.In_IcoSumS_Get.In_IcoSumS_Get (d := d) (t := i) (k₁ := k) (k₂ := block i) hi (hmem i))
+  let Φ : ℂ ^ [n, n] :=
     [t < n][i < n]
-      (t : ℕ).descFactorial (ex i) * x (block i) ^ ((t : ℕ) - ex i)
-  let Ψ : Matrix (Fin n) (Fin n) ℂ :=
-    [t < n][i < n] ((t : ℕ) : ℂ) ^ ex i * x (block i) ^ (t : ℕ)
-  let T : Matrix (Fin n) (Fin n) ℂ :=
+      (t : ℕ).descFactorial (ex i) * x[block i] ^ ((t : ℕ) - ex i)
+  let Ψ : ℂ ^ [n, n] :=
+    [t < n][i < n] ((t : ℕ) : ℂ) ^ ex i * x[block i] ^ (t : ℕ)
+  let T : ℂ ^ [n, n] :=
     [s < n][i < n]
       if block s = block i ∧ ex s ≤ ex i then
-        Nat.stirlingSecond (ex i) (ex s) * x (block i) ^ ex s
+        Nat.stirlingSecond (ex i) (ex s) * x[block i] ^ ex s
       else 0
   have hΦ : Φ =
       [t < n][i < n]
         ∑ k : Fin r,
-          if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-            (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d j) *
-              x k ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d j))
+          if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+            (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d[j]) * x[k] ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d[j]))
           else 0 := by
     ext t i
     simp only [Φ, Matrix.of_apply]
+    symm
     rw [Finset.sum_eq_single_of_mem (block i) (Finset.mem_univ _)]
     ·
       have hi := hmem i
@@ -189,21 +183,7 @@ private lemma falling_det_mul_Q
       simp [hex, off, block]
     ·
       intro k' _ hk'
-      have hnot :
-        (i : ℕ) ∉ Finset.Ico (∑ j ∈ Finset.Iio k', d j) (∑ j ∈ Finset.Iic k', d j) := by
-        intro hkmem
-        apply hk'
-        refine Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic
-          (d := d) (t := i) (k₁ := k') (k₂ := block i) ?_ ?_
-        ·
-          dsimp only [GetElem.getElem]
-          apply hkmem
-        ·
-          have hi := hmem i
-          simp only [off] at hi
-          dsimp only [GetElem.getElem]
-          apply hi
-      simp [hnot]
+      exact ite_eq_right (hnot i hk')
   have htri : T.IsUpperTriangular := by
     intro row col hlt
     simp only [T, Matrix.of_apply]
@@ -217,16 +197,16 @@ private lemma falling_det_mul_Q
       rw [hsame] at hcol
       omega
     · rfl
-  have hdiag (i : Fin n) : T i i = x (block i) ^ ex i := by
+  have hdiag (i : Fin n) : T i i = x[block i] ^ ex i := by
     simp [T, Nat.stirlingSecond_self]
   have hTdet : T.det = Q := by
     rw [Matrix.det_of_isUpperTriangular htri]
     simp_rw [hdiag]
-    rw [← Fintype.prod_equiv ξ (fun p => x p.1 ^ p.2.val) (fun i => x (block i) ^ ex i)
+    rw [← Fintype.prod_equiv ξ (fun p => x[p.1] ^ p.2.val) (fun i => x[block i] ^ ex i)
       (fun p => by simp [block_ξ, ex_ξ])]
     rw [Fintype.prod_sigma]
     refine Finset.prod_congr rfl fun k _ => ?_
-    rw [Fin.prod_univ_eq_prod_range (fun a => x k ^ a) (d k)]
+    rw [Fin.prod_univ_eq_prod_range (fun a => x[k] ^ a) d[k]]
     rw [Finset.prod_pow_eq_pow_sum]
     rw [Finset.sum_range_id, ← Nat.choose_two_right]
   have hmul : Ψ = Φ * T := by
@@ -240,13 +220,12 @@ private lemma falling_det_mul_Q
     rw [Finset.sum_eq_single_of_mem k (Finset.mem_univ _)]
     ·
       have hinner :
-        ∑ a : Fin (d k), Φ t (ξ ⟨k, a⟩) * T (ξ ⟨k, a⟩) i =
-            x k ^ (t : ℕ) * ((t : ℕ) : ℂ) ^ ei := by
-        have hterm (a : Fin (d k)) :
+        ∑ a : Fin d[k], Φ t (ξ ⟨k, a⟩) * T (ξ ⟨k, a⟩) i =
+            x[k] ^ (t : ℕ) * ((t : ℕ) : ℂ) ^ ei := by
+        have hterm (a : Fin d[k]) :
           Φ t (ξ ⟨k, a⟩) * T (ξ ⟨k, a⟩) i =
               if a.val ≤ ei then
-                Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val *
-                  x k ^ (t : ℕ)
+                Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val * x[k] ^ (t : ℕ)
               else 0 := by
           if ha : a.val ≤ ei then
             rw [ite_eq_left ha]
@@ -259,14 +238,11 @@ private lemma falling_det_mul_Q
             simp only [block_ξ, ex_ξ, k, ei]
             if ht : a.val ≤ (t : ℕ) then
               calc
-                _ = Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val *
-                    (x k ^ ((t : ℕ) - (a : ℕ)) * x k ^ a.val) := by ring
-                _ = Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val *
-                    x k ^ ((t : ℕ) - a.val + a.val) := by rw [← pow_add]
-                _ = Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val *
-                    x k ^ (t : ℕ) := by rw [Nat.sub_add_cancel ht]
+                _ = Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val * (x[k] ^ ((t : ℕ) - (a : ℕ)) * x[k] ^ a.val) := by ring
+                _ = Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val * x[k] ^ ((t : ℕ) - a.val + a.val) := by rw [← pow_add]
+                _ = Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val * x[k] ^ (t : ℕ) := by rw [Nat.sub_add_cancel ht]
             else
-              simp [(Nat.descFactorial_eq_zero_iff_lt).mpr (Nat.lt_of_not_ge ht)]
+              simp [Nat.descFactorial_eq_zero_iff_lt.mpr (Nat.lt_of_not_ge ht)]
           else
             rw [ite_eq_right ha]
             have hneg : ¬ (block (ξ ⟨k, a⟩) = block i ∧ ex (ξ ⟨k, a⟩) ≤ ex i) := by
@@ -276,24 +252,24 @@ private lemma falling_det_mul_Q
             rw [ite_eq_right hneg]
             simp
         simp_rw [hterm]
-        have hle : ei + 1 ≤ d k := by
+        have hle : ei + 1 ≤ d[k] := by
           have := ex_lt i
           simpa [ei, k] using Nat.succ_le_of_lt this
         have hrange :
-          ∑ a : Fin (d k),
+          ∑ a : Fin d[k],
                 (if a.val ≤ ei then
-                  Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val *
-                    x k ^ (t : ℕ)
+                  Nat.stirlingSecond ei a.val * (t : ℕ).descFactorial a.val * x[k] ^ (t : ℕ)
                 else 0) =
               ∑ j < (ei + 1),
-                Nat.stirlingSecond ei j * (t : ℕ).descFactorial j *
-                  x k ^ (t : ℕ) := by
+                Nat.stirlingSecond ei j * (t : ℕ).descFactorial j * x[k] ^ (t : ℕ) := by
           rw [← Finset.sum_filter]
           refine Finset.sum_bij'
             (fun a ha => a.val)
-            (fun j hj => (⟨j, by
-              have hj' : j < ei + 1 := Finset.mem_Iio.mp hj
-              omega⟩ : Fin (d k)))
+            (fun j hj =>
+              have h : j < d[k] := by
+                have hj' : j < ei + 1 := Finset.mem_Iio.mp hj
+                omega
+              (⟨j, h⟩ : Fin d[k]))
             ?_ ?_ ?_ ?_ ?_
           ·
             intro a ha
@@ -319,18 +295,17 @@ private lemma falling_det_mul_Q
               Nat.stirlingSecond ei j * (t : ℕ).descFactorial j := by
           simpa [Nat.Iio_eq_range, Nat.cast_sum, Nat.cast_mul, Nat.cast_pow] using
             congrArg (Nat.cast : ℕ → ℂ)
-              (Nat.pow_eq_sum_stirlingSecond_mul_descFactorial (t : ℕ) ei)
+              ((t : ℕ).pow_eq_sum_stirlingSecond_mul_descFactorial ei)
         have hpull :
           ∑ j < (ei + 1),
-                Nat.stirlingSecond ei j * (t : ℕ).descFactorial j * x k ^ (t : ℕ) =
-              x k ^ (t : ℕ) *
-                ∑ j < (ei + 1),
+                Nat.stirlingSecond ei j * (t : ℕ).descFactorial j * x[k] ^ (t : ℕ) =
+              x[k] ^ (t : ℕ) * ∑ j < (ei + 1),
                   Nat.stirlingSecond ei j * (t : ℕ).descFactorial j := by
           simp_rw [← Nat.cast_mul]
           rw [← Finset.sum_mul, ← Nat.cast_sum, mul_comm]
         rw [hpull, hst]
       rw [hinner]
-      simp [Ψ, Matrix.of_apply, k, ei, mul_comm]
+      exact mul_comm _ _
     ·
       intro k' _ hk'
       apply Finset.sum_eq_zero
@@ -340,13 +315,13 @@ private lemma falling_det_mul_Q
       simp [hT0]
   have hΨdet : Ψ.det = Φ.det * T.det := by
     rw [hmul, Matrix.det_mul]
-  let Mmono : Matrix (Fin n) (Fin n) ℂ :=
+  let Mmono : ℂ ^ [n, n] :=
     [i < n][j < n]
       ∑ k : Fin r,
-        if (i : ℕ) ∈ Finset.Ico (∑ t ∈ Finset.Iio k, d t) (∑ t ∈ Finset.Iic k, d t) then
-          (j : ℂ) ^ (i - ∑ t ∈ Finset.Iio k, d t) * x k ^ (j : ℕ)
+        if (i : ℕ) ∈ Finset.Ico (∑ t ∈ Finset.Iio k, d[t]) (∑ t ∈ Finset.Iic k, d[t]) then
+          (j : ℂ) ^ (i - ∑ t ∈ Finset.Iio k, d[t]) * x[k] ^ (j : ℕ)
         else 0
-  have htrans : Mmono = Ψ.transpose := by
+  have htrans : Mmono = Ψᵀ := by
     ext i j
     simp only [Mmono, Ψ, Matrix.transpose_apply, Matrix.of_apply]
     rw [Finset.sum_eq_single_of_mem (block i) (Finset.mem_univ _)]
@@ -361,31 +336,15 @@ private lemma falling_det_mul_Q
       rw [hex]
     ·
       intro k' _ hk'
-      have hnot :
-        (i : ℕ) ∉ Finset.Ico (∑ t ∈ Finset.Iio k', d t) (∑ t ∈ Finset.Iic k', d t) := by
-        intro hkmem
-        apply hk'
-        refine Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic
-          (d := d) (t := i) (k₁ := k') (k₂ := block i) ?_ ?_
-        ·
-          dsimp only [GetElem.getElem]
-          apply hkmem
-        ·
-          have hi := hmem i
-          simp only [off] at hi
-          dsimp only [GetElem.getElem]
-          apply hi
-      simp [hnot]
-  have hsumF : ∑ k : Fin r, d k = n := by
-    simpa using hsum
+      exact ite_eq_right (hnot i hk')
+  have hsumF : ∑ k : Fin r, d[k] = n := by
+    simpa using h₀
   have hlem :=
     DetStack_Sum_Ite.eq.Prod_MulMulProdS.of.EqSum (x := x) (d := d) hsumF
   have hsplit :
     (∏ i : Fin r,
-        (∏ j ∈ Finset.Iio i, (x i - x j) ^
-          (d i * d j)) *
-        (∏ j < (d i), (Nat.factorial j : ℂ)) *
-        x i ^ (d i).choose 2) =
+        (∏ j ∈ Finset.Iio i, (x[i] - x[j]) ^
+          (d[i] * d[j])) * (∏ j < d[i], ((j : ℕ).factorial : ℂ)) * x[i] ^ d[i].choose 2) =
       Vand * Fact * Q := by
     simp only [Vand, Fact, Q]
     simp_rw [mul_assoc]
@@ -398,13 +357,13 @@ private lemma falling_det_mul_Q
               if (i : ℕ) ∈ Finset.Ico
                 (∑ t ∈ Finset.Iio k, d[t])
                   (∑ t ∈ Finset.Iic k, d[t]) then
-                (j : ℂ) ^ (i - ∑ t ∈ Finset.Iio k, d[t]) *
-                  x[k] ^ (j : ℕ)
+                (j : ℂ) ^ (i - ∑ t ∈ Finset.Iio k, d[t]) * x[k] ^ (j : ℕ)
               else 0 := by
       ext i j
       simp [Mmono]
     rw [hmat]
-    rwa [hlem]
+    erw [hlem]
+    exact hsplit
   calc
     _ = Φ.det * Q := by rw [← hΦ]
     _ = Ψ.det := by rw [← hTdet, ← hΨdet]
@@ -417,43 +376,41 @@ private lemma main
   {x : Fin r → ℂ}
   {d : Fin r → ℕ}
 -- given
-  (hsum : ∑ k : Fin r, d k = n) :
+  (h₀ : ∑ k : Fin r, d[k] = n) :
 -- imply
   ([t < n][i < n]
     ∑ k : Fin r,
-      if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-        (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d j) *
-          x k ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d j))
+      if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+        (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d[j]) * x[k] ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d[j]))
       else 0).det =
-  ∏ k : Fin r, ((∏ j ∈ Finset.Iio k, (x k - x j) ^ (d k * d j)) *
-    (∏ j < (d k), (Nat.factorial j : ℂ))) := by
+  ∏ k : Fin r, ((∏ j ∈ Finset.Iio k, (x[k] - x[j]) ^ (d[k] * d[j])) * (∏ j < d[k], ((j : ℕ).factorial : ℂ))) := by
 -- proof
   classical
   let subst (a : ℂ) : ℂ[X] := if a = 0 then X else C a
   let Vand : ℂ[X] :=
-    ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (subst (x i : ℂ) - subst (x j : ℂ)) ^ (d i * d j)
-  let Fact : ℂ := ∏ i : Fin r, ∏ j < (d i), (Nat.factorial j)
-  let Qp : ℂ[X] := ∏ i : Fin r, subst (x i : ℂ) ^ (d i).choose 2
-  let Mp : Matrix (Fin n) (Fin n) ℂ[X] :=
+    ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (subst (x[i] : ℂ) - subst (x[j] : ℂ)) ^ (d[i] * d[j])
+  let Fact : ℂ := ∏ i : Fin r, ∏ j < d[i], ((j : ℕ).factorial)
+  let Qp : ℂ[X] := ∏ i : Fin r, subst (x[i] : ℂ) ^ d[i].choose 2
+  let Mp : ℂ[X] ^ [n, n] :=
     [t < n][i < n]
       ∑ k : Fin r,
-        if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-          C (((t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d j) : ℂ)) *
-            subst (x k) ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d j))
+        if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+          C ((t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d[j]) : ℂ) * subst x[k] ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d[j]))
         else 0
   have hQ : Qp ≠ 0 := by
     refine Finset.prod_ne_zero_iff.mpr ?_
     intro i _
     refine pow_ne_zero _ ?_
-    if h0 : x i = 0 then
+    if h0 : x[i] = 0 then
       simp [subst, h0, X_ne_zero]
     else
-      simp [subst, h0, C_ne_zero.mpr h0]
+      simp only [subst, ite_eq_right h0]
+      exact C_ne_zero.mpr h0
   have hprod : (Mp.det - Vand * C Fact) * Qp = 0 := by
     apply Polynomial.zero_of_eval_zero
     intro t
-    let y : Fin r → ℂ := fun k => if x k = 0 then t else x k
-    have hy := falling_det_mul_Q (x := y) hsum
+    let y (k : Fin r) : ℂ := if x[k] = 0 then t else x[k]
+    have hy := falling_det_mul_Q (x := y) h₀
     have hsubst (a : ℂ) : eval t (subst a) = if a = 0 then t else a := by
       if h0 : a = 0 then
         simp [subst, h0]
@@ -463,9 +420,8 @@ private lemma main
       eval t Mp.det =
           ([time < n][slot < n]
             ∑ k : Fin r,
-              if (slot : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-                (time : ℕ).descFactorial ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d j) *
-                  y k ^ ((time : ℕ) - ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d j))
+              if (slot : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+                (time : ℕ).descFactorial ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d[j]) * y[k] ^ ((time : ℕ) - ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d[j]))
               else 0).det := by
       rw [← coe_evalRingHom, RingHom.map_det]
       congr 1
@@ -476,24 +432,26 @@ private lemma main
       refine Finset.sum_congr rfl fun k _ => ?_
       rw [congrFun (coe_evalRingHom t), apply_ite (eval t)]
       split_ifs with hk
-      · simp only [eval_mul, eval_C, eval_pow, hsubst, y]
+      ·
+        simp only [eval_mul, eval_C, eval_pow, hsubst, y]
+        rfl
       · simp
     have hV : eval t Vand =
-        ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (y i - y j) ^ (d i * d j) := by
+        ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (y[i] - y[j]) ^ (d[i] * d[j]) := by
       simp only [Vand, eval_prod, eval_pow, eval_sub, hsubst, y]
-    have hQp : eval t Qp = ∏ i : Fin r, y i ^ (d i).choose 2 := by
+      rfl
+    have hQp : eval t Qp = ∏ i : Fin r, y[i] ^ d[i].choose 2 := by
       simp only [Qp, eval_prod, eval_pow, hsubst, y]
+      rfl
     rw [eval_mul, eval_sub, eval_mul, eval_C, hMy, hV, hQp]
     have hy0 : (([time < n][slot < n]
         ∑ k : Fin r,
-          if (slot : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-            (time : ℕ).descFactorial ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d j) *
-              y k ^ ((time : ℕ) - ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d j))
-          else 0).det -
-        (∏ i : Fin r, ∏ j ∈ Finset.Iio i, (y i - y j) ^ (d i * d j)) * Fact) *
-        (∏ i : Fin r, y i ^ (d i).choose 2) = 0 := by
-      rw [sub_mul, hy]
-      ring
+          if (slot : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+            (time : ℕ).descFactorial ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d[j]) * y[k] ^ ((time : ℕ) - ((slot : ℕ) - ∑ j ∈ Finset.Iio k, d[j]))
+          else 0).det - (∏ i : Fin r, ∏ j ∈ Finset.Iio i, (y[i] - y[j]) ^ (d[i] * d[j])) * Fact) * (∏ i : Fin r, y[i] ^ d[i].choose 2) = 0 := by
+      rw [sub_mul]
+      rw [hy]
+      exact sub_self _
     simpa [Fact] using hy0
   have hdiff : Mp.det - Vand * C Fact = 0 := (mul_eq_zero.mp hprod).resolve_right hQ
   have hpoly : Mp.det = Vand * C Fact := by
@@ -501,9 +459,8 @@ private lemma main
   have hAt0 : eval 0 Mp.det =
       ([t < n][i < n]
         ∑ k : Fin r,
-          if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) then
-            (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d j) *
-              x k ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d j))
+          if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then
+            (t : ℕ).descFactorial (i - ∑ j ∈ Finset.Iio k, d[j]) * x[k] ^ ((t : ℕ) - (i - ∑ j ∈ Finset.Iio k, d[j]))
           else 0).det := by
     rw [← coe_evalRingHom, RingHom.map_det]
     congr 1
@@ -522,7 +479,7 @@ private lemma main
     · simp only [eval_mul, eval_C, eval_pow, hsubst0]
     · simp
   rw [hpoly, eval_mul, eval_C] at hAt0
-  have hV0 : eval 0 Vand = ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (x i - x j) ^ (d i * d j) := by
+  have hV0 : eval 0 Vand = ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (x[i] - x[j]) ^ (d[i] * d[j]) := by
     have hsubst0 (a : ℂ) : eval 0 (subst a) = a := by
       if h0 : a = 0 then
         simp [subst, h0]
@@ -535,3 +492,4 @@ private lemma main
 
 
 -- created on 2026-10-25
+-- updated on 2026-12-27

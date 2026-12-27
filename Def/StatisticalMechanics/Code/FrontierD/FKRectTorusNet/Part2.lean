@@ -42,6 +42,7 @@ def FKRectVerticalWindingWitness (R : FKRectTorus)
     (fkRectVerticalCutGraph R omega).Reachable x y
 
 
+@[expose]
 def fkRectHorizontalSeamIncrement (R : FKRectTorus)
     (x y : R.Vertex) : Int :=
   if x.1.val + 1 = R.width ∧ y.1.val = 0 then 1
@@ -49,6 +50,7 @@ def fkRectHorizontalSeamIncrement (R : FKRectTorus)
   else 0
 
 
+@[expose]
 def fkRectVerticalSeamIncrement (R : FKRectTorus)
     (x y : R.Vertex) : Int :=
   if x.2.val + 1 = R.height ∧ y.2.val = 0 then 1
@@ -56,6 +58,7 @@ def fkRectVerticalSeamIncrement (R : FKRectTorus)
   else 0
 
 
+@[expose]
 def fkRectWalkWinding (R : FKRectTorus) {G : SimpleGraph R.Vertex}
     {x y : R.Vertex} : G.Walk x y → Int × Int
   | .nil' _ => (0, 0)
@@ -64,6 +67,7 @@ def fkRectWalkWinding (R : FKRectTorus) {G : SimpleGraph R.Vertex}
         fkRectVerticalSeamIncrement R x z + (fkRectWalkWinding R p).2)
 
 
+@[expose]
 def FKRectWindingIndependent (u v : Int × Int) : Prop :=
   u.1 * v.2 - u.2 * v.1 ≠ 0
 

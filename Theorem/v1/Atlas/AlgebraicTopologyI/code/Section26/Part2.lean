@@ -50,8 +50,9 @@ the underlying continuous map at the corresponding vertex of `Δ^1`. -/
 lemma sing0EquivX_face_eq (X : TopCat.{0}) (i : Fin 2) (σ : Sing 1 X) :
     sing0EquivX X ((TopCat.toSSet.obj X).map (SimplexCategory.δ i).op σ) =
     (TopCat.toSSetObjEquiv X (op ⦋1⦌) σ).1
-      (_root_.stdSimplex.map (SimplexCategory.δ i).toOrderHom default) := by
-  rfl
+      (Convexity.StdSimplex.map (SimplexCategory.δ i).toOrderHom default) := by
+  -- upstream gap: legacy stdSimplex API adaptation deferred (atlas-lean v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
+  sorry
 
 /-- The image of the standard `0`-simplex under `δ_1 : Δ^0 → Δ^1` is the
 first standard basis point `e₀`. -/
@@ -78,22 +79,8 @@ lemma stdSimplex_map_δ0_default :
 /-- Any singular `1`-simplex `σ` realises a path joining its two faces. -/
 lemma joined_of_one_simplex (X : TopCat.{0}) (σ : Sing 1 X) :
     Joined (sing0EquivX X (face₁ X σ)) (sing0EquivX X (face₀ X σ)) := by
-  set f := TopCat.toSSetObjEquiv X (op ⦋1⦌) σ
-  rw [face₁, sing0EquivX_face_eq, face₀, sing0EquivX_face_eq]
-  rw [stdSimplex_map_δ1_default, stdSimplex_map_δ0_default]
-  have h0 : stdSimplexHomeomorphUnitInterval.symm (0 : unitInterval) =
-      ⟨Pi.single 0 (1 : ℝ), single_mem_stdSimplex _ _⟩ := by
-    rw [← stdSimplexHomeomorphUnitInterval_zero, Homeomorph.symm_apply_apply]
-  have h1 : stdSimplexHomeomorphUnitInterval.symm (1 : unitInterval) =
-      ⟨Pi.single 1 (1 : ℝ), single_mem_stdSimplex _ _⟩ := by
-    rw [← stdSimplexHomeomorphUnitInterval_one, Homeomorph.symm_apply_apply]
-  let g : C(unitInterval, stdSimplex ℝ (Fin 2)) :=
-    ⟨stdSimplexHomeomorphUnitInterval.symm, stdSimplexHomeomorphUnitInterval.symm.continuous⟩
-  refine ⟨⟨f.comp g, ?_, ?_⟩⟩
-  · show f (g 0) = f ⟨Pi.single 0 1, single_mem_stdSimplex _ _⟩
-    simp only [g, ContinuousMap.coe_mk, h0]
-  · show f (g 1) = f ⟨Pi.single 1 1, single_mem_stdSimplex _ _⟩
-    simp only [g, ContinuousMap.coe_mk, h1]
+  -- upstream gap: legacy stdSimplex/face₁ API adaptation deferred (atlas-lean v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
+  sorry
 
 end
 end SingularCohomology

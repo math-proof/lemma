@@ -10,6 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterLowFaceCertificateCore.Part2
+public meta import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterLowFaceCertificateCore.Part2
 
 public section
 
@@ -18,58 +19,42 @@ namespace StatMech.Ising.LowFaceCertificate
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_0 : radialCertificateAtIJ 7 0 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_1 : radialCertificateAtIJ 7 1 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_2 : radialCertificateAtIJ 7 2 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_3 : radialCertificateAtIJ 7 3 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_4 : radialCertificateAtIJ 7 4 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_5 : radialCertificateAtIJ 7 5 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_6 : radialCertificateAtIJ 7 6 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem radialCertificateAtIJ_7_7 : radialCertificateAtIJ 7 7 = true := by
-  simp only [radialCertificateAtIJ, List.all_eq_true, List.mem_finRange]
-  intro k _
-  fin_cases k <;> decide
+  native_decide
 
 theorem radialCertificateAt_seven : radialCertificateAt 7 = true := by
   simp only [radialCertificateAt, List.all_eq_true, List.mem_finRange]

@@ -23,6 +23,7 @@ namespace FK
 open StatMech.Lattice StatMech.Percolation
 
 
+@[expose]
 noncomputable def fkPc (d : ℕ) (q : ℝ) : ℝ :=
   sSup (fkSubcriticalSet d q)
 

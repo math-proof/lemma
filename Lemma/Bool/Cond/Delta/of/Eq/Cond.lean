@@ -11,7 +11,7 @@ private lemma main
   (h₀ : x = y)
   (h₁ : p 1) :
 -- imply
-  p (KroneckerDelta x y) := by
+  p (Bool.toNat (x = y)) := by
 -- proof
   rw [Delta.eq.Ite, ite_eq_left h₀]
   exact h₁

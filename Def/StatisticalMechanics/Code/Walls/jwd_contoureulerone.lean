@@ -22,6 +22,7 @@ namespace StatMech.Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def contourEulerChar (p : ℕ) : ℕ := by
   classical
   exact if 3 ≤ p then cyclomaticNumber (cycleGraph p) else 0

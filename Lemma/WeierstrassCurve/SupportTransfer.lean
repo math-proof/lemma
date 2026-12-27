@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.CuspForm.HeckeAlgebra
+import Lemma.Complex.HeckeAlgebra
 import Lemma.MvPolynomial.MazurPrincipleCore
 import Def.FLTPrelim_Modularity
 import Def.ModularCurve_SupportTransfer

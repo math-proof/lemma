@@ -28,6 +28,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (Gp : SimpleGraph V) [DecidableRel Gp.Adj]
 
 
+@[expose]
 def flipConfig (s : ConfigSpace V) : ConfigSpace V := fun v => ! s v
 
 end FlipFiber

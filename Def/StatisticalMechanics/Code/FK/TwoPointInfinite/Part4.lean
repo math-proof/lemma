@@ -29,11 +29,13 @@ open StatMech.Lattice
 variable {E : Type*} [Countable E]
 
 
+@[expose]
 noncomputable def freeIvTwoPoint (d N : ℕ) {p q : ℝ}
     (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) (x y : boxVerts d N) : NNReal :=
   ivTwoPointSup (fun n => freeFiniteMeasure d n hp hp1 hq) (boxConnEvent d N x y)
 
 
+@[expose]
 noncomputable def wiredIvTwoPoint (d N : ℕ) {p q : ℝ}
     (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) (x y : boxVerts d N) : NNReal :=
   ivTwoPointInf (fun n => wiredFiniteMeasure d n hp hp1 hq) (boxConnEvent d N x y)

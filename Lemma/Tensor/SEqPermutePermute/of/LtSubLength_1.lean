@@ -213,7 +213,7 @@ private lemma ndarray
   split_ifs
   repeat omega
   apply SEq.of.SEqDataS.Eq.ndarray h_permute
-  unfold NDArray.permuteTail
+  unfold NDArray.permuteTail Function.map
   simp
   have hcastEval {m p : ℕ} (h : m = p) (v : Fin m → α) (j : Fin p) := by
     simpa only [GetElem.fin] using GetCast.eq.Get.of.Eq.fun h v j

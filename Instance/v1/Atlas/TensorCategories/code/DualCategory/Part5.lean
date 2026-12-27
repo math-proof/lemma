@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- Category structure on the double-dual category `DoubleDualObj C M`, with
 `DoubleDualHom` as morphisms. -/

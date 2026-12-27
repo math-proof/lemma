@@ -20,6 +20,7 @@ namespace StatMech.FrontierB
 open Lattice
 
 
+@[expose]
 noncomputable def boxGraphPath (d n : ℕ)
     (x y : StatMech.FK.boxVerts d n) :
     (StatMech.FK.boxGraph d n).Walk x y :=

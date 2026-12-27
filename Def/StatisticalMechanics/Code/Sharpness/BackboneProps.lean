@@ -27,6 +27,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 variable {H : SimpleGraph V}
 
 
+@[expose]
 def walkDeg {a b : V} (p : H.Walk a b) (x : V) : ℕ :=
   (p.edges.filter (fun e => x ∈ e)).length
 

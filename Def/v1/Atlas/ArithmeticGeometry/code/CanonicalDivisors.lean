@@ -48,8 +48,9 @@ def degPic : PicGrp Div PrincDiv →+ ℤ :=
 def Pic0 : AddSubgroup (PicGrp Div PrincDiv) :=
   (degPic deg hdeg).ker
 
-def IsMaximalDivisorFor [PartialOrder Div] (ω : Ω) (D : Div) : Prop :=
-  omegaD ω D ∧ ∀ D' : Div, omegaD ω D' → D' ≤ D
-
 end DegreeMap
 end PicardGroup
+
+def CanonicalDivisors.IsMaximalDivisorFor {Div Ω : Type*} [PartialOrder Div]
+    (omegaD : Ω → Div → Prop) (ω : Ω) (D : Div) : Prop :=
+  omegaD ω D ∧ ∀ D' : Div, omegaD ω D' → D' ≤ D

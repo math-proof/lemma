@@ -561,8 +561,10 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (arg.matrixLatexSpec())
             return [arg.toLatex(syntax)];
         if (arg instanceof L.LeanColon) {
+            if (this.isLocalLetBinder())
+                return [(arg.rhs.isProp({}) ? arg : arg.lhs).toLatex(syntax)];
             if (arg.lhs instanceof LeanBrace) return arg.lhs.latexArgs(syntax) ?? [arg.lhs.toLatex(syntax)];
-            if (arg.rhs instanceof L.LeanToken && arg.rhs.text === 'Bool') return [arg.lhs.toLatex(syntax)];
+            if (arg.rhs instanceof L.LeanToken && arg.rhs.text === 'Bool' && !this.feedsToNat()) return [arg.lhs.toLatex(syntax)];
             if (arg.isZeroOneTensor()) return [arg.toLatex(syntax)];
             if (this.isLatexArgAscription())
                 return [LeanParenthesis.peelNestedTermAscription(arg.lhs).toLatex(syntax)];
@@ -575,13 +577,22 @@ export class LeanParenthesis extends LeanPairedGroup {
         return [arg.toLatex(syntax)];
     }
 
+    isLocalLetBinder() {
+        const args = this.parent;
+        if (!(args instanceof L.LeanArgsSpaceSeparated) || args.args[0] === this) return false;
+        const signature = args.parent instanceof L.LeanColon && args.parent.lhs === args ? args.parent : args;
+        const assign = signature.parent;
+        return assign instanceof L.LeanAssign && assign.isLocalLet && assign.lhs === signature;
+    }
+
     latexFormat() {
         const arg = this.latexContentArg();
         if (arg.matrixLatexSpec())
             return '%s';
         if (arg instanceof L.LeanColon) {
+            if (this.isLocalLetBinder()) return arg.rhs.isProp({}) ? this.toColor() : '%s';
             if (arg.lhs instanceof LeanBrace) return arg.lhs.latexFormat() ?? '%s';
-            if (arg.rhs instanceof L.LeanToken && arg.rhs.text === 'Bool') return '\\left|{%s}\\right|';
+            if (arg.rhs instanceof L.LeanToken && arg.rhs.text === 'Bool' && !this.feedsToNat()) return '\\left|{%s}\\right|';
             if (arg.isZeroOneTensor()) return '%s';
             if (this.isLatexArgAscription())
                 return this.keepParenForElidedAscription() || this.elidedAscriptionNeedsParens()
@@ -591,7 +602,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (this.isLatexGetElemOperand())
             return '%s';
         if (this.isLatexRedundantPrecedence() || this.isLatexJointTuple() || this.isLatexBareDiv() ||
-            this.isLatexInterval() || this.isLatexBareBoolBar())
+            this.isLatexInterval())
             return '%s';
         if (
             String(arg).includes('\n') &&
@@ -724,15 +735,6 @@ export class LeanParenthesis extends LeanPairedGroup {
     }
 
     /**
-     * `(Bool.toNat P)` already renders as `\left|P\right|`; the grouping pair
-     * around the bars is redundant (`↑|P|`, `|P| * x`, …).
-     */
-    isLatexBareBoolBar() {
-        const arg = this.latexContentArg();
-        return arg instanceof L.LeanArgsSpaceSeparated && arg.is_Bool();
-    }
-
-    /**
      * Parentheses only needed for Lean parsing. The inner operator binds tighter
      * than the surrounding one, so LaTeX drops them.
      * `(a ^ b) * c` is a `LeanPow` under `LeanMul`.
@@ -830,22 +832,14 @@ export class LeanParenthesis extends LeanPairedGroup {
      * `(f (α := T) x y : ℝ)` drops both the cast and the named argument in
      * LaTeX. Removing the pair along with the ascription would make a following
      * factor look like another argument (`a * f x y`), so this parenthesis stays
-     * even though the cast type itself is omitted. `KroneckerDelta i j` and
-     * block-matrix applications already render as a single atom, so their pair
-     * is redundant.
+     * even though the cast type itself is omitted. Block matrices already
+     * render as a single atom, so their pair is redundant.
      */
     keepParenForElidedAscription() {
         const arg = this.latexContentArg();
         if (!(arg instanceof L.LeanColon)) return false;
         const lhs = arg.lhs;
-        if (!(lhs instanceof L.LeanArgsSpaceSeparated) || !lhs.hasNamedImplicitArgs()) return false;
-        if (lhs.matrixLatexSpec()) return false;
-        const head = lhs.args[0];
-        if (
-            head instanceof L.LeanToken && head.text === 'KroneckerDelta' &&
-            lhs.latexPositionalArgs().length === 3
-        ) return false;
-        return true;
+        return lhs instanceof L.LeanArgsSpaceSeparated && lhs.hasNamedImplicitArgs() && !lhs.matrixLatexSpec();
     }
 
     /**

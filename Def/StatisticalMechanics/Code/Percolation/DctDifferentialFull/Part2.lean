@@ -27,6 +27,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def edgesWithinFinset (S : Finset (Site d)) : Finset (Sym2 (Site d)) :=
   (S ×ˢ S).image (fun p => s(p.1, p.2))
 

@@ -21,6 +21,7 @@ open StatMech.Onsager.WindingAssembly
 open StatMech.Onsager.SplitConstruction
 
 
+@[expose]
 def cornerBalanceL (V : List Pt) : ℤ := (turnList V).sum
 
 

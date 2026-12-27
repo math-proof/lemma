@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 import Def.Dynamics.Iterates
-import Lemma.Kernel.MapPartialTraj.eq.ComapLastPowKernelSub.of.Le
+import Lemma.Measure.MapPartialTraj.eq.ComapLastPowKernelSub.of.Le
 open MeasureTheory ProbabilityTheory Finset Kernel Preorder Filtration
 
 
@@ -39,7 +39,7 @@ private lemma main
     exact ae_of_ae_map (measurable_frestrictLe₂ (X := fun _ => S) h₀).aemeasurable h'
   rw [integral_congr_ae (g := fun h => φ (φ₁ (frestrictLe n x), h ⟨m, mem_Iic.2 le_rfl⟩)) (hae.mono fun h hh => by simp only [G, hh])]
   rw [← integral_map (φ := fun h : Iic m → S => h ⟨m, mem_Iic.2 le_rfl⟩) (f := fun s => φ (φ₁ (frestrictLe n x), s)) (measurable_pi_apply _).aemeasurable (h₁.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable]
-  rw [← Kernel.map_apply _ (measurable_pi_apply _), MapPartialTraj.eq.ComapLastPowKernelSub.of.Le h₀ M]
+  rw [← Kernel.map_apply _ (measurable_pi_apply _), Measure.MapPartialTraj.eq.ComapLastPowKernelSub.of.Le h₀ M]
   rfl
 
 

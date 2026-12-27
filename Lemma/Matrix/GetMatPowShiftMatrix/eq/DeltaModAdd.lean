@@ -18,13 +18,13 @@ private lemma main
   (i j : Fin n) :
 -- imply
   (shiftMatrix (α := α) ⟨0, i.pos⟩ ⟨n - 1, by have := i.pos; omega⟩ ^ k) i j =
-    (KroneckerDelta (((i : ℕ) + k) % n) (j : ℕ) : α) := by
+    (Bool.toNat ((((i : ℕ) + k) % n) = (j : ℕ)) : α) := by
 -- proof
   let M := shiftMatrix (α := α) ⟨0, i.pos⟩ ⟨n - 1, by have := i.pos; omega⟩
   induction k generalizing i j with
   | zero =>
     change (1 : Matrix (Fin n) (Fin n) α) i j =
-      (KroneckerDelta (((i : ℕ) + 0) % n) (j : ℕ) : α)
+      (Bool.toNat ((((i : ℕ) + 0) % n) = (j : ℕ)) : α)
     have hi : ((i : ℕ) + 0) % n = (i : ℕ) := by
       simp [Nat.mod_eq_of_lt i.isLt]
     rw [hi, Delta.eq.Ite]
@@ -39,11 +39,11 @@ private lemma main
     rw [pow_succ, Matrix.mul_apply]
     have hterm (t : Fin n) :
       (M ^ k) i t * M t j =
-        (KroneckerDelta (((i : ℕ) + k) % n) (t : ℕ) : α) *
-          KroneckerDelta (((t : ℕ) + 1) % n) (j : ℕ) := by
+        (Bool.toNat ((((i : ℕ) + k) % n) = (t : ℕ)) : α) *
+          Bool.toNat ((((t : ℕ) + 1) % n) = (j : ℕ)) := by
       rw [ih i t]
       have hM :
-        M t j = (KroneckerDelta (((t : ℕ) + 1) % n) (j : ℕ) : α) := by
+        M t j = (Bool.toNat ((((t : ℕ) + 1) % n) = (j : ℕ)) : α) := by
         simpa [M] using GetShiftMatrix.eq.DeltaModAdd_1 (α := α) n t j
       rw [hM]
     simp_rw [hterm]
@@ -52,7 +52,7 @@ private lemma main
     rw [Finset.sum_eq_single t0]
     ·
       have hδ1 :
-        KroneckerDelta (((i : ℕ) + k) % n) (t0 : ℕ) = (1 : α) := by
+        Bool.toNat ((((i : ℕ) + k) % n) = (t0 : ℕ)) = (1 : α) := by
         rw [Delta.eq.Ite, ite_eq_left ht0.symm, Nat.cast_one]
       simp only [hδ1, one_mul]
       have hmod : ((t0 : ℕ) + 1) % n = ((i : ℕ) + (k + 1)) % n := calc
@@ -66,7 +66,7 @@ private lemma main
         intro e
         exact ht (Fin.ext (e.trans ht0.symm))
       have hδ0 :
-        KroneckerDelta (((i : ℕ) + k) % n) (t : ℕ) = (0 : α) := by
+        Bool.toNat ((((i : ℕ) + k) % n) = (t : ℕ)) = (0 : α) := by
         rw [Delta.eq.Ite, ite_eq_right (Ne.symm hne), Nat.cast_zero]
       simp [hδ0]
     ·

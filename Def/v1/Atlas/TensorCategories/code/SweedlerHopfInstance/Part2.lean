@@ -8,7 +8,7 @@ open Coalgebra HopfAlgebra
 open scoped TensorProduct
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SweedlerHopfInstance.lean -/
 /-

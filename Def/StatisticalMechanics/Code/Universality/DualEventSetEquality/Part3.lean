@@ -26,6 +26,7 @@ namespace Universality
 variable {ω : ConfigSpace (Sym2 (Site 2))} {n : ℤ}
 
 
+@[expose]
 noncomputable def des_cutConfig : ConfigSpace (Sym2 (Site 2)) := by
   classical
   exact fun e => decide (¬ ∃ b : ℤ, e = s(![0, b], ![1, b]))

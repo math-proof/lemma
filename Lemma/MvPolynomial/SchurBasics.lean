@@ -2,7 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Combinatorics.Young.SchurBasics.Part11
 import Theorem.MvPolynomial.LittlewoodRichardson
-import Lemma.Partition.NPartition
+import Lemma.Nat.NPartition
 import Theorem.Equiv.Basics
 open AlgebraicCombinatorics hiding IsNPartition skewYoungDiagram schurPoly alternant skewSchurPoly simpleTransposition
 open Finset

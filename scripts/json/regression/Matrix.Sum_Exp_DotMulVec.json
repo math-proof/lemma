@@ -1,20 +1,20 @@
 {
   "lean": "(∑ k : Fin n,\n        (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] / √(d + d : ℝ)).exp)",
   "regex": [
-    "Sum_(Exp(Div(DotMulVecSGetS__)(Sqrt(Add__))))",
-    "Sum_(Exp(Div(DotMulVecS(Get__)(Get__))(Sqrt(Add__))))",
-    "Sum_(Exp(Div(Dot(MulVecGetS__)(MulVecGetS__))(Sqrt(Add__))))",
-    "Sum_(Exp(Div(Dot(MulVec(Get__)(Get__))(MulVecGetS__))(Sqrt(Add__))))",
-    "Sum_(Exp(Div(Dot(MulVecGetS__)(MulVec(Get__)(Get__)))(Sqrt(Add__))))",
-    "Sum_(Exp(Div(Dot(MulVec(Get__)(Get__))(MulVec(Get__)(Get__)))(Sqrt(Add__))))"
+    "Sum_(Exp(Div(DotProductMulVecSGetS__)(Sqrt(Add__))))",
+    "Sum_(Exp(Div(DotProductMulVecS(Get__)(Get__))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(DotProduct(MulVecGetS__)(MulVecGetS__))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(DotProduct(MulVec(Get__)(Get__))(MulVecGetS__))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(DotProduct(MulVecGetS__)(MulVec(Get__)(Get__)))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(DotProduct(MulVec(Get__)(Get__))(MulVec(Get__)(Get__)))(Sqrt(Add__))))"
   ],
   "suggestion": [
-    "Sum_ExpDivDotMulVecSGetS",
-    "Sum_ExpDivDotMulVecS_Get",
-    "Sum_ExpDivDot_MulVecGetS",
-    "Sum_ExpDivDot_MulVecGetS",
-    "Sum_ExpDivDot_MulVec_Get",
-    "Sum_ExpDivDot_MulVec_Get"
+    "Sum_ExpDivDotProductMulVecSGetS",
+    "Sum_ExpDivDotProductMulVecS_Get",
+    "Sum_ExpDivDotProduct_MulVecGetS",
+    "Sum_ExpDivDotProduct_MulVecGetS",
+    "Sum_ExpDivDotProduct_MulVec_Get",
+    "Sum_ExpDivDotProduct_MulVec_Get"
   ],
   "json": {
     "Sum": [
@@ -29,7 +29,7 @@
           {
             "Div": [
               {
-                "Dot": [
+                "DotProduct": [
                   {
                     "MulVec": [
                       {
@@ -80,5 +80,5 @@
       }
     ]
   },
-  "fingerprint": "∑ b₀ < f₁, Exp ((f₂[f₃] *ᵥ f₄[f₃]) ⬝ (f₂[b₀] *ᵥ f₅[b₀]) / √(f₆ + f₆))"
+  "fingerprint": "∑ b₀ < f₁, Exp ((f₂[f₃] *ᵥ f₄[f₃] ⬝ᵥ f₂[b₀] *ᵥ f₅[b₀]) / √(f₆ + f₆))"
 }

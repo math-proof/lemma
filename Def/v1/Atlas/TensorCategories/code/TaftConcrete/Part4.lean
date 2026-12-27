@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Theorem.v1.Atlas.TensorCategories.code.TaftConcrete.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TaftConcrete.lean -/
 /-

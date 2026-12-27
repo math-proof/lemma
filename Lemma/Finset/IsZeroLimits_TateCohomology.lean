@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LinearMap.TateCohomology
+import Lemma.Submodule.TateCohomology
 open CategoryTheory Rep
 
 

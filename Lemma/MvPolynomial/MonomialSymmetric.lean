@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.Young.MonomialSymmetric.Part6
-public import Lemma.Partition.NPartition
+public import Lemma.Nat.NPartition
 
 @[expose] public section
 

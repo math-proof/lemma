@@ -18,6 +18,7 @@ namespace StatMech.Onsager.ChordCut
 open scoped BigOperators
 
 
+@[expose]
 def InteriorReaches (D : BoxData) (w : Pt) : Prop :=
   ∃ k : ℕ, 1 ≤ k ∧ rayX w k ∈ D.B
 

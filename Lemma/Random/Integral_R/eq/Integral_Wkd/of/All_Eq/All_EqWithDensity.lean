@@ -1,4 +1,4 @@
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
@@ -149,7 +149,7 @@ private lemma integral_Wkd_map_s
     calc
       _ = ∫ p : 𝒮 × 𝒜, ∫ y, M.Wkd R θ k y ∂(M.trans p)
         ∂((M θ).map (fun ω ↦ (s t ω, a t ω))) := by
-        rw [hlaw, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+        rw [hlaw, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
         simp [Model.transK]
       _ = ∫ ω, ∫ y, M.Wkd R θ k y ∂(M.trans (s t ω, a t ω)) ∂(M θ) :=
         hpath.symm
@@ -214,7 +214,7 @@ private lemma main
       (f := fun z : ℝ × 𝒮 × 𝒜 => clip z.1 (-R) R)
       hf.aestronglyMeasurable
     refine e.symm.trans ?_
-    rw [hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
+    rw [hmap, Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   have hW0 : ∀ y,
       ∫ z, clip z.1 (-R) R ∂(M.stageK θ y) = M.Wkd R θ 0 y := by
     intro y

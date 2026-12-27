@@ -22,12 +22,14 @@ variable {T : EvenTorus}
 
 namespace FKMedialTurningFiber
 
+@[expose]
 def modeIncoming (pairing : FKMedialLoopPairing T)
     (mode : FKMedialLoop T pairing → Bool) (d : FKMedialDart T) : Bool :=
   if mode ((fkMedialLoopGraph T pairing).connectedComponentMk d) then
     !fkMedialCheckerColor d
   else fkMedialCheckerColor d
 
+@[expose]
 def arrowsOfMode (pairing : FKMedialLoopPairing T)
     (mode : FKMedialLoop T pairing → Bool) : SixVertexArrows T where
   horizontal v := !modeIncoming pairing mode (v, .east)

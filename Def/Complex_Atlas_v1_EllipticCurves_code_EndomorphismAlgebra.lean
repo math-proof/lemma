@@ -1,7 +1,24 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.EllipticCurves.code.EndomorphismAlgebra.Part2
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Module.Submodule.Lattice
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
+public import Mathlib.Algebra.Quaternion
+public import Mathlib.Algebra.QuaternionBasis
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Defs
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.NumberTheory.Zsqrtd.Basic
+public import Mathlib.GroupTheory.Archimedean
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Def.v1.Atlas.EllipticCurves.code.EndomorphismAlgebra.Part3
+public import Instance.Nontrivial.Type
 open NumberField Module ConductorOrder
 open scoped Quaternion
 open Module

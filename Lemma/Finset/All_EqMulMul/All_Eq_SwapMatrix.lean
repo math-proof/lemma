@@ -17,7 +17,7 @@ private lemma main
     intro i j M
     ext a b
     rw [Matrix.mul_apply]
-    simp only [swapMatrix, Matrix.of_apply, KroneckerDelta]
+    simp only [swapMatrix, Matrix.of_apply]
     have hterm : ∀ k : Fin n,
         (↑(decide (Equiv.swap i j a = k)).toNat * M k b : ℂ) =
           if Equiv.swap i j a = k then M k b else 0 := by

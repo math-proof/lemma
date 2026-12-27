@@ -28,11 +28,26 @@ open SymplecticLinearAlgebra
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
+section ChernWeil
+variable {EModel : Type*} [NormedAddCommGroup EModel] [NormedSpace ℝ EModel]
+variable {HModel : Type*} [TopologicalSpace HModel]
+variable {I : ModelWithCorners ℝ EModel HModel}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace HModel M] [IsManifold I ⊤ M]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+variable {E : M → Type*} [TopologicalSpace (Bundle.TotalSpace F E)]
+variable [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
+variable [∀ x, TopologicalSpace (E x)]
+variable [FiberBundle F E] [VectorBundle ℂ F E]
+variable {Ω : ℕ → Type*} [∀ p, AddCommGroup (Ω p)] [∀ p, Module ℝ (Ω p)]
+variable {d : ∀ {p : ℕ}, Ω p → Ω (p + 1)}
+variable {d_squared : ∀ {p : ℕ} (α : Ω p), d (d α) = 0}
+variable {r : ℕ} {totalAlg : Type*} [CommRing totalAlg]
+variable {intCoh : IsIntegralCohomologyClass Ω d}
+
 
 /-- The Chern–Weil map applied to a curvature-like matrix $A$, producing the corresponding
 characteristic form via `embed` and `extract`. -/
 def ComplexVectorBundleData.chernWeilMapDef
-    {intCoh : IsIntegralCohomologyClass Ω d}
     (bundle : ComplexVectorBundleData I M F E Ω d d_squared intCoh r totalAlg)
     (A : Matrix (Fin r) (Fin r) (Ω 2)) : Ω (2 * r - 1 + 1) :=
   bundle.extract (totalChernForm (A.map bundle.embed) bundle.chernWeilParam)
@@ -40,8 +55,9 @@ def ComplexVectorBundleData.chernWeilMapDef
 /-- The top Chern form representative $c_r(E, \nabla)$ obtained from the bundle's curvature
 matrix via Chern–Weil. -/
 def ComplexVectorBundleData.topChernRep
-    {intCoh : IsIntegralCohomologyClass Ω d}
     (bundle : ComplexVectorBundleData I M F E Ω d d_squared intCoh r totalAlg) :
     Ω (2 * r - 1 + 1) :=
   bundle.chernWeilMapDef bundle.curvatureMatrix
+
+end ChernWeil
 

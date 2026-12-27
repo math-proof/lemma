@@ -1,6 +1,7 @@
 module
 
 public import Initialize.Tactic.Attr.Basic
+public import Mathlib.Algebra.Ring.Defs
 
 @[expose] public section
 

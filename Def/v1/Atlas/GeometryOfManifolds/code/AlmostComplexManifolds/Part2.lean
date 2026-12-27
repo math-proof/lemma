@@ -26,9 +26,6 @@ set_option autoImplicit false
 open DifferentialFormSpace SymplecticLinearAlgebra
 
 
-attribute [reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
-
-
 /-- The space of almost complex structures compatible with the symplectic manifold $S$. -/
 def CompatibleACS
     {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]

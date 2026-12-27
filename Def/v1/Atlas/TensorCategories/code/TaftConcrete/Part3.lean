@@ -8,7 +8,11 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import Instance.v1.Atlas.TensorCategories.code.TaftConcrete.Part4
+public import Theorem.v1.Atlas.TensorCategories.code.TaftConcrete.Part2
+public import Instance.AddCommGroup.TaftAlgebraType
+public import Instance.Ring.TaftAlgebraType
+public import Instance.Module.Type.TaftAlgebraType
+public import Instance.Algebra.Type.TaftAlgebraType
 
 
 public section

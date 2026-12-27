@@ -18,6 +18,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
+@[expose]
 def FKRectHasNet (R : FKRectTorus) (omega : R.Configuration) : Prop :=
   ∃ x : R.Vertex,
     ∃ p q : (fkRectOpenGraph R omega).Walk x x,
@@ -25,6 +26,7 @@ def FKRectHasNet (R : FKRectTorus) (omega : R.Configuration) : Prop :=
         (fkRectWalkWinding R p) (fkRectWalkWinding R q)
 
 
+@[expose]
 def fkRectNetIndicator (R : FKRectTorus) (omega : R.Configuration) : Nat :=
   by
     classical

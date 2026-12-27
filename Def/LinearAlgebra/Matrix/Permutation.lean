@@ -1,6 +1,5 @@
 module
 
-public import Def.Nat.Type.Type
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Logic.Equiv.Defs
 
@@ -10,7 +9,7 @@ public import Mathlib.Logic.Equiv.Defs
 Lean `Matrix` form (Fin indices; entries via `NatCast` from `KroneckerDelta`). -/
 def swapMatrix {α : Type*} [NatCast α] {n : ℕ} (i j : Fin n) :
     Matrix (Fin n) (Fin n) α :=
-  Matrix.of fun a b => KroneckerDelta (Equiv.swap i j a) b
+  Matrix.of fun a b => Bool.toNat ((Equiv.swap i j a) = b)
 
 
 /--
@@ -48,7 +47,7 @@ Lean `Matrix` form (Fin indices; entries via `NatCast` from `KroneckerDelta`).
 -/
 def shiftMatrix {α : Type*} [NatCast α] {n : ℕ} (i₀ j₀ : Fin n) :
     Matrix (Fin n) (Fin n) α :=
-  Matrix.of fun a b => KroneckerDelta (a.shiftRow i₀ j₀) b
+  Matrix.of fun a b => Bool.toNat ((a.shiftRow i₀ j₀) = b)
 
 
 /--

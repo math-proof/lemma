@@ -25,6 +25,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def offSupportComponent {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a) (seed : Site 2) :
     Set (Site 2) :=
   {z | (offSupport Vc).Reachable seed z}

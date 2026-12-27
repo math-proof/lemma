@@ -1,4 +1,4 @@
-import Syntax.Logic.Quantifier.Part4
+import Syntax.Logic.Quantifier.ExistsInWhere
 import Initialize.Tactic.Attr.Basic
 
 

@@ -1,7 +1,6 @@
 import Lemma.Tensor.BmmBFn.eq.BFnBmm
 import Lemma.Tensor.MulDiv.eq.DivMul
 import Lemma.Tensor.SumDiv.eq.DivSum
-import Def.Data.Tensor.Bmm
 open Tensor
 
 
@@ -20,6 +19,21 @@ private lemma main
     SumDiv.eq.DivSum
     A C B
 
+@[path]
+private lemma ndarray
+  [Semifield α]
+-- given
+  (A : NDArray α (bz ++ [m, k]))
+  (C : NDArray α (bz ++ [k, n]))
+  (B : NDArray α []) :
+-- imply
+  (A / B).bmm C = A.bmm C / B :=
+-- proof
+  BmmBFn.eq.BFnBmm.ndarray
+    MulDiv.eq.DivMul.ndarray
+    SumDiv.eq.DivSum.ndarray
+    A C B
+
 
 -- created on 2026-08-13
--- updated on 2026-10-26
+-- updated on 2026-12-27

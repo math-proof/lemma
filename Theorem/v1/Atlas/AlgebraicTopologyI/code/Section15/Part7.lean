@@ -22,7 +22,7 @@ namespace SphereInfty
 
 /-- The straight-line family `v_T_e1` is finitely supported. -/
 lemma v_T_e1_mem_RInfty (p : I × Sphere) : v_T_e1 p ∈ RInfty :=
-  RInfty.add_mem (RInfty.smul_mem _ (T_mem_RInfty p.2.mem_RInfty))
+  RInfty.add_mem (RInfty.smul_mem _ (T_mem_RInfty p.2.2.1))
     (RInfty.smul_mem _ e1_mem_RInfty)
 
 /-- The straight-line family `v_T_e1` depends continuously on $(t, x)$. -/

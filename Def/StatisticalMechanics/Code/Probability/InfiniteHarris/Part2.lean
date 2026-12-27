@@ -21,6 +21,7 @@ namespace StatMech
 
 variable {E : Type*} [Countable E] [DecidableEq E]
 
+@[expose]
 def ih_section (A : Set (ConfigSpace E)) (F : Finset E) : Set (ConfigSpace F) :=
   {eta | ih_fill F eta ∈ A}
 

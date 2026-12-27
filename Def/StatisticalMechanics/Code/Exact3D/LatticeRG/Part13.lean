@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def reflectCoordinates {d : ℕ} (P : PolymerSupport d)
     (ε : CoordinateReflection d) : PolymerSupport d where
   carrier := P.carrier.image (reflectCoordinatesSite ε)

@@ -26,9 +26,11 @@ open Finset BigOperators Set Metric
 
 namespace AlgebraicTopologyI
 
+variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
+
 /-- The barycenter of `n + 1` points `v 0, …, v n` in a real normed space:
 the average `(n + 1)⁻¹ · Σ v i`. -/
-def barycenter (n : ℕ) (v : Fin (n + 1) → E) : E :=
+noncomputable def barycenter (n : ℕ) (v : Fin (n + 1) → E) : E :=
   (↑(n + 1) : ℝ)⁻¹ • ∑ i : Fin (n + 1), v i
 
 end AlgebraicTopologyI

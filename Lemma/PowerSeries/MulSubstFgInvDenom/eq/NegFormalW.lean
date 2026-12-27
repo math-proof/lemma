@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.FormalGroup.NSeries
-import Lemma.FormalGroup.DrinfeldBasis
+import Lemma.PowerSeries.NSeries
+import Lemma.PowerSeries.DrinfeldBasis
 import Lemma.WeierstrassCurve.FormalGroupLaw
 import Lemma.WeierstrassCurve.FormalGroup
 import Def.WeierstrassCurve_HasseInvariant

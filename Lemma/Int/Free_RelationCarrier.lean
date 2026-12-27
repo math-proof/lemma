@@ -1,12 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.LinearMap.TateCohomology
-import Lemma.Rep.TateSeam
-import Lemma.Rep.TateShiftMaps
+import Lemma.Submodule.TateCohomology
+import Lemma.Category.TateSeam
+import Lemma.Category.TateShiftMaps
 import Def.GroupCohomology_CochainCup
 import Lemma.Definitions.Def_GroupCohomology_IsGradedCupProduct
 import Lemma.Definitions.Def_GroupCohomology_IsTateCupProduct
-import Lemma.Rep.RelationModule
+import Lemma.Category.RelationModule
 import Theorem.Int.P2MUtil
 open CategoryTheory Rep CategoryTheory.MonoidalCategory
 

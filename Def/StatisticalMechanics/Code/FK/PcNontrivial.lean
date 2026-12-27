@@ -40,10 +40,12 @@ variable (bdry : V → Prop) [DecidablePred bdry]
 variable {d : ℕ}
 
 
+@[expose]
 def fkExtWord (m : ℕ) (hd : 0 < d) (w : Fin m → Fin d × Bool) : ℕ → Fin d × Bool :=
   fun k => if hk : k < m then w ⟨k, hk⟩ else (⟨0, hd⟩, false)
 
 
+@[expose]
 def fkExistsOpenWalk (d m : ℕ) (hd : 0 < d) : Set (ConfigSpace (Sym2 (Site d))) :=
   ⋃ (w : Fin m → Fin d × Bool) (_ : goodWord (fkExtWord m hd w) m), wordEvent (fkExtWord m hd w) m
 

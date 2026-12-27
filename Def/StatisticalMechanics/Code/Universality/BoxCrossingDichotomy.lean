@@ -28,6 +28,7 @@ namespace Universality
 variable {ω : ConfigSpace (Sym2 (Site 2))} {n : ℤ}
 
 
+@[expose]
 def bcd_leftReach (ω : ConfigSpace (Sym2 (Site 2))) (n : ℤ) : Set (Site 2) :=
   {v | v ∈ rect 0 n 0 n ∧ ∃ (x : Site 2) (hx : x ∈ leftSide 0 n 0 n) (hv : v ∈ rect 0 n 0 n),
       ConnectedWithin 2 ω (rect 0 n 0 n) ⟨x, leftSide_subset hx⟩ ⟨v, hv⟩}

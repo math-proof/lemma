@@ -1,4 +1,7 @@
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Lemma.Bool.Cast.of.SEq.Eq
 open List Bool Int Nat
 
@@ -92,7 +95,7 @@ private lemma ndarray
             (NDArray.permuteTail (X := (⟨Function.splitAt X.data (i + 1)⟩ :
               NDArray (Fin (s.drop (i + 1)).prod → α) (s.take (i + 1)))) (1 - d).toNat).data)⟩ := by
 -- proof
-  unfold NDArray.permute
+  unfold NDArray.permute Function.map
   match d with
   | Int.ofNat offset =>
     match offset with

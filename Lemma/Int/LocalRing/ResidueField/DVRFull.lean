@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.RingTheory.LocalRing.ResidueField.DVR.Part2
-import Lemma.AlgHom.LocalRing.ResidueField.DVR
+import Lemma.Submodule.LocalRing.ResidueField.DVR
 
 
 namespace DVRResidue

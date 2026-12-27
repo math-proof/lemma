@@ -1,10 +1,10 @@
 module
 public import Mathlib
-public import Theorem.LaurentSeries.ArithmeticGalois
+public import Instance.ModularCurve_ArithmeticGalois
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 noncomputable section
 

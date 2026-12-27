@@ -6,13 +6,15 @@ open scoped Classical
 open ChamberComplex Garrett.ExchangeDeletion AptIsCoxeterProof CoxeterComplexData
 public section
 
+variable {V : Type*} [DecidableEq V]
+
 
 /--
 [CoxeterSystem.simple_inv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
 @[path]
 private lemma main
-  [DecidableEq V]
+  {B : Type*}
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M M.Group}
   {i : B} :
@@ -25,26 +27,26 @@ private lemma main
 /--
 [positive_or_negative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma positive_or_negative
-  [DecidableEq V]
+private lemma CoxeterComplexData.positive_or_negative
   {data : CoxeterComplexData V}
-  {s : data.B}
-  {w : data.M.Group} :
+  (s : data.B)
+  (w : data.M.Group) :
 -- imply
   data.inPositiveHalf s w ∨ data.inNegativeHalf s w := by
 -- proof
   unfold inPositiveHalf inNegativeHalf
-  obtain h | h <;> [left; right] <;> exact h := data.cs.length_simple_mul w s
+  obtain h | h := data.cs.length_simple_mul w s
+  · exact Or.inl h
+  · exact Or.inr h
 
 
 
 /--
 [one_in_positive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma one_in_positive
-  [DecidableEq V]
+private lemma CoxeterComplexData.one_in_positive
   {data : CoxeterComplexData V}
-  {s : data.B} :
+  (s : data.B) :
 -- imply
   data.inPositiveHalf s 1 := by
 -- proof
@@ -55,10 +57,9 @@ private lemma one_in_positive
 /--
 [simple_in_negative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma simple_in_negative
-  [DecidableEq V]
+private lemma CoxeterComplexData.simple_in_negative
   {data : CoxeterComplexData V}
-  {s : data.B} :
+  (s : data.B) :
 -- imply
   data.inNegativeHalf s (data.cs.simple s) := by
 -- proof
@@ -68,34 +69,32 @@ private lemma simple_in_negative
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF₀_pos {s : data.B} {w : data.M.Group}
+private lemma CoxeterComplexData.chamberMapF₀_pos {s : data.B} {w : data.M.Group}
   (hw : data.inPositiveHalf s w) : data.chamberMapF₀ s w = w := by
-  unfold chamberMapF₀ inPositiveHalf at *; rw [if_pos hw]
+  unfold chamberMapF₀ inPositiveHalf at *
+  simp [hw]
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF₀_neg {s : data.B} {w : data.M.Group}
+private lemma CoxeterComplexData.chamberMapF₀_neg {s : data.B} {w : data.M.Group}
   (hw : data.inNegativeHalf s w) : data.chamberMapF₀ s w = data.cs.simple s * w := by
   unfold chamberMapF₀ inNegativeHalf at *
-  rw [if_neg (by omega)]
+  simp [show ¬ data.cs.length (data.cs.simple s * w) = data.cs.length w + 1 by omega]
 
 
 
 /--
 [neg_of_mul_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma neg_of_mul_pos
-  [DecidableEq V]
+private lemma CoxeterComplexData.neg_of_mul_pos
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -112,8 +111,7 @@ private lemma neg_of_mul_pos
 /--
 [pos_of_mul_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma pos_of_mul_neg
-  [DecidableEq V]
+private lemma CoxeterComplexData.pos_of_mul_neg
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -127,12 +125,11 @@ private lemma pos_of_mul_neg
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_idempotent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF₀_idempotent (s : data.B) (w : data.M.Group) :
+private lemma CoxeterComplexData.chamberMapF₀_idempotent (s : data.B) (w : data.M.Group) :
   data.chamberMapF₀ s (data.chamberMapF₀ s w) = data.chamberMapF₀ s w := by
   obtain hp | hn := data.positive_or_negative s w
   · rw [data.chamberMapF₀_pos hp, data.chamberMapF₀_pos hp]
@@ -140,37 +137,33 @@ private lemma chamberMapF₀_idempotent (s : data.B) (w : data.M.Group) :
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF₀_one (s : data.B) : data.chamberMapF₀ s 1 = 1 :=
+private lemma CoxeterComplexData.chamberMapF₀_one (s : data.B) : data.chamberMapF₀ s 1 = 1 :=
   data.chamberMapF₀_pos (data.one_in_positive s)
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF₀_simple (s : data.B) :
+private lemma CoxeterComplexData.chamberMapF₀_simple (s : data.B) :
   data.chamberMapF₀ s (data.cs.simple s) = 1 := by
   rw [data.chamberMapF₀_neg (data.simple_in_negative s),
     CoxeterSystem.simple_mul_simple_self]
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_two_to_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
+
+itself, namely $sw$ — the map is exactly two-to-one onto the positive half.
 -/
-/--
-itself, namely $sw$ — the map is exactly two-to-one onto the positive half. -/
--/
-private lemma chamberMapF₀_two_to_one (s : data.B) (w : data.M.Group)
+private lemma CoxeterComplexData.chamberMapF₀_two_to_one (s : data.B) (w : data.M.Group)
   (hw : data.chamberMapF₀ s w = w) :
   ∃! w', w' ≠ w ∧ data.chamberMapF₀ s w' = w := by
   have hp : data.inPositiveHalf s w := by
@@ -187,8 +180,9 @@ private lemma chamberMapF₀_two_to_one (s : data.B) (w : data.M.Group)
     obtain hp' | hn' := data.positive_or_negative s w'
     · rw [data.chamberMapF₀_pos hp'] at hw'eq; exact absurd hw'eq.symm (Ne.symm hw'ne)
     · rw [data.chamberMapF₀_neg hn'] at hw'eq
-      calc w' = data.cs.simple s * (data.cs.simple s * w') := by
-        rw [← mul_assoc, CoxeterSystem.simple_mul_simple_self, one_mul]
+      calc
+        w' = data.cs.simple s * (data.cs.simple s * w') := by
+          rw [← mul_assoc, CoxeterSystem.simple_mul_simple_self, one_mul]
         _ = data.cs.simple s * w := by rw [hw'eq]
 
 
@@ -196,8 +190,7 @@ private lemma chamberMapF₀_two_to_one (s : data.B) (w : data.M.Group)
 /--
 [no_pos_neg_down](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma no_pos_neg_down
-  [DecidableEq V]
+private lemma CoxeterComplexData.no_pos_neg_down
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -222,8 +215,7 @@ private lemma no_pos_neg_down
 /--
 [no_neg_pos_up](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma no_neg_pos_up
-  [DecidableEq V]
+private lemma CoxeterComplexData.no_neg_pos_up
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -245,22 +237,22 @@ private lemma no_neg_pos_up
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [chamberMapF₀_preserves_adj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
--/
+
 $f_0^s$ to chambers that are either equal or still adjacent — folds do not
-tear adjacencies apart. -/
-private lemma chamberMapF₀_preserves_adj (s : data.B) (w : data.M.Group) (t : data.B) :
+tear adjacencies apart.
+-/
+private lemma CoxeterComplexData.chamberMapF₀_preserves_adj (s : data.B) (w : data.M.Group) (t : data.B) :
   data.chamberOf (data.chamberMapF₀ s (w * data.cs.simple t)) =
     data.chamberOf (data.chamberMapF₀ s w) ∨
   data.cc.toSimplicialComplex.Adjacent
     (data.chamberOf (data.chamberMapF₀ s w))
     (data.chamberOf (data.chamberMapF₀ s (w * data.cs.simple t))) := by
-  obtain hp_w | hn_w <;> := data.positive_or_negative s w
-  obtain hp_wt | hn_wt <;> := data.positive_or_negative s (w * data.cs.simple t)
-  obtain h_up | h_down := data.cs.length_mul_simple w t
+  obtain hp_w | hn_w := data.positive_or_negative s w <;>
+    obtain hp_wt | hn_wt := data.positive_or_negative s (w * data.cs.simple t) <;>
+    obtain h_up | h_down := data.cs.length_mul_simple w t
   ·
     rw [data.chamberMapF₀_pos hp_w, data.chamberMapF₀_pos hp_wt]
     right; exact data.adj_of_mul_simple w t
@@ -269,7 +261,7 @@ private lemma chamberMapF₀_preserves_adj (s : data.B) (w : data.M.Group) (t : 
     right; exact data.adj_of_mul_simple w t
   ·
     rw [data.chamberMapF₀_pos hp_w, data.chamberMapF₀_neg hn_wt]
-    have hex := corollary_of_exchange data.cs data.exchange w s t hp_w h_up
+    have hex := corollary_of_exchange data.exchange w s t hp_w h_up
     obtain h_long | h_eq := hex
     · unfold inNegativeHalf at hn_wt
       rw [show data.cs.simple s * (w * data.cs.simple t) =
@@ -279,9 +271,9 @@ private lemma chamberMapF₀_preserves_adj (s : data.B) (w : data.M.Group) (t : 
       data.cs.simple s * w * data.cs.simple t from by group]
       exact congrArg data.chamberOf h_eq
   ·
-    exact (data.no_pos_neg_down s w t hp_w hn_wt h_down).elim
+    exact (data.no_pos_neg_down hp_w hn_wt h_down).elim
   ·
-    exact (data.no_neg_pos_up s w t hn_w hp_wt h_up).elim
+    exact (data.no_neg_pos_up hn_w hp_wt h_up).elim
   ·
     rw [data.chamberMapF₀_neg hn_w, data.chamberMapF₀_pos hp_wt]
     unfold inNegativeHalf at hn_w; unfold inPositiveHalf at hp_wt
@@ -293,7 +285,7 @@ private lemma chamberMapF₀_preserves_adj (s : data.B) (w : data.M.Group) (t : 
       rw [← mul_assoc, CoxeterSystem.simple_mul_simple_self, one_mul]; omega
     have h_swt_up : data.cs.length (data.cs.simple s * w * data.cs.simple t) =
       data.cs.length (data.cs.simple s * w) + 1 := by omega
-    have hex := corollary_of_exchange data.cs data.exchange (data.cs.simple s * w) s t
+    have hex := corollary_of_exchange data.exchange (data.cs.simple s * w) s t
       h_ssw h_swt_up
     obtain h_long | h_eq := hex
     · simp at h_long; omega
@@ -315,10 +307,10 @@ private lemma chamberMapF₀_preserves_adj (s : data.B) (w : data.M.Group) (t : 
 /--
 [left_mul_preserves_adj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma left_mul_preserves_adj
-  [DecidableEq V]
+private lemma CoxeterComplexData.left_mul_preserves_adj
   {data : CoxeterComplexData V}
-  {w a b : data.M.Group}
+  (w : data.M.Group)
+  (a b : data.M.Group)
 -- given
   (hadj : data.cc.toSimplicialComplex.Adjacent (data.chamberOf a) (data.chamberOf b)) :
 -- imply
@@ -331,46 +323,42 @@ private lemma left_mul_preserves_adj
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [conjugatedF₀_fixes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF₀_fixes (w : data.M.Group) (s : data.B) :
+private lemma CoxeterComplexData.conjugatedF₀_fixes (w : data.M.Group) (s : data.B) :
   data.conjugatedF₀ w s w = w := by
   simp [conjugatedF₀, data.chamberMapF₀_one, mul_one]
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [conjugatedF₀_folds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF₀_folds (w : data.M.Group) (s : data.B) :
+private lemma CoxeterComplexData.conjugatedF₀_folds (w : data.M.Group) (s : data.B) :
   data.conjugatedF₀ w s (w * data.cs.simple s) = w := by
   simp [conjugatedF₀, inv_mul_cancel_left, data.chamberMapF₀_simple, mul_one]
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [conjugatedF₀_idempotent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF₀_idempotent (w : data.M.Group) (s : data.B) (u : data.M.Group) :
+private lemma CoxeterComplexData.conjugatedF₀_idempotent (w : data.M.Group) (s : data.B) (u : data.M.Group) :
   data.conjugatedF₀ w s (data.conjugatedF₀ w s u) =
   data.conjugatedF₀ w s u := by
   simp [conjugatedF₀, data.chamberMapF₀_idempotent]
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [conjugatedF₀_not_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF₀_not_id (w : data.M.Group) (s : data.B) :
+private lemma CoxeterComplexData.conjugatedF₀_not_id (w : data.M.Group) (s : data.B) :
   ∃ u, data.conjugatedF₀ w s u ≠ u := by
   use w * data.cs.simple s
   rw [data.conjugatedF₀_folds]
@@ -383,15 +371,13 @@ private lemma conjugatedF₀_not_id (w : data.M.Group) (s : data.B) :
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [conjugatedF₀_two_to_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
+
+itself, namely $wsw^{-1}u$.
 -/
-/--
-itself, namely $wsw^{-1}u$. -/
--/
-private lemma conjugatedF₀_two_to_one (w : data.M.Group) (s : data.B)
+private lemma CoxeterComplexData.conjugatedF₀_two_to_one (w : data.M.Group) (s : data.B)
   (u : data.M.Group) (hu : data.conjugatedF₀ w s u = u) :
   ∃! u', u' ≠ u ∧ data.conjugatedF₀ w s u' = u := by
   have hv : data.chamberMapF₀ s (w⁻¹ * u) = w⁻¹ * u := by
@@ -424,15 +410,13 @@ private lemma conjugatedF₀_two_to_one (w : data.M.Group) (s : data.B)
 
 
 
-variable [DecidableEq V]
 variable (data : CoxeterComplexData V)
 /--
 [conjugatedF₀_preserves_adj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
+
+chambers $C_u, C_{us_t}$ go to chambers that are equal or still adjacent.
 -/
-/--
-chambers $C_u, C_{us_t}$ go to chambers that are equal or still adjacent. -/
--/
-private lemma conjugatedF₀_preserves_adj (w : data.M.Group) (s : data.B)
+private lemma CoxeterComplexData.conjugatedF₀_preserves_adj (w : data.M.Group) (s : data.B)
   (u : data.M.Group) (t : data.B) :
   data.chamberOf (data.conjugatedF₀ w s (u * data.cs.simple t)) =
     data.chamberOf (data.conjugatedF₀ w s u) ∨
@@ -453,8 +437,7 @@ private lemma conjugatedF₀_preserves_adj (w : data.M.Group) (s : data.B)
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -463,13 +446,12 @@ private lemma chamberMapF_eq
 -- imply
   data.chamberMapF₀ s w = w := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data hw
+  exact data.chamberMapF₀_pos hw
 
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq_2
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq_2
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -478,50 +460,46 @@ private lemma chamberMapF_eq_2
 -- imply
   data.chamberMapF₀ s w = data.cs.simple s * w := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data hw
+  exact data.chamberMapF₀_neg hw
 
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq_3
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq_3
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group} :
 -- imply
   data.chamberMapF₀ s (data.chamberMapF₀ s w) = data.chamberMapF₀ s w := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data s w
+  exact data.chamberMapF₀_idempotent s w
 
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq_4
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq_4
   {data : CoxeterComplexData V}
   {s : data.B} :
 -- imply
   data.chamberMapF₀ s 1 = 1 := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data s
+  exact data.chamberMapF₀_one s
 
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq_5
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq_5
   {data : CoxeterComplexData V}
   {s : data.B} :
 -- imply
   data.chamberMapF₀ s (data.cs.simple s) = 1 := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data s
+  exact data.chamberMapF₀_simple s
 
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq_6
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq_6
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -530,13 +508,12 @@ private lemma chamberMapF_eq_6
 -- imply
   ∃! w', w' ≠ w ∧ data.chamberMapF₀ s w' = w := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data s w hw
+  exact data.chamberMapF₀_two_to_one s w hw
 
 /--
 [chamberMapF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma chamberMapF_eq_7
-  [DecidableEq V]
+private lemma CoxeterComplexData.chamberMapF_eq_7
   {data : CoxeterComplexData V}
   {s : data.B}
   {w : data.M.Group}
@@ -544,39 +521,36 @@ private lemma chamberMapF_eq_7
 -- imply
   data.chamberOf (data.chamberMapF₀ s (w * data.cs.simple t)) = data.chamberOf (data.chamberMapF₀ s w) ∨ data.cc.toSimplicialComplex.Adjacent (data.chamberOf (data.chamberMapF₀ s w)) (data.chamberOf (data.chamberMapF₀ s (w * data.cs.simple t))) := by
 -- proof
-  apply CoxeterComplexData.chamberMapF data s w t
+  exact data.chamberMapF₀_preserves_adj s w t
 
 /--
 [conjugatedF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF_eq
-  [DecidableEq V]
+private lemma CoxeterComplexData.conjugatedF_eq
   {data : CoxeterComplexData V}
   {w : data.M.Group}
   {s : data.B} :
 -- imply
   data.conjugatedF₀ w s w = w := by
 -- proof
-  apply CoxeterComplexData.conjugatedF data w s
+  exact data.conjugatedF₀_fixes w s
 
 /--
 [conjugatedF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF_eq_2
-  [DecidableEq V]
+private lemma CoxeterComplexData.conjugatedF_eq_2
   {data : CoxeterComplexData V}
   {w : data.M.Group}
   {s : data.B} :
 -- imply
   data.conjugatedF₀ w s (w * data.cs.simple s) = w := by
 -- proof
-  apply CoxeterComplexData.conjugatedF data w s
+  exact data.conjugatedF₀_folds w s
 
 /--
 [conjugatedF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF_eq_3
-  [DecidableEq V]
+private lemma CoxeterComplexData.conjugatedF_eq_3
   {data : CoxeterComplexData V}
   {w : data.M.Group}
   {s : data.B}
@@ -584,26 +558,24 @@ private lemma conjugatedF_eq_3
 -- imply
   data.conjugatedF₀ w s (data.conjugatedF₀ w s u) = data.conjugatedF₀ w s u := by
 -- proof
-  apply CoxeterComplexData.conjugatedF data w s u
+  exact data.conjugatedF₀_idempotent w s u
 
 /--
 [conjugatedF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF_eq_4
-  [DecidableEq V]
+private lemma CoxeterComplexData.conjugatedF_eq_4
   {data : CoxeterComplexData V}
   {w : data.M.Group}
   {s : data.B} :
 -- imply
   ∃ u, data.conjugatedF₀ w s u ≠ u := by
 -- proof
-  apply CoxeterComplexData.conjugatedF data w s
+  exact data.conjugatedF₀_not_id w s
 
 /--
 [conjugatedF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF_eq_5
-  [DecidableEq V]
+private lemma CoxeterComplexData.conjugatedF_eq_5
   {data : CoxeterComplexData V}
   {w : data.M.Group}
   {s : data.B}
@@ -613,13 +585,12 @@ private lemma conjugatedF_eq_5
 -- imply
   ∃! u', u' ≠ u ∧ data.conjugatedF₀ w s u' = u := by
 -- proof
-  apply CoxeterComplexData.conjugatedF data w s u hu
+  exact data.conjugatedF₀_two_to_one w s u hu
 
 /--
 [conjugatedF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/CoxeterComplexFoldings.lean)
 -/
-private lemma conjugatedF_eq_6
-  [DecidableEq V]
+private lemma CoxeterComplexData.conjugatedF_eq_6
   {data : CoxeterComplexData V}
   {w : data.M.Group}
   {s : data.B}
@@ -628,7 +599,7 @@ private lemma conjugatedF_eq_6
 -- imply
   data.chamberOf (data.conjugatedF₀ w s (u * data.cs.simple t)) = data.chamberOf (data.conjugatedF₀ w s u) ∨ data.cc.toSimplicialComplex.Adjacent (data.chamberOf (data.conjugatedF₀ w s u)) (data.chamberOf (data.conjugatedF₀ w s (u * data.cs.simple t))) := by
 -- proof
-  apply CoxeterComplexData.conjugatedF data w s u t
+  exact data.conjugatedF₀_preserves_adj w s u t
 
 
 -- created on 2026-10-23

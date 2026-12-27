@@ -1,3 +1,4 @@
+import Lemma.Matrix.BandPart.eq.TriuTril_Neg
 import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
 open Matrix Hyperreal Vector
 open scoped Matrix
@@ -22,11 +23,10 @@ private lemma main
   (A : ℝ ^ [n, n])
   (V : ℝ ^ [n, d_z]) :
 -- imply
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
-    (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ*
-        V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ [n, d_z]) := by
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z]) ≈
+    ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ* V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ [n, d_z]) := by
 -- proof
+  rw [← BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ [n, n])]
   convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS (u := 0) A V using 1
   congr
   funext i j
@@ -35,10 +35,9 @@ private lemma main
   simp only [GetElem.fin, Nat.add_zero]
   refine congrArg (fun z : ℤ =>
     Hyperreal.ofReal
-      (((Function.getSliceFin A[i] ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩).softmax ᵥ*
-          Function.getSliceFin V ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩) j)) ?_
+      (((Function.getSliceFin A[i] ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩).softmax ᵥ* Function.getSliceFin V ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩) j)) ?_
   simp
 
 
 -- created on 2026-12-06
--- updated on 2026-12-14
+-- updated on 2026-12-26

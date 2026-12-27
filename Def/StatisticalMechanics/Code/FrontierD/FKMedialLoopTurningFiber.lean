@@ -22,9 +22,11 @@ variable {T : EvenTorus}
 
 namespace FKMedialTurningFiber
 
+@[expose]
 def turnSign (pairing incoming : Bool) : Int :=
   if pairing = incoming then 1 else -1
 
+@[expose]
 def vertexTurn (pairing : Bool) (a : SixVertexArrows T) (v : T.Vertex) : Int :=
   turnSign pairing (fkLoopWestIncoming a v) +
     turnSign pairing (fkLoopEastIncoming a v)

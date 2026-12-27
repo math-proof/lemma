@@ -1,6 +1,7 @@
 import Def.LinearAlgebra.Matrix.Permutation
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
+import Lemma.Nat.Delta.eq.Ite
 open Matrix
 
 
@@ -20,7 +21,11 @@ private lemma main
   have mulv : ∀ (i j : Fin (n + 1)) (y : Fin (n + 1) → ℂ), swapMatrix i j *ᵥ y = y ∘ Equiv.swap i j := by
     intro i j y
     funext a
-    simp [swapMatrix, Matrix.mulVec, dotProduct]
+    simp only [Matrix.mulVec, dotProduct, swapMatrix, Matrix.of_apply]
+    simp only [Nat.Delta.eq.Ite, Nat.cast_ite, Nat.cast_one, Nat.cast_zero,
+      ite_mul, one_mul, zero_mul]
+    rw [Finset.sum_ite_eq_of_mem Finset.univ (Equiv.swap i j a) y (Finset.mem_univ _)]
+    simp only [Function.comp_apply]
   have idx : ∀ (y : Fin (n + 1) → ℕ) (c : ℕ) (q : Fin (n + 1)), Function.Injective y → y q = c →
       Fin.ofNat (n + 1) (∑ k : Fin (n + 1), (if y k = c then 1 else 0) * (k : ℕ)) = q := by
     intro y c q hy hq

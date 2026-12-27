@@ -26,6 +26,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def kc3_ul_witUpDart : Dart := mkDart ![1, 0] ![0, 1] (by decide)
 
 end Walls

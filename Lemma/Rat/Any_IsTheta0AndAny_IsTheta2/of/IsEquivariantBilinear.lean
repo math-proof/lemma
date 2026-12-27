@@ -3,7 +3,7 @@ import Initialize.Tactic.Attr.Basic
 import Theorem.Submodule.ContinuousH2
 import Theorem.Rep.ContinuousH2Map
 import Theorem.Rep.ContinuousH1
-import Lemma.Rep.CupProduct
+import Lemma.Category.CupProduct
 import Def.GroupCohomology_ContinuousDuality
 import Theorem.Int.P2MUtil
 open CategoryTheory groupCohomology

@@ -1,4 +1,5 @@
-import Lemma.ContinuousMap.ModuleTopologyBridge
+import Instance.M4aHerbrand_OpenMappingBridge
+import Lemma.Real.ModuleTopologyBridge
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.RingTheory.TensorProduct.Free

@@ -3,7 +3,9 @@ public import Def.StatisticalMechanics.Code.Universality.IsingFermionicMedialCom
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFiniteDuality
 public import Theorem.StatisticalMechanics.Code.Lattice.EarContraction.Part9
 public import Mathlib.Combinatorics.SimpleGraph.Matching
-public import Inductive.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part4
+public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part12
+public import Inductive.StatMech.Universality.FKIsingSquareEdgeEndpoint.tailtail
+public import Inductive.StatMech.Universality.FKIsingSquareCornerTurn.counterclockwisecounterclockwise
 
 
 @[expose] public section

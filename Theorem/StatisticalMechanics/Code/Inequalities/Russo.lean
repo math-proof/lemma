@@ -45,7 +45,7 @@ lemma hasDerivAt_edgeWeight (ω : ConfigSpace E) (e : E) (p : ℝ) :
   · simp only [h, if_true]; exact hasDerivAt_id p
   · simp only [h]
     have : HasDerivAt (fun p : ℝ => 1 - p) (-1) p := by
-      simpa using (hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)
+      simpa using (hasDerivAt_id p).const_sub (1 : ℝ)
     simpa using this
 
 

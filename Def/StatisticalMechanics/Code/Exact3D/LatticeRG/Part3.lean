@@ -23,6 +23,7 @@ namespace Exact3D
 open StatMech.Lattice
 
 
+@[expose]
 def deterministicKernel {d : ℕ} (scale : BlockScale)
     (coarse : ConfigSpace (Site d) → ConfigSpace (BlockIndex d)) :
     BlockSpinKernel d where

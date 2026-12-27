@@ -2,8 +2,8 @@ import Mathlib
 import Class.AlgebraicCurve_LocalResidue
 import Instance.AlgebraicCurve_IsCurveOver
 import Class.AlgebraicCurve_DivisorPushPull
-import Lemma.Valuation.PlaceCompletion
-import Lemma.AdicCompletion.CanonicalLocalResidueInstanceV2
+import Lemma.Ideal.PlaceCompletion
+import Lemma.Ideal.CanonicalLocalResidueInstanceV2
 import Def.AlgebraicCurve_WeilOfKaehler
 
 set_option autoImplicit false

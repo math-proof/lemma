@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Appendix_A_7.Part2
+import Theorem.Analysis.Appendix_A_7
+import Abbrev.NewInt.FunctionNewInt.Eq
 
 
 /--

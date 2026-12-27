@@ -21,8 +21,9 @@ private lemma main
   intro b
   have hband :
     (𝟙[n, n] : ℝ* ^ [n, n]).tril =
-      (𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 :=
-    (BandPart.of.Ge_Sub_1 h).symm
+      (𝟙[n, n] : ℝ* ^ [n, n]).tril.triu (-l) :=
+    (BandPart.of.Ge_Sub_1 h).symm.trans
+      (BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ [n, n]))
   rw [hband]
   refine (XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1 (l := l) Q[b] K[b] V[b]).trans (XEq.of.Eq ?_)
   refine congrArg (fun A : ℝ ^ [n, d_z] => (A : ℝ* ^ [n, d_z])) ?_
@@ -32,4 +33,4 @@ private lemma main
 
 
 -- created on 2024-02-29
--- updated on 2026-12-25
+-- updated on 2026-12-26

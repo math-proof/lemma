@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import torch
 from torch import Tensor
 
 from .embed import TreePositionEmbedding
-from .model import TreeTransformerClassifier
+from .model import TreeTransformerClassifier, TreeTransformerConfig
+from .sections import LEMMA_SECTIONS, lemma_sections
 
 
 def random_forest(
@@ -73,10 +75,15 @@ def main() -> None:
             raise SystemExit("I_d gradient through the inverse is zero")
         print(f"inverse gradient activation={activation!r} ok")
 
+    sections = lemma_sections(Path(__file__).resolve().parents[2] / "Lemma")
+    assert len(sections) == 25 and tuple(sections) == LEMMA_SECTIONS
+    legacy = TreeTransformerConfig(id2label={"0": "Nat", "1": "AbsoluteValue"})
+    assert legacy.label2id == {"Nat": 0, "AbsoluteValue": 1}
+    assert legacy.num_classes == legacy.num_labels == 2
+    assert TreeTransformerConfig(num_classes=3).num_labels == 3
     features, parent, child, mask = random_forest(4, 12, 4, feat=6, generator=gen)
     model = TreeTransformerClassifier(
         in_features=6,
-        num_classes=3,
         d_model=16,
         pos_dim=16,
         max_children=4,
@@ -85,7 +92,10 @@ def main() -> None:
         dropout=0.0,
     )
     logits = model(features=features, parent=parent, child_index=child, mask=mask).logits
-    labels = torch.randint(0, 3, (features.shape[0],), generator=gen)
+    assert logits.shape == (features.shape[0], len(sections))
+    assert model.config.id2label == dict(enumerate(sections))
+    assert model.config.label2id == {name: i for i, name in enumerate(sections)}
+    labels = torch.randint(0, len(sections), (features.shape[0],), generator=gen)
     loss = torch.nn.functional.cross_entropy(logits, labels)
     loss = loss + model.auxiliary_loss(parent, child, mask)
     loss.backward()
@@ -135,8 +145,8 @@ def typed_checks() -> None:
     from .input_layer import flatten_tree
     from .lean_types import CLASS_INDEX, NUM_TYPES, type_of_head
 
-    if NUM_TYPES != 232:
-        raise SystemExit(f"expected 232 Lean* classes, got {NUM_TYPES}")
+    if NUM_TYPES != 231 or len(CLASS_INDEX) != NUM_TYPES:
+        raise SystemExit(f"expected 231 distinct Lean* constructors, got {len(CLASS_INDEX)}")
     if type_of_head("LeanColon") != CLASS_INDEX["LeanColon"]:
         raise SystemExit("LeanColon type mismatch")
     if type_of_head("LeanAdd2") != CLASS_INDEX["LeanAdd"]:

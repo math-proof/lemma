@@ -1,11 +1,10 @@
 module
 public import Mathlib
-public import Theorem.Ideal.SmallExtensionTangent
 public import Def.Ideal_SmallExtensionTangent
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 -- Carved from Lemma/Definitions/Def_IsLocalRing_SmallExtensionTangent.lean: instance decls only.
 

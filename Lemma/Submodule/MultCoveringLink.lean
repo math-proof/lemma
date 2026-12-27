@@ -1,4 +1,4 @@
-import Lemma.LaurentSeries.MultCoveringFamily
+import Lemma.PowerSeries.MultCoveringFamily
 
 set_option autoImplicit false
 

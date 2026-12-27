@@ -43,6 +43,7 @@ noncomputable def bc19_AFan_of_family {A S R : Set V}
       exact F.hdisj hij (hqsub i hzi) (hqsub j hzj) }
 
 
+@[expose]
 noncomputable def bc19_match [Fintype V] {A B S RA RB : Set V} (hS : S.ncard = k)
     (FA : bc19_AFan G A S RA k) (FB : bc19_AFan G B S RB k) : Fin k → Fin k :=
   fun i => (bc19_AFan_c_cover hS FB (FA.c i) (FA.hc i)).choose

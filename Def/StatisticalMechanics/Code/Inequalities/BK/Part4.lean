@@ -25,6 +25,7 @@ open ConfigSpace
 variable {E F : Type*}
 
 
+@[expose]
 def cfgEquiv (e : E ≃ F) : ConfigSpace F ≃ ConfigSpace E where
   toFun ω := fun x => ω (e x)
   invFun ω := fun y => ω (e.symm y)

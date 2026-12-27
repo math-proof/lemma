@@ -26,6 +26,7 @@ namespace FK
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def fkMeanOpenCount (p q : ℝ) : ℝ :=
   ∑ ω : ConfigSpace (Sym2 V), (chOpenCount G ω : ℝ) * fkProb G p q ω
 

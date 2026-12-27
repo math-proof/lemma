@@ -27,6 +27,7 @@ namespace Ising
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 
+@[expose]
 def IsSpinMonomial (f : ConfigSpace V → ℝ) : Prop :=
   ∃ m : V → ℕ, ∀ s, f s = monomial m s
 

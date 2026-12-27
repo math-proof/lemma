@@ -20,6 +20,7 @@ namespace StatMech.Ising
 
 noncomputable section
 
+@[expose]
 def rectangularPrismSpin {m n h : Nat}
     (sigma : RectangularPrismConfig m n h)
     (x : Fin m) (y : Fin n) (z : Fin (2 * h + 1)) : Real :=
@@ -82,22 +83,26 @@ def rectangularPrismTwistedEnergy (J : Real) {m n h : Nat}
     2 * J * rectangularPrismInterfaceInteraction sigma
 
 
+@[expose]
 def rectangularPrismPlusPartition
     (J beta : Real) (m n h : Nat) : Real :=
   Z beta (rectangularPrismPlusEnergy J : RectangularPrismConfig m n h -> Real)
 
 
+@[expose]
 def rectangularPrismTwistedPartition
     (J beta : Real) (m n h : Nat) : Real :=
   Z beta (rectangularPrismTwistedEnergy J : RectangularPrismConfig m n h -> Real)
 
 
+@[expose]
 def rectangularDobrushinFreeEnergy
     (J beta : Real) (m n h : Nat) : Real :=
   Real.log (rectangularPrismPlusPartition J beta m n h) -
     Real.log (rectangularPrismTwistedPartition J beta m n h)
 
 
+@[expose]
 def rectangularDobrushinArray
     (J beta : Real) (m n : Nat) : Real :=
   rectangularDobrushinFreeEnergy J beta m n (max m n)

@@ -16,7 +16,7 @@ private lemma main
   (θ : Fin d → ℝ) :
 -- imply
   θ.rotary i j =
-    θ.sin ⟨j, hj⟩ * (KroneckerDelta (α := Fin d) ⟨(i : ℕ) - d, by omega⟩ ⟨j, hj⟩ : ℝ) := by
+    θ.sin ⟨j, hj⟩ * (Bool.toNat ((⟨(i : ℕ) - d, by omega⟩ : Fin d) = ⟨j, hj⟩) : ℝ) := by
 -- proof
   rw [Rotary.eq.VstackHstackSSMulS_1]
   simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply, dite_eq_right (not_lt.mpr hi),

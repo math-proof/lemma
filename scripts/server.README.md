@@ -48,10 +48,9 @@ procedures of lemmaPath.js, given a lean file:
 - determine the section domain of the lean file, say, $section
 - the path tokens for its given assumptions, say, $givens, imploded with \`.\`
 - the path tokens for its imply conclusion, say $imply, considering the cases:
-   - imply conclusion is conjunction, imply **must** be split into two or more parts with respective path tokens
-   - For the binary relationships documented below, always use the infix form; other conclusions use the flat token.
-   - neither the case above, one single prefix path token must be suggested for thie imply conclusion
-- suggest a final file path : $section.$imply.of.$givens
+   - imply conclusion is a top-level conjunction, imply **must** be split into two or more parts, each represented by one prefix path token and joined by the reserved `et` marker: `prefixToken.et.prefixToken`
+   - For a single binary relation documented below, use the infix form `left.relation.right`; for a single non-binary conclusion, use the flat token.
+- suggest a final file path : $section.$imply.$givens
 - given another suggested path, tell if the suggested path is consistent with its lean code , print its the report in a markdown match table
 
 # Lemma Naming Convention
@@ -62,7 +61,7 @@ The `givenCondition`s are listed using DeBruijn, in the reverse order as indexed
 unless otherwise stated, e.g.: constructor order wherein `givenCondition`s are listed according
 to the parameter order of the constructor indicated by `implyCondition`.
 If `implyCondition` is a conjunction, it is written as:
-`implyCondition.implyCondition...implyCondition.of.givenCondition.givenCondition...givenCondition`
+`implyCondition.et.implyCondition...et.implyCondition.givenCondition.givenCondition...givenCondition`
 
 ## CamelCase
 

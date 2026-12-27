@@ -22,7 +22,7 @@ private lemma get_shift_mul
       d.interleave (α := α) (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) j := by
   simp only [Matrix.mul_apply, GetShiftMatrix.eq.DeltaShiftRow]
   have hterm (k : Fin (d + d)) :
-    (KroneckerDelta (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) k : α) *
+    (Bool.toNat ((i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) = k) : α) *
         d.interleave (α := α) k j =
       if k = i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩ then
         d.interleave (α := α) (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) j

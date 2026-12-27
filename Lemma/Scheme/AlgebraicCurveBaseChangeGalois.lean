@@ -2,7 +2,7 @@ module
 public import Def.AlgebraicCurve_BaseChangeGalois
 public import Def.AlgebraicCurve_BaseChangeGalois_TorsionRep
 public import Instance.AlgebraicCurve_BaseChangeGalois
-public import Lemma.Valuation.DivisorClassGroup
+public import Lemma.Ideal.DivisorClassGroup
 public import Mathlib.Algebra.Ring.Action.End
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 set_option autoImplicit false

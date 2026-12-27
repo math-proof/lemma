@@ -25,6 +25,7 @@ open StatMech.Lattice
 attribute [local instance] Classical.propDecidable
 
 
+@[expose]
 def jcw_shiftFace : Site 2 → Prop := fun f => f = ![0, 1]
 
 

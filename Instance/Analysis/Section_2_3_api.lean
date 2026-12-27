@@ -1,5 +1,8 @@
 module
-public import Instance.Analysis.Section_2_3.Part2
+public import Mathlib
+public import Instance.Analysis.Section_2_2_api
+public import Abbrev.Analysis.Section_2_3.Part2
+public import Instance.HomogeneousPow.Nat
 public import Lemma.Nat.EqMul__0
 public import Theorem.Nat.Mul.eq.AddMul
 public import Theorem.Nat.Mul1.eq.Add0

@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LaurentSeries.CharPReduction
+import Lemma.PowerSeries.CharPReduction
 import Lemma.MvPolynomial.NodeLocalized
 import Lemma.Polynomial.LambdaSeries
 import Def.ModularCurve_LambdaNodeLocalized

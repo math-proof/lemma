@@ -21,11 +21,11 @@ private lemma main
         intro hswap
         apply he
         rw [← hswap, Equiv.swap_apply_self]
-      simp [KroneckerDelta, hne]
+      simp [ hne]
     ·
       apply absurd (Finset.mem_univ _) h
     ·
-      simp [KroneckerDelta, Equiv.swap_apply_self]
+      simp [ Equiv.swap_apply_self]
   rw [vm, ← Finset.image_image, Finset.image_univ_equiv]
 
 

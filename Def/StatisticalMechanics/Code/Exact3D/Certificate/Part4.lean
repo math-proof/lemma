@@ -20,16 +20,19 @@ namespace Exact3D
 
 namespace RGCertificate
 
+@[expose]
 def FiniteCaseChecks {ι : Type*} {M : CriticalModel ι}
     (_C : RGCertificate M) : Prop :=
   True
 
 
+@[expose]
 def TailBounds {ι : Type*} {M : CriticalModel ι}
     (_C : RGCertificate M) : Prop :=
   True
 
 
+@[expose]
 def HyperbolicSplitting {ι : Type*} {M : CriticalModel ι}
     (C : RGCertificate M) : Prop :=
   1 < C.thermalEigenvalue

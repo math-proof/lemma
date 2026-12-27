@@ -17,11 +17,13 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 noncomputable def sixVertexWidthSectorTopEigenvalue
     (N : ℕ) (c : ℝ) (n : Fin (N + 1)) : ℝ :=
   sixVertexSectorTopEigenvalue N n (sixVertexWidthSectorIndex_le N n) c
 
 
+@[expose]
 noncomputable def sixVertexWidthTopEigenvalue (N : ℕ) (c : ℝ) : ℝ :=
   (Finset.univ.image (sixVertexWidthSectorTopEigenvalue N c)).max'
     (Finset.image_nonempty.mpr Finset.univ_nonempty)

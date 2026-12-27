@@ -39,11 +39,13 @@ open StatMech.Percolation (origin percolationEvent mem_percolationEvent)
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 noncomputable def canonicalPrimalEdgeFinset (hfin : (cluster 2 ω (origin 2)).Finite) :
     Finset (Sym2 (Site 2)) :=
   ((canonicalContourDarts (ω := ω) hfin).map dartPrimalEdge).toFinset
 
 
+@[expose]
 def closedDartContourEvent (hfin : (cluster 2 ω (origin 2)).Finite) :
     Set (ConfigSpace (Sym2 (Site 2))) :=
   {η | ∀ D ∈ canonicalContourDarts (ω := ω) hfin, η (dartPrimalEdge D) = false}

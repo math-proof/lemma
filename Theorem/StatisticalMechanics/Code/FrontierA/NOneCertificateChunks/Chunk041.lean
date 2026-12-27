@@ -1,6 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore.Part3
+public meta import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCertificateCore.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.NOneCertificateChunks.Chunk041
+public meta import Def.StatisticalMechanics.Code.FrontierA.NOneCertificateChunks.Chunk041
 
 
 public section
@@ -18,18 +20,16 @@ namespace StatMech.FrontierA.NOneSymmetricMeanCertificate
 set_option maxRecDepth 1000000 in
 theorem vCounts82_checked :
     rawMomentVCounts 82 = generatedVCounts82 := by
-  rfl
+  native_decide
 
 set_option maxRecDepth 1000000 in
 theorem qCounts82_checked :
     rawMomentQCounts 82 = generatedQCounts82 := by
-  rfl
+  native_decide
 
 set_option maxRecDepth 1000000 in
 theorem stateCoefficients82_checked :
     rawMomentStateCoefficientList 82 = generatedStateCoefficients82 := by
-  unfold rawMomentStateCoefficientList
-  rw [vCounts82_checked, qCounts82_checked]
-  rfl
+  native_decide
 
 end StatMech.FrontierA.NOneSymmetricMeanCertificate

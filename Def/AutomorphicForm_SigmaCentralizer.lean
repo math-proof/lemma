@@ -33,4 +33,4 @@ def sigmaCentralizer (σ : G →* G) (δ : G) : Subgroup G where
       _ = a⁻¹ * (a * δ) := by rw [h2]
       _ = δ := by group
 
-end
+end AutomorphicForm

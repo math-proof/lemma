@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FiniteTensorCategory.lean -/
 
 /-
@@ -45,6 +46,8 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part10
 public import Instance.HasK0BimoduleStructure.Type
+public import Class.CategoryTheory.HasRegularObject.Type.Category.MonoidalCategory
+public import Class.CategoryTheory.HasSimpleSocleProperty.Type.Category.HasZeroMorphisms.HasBinaryBiproducts
 public section
 set_option maxHeartbeats 800000
 
@@ -63,21 +66,6 @@ variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [FiniteTensorCateg
 section SimpleLemmas
 
 variable {C : Type u} [Category.{v} C]
-
-attribute [instance] FiniteTensorCategoryData.ι_fintype
-  FiniteTensorCategoryData.ι_decidableEq FiniteTensorCategoryData.ι_nonempty
-
-/-- Every indecomposable projective object contains a simple subobject (its socle is
-simple). -/
-class HasSimpleSocleProperty (C : Type u) [Category.{v} C]
-    [HasZeroMorphisms C] [HasBinaryBiproducts C] : Prop where
-  simple_socle : ∀ (P : C) [Projective P],
-    Indecomposable P → ∃ (S : C) (_ : Simple S) (ι : S ⟶ P), Mono ι
-
-/-- A monoidal category equipped with the FP data needed to define a regular object. -/
-class HasRegularObject (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] where
-  fpData : FiniteTensorCategoryFPData
 
 end SimpleLemmas
 end FiniteTensorCategoryLemmas

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.FormalGroup.NSeries
+import Lemma.PowerSeries.NSeries
 open FormalGroup
 
 

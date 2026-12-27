@@ -42,7 +42,10 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Class.CategoryTheory.HasTensorProjectiveProperty.Type.Category.MonoidalCategory.HasZeroMorphisms
+public import Instance.HasTensorProjectiveProperty.Type
+public import Class.CategoryTheory.HasDualProjectiveProperty.Type.Category.MonoidalCategory.HasZeroMorphisms.RigidCategory
 public import Instance.HasDualProjectiveProperty.Type
 public section
 set_option maxHeartbeats 800000

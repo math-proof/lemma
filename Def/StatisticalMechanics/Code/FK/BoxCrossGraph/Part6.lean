@@ -30,6 +30,7 @@ namespace FK
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def crossWiredGraph (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n))) :
     SimpleGraph (boxVerts d (n+1)) :=
   wiredGraph (boxGraph d (n+1)) (innerBdry d n) (crossExt d n ω)

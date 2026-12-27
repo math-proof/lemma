@@ -28,6 +28,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def revCount (K : Set (Site 2)) (a : {e : Dart // IsBoundaryDart K e}) : ℤ :=
   totalTurnZ K a.1 (dartOrbitPeriod K a) / 4
 

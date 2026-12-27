@@ -9,7 +9,6 @@ public import Lemma.Nat.Four.ne.Zero
 public import Lemma.Nat.Eq.of.Eq_Nat_succ_cancel
 public import Lemma.Nat.Ne_Nat_succ_ne_succ
 public import Lemma.Nat.Six.ne.Two
-public import Lemma.Nat.Ne62
 public import Lemma.Nat.All.of.All_Nat_induction
 public import Lemma.Nat.EqRecurseNat0
 public import Lemma.Nat.EqRecurse
@@ -37,7 +36,7 @@ abbrev Nat.succ_ne_succ (n m : Nat) : n ≠ m → n++ ≠ m++ := _root_.Nat.Ne_N
 
 abbrev Nat.six_ne_two : (6 : Nat) ≠ 2 := _root_.Nat.Six.ne.Two
 
-abbrev Nat.six_ne_two' : (6 : Nat) ≠ 2 := _root_.Nat.Ne62
+abbrev Nat.six_ne_two' : (6 : Nat) ≠ 2 := _root_.Nat.Six.ne.Two
 
 abbrev Nat.induction (P : Nat → Prop) (hbase : P 0) (hind : ∀ n, P n → P (n++)) : ∀ n, P n :=
   _root_.Nat.All.of.All_Nat_induction P hbase hind

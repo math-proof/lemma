@@ -3,7 +3,7 @@ import Initialize.Tactic.Attr.Basic
 import Def.Combinatorics.Young.PieriJacobiTrudi.Part32
 import Lemma.Matrix.LGV2
 import Lemma.MvPolynomial.OmegaInvolution
-import Lemma.Partition.NPartition
+import Lemma.Nat.NPartition
 import Theorem.MvPolynomial.LittlewoodRichardson
 open SymmetricFunctions
 open SymmetricFunctions.NPartition

@@ -792,7 +792,6 @@ def Expr.latexFormat : Expr → String
           )
           s!"\\left[%s < %s\\right] {arg}"
         | `letFun => "{\\begin{align*}&{\\color{blue}let}\\ %s : %s := ⋯\\\\&%s\\end{align*}}"
-        | `KroneckerDelta => "\\delta_{%s %s}"
         | `chiSquare
         | `Real.chiSquare =>
           -- Real.chiSquare / chiSquare n -> \\mathcal{X}^{2}\\left(n\\right) (bare -> \\mathcal{X}^{2})

@@ -668,24 +668,34 @@ export class LeanLet extends LeanTacticSyntax {
 
     /**
      * Term-mode `let x := v; body` (e.g. a binder type `(h : let r := f; P r)`, or the rhs of `:=`):
-     * the `;` ends the value and starts the body, which becomes `args[1]` (`this.semicolon` is set).
+     * a semicolon or aligned newline ends the value and starts the body in `args[1]`.
      * Without this, the `;` bubbles up to the enclosing `( … )` and splits the binder into
      * `LeanSemicolon`, losing the hypothesis.
      * In tactic position (`LeanStatements`, `by`, `·` blocks…) the `;` still separates tactics.
      */
+    startTermBody(indent, newlineCount = 0) {
+        const body = new L.LeanCaret(indent, this.args[0].level);
+        if (newlineCount) {
+            this.bodyBreak = '\n'.repeat(newlineCount) + ' '.repeat(indent);
+            body.stampFollowingLine(newlineCount - 1);
+        } else this.semicolon = true;
+        this.push(body);
+        return body;
+    }
+
+    get hasTermBody() {
+        return this.semicolon || !!this.bodyBreak;
+    }
+
     insert_semicolon(caret) {
-        if (caret === this.args[0] && this.args.length === 1 && this.is_term()) {
-            const c = new L.LeanCaret(this.indent, caret.level);
-            this.semicolon = true;
-            this.push(c);
-            return c;
-        }
+        if (caret === this.args[0] && this.args.length === 1 && this.is_term())
+            return this.startTermBody(this.indent);
         return super.insert_semicolon(caret);
     }
 
     /** `(h : let r := f; P r)` is a hypothesis iff its body `P r` is a proposition. */
     isProp(vars) {
-        if (this.semicolon && this.args.length === 2) return this.args[1].isProp(vars);
+        if (this.hasTermBody && this.args.length === 2) return this.args[1].isProp(vars);
         return super.isProp(vars);
     }
 
@@ -694,7 +704,7 @@ export class LeanLet extends LeanTacticSyntax {
         const parent = this.parent;
         if (parent instanceof L.LeanColon || parent instanceof L.LeanAssign) return parent.rhs === this;
         if (parent instanceof L.LeanParenthesis) return true;
-        if (parent instanceof LeanLet) return parent.semicolon === true && parent.args[1] === this;
+        if (parent instanceof LeanLet) return parent.hasTermBody && parent.args[1] === this;
         // `(h :⏎    let r := f; P r)`: the newline after `:` wraps the type in `LeanStatements`
         // (the lemma's own `:⏎ let …` conclusion is not affected: its colon is not inside `( … )` / `have`)
         if (parent instanceof L.LeanStatements) {
@@ -749,8 +759,11 @@ export class LeanLet extends LeanTacticSyntax {
 
     latexFormat() {
         const head = `{\\color{#00f}${this.command}${this.inst ? 'I' : ''}}\\ `;
-        // term-mode `let x := v; body`
-        if (this.semicolon && this.args.length === 2) return head + '%s;\\ %s';
+        if (this.hasTermBody && this.args.length === 2) {
+            if (this.semicolon) return head + '%s;\\ %s';
+            // Align the complete binding and body, keeping the value beside :=.
+            return '\\begin{aligned}&' + head + '%s\\\\&\\quad %s\\end{aligned}';
+        }
         return head + Array(this.args.length).fill('%s').join('\\ ');
     }
 
@@ -791,7 +804,7 @@ export class LeanLet extends LeanTacticSyntax {
     get stack_priority() {
         // term-mode `let x := v; body`: the body extends as far as possible, but a trailing `:=` / `where`
         // (`have h : let x := v; P x := proof`) belongs to the enclosing declaration
-        return this.semicolon ? 18 : 7;
+        return this.hasTermBody ? 18 : 7;
     }
 
     /** `let := v` / `have : T := v`: no name before `:=` / `:` */
@@ -807,7 +820,7 @@ export class LeanLet extends LeanTacticSyntax {
         const parts = [];
         for (const arg of this.args) {
             if (arg instanceof L.LeanCaret);
-            else if (this.semicolon && arg === this.args[1]) parts.push('; '); // term-mode `let x := v; body`
+            else if (this.hasTermBody && arg === this.args[1]) parts.push(this.bodyBreak ?? '; '); // term-mode `let x := v; body`
             else if (arg === this.args[0] && this.anonymous()) parts.push(''); // `let : T := v` / `letI := inst`
             else if (
                 arg instanceof L.LeanSequentialTacticCombinator &&

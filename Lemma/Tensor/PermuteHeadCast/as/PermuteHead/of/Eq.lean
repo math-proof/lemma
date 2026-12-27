@@ -1,6 +1,9 @@
 import Theorem.SEq.SEq.Type
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 
 
 /--

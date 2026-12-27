@@ -27,10 +27,12 @@ namespace FK
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def edgeMargProb (μ : ConfigSpace E → ℝ) (e : E) : ℝ :=
   ∑ ω : ConfigSpace E, (if ω e then (1 : ℝ) else 0) * μ ω
 
 
+@[expose]
 noncomputable def eventMassProb (μ : ConfigSpace E → ℝ) (A : Set (ConfigSpace E)) : ℝ :=
   ∑ ω : ConfigSpace E, A.indicator (fun _ => (1 : ℝ)) ω * μ ω
 

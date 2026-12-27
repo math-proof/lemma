@@ -14,7 +14,7 @@ open DifferentialFormSpace
 $\iota_X \iota_X \alpha = 0$.
 -/
 @[path]
-lemma ι_squared_zero_on_2forms
+private theorem ι_squared_zero_on_2forms
   {Ω : ℕ → Type*} {VF : Type*}
   [inst : DifferentialFormSpace Ω VF]
   (X : VF) (α : Ω 2) :
@@ -26,7 +26,7 @@ lemma ι_squared_zero_on_2forms
 $\iota_Y \iota_X \alpha = -\iota_X \iota_Y \alpha$.
 -/
 @[path]
-lemma ι_ι_skew_2form
+private theorem ι_ι_skew_2form
   {Ω : ℕ → Type*} {VF : Type*}
   [inst : DifferentialFormSpace Ω VF]
   (X Y : VF) (α : Ω 2) :
@@ -34,10 +34,10 @@ lemma ι_ι_skew_2form
   inst.ι_ι_anticomm Y X α
 
 /--
-[HamiltonianFlow.preserves_lie_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
+[hamiltonianFlow_preserves_lie_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma HamiltonianFlow.preserves_lie_zero
+private theorem hamiltonianFlow_preserves_lie_zero
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -60,10 +60,10 @@ lemma HamiltonianFlow.preserves_lie_zero
   exact this
 
 /--
-[HamiltonianFlow.preserves_symplectic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
+[hamiltonianFlow_preserves_symplectic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma HamiltonianFlow.preserves_symplectic_form
+private theorem hamiltonianFlow_preserves_symplectic_form
   {Ω : ℕ → Type*}
   [DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -74,25 +74,25 @@ lemma HamiltonianFlow.preserves_symplectic_form
 -- imply
   (flow.ρ_t t).pullback S.ω = S.ω :=
 -- proof
-  flow.preserves_lie_zero t S.ω (lie_deriv_hamiltonian_eq_zero S H hv)
+  hamiltonianFlow_preserves_lie_zero (hL := lie_deriv_hamiltonian_eq_zero S H hv) (t := t)
 
 /--
 [hamiltonian_flow_preserves_symplectic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma hamiltonian_flow_preserves_symplectic_form
+private theorem hamiltonian_flow_preserves_symplectic_form
   {Ω : ℕ → Type*}
   [DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
   {H : Ω 0}
-  {flow : HamiltonianFlow S H hv}
-  {t : ℝ}
 -- given
-  (hv : HamiltonianVectorField S H) :
+  (hv : HamiltonianVectorField S H)
+  {flow : HamiltonianFlow S H hv}
+  {t : ℝ} :
 -- imply
   (flow.ρ_t t).pullback S.ω = S.ω :=
 -- proof
-  flow.preserves_symplectic_form t
+  hamiltonianFlow_preserves_symplectic_form (flow := flow) (t := t)
 
 /--
 [isSymplecticVF_iff_ιXω_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
@@ -100,7 +100,7 @@ $\iota_X \omega$ is a closed 1-form. This follows from Cartan's formula together
 $d\omega = 0$.
 -/
 @[path]
-lemma isSymplecticVF_iff_ιXω_closed
+private theorem isSymplecticVF_iff_ιXω_closed
   {Ω : ℕ → Type*} {VF : Type*}
   [inst : DifferentialFormSpace Ω VF]
   (S : SymplecticManifold Ω VF)
@@ -121,7 +121,7 @@ lemma isSymplecticVF_iff_ιXω_closed
 [hamiltonianVF_isHamiltonianVF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma hamiltonianVF_isHamiltonianVF
+private theorem hamiltonianVF_isHamiltonianVF
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -137,7 +137,7 @@ lemma hamiltonianVF_isHamiltonianVF
 [poissonBracket_eq_neg_lie_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma poissonBracket_eq_neg_lie_deriv
+private theorem poissonBracket_eq_neg_lie_deriv
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -157,7 +157,7 @@ lemma poissonBracket_eq_neg_lie_deriv
 $\iota_{[X, Y]} \alpha = \mathcal{L}_X (\iota_Y \alpha) - \iota_Y (\mathcal{L}_X \alpha)$.
 -/
 @[path]
-lemma lie_bracket_ι_eq
+private theorem lie_bracket_ι_eq
   {Ω : ℕ → Type*} {VF : Type*}
   [inst : DifferentialFormSpace Ω VF]
   [hbr : HasLieBracket Ω VF]
@@ -169,7 +169,7 @@ lemma lie_bracket_ι_eq
 [L_bracket_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma L_bracket_eq
+private theorem L_bracket_eq
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   [hbr : HasLieBracket Ω VF]
@@ -241,7 +241,7 @@ lemma L_bracket_eq
           rw [inst.L_comm_d X f]
           rw [← inst.L_zero_eq_ι_d Y (inst.L X f)]
         have ih_γ : inst.L (hbr.bracket X Y) γ =
-          inst.L X (inst.L Y γ) - inst.L Y (inst.L X γ) := ih γ
+          inst.L X (inst.L Y γ) - inst.L Y (inst.L X γ) := ih (α := γ)
         have e1 : inst.L (hbr.bracket X Y) (inst.fMul f (inst.d γ)) =
           inst.fMul (inst.L (hbr.bracket X Y) f) (inst.d γ) +
           inst.fMul f (inst.d (inst.L (hbr.bracket X Y) γ)) := by
@@ -279,7 +279,7 @@ lemma L_bracket_eq
 then $\alpha = 0$.
 -/
 @[path]
-lemma ι_one_form_nondegenerate
+private theorem ι_one_form_nondegenerate
   {Ω : ℕ → Type*} {VF : Type*}
   [inst : DifferentialFormSpace Ω VF]
   (α : Ω 1) (h : ∀ (X : VF), inst.ι X α = (0 : Ω 0)) :
@@ -290,7 +290,7 @@ lemma ι_one_form_nondegenerate
 [lie_bracket_hamiltonian_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma lie_bracket_hamiltonian_eq
+private theorem lie_bracket_hamiltonian_eq
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   [hbr : HasLieBracket Ω VF]
@@ -309,10 +309,10 @@ lemma lie_bracket_hamiltonian_eq
   rw [ι_zero_val, sub_zero]
 
 /--
-[TimeDependentHamiltonianFlow.preserves_lie_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
+[timeDependentHamiltonianFlow_preserves_lie_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma TimeDependentHamiltonianFlow.preserves_lie_zero
+private theorem timeDependentHamiltonianFlow_preserves_lie_zero
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -333,10 +333,10 @@ lemma TimeDependentHamiltonianFlow.preserves_lie_zero
   exact this
 
 /--
-[TimeDependentHamiltonianFlow.preserves_symplectic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
+[timeDependentHamiltonianFlow_preserves_symplectic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma TimeDependentHamiltonianFlow.preserves_symplectic_form
+private theorem timeDependentHamiltonianFlow_preserves_symplectic_form
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -345,14 +345,14 @@ lemma TimeDependentHamiltonianFlow.preserves_symplectic_form
 -- imply
   (flow.φ_t t).pullback S.ω = S.ω :=
 -- proof
-  flow.preserves_lie_zero t S.ω
-    (fun s => lie_deriv_hamiltonian_eq_zero S (flow.H_t s) (flow.hv_t s))
+  timeDependentHamiltonianFlow_preserves_lie_zero (t := t)
+    (hL := fun s => lie_deriv_hamiltonian_eq_zero S (flow.H_t s) (flow.hv_t s))
 
 /--
-[SymplecticIsotopy.ofHamiltonian_isHamiltonian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
+[symplecticIsotopy_ofHamiltonian_isHamiltonian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma SymplecticIsotopy.ofHamiltonian_isHamiltonian
+private theorem symplecticIsotopy_ofHamiltonian_isHamiltonian
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -361,13 +361,13 @@ lemma SymplecticIsotopy.ofHamiltonian_isHamiltonian
   (SymplecticIsotopy.ofHamiltonian flow).IsHamiltonian := by
 -- proof
   intro t
-  exact hamiltonianVF_isHamiltonianVF S (flow.H_t t) (flow.hv_t t)
+  exact hamiltonianVF_isHamiltonianVF (S := S) (H := flow.H_t t) (flow.hv_t t)
 
 /--
 [exact_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma exact_add
+private theorem exact_add
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {p : ℕ}
@@ -386,7 +386,7 @@ lemma exact_add
 [exact_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma exact_neg
+private theorem exact_neg
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {p : ℕ}
@@ -403,7 +403,7 @@ lemma exact_neg
 [exact_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-lemma exact_sub
+private theorem exact_sub
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {p : ℕ}
@@ -415,13 +415,13 @@ lemma exact_sub
   IsExact' VF (α - β) := by
 -- proof
   rw [sub_eq_add_neg]
-  exact exact_add α (-β) hα (exact_neg β hβ)
+  exact exact_add hα (exact_neg hβ)
 
 /--
 [lie_deriv_hamiltonian_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-private lemma lie_deriv_hamiltonian_eq_zero_eq
+private theorem lie_deriv_hamiltonian_eq_zero_eq
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -437,7 +437,7 @@ private lemma lie_deriv_hamiltonian_eq_zero_eq
 [isSymplecticVF_iff_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-private lemma isSymplecticVF_iff__eq
+private theorem isSymplecticVF_iff__eq
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -445,13 +445,13 @@ private lemma isSymplecticVF_iff__eq
 -- imply
   IsSymplecticVectorField S X ↔ IsClosed' VF (inst.ι X S.ω) := by
 -- proof
-  apply isSymplecticVF_iff_ S X
+  exact isSymplecticVF_iff_ιXω_closed S X
 
 /--
 [lie_bracket_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HamiltonianVectorFields.lean)
 -/
 @[path]
-private lemma lie_bracket__eq
+private theorem lie_bracket__eq
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   [hbr : HasLieBracket Ω VF]
@@ -461,7 +461,7 @@ private lemma lie_bracket__eq
 -- imply
   inst.ι (hbr.bracket X Y) α = inst.L X (inst.ι Y α) - inst.ι Y (inst.L X α) := by
 -- proof
-  apply lie_bracket_ X Y α
+  exact lie_bracket_ι_eq X Y α
 
 
 -- created on 2026-10-23

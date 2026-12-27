@@ -19,6 +19,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def boxSV_vbF (d n : ℕ) : Finset (Site d) :=
   boxSV_boxF d n \ boxSV_boxF d (n - 1)
 

@@ -1,5 +1,7 @@
 module
-public import Inductive.CPythonListsort.Code.Transcription.MergeMemory.Part2
+public import Def.CPythonListsort.Code.Transcription.TempStorageInvariant
+public import Def.CPythonListsort.Code.Transcription.MergeMemory
+public import Inductive.CPythonListsort.MergeGetmemOutcome.reused.grown.guardRejected
 @[expose] public section
 
 

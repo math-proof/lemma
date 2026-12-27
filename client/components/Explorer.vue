@@ -39,7 +39,7 @@
                  @blur="cancelNewFile" />
         </div>
         <div v-for="row in explorerRows" :key="row.path" class="ex-row"
-             :class="{ folder: row.dir, active: row.path === explorerFocusPath || (!explorerFocusPath && !row.dir && selected && selected.path === row.path) }"
+            :class="{ folder: row.dir, active: !explorerRootFocused && (row.path === explorerFocusPath || (!explorerFocusPath && !row.dir && selected && selected.path === row.path)) }"
              :style="{ paddingLeft: (8 + row.depth * 8) + 'px' }"
              :title="explorerTitle(row)"
              @click="onExplorerRowClick(row)"
@@ -176,6 +176,7 @@ const self = new Vue({
     async revealSelected() {
       const path = this.selected && this.selected.path;
       if (!path) return;
+      this.explorerRootFocused = false;
       this.explorerFocusPath = path;
       const seq = (this._revealSeq || 0) + 1;
       this._revealSeq = seq;
@@ -291,11 +292,13 @@ const self = new Vue({
     },
     /* Up/Down over visible (expanded) rows: selection only, no editor switch. */
     moveExplorerFocus(delta) {
+      if (!this.explorerRootOpen || (this.explorerRootFocused && delta < 0)) return;
       const rows = this.explorerRows;
       if (!rows.length) return;
       let i = rows.findIndex((r) => r.path === this.explorerFocusPath);
-      if (i < 0 && this.selected)
+      if (i < 0 && !this.explorerRootFocused && this.selected)
         i = rows.findIndex((r) => !r.dir && r.path === this.selected.path);
+      if (i === 0 && delta < 0) return this.focusExplorerRoot();
       const next = i < 0
         ? (delta < 0 ? rows.length - 1 : 0)
         : Math.min(rows.length - 1, Math.max(0, i + delta));

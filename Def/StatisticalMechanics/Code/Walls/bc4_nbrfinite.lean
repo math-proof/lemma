@@ -6,7 +6,7 @@ open Set SimpleGraph Finset
 open StatMech.Lattice StatMech.ConfigSpace
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Walls/bc4_nbrfinite.lean -/
 /-

@@ -25,12 +25,14 @@ namespace HexWalk
 def LegalTurns (w : HexWalk) : Prop := ∀ t ∈ w.turns, t = 1 ∨ t = -1
 
 
+@[expose]
 def IsSAW (w : HexWalk) : Prop := w.vertices.Nodup
 
 
 def IsLegalSAW (w : HexWalk) : Prop := w.LegalTurns ∧ w.IsSAW
 
 
+@[expose]
 def trivialWalk (a : ℂ) (h : ℤ) : HexWalk := ⟨a, h, []⟩
 
 end HexWalk

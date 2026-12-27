@@ -28,6 +28,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def boxFinset (d n : ℕ) : Finset (Site d) := (box_finite d n).toFinset
 
 end Percolation

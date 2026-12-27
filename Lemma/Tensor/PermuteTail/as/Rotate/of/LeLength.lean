@@ -1,4 +1,7 @@
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
 import Lemma.Nat.Eq.Eq.of.AddMul.Lt.Lt
@@ -89,7 +92,7 @@ private lemma ndarray
   apply (SEq.is.SEqDataS.of.Eq.ndarray
     (A := X.permuteTail n) (B := X.rotate (s.length - 1)) _).mpr
   simp only [NDArray.permuteTail, NDArray.rotate, _root_.cast_cast]
-  unfold Function.transpose
+  unfold Function.map Function.transpose
   apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
   · simp
   · simp [h_rotate]

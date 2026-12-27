@@ -17,7 +17,6 @@ private lemma main
   have hswap : Equiv.swap i i a = a := by
     simp [Equiv.swap_self]
   rw [hswap]
-  simp only [KroneckerDelta]
   by_cases h : a = b <;> simp [h, Bool.toNat]
 
 

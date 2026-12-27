@@ -26,6 +26,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def withinConnEvent (d : ℕ) (S : Set (Site d)) (o x : Site d) :
     Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | ∃ (ho : o ∈ S) (hx : x ∈ S), ConnectedWithin d ω S ⟨o, ho⟩ ⟨x, hx⟩}

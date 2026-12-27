@@ -29,6 +29,7 @@ variable [IsFiniteMeasure μ]
 
 
 @[nolint unusedArguments]
+@[expose]
 noncomputable def gStar (_T : α → α) (X : ℕ → α → ℝ) (x : α) : EReal :=
   limsup (fun n => ((X n x / n : ℝ) : EReal)) atTop
 

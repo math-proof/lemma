@@ -19,6 +19,7 @@ open StatMech.Lattice StatMech.BeffaraDC StatMech.Ising
 
 noncomputable section
 
+@[expose]
 noncomputable def pfdOuterFace (P : PlanarZ2Subgraph) : kwg_Face P :=
   (kwg_unique_outerFace P).choose
 

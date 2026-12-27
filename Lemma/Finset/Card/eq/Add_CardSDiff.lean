@@ -1,4 +1,4 @@
-import Lemma.Finset.Card.of.Eq
+import Lemma.Finset.Card.Eq
 import Lemma.Finset.CardUnion.eq.Add_CardSDiff
 import Lemma.Finset.UnionDiff__Inter
 open Finset
@@ -13,7 +13,7 @@ private lemma main
 -- proof
   calc
     _ = ((B \ A) ∪ (B ∩ A)).card :=
-      (Card.of.Eq (UnionDiff__Inter (s := B) (t := A))).symm
+      (Card.Eq (UnionDiff__Inter (s := B) (t := A))).symm
     _ = ((B \ A) \ (B ∩ A)).card + (B ∩ A).card :=
       CardUnion.eq.Add_CardSDiff (A := B \ A) (B := B ∩ A)
     _ = (B \ A).card + (A ∩ B).card := by

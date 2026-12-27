@@ -1,6 +1,6 @@
 import Mathlib
 
-import Lemma.LinearMap.OModulePresheafConstructions
+import Lemma.Submodule.OModulePresheafConstructions
 import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
 set_option autoImplicit false

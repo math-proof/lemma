@@ -35,6 +35,7 @@ def boxGraphEmb (d n : ℕ) : boxGraph d n ↪g boxGraph d (n+1) :=
     SimpleGraph.Embedding.comap ⟨boxVertIncl d n, boxVertIncl_injective d n⟩ (boxGraph d (n+1))
 
 
+@[expose]
 def innerEdge (d n : ℕ) : Sym2 (boxVerts d n) → Sym2 (boxVerts d (n+1)) :=
   Sym2.map (boxVertIncl d n)
 

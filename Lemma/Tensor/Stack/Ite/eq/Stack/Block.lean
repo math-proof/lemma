@@ -2,17 +2,7 @@ import Lemma.Tensor.StackIte.eq.Fun
 open Tensor
 
 
-@[path]
-private lemma main
-  {m : ℕ}
--- given
-  (s : Fin (m + 1) → ℕ)
-  (f : Fin (m + 1) → ℕ → α) :
--- imply
-  (fun i : Fin (∑ j, s j) => Tensor.stackIte m s f i) = fun i => f (finSigmaFinEquiv.symm i).1 (finSigmaFinEquiv.symm i).2 :=
--- proof
-  StackIte.eq.Fun (m := m) s f
-
+/-- The two-block stack is the concatenation of its two input functions. -/
 @[path]
 private lemma two
   {a b : ℕ}
@@ -31,4 +21,4 @@ private lemma two
 
 
 -- created on 2021-12-30
--- updated on 2026-12-15
+-- updated on 2026-12-27

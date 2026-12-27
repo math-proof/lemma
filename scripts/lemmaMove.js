@@ -947,6 +947,14 @@ export function makeInPlaceRewriter(options) {
 
 export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast }) {
   const srcPattern = escapeRegex(src);
+  // Ordinary declarations keep their namespace when only the file moves.
+  // No declaration parser is needed for a module without path exports.
+  if (ast == null && source !== undefined && !sublemma && !/@\[[^\]]*\bpath\b/.test(source) &&
+      !/\bprivate\s+lemma\s+main\b/.test(source)) {
+    const moduleImport = new RegExp('^([\\t ]*(?:public\\s+)?(?:meta\\s+)?import\\s+Lemma\\.)' +
+      srcPattern + '(?=\\s|$)', 'gm');
+    return text => text.includes(src) ? text.replace(moduleImport, (_, prefix) => prefix + realDst) : text;
+  }
   const tail = "((?:\\.[a-z0-9_']+)*(?:\\b[^.\\r\\n]|$))";
   // `\b` also matches after `.`, so `Theorem.ZMod.Foo` would be rewritten when
   // moving the Lemma module `ZMod.Foo`. Keep a non-Lemma library prefix intact.
@@ -971,20 +979,54 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
   const oldImport = new RegExp('^import Lemma\\.' + srcPattern + '\\b', 'm');
   const oldImportLine = new RegExp('^import Lemma\\.' + srcPattern + '\\b[^\\n]*(?:\\n|$)', 'gm');
   const newImport = new RegExp('^import Lemma\\.' + escapeRegex(realDst) + '\\b', 'm');
+  /**
+   * A short name such as `Eq.of.All_In.All_In` under `open Set Finset` can
+   * resolve to a different package's identically named lemma. When another
+   * opened package explicitly imports `<package>.<srcShort>`, rewriting the
+   * short spelling would break that resolution (and Lean would still not see
+   * the moved module), so leave short references alone. Qualified references
+   * and import lines keep their own, unambiguous rewrite.
+   */
+  const hasConflictingShortImport = (text) => {
+    const packages = new Set();
+    for (const line of text.match(/^[^\S\r\n]*open\b[^\r\n]*/gm) ?? []) {
+      for (const word of line.trim().split(/\s+/).slice(1)) {
+        if (/^[\p{L}_][\p{L}\p{N}_']*$/u.test(word)) packages.add(word);
+      }
+    }
+    packages.delete('scoped');
+    packages.delete(srcPackage);
+    packages.delete(dstPackage);
+    if (!packages.size) return false;
+    const conflicting = new RegExp(
+      '^[\\t ]*(?:public\\s+)?import Lemma\\.(?:' +
+      [...packages].map(escapeRegex).join('|') + ')\\.' + escapeRegex(srcShort) + '\\b', 'm');
+    return conflicting.test(text);
+  };
   return (original, file) => {
+    if (!original.includes(srcShort)) return original;
     let content = original;
+    // A bare type like Nonempty may occur in hundreds of files that never
+    // imported the lemma. Opening the destination is no evidence of use.
+    const shortResolvedElsewhere = hasConflictingShortImport(original) ||
+      (srcPackage !== dstPackage && !new RegExp(
+        '^[ \\t]*(?:public\\s+)?(?:meta\\s+)?import\\s+Lemma\\.' + srcPattern + '(?=\\s|$)', 'm'
+      ).test(original));
     if (sublemma && oldImport.test(content)) {
       content = newImport.test(content)
         ? content.replace(oldImportLine, '')
         : content.replace(new RegExp(oldImport.source, 'gm'), () => 'import Lemma.' + realDst);
     }
-    content = content.replace(qualified, (match, prefix, suffix) => {
+    content = content.replace(qualified, (match, prefix, suffix, offset) => {
       const head = prefix.replace(/\.$/, '').split('.')[0];
       if (head && head !== 'Lemma') return match;
+      // Moving a module does not rename a coincidentally matching namespace.
+      if (!head && /^\s*(?:namespace|end)\s+$/u.test(
+        content.slice(content.lastIndexOf('\n', offset) + 1, offset))) return match;
       return prefix + (sibling(suffix) ? realDst : dst) + suffix;
     });
     const isLemmaFile = !file || path.relative(root, file).split(path.sep)[0] === 'Lemma';
-    if (srcPackage !== dstPackage && isLemmaFile && hasShortReference(content)) {
+    if (!shortResolvedElsewhere && srcPackage !== dstPackage && isLemmaFile && hasShortReference(content)) {
       content = content.replace(/^[^\S\r\n]*open[^\S\r\n]+[^\r\n]*/gm, (line) => {
         const words = line.trim().split(/\s+/);
         return words.slice(1).includes(srcPackage) && !words.slice(1).includes(dstPackage)
@@ -992,7 +1034,7 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
           : line;
       });
     }
-    if ((srcPackage === dstPackage || srcShort !== dstShort) && hasDstOpen.test(content)) {
+    if (!shortResolvedElsewhere && (srcPackage === dstPackage || srcShort !== dstShort) && hasDstOpen.test(content)) {
       content = content.replace(short, (match, prefix, suffix) => {
         if (allowedShort && !allowedShort.has(suffix)) return match;
         return prefix + (sibling(suffix) ? realDst.slice(dstPackage.length + 1) : dstShort) + suffix;
@@ -1168,7 +1210,7 @@ function renameModule(from, to, options = {}) {
       moduleShort: srcShort,
       srcPackage,
     })
-    : makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast: sourceAst() });
+    : makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast });
   const skipBuild = process.env.LEMMA_MOVE_SKIP_BUILD === '1';
   const mergedSource = sublemma && !sameFile
     ? mergeSource(source, destinationExists ? fs.readFileSync(dstFile, 'utf8') : undefined, sublemma, today, { realDst })

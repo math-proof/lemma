@@ -24,6 +24,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def offSupport {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a) :
     SimpleGraph (Site 2) where
   Adj x y := (hypercubicLattice 2).Adj x y ∧ x ∉ Vc.support ∧ y ∉ Vc.support

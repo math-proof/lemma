@@ -22,6 +22,7 @@ open StatMech.Lattice StatMech.ConfigSpace StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def fieldShift (g : Multiplicative (Site d)) (xi : NonnegativeField d) :
     NonnegativeField d := fun x => xi (g⁻¹ • x)
 

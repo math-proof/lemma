@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def coordinateRadiusBound {d : ℕ} (R : ℕ) (x : Site d) : Prop :=
   ∀ i, (x i).natAbs ≤ R
 

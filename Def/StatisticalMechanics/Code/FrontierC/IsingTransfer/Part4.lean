@@ -21,11 +21,13 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierC
 
+@[expose]
 noncomputable def isingPressureClosedForm (x : ℝ × ℝ) : ℝ :=
   Real.log (Real.exp x.1 * Real.cosh x.2 +
     Real.sqrt (Real.exp (2 * x.1) * Real.sinh x.2 ^ 2 +
       Real.exp (-2 * x.1)))
 
+@[expose]
 noncomputable def isingPressureRadicand (x : ℝ × ℝ) : ℝ :=
   Real.exp (2 * x.1) * Real.sinh x.2 ^ 2 + Real.exp (-2 * x.1)
 

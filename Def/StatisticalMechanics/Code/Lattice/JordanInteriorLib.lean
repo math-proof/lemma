@@ -25,6 +25,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 def jil_offSupportInterior {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a) : Set (Site 2) :=
   {z | z ∉ Vc.support ∧ z ∈ jec_leftRegion Vc}
 

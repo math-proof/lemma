@@ -6,7 +6,9 @@ public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLStrictPSPACE
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLSubsetP
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLSubsetSpaceLog2
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegexToNFA
-public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
+public import Inductive.CFGtoPDA.DerivesIn'.refl.stepProducesDerivesIn'
+public import Inductive.CFGtoPDA.StepCount.refl.stepStep_C1C2StepCount
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFLInterRegular
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Clique

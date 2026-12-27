@@ -28,6 +28,7 @@ open StatMech.RSW.Box
 open StatMech.Universality
 
 
+@[expose]
 def jsi_cell (k r : ℤ) : Site 2 := ![k, r]
 
 end Lattice

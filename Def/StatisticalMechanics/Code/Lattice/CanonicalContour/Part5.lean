@@ -39,6 +39,7 @@ open StatMech.Percolation (origin percolationEvent mem_percolationEvent)
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 def CanonicalContourWinds (ω : ConfigSpace (Sym2 (Site 2)))
     (hfin : (cluster 2 ω (origin 2)).Finite) : Prop :=
   exitIndex (ω := ω) hfin
@@ -46,6 +47,7 @@ def CanonicalContourWinds (ω : ConfigSpace (Sym2 (Site 2)))
         ⟨exitDart (ω := ω) hfin, exitDart_isBoundaryDart (ω := ω) hfin⟩
 
 
+@[expose]
 noncomputable def canonicalFaceWalkAux (K : Set (Site 2)) (e : Dart) (he : IsBoundaryDart K e) :
     (n : ℕ) → (faceBoundaryGraph K).Walk (dartFace e) (dartFace ((dartNext K)^[n] e))
   | 0 => SimpleGraph.Walk.nil

@@ -19,6 +19,7 @@ open ConfigSpace
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def agreementFiber (K : Set E) (omega : ConfigSpace E) :
     Finset (ConfigSpace E) := by
   classical

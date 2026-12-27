@@ -20,6 +20,7 @@ open StatMech.Onsager.WindingAssembly
 open StatMech.Onsager.SplitConstruction
 
 
+@[expose]
 def bigSquare : List Pt := [(0, 0), (2, 0), (2, 2), (0, 2)]
 
 end StatMech.Onsager.CornerCount

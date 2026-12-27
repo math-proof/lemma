@@ -9,7 +9,7 @@ private lemma main
 -- given
   (x y : α) :
 -- imply
-  KroneckerDelta x y ∈ ({0, 1} : Set ℕ) := by
+  Bool.toNat (x = y) ∈ ({0, 1} : Set ℕ) := by
 -- proof
   rw [Delta.eq.Bool]
   apply Bool.in.Finset

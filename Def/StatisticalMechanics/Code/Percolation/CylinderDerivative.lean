@@ -21,6 +21,7 @@ namespace Percolation
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def measureProb (A : Set (ConfigSpace E)) (p : ℝ) : ℝ :=
   if h : 0 ≤ p ∧ p ≤ 1 then
     (bernoulliProductMeasure (E := E) ⟨p, h.1⟩ (by exact_mod_cast h.2)).real A

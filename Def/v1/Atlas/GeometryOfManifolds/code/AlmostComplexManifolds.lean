@@ -26,9 +26,6 @@ set_option autoImplicit false
 open DifferentialFormSpace SymplecticLinearAlgebra
 
 
-attribute [reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
-
-
 namespace IsContractible
 
 variable {S : Type*} [hc : IsContractible S]
@@ -36,6 +33,8 @@ variable {S : Type*} [hc : IsContractible S]
 /-- The retraction at time $t \in [0, 1]$: the convex combination
 $(1 - t)\,\mathrm{embed}(s) + t\,\mathrm{embed}(\star)$ pulled back via `normalize`. -/
 noncomputable def retraction (t : Set.Icc (0 : ℝ) 1) (s : S) : S :=
+  letI := hc.ambientAddCommGroup
+  letI := hc.ambientModule
   hc.normalize ((1 - t.val) • hc.embed s + t.val • hc.embed hc.point)
 
 end IsContractible

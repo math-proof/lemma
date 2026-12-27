@@ -10,6 +10,7 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
+public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds

@@ -14,7 +14,7 @@ private lemma main_mul
   (i p : Fin n) :
   (id (α := Tensor α []) (((Tensor.eye n : Tensor α [n, n]) * ([_ < n] a))[i][p])) * (id (α := Tensor α []) b[p]) =
     Mul.mul
-      (Mul.mul (id (α := Tensor α []) (↑(KroneckerDelta i p) : Tensor α [])) (id (α := Tensor α []) a[p]))
+      (Mul.mul (id (α := Tensor α []) (↑(Bool.toNat (i = p)) : Tensor α [])) (id (α := Tensor α []) a[p]))
       (id (α := Tensor α []) b[p]) := by
   have hrow := GetMul.eq.MulGetS (Tensor.eye n : Tensor α [n, n]) ([_ < n] a) i
   have hA := EqGetStack (fun _ : Fin n => a) i
@@ -27,7 +27,7 @@ private lemma main_mul
   have hc :
     id (α := Tensor α []) (((Tensor.eye n : Tensor α [n, n]) * ([_ < n] a))[i][p]) =
       Mul.mul
-        (id (α := Tensor α []) (↑(KroneckerDelta i p) : Tensor α []))
+        (id (α := Tensor α []) (↑(Bool.toNat (i = p)) : Tensor α []))
         (id (α := Tensor α []) a[p]) := by
     erw [h1, hcell, hA, hd]
     apply Eq.of.EqDataS

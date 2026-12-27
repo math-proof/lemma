@@ -34,6 +34,7 @@ variable [DecidableRel ((· ≤ ·) : P → P → Prop)]
 open ProperCone Set
 
 
+@[expose]
 noncomputable def orthant (P : Type*) [Fintype P] [DecidableEq P] [PartialOrder P]
     [DecidableRel ((· ≤ ·) : P → P → Prop)] : ProperCone ℝ (EuclideanSpace ℝ (OrderPairs P)) :=
   innerDual (Set.range (fun q => (EuclideanSpace.single q 1 : EuclideanSpace ℝ (OrderPairs P))))

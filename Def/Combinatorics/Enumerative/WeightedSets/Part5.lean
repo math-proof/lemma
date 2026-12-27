@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Notation.Combinatorics.Enumerative.WeightedSets.Part3
+public import Def.Combinatorics.Enumerative.WeightedSets.Part4
+public import Notation.Infixl.Prod
 public import Notation.Data.PNat
 
 @[expose] public section

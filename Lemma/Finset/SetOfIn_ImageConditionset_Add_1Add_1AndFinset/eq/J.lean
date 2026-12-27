@@ -1,5 +1,5 @@
 import Lemma.Finset.Subset_Range.of.In_Conditionset
-import Lemma.Finset.Eq.of.In.In.In_Conditionset
+import Lemma.Finset.Eq.In.In.In_Conditionset
 open Finset Stirling.conditionset
 
 
@@ -17,7 +17,7 @@ private lemma main
     rintro ⟨⟨x, hx, rfl⟩, hne⟩
     have hnU : n ∈ Finset.univ.biUnion x := by rw [hx.1]; simp
     obtain ⟨j, -, hj⟩ := Finset.mem_biUnion.mp hnU
-    have hout : ∀ i, i ≠ j → n ∉ x i := fun i hi hni => hi (Eq.of.In.In.In_Conditionset hx hni hj)
+    have hout : ∀ i, i ≠ j → n ∉ x i := fun i hi hni => hi (Eq.In.In.In_Conditionset hx hni hj)
     set y : Fin (k + 1) → Finset ℕ := fun i => (x i).erase n with hy
     have hupd : Function.update y j (insert n (y j)) = x := by
       funext i

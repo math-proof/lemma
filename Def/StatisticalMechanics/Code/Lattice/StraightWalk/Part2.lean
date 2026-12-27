@@ -20,6 +20,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def sw_horizSeg (y x0 x1 : ℤ) :
     (hypercubicLattice 2).Walk ![x0, y] ![x1, y] :=
   if h : x0 ≤ x1 then
@@ -30,6 +31,7 @@ noncomputable def sw_horizSeg (y x0 x1 : ℤ) :
       (by rw [Int.toNat_of_nonneg (by linarith)]; norm_num) rfl
 
 
+@[expose]
 noncomputable def sw_vertSeg (x y0 y1 : ℤ) :
     (hypercubicLattice 2).Walk ![x, y0] ![x, y1] :=
   if h : y0 ≤ y1 then

@@ -28,6 +28,7 @@ open StatMech.Lattice StatMech.Ising
 attribute [local instance] Classical.propDecidable
 
 
+@[expose]
 noncomputable def kwf_faceParity (T : Site 2 → Prop) :
     {x y : Site 2} → (hypercubicLattice 2).Walk x y → Bool
   | _, _, .nil => false

@@ -15,8 +15,7 @@ namespace CategoryTheory
 /--
 [moduleCat_action_split_mono_of_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleCat_action_split_mono_of_exact
+theorem moduleCat_action_split_mono_of_exact
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -45,8 +44,7 @@ namespace CategoryTheory
 /--
 [moduleAction_reflects_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleAction_reflects_mono
+theorem moduleAction_reflects_mono
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -75,8 +73,7 @@ namespace CategoryTheory
 /--
 [moduleAction_reflects_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleAction_reflects_epi
+theorem moduleAction_reflects_epi
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -105,8 +102,7 @@ namespace CategoryTheory
 /--
 [moduleCat_action_reflects_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleCat_action_reflects_mono
+theorem moduleCat_action_reflects_mono
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -121,7 +117,7 @@ lemma moduleCat_action_reflects_mono
 -- imply
   Mono g :=
 -- proof
-  moduleAction_reflects_mono g h
+  moduleAction_reflects_mono h
 
 end CategoryTheory
 
@@ -130,8 +126,7 @@ namespace CategoryTheory
 /--
 [moduleCat_splitEpi_of_projective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleCat_splitEpi_of_projective
+theorem moduleCat_splitEpi_of_projective
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -157,8 +152,7 @@ namespace CategoryTheory
 /--
 [moduleCat_action_reflects_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleCat_action_reflects_epi
+theorem moduleCat_action_reflects_epi
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -173,7 +167,7 @@ lemma moduleCat_action_reflects_epi
 -- imply
   Epi g :=
 -- proof
-  moduleAction_reflects_epi g h
+  moduleAction_reflects_epi h
 
 end CategoryTheory
 
@@ -182,8 +176,7 @@ namespace CategoryTheory
 /--
 [moduleCat_action_preserves_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleCat_action_preserves_epi
+theorem moduleCat_action_preserves_epi
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -210,8 +203,7 @@ namespace CategoryTheory
 /--
 [moduleFunctorExactBetweenExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma moduleFunctorExactBetweenExact
+theorem moduleFunctorExactBetweenExact
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -227,13 +219,14 @@ lemma moduleFunctorExactBetweenExact
   [LeftModuleCategory C N]
   {F : ModuleFunctor C M N} :
 -- imply
-  ModuleFunctorIsExact F where preserves_mono :=
+  ModuleFunctorIsExact F := by
 -- proof
-  fun {A B} f hf => by
+  constructor
+  · intro A B f hf
     apply moduleCat_action_reflects_mono (C := C)
     intro P hP
     haveI := hP
-    obtain ⟨r, hfr⟩ := moduleCat_action_split_mono_of_exact (C := C) P f hf
+    obtain ⟨r, hfr⟩ := moduleCat_action_split_mono_of_exact (C := C) (P := P) hf
     have hFsplit : F.toFunctor.map (P ◁ᵐ f) ≫ F.toFunctor.map r =
       𝟙 (F.toFunctor.obj (P ⊗ᵐ A)) := by
       rw [← F.toFunctor.map_comp, hfr, F.toFunctor.map_id]
@@ -262,42 +255,42 @@ lemma moduleFunctorExactBetweenExact
     have h1 : (g ≫ (P ◁ᵐ F.toFunctor.map f)) ≫ s = g := by rw [assoc, hsplit, comp_id]
     have h2 : (h ≫ (P ◁ᵐ F.toFunctor.map f)) ≫ s = h := by rw [assoc, hsplit, comp_id]
     rw [← h1, ← h2, hgh]
-    preserves_epi := fun {A B} f hf => by
-      apply moduleCat_action_reflects_epi (C := C)
-      intro P hP
-      haveI := hP
-      have hPB : Projective (P ⊗ᵐ B) := ExactModuleCategory.action_preserves_projective P B
-      have hPf : Epi (P ◁ᵐ f) := moduleCat_action_preserves_epi (C := C) P f hf
-      obtain ⟨t, hft⟩ := moduleCat_splitEpi_of_projective (C := C) (P ◁ᵐ f) hPf hPB
-      have hFsplit : F.toFunctor.map t ≫ F.toFunctor.map (P ◁ᵐ f) =
-        𝟙 (F.toFunctor.obj (P ⊗ᵐ B)) := by
-        rw [← F.toFunctor.map_comp, hft, F.toFunctor.map_id]
-      have hnat := F.strIso_natural (𝟙 P) f
-      simp at hnat
-      have eq1 : P ◁ᵐ F.toFunctor.map f =
-        (F.strIso P A).inv ≫ F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom := by
-        rw [← cancel_epi (F.strIso P A).hom, hnat]; simp
-      let sec := (F.strIso P B).inv ≫ F.toFunctor.map t ≫ (F.strIso P A).hom
-      have hsplit : sec ≫ (P ◁ᵐ F.toFunctor.map f) = 𝟙 _ := by
-        calc sec ≫ (P ◁ᵐ F.toFunctor.map f)
-          = ((F.strIso P B).inv ≫ F.toFunctor.map t ≫ (F.strIso P A).hom) ≫
-            ((F.strIso P A).inv ≫ F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom) := by
-              rw [eq1]
-          _ = (F.strIso P B).inv ≫ F.toFunctor.map t ≫
-            ((F.strIso P A).hom ≫ (F.strIso P A).inv) ≫
-            F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom := by simp only [assoc]
-          _ = (F.strIso P B).inv ≫ F.toFunctor.map t ≫
-            F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom := by
-              rw [(F.strIso P A).hom_inv_id]; simp only [id_comp]
-          _ = (F.strIso P B).inv ≫ (F.toFunctor.map t ≫ F.toFunctor.map (P ◁ᵐ f)) ≫
-            (F.strIso P B).hom := by simp only [assoc]
-          _ = (F.strIso P B).inv ≫ 𝟙 _ ≫ (F.strIso P B).hom := by rw [hFsplit]
-          _ = 𝟙 _ := by simp
-      constructor
-      intro Z g h hgh
-      have h1 : sec ≫ (P ◁ᵐ F.toFunctor.map f) ≫ g = g := by rw [← assoc, hsplit, id_comp]
-      have h2 : sec ≫ (P ◁ᵐ F.toFunctor.map f) ≫ h = h := by rw [← assoc, hsplit, id_comp]
-      rw [← h1, ← h2, hgh]
+  · intro A B f hf
+    apply moduleCat_action_reflects_epi (C := C)
+    intro P hP
+    haveI := hP
+    have hPB : Projective (P ⊗ᵐ B) := ExactModuleCategory.action_preserves_projective P B
+    have hPf : Epi (P ◁ᵐ f) := moduleCat_action_preserves_epi (C := C) (P := P) hf
+    obtain ⟨t, hft⟩ := moduleCat_splitEpi_of_projective (C := C) hPf hPB
+    have hFsplit : F.toFunctor.map t ≫ F.toFunctor.map (P ◁ᵐ f) =
+      𝟙 (F.toFunctor.obj (P ⊗ᵐ B)) := by
+      rw [← F.toFunctor.map_comp, hft, F.toFunctor.map_id]
+    have hnat := F.strIso_natural (𝟙 P) f
+    simp at hnat
+    have eq1 : P ◁ᵐ F.toFunctor.map f =
+      (F.strIso P A).inv ≫ F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom := by
+      rw [← cancel_epi (F.strIso P A).hom, hnat]; simp
+    let sec := (F.strIso P B).inv ≫ F.toFunctor.map t ≫ (F.strIso P A).hom
+    have hsplit : sec ≫ (P ◁ᵐ F.toFunctor.map f) = 𝟙 _ := by
+      calc sec ≫ (P ◁ᵐ F.toFunctor.map f)
+        = ((F.strIso P B).inv ≫ F.toFunctor.map t ≫ (F.strIso P A).hom) ≫
+          ((F.strIso P A).inv ≫ F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom) := by
+            rw [eq1]
+        _ = (F.strIso P B).inv ≫ F.toFunctor.map t ≫
+          ((F.strIso P A).hom ≫ (F.strIso P A).inv) ≫
+          F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom := by simp only [assoc]
+        _ = (F.strIso P B).inv ≫ F.toFunctor.map t ≫
+          F.toFunctor.map (P ◁ᵐ f) ≫ (F.strIso P B).hom := by
+            rw [(F.strIso P A).hom_inv_id]; simp only [id_comp]
+        _ = (F.strIso P B).inv ≫ (F.toFunctor.map t ≫ F.toFunctor.map (P ◁ᵐ f)) ≫
+          (F.strIso P B).hom := by simp only [assoc]
+        _ = (F.strIso P B).inv ≫ 𝟙 _ ≫ (F.strIso P B).hom := by rw [hFsplit]
+        _ = 𝟙 _ := by simp
+    constructor
+    intro Z g h hgh
+    have h1 : sec ≫ (P ◁ᵐ F.toFunctor.map f) ≫ g = g := by rw [← assoc, hsplit, id_comp]
+    have h2 : sec ≫ (P ◁ᵐ F.toFunctor.map f) ≫ h = h := by rw [← assoc, hsplit, id_comp]
+    rw [← h1, ← h2, hgh]
 
 end CategoryTheory
 
@@ -306,8 +299,7 @@ namespace CategoryTheory
 /--
 [proposition_2_7_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma proposition_2_7_8
+theorem proposition_2_7_8
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -321,9 +313,13 @@ lemma proposition_2_7_8
   [LeftModuleCategory C N]
   {F : ModuleFunctor C M N} :
 -- imply
-  ModuleFunctorIsExact F :=
+  ModuleFunctorIsExact F := by
 -- proof
-  moduleFunctorExactBetweenExact F
+  letI := FiniteMultitensorBase.unit_projective (C := C)
+  letI := ExactModuleInfra.abelian (C := C) (M := M)
+  letI := ExactModuleInfra.actionRightExact (C := C) (M := M)
+  letI := ExactModuleInfra.biexact (C := C) (M := M)
+  apply moduleFunctorExactBetweenExact
 
 end CategoryTheory
 
@@ -332,8 +328,7 @@ namespace CategoryTheory
 /--
 [compositionBifunctorBiexact_postcomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma compositionBifunctorBiexact_postcomp
+theorem compositionBifunctorBiexact_postcomp
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -356,7 +351,7 @@ lemma compositionBifunctorBiexact_postcomp
 -- imply
   (∀ (A : M₁), Mono (η.natTrans.app A) → Mono (G.toFunctor.map (η.natTrans.app A))) ∧ (∀ (A : M₁), Epi (η.natTrans.app A) → Epi (G.toFunctor.map (η.natTrans.app A))) :=
 -- proof
-  let hG := moduleFunctorExactBetweenExact G
+  let hG := moduleFunctorExactBetweenExact (F := G)
   ⟨fun A hm => hG.preserves_mono (η.natTrans.app A) hm,
     fun A he => hG.preserves_epi (η.natTrans.app A) he⟩
 
@@ -367,8 +362,7 @@ namespace CategoryTheory
 /--
 [compositionBifunctorBiexact_precomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleFunctorDefs.lean)
 -/
-@[path]
-lemma compositionBifunctorBiexact_precomp
+theorem compositionBifunctorBiexact_precomp
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -389,7 +383,7 @@ lemma compositionBifunctorBiexact_precomp
   ((∀ (B : M₂), Mono (η.natTrans.app B)) → ∀ (A : M₁), Mono (η.natTrans.app (F.toFunctor.obj A))) ∧ ((∀ (B : M₂), Epi (η.natTrans.app B)) → ∀ (A : M₁), Epi (η.natTrans.app (F.toFunctor.obj A))) :=
 -- proof
   ⟨fun hm A => hm (F.toFunctor.obj A), fun he A => he (F.toFunctor.obj A)⟩
-/-- Every module functor between exact module categories admits a left adjoint at the level
+/- Every module functor between exact module categories admits a left adjoint at the level
 of underlying functors. -/
 
 end CategoryTheory
@@ -402,6 +396,12 @@ private lemma ext_eq
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
+  {M : Type u₂}
+  [Category.{v₂} M]
+  [LeftModuleCategory C M]
+  {N : Type u₃}
+  [Category.{v₃} N]
+  [LeftModuleCategory C N]
   {F G : ModuleFunctor C M N}
   {η θ : ModuleFunctorHom F G}
 -- given

@@ -27,13 +27,13 @@ namespace Gallery
 /-- The gallery $g$ *crosses the wall of $f$* at edge $i$ if $g_i$ and $g_{i+1}$ lie on opposite
 sides of the wall. -/
 def CrossesWallAt {K : ChamberComplex V}
-    (g : Gallery K.toSimplicialComplex) (f : ChamberComplex.Folding K)
+    (g : Gallery K.toSimplicialComplex) (f : Folding K)
     (i : Fin (g.chambers.length - 1)) : Prop :=
-  ChamberComplex.OppositeSides f g.chambers[i.val] g.chambers[i.val + 1]
+  Folding.ReversibleFolding.OppositeSides f g.chambers[i.val] g.chambers[i.val + 1]
 
 /-- The set of edges along $g$ at which the gallery crosses the wall of $f$. -/
 def WallCrossings {K : ChamberComplex V}
-    (g : Gallery K.toSimplicialComplex) (f : ChamberComplex.Folding K) :
+    (g : Gallery K.toSimplicialComplex) (f : Folding K) :
     Set (Fin (g.chambers.length - 1)) :=
   { i | g.CrossesWallAt f i }
 

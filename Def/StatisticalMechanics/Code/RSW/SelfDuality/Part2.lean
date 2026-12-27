@@ -26,6 +26,7 @@ namespace RSW
 open StatMech.Lattice
 
 
+@[expose]
 def dualBC : BoundaryCondition → BoundaryCondition
   | .free => .wired
   | .wired => .free

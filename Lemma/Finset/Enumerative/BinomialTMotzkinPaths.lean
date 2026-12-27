@@ -1,11 +1,21 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Combinatorics.Enumerative.BinomialTMotzkinPaths.Part2
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Def.Combinatorics.Enumerative.BinomialTMotzkinPaths.Part2
+import Abbrev.MetaMathlibExt.PowerSeriesRat.Nat
 open scoped BigOperators
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinCount_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -23,10 +33,6 @@ private lemma binomialTMotzkinCount_zero (t : ℕ) (h : ℤ) :
     ⟨fun ⟨p, _, htot⟩ => by simp at htot; exact hh htot.symm⟩
     rw [Fintype.card_eq_zero]
     simp [hh]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinCount_of_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -53,10 +59,6 @@ private lemma binomialTMotzkinCount_of_neg (t n : ℕ) (h : ℤ) (hh : h < 0) :
     omega
   rw [Fintype.card_eq_zero]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinCount_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -71,8 +73,8 @@ private lemma binomialTMotzkinCount_of_gt (t n : ℕ) (h : ℤ) (hh : (n : ℤ) 
     constructor
     rintro ⟨p, _, htot⟩
     have hle : ∑ i : Fin n, binomialTMotzkinHeight t (p i) ≤ (n : ℤ) := by
-      calc ∑ i : Fin n, binomialTMotzkinHeight t (p i)
-        ≤ Finset.card (Finset.univ : Finset (Fin n)) • (1 : ℤ) := by
+      calc
+        ∑ i : Fin n, binomialTMotzkinHeight t (p i) ≤ Finset.card (Finset.univ : Finset (Fin n)) • (1 : ℤ) := by
           apply Finset.sum_le_card_nsmul
           intro i _
           change (1 : ℤ) - ((p i).1 : ℤ) ≤ 1
@@ -81,10 +83,6 @@ private lemma binomialTMotzkinCount_of_gt (t n : ℕ) (h : ℤ) (hh : (n : ℤ) 
         _ = (n : ℤ) := by simp
     omega
   rw [Fintype.card_eq_zero]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinCount_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -112,10 +110,6 @@ private lemma binomialTMotzkinCount_succ (t n : ℕ) (h : ℤ) (hh : 0 ≤ h) :
     _ = ∑ s : binomialTMotzkinStep t, binomialTMotzkinCount t n (h - binomialTMotzkinHeight t s) :=
       Fintype.sum_congr _ _ (fun s => rfl)
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinStep_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -139,10 +133,6 @@ private lemma binomialTMotzkinStep_sum (t : ℕ) (f : ℤ → ℕ) :
   · exact Fintype.sum_congr _ _ (fun k => hinner k)
   · exact Fin.sum_univ_eq_sum_range (fun n : ℕ => Nat.choose t n * f (1 - (n : ℤ))) (t + 1)
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinDeficitPoly_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -158,10 +148,6 @@ private lemma binomialTMotzkinDeficitPoly_succ (t N : ℕ) (ht : 1 ≤ t) (hN : 
   have h2 : t * (N + 1) - 1 = t + (t * N - 1) := by omega
   rw [h2, h1, pow_add]
   ring
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinDeficitPoly_coeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -179,10 +165,6 @@ private lemma binomialTMotzkinDeficitPoly_coeff_zero (t N : ℕ) :
   rw [Polynomial.coeff_one_add_X_pow]
   simp
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinDeficitPoly_coeff_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -194,10 +176,6 @@ private lemma binomialTMotzkinDeficitPoly_coeff_succ (t N r : ℕ) :
   rw [Polynomial.coeff_sub, Polynomial.coeff_one_add_X_pow]
   congr 1
   rw [mul_assoc, Polynomial.coeff_C_mul, Polynomial.coeff_X_mul, Polynomial.coeff_one_add_X_pow]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [powerSeries_coeff_mul_congr_of_coeff_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -212,10 +190,6 @@ private lemma powerSeries_coeff_mul_congr_of_coeff_eq {R : Type*} [CommSemiring 
   have hmem := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   have hj : p.2 ≤ N := by omega
   rw [h p.2 hj]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkin_pow_coeff_shift_a](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -239,10 +213,6 @@ private lemma binomialTMotzkin_pow_coeff_shift_a (Q : PowerSeries ℚ) (t n : �
     ring
   rw [heq, PowerSeries.coeff_natCast_mul, PowerSeries.coeff_succ_X_mul]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkin_pow_coeff_shift_b](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -263,10 +233,6 @@ private lemma binomialTMotzkin_pow_coeff_shift_b (Q : PowerSeries ℚ) (t n h : 
       (PowerSeries.X ^ (h' + k) * Q ^ (h' + 1 + k))) := by
     ring
   rw [heq, PowerSeries.coeff_natCast_mul, PowerSeries.coeff_succ_X_mul]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinCount_succ_height](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -290,10 +256,6 @@ private lemma binomialTMotzkinCount_succ_height (t n h : ℕ) :
       have hkk : (h : ℤ) - (1 - (k : ℤ)) = (h : ℤ) + (k : ℤ) - 1 := by ring
       rw [hkk]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinCount_succ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -315,10 +277,6 @@ private lemma binomialTMotzkinCount_succ_zero (t n : ℕ) :
   intro k _
   have hkk : ((((0 : ℕ)) : ℤ) + (((k + 1 : ℕ)) : ℤ) - 1) = (((k : ℕ)) : ℤ) := by push_cast; ring
   rw [hkk]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinCount_succ_deficit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -353,8 +311,8 @@ private lemma binomialTMotzkinCount_succ_deficit (t n r : ℕ) (hr : r ≤ n + 1
   have hL : (∑ k ∈ Finset.range (t + 1),
     Nat.choose t k * binomialTMotzkinCount t n
       (((((n + 1 - r : ℕ))) : ℤ) + (((k : ℕ)) : ℤ) - 1))
-    = ∑ k ∈ Finset.range m,
-      Nat.choose t k * binomialTMotzkinCount t n
+      = ∑ k ∈ Finset.range m,
+        Nat.choose t k * binomialTMotzkinCount t n
         (((((n + 1 - r : ℕ))) : ℤ) + (((k : ℕ)) : ℤ) - 1) := by
     symm
     apply Finset.sum_subset
@@ -394,10 +352,11 @@ private lemma binomialTMotzkinCount_succ_deficit (t n r : ℕ) (hr : r ≤ n + 1
       omega
     exact hCG k htk
   rw [hL]
-  calc ∑ k ∈ Finset.range m,
-    Nat.choose t k * binomialTMotzkinCount t n (((((n + 1 - r : ℕ))) : ℤ) + (((k : ℕ)) : ℤ) - 1)
-    = ∑ k ∈ Finset.range m,
-      Nat.choose t k * binomialTMotzkinCount t n ((((n : ℕ)) : ℤ) - ((((r - k : ℕ))) : ℤ)) := by
+  calc
+    ∑ k ∈ Finset.range m,
+      Nat.choose t k * binomialTMotzkinCount t n (((((n + 1 - r : ℕ))) : ℤ) + (((k : ℕ)) : ℤ) - 1)
+      = ∑ k ∈ Finset.range m,
+        Nat.choose t k * binomialTMotzkinCount t n ((((n : ℕ)) : ℤ) - ((((r - k : ℕ))) : ℤ)) := by
       apply Finset.sum_congr rfl
       intro k hk
       have hkr : k ≤ r := by
@@ -408,10 +367,6 @@ private lemma binomialTMotzkinCount_succ_deficit (t n r : ℕ) (hr : r ≤ n + 1
       rw [he]
     _ = ∑ k ∈ Finset.range (r + 1),
       Nat.choose t k * binomialTMotzkinCount t n ((((n : ℕ)) : ℤ) - ((((r - k : ℕ))) : ℤ)) := hR
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinDeficitPoly_coeff_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -442,10 +397,6 @@ private lemma binomialTMotzkinDeficitPoly_coeff_top (t N : ℕ) (ht : 1 ≤ t) (
     exact (mul_right_cancel₀ hN' keyQ2).symm
   rw [hC]
   ring
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkinDeficitPoly_coeff_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -531,10 +482,6 @@ private lemma binomialTMotzkinDeficitPoly_coeff_pred (t n : ℕ) (ht : 1 ≤ t) 
       + (((((Nat.choose (t * ((m + 1) + 1)) (m + 1) : ℕ))) : ℚ)
         * (((((t - 1) * ((m + 1) + 1) + 1 : ℕ))) : ℚ)) * hE1v
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinCount_eq_deficitPoly_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -600,10 +547,6 @@ private lemma binomialTMotzkinCount_eq_deficitPoly_coeff (t n : ℕ) (ht : 1 ≤
       have htop := binomialTMotzkinDeficitPoly_coeff_top t (n + 2) ht (by omega)
       exact htop.symm
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomialTMotzkinPS_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
@@ -612,10 +555,6 @@ private lemma binomialTMotzkinPS_coeff (t n : ℕ) :
   (binomialTMotzkinPS t).coeff n = ((((binomialTMotzkinCount t n 0 : ℕ))) : ℚ) := by
   unfold binomialTMotzkinPS
   rw [PowerSeries.coeff_mk]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkin_catalanGF_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -645,10 +584,6 @@ private lemma binomialTMotzkin_catalanGF_eq (t : ℕ) (ht : 1 ≤ t) :
     have h00 : ((((n : ℕ))) : ℤ) - ((((n : ℕ))) : ℤ) = 0 := by simp
     rw [h00] at hN8
     rw [hN8, hN7]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binomialTMotzkin_fixedPoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
@@ -746,20 +681,24 @@ private lemma binomialTMotzkin_fixedPoint (t : ℕ) :
   intro n
   exact (key n).1 n le_rfl
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [binomial_tMotzkin_generatingFunction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BinomialTMotzkinPaths.lean)
 -/
-@[path]
-lemma binomial_tMotzkin_generatingFunction
+lemma MetaMathlibExt.binomial_tMotzkin_generatingFunction
   {t : ℕ}
 -- given
   (ht : 1 ≤ t) :
 -- imply
-  let Step := by
+  let Step := Σ k : Fin (t + 1), Fin (Nat.choose t k)
+  let heightChange : Step → ℤ := fun s => 1 - (s.1 : ℤ)
+  let pathCount : ℕ → ℕ := fun n =>
+    Fintype.card {p : Fin n → Step //
+      (∀ m : Fin (n + 1),
+        0 ≤ ∑ i : Fin n, if i.1 < m.1 then heightChange (p i) else 0) ∧
+      ∑ i : Fin n, heightChange (p i) = 0}
+  let catalanGF : PowerSeries ℚ := PowerSeries.mk fun n =>
+    (Nat.choose (t * n) n : ℚ) / (((t - 1) * n + 1 : ℕ) : ℚ)
+  PowerSeries.mk (fun n => (pathCount n : ℚ)) = catalanGF ^ t := by
 -- proof
   intro Step heightChange pathCount catalanGF
   have hPS : PowerSeries.mk (fun n => (((pathCount n : ℕ)) : ℚ))
@@ -769,9 +708,7 @@ lemma binomial_tMotzkin_generatingFunction
       / (((((t - 1) * n + 1 : ℕ))) : ℚ)) := rfl
   rw [hPS, hCG, binomialTMotzkin_catalanGF_eq t ht]
   exact binomialTMotzkin_fixedPoint t
-end MetaMathlibExt
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-27

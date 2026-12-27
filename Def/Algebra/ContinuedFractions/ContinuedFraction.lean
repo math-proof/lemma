@@ -1,6 +1,7 @@
 module
 
 public import Def.Algebra.ContinuedFractions.Continuant
+public import Mathlib.Algebra.Field.Defs
 
 @[expose] public section
 

@@ -546,49 +546,38 @@ export class LeanBigOperator extends LeanArgs {
     }
 }
 
-export class Lean_sum extends LeanBigOperator {
-    static { this.register(); }
-
+/** Shared display of directly nested sums and products. */
+class LeanSumOrProduct extends LeanBigOperator {
     static input_priority = 67;
     /** Mathlib parses big-operator bodies at precedence 67: `∑ i ∈ s, f i + c` is `(∑ i ∈ s, f i) + c`.
      *  Only operators below 67 (`+`/`-`/`++`/`∪`, input 65) close the body; postfix `²` (input 66) stays inside. */
     get stack_priority() {
         return this.scope ? L.LeanAdd.input_priority : super.stack_priority;
     }
-    get baseOperator() {
-        return '∑';
-    }
 
-    /** Peel `(∑ …)` so nested display stacking still sees the inner sum. */
-    static peelSum(n) {
-        while (n instanceof L.LeanParenthesis) n = n.arg;
-        return n;
-    }
-
-    /**
-     * Display-only: `∑ i, ∑ j, body` → one `∑` with stacked limits.
-     * Returns `{chain, body}` for a run of plain (non-`∑'`) nested sums, else null.
-     */
-    nestedSumChain() {
+    nestedChain() {
         if (this.superscript) return null;
         const chain = [this];
-        let cur = this;
-        while (true) {
-            const next = Lean_sum.peelSum(cur.scope);
-            if (!(next instanceof Lean_sum) || next.superscript) break;
+        const boundNames = new Set(this.binderNames());
+        let body = this.scope;
+        while (body) {
+            let next = body;
+            while (next instanceof L.LeanParenthesis ||
+                (next instanceof L.LeanArgsNewLineSeparated && next.args.length === 1))
+                next = next.args[0];
+            if (next?.constructor !== this.constructor || next.superscript) break;
+            // Shadowed indices need separate scopes even when both signs agree.
+            const names = next.binderNames();
+            if (names.some(name => boundNames.has(name))) break;
+            for (const name of names) boundNames.add(name);
             chain.push(next);
-            cur = next;
+            body = next.scope;
         }
-        if (chain.length < 2) return null;
-        return {chain, body: cur.scope};
+        return chain.length > 1 && body ? {chain, body} : null;
     }
 
-    /**
-     * Limit fragment for stacked nested sums (no body). Prefers the same sugar as
-     * single-sum `latexFormat` (`i < n`, `i ≤ k`, …); upper-limit forms become
-     * closed inequalities so they fit under `\substack`.
-     */
-    sumLimitLatex(syntax) {
+    /** One row of a stacked limit, using the single-operator range conventions. */
+    limitLatex(syntax) {
         const peel = (arg) => L.LeanParenthesis.peelLatex(arg);
         const fin = this.finRangeBound();
         if (fin) {
@@ -625,8 +614,28 @@ export class Lean_sum extends LeanBigOperator {
             const [i, a, b] = icc;
             return `${a.toLatex(syntax)} \\le ${i.toLatex(syntax)} \\le ${b.toLatex(syntax)}`;
         }
-        // Default / membership binder: same content that single-sum puts in `\substack`.
+        // Default / membership binder: same content that a single operator puts in `\substack`.
         return this.bound ? this.bound.toLatex(syntax) : '';
+    }
+
+    latexArgs(syntax) {
+        const nested = this.nestedChain();
+        if (!nested) return super.latexArgs(syntax);
+        // Innermost binder first. The factor itself keeps its original order.
+        const rows = nested.chain.reverse().map(op => op.limitLatex(syntax));
+        return [rows.join(' \\\\ '), nested.body.toLatex(syntax)];
+    }
+
+    latexFormat() {
+        return this.nestedChain() ? `${this.command}\\limits_{\\substack{%s}} {%s}` : super.latexFormat();
+    }
+}
+
+export class Lean_sum extends LeanSumOrProduct {
+    static { this.register(); }
+
+    get baseOperator() {
+        return '∑';
     }
 
     /**
@@ -678,17 +687,10 @@ export class Lean_sum extends LeanBigOperator {
                 base.kwargs.neverRed = true;
             }
         }
-        const nested = this.nestedSumChain();
-        if (nested) {
-            // Inner binder first (evaluation / substack order), then outer.
-            const limits = [...nested.chain].reverse().map((s) => s.sumLimitLatex(syntax)).join(' \\\\ ');
-            return [limits, nested.body.toLatex(syntax)];
-        }
         return super.latexArgs(syntax);
     }
+
     latexFormat() {
-        if (this.nestedSumChain())
-            return `\\sum\\limits_{\\substack{%s}} {%s}`;
         if (!this.superscript) return super.latexFormat();
         const op = `\\mathop{${this.command}\\nolimits${this.superscript}}`;
         if (this.rangeClosedBound())
@@ -770,15 +772,9 @@ export class Lean_lim extends LeanBigOperator {
     }
 }
 
-export class Lean_prod extends LeanBigOperator {
+export class Lean_prod extends LeanSumOrProduct {
     static { this.register(); }
 
-    static input_priority = 67;
-    /** Mathlib parses big-operator bodies at precedence 67: `∑ i ∈ s, f i + c` is `(∑ i ∈ s, f i) + c`.
-     *  Only operators below 67 (`+`/`-`/`++`/`∪`, input 65) close the body; postfix `²` (input 66) stays inside. */
-    get stack_priority() {
-        return this.scope ? L.LeanAdd.input_priority : super.stack_priority;
-    }
     get baseOperator() {
         return '∏';
     }

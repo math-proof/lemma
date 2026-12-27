@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.FormalGroup.DrinfeldBasis
-import Lemma.FormalGroup.NSeries
+import Lemma.PowerSeries.DrinfeldBasis
+import Lemma.PowerSeries.NSeries
 import Def.FormalGroup_PointTransport
 open FormalGroup IsLocalRing
 

@@ -16,7 +16,7 @@ open scoped Matrix
 def D {n k : ℕ} {α : Type*} [Zero α] [One α] [NatCast α] (i : Fin n) (x : Fin (n * k) → α) : Fin (n * k) → α :=
   fun j =>
     if hj : j < n then
-      (KroneckerDelta (j : ℕ) (i : ℕ) : α)
+      (Bool.toNat ((j : ℕ) = (i : ℕ)) : α)
     else
       x[j - n]'(by have := j.isLt; omega)
 

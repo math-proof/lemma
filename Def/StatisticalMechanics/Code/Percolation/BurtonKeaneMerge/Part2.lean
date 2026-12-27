@@ -24,6 +24,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def anchorSites (F : Finset (Sym2 (Site d))) : Set (Site d) :=
   {a | ∃ e ∈ F, a ∈ e}
 

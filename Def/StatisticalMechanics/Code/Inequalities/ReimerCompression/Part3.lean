@@ -24,6 +24,7 @@ open ConfigSpace
 variable {E : Type*}
 
 
+@[expose]
 noncomputable def downCompress [Fintype E] [DecidableEq E] (i : E)
     (𝒜 : Finset (ConfigSpace E)) : Finset (ConfigSpace E) :=
   (Down.compression i (𝒜.image cfgSupport)).image supportCfg

@@ -36,6 +36,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 def jc10core_TopWallOdd (K : Set (Site 2)) (a : {e : Dart // IsBoundaryDart K e}) (c : Site 2) :
     Prop :=
   ¬ Even (jc10core_topWallCount c (mpl_orbitLoop K a))

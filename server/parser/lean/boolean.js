@@ -49,13 +49,14 @@ export class LeanBinaryBoolean extends LeanProp(LeanBinary) {
             return caret;
         }
         if (this.rhs === caret && indent > this.indent) {
-            // `… = Matrix.vstack A⏎  B` — the deeper line is another argument of the
-            // right-hand application, not a new `ArgsIndented` around the whole
-            // comparison (which would make the equality the lhs of an application).
-            if (caret instanceof L.LeanArgsSpaceSeparated && caret.args.length >= 2) {
-                const c = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
-                caret.push(c);
-                return c;
+            // A deeper argument starts `X.vstack⏎  Y` or extends `Matrix.vstack X⏎  Y`.
+            // Keep the application on the RHS of the comparison.
+            const startsCall = caret instanceof L.LeanProperty && indent > caret.indent;
+            if (startsCall || (caret instanceof L.LeanArgsSpaceSeparated && caret.args.length >= 2)) {
+                const arg = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
+                if (startsCall) this.rhs = new L.LeanArgsSpaceSeparated([caret, arg], caret.indent, caret.level);
+                else caret.push(arg);
+                return arg;
             }
             return this.parent.push_args_indented(indent, newline_count, false);
         }

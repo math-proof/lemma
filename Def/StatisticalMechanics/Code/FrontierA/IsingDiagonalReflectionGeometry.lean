@@ -21,10 +21,12 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : Nat}
 
 
+@[expose]
 def isingDiagonalShift (i j : Fin d) (c : Int) : Site d :=
   fun a => if a = i then c else if a = j then -c else 0
 
 
+@[expose]
 def isingDiagonalReflect (i j : Fin d) (c : Int) (x : Site d) : Site d :=
   fun a => x (Equiv.swap i j a) + isingDiagonalShift i j c a
 

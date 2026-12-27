@@ -39,6 +39,7 @@ open StatMech.Percolation (origin percolationEvent mem_percolationEvent)
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 noncomputable def canonicalContourDarts (hfin : (cluster 2 ω (origin 2)).Finite) : List Dart :=
   (List.range (dartOrbitPeriod (cluster 2 ω (origin 2))
       ⟨exitDart (ω := ω) hfin, exitDart_isBoundaryDart (ω := ω) hfin⟩)).map

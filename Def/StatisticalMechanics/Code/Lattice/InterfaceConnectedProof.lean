@@ -25,6 +25,7 @@ namespace StatMech
 
 namespace Lattice
 
+@[expose]
 noncomputable def facingDart (v g : Site 2) (hg : unitWt g = 1) : Dart := mkDart (v - g) g hg
 
 end Lattice

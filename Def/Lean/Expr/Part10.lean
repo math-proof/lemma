@@ -2,7 +2,8 @@ module
 
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
-public import Inductive.Lean.Expr.Part5
+public import Def.Lean.Expr.Part9
+public import Inductive.TreeNode.OperatorOperator.constExpr
 
 @[expose] public section
 open Lean.Meta

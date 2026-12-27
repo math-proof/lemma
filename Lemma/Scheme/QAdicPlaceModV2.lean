@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.Valuation.QAdicPlace
+import Lemma.Ideal.QAdicPlace
 import Theorem.HahnSeries.JqCoeff
 import Theorem.HahnSeries.QAdicPlaceMod
 

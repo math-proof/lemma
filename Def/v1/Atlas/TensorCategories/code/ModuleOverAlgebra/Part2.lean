@@ -27,10 +27,6 @@ open Category MonoidalCategory MonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-attribute [reassoc (attr := simp)] Definition_2_9_5.act_assoc Definition_2_9_5.act_unit
-
-attribute [reassoc] AModuleHom.comm
-
 namespace AModuleHom
 
 variable {A : C} [MonObj A] {M₁ M₂ M₃ : C}

@@ -29,11 +29,13 @@ open StatMech.Lattice
 variable {E : Type*} [Countable E]
 
 
+@[expose]
 noncomputable def ivTwoPointSup (μ : ℕ → ProbabilityMeasure (ConfigSpace E))
     (A : Set (ConfigSpace E)) : NNReal :=
   ⨆ n, (μ n) A
 
 
+@[expose]
 noncomputable def ivTwoPointInf (μ : ℕ → ProbabilityMeasure (ConfigSpace E))
     (A : Set (ConfigSpace E)) : NNReal :=
   ⨅ n, (μ n) A

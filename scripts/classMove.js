@@ -22,7 +22,7 @@ import { importEntries } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { get_lake_path, get_lean_env } from "../server/lean/echo2vue.js";
 import { cls } from "./lemmaSection.js";
-import { compileForDefPath, unwrappedCommand } from "./defPath.js";
+import { unwrappedCommand } from "./defPath.js";
 import {
   collapseBlankRun,
   ensureImport,
@@ -35,7 +35,7 @@ import {
   precedingDocLine,
   pruneEmptyParents,
 } from "./defMove.js";
-import { classPaths } from "./classPath.js";
+import { classPaths, compileForClassPath } from "./classPath.js";
 
 function selectorMatches(info, selector) {
   if (!selector) return false;
@@ -71,10 +71,15 @@ function toTargetRel(argument) {
 }
 
 function nextClassLine(children, index, lines) {
+  // The parser can emit later fields as siblings of the class. Their
+  // indentation still places them inside the declaration's layout block.
+  const classLine = unwrappedCommand(children[index]).line;
+  const indent = lines[classLine - 1].search(/\S/);
   for (let i = index + 1; i < children.length; i++) {
     const node = children[i];
     if (cls(node) === "LeanCaret") continue;
-    const sourceLine = lines?.[node.line - 1] ?? "";
+    const sourceLine = lines[node.line - 1] ?? "";
+    if (node.line <= classLine || sourceLine.search(/\S/) > indent) continue;
     if (/^\s*\|/.test(sourceLine) || /^\s*deriving\b/.test(sourceLine)) continue;
     return node.line;
   }
@@ -104,7 +109,7 @@ export function moveClass(filePath, selector, options = {}) {
   }
   const targetExists = fileExists(targetAbs);
 
-  const ast = compileForDefPath(source);
+  const ast = compileForClassPath(source);
   const children = ast.args || [];
   const index = children.findIndex((command) => {
     const declaration = unwrappedCommand(command);
@@ -113,7 +118,11 @@ export function moveClass(filePath, selector, options = {}) {
   if (index < 0) throw new Error(`class ${selector} not found at line ${info.line}`);
 
   const lines = source.split("\n");
-  const docLine = precedingDocLine(children, index);
+  let docLine = precedingDocLine(children, index);
+  // The parser can leave a single-command variable scope as a sibling.
+  // Remove it from the source together with the declaration it controls.
+  let start = (docLine ?? children[index].line) - 1;
+  while (start > 0 && /^\s*variable\b.*\bin\s*$/.test(lines[start - 1])) docLine = start--;
   const nextLine = nextClassLine(children, index, lines);
   const { startIdx, endIdx, block } = extractDefBlock(source, children[index].line, docLine, nextLine);
   let duplicate = false;
@@ -124,7 +133,7 @@ export function moveClass(filePath, selector, options = {}) {
     if (!targetInfo) {
       throw new Error(`${targetRel} already exists; merge that file or choose --to <Module.Path>`);
     }
-    const targetAst = compileForDefPath(existingTarget);
+    const targetAst = compileForClassPath(existingTarget);
     const targetChildren = targetAst.args || [];
     const targetIndex = targetChildren.findIndex((command) => {
       const declaration = unwrappedCommand(command);
@@ -152,9 +161,14 @@ export function moveClass(filePath, selector, options = {}) {
   const hoistOpens = context.topOpens.length > 0;
   const plainOpens = hoistOpens ? context.topOpens : [];
   const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;
+  // Preserve shadowing when nested sections redeclare a binder.
+  const groups = context.variableScopes;
   const bodyBlock = [
-    ...bodyOpens.map((open) => `${open} in`),
+    ...context.universes,
+    ...bodyOpens,
+    ...groups.flatMap((group, i) => i ? ["section", ...group] : group),
     block.trimEnd(),
+    ...groups.slice(1).map(() => "end"),
   ].join("\n");
   const namespace = context.namespace;
   const trimmedBlock = namespace

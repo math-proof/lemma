@@ -2,7 +2,10 @@ module
 
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
-public import Inductive.Lean.Expr.Part4
+public import Initialize.Lean.Meta.CtorName
+public import Class.Lean.Meta.CtorName
+public import Def.Lean.Expr.Operator
+public import Inductive.Expr.nil.constConstant.sortLevel.SymbolNameExpr.BasicOperatorListExprNat.BinderBinderNameExprExpr
 
 @[expose] public section
 open Lean.Meta

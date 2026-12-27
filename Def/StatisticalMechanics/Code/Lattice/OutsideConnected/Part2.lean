@@ -29,6 +29,7 @@ namespace Lattice
 variable {a : Site 2}
 
 
+@[expose]
 noncomputable def oc_extToOffSupportHom (Vc : (hypercubicLattice 2).Walk a a) (R : ℕ)
     (hsupp : oc_supportSet Vc ⊆ box 2 R) :
     (hypercubicLattice 2).induce (exterior 2 R) →g ffc_offSupportLattice (oc_supportSet Vc) where

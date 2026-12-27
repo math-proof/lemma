@@ -21,6 +21,7 @@ open StatMech ConfigSpace
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def iterDownCompress (cs : List E) (𝒜 : Finset (ConfigSpace E)) :
     Finset (ConfigSpace E) :=
   cs.foldr downCompress 𝒜

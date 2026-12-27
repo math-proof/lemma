@@ -17,6 +17,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 noncomputable def sixVertexFixedWidthPartitionSum (N M : ℕ) (c : ℝ) : ℝ :=
   Matrix.trace (sixVertexTransfer N c ^ M)
 

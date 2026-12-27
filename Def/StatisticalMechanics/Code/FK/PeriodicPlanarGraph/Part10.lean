@@ -28,6 +28,7 @@ open Lattice
 variable {V : Type*} [DecidableEq V]
 
 
+@[expose]
 def triangularAdj (x y : Site 2) : Prop :=
   ∃ i : Fin 3, y - x = triangularStep i ∨ x - y = triangularStep i
 

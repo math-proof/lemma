@@ -26,16 +26,19 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 namespace DecisionTree
 
+@[expose]
 def eval : DecisionTree E → ConfigSpace E → Bool
   | leaf b, _ => b
   | node e t f, ω => if ω e then eval t ω else eval f ω
 
 
+@[expose]
 def queried : DecisionTree E → ConfigSpace E → Finset E
   | leaf _, _ => ∅
   | node e t f, ω => insert e (if ω e then queried t ω else queried f ω)
 
 
+@[expose]
 noncomputable def evalR (T : DecisionTree E) (ω : ConfigSpace E) : ℝ :=
   if T.eval ω then 1 else 0
 

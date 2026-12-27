@@ -29,6 +29,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def boxEdgeFinset (d n : ℕ) : Finset (Sym2 (Site d)) :=
   ((boxFinset d n) ×ˢ (boxFinset d n)).image (fun p => s(p.1, p.2))
 

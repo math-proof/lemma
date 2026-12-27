@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 noncomputable def sixVertexRectangleMaxBalancedBoundaryContribution
     (N M : ℕ) (c : ℝ) : ℝ :=
   (Finset.univ.image fun ξ : SixVertexToroidalBoundary N M =>

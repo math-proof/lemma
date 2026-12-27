@@ -26,6 +26,7 @@ open DecisionTree
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def fullTree (φ : ConfigSpace E → Bool) : List E → DecisionTree E
   | [] => .leaf (φ (fun _ => false))
   | (e :: l) =>

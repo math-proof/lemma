@@ -28,6 +28,7 @@ open StatMech.RSW.Box
 open StatMech.Universality
 
 
+@[expose]
 noncomputable def jsi_arcWalk (col : ℤ → ℤ)
     (hsh : ∀ r : ℤ, col (r + 1) - col r = 1 ∨ col (r + 1) - col r = 0 ∨ col (r + 1) - col r = -1)
     (c : ℤ) :

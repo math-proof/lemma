@@ -1,0 +1,51 @@
+module
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Simple
+public import Mathlib.CategoryTheory.Preadditive.Schur
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import Mathlib.Algebra.Category.FGModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Module.Projective
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
+public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+@[expose] public section
+open scoped TensorProduct
+
+
+namespace CategoryTheory
+
+universe w₀
+open Limits
+open MonoidalCategory
+variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [FiniteTensorCategory k C]
+section
+variable {C : Type u} [Category.{v} C]
+/-- Tensoring with a projective object on either side preserves projectivity. -/
+class HasTensorProjectiveProperty (C : Type u) [Category.{v} C]
+    [MonoidalCategory C] [HasZeroMorphisms C] : Prop where
+  tensor_projective_right : ∀ (P X : C) [Projective P], Projective (P ⊗ X)
+  tensor_projective_left : ∀ (X P : C) [Projective P], Projective (X ⊗ P)
+end
+
+end CategoryTheory

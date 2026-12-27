@@ -29,6 +29,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def kc4_contourEulerChar (p : ℕ) : ℕ := contourEulerChar p
 
 

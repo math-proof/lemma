@@ -1,6 +1,6 @@
 import Def.ModularCurve_ResidualRealization
 import Theorem.LaurentSeries.ArithmeticGalois
-import Lemma.CuspForm.ModularRep
+import Lemma.Complex.ModularRep
 import Def.FreyPackage_EigenformRealizationSupplyField
 
 set_option autoImplicit false

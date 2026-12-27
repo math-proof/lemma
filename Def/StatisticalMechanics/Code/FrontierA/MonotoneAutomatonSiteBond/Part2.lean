@@ -21,6 +21,7 @@ open StatMech.Lattice StatMech.ConfigSpace StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def siteOpenGraph (eta : ConfigSpace (Site d)) : SimpleGraph (Site d) where
   Adj x y := (hypercubicLattice d).Adj x y ∧ eta x = true ∧ eta y = true
   symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.2, h.2.1⟩⟩

@@ -22,6 +22,7 @@ open scoped ENNReal BigOperators
 
 namespace HexWalk
 
+@[expose]
 noncomputable def turning (w : HexWalk) : ℝ := (Real.pi / 3) * (w.turnCount : ℝ)
 
 end HexWalk

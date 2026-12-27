@@ -1,4 +1,7 @@
-import Def.Data.Tensor.Permute
+import Def.Data.Tensor.Defs.Part4
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Eq.is.EqDataS

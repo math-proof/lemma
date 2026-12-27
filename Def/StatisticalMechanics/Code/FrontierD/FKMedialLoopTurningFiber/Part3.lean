@@ -22,6 +22,7 @@ variable {T : EvenTorus}
 
 namespace FKMedialTurningFiber
 
+@[expose]
 def modeOfArrows (pairing : FKMedialLoopPairing T)
     (a : SixVertexArrows T) (C : FKMedialLoop T pairing) : Bool :=
   fkMedialDartIncoming a C.out ^^ fkMedialCheckerColor C.out

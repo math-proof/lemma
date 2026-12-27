@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def empty (d : ℕ) : PolymerSupport d where
   carrier := ∅
 

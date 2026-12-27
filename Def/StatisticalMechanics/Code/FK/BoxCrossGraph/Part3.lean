@@ -30,6 +30,7 @@ namespace FK
 open StatMech.Lattice
 
 
+@[expose]
 def IsInnerVert (d n : ℕ) (v : boxVerts d (n+1)) : Prop := (v : Site d) ∈ box d n
 
 end FK

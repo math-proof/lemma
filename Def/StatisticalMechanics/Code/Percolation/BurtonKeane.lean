@@ -27,12 +27,14 @@ open StatMech.Lattice StatMech.ConfigSpace
 variable {d : ℕ}
 
 
+@[expose, expose]
 def translateHom (g : Multiplicative (Site d)) (ω : ConfigSpace (Sym2 (Site d))) :
     openSubgraph d ω →g openSubgraph d (shift g ω) where
   toFun x := g • x
   map_rel' {x y} h := (openSubgraph_adj_shift g ω x y).mpr h
 
 
+@[expose, expose]
 def translateHomInv (g : Multiplicative (Site d)) (ω : ConfigSpace (Sym2 (Site d))) :
     openSubgraph d (shift g ω) →g openSubgraph d ω where
   toFun a := g⁻¹ • a

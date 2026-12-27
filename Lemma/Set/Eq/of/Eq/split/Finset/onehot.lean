@@ -7,7 +7,7 @@ private lemma main
 -- given
   (h : ({x, y} : Finset ℤ) = ({0, 1} : Finset ℤ)) :
 -- imply
-  (x, y) = (Int.ofNat (1 - KroneckerDelta 0 x), Int.ofNat (KroneckerDelta 0 x)) := by
+  (x, y) = (Int.ofNat (1 - Bool.toNat (0 = x)), Int.ofNat (Bool.toNat (0 = x))) := by
 -- proof
   have hx : x = 0 ∨ x = 1 := by
     have : x ∈ ({x, y} : Finset ℤ) := by simp

@@ -1,7 +1,6 @@
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.Term.Pow_List
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Def.Nat.Type.Type
 import Lemma.Nat.Delta.eq.Ite
 open Nat
 open scoped Matrix
@@ -14,7 +13,7 @@ private lemma main
 -- given
   (i : Fin n) :
 -- imply
-  (1 : α ^ [n, n])[i] = [j < n] (KroneckerDelta (j : ℕ) (i : ℕ) : α) := by
+  (1 : α ^ [n, n])[i] = [j < n] (Bool.toNat ((j : ℕ) = (i : ℕ)) : α) := by
 -- proof
   funext j
   rw [Delta.eq.Ite]

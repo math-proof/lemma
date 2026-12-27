@@ -19,6 +19,7 @@ namespace StatMech
 
 namespace Percolation
 
+@[expose]
 noncomputable def survivalProb (b : ℕ) (p : ℝ) : ℝ := 1 - extinctionProb b p
 
 end Percolation

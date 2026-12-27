@@ -24,6 +24,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 def bcar_cfg : ConfigSpace (Sym2 (Site 2)) := fun e =>
   e = s(![1,0],![2,0]) || e = s(![1,1],![2,1])
 

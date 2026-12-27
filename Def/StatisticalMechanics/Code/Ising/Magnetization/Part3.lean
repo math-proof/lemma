@@ -26,6 +26,7 @@ open StatMech.Lattice StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def betaC (d : ℕ) : ℝ :=
   sInf (positiveMagnetizationSet d)
 

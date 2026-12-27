@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- Monoidal category structure data on `DualCatObj C M`: tensor product is functor
 composition, the unit is the identity module endofunctor, and the coherence

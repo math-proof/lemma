@@ -27,11 +27,13 @@ namespace FK
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def fkOpenCountLeProb (p q : ℝ) (s : ℝ) : ℝ :=
   ∑ ω ∈ Finset.univ.filter (fun ω : ConfigSpace (Sym2 V) => (chOpenCount G ω : ℝ) ≤ s),
     fkProb G p q ω
 
 
+@[expose]
 noncomputable def fkOpenCountGeProb (p q : ℝ) (s : ℝ) : ℝ :=
   ∑ ω ∈ Finset.univ.filter (fun ω : ConfigSpace (Sym2 V) => s ≤ (chOpenCount G ω : ℝ)),
     fkProb G p q ω

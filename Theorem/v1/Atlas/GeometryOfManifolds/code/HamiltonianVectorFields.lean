@@ -12,6 +12,7 @@ module
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Class.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 set_option autoImplicit false
 
 open DifferentialFormSpace

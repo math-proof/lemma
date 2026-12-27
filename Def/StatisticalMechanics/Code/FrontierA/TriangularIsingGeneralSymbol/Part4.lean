@@ -18,6 +18,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def triangularIsingCornerForbiddenRoot
     (e1 e2 : Fin 2) (t2 t3 : Real) : Real :=
   -triangularIsingCornerFactorConst e1 e2 t2 t3 /

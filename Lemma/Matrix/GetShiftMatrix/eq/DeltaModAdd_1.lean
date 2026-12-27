@@ -12,7 +12,7 @@ private lemma main
   (i j : Fin n) :
 -- imply
   (shiftMatrix (α := α) ⟨0, i.size_positive⟩ ⟨n - 1, by have := i.size_positive; omega⟩) i j =
-    (KroneckerDelta (((i : ℕ) + 1) % n) (j : ℕ) : α) := by
+    (Bool.toNat ((((i : ℕ) + 1) % n) = (j : ℕ)) : α) := by
 -- proof
   have hn : 0 < n := i.size_positive
   have h := GetShiftMatrix.eq.Ite (α := α) ⟨0, hn⟩ ⟨n - 1, by omega⟩ i j

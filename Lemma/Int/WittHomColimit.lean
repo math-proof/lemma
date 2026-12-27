@@ -1,6 +1,6 @@
 import Mathlib
-import Lemma.LinearMap.DatumAndHonda
-import Lemma.RingHom.WittVectorHom
+import Lemma.Submodule.DatumAndHonda
+import Lemma.Ideal.WittVectorHom
 
 set_option autoImplicit false
 

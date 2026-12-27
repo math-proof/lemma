@@ -202,7 +202,17 @@ export class LeanProperty extends LeanBinary {
             !(this.lhs instanceof L.LeanToken && ['Real', 'Complex', 'Exp'].includes(this.lhs.text));
     }
 
+    // Only an explicitly Boolean receiver denotes an indicator.
+    get indicatorCondition() {
+        if (this.fieldName !== 'toNat' || !(this.lhs instanceof L.LeanParenthesis)) return null;
+        const cast = this.lhs.latexContentArg();
+        return cast instanceof L.LeanColon && cast.rhs instanceof L.LeanToken && cast.rhs.text === 'Bool'
+            ? cast.lhs : null;
+    }
+
     latexArgs(syntax = null) {
+        const condition = this.indicatorCondition;
+        if (condition) return [condition.toLatex(syntax)];
         const [lhs, rhs] = this.args;
         if (rhs instanceof L.LeanToken) {
             switch (rhs.text) {
@@ -280,6 +290,7 @@ export class LeanProperty extends LeanBinary {
                 case 'sigmoid':
                     return [this.lhs.toLatex(syntax)];
                 case 'factorial':
+                    if (LeanProperty.isNamespace(lhs)) break;
                     return [this.lhs.toLatex(syntax)];
                 case 'det': {
                     // `Matrix.det M` / `Tensor.det M` is printed by `LeanArgsSpaceSeparated` as `|M|`.
@@ -330,6 +341,7 @@ export class LeanProperty extends LeanBinary {
     }
 
     latexFormat() {
+        if (this.indicatorCondition) return '\\mathbf{1}_{%s}';
         const [lhs, rhs] = this.args;
         if (rhs instanceof L.LeanToken) {
             switch (rhs.text) {
@@ -391,6 +403,7 @@ export class LeanProperty extends LeanBinary {
                 case 'sigmoid':
                     return '{\\color{RoyalBlue}\\sigma}\\left(%s\\right)';
                 case 'factorial':
+                    if (LeanProperty.isNamespace(lhs)) break;
                     return '{%s}\\ {!}';
                 case 'det':
                     // `M.det` → bars. `Matrix.det M` is the space-separated application.
@@ -423,6 +436,10 @@ export class LeanProperty extends LeanBinary {
                     return '\\sqrt{%s}';
             }
         }
+        return this.dottedLatexFormat;
+    }
+
+    get dottedLatexFormat() {
         return `{%s}${this.command}{%s}`;
     }
 

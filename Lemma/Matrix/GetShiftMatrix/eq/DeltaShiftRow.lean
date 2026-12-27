@@ -10,7 +10,7 @@ private lemma main
   (i₀ j₀ i j : Fin n) :
 -- imply
   (shiftMatrix (α := α) i₀ j₀) i j =
-    (KroneckerDelta (i.shiftRow i₀ j₀) j : α) := by
+    (Bool.toNat ((i.shiftRow i₀ j₀) = j) : α) := by
 -- proof
   simp [shiftMatrix, Matrix.of_apply]
 

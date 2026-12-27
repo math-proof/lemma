@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.SubdivisionSmall.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/SubdivisionSmall.lean -/
 /-

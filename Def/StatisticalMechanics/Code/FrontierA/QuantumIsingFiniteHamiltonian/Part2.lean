@@ -18,6 +18,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def quantumIsingHamiltonian
     (h : Real) (L : Nat) :
     Matrix (QuantumIsingChainConfig L) (QuantumIsingChainConfig L) Complex :=

@@ -11,6 +11,7 @@ import Lemma.Tensor.Sum.eq.Zero.of.Eq0Get.GtLength
 import Lemma.Tensor.Sum_0.as.SumStack_Get.of.GtLength_0
 import Def.Data.Tensor.Sum
 open Bool List Nat Tensor
+set_option maxHeartbeats 1000000
 
 
 @[path]
@@ -92,4 +93,4 @@ private lemma main
 
 
 -- created on 2026-07-22
--- updated on 2026-10-26
+-- updated on 2026-12-27

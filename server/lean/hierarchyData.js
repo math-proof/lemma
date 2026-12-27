@@ -7,7 +7,7 @@ import { getMysqlPool } from './fetchLemmaMysql.js';
  * @param {string} module
  * @param {boolean} reverse true = who imports this module (callee view); false = this module's imports (caller view)
  */
-async function selectHierarchyFromDb(module, reverse) {
+export async function selectHierarchyFromDb(module, reverse) {
   const pool = getMysqlPool();
   if (!pool) return [];
 
@@ -26,7 +26,10 @@ async function selectHierarchyFromDb(module, reverse) {
     [module]
   );
   if (!Array.isArray(rows) || rows.length === 0) return [];
-  let imports = rows[0].imports;
+  return lemmaImports(rows[0].imports);
+}
+
+function lemmaImports(imports) {
   if (typeof imports === 'string') {
     try {
       imports = JSON.parse(imports);
@@ -43,7 +46,26 @@ async function selectHierarchyFromDb(module, reverse) {
     const m = /^Lemma\.(.+)/.exec(result);
     if (m && m[1] !== 'Basic') out.push(m[1]);
   }
-  return out;
+  return [...new Set(out)];
+}
+
+export async function hierarchyPreview(module, reverse) {
+  const children = await selectHierarchyFromDb(module, reverse);
+  if (!children.length) return [];
+  const pool = getMysqlPool();
+  // Reverse edges use exact, case-sensitive import names, just like JSON_CONTAINS.
+  const [rows] = reverse
+    ? await pool.query(
+        `SELECT DISTINCT CAST(j.dep AS BINARY) AS dep
+         FROM lemma l JOIN JSON_TABLE(l.imports, '$[*]'
+           COLUMNS(dep TEXT PATH '$')) AS j ON TRUE
+         WHERE CAST(j.dep AS BINARY) IN (?)`,
+        [children.map(name => 'Lemma.' + name)])
+    : await pool.query('SELECT module, imports FROM lemma WHERE module IN (?)', [children]);
+  const expandable = new Set(reverse
+    ? rows.map(row => row.dep.toString().slice('Lemma.'.length))
+    : rows.filter(row => lemmaImports(row.imports).length).map(row => row.module));
+  return children.map(module => ({ module, expandable: expandable.has(module) }));
 }
 
 /**

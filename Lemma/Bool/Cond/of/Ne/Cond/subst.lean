@@ -9,7 +9,7 @@ private lemma main
   {p : ℕ → Prop}
 -- given
   (h₀ : x ≠ y)
-  (h₁ : p (KroneckerDelta x y)) :
+  (h₁ : p (Bool.toNat (x = y))) :
 -- imply
   p 0 := by
 -- proof

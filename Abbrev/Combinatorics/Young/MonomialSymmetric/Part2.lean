@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
-public import Lemma.LaurentSeries.LaurentSeries
-public import Lemma.Partition.NPartition
+public import Lemma.PowerSeries.LaurentSeries.LaurentSeries
+public import Lemma.Nat.NPartition
 public import Theorem.Combinatorics.Young.MonomialSymmetric
 open scoped Polynomial
 open MvPolynomial Finset Equiv

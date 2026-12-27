@@ -60,9 +60,6 @@ section SimpleLemmas
 
 variable {C : Type u} [Category.{v} C]
 
-attribute [instance] FiniteTensorCategoryData.ι_fintype
-  FiniteTensorCategoryData.ι_decidableEq FiniteTensorCategoryData.ι_nonempty
-
 /-- Hypothesis package giving the inequality
 `fpdimCat C > numSimples · fpdimProjUnit` together with positivity of the witnesses. -/
 class HasFPdimInequality (C : Type u) [Category.{v} C]

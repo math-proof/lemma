@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.MvPowerSeries.UVCrossingModel
+import Lemma.PowerSeries.UVCrossingModel
 import Lemma.PowerSeries.UVCrossingGaussOrder
 import Def.ModularCurve_UVCrossingDominantIndices
 import Theorem.Int.P2MUtil

@@ -1,4 +1,4 @@
-import Syntax.Logic.Quantifier.Part4
+import Syntax.Logic.Quantifier.ExistsInWhere
 import Def.Analysis.Real.Limits.Basic
 import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic

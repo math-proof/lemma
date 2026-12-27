@@ -40,6 +40,7 @@ open Matrix
 
 open Classical
 
+@[expose]
 noncomputable def rb2_hbasis {m : ℕ} (z : rbt_Q m) : rbt_Q m → ℝ := rbt_g (fun _ => false) z
 
 end rb2_part6

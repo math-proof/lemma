@@ -3,7 +3,7 @@ public import Def.StatisticalMechanics.Code.FrontierA.IsingSurfaceTensionNOneCer
 public import Theorem.StatisticalMechanics.Code.FrontierA.NOneCertificateChunks.Chunk203.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/NOneCertificateChunks/Chunk203.lean -/
 /-

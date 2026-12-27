@@ -31,6 +31,7 @@ def NoCrossing (n : Current V) (S : Finset V) : Prop :=
   ∀ e ∈ G.edgeFinset, 1 ≤ n e → edgeInside S e ∨ edgeInside Sᶜ e
 
 
+@[expose]
 noncomputable def restrictTo (n : Current V) (S : Finset V) : Current V :=
   fun e => if edgeInside S e then n e else 0
 

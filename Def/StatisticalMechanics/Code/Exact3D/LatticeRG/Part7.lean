@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def translate {d : ℕ} (P : PolymerSupport d) (v : Site d) : PolymerSupport d where
   carrier := P.carrier.image (fun x => x + v)
 

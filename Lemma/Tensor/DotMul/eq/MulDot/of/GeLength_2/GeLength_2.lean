@@ -1,7 +1,6 @@
 import Lemma.Tensor.DotBFn.eq.BFnDot.of.GeLength_2.GeLength_2.All_EqBFn0.All_EqSumMap.All_EqMapS
 import Lemma.Tensor.MulMul
 import Lemma.Tensor.SumMul.eq.MulSum
-import Instance.Data.Vector.Basic.Dot
 open Tensor
 
 
@@ -17,7 +16,23 @@ private lemma main
 -- imply
   (A * B) ⬝ᵥ C = A ⬝ᵥ C * B :=
 -- proof
-  DotBFn.eq.BFnDot.of.GeLength_2.GeLength_2.All_EqBFn0.All_EqSumMap.All_EqMapS (f := (· * · : α → α → α)) MulMul.comm SumMul.eq.MulSum (zero_mul ·) hs hs' A C B
+  DotBFn.eq.BFnDot.of.GeLength_2.GeLength_2.All_EqBFn0.All_EqSumMap.All_EqMapS (f := (· * · : α → α → α)) MulMul SumMul.eq.MulSum (zero_mul ·) hs hs' A C B
+
+@[path]
+private lemma ndarray
+  [CommSemiring α]
+-- given
+  (h_s : s.length ≥ 2)
+  (h_s' : s'.length ≥ 2)
+  (A : NDArray α s)
+  (C : NDArray α s')
+  (B : NDArray α []) :
+-- imply
+  (A * B) ⬝ᵥ C = A ⬝ᵥ C * B :=
+-- proof
+  DotBFn.eq.BFnDot.of.GeLength_2.GeLength_2.All_EqBFn0.All_EqSumMap.All_EqMapS.ndarray (f := (· * · : α → α → α))
+    MulMul.ndarray SumMul.eq.MulSum.ndarray (zero_mul ·) h_s h_s' A C B
 
 
 -- created on 2026-08-15
+-- updated on 2026-12-27

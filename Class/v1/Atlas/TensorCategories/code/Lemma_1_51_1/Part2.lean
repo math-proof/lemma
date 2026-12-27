@@ -22,16 +22,11 @@ universe v u
 
 namespace CategoryTheory
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
-
-variable [RigidCategory C]
-
-variable (C) in
 /-- Data witnessing the existence of a distinguished invertible object in `C`, packaging
 a chosen object `distinguished : C` together with isomorphisms `P** ≅ distinguished ⊗ P` for
 every projective `P` and a self-isomorphism `distinguished** ≅ distinguished`. This is the
 hypothesis structure for Lemma 1.51.1 of EGNO. -/
-class HasDistinguishedInvertibleData_1_51 where
+class HasDistinguishedInvertibleData_1_51 (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C] where
   distinguished : C
   doubleDual_iso_tensor : ∀ (P : C) [Projective P],
     Nonempty (doubleDual_1_51 P ≅ distinguished ⊗ P)

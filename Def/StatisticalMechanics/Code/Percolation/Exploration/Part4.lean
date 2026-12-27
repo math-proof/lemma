@@ -28,6 +28,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def clusterEvent (d : ℕ) (S : Set (Site d)) (o : Site d) (K : Set (Site d)) :
     Set (ConfigSpace (Sym2 (Site d))) :=
   {ω | clusterWithin d ω S o = K}

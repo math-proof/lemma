@@ -1,4 +1,4 @@
-import Lemma.LaurentSeries.X0
+import Lemma.PowerSeries.X0
 import Theorem.LaurentSeries.LaurentCoeff
 import Mathlib.Algebra.Polynomial.BigOperators
 import Abbrev.ModularCurve_PhiGen

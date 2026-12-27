@@ -40,6 +40,7 @@ open StatMech.Lattice
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 def fdc_FarReanchors (ω : ConfigSpace (Sym2 (Site 2)))
     (hfin : (cluster 2 ω (origin 2)).Finite) (R : ℕ) : Prop :=
   (∃ a : ℕ, (dartNext (cluster 2 ω (origin 2)))^[a] (exitDart (ω := ω) hfin)

@@ -1,7 +1,18 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.NumberTheory.NumberField.AdeleLocallyCompact.Part2
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+public import Def.RingTheory.DedekindDomain.AdicCompletionResidueField.Part2
+public import Lemma.Int.DedekindDomain.AdicCompletionResidueField
+public import Mathlib.Topology.Algebra.Module.Compact
+public import Theorem.NumberTheory.NumberField.AdeleLocallyCompact.Part2
+public import Instance.T2Space.InfiniteAdeleRing
+public import Instance.T2Space.FiniteAdeleRing
+public import Instance.LocallyCompactSpace.FiniteAdeleRing
+public import Instance.T2Space.AdeleRing
+public import Instance.LocallyCompactSpace.AdeleRing
 open scoped Valued Pointwise
 open IsDedekindDomain NumberField Valued.integer IsDedekindDomain.HeightOneSpectrum
 public section

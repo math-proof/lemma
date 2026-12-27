@@ -26,9 +26,6 @@ set_option autoImplicit false
 open DifferentialFormSpace SymplecticLinearAlgebra
 
 
-attribute [reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
-
-
 section ManifoldACS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

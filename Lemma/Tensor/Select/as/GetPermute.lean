@@ -15,7 +15,7 @@ import Lemma.Nat.EqMod_1'0
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Nat.LtDiv.of.Lt_Mul
 import Lemma.Nat.ToNatSub_Neg.eq.Add_1
-import Lemma.Tensor.DataCast.eq.Cast_Data.of.Eq
+import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.Tensor.DataGet.as.GetSplitAtData.of.GtLength_0
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
 import Lemma.Tensor.LengthPermute__Neg.eq.Get
@@ -413,7 +413,7 @@ private lemma ndarray
       rw [flatten_at (q := q') (r := r') (h := by
         simp only [i']
         simpa using h_q'r')]
-      unfold NDArray.rotate
+      unfold Function.map NDArray.rotate
       dsimp only
       erw [hcastEval]
       case h =>
@@ -542,4 +542,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-22
--- updated on 2026-12-19
+-- updated on 2026-12-27

@@ -8,11 +8,11 @@ private lemma main
 -- given
   (i j : Fin n) :
 -- imply
-  ∑ x : Fin n, KroneckerDelta ((x + i : Fin n) : ℕ) (j : ℕ) = 1 := by
+  ∑ x : Fin n, Bool.toNat (((x + i : Fin n) : ℕ) = (j : ℕ)) = 1 := by
 -- proof
   rw [Fintype.sum_equiv i.addRight
-      (fun x => KroneckerDelta ((x + i : Fin n) : ℕ) (j : ℕ))
-      (fun y => KroneckerDelta (y : ℕ) (j : ℕ))
+      (fun x => Bool.toNat (((x + i : Fin n) : ℕ) = (j : ℕ)))
+      (fun y => Bool.toNat ((y : ℕ) = (j : ℕ)))
       (fun _ => rfl)]
   rw [Finset.sum_eq_single j]
   · simp [Nat.Delta.eq.Ite]

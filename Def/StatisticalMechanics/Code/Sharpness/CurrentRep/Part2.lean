@@ -31,11 +31,13 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def currentSum (β : ℝ) (J : Sym2 V → ℝ) (A : Finset V) : ℝ :=
   ∑' m : ↥G.edgeFinset → ℕ,
     if sources G (ofEdgeFun G m) = A then weight G β J (ofEdgeFun G m) else 0
 
 
+@[expose]
 noncomputable def gEdge (β : ℝ) (J : Sym2 V → ℝ) (s : ConfigSpace V)
     (e : Sym2 V) (k : ℕ) : ℝ := (β * J e) ^ k * (bond s e) ^ k / k.factorial
 

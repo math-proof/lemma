@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Valuation.PlaceTransport
+import Lemma.Ideal.PlaceTransport
 open scoped Valuation.PlaceTransport
 open scoped Pointwise
 open IsDedekindDomain NumberField Valuation

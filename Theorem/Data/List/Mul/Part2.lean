@@ -2,7 +2,7 @@ module
 public import Mathlib.Data.Nat.GCD.Basic
 public import Def.Data.Tensor.Defs.Part4
 public import Theorem.Data.List.Mul
-public import Def.Tensor.ListNat.ListNat.ListNat
+public import Def.ListNat.ListNat.ListNat
 
 
 public section

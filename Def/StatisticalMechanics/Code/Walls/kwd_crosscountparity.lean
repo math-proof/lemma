@@ -18,6 +18,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Walls
 
+@[expose]
 def kwd_crossCount {V : Type*} {G : SimpleGraph V} (B : Sym2 V → Bool)
     {x y : V} (w : G.Walk x y) : ℕ :=
   w.edges.countP B

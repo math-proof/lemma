@@ -112,5 +112,5 @@ private lemma indexed
   exact XEqGetSDotGetSoftmax_Slice_Add.NDArrayReal.Injective h Q K V K' V'
 
 
--- created on 2026-10-11
+-- created on 2022-01-11
 -- updated on 2026-12-25

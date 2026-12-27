@@ -2,7 +2,8 @@ module
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.IsReducedDrop.of.IsReduced
+public import Lemma.List.IsReduced_Drop.of.IsReduced
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionWiring
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced.SignChangeExchangeHyp
 public import Theorem.Nat.SatisfiesDeletionCondition.of.SignChangeExchangeHyp
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.StrongExchangeBridge

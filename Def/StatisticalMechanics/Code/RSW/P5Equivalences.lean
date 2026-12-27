@@ -25,6 +25,7 @@ open StatMech.Lattice
 open StatMech.TwoDim
 
 
+@[expose]
 def annulusEvent (n : ℕ) : Set (ConfigSpace (Sym2 (Site 2))) :=
   annulusCircuitEvent (fun _ => 0) n
 

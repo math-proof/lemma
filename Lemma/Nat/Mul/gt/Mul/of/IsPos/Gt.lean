@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.Analysis.Section_2_3.Part2
+public import Instance.Analysis.Section_2_2_api
+public import Abbrev.Analysis.Section_2_3.Part2
+public import Instance.HomogeneousPow.Nat
 public import Lemma.Nat.Lt.is.Any_Eq_AddAndNe
 public import Lemma.Nat.GtIffLt
 public import Lemma.Nat.IsPos.is.Ne_0

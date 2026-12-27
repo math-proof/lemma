@@ -20,6 +20,7 @@ open StatMech.Lattice StatMech.BeffaraDC StatMech.Ising
 
 noncomputable section
 
+@[expose]
 def fkSquareInteriorFace (n : Nat) (f : Site 2) : Prop :=
   -(n : Int) <= f 0 ∧ f 0 < n ∧ -(n : Int) <= f 1 ∧ f 1 < n
 

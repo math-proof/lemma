@@ -8,7 +8,7 @@ private lemma main
   {n i d : ℕ}
   {f : ℕ → ℝ} :
 -- imply
-  (fun j : Fin n => (KroneckerDelta i (j + d) : ℝ) * f j) = fun j : Fin n => f (i - d) * KroneckerDelta i (j + d) := by
+  (fun j : Fin n => (Bool.toNat (i = (j + d)) : ℝ) * f j) = fun j : Fin n => f (i - d) * Bool.toNat (i = (j + d)) := by
 -- proof
   funext j
   rw [Delta.eq.Ite]

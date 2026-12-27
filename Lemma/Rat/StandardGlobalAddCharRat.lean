@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.NumberField.AdeleRing
 import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.Filter.Algebra.RestrictedProduct.TopologicalSpace
+import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Normed.Group.Ultra
@@ -211,6 +211,8 @@ theorem psiPadic_inv_p_ne_one : psiPadic ((p : ℚ_[p]))⁻¹ ≠ 1 := by
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   have hle : (p : ℤ) ≤ 1 := Int.le_of_dvd one_pos hdvd
   omega
+
+local instance (q : Nat.Primes) : Fact q.1.Prime := ⟨q.2⟩
 
 section PlaceChar
 

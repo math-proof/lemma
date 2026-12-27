@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.RetractionHalfApartments
-import Lemma.Finset.Eq.In_H.of.GtGalleryDist
+import Lemma.Bool.EqΡ_D_Ρ'.et.InΡ_D_H.GtGalleryDistSToSimplicialComplex
 open scoped Classical
 
 

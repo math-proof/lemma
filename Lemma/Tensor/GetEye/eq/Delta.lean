@@ -14,11 +14,11 @@ private lemma main
 -- given
   (i j : Fin n) :
 -- imply
-  (Tensor.eye (α := α) n)[i, j] = KroneckerDelta i j := by
+  (Tensor.eye (α := α) n)[i, j] = Bool.toNat (i = j) := by
 -- proof
   simp [Tensor.eye]
-  have hrow := EqGetStack.fin (fun i : Fin n => [j < n] (↑(KroneckerDelta i j) : Tensor α [])) i
-  have hcol := EqGetStack.fin (fun j : Fin n => (↑(KroneckerDelta i j) : Tensor α [])) j
+  have hrow := EqGetStack.fin (fun i : Fin n => [j < n] (↑(Bool.toNat (i = j)) : Tensor α [])) i
+  have hcol := EqGetStack.fin (fun j : Fin n => (↑(Bool.toNat (i = j)) : Tensor α [])) j
   simp [GetElem.getElem] at hrow hcol ⊢
   erw [hrow, hcol]
   rfl
@@ -29,7 +29,7 @@ private lemma ndarray
 -- given
   (i j : Fin n) :
 -- imply
-  (NDArray.eye (α := α) n)[i, j] = KroneckerDelta i j := by
+  (NDArray.eye (α := α) n)[i, j] = Bool.toNat (i = j) := by
 -- proof
   cases n with
   | zero => exact Fin.elim0 i
@@ -47,13 +47,13 @@ private lemma ndarray
     let k : Fin [N, N].prod := ⟨i.val * N + j.val, hklt⟩
     simp only [GetElem.getElem]
     change ((NDArray.eye (α := α) N).get ⟨i.val, _⟩).get ⟨j.val, _⟩ =
-      ↑(KroneckerDelta i j)
+      ↑(Bool.toNat (i = j))
     apply ndarray_data_injective
     funext l
     fin_cases l
     simp only [NDArray.get, List.tail_cons, List.prod_cons, List.prod_nil,
       Nat.mul_one, Nat.add_zero]
-    change (NDArray.eye (α := α) N).data k = KroneckerDelta i j
+    change (NDArray.eye (α := α) N).data k = Bool.toNat (i = j)
     simp only [NDArray.eye]
     have hpair : finProdFinEquiv.symm (k.cast hprod) = (i, j) := by
       rw [finProdFinEquiv_symm_apply]

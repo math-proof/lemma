@@ -23,6 +23,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def forceOpenFinset (F : Finset (Sym2 (Site d)))
     (ω : ConfigSpace (Sym2 (Site d))) : ConfigSpace (Sym2 (Site d)) :=
   fun e => if e ∈ F then true else ω e

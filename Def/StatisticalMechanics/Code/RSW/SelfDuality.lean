@@ -25,9 +25,11 @@ namespace RSW
 open StatMech.Lattice
 
 
+@[expose]
 def dualParam (p q pStar : ℝ) : Prop := p * pStar / ((1 - p) * (1 - pStar)) = q
 
 
+@[expose]
 noncomputable def selfDualPoint (q : ℝ) : ℝ := Real.sqrt q / (1 + Real.sqrt q)
 
 

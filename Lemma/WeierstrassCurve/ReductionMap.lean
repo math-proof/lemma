@@ -156,6 +156,7 @@ variable {W}
 
 open Classical in
 
+@[expose]
 noncomputable def reducePoint (hΔ : (W.map (residue A)).Δ ≠ 0) :
     (W.map A.subtype).toAffine.Point → (W.map (residue A)).toAffine.Point
   | .zero => .zero

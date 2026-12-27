@@ -16,7 +16,7 @@ private lemma main
   (θ : Fin d → ℝ) :
 -- imply
   θ.rotary i j =
-    θ.cos ⟨j, hj⟩ * (KroneckerDelta (α := Fin d) ⟨i, hi⟩ ⟨j, hj⟩ : ℝ) := by
+    θ.cos ⟨j, hj⟩ * (Bool.toNat ((⟨i, hi⟩ : Fin d) = ⟨j, hj⟩) : ℝ) := by
 -- proof
   rw [Rotary.eq.VstackHstackSSMulS_1]
   simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply, dite_eq_left hi, dite_eq_left hj,

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.Subalgebra.TwoChartModel
+import Lemma.Submodule.TwoChartModel
 import Lemma.Scheme.TwoChartIntegralModel
 
 namespace Definitions

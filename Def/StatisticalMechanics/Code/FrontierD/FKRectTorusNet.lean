@@ -17,6 +17,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
+@[expose]
 def fkRectCrossesHorizontalSeam (R : FKRectTorus)
     (e : Sym2 R.Vertex) : Prop :=
   Sym2.lift ⟨fun x y =>
@@ -27,6 +28,7 @@ def fkRectCrossesHorizontalSeam (R : FKRectTorus)
         tauto⟩ e
 
 
+@[expose]
 def fkRectCrossesVerticalSeam (R : FKRectTorus)
     (e : Sym2 R.Vertex) : Prop :=
   Sym2.lift ⟨fun x y =>

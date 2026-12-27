@@ -17,11 +17,13 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 def quantumIsingDisagreementSet {L : Nat}
     (sigma tau : QuantumIsingChainConfig L) : Finset (Fin L) :=
   Finset.univ.filter fun i => sigma i ≠ tau i
 
 
+@[expose]
 def quantumIsingDisagreementCount {L : Nat}
     (sigma tau : QuantumIsingChainConfig L) : Nat :=
   (quantumIsingDisagreementSet sigma tau).card

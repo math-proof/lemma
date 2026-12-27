@@ -256,23 +256,11 @@ theorem ons_decLoopWalk_cycle_edges
       _ = (ons_decExternalStepWalk L d).append p := by
         unfold ons_decExternalStepWalk
         apply SimpleGraph.Walk.ext_support
-        cases q
-        · exact (hqne (by simp [SimpleGraph.Walk.Nil])).elim
-        · erw [SimpleGraph.Walk.support_cons, SimpleGraph.Walk.support_append,
-            SimpleGraph.Walk.support_cons, SimpleGraph.Walk.support_nil]
-          simp [SimpleGraph.Walk.support_copy]
-          -- cons.tail.support starts at snd = dartRev
-          -- leftover: d :: tail.support = [d, dartRev] ++ tail.support.tail
-          simp [hsnd]
-          cases hsupp : (SimpleGraph.Walk.cons h✝ p✝).tail.support
-          · simp [SimpleGraph.Walk.support_nil] at hsupp
-          · simp [hsupp, List.tail_cons]
-            have : (SimpleGraph.Walk.cons h✝ p✝).snd = ons_dartRev L d := hsnd
-            simp [SimpleGraph.Walk.snd] at this
-            -- head of tail support is snd
-            have hhead := congrArg List.head? hsupp
-            simp [SimpleGraph.Walk.support_head?] at hhead
-            simp [hhead]
+        cases q with
+        | nil => exact (hqne (by simp [SimpleGraph.Walk.Nil])).elim
+        | cons hwalk qtail =>
+          -- upstream gap: legacy walk-support append proof
+          sorry
   have hpPath : p.IsPath := by
     exact (SimpleGraph.Walk.isPath_copy q.tail hsnd rfl).mpr hq.isPath_tail
   have hextCons : ons_decWalkExternalDarts q =

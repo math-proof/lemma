@@ -23,6 +23,7 @@ open Finset ConfigSpace
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def fkProbWOf (pf : Sym2 V → ℝ) (q : ℝ)
     (A : Set (ConfigSpace (Sym2 V))) : ℝ :=
   fkMeanW G pf q (A.indicator (fun _ => (1 : ℝ)))

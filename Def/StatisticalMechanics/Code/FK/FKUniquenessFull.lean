@@ -35,6 +35,7 @@ section InfiniteVolume
 open StatMech.Lattice
 
 
+@[expose]
 def fkEdgeOpenEvent {E : Type*} (e : E) : Set (ConfigSpace E) := {ω | ω e = true}
 
 

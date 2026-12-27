@@ -6,7 +6,11 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Instance.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part3
+public import Theorem.v1.Atlas.TensorCategories.code.SweedlerConcrete.Part2
+public import Instance.AddCommGroup.SweedlerH4
+public import Instance.Ring.SweedlerH4
+public import Instance.Module.Type.SweedlerH4
+public import Instance.Algebra.Type.SweedlerH4
 
 
 public section

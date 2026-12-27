@@ -5,8 +5,8 @@ import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Order.Interval.Finset.Fin
 import Lemma.Finset.AddSumIio.eq.SumIic
-import Lemma.Finset.Any_In_IcoSumIio_SumIic.of.Eq_Sum
-import Lemma.Finset.Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic
+import Lemma.Finset.Any_In_IcoSumS_Get.EqSum_Get
+import Lemma.Finset.Eq.In_IcoSumS_Get.In_IcoSumS_Get
 import Lemma.Matrix.DetStack_Mul_Sum_Mul_Pow_Sub.eq.PowSub__Mul
 import Lemma.Matrix.DetMulStackS_MulPow.eq.Mul_Prod_Factorial.of.Le
 import Lemma.Matrix.MulOfMulPowOfPowNegChoose.eq.MulOfChooseSumOf
@@ -301,7 +301,7 @@ private lemma main
         exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
       have hex (a : Fin (m - d0)) :
         ∃ k : Fin n, (a : ℕ) ∈ Finset.Ico (off' k) (off' k + d' k) := by
-        obtain ⟨k, hk⟩ := Any_In_IcoSumIio_SumIic.of.Eq_Sum (d := d') hsum' a
+        obtain ⟨k, hk⟩ := Any_In_IcoSumS_Get.EqSum_Get (d := d') hsum' a
         refine ⟨k, ?_⟩
         have h := AddSumIio.eq.SumIic d' k
         dsimp only [GetElem.getElem] at hk h
@@ -312,7 +312,7 @@ private lemma main
       have huniq (a : ℕ) (k₁ k₂ : Fin n)
         (h1 : a ∈ Finset.Ico (off' k₁) (off' k₁ + d' k₁))
         (h2 : a ∈ Finset.Ico (off' k₂) (off' k₂ + d' k₂)) : k₁ = k₂ := by
-        refine Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic (d := d') (t := a) ?_ ?_
+        refine Eq.In_IcoSumS_Get.In_IcoSumS_Get (d := d') (t := a) ?_ ?_
         ·
           have h := AddSumIio.eq.SumIic d' k₁
           simp only [off'] at h1

@@ -15,6 +15,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def fkRectMedialBondEdgeIndex (R : FKRectTorus) (e : R.EdgeIndex)
     (side : FKMedialSide) : R.EdgeIndex :=
   match side with

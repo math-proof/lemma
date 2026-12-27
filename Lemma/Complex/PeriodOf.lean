@@ -1,8 +1,8 @@
 import Mathlib
-import Lemma.CuspForm.PeriodLattice
+import Lemma.Complex.PeriodLattice
 import Theorem.UpperHalfPlane.PeriodMap
 import Theorem.UpperHalfPlane.PeriodMapBundled
-import Lemma.CuspForm.Petersson
+import Lemma.Complex.Petersson
 
 set_option autoImplicit false
 

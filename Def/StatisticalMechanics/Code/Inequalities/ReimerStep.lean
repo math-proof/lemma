@@ -20,6 +20,7 @@ namespace StatMech
 variable {α : Type*} [DecidableEq α]
 
 
+@[expose]
 noncomputable def boxFamily (𝒜 ℬ : Finset (Finset α)) : Finset (Finset α) :=
   ((𝒜 ×ˢ ℬ).filter (fun p => Disjoint p.1 p.2)).image (fun p => p.1 ∪ p.2)
 

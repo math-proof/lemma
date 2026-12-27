@@ -25,6 +25,7 @@ open StatMech.Lattice
 
 namespace PolymerSupport
 
+@[expose]
 def permuteCoordinatesSite {d : ℕ} (σ : Equiv.Perm (Fin d)) (x : Site d) :
     Site d :=
   fun i => x (σ.symm i)

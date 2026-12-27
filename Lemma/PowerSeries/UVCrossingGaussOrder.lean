@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.MvPowerSeries.UVCrossingModel
+import Lemma.PowerSeries.UVCrossingModel
 import Def.ModularCurve_UVCrossingGaussOrder
 
 set_option autoImplicit false

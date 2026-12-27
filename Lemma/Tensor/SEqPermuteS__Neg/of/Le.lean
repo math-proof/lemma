@@ -340,7 +340,7 @@ private lemma ndarray
             simp [@Tensor.Permute.eq.Ite.ndarray]
             split_ifs with h_i0 h_pos
             ·
-              unfold NDArray.permuteTail
+              unfold NDArray.permuteTail Function.map
               simp
               have h_permute : s = (s.permute i (-i)) := by
                 simp [h_i0, EqPermute]
@@ -414,7 +414,7 @@ private lemma ndarray
                 have h_r' := r'.isLt
                 have h_r_eq : r.val = r'.val := by grind
                 rw [flatten_at _ _ q' r' h_q'r']
-                unfold NDArray.permuteTail
+                unfold NDArray.permuteTail Function.map
                 simp
                 repeat rw [GetCast.eq.Get.of.Eq.fun]
                 ·

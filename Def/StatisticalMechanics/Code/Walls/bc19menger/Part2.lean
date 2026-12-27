@@ -22,6 +22,7 @@ universe u
 variable {V : Type u} [DecidableEq V] {G : SimpleGraph V} {k : ℕ}
 
 
+@[expose]
 noncomputable def bc19_gluedPath [Fintype V] {A B S RA RB : Set V} (hS : S.ncard = k)
     (FA : bc19_AFan G A S RA k) (FB : bc19_AFan G B S RB k) (i : Fin k) :
     G.Walk (FA.a i) (FB.a (bc19_match hS FA FB i)) :=

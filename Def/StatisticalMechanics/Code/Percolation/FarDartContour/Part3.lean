@@ -42,6 +42,7 @@ variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 open Classical in
 
+@[expose]
 noncomputable def fdc_leftExitIdx (_hfin : (cluster 2 ω (origin 2)).Finite) (R : ℕ) : ℕ :=
   Nat.findGreatest (fun n => leftAxisSite n ∈ cluster 2 ω (origin 2)) R
 

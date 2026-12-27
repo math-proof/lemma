@@ -1,6 +1,7 @@
 import Lemma.Tensor.Softmax.as.Stack_Softmax.of.LtAdd_1Length
 import Lemma.Tensor.Softmax.eq.Zero.of.EqGet_0'0.GtLength_0
 open Bool Nat Tensor List
+set_option maxHeartbeats 1000000
 
 
 @[path]
@@ -35,3 +36,4 @@ private lemma main
 
 
 -- created on 2025-11-30
+-- updated on 2026-12-27

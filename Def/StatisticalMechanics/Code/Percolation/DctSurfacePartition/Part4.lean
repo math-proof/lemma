@@ -28,6 +28,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def boxEdgesOutside (d n : ℕ) (S : Finset (Site d)) : Finset (Sym2 (Site d)) :=
   (boxEdgeFinset d n) \ (edgesWithinFinset S)
 

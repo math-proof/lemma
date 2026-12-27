@@ -36,6 +36,7 @@ open scoped Classical
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def runState {State : Type*} (guard : State → E → Bool) (step : State → E → Bool → State)
     (ω : ConfigSpace E) : List E → State → State
   | [], σ => σ

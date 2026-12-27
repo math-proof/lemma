@@ -19,6 +19,7 @@
 <script setup>
 import Vue from "../js/vue.js";
 import {
+  leanPageHref,
   tabLabel as sharedTabLabel,
   tabActive as sharedTabActive,
   tabMissing as sharedTabMissing,
@@ -61,16 +62,36 @@ const self = new Vue({
     },
   },
 
+  mounted() {
+    // Restored tabs can already be selected before the watchers are installed.
+    this.queueReveal();
+    this.stripObserver = new ResizeObserver(() => this.revealActiveTab());
+    this.stripObserver.observe(this.$el);
+  },
+
+  unmounted() {
+    this.stripObserver.disconnect();
+  },
+
   watch: {
     /* Keep the active tab visible when the strip overflows: VSCode scrolls
        the tab bar so a newly opened file's tab is never clipped off-screen. */
     selected() { this.queueReveal(); },
     tabs() { this.queueReveal(); },
+    missingPaths() { this.queueReveal(); },
+    searchEditorActive() { this.queueReveal(); },
   },
 
   methods: {
     /* Tab clicks act on the editor state owned by vscode.vue. */
     activateTab(tab) {
+      if (tab.kind !== 'search' && this.tabActive(tab) && !this.selectedDeleted && !this.tabMissing(tab)) {
+        const href = leanPageHref(tab.path);
+        if (href) {
+          window.open(href, '_blank', 'noopener');
+          return;
+        }
+      }
       this.$parent?.activateTab?.(tab);
     },
     /* Close one tab. This strip is mounted whenever a tab exists, so it owns the

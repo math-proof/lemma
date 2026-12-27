@@ -3,7 +3,7 @@ import Lemma.Tensor.DataExp.eq.ExpData
 import Lemma.Tensor.Div.eq.One.of.All_Ne_0
 import Lemma.Tensor.EqKeepdimCast.of.LeLength
 import Lemma.Tensor.Softmax.eq.DivExp_KeepdimSumExp
-import Lemma.Tensor.Sum.as.Sum.of.LeLength
+import Lemma.Tensor.SEqSum.of.LeLength
 import Lemma.Vector.GetExp.eq.ExpGet
 open Tensor Vector Real
 
@@ -24,7 +24,7 @@ private lemma main
   X.softmax d = 1 := by
 -- proof
   rw [Softmax.eq.DivExp_KeepdimSumExp]
-  rw [Sum.eq.Cast_Sum.of.LeLength h]
+  rw [Sum.eq.Cast.of.LeLength h]
   rw [EqKeepdimCast.of.LeLength h]
   apply @Tensor.Div.eq.One.of.All_Ne_0
   intro i
@@ -43,7 +43,7 @@ private lemma ndarray
   X.softmax d = 1 := by
 -- proof
   rw [Softmax.eq.DivExp_KeepdimSumExp.ndarray]
-  rw [Sum.eq.Cast_Sum.of.LeLength.ndarray h]
+  rw [Sum.eq.Cast.of.LeLength.ndarray h]
   have hk : (cast (congrArg (NDArray α) (List.EqEraseIdx.of.LeLength h).symm) (Exp.exp X)).keepdim = Exp.exp X := by
     simp_all [NDArray.keepdim]
   rw [hk]
@@ -54,4 +54,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-28
--- updated on 2026-12-21
+-- updated on 2026-12-27

@@ -29,6 +29,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 def kc3_IsCellCorner (f q : Site 2) : Prop :=
   ∃ s t : ℤ, (s = 0 ∨ s = 1) ∧ (t = 0 ∨ t = 1) ∧ q = ![f 0 + s, f 1 + t]
 

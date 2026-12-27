@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.Valuation.PlaceCompletion
+import Lemma.Ideal.PlaceCompletion
 import Def.Deformations_Deformations_Lemmas
 
 lemma IsLinearTopology.exists_ideal_isMaximal_and_isOpen

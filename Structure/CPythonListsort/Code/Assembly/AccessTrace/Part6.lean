@@ -3,7 +3,8 @@
 module
 
 public import Def.CPythonListsort.Code.Transcription.MergeMemory.Part3
-public import Inductive.CPythonListsort.Code.Assembly.AccessTrace.Part4
+public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part5
+public import Inductive.CPythonListsort.PolicyEvent.formedPendingPushEvent.mergeLogicalMergeEvent
 /-!
 # Compositional access and pending-push traces
 

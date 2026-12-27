@@ -30,9 +30,11 @@ section Finite
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def W (p : NNReal) (hp : p ≤ 1) (ω : ConfigSpace E) : ℝ := ∏ e, w1 p hp (ω e)
 
 
+@[expose]
 noncomputable def wsum (p : NNReal) (hp : p ≤ 1) (f : ConfigSpace E → ℝ) : ℝ :=
   ∑ ω : ConfigSpace E, f ω * W p hp ω
 

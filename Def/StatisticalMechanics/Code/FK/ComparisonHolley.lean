@@ -32,6 +32,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 open StatMech
 
 
+@[expose]
 noncomputable def chOpenCount (ω : ConfigSpace (Sym2 V)) : ℕ :=
   (G.edgeFinset.filter (fun e => ω e = true)).card
 

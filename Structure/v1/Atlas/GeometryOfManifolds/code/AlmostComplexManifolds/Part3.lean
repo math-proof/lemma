@@ -20,11 +20,12 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part3
 public section
 
 set_option autoImplicit false
+set_option allowUnsafeReducibility true
 
 open DifferentialFormSpace SymplecticLinearAlgebra
 
 
-attribute [reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
+attribute [local reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
 
 
 section ManifoldACS

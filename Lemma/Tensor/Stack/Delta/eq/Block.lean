@@ -7,7 +7,7 @@ open Nat
 private lemma main
   {m : ℕ} :
 -- imply
-  (fun j : Fin (m + 1) => (KroneckerDelta m (j : ℕ) : ℝ)) = Fin.append (0 : Fin m → ℝ) (fun _ : Fin 1 => 1) := by
+  (fun j : Fin (m + 1) => (Bool.toNat (m = (j : ℕ)) : ℝ)) = Fin.append (0 : Fin m → ℝ) (fun _ : Fin 1 => 1) := by
 -- proof
   funext j
   refine Fin.addCases (fun i => ?_) (fun i => ?_) j

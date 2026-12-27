@@ -14,6 +14,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
+@[expose]
 def FKRectPrimitiveWinding (w : Int × Int) : Prop :=
   ∃ a b : Int, a * w.1 + b * w.2 = 1
 

@@ -1,8 +1,8 @@
 import Mathlib
 import Lemma.MvPolynomial.CommFamilyAnnPart
-import Lemma.LaurentSeries.HeckeU
-import Lemma.LaurentSeries.HeckeV
-import Lemma.LaurentSeries.QExpansionDiff
+import Lemma.PowerSeries.HeckeU
+import Lemma.PowerSeries.HeckeV
+import Lemma.PowerSeries.QExpansionDiff
 import Theorem.HahnSeries.JqCoeff
 import Def.AlgebraicCurve_RegularDifferentials
 import Def.ModularCurve_MTorsionDiff

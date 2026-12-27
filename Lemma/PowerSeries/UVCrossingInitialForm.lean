@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.MvPowerSeries.UVCrossingModel
+import Lemma.PowerSeries.UVCrossingModel
 import Lemma.PowerSeries.UVCrossingGaussOrder
 import Def.ModularCurve_UVCrossingDominantIndices
 import Def.ModularCurve_UVCrossingInitialForm

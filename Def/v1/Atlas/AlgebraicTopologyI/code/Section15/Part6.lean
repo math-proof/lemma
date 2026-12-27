@@ -8,7 +8,7 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section15.Part4
 open Topology
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section15.lean -/
 /-

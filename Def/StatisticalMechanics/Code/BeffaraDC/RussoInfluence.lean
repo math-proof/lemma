@@ -21,6 +21,7 @@ open ConfigSpace Function Finset
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def openEdge (e : E) : Set (ConfigSpace E) := {ω | ω e = true}
 
 end BeffaraDC

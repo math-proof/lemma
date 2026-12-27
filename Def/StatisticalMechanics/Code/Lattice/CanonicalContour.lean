@@ -38,6 +38,7 @@ open StatMech.Percolation (origin percolationEvent mem_percolationEvent)
 variable {ω : ConfigSpace (Sym2 (Site 2))}
 
 
+@[expose]
 def dartPrimalEdge (e : Dart) : Sym2 (Site 2) := s(e.tail, e.head)
 
 end Lattice

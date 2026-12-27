@@ -736,18 +736,17 @@ export class LeanPow extends LeanArithmetic {
         if (lhs instanceof L.LeanParenthesis) {
             const inner = lhs.arg;
             if (inner instanceof Lean_sqrt || inner instanceof L.LeanPairedGroup ||
-                (inner instanceof L.LeanArgsSpaceSeparated && (inner.is_Abs() || inner.is_Bool())))
+                (inner instanceof L.LeanArgsSpaceSeparated && inner.is_Abs()))
                 lhs = inner;
         }
         if (rhs instanceof L.LeanParenthesis)
             rhs = rhs.arg;
         // Juxta/app base needs grouping: `a i ^ 2` → `(a i)^2`. Skip when the
-        // source already wrapped the app (`(a i) ^ 2`) or Abs/Bool self-delimit.
+        // source already wrapped the app (`(a i) ^ 2`) or absolute value bars delimit it.
         let lhsLatex = lhs.toLatex(syntax);
         if (
             lhs instanceof L.LeanArgsSpaceSeparated &&
-            !lhs.is_Abs() &&
-            !lhs.is_Bool()
+            !lhs.is_Abs()
         )
             lhsLatex = `\\left(${lhsLatex}\\right)`;
         // `(-1 : ℝ) ^ n` drops the cast and leaves `-1^n`, which TeX reads as `-(1^n)`.
@@ -904,7 +903,7 @@ export class Lean_cdotp extends LeanArithmetic {
     }
 
     get pathToken() {
-        return "Dot";
+        return this.subscript === 'ᵥ' ? 'DotProduct' : 'Dot';
     }
 
     get command() {
@@ -988,12 +987,12 @@ export class LeanUnaryArithmeticPost extends LeanUnaryArithmetic {
     }
     latexArgs(syntax) {
         let arg = this.arg;
-        // Parens around a self-delimiting expression (`|x|`, `Bool.toNat x`,
+        // Parens around a self-delimiting expression (`|x|`,
         // `\sqrt{x}`, `{…}`) are redundant before a postfix operator (`²`, `³`, `!`, …).
         if (arg instanceof L.LeanParenthesis) {
             const inner = arg.arg;
             if (inner instanceof Lean_sqrt || inner instanceof L.LeanPairedGroup ||
-                (inner instanceof L.LeanArgsSpaceSeparated && (inner.is_Abs() || inner.is_Bool())))
+                (inner instanceof L.LeanArgsSpaceSeparated && inner.is_Abs()))
                 arg = inner;
         }
         return [arg.toLatex(syntax)];
@@ -1411,18 +1410,16 @@ export class LeanTranspose extends LeanUnaryArithmeticPost {
                 base = L.LeanParenthesis.peelNestedTermAscription(base.latexContentArg().lhs);
                 continue;
             }
-            const inner = base.latexContentArg?.() ?? base.arg;
-            if (inner instanceof L.LeanParenthesis || inner instanceof L.LeanToken || inner instanceof L.LeanGet || inner instanceof L.LeanGetElemQuote || inner instanceof L.LeanGetElemQue) {
-                base = inner;
-                continue;
-            }
-            break;
+            base = base.latexContentArg();
         }
-        if (base instanceof L.LeanGet || base instanceof L.LeanGetElemQuote || base instanceof L.LeanGetElemQue || base instanceof L.LeanToken)
+        // A dotted field retains its own receiver grouping. Methods rendered
+        // as prefix functions still need parentheses around the whole result.
+        if (base instanceof L.LeanToken || base instanceof L.LeanGet ||
+            base instanceof L.LeanGetElemQuote || base instanceof L.LeanGetElemQue ||
+            (base instanceof L.LeanProperty && base.latexFormat() === base.dottedLatexFormat) ||
+            base.matrixLatexSpec())
             return [base.toLatex(syntax)];
         const latex = this.arg.toLatex(syntax);
-        // The postfix formatter braces its operand, including any primes.
-        if (this.arg instanceof L.LeanToken) return [latex];
         // Keep one visible pair around compound operands.
         if (this.arg instanceof L.LeanParenthesis && this.arg.isLatexStretchy())
             return [latex];

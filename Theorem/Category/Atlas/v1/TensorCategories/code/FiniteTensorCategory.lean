@@ -33,7 +33,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
-public import Abbrev.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Abbrev.HasRegularObject.Type
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part5
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
@@ -44,8 +44,8 @@ public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
-public import Instance.EnoughProjectives.Brace
-public import Instance.FiniteTensorCategory.Type.Brace
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
 
 public section
 

@@ -23,7 +23,7 @@ open scoped TensorProduct
 open SingularCohomology
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean -/
 /-

@@ -1,5 +1,6 @@
 module
 
+
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/NicholsZoeller.lean -/
 
 /-
@@ -25,6 +26,7 @@ public import Instance.Module.Type.Type
 public import Instance.IsScalarTower.Type.Type.Type
 public import Instance.Free.Type.Type
 public import Instance.FiniteDimensional.Type.Type
+public import Class.NicholsZoellerFreeness.Type.Type.Field.Ring.HopfAlgebra.FiniteDimensional.SubHopfAlgebra
 public section
 set_option maxHeartbeats 800000
 
@@ -37,16 +39,6 @@ section QuasiHopfFreenessInstance
 
 variable (k : Type u) (H : Type v) [Field k] [Ring H] [Algebra k H] [QuasiHopfAlgebra k H]
     [FiniteDimensional k H] (K : SubQuasiHopfAlgebra k H)
-
-
-/-- A sub-Hopf algebra of a finite-dimensional Hopf algebra satisfies the strong rank
-condition. -/
-class NicholsZoellerFreeness (k : Type u) (H : Type v)
-    [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-    (K : SubHopfAlgebra k H) : Prop where
-  free : Module.Free K H
-  finite : Module.Finite K H
-  finrank_dvd : Module.finrank k K ∣ Module.finrank k H
 
 end QuasiHopfFreenessInstance
 end

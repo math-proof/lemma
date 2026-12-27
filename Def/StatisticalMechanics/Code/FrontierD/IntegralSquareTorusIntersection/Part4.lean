@@ -26,6 +26,7 @@ namespace IntegralSquareTorusCycle
 variable {L : Nat} [Fact (2 < L)]
 
 
+@[expose]
 def intersection (C D : IntegralSquareTorusCycle L) : Int :=
   ∑ p : ZMod L × ZMod L,
     (C.horizontal p * D.vertical (p.1, p.2 - 1) -

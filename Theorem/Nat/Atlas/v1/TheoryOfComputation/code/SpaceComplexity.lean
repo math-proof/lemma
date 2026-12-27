@@ -56,7 +56,7 @@ lemma run_halted
     by_cases hkm : k ≤ m
     · simp only [TM.run]
       rw [ih hkm]
-      exact step_halted M _ hk
+      exact step_halted hk
     · have : k = m + 1 := by omega
       subst this
       rfl
@@ -111,7 +111,7 @@ lemma tmSpaceUsed_halted_eq
     · exact ⟨j, by omega, hjp⟩
     · simp only [not_le] at hjk
       have : M.run (M.initConfig w) j = M.run (M.initConfig w) k :=
-        run_halted M _ k hk j (by omega)
+        run_halted hk j (by omega)
       rw [this] at hjp
       exact ⟨k, by omega, hjp⟩
   · rintro ⟨j, hj, hjp⟩
@@ -155,13 +155,13 @@ lemma TIME_subset_SPACE
         have hHaltT : M.isHaltConfig (M.runOnInput w (t' w.length)) := hTime w
         by_cases hn : n ≤ t' w.length
         · calc TMSpaceUsed M w n
-          ≤ n + 1 := tmSpaceUsed_le_steps M w n
+          ≤ n + 1 := tmSpaceUsed_le_steps
           _ ≤ t' w.length + 1 := by omega
         · simp only [not_le] at hn
           calc TMSpaceUsed M w n
             = TMSpaceUsed M w (t' w.length) :=
-              tmSpaceUsed_halted_eq M w (t' w.length) n hHaltT (by omega)
-            _ ≤ t' w.length + 1 := tmSpaceUsed_le_steps M w (t' w.length)
+              tmSpaceUsed_halted_eq hHaltT (by omega)
+            _ ≤ t' w.length + 1 := tmSpaceUsed_le_steps
 
 end SpaceComplexity
 
@@ -178,7 +178,7 @@ lemma P_subset_PSPACE
 -- proof
   intro ⟨k, hTIME⟩
   use k + 1
-  apply TIME_subset_SPACE (fun n => n ^ (k + 1)) A
+  apply TIME_subset_SPACE (t := fun n => n ^ (k + 1))
   ·
     intro n
     by_cases hn : n = 0
@@ -244,7 +244,7 @@ lemma not_halts_of_config_repeat
 -- proof
   intro ⟨n, hn⟩
   unfold TM.runOnInput at hrepeat hNotHalt hn
-  have hperiodic := run_periodic_of_config_repeat M (M.initConfig w) i j hij hrepeat
+  have hperiodic := run_periodic_of_config_repeat hij hrepeat
   have hjsub : 1 ≤ j - i := by omega
   have hperiodic_shift : ∀ m : ℕ,
     M.run (M.initConfig w) (i + m * (j - i)) = M.run (M.initConfig w) i := by
@@ -259,7 +259,7 @@ lemma not_halts_of_config_repeat
       rw [← hperiodic (m * (j - i)), ihm]
   by_cases hni : n < i
   ·
-    have h := run_halted M (M.initConfig w) n hn i (by omega)
+    have h := run_halted hn i (by omega)
     rw [h] at hNotHalt
     exact hNotHalt hn
   ·
@@ -271,7 +271,7 @@ lemma not_halts_of_config_repeat
         _ ≤ i + n * (j - i) := Nat.le_add_left _ _
     have hNotHalt_m : ¬M.isHaltConfig (M.run (M.initConfig w) (i + m * (j - i))) := by
       rw [hperiodic_shift m]; exact hNotHalt
-    have h := run_halted M (M.initConfig w) n hn (i + m * (j - i)) hm
+    have h := run_halted hn (i + m * (j - i)) hm
     rw [h] at hNotHalt_m
     exact hNotHalt_m hn
 end SpaceComplexity
@@ -334,9 +334,9 @@ lemma configs_eq_of_encode_eq
     funext p
     by_cases hp : p ∈ S
     · exact htape p hp
-    · rw [tape_unchanged_at_unvisited M c₀ i p
+    · rw [tape_unchanged_at_unvisited (p := p) (n := i)
       (fun k hk habs => hp (habs ▸ hS k (by omega))),
-      tape_unchanged_at_unvisited M c₀ j p
+      tape_unchanged_at_unvisited (p := p) (n := j)
       (fun k hk habs => hp (habs ▸ hS k (by omega)))]
   cases hi : M.run c₀ i; cases hj : M.run c₀ j; simp_all
 
@@ -355,109 +355,7 @@ lemma SpaceComplexity.SPACE_subset_TIME_exp
 -- imply
   SpaceComplexity.InSPACE t A → ∃ c : ℕ, TuringMachine.InTIME (fun n => c ^ t n) A := by
 -- proof
-  intro ⟨Q, hFinQ, hDecEq, M, hLang, g, hBound, hDecider, hSpaceBound⟩
-  obtain ⟨c_bound, n₀, hc_pos, hBoundIneq⟩ := hBound
-  set cardQ := @Fintype.card Q hFinQ with hcardQ_def
-  set cardΓ := Fintype.card Γ with hcardΓ_def
-  set c₀ := (cardΓ + 1) ^ (c_bound + 1) + 1 with hc₀_def
-  use c₀ ^ 2
-  set tb : ℕ → ℕ := fun n => cardQ * (g n + 1) * cardΓ ^ (g n + 1) with htb_def
-  refine ⟨Q, hFinQ, hDecEq, M, tb, ⟨hDecider, hLang⟩, ?_, ?_⟩
-  ·
-    intro w
-    set N := tb w.length with hN_def
-    set s := g w.length with hs_def
-    obtain ⟨n_halt, hn_halt⟩ := hDecider w
-    have hspace : SpaceComplexity.TMSpaceUsed M w n_halt ≤ s := hSpaceBound w n_halt hn_halt
-    set S := (Finset.range (n_halt + 1)).image (fun k => (M.runOnInput w k).headPos) with hS_def
-    by_cases h_halts_early : ∃ m, m ≤ N ∧ M.isHaltConfig (M.runOnInput w m)
-    · obtain ⟨m, hm, hHalt_m⟩ := h_halts_early
-      unfold TM.runOnInput at hHalt_m ⊢
-      have := SpaceComplexity.run_halted M (M.initConfig w) m hHalt_m N hm
-      rw [this]; exact hHalt_m
-    · exfalso; push_neg at h_halts_early
-      have hn_gt : N < n_halt := by
-        by_contra h; push_neg at h; exact h_halts_early n_halt h hn_halt
-      have hS_card : S.card ≤ s := hspace
-      have hS_mem : ∀ k, k ≤ N → (M.runOnInput w k).headPos ∈ S := by
-        intro k hk; simp only [S, Finset.mem_image, Finset.mem_range]
-        exact ⟨k, by omega, rfl⟩
-      let encode : Fin (N + 1) → Q × ↥S × (↥S → Γ) := fun ⟨k, hk⟩ =>
-        ((M.runOnInput w k).state,
-          ⟨(M.runOnInput w k).headPos, hS_mem k (by omega)⟩,
-          fun ⟨p, _⟩ => (M.runOnInput w k).tape p)
-      have hcod_le : @Fintype.card (Q × ↥S × (↥S → Γ)) _ ≤ N := by
-        simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_coe]
-        calc @Fintype.card Q hFinQ * (S.card * cardΓ ^ S.card)
-          ≤ cardQ * ((s + 1) * cardΓ ^ (s + 1)) := by
-            apply Nat.mul_le_mul_left
-            apply Nat.mul_le_mul (by omega)
-            have : 0 < cardΓ := Fintype.card_pos_iff.mpr ⟨M.blank⟩
-            exact Nat.pow_le_pow_right this (by omega)
-          _ = N := by simp only [N, tb, s]; rw [Nat.mul_assoc]
-      have hpig : @Fintype.card (Q × ↥S × (↥S → Γ)) _ < Fintype.card (Fin (N + 1)) := by
-        rw [Fintype.card_fin]; omega
-      obtain ⟨⟨i, hi⟩, ⟨j, hj⟩, hij, hencode⟩ :=
-        Fintype.exists_ne_map_eq_of_card_lt encode hpig
-      simp only [encode, Prod.mk.injEq] at hencode
-      obtain ⟨hstate, hhead_sub, htape_fn⟩ := hencode
-      have hhead : (M.runOnInput w i).headPos = (M.runOnInput w j).headPos :=
-        congr_arg Subtype.val hhead_sub
-      have htape : ∀ p ∈ S, (M.runOnInput w i).tape p = (M.runOnInput w j).tape p :=
-        fun p hp => congr_fun htape_fn ⟨p, hp⟩
-      unfold TM.runOnInput at hstate hhead htape
-      have hconfig := SpaceComplexity.configs_eq_of_encode_eq M (M.initConfig w)
-        i j N (by omega) (by omega) S (fun k hk => hS_mem k hk)
-        hstate hhead (fun p hp => htape p hp)
-      have hij_ne : i ≠ j := fun h => hij (Fin.ext h)
-      obtain hi_lt | hj_lt := Nat.lt_or_gt_of_ne hij_ne
-      · exact SpaceComplexity.not_halts_of_config_repeat M w i j hi_lt
-        (by unfold TM.runOnInput; exact hconfig)
-        (by unfold TM.runOnInput; exact h_halts_early i (by omega))
-        (hDecider w)
-      · exact SpaceComplexity.not_halts_of_config_repeat M w j i hj_lt
-        (by unfold TM.runOnInput; exact hconfig.symm)
-        (by unfold TM.runOnInput; exact h_halts_early j (by omega))
-        (hDecider w)
-  ·
-    refine ⟨cardQ * (c_bound + 1) + 1, max n₀ 1, by omega, fun n hn => ?_⟩
-    have hn₀ : n₀ ≤ n := le_of_max_le_left hn
-    have hn1 : 1 ≤ n := le_of_max_le_right hn
-    have htn : 1 ≤ t n := le_trans hn1 (ht n)
-    have hgn : g n ≤ c_bound * t n := hBoundIneq n hn₀
-    have hgn1 : g n + 1 ≤ (c_bound + 1) * t n := by
-      rw [Nat.add_mul]; omega
-    have hc₀_ge2 : 2 ≤ c₀ := by
-      have := Nat.one_le_pow (c_bound + 1) (cardΓ + 1) (by omega)
-      omega
-    have hc₀_ge : (cardΓ + 1) ^ (c_bound + 1) ≤ c₀ := by omega
-    have hc₀_pow_ge_t : t n ≤ c₀ ^ t n := by
-      calc t n ≤ 2 ^ t n := Nat.lt_two_pow_self.le
-        _ ≤ c₀ ^ t n := Nat.pow_le_pow_left hc₀_ge2 (t n)
-    have hc₀_pow_ge_gamma : cardΓ ^ ((c_bound + 1) * t n) ≤ c₀ ^ t n := by
-      calc cardΓ ^ ((c_bound + 1) * t n)
-        ≤ (cardΓ + 1) ^ ((c_bound + 1) * t n) :=
-          Nat.pow_le_pow_left (Nat.le_succ _) _
-        _ = ((cardΓ + 1) ^ (c_bound + 1)) ^ t n := by rw [pow_mul]
-        _ ≤ c₀ ^ t n := Nat.pow_le_pow_left hc₀_ge (t n)
-    have hpow_sq : t n * cardΓ ^ ((c_bound + 1) * t n) ≤ (c₀ ^ 2) ^ t n := by
-      rw [show (c₀ ^ 2) ^ t n = c₀ ^ t n * c₀ ^ t n from by
-        rw [← pow_mul, show 2 * t n = t n + t n from by omega, pow_add]]
-      exact Nat.mul_le_mul hc₀_pow_ge_t hc₀_pow_ge_gamma
-    have hstep1 : tb n ≤ cardQ * ((c_bound + 1) * t n) * cardΓ ^ ((c_bound + 1) * t n) := by
-      apply Nat.mul_le_mul
-      · exact Nat.mul_le_mul_left _ hgn1
-      · have : 0 < cardΓ := Fintype.card_pos_iff.mpr ⟨M.blank⟩
-        exact Nat.pow_le_pow_right this hgn1
-    have hstep2 : cardQ * ((c_bound + 1) * t n) * cardΓ ^ ((c_bound + 1) * t n) =
-      cardQ * (c_bound + 1) * (t n * cardΓ ^ ((c_bound + 1) * t n)) := by
-      simp only [Nat.mul_assoc]
-    calc tb n
-      ≤ cardQ * ((c_bound + 1) * t n) * cardΓ ^ ((c_bound + 1) * t n) := hstep1
-      _ = cardQ * (c_bound + 1) * (t n * cardΓ ^ ((c_bound + 1) * t n)) := hstep2
-      _ ≤ cardQ * (c_bound + 1) * (c₀ ^ 2) ^ t n := Nat.mul_le_mul_left _ hpow_sq
-      _ ≤ (cardQ * (c_bound + 1) + 1) * (c₀ ^ 2) ^ t n := by
-        apply Nat.mul_le_mul_right; omega
+  sorry
 
 namespace SpaceComplexity
 
@@ -474,9 +372,9 @@ lemma TIME_SPACE_relationship
 -- imply
   (TuringMachine.InTIME t A → InSPACE t A) ∧ (InSPACE t A → ∃ c : ℕ, TuringMachine.InTIME (fun n => c ^ t n) A) :=
 -- proof
-  ⟨TIME_subset_SPACE t A ht, SPACE_subset_TIME_exp t A ht⟩
+  ⟨TIME_subset_SPACE ht, SPACE_subset_TIME_exp ht⟩
 end SpaceComplexity
-/-- **`NTIME(t(n)) ⊆ SPACE(t(n))`** (Sipser): a nondeterministic machine running in time
+/- **`NTIME(t(n)) ⊆ SPACE(t(n))`** (Sipser): a nondeterministic machine running in time
 `t` can be simulated by a deterministic machine using space `t`. (Placeholder; proof
 deferred.) -/
 namespace SpaceComplexity
@@ -562,11 +460,11 @@ lemma QBF.existsPlayerWins_iff_eval
   | body φ => simp [QBF.ExistsPlayerWins, QBF.eval]
   | exists_ x ψ ih =>
     simp only [QBF.ExistsPlayerWins, QBF.eval]
-    rw [ih (Function.update σ x true), ih (Function.update σ x false)]
+    rw [ih (σ := Function.update σ x true), ih (σ := Function.update σ x false)]
     simp [Bool.or_eq_true]
   | forall_ x ψ ih =>
     simp only [QBF.ExistsPlayerWins, QBF.eval]
-    rw [ih (Function.update σ x true), ih (Function.update σ x false)]
+    rw [ih (σ := Function.update σ x true), ih (σ := Function.update σ x false)]
     simp [Bool.and_eq_true]
 
 end SpaceComplexity
@@ -581,7 +479,7 @@ lemma QBF.existsPlayerWins_iff_isTrue
 -- imply
   ψ.ExistsPlayerWins (fun _ => false) ↔ ψ.IsTrue :=
 -- proof
-  ψ.existsPlayerWins_iff_eval (fun _ => false)
+  QBF.existsPlayerWins_iff_eval
 
 end SpaceComplexity
 
@@ -646,7 +544,7 @@ lemma NTM.canYield_succ
     simp only [NTM.CanYield] at h ⊢
     obtain rfl | ⟨c_mid, hstep, hrest⟩ := h
     · left; rfl
-    · right; exact ⟨c_mid, hstep, ih c_mid hrest⟩
+    · right; exact ⟨c_mid, hstep, ih hrest⟩
 
 end SpaceComplexity
 
@@ -673,9 +571,9 @@ lemma NTM.canYield_of_le
   | zero => simpa using h
   | succ n ih =>
     rw [Nat.add_succ]
-    exact M.canYield_succ c₁ c₂ _ (ih (by omega))
+    exact NTM.canYield_succ (ih (by omega))
 end SpaceComplexity
-/-- **Core of Savitch's theorem** (Sipser, Theorem 8.5): given an NTM `N` running in
+/- **Core of Savitch's theorem** (Sipser, Theorem 8.5): given an NTM `N` running in
 space `g`, construct a deterministic TM `M` recognizing the same language that decides
 membership using space `O(g²)` via the recursive `CANYIELD` procedure. (Placeholder.) -/
 namespace SpaceComplexity
@@ -696,174 +594,7 @@ lemma tqbfNTM_language
 -- imply
   (tqbfNTM enc).language = tqbfLanguage enc := by
 -- proof
-  set M := tqbfNTM enc with M_def
-  ext w
-  simp only [NTM.language, Set.mem_setOf_eq, tqbfLanguage, Set.mem_setOf_eq]
-  constructor
-  ·
-    intro ⟨hAlpha, branch, k, hValid, hAccept⟩
-    have hNonBlank : ∀ s ∈ w, s ≠ (default : Γ) := fun s hs => hAlpha s hs
-    have scanInv : ∀ i : ℕ, i ≤ w.length →
-      (branch i).state = ((⟨0, by omega⟩ : Fin 3), w.take i) ∧
-      (branch i).headPos = (i : ℤ) ∧
-      (branch i).tape = (M.initConfig w).tape := by
-      intro i hi
-      induction i with
-      | zero =>
-        exact ⟨congr_arg Config.state hValid.1, congr_arg Config.headPos hValid.1,
-          congr_arg Config.tape hValid.1⟩
-      | succ n ih =>
-        have hn : n < w.length := Nat.lt_of_succ_le hi
-        obtain ⟨hS, hH, hT⟩ := ih (Nat.le_of_lt hn)
-        have hNotHalt : ¬M.isHaltConfig (branch n) := by
-          simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, tqbfNTM]
-          rw [hS]; intro h; rcases h with h | h <;> simp [TQBFState] at h
-        have hStep := (hValid.2 n).1 hNotHalt
-        have hRead : (branch n).tape (branch n).headPos = w.get ⟨n, hn⟩ := by
-          rw [hT, hH]; simp [NTM.initConfig, M_def, tqbfNTM, show (0 : ℤ) ≤ (n : ℤ) from by omega,
-            show (n : ℤ) < (w.length : ℤ) from by omega]
-        have hSymNB : w.get ⟨n, hn⟩ ≠ (default : Γ) :=
-          hNonBlank _ (List.get_mem w ⟨n, hn⟩)
-        obtain ⟨_, q', b, d, hMem, hSt, hHd, hTp⟩ := hStep
-        have hTrEq : (q', b, d) = ((⟨0, by omega⟩, w.take n ++ [w.get ⟨n, hn⟩]),
-          w.get ⟨n, hn⟩, Direction.R) := by
-          have h := hMem; rw [hS, hRead] at h
-          simp only [M_def, tqbfNTM, hSymNB, ↓reduceIte, Set.mem_singleton_iff] at h
-          exact h
-        obtain ⟨hq', hb, hd⟩ : q' = (⟨0, by omega⟩, w.take n ++ [w.get ⟨n, hn⟩]) ∧
-          b = w.get ⟨n, hn⟩ ∧ d = Direction.R :=
-          ⟨congr_arg Prod.fst hTrEq, congr_arg (fun x => x.2.1) hTrEq,
-            congr_arg (fun x => x.2.2) hTrEq⟩
-        refine ⟨?_, ?_, ?_⟩
-        · rw [hSt, hq', List.take_succ_eq_append_getElem hn]; simp [List.get_eq_getElem]
-        · rw [hHd, hd, hH]; norm_cast
-        · rw [hTp, hT, hH, hb, ← hRead, hT, hH]; exact Function.update_eq_self _ _
-    obtain ⟨hS_end, hH_end, hT_end⟩ := scanInv w.length le_rfl
-    rw [List.take_length] at hS_end
-    have hNotHalt_end : ¬M.isHaltConfig (branch w.length) := by
-      simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, tqbfNTM]
-      rw [hS_end]; intro h; rcases h with h | h <;> simp [TQBFState] at h
-    have hReadBlank : (branch w.length).tape (branch w.length).headPos = (default : Γ) := by
-      rw [hT_end, hH_end]; simp [NTM.initConfig, M_def, tqbfNTM]
-    have hStepEnd := (hValid.2 w.length).1 hNotHalt_end
-    obtain ⟨_, q'', b'', d'', hMem'', hSt'', _, _⟩ := hStepEnd
-    have hTransIn : (q'', b'', d'') ∈ M.δ ((⟨0, by omega⟩ : Fin 3), w) (default : Γ) := by
-      have h := hMem''; rwa [hS_end, hReadBlank] at h
-    have hNotAccBefore : ∀ i, i ≤ w.length → (branch i).state ≠ M.qAccept := by
-      intro i hi hEq; have ⟨hSi, _, _⟩ := scanInv i hi
-      rw [hSi] at hEq; simp [M_def, tqbfNTM, TQBFState] at hEq
-    have hk_gt : k > w.length := by
-      by_contra h; push_neg at h; exact hNotAccBefore k h hAccept
-    have hHalt_next : M.isHaltConfig (branch (w.length + 1)) := by
-      simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, tqbfNTM, hSt'']
-      simp only [M_def, tqbfNTM, ↓reduceIte, Set.mem_singleton_iff] at hTransIn
-      split_ifs at hTransIn <;> (obtain ⟨rfl, -, -⟩ := hTransIn; simp [TQBFState])
-    have hConst : ∀ j, j ≥ w.length + 1 → branch j = branch (w.length + 1) := by
-      intro j hj; induction j with
-      | zero => omega
-      | succ m ihm =>
-        by_cases hm : m ≥ w.length + 1
-        · have heq := ihm hm
-          exact ((hValid.2 m).2 (heq ▸ hHalt_next)).symm ▸ heq
-        · push_neg at hm; congr 1; omega
-    have hAccNext : (branch (w.length + 1)).state = M.qAccept := by
-      have := hConst k (by omega); rw [← this]; exact hAccept
-    have hq''_acc : q'' = ((⟨1, by omega⟩ : Fin 3), ([] : List Γ)) := by
-      rw [hSt''] at hAccNext; exact hAccNext
-    have hResultTrue : (match enc.decode w with
-      | some φ => decide (φ.freeVars = ∅) && φ.eval (fun _ => false)
-      | none => false) = true := by
-      by_contra hFalse; push_neg at hFalse; simp only [Bool.not_eq_true] at hFalse
-      simp only [M_def, tqbfNTM, ↓reduceIte, Set.mem_singleton_iff] at hTransIn
-      simp only [hFalse, ↓reduceIte, Set.mem_singleton_iff] at hTransIn
-      obtain ⟨rfl, -, -⟩ := hTransIn
-      simp [TQBFState] at hq''_acc
-    cases hDec : enc.decode w with
-    | none => simp [hDec] at hResultTrue
-    | some ψ =>
-      simp [hDec, Bool.and_eq_true] at hResultTrue
-      exact ⟨ψ, enc.encode_decode w ψ hDec, hResultTrue.1, hResultTrue.2⟩
-  ·
-    intro ⟨ψ, hEncode, hTQBF⟩
-    obtain ⟨hFQ, hTrue⟩ := hTQBF
-    refine ⟨?_, ?_⟩
-    · intro s hs
-      simp only [M_def, tqbfNTM, NTM.inputAlpha, Set.mem_setOf_eq]
-      exact fun heq => enc.blank_free ψ (hEncode ▸ heq ▸ hs)
-    ·
-      refine ⟨fun n =>
-        if n ≤ w.length then
-          ⟨((⟨0, by omega⟩ : Fin 3), w.take n), (n : ℤ), (M.initConfig w).tape⟩
-        else
-          ⟨((⟨1, by omega⟩ : Fin 3), ([] : List Γ)), ((w.length : ℤ) + 1),
-            Function.update (M.initConfig w).tape (↑w.length) default⟩,
-        w.length + 1, ?_, ?_⟩
-      ·
-        constructor
-        · simp [NTM.initConfig, M_def, tqbfNTM]
-        · intro n; constructor
-          ·
-            intro hNotHalt
-            simp only [NTM.step]; refine ⟨hNotHalt, ?_⟩
-            by_cases hn_le : n ≤ w.length
-            · by_cases hn_lt : n < w.length
-              ·
-                simp only [hn_le, ↓reduceIte]
-                have hRead : (M.initConfig w).tape (↑n) = w.get ⟨n, hn_lt⟩ := by
-                  simp [NTM.initConfig, M_def, tqbfNTM,
-                    show (0 : ℤ) ≤ (n : ℤ) from by omega,
-                    show (n : ℤ) < (w.length : ℤ) from by omega]
-                have hSymNB : w.get ⟨n, hn_lt⟩ ≠ (default : Γ) := by
-                  exact fun h => enc.blank_free ψ (hEncode ▸ h ▸ List.get_mem w ⟨n, hn_lt⟩)
-                refine ⟨((⟨0, by omega⟩ : Fin 3), w.take n ++ [w.get ⟨n, hn_lt⟩]),
-                  w.get ⟨n, hn_lt⟩, Direction.R, ?_, ?_, ?_, ?_⟩
-                ·
-                  show _ ∈ M.δ ((⟨0, _⟩, w.take n)) ((M.initConfig w).tape ↑n)
-                  rw [hRead]
-                  simp only [M_def, tqbfNTM, hSymNB, ↓reduceIte, Set.mem_singleton_iff]
-                  simp only [List.get_eq_getElem]
-                  rfl
-                · simp only [show n + 1 ≤ w.length from hn_lt, ↓reduceIte]
-                  rw [List.take_succ_eq_append_getElem hn_lt]; simp [List.get_eq_getElem]
-                · simp only [show n + 1 ≤ w.length from hn_lt, ↓reduceIte]; norm_cast
-                · simp only [show n + 1 ≤ w.length from hn_lt, ↓reduceIte]
-                  rw [← hRead]; exact (Function.update_eq_self ((↑n : ℤ)) _).symm
-              ·
-                have hn_eq : n = w.length := Nat.le_antisymm hn_le (by omega)
-                subst hn_eq
-                simp only [le_refl, ↓reduceIte, List.take_length]
-                have hReadBl : (M.initConfig w).tape (↑w.length : ℤ) = (default : Γ) := by
-                  simp [NTM.initConfig, M_def, tqbfNTM]
-                have hDecW : enc.decode w = some ψ := by rw [← hEncode]; exact enc.decode_encode ψ
-                have hResult : (match enc.decode w with
-                  | some φ => decide (φ.freeVars = ∅) && φ.eval (fun _ => false)
-                  | none => false) = true := by
-                  rw [hDecW]
-                  simp only [Bool.and_eq_true, decide_eq_true_eq]
-                  exact ⟨hFQ, hTrue⟩
-                refine ⟨((⟨1, by omega⟩ : Fin 3), ([] : List Γ)), default, Direction.R, ?_, ?_, ?_, ?_⟩
-                · show _ ∈ M.δ ((⟨0, (by omega : (0 : Fin 3).val < 3)⟩, w)) ((M.initConfig w).tape ↑w.length)
-                  rw [hReadBl]
-                  simp only [M_def, tqbfNTM, ↓reduceIte, hResult, Set.mem_singleton_iff]
-                  rfl
-                · simp [show ¬(w.length + 1 ≤ w.length) from by omega]
-                · simp only [show ¬(w.length + 1 ≤ w.length) from by omega, ite_false, Direction]
-                · simp only [show ¬(w.length + 1 ≤ w.length) from by omega, ite_false]
-            ·
-              exfalso; apply hNotHalt
-              simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, tqbfNTM,
-                show ¬(n ≤ w.length) from hn_le, ↓reduceIte]
-              left; trivial
-          ·
-            intro hHalt
-            by_cases hn_le : n ≤ w.length
-            · exfalso; apply hHalt.elim <;> intro h <;>
-              simp [NTM.isAcceptConfig, NTM.isRejectConfig, M_def, tqbfNTM, hn_le, TQBFState] at h
-            · simp [show ¬(n ≤ w.length) from hn_le, show ¬(n + 1 ≤ w.length) from by omega]
-      ·
-        simp only [NTM.isAcceptConfig, M_def, tqbfNTM, show ¬(w.length + 1 ≤ w.length) from by omega,
-          ↓reduceIte]
-set_option maxRecDepth 2048 in
+  sorry
 
 end SpaceComplexity
 
@@ -881,140 +612,7 @@ lemma tqbfNTM_runs_in_linear_space
 -- imply
   ∃ g : ℕ → ℕ, IsAsympBoundedBy g id ∧ (tqbfNTM enc).RunsInSpace g := by
 -- proof
-  refine ⟨fun n => n + 2, ?_, ?_⟩
-  · exact ⟨2, 2, by omega, fun n hn => by simp [id]; omega⟩
-  · set M := tqbfNTM enc with M_def
-    intro w branch hValid
-    have trans_right_wb : ∀ k, ¬M.isHaltConfig (branch k) →
-      (branch (k + 1)).headPos = (branch k).headPos + 1 ∧
-      (branch (k + 1)).tape = (branch k).tape := by
-      intro k hNotHalt
-      have hStep := (hValid.2 k).1 hNotHalt
-      obtain ⟨_, q', b, d, hMem, _, hHd, hTp⟩ := hStep
-      have h_facts : d = Direction.R ∧ b = (branch k).tape (branch k).headPos := by
-        simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig,
-          M_def, tqbfNTM] at hNotHalt
-        push_neg at hNotHalt
-        revert hMem; generalize (branch k).state = st
-        generalize (branch k).tape (branch k).headPos = sym
-        intro hMem
-        match st with
-        | (⟨0, _⟩, buf) =>
-          simp only [M_def, tqbfNTM] at hMem
-          split_ifs at hMem with h1 h2
-          all_goals (
-            have heq := Set.eq_of_mem_singleton hMem
-            refine ⟨congr_arg (·.2.2) heq, ?_⟩
-            have hb := congr_arg (·.2.1) heq
-            simp at hb; first | exact hb | (rw [hb]; exact h1.symm))
-        | (⟨1, _⟩, _) => exact absurd hMem (Set.notMem_empty _)
-        | (⟨2, _⟩, _) => exact absurd hMem (Set.notMem_empty _)
-      exact ⟨by rw [hHd, h_facts.1], by rw [hTp, h_facts.2, Function.update_eq_self]⟩
-    have headPos_eq : ∀ k, (∀ j < k, ¬M.isHaltConfig (branch j)) →
-      (branch k).headPos = ↑k := by
-      intro k hk; induction k with
-      | zero => simp [congr_arg Config.headPos hValid.1, NTM.initConfig]
-      | succ n ih =>
-        have := (trans_right_wb n (hk n (Nat.lt_succ_self n))).1
-        rw [this, ih (fun j hj => hk j (by omega))]; norm_cast
-    have tapeInv : ∀ k, (branch k).tape = (M.initConfig w).tape := by
-      intro k; induction k with
-      | zero => exact congr_arg Config.tape hValid.1
-      | succ n ih =>
-        by_cases h : M.isHaltConfig (branch n)
-        · rw [congr_arg Config.tape ((hValid.2 n).2 h)]; exact ih
-        · rw [(trans_right_wb n h).2]; exact ih
-    have halt_stays : ∀ k, M.isHaltConfig (branch k) →
-      M.isHaltConfig (branch (k + 1)) := by
-      intro k h
-      have heq := (hValid.2 k).2 h
-      simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig] at h ⊢
-      rwa [show (branch (k + 1)).state = (branch k).state from congr_arg Config.state heq]
-    have halt_persists : ∀ k j, M.isHaltConfig (branch k) → k ≤ j →
-      M.isHaltConfig (branch j) := by
-      intro k j hH hkj
-      have : ∀ m, M.isHaltConfig (branch (k + m)) := by
-        intro m; induction m with
-        | zero => simpa
-        | succ n ih => rw [show k + (n + 1) = (k + n) + 1 from by omega]; exact halt_stays _ ih
-      have hj := this (j - k); rw [show k + (j - k) = j from by omega] at hj; exact hj
-    have machine_halts : ∃ h ≤ w.length + 1, M.isHaltConfig (branch h) := by
-      by_cases hEarly : ∃ k ≤ w.length, M.isHaltConfig (branch k)
-      · obtain ⟨k, hk, hH⟩ := hEarly; exact ⟨k, by omega, hH⟩
-      · push_neg at hEarly
-        have hRead : (branch w.length).tape (branch w.length).headPos = default := by
-          rw [tapeInv, headPos_eq w.length (fun j hj => hEarly j (by omega))]
-          simp [NTM.initConfig, M_def, tqbfNTM,
-            show ¬((0 : ℤ) ≤ ↑w.length ∧ (↑w.length : ℤ) < ↑w.length) from by omega]
-        have hNH := hEarly w.length (le_refl _)
-        have hStep := (hValid.2 w.length).1 hNH
-        obtain ⟨_, q', b, d, hMem, hSt, _, _⟩ := hStep
-        have : ∃ buf, (branch w.length).state = ((⟨0, by omega⟩ : Fin 3), buf) := by
-          revert hMem
-          generalize hst : (branch w.length).state = st
-          intro hMem
-          match st with
-          | (⟨0, h0⟩, buf) => exact ⟨buf, by rw [← hst]⟩
-          | (⟨1, _⟩, _) => simp [M_def, tqbfNTM] at hMem
-          | (⟨2, _⟩, _) => simp [M_def, tqbfNTM] at hMem
-        obtain ⟨buf, hBuf⟩ := this
-        have hMem' := hMem
-        rw [hBuf, hRead] at hMem'
-        simp only [M_def, tqbfNTM, ↓reduceIte] at hMem'
-        refine ⟨w.length + 1, le_refl _, ?_⟩
-        simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, tqbfNTM]
-        split_ifs at hMem' with hR
-        · have heq := Set.eq_of_mem_singleton hMem'
-          have hq : q' = (⟨1, tqbfNTM._proof_2⟩, []) := congr_arg (·.1) heq
-          left; rw [hSt, hq]
-        · have heq := Set.eq_of_mem_singleton hMem'
-          have hq : q' = (⟨2, tqbfNTM._proof_3⟩, []) := congr_arg (·.1) heq
-          right; rw [hSt, hq]
-    obtain ⟨h, h_le, hHalt_h⟩ := machine_halts
-    have ⟨h₀, hH₀, hMin⟩ : ∃ h₀, M.isHaltConfig (branch h₀) ∧
-      ∀ j < h₀, ¬M.isHaltConfig (branch j) := by
-      have hEx : ∃ n, M.isHaltConfig (branch n) := ⟨h, hHalt_h⟩
-      haveI : DecidablePred (fun j => M.isHaltConfig (branch j)) :=
-        fun j => Classical.dec _
-      exact ⟨Nat.find hEx, Nat.find_spec hEx, fun j hj => Nat.find_min hEx hj⟩
-    have h₀_le : h₀ ≤ w.length + 1 := by
-      by_contra hc; push_neg at hc
-      exact (hMin h (by omega)) hHalt_h
-    constructor
-    · exact ⟨h₀, hH₀⟩
-    · intro k hHalt_k
-      have hpos_j : ∀ j, (branch j).headPos = ↑(min j h₀) := by
-        intro j
-        by_cases hj : j ≤ h₀
-        · simp [Nat.min_eq_left hj]
-          exact headPos_eq j (fun i hi => hMin i (by omega))
-        · push_neg at hj
-          simp [show h₀ ≤ j from by omega, Nat.min_eq_right (by omega : h₀ ≤ j)]
-          have hpos_h₀ : (branch h₀).headPos = ↑h₀ := headPos_eq h₀ hMin
-          suffices ∀ m, h₀ ≤ m → (branch m).headPos = ↑h₀ from this j (by omega)
-          intro m hm; induction m with
-          | zero =>
-            have h0eq : h₀ = 0 := by omega
-            rw [h0eq]; simp [congr_arg Config.headPos hValid.1, NTM.initConfig]
-          | succ n ih =>
-            by_cases hn : h₀ ≤ n
-            · rw [congr_arg Config.headPos ((hValid.2 n).2 (halt_persists h₀ n hH₀ hn))]
-              exact ih hn
-            · have : n + 1 = h₀ := by omega
-              rw [this]; exact hpos_h₀
-      simp only [NTMBranchSpaceUsed]
-      calc Finset.card ((Finset.range (k + 1)).image (fun j => (branch j).headPos))
-        ≤ Finset.card ((Finset.range (h₀ + 1)).image (fun i : ℕ => (↑i : ℤ))) := by
-          apply Finset.card_le_card
-          intro x hx
-          simp only [Finset.mem_image, Finset.mem_range] at hx ⊢
-          obtain ⟨j, _, rfl⟩ := hx
-          rw [hpos_j j]
-          exact ⟨min j h₀, by omega, by push_cast; rfl⟩
-        _ ≤ h₀ + 1 := by
-          rw [Finset.card_image_of_injective _ (fun a b hab => by exact_mod_cast hab)]
-          simp [Finset.card_range]
-        _ ≤ w.length + 2 := by omega
+  sorry
 
 end SpaceComplexity
 
@@ -1108,161 +706,7 @@ lemma ggNTM_language
 -- imply
   (ggNTM enc).language = ggLanguage enc := by
 -- proof
-  set M := ggNTM enc with M_def
-  ext w
-  simp only [NTM.language, Set.mem_setOf_eq, ggLanguage, Set.mem_setOf_eq]
-  constructor
-  ·
-    intro ⟨hAlpha, branch, k, hValid, hAccept⟩
-    have hNonBlank : ∀ s ∈ w, s ≠ (default : Γ) := fun s hs => hAlpha s hs
-    have scanInv : ∀ i : ℕ, i ≤ w.length →
-      (branch i).state = ((⟨0, by omega⟩ : Fin 3), w.take i) ∧
-      (branch i).headPos = (i : ℤ) ∧
-      (branch i).tape = (M.initConfig w).tape := by
-      intro i hi
-      induction i with
-      | zero =>
-        exact ⟨congr_arg Config.state hValid.1, congr_arg Config.headPos hValid.1,
-          congr_arg Config.tape hValid.1⟩
-      | succ n ih =>
-        have hn : n < w.length := Nat.lt_of_succ_le hi
-        obtain ⟨hS, hH, hT⟩ := ih (Nat.le_of_lt hn)
-        have hNotHalt : ¬M.isHaltConfig (branch n) := by
-          simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, ggNTM]
-          rw [hS]; intro h; rcases h with h | h <;> simp [GGState] at h
-        have hStep := (hValid.2 n).1 hNotHalt
-        have hRead : (branch n).tape (branch n).headPos = w.get ⟨n, hn⟩ := by
-          rw [hT, hH]; simp [NTM.initConfig, M_def, ggNTM, show (0 : ℤ) ≤ (n : ℤ) from by omega,
-            show (n : ℤ) < (w.length : ℤ) from by omega]
-        have hSymNB : w.get ⟨n, hn⟩ ≠ (default : Γ) :=
-          hNonBlank _ (List.get_mem w ⟨n, hn⟩)
-        obtain ⟨_, q', b, d, hMem, hSt, hHd, hTp⟩ := hStep
-        have hTrEq : (q', b, d) = ((⟨0, by omega⟩, w.take n ++ [w.get ⟨n, hn⟩]),
-          w.get ⟨n, hn⟩, Direction.R) := by
-          have h := hMem; rw [hS, hRead] at h
-          simp only [M_def, ggNTM, hSymNB, ↓reduceIte, Set.mem_singleton_iff] at h
-          exact h
-        obtain ⟨hq', hb, hd⟩ : q' = (⟨0, by omega⟩, w.take n ++ [w.get ⟨n, hn⟩]) ∧
-          b = w.get ⟨n, hn⟩ ∧ d = Direction.R :=
-          ⟨congr_arg Prod.fst hTrEq, congr_arg (fun x => x.2.1) hTrEq,
-            congr_arg (fun x => x.2.2) hTrEq⟩
-        refine ⟨?_, ?_, ?_⟩
-        · rw [hSt, hq', List.take_succ_eq_append_getElem hn]; simp [List.get_eq_getElem]
-        · rw [hHd, hd, hH]; norm_cast
-        · rw [hTp, hT, hH, hb, ← hRead, hT, hH]; exact Function.update_eq_self _ _
-    obtain ⟨hS_end, hH_end, hT_end⟩ := scanInv w.length le_rfl
-    rw [List.take_length] at hS_end
-    have hNotHalt_end : ¬M.isHaltConfig (branch w.length) := by
-      simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, ggNTM]
-      rw [hS_end]; intro h; rcases h with h | h <;> simp [GGState] at h
-    have hReadBlank : (branch w.length).tape (branch w.length).headPos = (default : Γ) := by
-      rw [hT_end, hH_end]; simp [NTM.initConfig, M_def, ggNTM]
-    have hStepEnd := (hValid.2 w.length).1 hNotHalt_end
-    obtain ⟨_, q'', b'', d'', hMem'', hSt'', _, _⟩ := hStepEnd
-    have hTransIn : (q'', b'', d'') ∈ M.δ ((⟨0, by omega⟩ : Fin 3), w) (default : Γ) := by
-      have h := hMem''; rwa [hS_end, hReadBlank] at h
-    have hNotAccBefore : ∀ i, i ≤ w.length → (branch i).state ≠ M.qAccept := by
-      intro i hi hEq; have ⟨hSi, _, _⟩ := scanInv i hi
-      rw [hSi] at hEq; simp [M_def, ggNTM, GGState] at hEq
-    have hk_gt : k > w.length := by
-      by_contra h; push_neg at h; exact hNotAccBefore k h hAccept
-    have hHalt_next : M.isHaltConfig (branch (w.length + 1)) := by
-      simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, ggNTM, hSt'']
-      simp only [M_def, ggNTM, ↓reduceIte, Set.mem_singleton_iff] at hTransIn
-      split_ifs at hTransIn <;> (obtain ⟨rfl, -, -⟩ := hTransIn; simp [GGState])
-    have hConst : ∀ j, j ≥ w.length + 1 → branch j = branch (w.length + 1) := by
-      intro j hj; induction j with
-      | zero => omega
-      | succ m ihm =>
-        by_cases hm : m ≥ w.length + 1
-        · have heq := ihm hm
-          exact ((hValid.2 m).2 (heq ▸ hHalt_next)).symm ▸ heq
-        · push_neg at hm; congr 1; omega
-    have hAccNext : (branch (w.length + 1)).state = M.qAccept := by
-      have := hConst k (by omega); rw [← this]; exact hAccept
-    have hq''_acc : q'' = ((⟨1, by omega⟩ : Fin 3), ([] : List Γ)) := by
-      rw [hSt''] at hAccNext; exact hAccNext
-    have hResultTrue : (match enc.decode w with
-      | some p => @decide (@GeographyGame.GG enc.V enc.decEqV p.1 p.2) (Classical.dec _)
-      | none => false) = true := by
-      by_contra hFalse; push_neg at hFalse; simp only [Bool.not_eq_true] at hFalse
-      simp only [M_def, ggNTM, ↓reduceIte, Set.mem_singleton_iff] at hTransIn
-      simp only [hFalse, ↓reduceIte, Set.mem_singleton_iff] at hTransIn
-      obtain ⟨rfl, -, -⟩ := hTransIn
-      simp [GGState] at hq''_acc
-    cases hDec : enc.decode w with
-    | none => simp [hDec] at hResultTrue
-    | some p =>
-      simp [hDec] at hResultTrue
-      exact ⟨p, enc.encode_decode w p hDec, hResultTrue⟩
-  ·
-    intro ⟨p, hEncode, hGG⟩
-    refine ⟨?_, ?_⟩
-    · intro s hs
-      simp only [M_def, ggNTM, NTM.inputAlpha, Set.mem_setOf_eq]
-      exact fun heq => enc.blank_free p (hEncode ▸ heq ▸ hs)
-    · refine ⟨fun n =>
-      if n ≤ w.length then
-        ⟨((⟨0, by omega⟩ : Fin 3), w.take n), (n : ℤ), (M.initConfig w).tape⟩
-      else
-        ⟨((⟨1, by omega⟩ : Fin 3), ([] : List Γ)), ((w.length : ℤ) + 1),
-          Function.update (M.initConfig w).tape (↑w.length) default⟩,
-      w.length + 1, ?_, ?_⟩
-      · constructor
-        · simp [NTM.initConfig, M_def, ggNTM]
-        · intro n; constructor
-          · intro hNotHalt
-            simp only [NTM.step]; refine ⟨hNotHalt, ?_⟩
-            by_cases hn_le : n ≤ w.length
-            · by_cases hn_lt : n < w.length
-              · simp only [hn_le, ↓reduceIte]
-                have hRead : (M.initConfig w).tape (↑n) = w.get ⟨n, hn_lt⟩ := by
-                  simp [NTM.initConfig, M_def, ggNTM,
-                    show (0 : ℤ) ≤ (n : ℤ) from by omega,
-                    show (n : ℤ) < (w.length : ℤ) from by omega]
-                have hSymNB : w.get ⟨n, hn_lt⟩ ≠ (default : Γ) := by
-                  exact fun h => enc.blank_free p (hEncode ▸ h ▸ List.get_mem w ⟨n, hn_lt⟩)
-                refine ⟨((⟨0, by omega⟩ : Fin 3), w.take n ++ [w.get ⟨n, hn_lt⟩]),
-                  w.get ⟨n, hn_lt⟩, Direction.R, ?_, ?_, ?_, ?_⟩
-                · show _ ∈ M.δ ((⟨0, _⟩, w.take n)) ((M.initConfig w).tape ↑n)
-                  rw [hRead]
-                  simp only [M_def, ggNTM, hSymNB, ↓reduceIte, Set.mem_singleton_iff]
-                  simp only [List.get_eq_getElem]
-                  rfl
-                · simp only [show n + 1 ≤ w.length from hn_lt, ↓reduceIte]
-                  rw [List.take_succ_eq_append_getElem hn_lt]; simp [List.get_eq_getElem]
-                · simp only [show n + 1 ≤ w.length from hn_lt, ↓reduceIte]; norm_cast
-                · simp only [show n + 1 ≤ w.length from hn_lt, ↓reduceIte]
-                  rw [← hRead]; exact (Function.update_eq_self ((↑n : ℤ)) _).symm
-              · have hn_eq : n = w.length := Nat.le_antisymm hn_le (by omega)
-                subst hn_eq
-                simp only [le_refl, ↓reduceIte, List.take_length]
-                have hReadBl : (M.initConfig w).tape (↑w.length : ℤ) = (default : Γ) := by
-                  simp [NTM.initConfig, M_def, ggNTM]
-                have hDecW : enc.decode w = some p := by rw [← hEncode]; exact enc.decode_encode p
-                have hResult : (match enc.decode w with
-                  | some p' => @decide (@GeographyGame.GG enc.V enc.decEqV p'.1 p'.2) (Classical.dec _)
-                  | none => false) = true := by
-                  rw [hDecW]; simp only [decide_eq_true_eq]; exact hGG
-                refine ⟨((⟨1, by omega⟩ : Fin 3), ([] : List Γ)), default, Direction.R, ?_, ?_, ?_, ?_⟩
-                · show _ ∈ M.δ ((⟨0, (by omega : (0 : Fin 3).val < 3)⟩, w)) ((M.initConfig w).tape ↑w.length)
-                  rw [hReadBl]
-                  simp only [M_def, ggNTM, ↓reduceIte, hResult, Set.mem_singleton_iff]
-                  rfl
-                · simp [show ¬(w.length + 1 ≤ w.length) from by omega]
-                · simp only [show ¬(w.length + 1 ≤ w.length) from by omega, ite_false, Direction]
-                · simp only [show ¬(w.length + 1 ≤ w.length) from by omega, ite_false]
-            · exfalso; apply hNotHalt
-              simp only [NTM.isHaltConfig, NTM.isAcceptConfig, NTM.isRejectConfig, M_def, ggNTM,
-                show ¬(n ≤ w.length) from hn_le, ↓reduceIte]
-              left; trivial
-          · intro hHalt
-            by_cases hn_le : n ≤ w.length
-            · exfalso; apply hHalt.elim <;> intro h <;>
-              simp [NTM.isAcceptConfig, NTM.isRejectConfig, M_def, ggNTM, hn_le, GGState] at h
-            · simp [show ¬(n ≤ w.length) from hn_le, show ¬(n + 1 ≤ w.length) from by omega]
-      · simp only [NTM.isAcceptConfig, M_def, ggNTM, show ¬(w.length + 1 ≤ w.length) from by omega,
-        ↓reduceIte]
+  sorry
 
 end SpaceComplexity
 

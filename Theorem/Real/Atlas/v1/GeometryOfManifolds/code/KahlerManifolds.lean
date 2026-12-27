@@ -1,20 +1,14 @@
 module
-
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
-
 public section
-
-open scoped Manifold
 open DifferentialFormSpace
 
 
 /--
 [DifferentialFormSpace.ι_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma DifferentialFormSpace.ι_sub
+theorem DifferentialFormSpace.ι_sub
   {Ω : ℕ → Type*} [inst : DifferentialFormSpace Ω VF]
   {X : VF}
   {p : ℕ}
@@ -29,13 +23,11 @@ lemma DifferentialFormSpace.ι_sub
 /--
 [DifferentialFormSpace.d_neg_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma DifferentialFormSpace.d_neg_zero
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem DifferentialFormSpace.d_neg_zero
+  {Ω : ℕ → Type*} [inst : DifferentialFormSpace Ω VF]
   {f : Ω 0} :
 -- imply
-  inst.d (-f) = -(inst.d f) := by
+  inst.d (-f) = -inst.d f := by
 -- proof
   have h1 : -f = (-1 : ℝ) • f := by rw [neg_one_smul]
   rw [h1, inst.d_smul (-1) f, neg_one_smul]
@@ -43,40 +35,37 @@ lemma DifferentialFormSpace.d_neg_zero
 /--
 [DifferentialFormSpace.ι_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma DifferentialFormSpace.ι_neg
+theorem DifferentialFormSpace.ι_neg
   {Ω : ℕ → Type*} [inst : DifferentialFormSpace Ω VF]
   {X : VF}
   {p : ℕ}
   {g : Ω (p + 1)} :
 -- imply
-  inst.ι X (-g) = -(inst.ι X g) := by
+  inst.ι X (-g) = -inst.ι X g := by
 -- proof
   have h1 : -g = (-1 : ℝ) • g := by rw [neg_one_smul]
   rw [h1, inst.ι_smul X (-1 : ℝ) g, neg_one_smul]
 
+variable {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  [hbr : HasLieBracket Ω VF] (J : AlmostComplexStr (inst := inst))
+
 /--
 [nijenhuis_dual_eq_dForm_20_re_raw](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma nijenhuis_dual_eq_dForm_20_re_raw
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [hbr : HasLieBracket Ω VF]
-  {nij : NijenhuisTensor J}
+theorem nijenhuis_dual_eq_dForm_20_re_raw
+  {N : NijenhuisTensor J}
   {α β : Ω 1}
   {u v : VF}
 -- given
-  (J : AlmostComplexStr (inst := inst))
-  (h : IsNijenhuisOf J nij)
-  (htype : ∀ (X : VF), inst.ι X β = inst.ι (J.J X) α) :
+  (h : IsNijenhuisOf J N)
+  (h₀ : ∀ X : VF, inst.ι X β = inst.ι (J.J X) α) :
 -- imply
-  inst.ι v (inst.ι u (inst.d α)) - inst.ι (J.J v) (inst.ι (J.J u) (inst.d α)) + inst.ι (J.J v) (inst.ι u (inst.d β)) + inst.ι v (inst.ι (J.J u) (inst.d β)) = inst.ι (nij.N u v) α := by
+  inst.ι v (inst.ι u (inst.d α)) - inst.ι (J.J v) (inst.ι (J.J u) (inst.d α)) + inst.ι (J.J v) (inst.ι u (inst.d β)) + inst.ι v (inst.ι (J.J u) (inst.d β)) = inst.ι (N.N u v) α := by
 -- proof
   have key : ∀ (X Y : VF) (ω : Ω 1),
     inst.ι Y (inst.ι X (inst.d ω)) =
-      inst.ι X (inst.d (inst.ι Y ω)) - inst.ι Y (inst.d (inst.ι X ω))
-      - inst.ι (hbr.bracket X Y) ω := by
+      inst.ι X (inst.d (inst.ι Y ω)) - inst.ι Y (inst.d (inst.ι X ω)) -
+      inst.ι (hbr.bracket X Y) ω := by
     intro X Y ω
     have hcartan : inst.ι X (inst.d ω) = inst.L X ω - inst.d (inst.ι X ω) := by
       have hc := cartan_formula X ω; rw [hc]; abel
@@ -87,7 +76,7 @@ lemma nijenhuis_dual_eq_dForm_20_re_raw
     rw [hbracket, inst.L_zero_eq_ι_d X (inst.ι Y ω)]
     abel
   rw [key u v α, key (J.J u) (J.J v) α, key u (J.J v) β, key (J.J u) v β]
-  simp only [htype]
+  simp only [h₀]
   simp only [J.sq_neg_id]
   simp only [DifferentialFormSpace.d_neg_zero, DifferentialFormSpace.ι_neg]
   rw [h.nijenhuis_eq u v α]
@@ -96,44 +85,34 @@ lemma nijenhuis_dual_eq_dForm_20_re_raw
 /--
 [nijenhuis_dual_eq_dForm_20_proj_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma nijenhuis_dual_eq_dForm_20_proj_re
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [hbr : HasLieBracket Ω VF]
-  {nij : NijenhuisTensor J}
+theorem nijenhuis_dual_eq_dForm_20_proj_re
+  {N : NijenhuisTensor J}
   {f : Form01 J}
   {u v : VF}
 -- given
-  (J : AlmostComplexStr (inst := inst))
-  (h : IsNijenhuisOf J nij) :
+  (h : IsNijenhuisOf J N) :
 -- imply
-  dForm_20_proj J f u v = nijenhuis_dual_eval nij f u v :=
+  dForm_20_proj J f u v = nijenhuis_dual_eval N f u v :=
 -- proof
-  nijenhuis_dual_eq_dForm_20_re_raw J nij h f.re f.im f.type_cond u v
+  nijenhuis_dual_eq_dForm_20_re_raw J h f.type_cond (u := u) (v := v)
 
 /--
 [nijenhuis_dual_eq_dForm_20_im_raw](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma nijenhuis_dual_eq_dForm_20_im_raw
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [hbr : HasLieBracket Ω VF]
-  {nij : NijenhuisTensor J}
+theorem nijenhuis_dual_eq_dForm_20_im_raw
+  {N : NijenhuisTensor J}
   {α β : Ω 1}
   {u v : VF}
 -- given
-  (J : AlmostComplexStr (inst := inst))
-  (h : IsNijenhuisOf J nij)
-  (htype : ∀ (X : VF), inst.ι X β = inst.ι (J.J X) α) :
+  (h : IsNijenhuisOf J N)
+  (h₀ : ∀ X : VF, inst.ι X β = inst.ι (J.J X) α) :
 -- imply
-  inst.ι v (inst.ι u (inst.d β)) - inst.ι (J.J v) (inst.ι (J.J u) (inst.d β)) - inst.ι v (inst.ι (J.J u) (inst.d α)) - inst.ι (J.J v) (inst.ι u (inst.d α)) = inst.ι (J.J (nij.N u v)) α := by
+  inst.ι v (inst.ι u (inst.d β)) - inst.ι (J.J v) (inst.ι (J.J u) (inst.d β)) - inst.ι v (inst.ι (J.J u) (inst.d α)) - inst.ι (J.J v) (inst.ι u (inst.d α)) = inst.ι (J.J (N.N u v)) α := by
 -- proof
   have key : ∀ (X Y : VF) (ω : Ω 1),
     inst.ι Y (inst.ι X (inst.d ω)) =
-      inst.ι X (inst.d (inst.ι Y ω)) - inst.ι Y (inst.d (inst.ι X ω))
-      - inst.ι (hbr.bracket X Y) ω := by
+      inst.ι X (inst.d (inst.ι Y ω)) - inst.ι Y (inst.d (inst.ι X ω)) -
+      inst.ι (hbr.bracket X Y) ω := by
     intro X Y ω
     have hcartan : inst.ι X (inst.d ω) = inst.L X ω - inst.d (inst.ι X ω) := by
       have hc := cartan_formula X ω; rw [hc]; abel
@@ -144,7 +123,7 @@ lemma nijenhuis_dual_eq_dForm_20_im_raw
     rw [hbracket, inst.L_zero_eq_ι_d X (inst.ι Y ω)]
     abel
   rw [key u v β, key (J.J u) (J.J v) β, key (J.J u) v α, key u (J.J v) α]
-  simp only [htype]
+  simp only [h₀]
   simp only [J.sq_neg_id]
   simp only [DifferentialFormSpace.d_neg_zero, DifferentialFormSpace.ι_neg]
   rw [h.nijenhuis_eq_J u v α]
@@ -154,43 +133,32 @@ lemma nijenhuis_dual_eq_dForm_20_im_raw
 /--
 [nijenhuis_dual_eq_dForm_20_proj_im](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma nijenhuis_dual_eq_dForm_20_proj_im
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [hbr : HasLieBracket Ω VF]
-  {nij : NijenhuisTensor J}
+theorem nijenhuis_dual_eq_dForm_20_proj_im
+  {N : NijenhuisTensor J}
   {f : Form01 J}
   {u v : VF}
 -- given
-  (J : AlmostComplexStr (inst := inst))
-  (h : IsNijenhuisOf J nij) :
+  (h : IsNijenhuisOf J N) :
 -- imply
-  dForm_20_proj_im J f u v = nijenhuis_dual_eval_im nij f u v := by
+  dForm_20_proj_im J f u v = nijenhuis_dual_eval_im N f u v := by
 -- proof
   unfold dForm_20_proj_im nijenhuis_dual_eval_im
-  rw [f.type_cond (nij.N u v)]
-  exact nijenhuis_dual_eq_dForm_20_im_raw J nij h f.re f.im f.type_cond u v
+  rw [f.type_cond (N.N u v)]
+  exact nijenhuis_dual_eq_dForm_20_im_raw J h f.type_cond (u := u) (v := v)
 
 /--
 [nijenhuis_dual_map_is_d_20_typed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/KahlerManifolds.lean)
 -/
-@[path]
-lemma nijenhuis_dual_map_is_d_20_typed
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [HasLieBracket Ω VF]
-  {nij : NijenhuisTensor J}
+theorem nijenhuis_dual_map_is_d_20_typed
+  {N : NijenhuisTensor J}
   {f : Form01 J}
   {u v : VF}
 -- given
-  (J : AlmostComplexStr (inst := inst))
-  (h : IsNijenhuisOf J nij) :
+  (h : IsNijenhuisOf J N) :
 -- imply
-  dForm_20_proj J f u v = nijenhuis_dual_eval nij f u v :=
+  dForm_20_proj J f u v = nijenhuis_dual_eval N f u v :=
 -- proof
-  nijenhuis_dual_eq_dForm_20_proj_re J nij h f u v
+  nijenhuis_dual_eq_dForm_20_proj_re J h (f := f) (u := u) (v := v)
 
 
--- created on 2026-10-23
 end

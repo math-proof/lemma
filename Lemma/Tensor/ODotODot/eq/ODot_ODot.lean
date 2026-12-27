@@ -1,4 +1,6 @@
-import Notation.Algebra.BigOperators.PrefixSum.AllPrefixSums.Part4
+import Initialize.Tactic.Attr.Basic
+import Class.Algebra.Bullet
+import Notation.Infixl.Bullet
 
 
 @[path]

@@ -36,7 +36,7 @@ lemma T_mem_RInfty {x : l2} (hx : x ∈ RInfty) : T x ∈ RInfty :=
 and unit norm. -/
 lemma T_mem_sphere_set (x : Sphere) :
     T x.1 ∈ RInfty ∩ Metric.sphere (0 : l2) 1 :=
-  ⟨T_mem_RInfty x.mem_RInfty, by
+  ⟨T_mem_RInfty x.2.1, by
     rw [Metric.mem_sphere, dist_zero_right, T_norm]; exact norm_eq_one x⟩
 
 end SphereInfty

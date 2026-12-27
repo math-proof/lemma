@@ -26,6 +26,7 @@ namespace RSW
 
 namespace CrossingDuality
 
+@[expose]
 def rcd_leftReach (ω : ConfigSpace (Sym2 (Site 2))) (a b c d : ℤ) : Set (Site 2) :=
   {v | v ∈ rect a b c d ∧ ∃ (x : Site 2) (hx : x ∈ leftSide a b c d) (hv : v ∈ rect a b c d),
       ConnectedWithin 2 ω (rect a b c d) ⟨x, leftSide_subset hx⟩ ⟨v, hv⟩}

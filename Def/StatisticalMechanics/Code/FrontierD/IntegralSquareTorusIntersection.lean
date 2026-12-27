@@ -26,10 +26,12 @@ namespace IntegralSquareTorusCycle
 variable {L : Nat} [Fact (2 < L)]
 
 
+@[expose]
 def xFlux (C : IntegralSquareTorusCycle L) (x : ZMod L) : Int :=
   ∑ y : ZMod L, C.horizontal (x, y)
 
 
+@[expose]
 def yFlux (C : IntegralSquareTorusCycle L) (y : ZMod L) : Int :=
   ∑ x : ZMod L, C.vertical (x, y)
 

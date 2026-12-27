@@ -6,7 +6,7 @@ open Nat
 private lemma main
   {n : ℕ} :
 -- imply
-  ∑ k < (n + 1), (n.choose k : ℤ) * (-1) ^ k = (KroneckerDelta n 0 : ℤ) := by
+  ∑ k < (n + 1), (n.choose k : ℤ) * (-1) ^ k = (Bool.toNat (n = 0) : ℤ) := by
 -- proof
   try simp only [Nat.Iio_eq_range] at *
   rw [Delta.eq.Ite]

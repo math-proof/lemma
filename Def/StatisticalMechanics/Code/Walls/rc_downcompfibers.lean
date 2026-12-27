@@ -22,6 +22,7 @@ open StatMech ConfigSpace
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def raiseCoord (i : E) (ω : ConfigSpace E) : ConfigSpace E := Function.update ω i true
 
 end StatMech.Walls

@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Lemma.MvPowerSeries.TateSlots
-import Lemma.LaurentSeries.KatzLevelPCusps
+import Lemma.PowerSeries.TateSlots
+import Lemma.PowerSeries.KatzLevelPCusps
 import Theorem.Int.P2MUtil
 
 open HahnSeries

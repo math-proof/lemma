@@ -24,6 +24,7 @@ open ConfigSpace
 variable {E : Type*}
 
 
+@[expose]
 def lowerCoord [DecidableEq E] (i : E) (ω : ConfigSpace E) : ConfigSpace E :=
   Function.update ω i false
 

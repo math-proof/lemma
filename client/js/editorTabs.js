@@ -4,6 +4,15 @@
    list, and a search editor is an ordinary tab there — `{ kind: 'search',
    label }` — even though it has no file path. */
 
+// Both the active tab and the filename breadcrumb link to the same Lean page.
+export function leanPageHref(path) {
+	if (!path?.endsWith('.lean') || path.startsWith('/')) return '';
+	const parts = path.slice(0, -5).split('/');
+	const key = parts.length > 1 && /^[A-Z][A-Za-z0-9]*$/.test(parts[0])
+		? parts.shift().toLowerCase() : 'module';
+	return '?' + new URLSearchParams({ [key]: parts.join('.') });
+}
+
 export function baseName(path) {
 	const p = String(path || '');
 	const i = p.lastIndexOf('/');

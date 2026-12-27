@@ -24,6 +24,7 @@ open ConfigSpace Function Finset
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def numOpen (ω : ConfigSpace E) : ℕ := (univ.filter (fun e => ω e = true)).card
 
 end BeffaraDC

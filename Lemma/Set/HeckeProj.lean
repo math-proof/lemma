@@ -1,5 +1,5 @@
 import Def.HeckeGalois_EichlerShimura
-import Lemma.CuspForm.HeckeAlgebra
+import Lemma.Complex.HeckeAlgebra
 import Def.ModularCurve_HeckeProj
 
 noncomputable section

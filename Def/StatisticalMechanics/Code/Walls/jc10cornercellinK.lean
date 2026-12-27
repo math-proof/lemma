@@ -27,6 +27,7 @@ namespace Walls
 open StatMech.Lattice
 
 
+@[expose]
 noncomputable def jc10_cornerInsideCell (e : Dart) : Site 2 := e.tail
 
 end Walls

@@ -1,4 +1,4 @@
-import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
+import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob
@@ -82,7 +82,7 @@ private lemma Kf_clip_one
   have hbind : Integrable (fun w ↦ clip w.1 (-R) R)
       (M.stageK θ ∘ₘ (M.transK z.2)) :=
     Integrable.of_bound hf.aestronglyMeasurable _ (Filter.Eventually.of_forall hC)
-  rw [Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
+  rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
   simp_rw [stage_clip]
   simp [Model.transK]
 
@@ -110,7 +110,7 @@ private lemma Kf_Vkd_one
   have hbind : Integrable (fun w ↦ M.V0 R θ γ w.2.1)
       (M.stageK θ ∘ₘ (M.transK z.2)) :=
     Integrable.of_bound hf.aestronglyMeasurable _ (Filter.Eventually.of_forall hC)
-  rw [Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
+  rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
   exact integral_congr_ae (Filter.Eventually.of_forall fun y => stage_Vkd (M := M) h₀ hπ y)
  /-- Bellman identity for continuous-action kernel expectations.
 -/
@@ -151,7 +151,7 @@ private lemma main
       (M := M) hf hC θ 1).2
     have hbind : Integrable (M.Kf θ f 1) (M.stageK θ ∘ₘ (M.transK z.2)) :=
       Integrable.of_bound hsm.aestronglyMeasurable _ (Filter.Eventually.of_forall hbd)
-    rw [Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
+    rw [Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hbind]
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
     have hTsm : StronglyMeasurable
       (fun w : ℝ × 𝒮 × 𝒜 ↦ ∫ y', M.V0 R θ γ y' ∂(M.trans w.2)) :=

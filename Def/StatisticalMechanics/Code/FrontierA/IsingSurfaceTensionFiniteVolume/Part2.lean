@@ -22,12 +22,14 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 noncomputable def finiteInterfaceFreeEnergy
     (i : Fin d) (n : ℕ) (beta : ℝ) : ℝ :=
   Real.log (fvZ (plusField d) n (bondFinsetTouch d n) beta 0) -
     Real.log (fvZ (interfaceField i) n (bondFinsetTouch d n) beta 0)
 
 
+@[expose]
 noncomputable def fvMeanNegEnergy
     (eta : ConfigSpace (Site d)) (n : ℕ)
     (B : Finset (Sym2 (Site d))) (beta h : ℝ) : ℝ :=

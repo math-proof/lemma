@@ -21,6 +21,7 @@ open StatMech ConfigSpace
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 def IsDownAtCoord (i : E) (𝒜 : Finset (ConfigSpace E)) : Prop :=
   ∀ ω ∈ 𝒜, lowerCoord i ω ∈ 𝒜
 

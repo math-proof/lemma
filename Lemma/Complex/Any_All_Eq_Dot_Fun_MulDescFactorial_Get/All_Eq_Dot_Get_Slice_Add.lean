@@ -113,7 +113,7 @@ private lemma main
     ∃ k : Fin rd, (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d j) (∑ j ∈ Finset.Iic k, d j) := by
     have hsumd : ∑ k : Fin rd, d[k] = n := by
       simpa using hsum
-    obtain ⟨k, hk⟩ := Any_In_IcoSumIio_SumIic.of.Eq_Sum (d := d) hsumd i
+    obtain ⟨k, hk⟩ := Any_In_IcoSumS_Get.EqSum_Get (d := d) hsumd i
     refine ⟨k, ?_⟩
     dsimp only [GetElem.getElem] at hk
     apply hk
@@ -156,7 +156,7 @@ private lemma main
           (i : ℕ) ∉ Finset.Ico (∑ j ∈ Finset.Iio k', d j) (∑ j ∈ Finset.Iic k', d j) := by
           intro hkmem
           apply hk'
-          refine Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic
+          refine Eq.In_IcoSumS_Get.In_IcoSumS_Get
             (d := d) (t := i) (k₁ := k') (k₂ := block i) ?_ ?_
           ·
             dsimp only [GetElem.getElem]

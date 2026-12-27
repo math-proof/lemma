@@ -18,11 +18,11 @@ private lemma swap
   refine (Finset.sum_eq_single (Equiv.swap i j k) (fun e _ he => ?_) (fun h => ?_)).trans ?_
   ·
     have hne : Equiv.swap i j k ≠ e := fun hswap => he hswap.symm
-    simp [KroneckerDelta, hne]
+    simp [ hne]
   ·
     apply absurd (Finset.mem_univ _) h
   ·
-    simp [KroneckerDelta]
+    simp []
 
 
 -- created on 2020-08-26

@@ -30,18 +30,27 @@ public noncomputable section
 /-- The perturbed Seiberg-Witten equations $D_A \psi = 0$ and
 $\gamma(F_A^+) = (\psi^*\otimes\psi)_0 + \gamma(\mu)$ with perturbation $\mu \in \Omega^{2,+}$. -/
 structure IsSWSolutionWith
+    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    {Ω1 Ω2 : Type*} [AddCommGroup Ω1] [Module ℝ Ω1] [AddCommGroup Ω2] [Module ℝ Ω2]
+    {spinc : SpinCStructure M Ω1 Ω2}
     (sol : SWSolution spinc)
     (μ : Ω2) : Prop where
-  dirac_eq : sol.dirac.D_plus sol.ψ = 0
+  dirac_eq : letI := spinc.instACGMinus; letI := spinc.instModMinus
+    sol.dirac.D_plus sol.ψ = 0
   curvature_eq : ∀ (φ : spinc.SectionsPlus),
+    letI := spinc.instACGPlus; letI := spinc.instModPlus
     spinc.γ_on_2forms sol.F_A_plus φ =
       spinc.tracelessQuadratic sol.ψ φ + spinc.γ_on_2forms μ φ
 
 /-- The unperturbed Seiberg-Witten equations $D_A \psi = 0$ and
 $\gamma(F_A^+) = (\psi^*\otimes\psi)_0$. -/
 structure IsSWSolution
+    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    {Ω1 Ω2 : Type*} [AddCommGroup Ω1] [Module ℝ Ω1] [AddCommGroup Ω2] [Module ℝ Ω2]
+    {spinc : SpinCStructure M Ω1 Ω2}
     (sol : SWSolution spinc) : Prop where
-  dirac_eq : sol.dirac.D_plus sol.ψ = 0
+  dirac_eq : letI := spinc.instACGMinus; letI := spinc.instModMinus
+    sol.dirac.D_plus sol.ψ = 0
   curvature_eq : ∀ (φ : spinc.SectionsPlus),
     spinc.γ_on_2forms sol.F_A_plus φ = spinc.tracelessQuadratic sol.ψ φ
 

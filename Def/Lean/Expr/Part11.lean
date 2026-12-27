@@ -2,7 +2,8 @@ module
 
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
-public import Inductive.Lean.Expr.Part6
+public import Def.Lean.Expr.Part10
+public import Inductive.LimTo.inf.ninf.nhdsExpr.nhdsPosExpr.nhdsNegExpr
 
 @[expose] public section
 

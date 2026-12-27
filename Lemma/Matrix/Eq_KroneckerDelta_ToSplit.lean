@@ -14,7 +14,7 @@ private lemma main
 -- given
   (i k : Fin (d + d)) :
 -- imply
-  (d.interleave (α := α))ᵀ i k = (KroneckerDelta (k : ℕ) (i.toSplit : ℕ) : α) := by
+  (d.interleave (α := α))ᵀ i k = (Bool.toNat ((k : ℕ) = (i.toSplit : ℕ)) : α) := by
 -- proof
   rw [Matrix.transpose_apply, Interleave.eq.KroneckerDelta_ToSplit]
 

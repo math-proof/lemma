@@ -1,4 +1,4 @@
-import Lemma.Kernel.TrajProb.eq.Bind_Traj
+import Lemma.Measure.TrajProb.eq.Bind_Traj
 import Instance.Probability.Process.MarkovChain
 import Mathlib.Probability.Kernel.Composition.Comp
 import Mathlib.Probability.Kernel.Composition.MapComap
@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Order.Interval.Finset.Nat
 import Def.Probability.Process.MarkovChain
 import Instance.IsMarkovKernel.ComapLast
-import Lemma.Kernel.MEqCondExp.of.AeMEqCondExp.Le.Integrable_Bind.Integrable_Bind.StronglyMeasurable
+import Lemma.Measure.MEqCondExp.of.AeMEqCondExp.Le.Integrable_Bind.Integrable_Bind.StronglyMeasurable
 import Lemma.Measure.Measurable_FrestrictLe_PiLE
 import Lemma.Measure.Integrable_IteratesUpdate.of.Measurable.Any_All_LeNorm.Measurable.Le
 import Lemma.Measure.MEqCondExpIteratesUpdate.of.Integrable.Measurable.Measurable.Le
@@ -33,8 +33,8 @@ private lemma main
   have hG : StronglyMeasurable[piLE n] (fun x : ℕ → S => ∫ s, φ (φ₁ (frestrictLe n x), s) ∂(M.kernel ^ (m - n)) (x n)) :=
     ((h₁.comp ((h₃.comp measurable_fst).prodMk measurable_snd)).stronglyMeasurable.integral_kernel_prod_right' (κ := (M.kernel ^ (m - n)).comap_last n)).comp_measurable (Measurable_FrestrictLe_PiLE (X := fun _ => S) n)
   obtain ⟨C, hC⟩ := h₂
-  rw [TrajProb.eq.Bind_Traj]
-  apply MEqCondExp.of.AeMEqCondExp.Le.Integrable_Bind.Integrable_Bind.StronglyMeasurable hG
+  rw [Measure.TrajProb.eq.Bind_Traj]
+  apply Measure.MEqCondExp.of.AeMEqCondExp.Le.Integrable_Bind.Integrable_Bind.StronglyMeasurable hG
   · exact Integrable_IteratesUpdate.of.Measurable.Any_All_LeNorm.Measurable.Le h₀ h₁ ⟨C, hC⟩ h₃
   · apply Integrable.of_bound (hG.mono (piLE.le n)).aestronglyMeasurable C (ae_of_all _ fun x => ?_)
     apply (norm_integral_le_of_norm_le_const (ae_of_all _ fun s => hC x s)).trans

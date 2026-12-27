@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.LaurentSeries.CharPReduction
+import Lemma.PowerSeries.CharPReduction
 import Def.ModularCurve_NodeLocalized
 
 set_option autoImplicit false

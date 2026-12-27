@@ -47,7 +47,6 @@ noncomputable def hasRelativeHomotopyOperator_of_primitives
   homotopy_formula β := homotopy_formula_from_cartan_and_ftc i hp.π hp.V hp.Φ
     (fun β => hp.Φ (inst.ι hp.V β))
     (fun β => rfl) hp.Φ_add hp.Φ_d hp.Φ_FTC β
-  K_vanishes_on_X β := K_vanishes_on_X_from_axioms i hp.V hp.Φ
-    hp.ιV_vanish_on_X hp.Φ_preserves_vanishing β
+  K_vanishes_on_X β := (hp.Φ_fix_X (inst.ι hp.V β)).trans (hp.ιV_vanish_on_X β)
 
 

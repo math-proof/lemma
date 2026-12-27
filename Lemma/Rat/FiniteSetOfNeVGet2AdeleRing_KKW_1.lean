@@ -2,7 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Lemma.Set.FiniteUnitIdelesOutside
 import Def.M4aHerbrand_IdeleClassVocab
-import Lemma.Valuation.PlaceTransport
+import Lemma.Ideal.PlaceTransport
 import Theorem.Int.P2MUtil
 
 open IsDedekindDomain NumberField Set Valuation

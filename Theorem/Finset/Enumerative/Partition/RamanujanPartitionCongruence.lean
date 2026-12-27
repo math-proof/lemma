@@ -10,36 +10,33 @@ open MathlibExt
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
 
 /--
 [map_gaussBinom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem map_gaussBinom {R S : Type*} [CommRing R] [CommRing S]
+private theorem map_gaussBinom {R S : Type*} [CommRing R] [CommRing S]
   (Q : R) (f : R →+* S) (M k : ℕ) :
   f (gaussBinom Q M k) = gaussBinom (f Q) M k := by
   induction M generalizing k with
   | zero =>
     cases k with
-    | zero => simp [map_one]
-    | succ k => simp [map_zero]
+    | zero => simp [gaussBinom]
+    | succ k => simp [gaussBinom]
   | succ M ih =>
     cases k with
-    | zero => simp [map_one]
+    | zero => simp [gaussBinom]
     | succ k =>
       rw [gaussBinom_succ_succ, gaussBinom_succ_succ, map_add, map_mul,
         map_pow, ih, ih]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [prod_one_add_mul_pow_eq_sum_gaussBinom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem prod_one_add_mul_pow_eq_sum_gaussBinom {R : Type*}
+private theorem prod_one_add_mul_pow_eq_sum_gaussBinom {R : Type*}
   [CommRing R] (Q x : R) (M : ℕ) :
   ∏ j ∈ Finset.range M, (1 + x * Q ^ j)
     = ∑ k ∈ Finset.range (M + 1),
@@ -145,7 +142,7 @@ public theorem prod_one_add_mul_pow_eq_sum_gaussBinom {R : Type*}
         Finset.sum_range_succ' _ _
       have hM1 : gaussBinom Q M (M + 1) * Q ^ ((M + 1 + 1).choose 2)
         * x ^ (M + 1) = 0 := by
-        rw [gaussBinom_eq_zero_of_lt Q M (M + 1) (Nat.lt_succ_self M)]
+        rw [gaussBinom_eq_zero_of_lt (Q := Q) (M := M) (k := M + 1) (Nat.lt_succ_self M)]
         simp
       have h00 : gaussBinom Q M 0 * Q ^ ((0 + 1).choose 2)
         * x ^ (0 : ℕ) = 1 := by
@@ -162,16 +159,14 @@ public theorem prod_one_add_mul_pow_eq_sum_gaussBinom {R : Type*}
         gaussBinom Q (M + 1) k * Q ^ (k.choose 2) * x ^ k :=
         hRHS.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [two_mul_choose_two_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem two_mul_choose_two_succ
-  {a : ℕ} :
+private theorem two_mul_choose_two_succ
+  (a : ℕ) :
 -- imply
   2 * (a + 1).choose 2 = a * (a + 1) := by
 -- proof
@@ -188,15 +183,13 @@ public theorem two_mul_choose_two_succ
     _ = (a + 1) * a := hcancel
     _ = a * (a + 1) := Nat.mul_comm _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [five_dvd_two_mul_add_one_of_pentagonal_add_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem five_dvd_two_mul_add_one_of_pentagonal_add_triangle
+private theorem five_dvd_two_mul_add_one_of_pentagonal_add_triangle
   (k : ℤ) (t : ℕ)
   (h : 5 ∣ pentagonal k + (t + 1).choose 2 + 1) :
   5 ∣ 2 * t + 1 := by
@@ -235,15 +228,13 @@ public theorem five_dvd_two_mul_add_one_of_pentagonal_add_triangle
     simpa using hfin
   rwa [ZMod.natCast_eq_zero_iff] at hzero
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_jacobiCubeSeries_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem coeff_jacobiCubeSeries_triangle
+private theorem coeff_jacobiCubeSeries_triangle
   {t : ℕ} :
 -- imply
   PowerSeries.coeff ((t + 1).choose 2) jacobiCubeSeries = (-1 : ℤ) ^ t * (2 * t + 1) := by
@@ -274,15 +265,13 @@ public theorem coeff_jacobiCubeSeries_triangle
       omega
   rw [hsum, ite_eq_left rfl]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_jacobiCubeSeries_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem coeff_jacobiCubeSeries_eq_zero
+private theorem coeff_jacobiCubeSeries_eq_zero
   {b : ℕ}
 -- given
   (hb : ∀ t : ℕ, (t + 1).choose 2 ≠ b) :
@@ -295,30 +284,26 @@ public theorem coeff_jacobiCubeSeries_eq_zero
   intro t _
   rw [ite_eq_right (hb t)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [tri_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem tri_ge (t : ℕ) : t ≤ (t + 1).choose 2 ∨ t = 0 := by
+private theorem tri_ge (t : ℕ) : t ≤ (t + 1).choose 2 ∨ t = 0 := by
   obtain rfl | hp := Nat.eq_zero_or_pos t
   · exact Or.inr rfl
   · left
     have h2 := two_mul_choose_two_succ t
     nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [X_pow_succ_dvd_jacobiCubeSeries_sub_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem X_pow_succ_dvd_jacobiCubeSeries_sub_sum (n : ℕ) :
+private theorem X_pow_succ_dvd_jacobiCubeSeries_sub_sum (n : ℕ) :
   PowerSeries.X ^ (n + 1) ∣ (jacobiCubeSeries -
     ∑ t ∈ Finset.range (n + 1),
       PowerSeries.C ((-1 : ℤ) ^ t * (2 * (t : ℤ) + 1))
@@ -381,15 +366,13 @@ public theorem X_pow_succ_dvd_jacobiCubeSeries_sub_sum (n : ℕ) :
     omega
   rw [heq, sub_self]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_qPochFin_succ_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem coeff_qPochFin_succ_sub (M : ℕ) :
+private theorem coeff_qPochFin_succ_sub (M : ℕ) :
   qPochFin (PowerSeries.X : PowerSeries ℤ) (M + 1)
     = qPochFin (PowerSeries.X : PowerSeries ℤ) M
       - PowerSeries.X ^ (M + 1)
@@ -397,15 +380,13 @@ public theorem coeff_qPochFin_succ_sub (M : ℕ) :
   rw [qPochFin_succ]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_qPochFin_stable_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem coeff_qPochFin_stable_aux (d M k : ℕ) (hdM : d ≤ M) :
+private theorem coeff_qPochFin_stable_aux (d M k : ℕ) (hdM : d ≤ M) :
   PowerSeries.coeff d (qPochFin (PowerSeries.X : PowerSeries ℤ) (M + k))
     = PowerSeries.coeff d
       (qPochFin (PowerSeries.X : PowerSeries ℤ) M) := by
@@ -418,15 +399,13 @@ public theorem coeff_qPochFin_stable_aux (d M k : ℕ) (hdM : d ≤ M) :
       PowerSeries.coeff_X_pow_mul', ite_eq_right hle, sub_zero]
     exact ih
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_qPochFin_stable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem coeff_qPochFin_stable (d M M' : ℕ) (hdM : d ≤ M)
+private theorem coeff_qPochFin_stable (d M M' : ℕ) (hdM : d ≤ M)
   (hMM' : M ≤ M') :
   PowerSeries.coeff d (qPochFin (PowerSeries.X : PowerSeries ℤ) M')
     = PowerSeries.coeff d
@@ -434,15 +413,13 @@ public theorem coeff_qPochFin_stable (d M M' : ℕ) (hdM : d ≤ M)
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hMM'
   exact coeff_qPochFin_stable_aux d M k hdM
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [X_pow_succ_dvd_pentagonalSeries_sub_qPochFin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem X_pow_succ_dvd_pentagonalSeries_sub_qPochFin (M : ℕ) :
+private theorem X_pow_succ_dvd_pentagonalSeries_sub_qPochFin (M : ℕ) :
   PowerSeries.X ^ (M + 1)
     ∣ (PowerSeries.pentagonalSeries ℤ
       - qPochFin (PowerSeries.X : PowerSeries ℤ) M) := by
@@ -471,15 +448,13 @@ public theorem X_pow_succ_dvd_pentagonalSeries_sub_qPochFin (M : ℕ) :
     hcoeff.symm.trans hstab
   rw [heq, sub_self]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [qPochFin_X_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem qPochFin_X_ne_zero (m : ℕ) :
+private theorem qPochFin_X_ne_zero (m : ℕ) :
   qPochFin (PowerSeries.X : PowerSeries ℤ) m ≠ 0 := by
   unfold qPochFin
   rw [Finset.prod_ne_zero_iff]
@@ -495,22 +470,20 @@ public theorem qPochFin_X_ne_zero (m : ℕ) :
   rw [hcon] at h1
   simp at h1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [gaussBinom_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem gaussBinom_symm (M k : ℕ) (h : k ≤ M) :
+private theorem gaussBinom_symm (M k : ℕ) (h : k ≤ M) :
   gaussBinom (PowerSeries.X : PowerSeries ℤ) M k
     = gaussBinom (PowerSeries.X : PowerSeries ℤ) M (M - k) := by
   have h1 := gaussBinom_mul_qPochFin_mul_qPochFin
-    (PowerSeries.X : PowerSeries ℤ) M k h
+    (Q := (PowerSeries.X : PowerSeries ℤ)) (M := M) (k := k) h
   have hkM : M - (M - k) = k := Nat.sub_sub_self h
   have h2 := gaussBinom_mul_qPochFin_mul_qPochFin
-    (PowerSeries.X : PowerSeries ℤ) M (M - k) (Nat.sub_le M k)
+    (Q := (PowerSeries.X : PowerSeries ℤ)) (M := M) (k := M - k) (Nat.sub_le M k)
   rw [hkM] at h2
   have hW : qPochFin (PowerSeries.X : PowerSeries ℤ) k
     * qPochFin (PowerSeries.X : PowerSeries ℤ) (M - k) ≠ 0 :=
@@ -548,21 +521,19 @@ public theorem gaussBinom_symm (M k : ℕ) (h : k ≤ M) :
     rw [e1, e2]
   exact mul_right_cancel₀ hW heq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [gaussBinom_mul_qPochFin_eq_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem gaussBinom_mul_qPochFin_eq_prod (M k : ℕ) (h : k ≤ M) :
+private theorem gaussBinom_mul_qPochFin_eq_prod (M k : ℕ) (h : k ≤ M) :
   gaussBinom (PowerSeries.X : PowerSeries ℤ) M k
     * qPochFin (PowerSeries.X : PowerSeries ℤ) (M - k)
     = ∏ i ∈ Finset.range (M - k),
       (1 - PowerSeries.X ^ (k + 1 + i)) := by
   have h1 := gaussBinom_mul_qPochFin_mul_qPochFin
-    (PowerSeries.X : PowerSeries ℤ) M k h
+    (Q := (PowerSeries.X : PowerSeries ℤ)) (M := M) (k := k) h
   have hsplit : qPochFin (PowerSeries.X : PowerSeries ℤ) M
     = qPochFin (PowerSeries.X : PowerSeries ℤ) k
       * ∏ i ∈ Finset.range (M - k),
@@ -595,15 +566,13 @@ public theorem gaussBinom_mul_qPochFin_eq_prod (M k : ℕ) (h : k ≤ M) :
     ring
   exact mul_right_cancel₀ (qPochFin_X_ne_zero k) key
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [X_pow_succ_dvd_prod_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem X_pow_succ_dvd_prod_sub_one (k K : ℕ) :
+private theorem X_pow_succ_dvd_prod_sub_one (k K : ℕ) :
   PowerSeries.X ^ (k + 1)
     ∣ ((∏ i ∈ Finset.range K,
       (1 - PowerSeries.X ^ (k + 1 + i) : PowerSeries ℤ)) - 1) := by
@@ -637,16 +606,13 @@ public theorem X_pow_succ_dvd_prod_sub_one (k K : ℕ) :
       exact dvd_mul_left _ _
     exact dvd_sub ih hdiv
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [X_pow_succ_dvd_gaussBinom_mul_pentagonalSeries_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
-`X^(k+1)` divides `G(M, k) * E - 1`. -/
 @[path]
-public theorem X_pow_succ_dvd_gaussBinom_mul_pentagonalSeries_sub_one
+private theorem X_pow_succ_dvd_gaussBinom_mul_pentagonalSeries_sub_one
   (M k : ℕ) (h : 2 * k ≤ M) :
   PowerSeries.X ^ (k + 1)
     ∣ (gaussBinom (PowerSeries.X : PowerSeries ℤ) M k
@@ -676,15 +642,13 @@ public theorem X_pow_succ_dvd_gaussBinom_mul_pentagonalSeries_sub_one
   rw [hdecomp]
   exact dvd_add hfirst hsecond
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [finiteJacobiPoly_comp_C_mul_X](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem finiteJacobiPoly_comp_C_mul_X (n : ℕ) :
+private theorem finiteJacobiPoly_comp_C_mul_X (n : ℕ) :
   (finiteJacobiPoly n).comp
     (Polynomial.C ((PowerSeries.X : PowerSeries ℤ) ^ n) * Polynomial.X)
     = Polynomial.C ((-1) ^ n * PowerSeries.X ^ ((n + 1).choose 2))
@@ -848,15 +812,13 @@ public theorem finiteJacobiPoly_comp_C_mul_X (n : ℕ) :
   rw [hF2split, hscalar, hreflect, hsplit, hq]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [jacobiExponent_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem jacobiExponent_add_mul (n k : ℕ) :
+private theorem jacobiExponent_add_mul (n k : ℕ) :
   jacobiExponent n k + n * k
     = (n + 1).choose 2 + k.choose 2 := by
   have h2c : ∀ a : ℕ, 2 * a.choose 2 = a * (a - 1) := by
@@ -903,15 +865,13 @@ public theorem jacobiExponent_add_mul (n k : ℕ) :
     rw [u1, u2, u3, u4, u5]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [jacobiExponent_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem jacobiExponent_symm (n k : ℕ) (h : k ≤ 2 * n + 1) :
+private theorem jacobiExponent_symm (n k : ℕ) (h : k ≤ 2 * n + 1) :
   jacobiExponent n (2 * n + 1 - k) = jacobiExponent n k := by
   unfold jacobiExponent
   have e1 : n + 1 - (2 * n + 1 - k) = k - n := by omega
@@ -919,15 +879,13 @@ public theorem jacobiExponent_symm (n k : ℕ) (h : k ≤ 2 * n + 1) :
   rw [e1, e2]
   exact add_comm _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [jacobiExponent_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem jacobiExponent_sub (n m : ℕ) (h : m ≤ n) :
+private theorem jacobiExponent_sub (n m : ℕ) (h : m ≤ n) :
   jacobiExponent n (n - m) = (m + 1).choose 2 := by
   unfold jacobiExponent
   have e1 : n + 1 - (n - m) = m + 1 := by omega
@@ -935,15 +893,13 @@ public theorem jacobiExponent_sub (n m : ℕ) (h : m ≤ n) :
   have hc0 : (0 : ℕ).choose 2 = 0 := by decide
   rw [e1, e2, hc0, add_zero]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [finiteJacobiPoly_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem finiteJacobiPoly_eq_sum (n : ℕ) :
+private theorem finiteJacobiPoly_eq_sum (n : ℕ) :
   finiteJacobiPoly n
     = ∑ k ∈ Finset.range (2 * n + 1 + 1),
       Polynomial.C (jacobiCoeff n k) * Polynomial.X ^ k := by
@@ -1066,41 +1022,35 @@ public theorem finiteJacobiPoly_eq_sum (n : ℕ) :
   have heq := (Polynomial.comp_C_mul_X_eq_zero_iff hr).mp hcomp
   exact sub_eq_zero.mp heq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [neg_one_pow_succ_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem neg_one_pow_succ_two_mul (t : ℕ) :
+private theorem neg_one_pow_succ_two_mul (t : ℕ) :
   (-1 : PowerSeries ℤ) ^ (2 * t + 1) = -1 := by
   have hsq : (-1 : PowerSeries ℤ) ^ 2 = 1 := by ring
   rw [pow_add, pow_mul, hsq, one_pow, pow_one, one_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [neg_one_pow_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem neg_one_pow_two_mul (t : ℕ) :
+private theorem neg_one_pow_two_mul (t : ℕ) :
   (-1 : PowerSeries ℤ) ^ (2 * t) = 1 := by
   have hsq : (-1 : PowerSeries ℤ) ^ 2 = 1 := by ring
   rw [pow_mul, hsq, one_pow]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [qPochFin_sq_eq_sum_gaussBinom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem qPochFin_sq_eq_sum_gaussBinom (n : ℕ) :
+private theorem qPochFin_sq_eq_sum_gaussBinom (n : ℕ) :
   qPochFin (PowerSeries.X : PowerSeries ℤ) n ^ 2
     = ∑ m ∈ Finset.range (n + 1),
       PowerSeries.C (((-1 : ℤ) ^ m * (2 * (m : ℤ) + 1)))
@@ -1342,15 +1292,13 @@ public theorem qPochFin_sq_eq_sum_gaussBinom (n : ℕ) :
         have hlt : m < n + 1 := Finset.mem_range.mp hm
         omega)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [pentagonalSeries_pow_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem pentagonalSeries_pow_three
+private theorem pentagonalSeries_pow_three
   :
 -- imply
   PowerSeries.pentagonalSeries ℤ ^ 3 = jacobiCubeSeries := by
@@ -1443,15 +1391,13 @@ public theorem pentagonalSeries_pow_three
   rw [map_sub] at h0
   exact sub_eq_zero.mp h0
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [five_dvd_coeff_pentagonalSeries_pow_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem five_dvd_coeff_pentagonalSeries_pow_four (m : ℕ) :
+private theorem five_dvd_coeff_pentagonalSeries_pow_four (m : ℕ) :
   (5 : ℤ) ∣ PowerSeries.coeff (5 * m + 4)
     (PowerSeries.pentagonalSeries ℤ ^ 4) := by
   have hE4 : PowerSeries.pentagonalSeries ℤ ^ 4
@@ -1462,7 +1408,7 @@ public theorem five_dvd_coeff_pentagonalSeries_pow_four (m : ℕ) :
   apply Finset.dvd_sum
   intro ab hab
   obtain ⟨a, b⟩ := ab
-  have hmem : a + b = 5 * m + 4 := Finset.mem_antidiagonal.mp hab
+  have hmem : a + b = 5 * m + 4 := by simpa using hab
   by_cases ha : a ∈ Set.range pentagonal
   · by_cases hb : ∃ t : ℕ, (t + 1).choose 2 = b
     · obtain ⟨t, rfl⟩ := hb
@@ -1470,7 +1416,7 @@ public theorem five_dvd_coeff_pentagonalSeries_pow_four (m : ℕ) :
       have h5 : 5 ∣ pentagonal k + (t + 1).choose 2 + 1 := by omega
       have h2t := five_dvd_two_mul_add_one_of_pentagonal_add_triangle
         k t h5
-      have htri := coeff_jacobiCubeSeries_triangle t
+      have htri := coeff_jacobiCubeSeries_triangle (t := t)
       rw [htri]
       have h51 : (5 : ℤ) ∣ (2 * (t : ℤ) + 1) := by
         have h51' : (5 : ℤ) ∣ ((((2 * t + 1 : ℕ))) : ℤ) :=
@@ -1491,15 +1437,13 @@ public theorem five_dvd_coeff_pentagonalSeries_pow_four (m : ℕ) :
     rw [hE0, zero_mul]
     exact dvd_zero _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
+private theorem dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
   {p r : ℕ} [Fact (Nat.Prime p)]
   {m : ℕ}
 -- given
@@ -1524,7 +1468,7 @@ public theorem dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
     have hF : PowerSeries.map (frobenius (ZMod p) p)
       (Ebar.expand p hp0) = Ebar ^ p :=
       PowerSeries.map_frobenius_expand _ _
-    rwa [ZMod.frobenius_zmod p, PowerSeries.map_id] at hF
+    simpa [ZMod.frobenius_zmod p] using hF.symm
   have h3 : (Pbar.expand p hp0) * (Ebar.expand p hp0) = 1 := by
     rw [← map_mul, h1, map_one]
   have hEpow : Ebar ^ p * Pbar.expand p hp0 = 1 := by
@@ -1566,7 +1510,7 @@ public theorem dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
     apply Finset.sum_eq_zero
     intro ab hab
     obtain ⟨a, b⟩ := ab
-    have hmem : a + b = p * m + r := Finset.mem_antidiagonal.mp hab
+    have hmem : a + b = p * m + r := by simpa using hab
     by_cases hdiv : p ∣ b
     · obtain ⟨j, rfl⟩ := hdiv
       have hle : p * j ≤ p * m + r := by omega
@@ -1604,37 +1548,33 @@ public theorem dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
   rw [hcoeff] at hP0
   simpa [partitionFunction] using (ZMod.natCast_eq_zero_iff _ _).mp hP0
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [ramanujan_partition_congruence_mod_five](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem ramanujan_partition_congruence_mod_five
+private theorem ramanujan_partition_congruence_mod_five
   {m : ℕ} :
 -- imply
   Fintype.card (Nat.Partition (5 * m + 4)) ≡ 0 [MOD 5] := by
 -- proof
   have hfact : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
-  have h5 := @dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
-    5 4 hfact (by omega : 4 < 5)
+  have h5 := dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
+    (p := 5) (r := 4) (m := m) (by omega)
     (fun m => by
       have h41 : (5 : ℕ) - 1 = 4 := rfl
       rw [h41]
-      exact five_dvd_coeff_pentagonalSeries_pow_four m) m
+      exact five_dvd_coeff_pentagonalSeries_pow_four m)
   rwa [Nat.modEq_zero_iff_dvd]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [seven_dvd_two_mul_add_one_of_triangle_add_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem seven_dvd_two_mul_add_one_of_triangle_add_triangle
+private theorem seven_dvd_two_mul_add_one_of_triangle_add_triangle
   (s t m : ℕ)
   (h : (s + 1).choose 2 + (t + 1).choose 2 = 7 * m + 5) :
   7 ∣ 2 * s + 1 := by
@@ -1691,15 +1631,13 @@ public theorem seven_dvd_two_mul_add_one_of_triangle_add_triangle
     simpa using hfin
   rwa [ZMod.natCast_eq_zero_iff] at hzero
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [seven_dvd_coeff_pentagonalSeries_pow_six](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem seven_dvd_coeff_pentagonalSeries_pow_six (m : ℕ) :
+private theorem seven_dvd_coeff_pentagonalSeries_pow_six (m : ℕ) :
   (7 : ℤ) ∣ PowerSeries.coeff (7 * m + 5)
     (PowerSeries.pentagonalSeries ℤ ^ 6) := by
   have hE6 : PowerSeries.pentagonalSeries ℤ ^ 6
@@ -1710,15 +1648,15 @@ public theorem seven_dvd_coeff_pentagonalSeries_pow_six (m : ℕ) :
   apply Finset.dvd_sum
   intro ab hab
   obtain ⟨i, j⟩ := ab
-  have hmem : i + j = 7 * m + 5 := Finset.mem_antidiagonal.mp hab
+  have hmem : i + j = 7 * m + 5 := by simpa using hab
   by_cases hi : ∃ s : ℕ, (s + 1).choose 2 = i
   · by_cases hj : ∃ t : ℕ, (t + 1).choose 2 = j
     · obtain ⟨s, rfl⟩ := hi
       obtain ⟨t, rfl⟩ := hj
       have h7 : 7 ∣ 2 * s + 1 :=
         seven_dvd_two_mul_add_one_of_triangle_add_triangle s t m hmem
-      have htri_s := coeff_jacobiCubeSeries_triangle s
-      have htri_t := coeff_jacobiCubeSeries_triangle t
+      have htri_s := coeff_jacobiCubeSeries_triangle (t := s)
+      have htri_t := coeff_jacobiCubeSeries_triangle (t := t)
       rw [htri_s, htri_t]
       have h71 : (7 : ℤ) ∣ (2 * (s : ℤ) + 1) := by
         have h71' : (7 : ℤ) ∣ ((((2 * s + 1 : ℕ))) : ℤ) :=
@@ -1739,28 +1677,25 @@ public theorem seven_dvd_coeff_pentagonalSeries_pow_six (m : ℕ) :
     rw [hJ0, zero_mul]
     exact dvd_zero _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [ramanujan_partition_congruence_mod_seven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RamanujanPartitionCongruence.lean)
 -/
 @[path]
-public theorem ramanujan_partition_congruence_mod_seven
+private theorem ramanujan_partition_congruence_mod_seven
   {m : ℕ} :
 -- imply
   Fintype.card (Nat.Partition (7 * m + 5)) ≡ 0 [MOD 7] := by
 -- proof
   have hfact : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
-  have h7 := @dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
-    7 5 hfact (by omega : 5 < 7)
+  have h7 := dvd_partitionFunction_of_dvd_coeff_pentagonalSeries_pow
+    (p := 7) (r := 5) (m := m) (by omega)
     (fun m => by
       have h61 : (7 : ℕ) - 1 = 6 := rfl
       rw [h61]
-      exact seven_dvd_coeff_pentagonalSeries_pow_six m) m
+      exact seven_dvd_coeff_pentagonalSeries_pow_six m)
   rwa [Nat.modEq_zero_iff_dvd]
-end MetaMathlibExt
 
 
 

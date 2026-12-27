@@ -17,6 +17,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierA
 
+@[expose]
 noncomputable def arcoshQuadraticRatio (u : Real) : Real :=
   if u = 0 then 2 else u ^ 2 / (Real.cosh u - 1)
 

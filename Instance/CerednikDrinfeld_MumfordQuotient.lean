@@ -1,4 +1,4 @@
--- Instances now live in Lemma.RingHom.MumfordQuotient.
+-- Instances now live in Lemma.Ideal.MumfordQuotient.
 -- This module is kept so existing `import Instance.CerednikDrinfeld_MumfordQuotient` still works.
 module
 

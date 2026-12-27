@@ -2,11 +2,11 @@
 module
 
 public import Def.AlgebraicGeometry.Curve.EffectiveParts
-public import Lemma.Finsupp.DivZeros.eq.Max0
-public import Lemma.Finsupp.DivPoles.eq.Max
-public import Lemma.Finsupp.DivZeros.ge.Zero
-public import Lemma.Finsupp.DivPoles.ge.Zero
-public import Lemma.Finsupp.EqSubDivZerosDivPoles
+public import Lemma.Scheme.DivZeros.eq.Max0
+public import Lemma.Scheme.DivPoles.eq.Max
+public import Lemma.Scheme.DivZeros.ge.Zero
+public import Lemma.Scheme.DivPoles.ge.Zero
+public import Lemma.Scheme.EqSubDivZerosDivPoles
 open Finsupp
 
 public section
@@ -22,10 +22,10 @@ example (D : CurveDivisor C) (P : C) : divPoles D P = max (-(D P)) 0 := by
   simp
 
 example (D : CurveDivisor C) : 0 ≤ divZeros D :=
-  DivZeros.ge.Zero
+  Scheme.DivZeros.ge.Zero
 
 example (D : CurveDivisor C) : 0 ≤ divPoles D :=
-  DivPoles.ge.Zero
+  Scheme.DivPoles.ge.Zero
 
 example (D : CurveDivisor C) : divZeros D - divPoles D = D := by
   simp
