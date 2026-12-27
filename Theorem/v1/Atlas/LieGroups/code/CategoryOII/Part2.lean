@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.LieGroups.code.CategoryOII.Part2
 public import Def.v1.Atlas.LieGroups.code.CategoryO.Part3
 public import Theorem.Int.IsInQPlus0
 public import Lemma.Int.Surjective_Comp.of.Surjective
@@ -20,15 +21,12 @@ noncomputable section
 
 open Classical
 
-universe uCatO
-
-universe u_V u_M u_P
-
-variable (R : Type*) [CommRing R]
-
-variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
-
-variable {R 𝔤}
+variable {R' : Type*} [CommRing R']
+  {L' : Type*} [LieRing L'] [LieAlgebra R' L']
+  {M₁ M₂ : Type*} [AddCommGroup M₁] [Module R' M₁]
+    [LieRingModule L' M₁] [LieModule R' L' M₁]
+    [AddCommGroup M₂] [Module R' M₂]
+    [LieRingModule L' M₂] [LieModule R' L' M₂]
 
 variable {N' : Type*} [AddCommGroup N'] [Module R' N']
     [LieRingModule L' N'] [LieModule R' L' N']
@@ -36,6 +34,8 @@ variable {N' : Type*} [AddCommGroup N'] [Module R' N']
 omit [LieAlgebra R' L'] [LieModule R' L' M₁] [LieModule R' L' M₂] [LieModule R' L' N'] in
 @[simp] lemma prodLieModuleHom_apply
     (f₁ : M₁ →ₗ⁅R', L'⁆ N') (f₂ : M₂ →ₗ⁅R', L'⁆ N') (m : M₁ × M₂) :
-    prodLieModuleHom f₁ f₂ m = f₁ m.1 + f₂ m.2 := rfl
+    prodLieModuleHom f₁ f₂ m = f₁ m.1 + f₂ m.2 := by
+  unfold prodLieModuleHom
+  rfl
 
 end

@@ -38,7 +38,9 @@ theorem KWAdaptivePatchedData.middle_subset_edgeTube
     · exact mem_segment_iff_wbtw.mpr
         ((polygon.closedEdgeCore_subset_edgeInterior heps i hx).1)
     · exact hzx.trans_le (by
-        simpa only [KWVertexNeighborhoodData.edgeTube] using hrScale)
+        have hrScaleReal : (r : ℝ) ≤ (neighborhood.scale : ℝ) / 2 := by
+          exact_mod_cast hrScale
+        simpa [KWVertexNeighborhoodData.edgeTube] using hrScaleReal)
   cases even
   · exact (by
       simpa [KWAdaptivePatchedData.middleClosedEdge,

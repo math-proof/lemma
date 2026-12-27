@@ -1,35 +1,37 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.EllipticCurves.code.ModularForms.Part5
-open ModularEllipticCurve in EllipticCurveLFunction EllipticCurveReduction HeckeOperatorProperties NewformDefinition SpectralTheorem
-open scoped CongruenceSubgroup MatrixGroups ModularForm Topology Manifold
-open MinimalModel
-open Complex Polynomial EllipticCurveReduction
-open EllipticCurveLFunction EllipticCurveReduction
-open EllipticCurveLFunction EllipticCurveReduction NewformQExpansion
-open EllipticCurveLFunction EllipticCurveReduction NewformQExpansion ModularEllipticCurve
-open Complex
-open EllipticCurveReduction EllipticCurveLFunction
-open Complex Asymptotics Filter
-open EllipticCurveLFunction Complex
-open Complex HeckeAnalyticContinuation
-open WeakBSD
-open Complex MeasureTheory
-open scoped CongruenceSubgroup MatrixGroups ModularForm
-open LinearMap IsSymmetric Module.End
-open Complex EllipticCurveLFunction EllipticCurveReduction NewformQExpansion ModularityTheorem HeckeAnalyticContinuation
-open Complex HeckeEigenvalueTheorem PeterssonInnerProduct
-
-
+public import Def.v1.Atlas.EllipticCurves.code.FermatsLastTheorem.Part3
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.FermatsLastTheorem
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.NumberTheory.LSeries.Basic
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.GroupTheory.Torsion
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Def.v1.Atlas.EllipticCurves.code.ModularForms.Part7
+public import Abbrev.ModularForm.Type.Int.SubgroupSL
 public section
+open Asymptotics Filter LinearMap IsSymmetric Module.End
+
 
 namespace HeckeOperatorProperties
 
 /--
 [scaleLattice_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem scaleLattice_comp
   {l mu : ℂˣ} :
 -- imply
@@ -39,14 +41,10 @@ theorem scaleLattice_comp
   simp only [Function.comp, scaleLattice]
   ext <;> simp [Units.val_mul, mul_assoc]
 
-end HeckeOperatorProperties
-
-namespace HeckeOperatorProperties
 
 /--
 [homothety_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem homothety_mul
   {l mu : ℂˣ} :
 -- imply
@@ -56,24 +54,14 @@ theorem homothety_mul
   show (FreeAbelianGroup.map (scaleLattice l)) ((FreeAbelianGroup.map (scaleLattice mu)) x) =
     (FreeAbelianGroup.map (scaleLattice (l * mu))) x
   rw [← FreeAbelianGroup.map_comp_apply, scaleLattice_comp]
-/-- Multiplicativity of Hecke operators on coprime indices: `T_{mn} = T_m ∘ T_n`
-when `gcd(m, n) = 1`. -/
-end HeckeOperatorProperties
-namespace HeckeMultiplicativity
-open Complex
-/-- The Hecke operator `T_n` acting on modular forms of weight `k` for
-`SL(2, ℤ)`. -/
-end HeckeMultiplicativity
-namespace GaloisRepresentation
-open EllipticCurveReduction EllipticCurveLFunction
 
+end HeckeOperatorProperties
 
 namespace NewformDefinition
 
 /--
 [DirichletSeries.eval_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem DirichletSeries.eval_eq
   {L : DirichletSeries}
   {s : ℂ} :
@@ -82,14 +70,10 @@ theorem DirichletSeries.eval_eq
 -- proof
   rfl
 
-end NewformDefinition
-
-namespace NewformDefinition
 
 /--
 [DirichletSeries.summable_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem DirichletSeries.summable_iff
   {L : DirichletSeries}
   {s : ℂ} :
@@ -98,14 +82,10 @@ theorem DirichletSeries.summable_iff
 -- proof
   Iff.rfl
 
-end NewformDefinition
-
-namespace NewformDefinition
 
 /--
 [DirichletSeries.summable_of_isBigO_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem DirichletSeries.summable_of_isBigO_rpow
   {L : DirichletSeries}
   {σ : ℝ}
@@ -120,14 +100,10 @@ theorem DirichletSeries.summable_of_isBigO_rpow
   simp only [add_sub_cancel_right]
   exact hO
 
-end NewformDefinition
-
-namespace NewformDefinition
 
 /--
 [DirichletSeries.differentiableOn_of_isBigO_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem DirichletSeries.differentiableOn_of_isBigO_rpow
   {L : DirichletSeries}
   {σ : ℝ}
@@ -144,16 +120,12 @@ theorem DirichletSeries.differentiableOn_of_isBigO_rpow
     exact lt_of_le_of_lt hab (by exact_mod_cast hs)
   exact (LSeries_hasDerivAt hlt).differentiableAt
 end NewformDefinition
-namespace WeakBSD
-open EllipticCurveLFunction Complex
-
 
 namespace SpectralTheorem
 
 /--
 [spectral_theorem_commuting_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem spectral_theorem_commuting_symmetric
   [RCLike 𝕜]
   [NormedAddCommGroup E]
@@ -169,14 +141,10 @@ theorem spectral_theorem_commuting_symmetric
 -- proof
   LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute hT hC
 
-end SpectralTheorem
-
-namespace SpectralTheorem
 
 /--
 [spectral_theorem_commuting_symmetric_iSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem spectral_theorem_commuting_symmetric_iSup
   [RCLike 𝕜]
   [NormedAddCommGroup E]
@@ -191,14 +159,10 @@ theorem spectral_theorem_commuting_symmetric_iSup
 -- proof
   iSup_iInf_eq_top_of_commute hT hC
 
-end SpectralTheorem
-
-namespace SpectralTheorem
 
 /--
 [directSum_isInternal_commuting_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularForms.lean)
 -/
-@[path]
 theorem directSum_isInternal_commuting_pair
   [RCLike 𝕜]
   [NormedAddCommGroup E]
@@ -214,9 +178,3 @@ theorem directSum_isInternal_commuting_pair
 -- proof
   directSum_isInternal_of_commute hA hB hAB
 end SpectralTheorem
-namespace LFunctionAnalyticContinuation
-open Complex EllipticCurveLFunction EllipticCurveReduction NewformQExpansion ModularityTheorem HeckeAnalyticContinuation
-
-
-
--- created on 2026-10-23

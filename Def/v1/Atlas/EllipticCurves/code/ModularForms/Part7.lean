@@ -30,23 +30,24 @@ public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Abbrev.v1.Atlas.EllipticCurves.code.ModularForms.Part4
+public import Def.v1.Atlas.EllipticCurves.code.ModularForms.Part6
+public import Abbrev.PeterssonInnerProduct.Type.Int.Nat
 
 @[expose] public section
 
 open scoped CongruenceSubgroup MatrixGroups ModularForm Topology Manifold
 
 
-namespace SpectralTheorem
+namespace LFunctionAnalyticContinuation
 
-open LinearMap IsSymmetric Module.End
+open NewformQExpansion HeckeAnalyticContinuation
 
-/-- The normalized (completed) L-function of an elliptic curve over `ℚ`:
-`N^{s/2} (2π)^{-s} Γ(s) L(E, s)`. -/
+/-- Convert an integral weight-2 newform to cusp-form data with the same level
+and coefficients embedded in ℂ. -/
 noncomputable def cuspFormDataOfNewform (f : IntegralWeight2Newform) : CuspFormData where
   weight := 2
   level := f.level
   coeffs := fun n => (f.coeffs n : ℂ)
   coeffs_zero := by simp [f.coeffs_zero]
 
-end SpectralTheorem
+end LFunctionAnalyticContinuation

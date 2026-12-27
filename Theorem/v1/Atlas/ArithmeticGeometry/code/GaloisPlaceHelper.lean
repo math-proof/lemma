@@ -97,7 +97,7 @@ lemma mem_equivOfRingEquiv_pow_iff {R : Type*} [CommRing R] [IsDomain R] [IsDede
     r ∈ (HeightOneSpectrum.equivOfRingEquiv e v).asIdeal ^ n ↔
     e.symm r ∈ v.asIdeal ^ n := by
   have hasideal : (HeightOneSpectrum.equivOfRingEquiv e v).asIdeal = Ideal.map e v.asIdeal := by
-    rw [HeightOneSpectrum.equivOfRingEquiv_apply, HeightOneSpectrum.comap_asIdeal]
+    rw [HeightOneSpectrum.equivOfRingEquiv_apply]
     exact Ideal.comap_symm e
   rw [hasideal, ← Ideal.map_pow, ← Ideal.comap_symm, Ideal.mem_comap]
 

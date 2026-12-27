@@ -54,14 +54,17 @@ section Theorem26_11
 
 variable {F : Type*} [Field F] {W : WeierstrassCurve F} [W.IsShortNF] [W.IsElliptic]
 
-instance autGroup_finite (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) :
+instance autGroup_finite [NeZero (2 : F)] [NeZero (3 : F)] :
     Finite (autGroup F W) := by
-  haveI : Finite (rootsOfUnity 12 F) := Finite.of_fintype _
+  have h2 := NeZero.ne (2 : F)
+  have h3 := NeZero.ne (3 : F)
   let f : autGroup F W → rootsOfUnity 12 F := fun C =>
     ⟨(C : VariableChange F).u,
      (mem_rootsOfUnity 12 _).mpr (autGroup_u_pow_twelve C.2 h2 h3)⟩
   apply Finite.of_injective f
   intro ⟨C₁, hC₁⟩ ⟨C₂, hC₂⟩ h
+  change C₁ • W = W at hC₁
+  change C₂ • W = W at hC₂
   have hu : C₁.u = C₂.u := congr_arg Subtype.val h
   exact Subtype.ext (VariableChange.ext hu
     (by rw [aut_r_eq_zero hC₁ h2 h3, aut_r_eq_zero hC₂ h2 h3])

@@ -1,13 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.Theorem_1_53_1.Part2
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Def.v1.Atlas.TensorCategories.code.Theorem_1_53_1.Part2
+import Structure.FiniteTensorCategoryData.Function.Type.NonemptySimpleObjUnitIndex_TensorUnit.Function.All_ProjectiveProjCover.Function_Function_Nat.FunctionTensorUnit.All_FunctionNe_0ProjectiveTensorUnit.Ne_0.All_FunctionNonempty_EqPivotalDimS.All_EqSum_MulCartanEntry
 open CategoryTheory MonoidalCategory
 
 
 /--
 [det_eq_zero_of_mulVec_eq_zero_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_53_1.lean)
 -/
-@[path]
 lemma det_eq_zero_of_mulVec_eq_zero_of_ne_zero
   {k : Type w}
   [Field k]
@@ -27,7 +31,6 @@ lemma det_eq_zero_of_mulVec_eq_zero_of_ne_zero
 /--
 [cartan_matrix_degenerate_of_dim_vanishes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_53_1.lean)
 -/
-@[path]
 lemma cartan_matrix_degenerate_of_dim_vanishes
   {k : Type w}
   [Field k]
@@ -41,17 +44,14 @@ lemma cartan_matrix_degenerate_of_dim_vanishes
 -- imply
   (cartanMatrixOverField C_mat : Matrix ι ι k).det = 0 := by
 -- proof
-  apply det_eq_zero_of_mulVec_eq_zero_of_ne_zero _ d hd_ne
+  apply det_eq_zero_of_mulVec_eq_zero_of_ne_zero hd_ne
   ext i
   simp only [Matrix.mulVec, dotProduct, cartanMatrixOverField, Matrix.of_apply, Pi.zero_apply]
   exact hd_kernel i
-section PivotalDimensionTheorem
-variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
 
 /--
 [dim_proj_zero_of_not_semisimple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_53_1.lean)
 -/
-@[path]
 lemma dim_proj_zero_of_not_semisimple
   {k : Type w}
   [Field k]
@@ -75,7 +75,6 @@ lemma dim_proj_zero_of_not_semisimple
 /--
 [dim_vec_ne_zero_of_component_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_53_1.lean)
 -/
-@[path]
 lemma dim_vec_ne_zero_of_component_ne_zero
   [Field k]
   {d : ι → k}
@@ -91,7 +90,6 @@ lemma dim_vec_ne_zero_of_component_ne_zero
 /--
 [thm_1_53_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_53_1.lean)
 -/
-@[path]
 lemma thm_1_53_1
   {C : Type u}
   [Category.{v} C]
@@ -111,8 +109,8 @@ lemma thm_1_53_1
   let d : ι → k := fun j => ftc.φ (pivotalDim C u (ftc.simpleObj j))
   have hdP : ∀ i, ftc.φ (pivotalDim C u (ftc.projCover i)) = 0 := by
     intro i
-    exact @dim_proj_zero_of_not_semisimple k _ C _ _ _ u ftc.φ
-      ftc.retract_of_projective hns (ftc.projCover i) (ftc.projCover_projective i)
+    let _ := ftc.projCover_projective i
+    exact dim_proj_zero_of_not_semisimple ftc.retract_of_projective hns
   have hkernel : ∀ i, ∑ j : ι, (ftc.cartanEntry i j : k) * d j = 0 := by
     intro i
     rw [ftc.additive_on_composition_series i]
@@ -121,13 +119,12 @@ lemma thm_1_53_1
     intro h
     apply ftc.dim_unit_ne_zero
     rwa [← ftc.dim_iso_invariant (ftc.simpleObj ftc.unitIndex) (𝟙_ C) ftc.unitIso]
-  exact cartan_matrix_degenerate_of_dim_vanishes ftc.cartanEntry d
-    (dim_vec_ne_zero_of_component_ne_zero d ftc.unitIndex hdi₀) hkernel
+  exact cartan_matrix_degenerate_of_dim_vanishes
+    (dim_vec_ne_zero_of_component_ne_zero hdi₀) hkernel
 
 /--
 [Theorem_1_53_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_53_1.lean)
 -/
-@[path]
 lemma Theorem_1_53_1
   {C : Type u}
   [Category.{v} C]
@@ -144,7 +141,8 @@ lemma Theorem_1_53_1
 -- imply
   (cartanMatrixOverField ftc.cartanEntry : Matrix ι ι k).det = 0 :=
 -- proof
-  thm_1_53_1 u hns ftc
+  thm_1_53_1 (ftc := ftc) hns
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-27

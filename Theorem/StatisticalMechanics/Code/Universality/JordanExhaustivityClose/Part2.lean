@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomyClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.JordanExhaustivityClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

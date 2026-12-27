@@ -55,6 +55,7 @@ This is the product of the infinite ideles and the finite ideles. It carries the
 product of the infinite-place product topology and the finite restricted-product
 topology, which differs from the subspace topology on the units of the adele ring.
 Upstream `NumberField.IdeleGroup` (`𝔸[R, K]ˣ`) is a distinct type. -/
+@[expose]
 def TopologicalIdeleGroup :=
   (InfiniteIdeleGroup K × FiniteIdeleGroup R K)
 

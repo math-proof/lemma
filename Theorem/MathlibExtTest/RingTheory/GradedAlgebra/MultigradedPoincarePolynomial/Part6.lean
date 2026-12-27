@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 
 theorem inclInjAux : ∀ (α : Fin n →₀ Int) (i : ℕ),
     Function.Injective ⇑(ModuleCat.Hom.hom ((inclFn α).f i)) := by
@@ -37,5 +37,5 @@ theorem rangeEqAux : ∀ (α : Fin n →₀ Int) (i : ℕ),
     exact Submodule.zero_mem _
   · exact bot_le
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 end

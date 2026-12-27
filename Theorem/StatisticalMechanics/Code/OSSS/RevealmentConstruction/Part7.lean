@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part5
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part3
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part4
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part5
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.Revealment.Part2
 public import Def.StatisticalMechanics.Code.Lattice.Clusters.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5

@@ -47,7 +47,11 @@ public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.HallTheorem.Part2
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.HighDimensional.Part2
 public import Theorem.v1.Atlas.AnAlgorithmistsToolkit.code.HypercubeSpectrum
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.IntegerProgramming
-public import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+public import Structure.LLL.IsReducedBasis.IsSizeReduced.SatisfiesLovászOriginal
 public import Abbrev.v1.Atlas.AnAlgorithmistsToolkit.code.LaplacianProperties
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LaplacianSolvers
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LatticeBasics.Part2

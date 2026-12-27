@@ -2,6 +2,7 @@ module
 public import Theorem.Analysis.MeasureTheory.Section_1_2_3.Part2
 public import Theorem.Analysis.Misc.NatBitwise
 public import Def.Analysis.MeasureTheory.Section_1_3_1.Part5
+import all Theorem.Analysis.MeasureTheory.Section_1_3_1.Part4
 
 
 public section

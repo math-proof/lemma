@@ -140,15 +140,9 @@ theorem ons_cyclicTurnProduct_omega_inv
         Equiv.sum_comp (Equiv.addRight (1 : Fin n))
           (fun k ↦ ((d k : Fin 4) : ZMod 4))
       rw [hS, Int.cast_sum]
-      calc
-        (∑ k, ((ons_turnPow (d (k + 1)) (d k) : ℤ) : ZMod 4)) =
-            ∑ k, (((d k : Fin 4) : ZMod 4) -
-              ((d (k + 1) : Fin 4) : ZMod 4)) :=
-          Finset.sum_congr rfl (fun k _ ↦ hterm k)
-        _ = (∑ k, ((d k : Fin 4) : ZMod 4)) -
-            ∑ k, ((d (k + 1) : Fin 4) : ZMod 4) := by
-          rw [Finset.sum_sub_distrib]
-        _ = 0 := by rw [hshift, sub_self]
+      simp_rw [hterm]
+      exact (Finset.sum_sub_distrib (s := Finset.univ) (f := fun k => (d k : ZMod 4))
+        (g := fun k => (d (k + 1) : ZMod 4))).trans (sub_eq_zero.mpr hshift.symm)
     obtain ⟨m, hm⟩ : ∃ m : ℤ, S = 4 * m := by
       obtain ⟨m, hm⟩ :=
         (ZMod.intCast_zmod_eq_zero_iff_dvd S 4).mp hScast

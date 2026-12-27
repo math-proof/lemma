@@ -37,12 +37,12 @@ whose pullbacks of `𝒟` are `D₁` and `D₂`. -/
 def IsAlgebraicallyEquivalent {S X : Scheme.{u}} (sX : X ⟶ S)
     (D₁ D₂ : CartierDivisorGroup X) : Prop :=
   ∃ (T : ConnectedVariety S)
-    (𝒟 : CartierDivisorGroup (pullback sX T.structureMorphism))
+    (𝒟 : CartierDivisorGroup (Limits.pullback sX T.structureMorphism))
     (t₁ t₂ : SPoint T.structureMorphism),
 
-    let ι₁ := pullback.lift (𝟙 X) (sX ≫ t₁.morphism)
+    let ι₁ : X ⟶ Limits.pullback sX T.structureMorphism := Limits.pullback.lift (𝟙 X) (sX ≫ t₁.morphism)
       (by rw [Category.id_comp, Category.assoc, t₁.isSection, Category.comp_id])
-    let ι₂ := pullback.lift (𝟙 X) (sX ≫ t₂.morphism)
+    let ι₂ : X ⟶ Limits.pullback sX T.structureMorphism := Limits.pullback.lift (𝟙 X) (sX ≫ t₂.morphism)
       (by rw [Category.id_comp, Category.assoc, t₂.isSection, Category.comp_id])
 
     CartierDivisorGroup.pullback ι₁ 𝒟 = D₁ ∧

@@ -20,7 +20,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.Algebra.DirectSum.Basic
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.ProjectiveQCohProperties.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ProjectiveQCohProperties
+public import Structure.ProjectiveQCohProperties.ZGradedModule.SES.FunctionCarrierS.FunctionCarrierS.Injective.Surjective.EqKer_Range
 
 @[expose] public section
 

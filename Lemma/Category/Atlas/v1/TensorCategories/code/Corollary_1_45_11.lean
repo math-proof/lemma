@@ -32,8 +32,8 @@ import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
-import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
-import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
+import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
+import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
 import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 import Instance.RigidCategory.Vec
 import Instance.Projective.Type

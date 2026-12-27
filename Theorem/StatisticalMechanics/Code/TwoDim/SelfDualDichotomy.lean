@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.SelfDualDichotomy
+import all Def.StatisticalMechanics.Code.Universality.KestenHalf
 public import Theorem.StatisticalMechanics.Code.Universality.KestenHalf
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2
 public import Def.StatisticalMechanics.Code.TwoDim.SelfDualDichotomy

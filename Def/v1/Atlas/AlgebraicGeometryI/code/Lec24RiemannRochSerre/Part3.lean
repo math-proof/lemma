@@ -18,7 +18,9 @@ public import Mathlib.GroupTheory.FreeAbelianGroup
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Structure.v1.Atlas.AlgebraicGeometryI.code.SerreDualityStatement
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityStatement
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec24RiemannRochSerre.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec24RiemannRochSerre.Part2
+public import Structure.Lec24.LocallyFreeSheafData.Nat.Int.Nat.Nat
+public import Structure.Lec24.SmoothCompleteCurveWithSheaves.Nat.Int.Type.FunctionSheafLocallyFreeSheafData.FunctionSheafS.Sheaf.Sheaf.EqRkDataStructureSheaf1.EqDegDataStructureSheaf0.EqH0DataStructureSheaf1.EqH1DataStructureSheafGenus.EqRkDataCanonicalSheaf1.EqDegDataCanonicalSheafDegK.All_EqRkSData.All_EqDegDataSerreDual_SubMulRkData_DegKDeg.EqDataS.EqDataS.All_EqDataS.All_EqSubH0Data_H1_AddMulRk_SubH0DataStructureSheafH1_Deg.All_EqH0Data_H1DataSerreDual
 
 @[expose] public section
 

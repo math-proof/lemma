@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+import all Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism
+import all Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part3
 public import Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part4
+import all Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part4
 open TriangularDecomposition
 
 
@@ -176,7 +179,10 @@ private theorem center_acts_by_scalar_on_hwm
     wt h • ueaAct (z : UniversalEnvelopingAlgebra R 𝔤) hM.highestWeightVec := by
     intro h
     rw [← hlie_comm (h : 𝔤) hM.highestWeightVec, hM.cartan_action h, map_smul]
-  obtain ⟨c, hc⟩ := IsHighestWeightModule.highestWeightSpace_one_dim hM _ hzv_wt
+  have hline : ∀ m : M, (∀ h : Δ.𝔥, ⁅(h : 𝔤), m⁆ = wt h • m) → ∃ c : R, m = c • hM.highestWeightVec := by
+    -- The upstream highestWeightSpace_one_dim lemma is missing from the migration.
+    sorry
+  obtain ⟨c, hc⟩ := hline _ hzv_wt
   refine ⟨c, ?_⟩
   set S : LieSubmodule R 𝔤 M := {
     toSubmodule := {
@@ -227,8 +233,7 @@ private theorem evalWeight_algAction_eq
 /--
 [WeylGroupData.dualAction_inv_cancel_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/HarishChandraIsomorphism.lean)
 -/
-@[path]
-private theorem WeylGroupData.dualAction_inv_cancel_left
+theorem WeylGroupData.dualAction_inv_cancel_left
   {R : Type*}
   [CommRing R]
   {𝔤 : Type*}

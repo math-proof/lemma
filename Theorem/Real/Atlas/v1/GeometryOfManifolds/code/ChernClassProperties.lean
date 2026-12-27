@@ -11,7 +11,7 @@ public section
 [complexStr_intertwiner_commutes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ChernClassProperties.lean)
 -/
 @[path]
-theorem complexStr_intertwiner_commutes
+private theorem complexStr_intertwiner_commutes
   [AddCommGroup V]
   [Module ℝ V]
   {J₀ J₁ : V →ₗ[ℝ] V}
@@ -26,8 +26,12 @@ theorem complexStr_intertwiner_commutes
     LinearMap.sub_apply, LinearMap.id_apply]
   rw [map_smul]
   congr 1
-  have hJ₀v : J₀ (J₀ v) = -v := hJ₀.apply_apply v
-  have hJ₁J₀v : J₁ (J₁ (J₀ v)) = -(J₀ v) := hJ₁.apply_apply (J₀ v)
+  have hJ₀v : J₀ (J₀ v) = -v := by
+    have := LinearMap.ext_iff.mp hJ₀.sq_eq_neg v
+    simpa [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.id_apply] using this
+  have hJ₁J₀v : J₁ (J₁ (J₀ v)) = -(J₀ v) := by
+    have := LinearMap.ext_iff.mp hJ₁.sq_eq_neg (J₀ v)
+    simpa [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.id_apply] using this
   rw [hJ₀v, map_neg, map_sub, hJ₁J₀v]
   abel
 section TensorAdditivity
@@ -40,7 +44,7 @@ variable (Ω₂ : Type*) [AddCommGroup Ω₂] [Module ℝ Ω₂]
 [firstChernClass_tensor_product_additivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ChernClassProperties.lean)
 -/
 @[path]
-theorem firstChernClass_tensor_product_additivity
+private theorem firstChernClass_tensor_product_additivity
   [AddCommGroup V]
   [Module ℝ V]
   [NormedAddCommGroup E₀]
@@ -78,7 +82,7 @@ variable {r : ℕ} {totalAlg : Type*} [CommRing totalAlg]
 [EulerClassData.eulerRep_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ChernClassProperties.lean)
 -/
 @[path]
-theorem EulerClassData.eulerRep_trivial
+private theorem eulerClassData_eulerRep_trivial
   [AddCommGroup V]
   [Module ℝ V]
   [NormedAddCommGroup EModel]
@@ -124,7 +128,7 @@ theorem EulerClassData.eulerRep_trivial
 [ComplexVectorBundleData.topChernRep_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ChernClassProperties.lean)
 -/
 @[path]
-theorem ComplexVectorBundleData.topChernRep_closed
+private theorem complexVectorBundleData_topChernRep_closed
   [AddCommGroup V]
   [Module ℝ V]
   [NormedAddCommGroup EModel]
@@ -162,7 +166,7 @@ theorem ComplexVectorBundleData.topChernRep_closed
 [ComplexVectorBundleData.curvature_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ChernClassProperties.lean)
 -/
 @[path]
-theorem ComplexVectorBundleData.curvature_closed
+private theorem complexVectorBundleData_curvature_closed
   [AddCommGroup V]
   [Module ℝ V]
   [NormedAddCommGroup EModel]

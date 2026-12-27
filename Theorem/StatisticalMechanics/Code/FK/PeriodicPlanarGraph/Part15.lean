@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part14
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part15
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part17
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part17
@@ -29,7 +33,7 @@ variable {V : Type*} [DecidableEq V]
 
 
 @[simp] theorem hexTranslate_apply (z : Site 2) (u : HexVertex) :
-    hexTranslate z u = (u.1 + z, u.2) := rfl
+    hexTranslate z u = (u.1 + z, u.2) := by unfold hexTranslate; rfl
 
 theorem hexTranslate_zero : hexTranslate 0 = Equiv.refl HexVertex := by
   ext u <;> simp

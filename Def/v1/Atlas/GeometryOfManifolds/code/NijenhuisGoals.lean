@@ -23,7 +23,11 @@ open DifferentialFormSpace
 
 
 /-- The Nijenhuis tensor on a manifold: $N_J(U, V) = [JU, JV] - J[U, JV] - J[JU, V] - [U, V]$. -/
-noncomputable def nijenhuisTensorMfd (Jstr : ACSOnMfd I M) (U V : ∀ x : M, TangentSpace I x)
+noncomputable def nijenhuisTensorMfd
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    (Jstr : ACSOnMfd I M) (U V : ∀ x : M, TangentSpace I x)
     (x : M) : TangentSpace I x :=
   VectorField.mlieBracket I (fun y => Jstr.J y (U y)) (fun y => Jstr.J y (V y)) x
     - Jstr.J x (VectorField.mlieBracket I U (fun y => Jstr.J y (V y)) x)

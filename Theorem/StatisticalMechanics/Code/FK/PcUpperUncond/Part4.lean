@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CriticalPoint.Part2
+import all Def.StatisticalMechanics.Code.FK.PcUpperUncond.Part3
+import all Def.StatisticalMechanics.Code.FK.PcUpperUncond.Part4
 public import Mathlib
 public import Def.StatisticalMechanics.Code.FK.CriticalPoint.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2

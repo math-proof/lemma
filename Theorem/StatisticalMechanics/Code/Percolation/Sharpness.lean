@@ -47,11 +47,11 @@ theorem gronwall_dct (f f' : ℝ → ℝ) (a p : ℝ) (ha0 : 0 < a) (hap : a < p
     intro t ht
     have h1t : (0 : ℝ) < 1 - t := by have := ht.2; linarith
     have hfd : HasDerivAt (fun t => 1 - f t) (-(f' t)) t := by
-      simpa using (hasDerivAt_const t (1 : ℝ)).sub (hderiv t ht)
+      simpa using! (hasDerivAt_const t (1 : ℝ)).sub (hderiv t ht)
     have hμd : HasDerivAt (fun t => t / (1 - t)) (1 / (1 - t) ^ 2) t := by
       have h1 : HasDerivAt (fun t : ℝ => t) 1 t := hasDerivAt_id t
       have h2 : HasDerivAt (fun t : ℝ => 1 - t) (-1) t := by
-        simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
+        simpa using! (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
       have := h1.div h2 h1t.ne'
       convert this using 1; field_simp; ring
     exact hfd.mul hμd

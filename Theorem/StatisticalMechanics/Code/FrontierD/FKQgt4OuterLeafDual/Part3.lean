@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Ising.KWGeometricDual
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFiniteDuality
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part4
 open Finset Set SimpleGraph
@@ -24,7 +27,7 @@ theorem pfdOuterLeafEnds_collapse (P : PlanarZ2Subgraph)
     (e : kwg_Edge P) :
     Sym2.map (pfdOuterLeafCollapse P) (pfdOuterLeafEnds P e) =
       kwg_dualEnds P e := by
-  simp only [pfdOuterLeafEnds, Sym2.map_pair_eq, pfdOuterLeafCollapse_endpoint,
+  simp only [pfdOuterLeafEnds, Sym2.map_mk, pfdOuterLeafCollapse_endpoint,
     pfdOuterLeafSideFace, Bool.false_eq_true, if_false, if_true, kwg_dualEnds]
 
 

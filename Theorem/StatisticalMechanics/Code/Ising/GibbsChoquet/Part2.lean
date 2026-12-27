@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.DLR
+import all Def.StatisticalMechanics.Code.Ising.GibbsChoquet.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme

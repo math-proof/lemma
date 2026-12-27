@@ -1,6 +1,19 @@
 module
 public import Mathlib
-public import Abbrev.v1.Atlas.LieGroups.code.PlancherelCompact.Part3
+public import Def.v1.Atlas.LieGroups.code.ContinuousRep.Part3
+public import Theorem.Complex.IsStronglyContinuousToMonoidHom
+public import Theorem.Complex.IsKFinite0
+public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
+public import Lemma.Real.IsSmoothVector0
+public import Lemma.Complex.Eq_Sum_Mul
+public import Def.v1.Atlas.LieGroups.code.KFinite.Part3
+public import Def.v1.Atlas.LieGroups.code.SmoothVectors
+public import Def.v1.Atlas.LieGroups.code.KFiniteProps.Part4
+public import Def.v1.Atlas.LieGroups.code.IsotypicPeterWeyl.Part3
+public import Theorem.v1.Atlas.LieGroups.code.SmoothVectorsProps
+public import Def.v1.Atlas.LieGroups.code.CompactMeasures
+public import Theorem.v1.Atlas.LieGroups.code.PlancherelCompact
+public import Abbrev.PlancherelCompact.Type.Type
 open MeasureTheory PlancherelCompact
 open scoped Topology Manifold
 

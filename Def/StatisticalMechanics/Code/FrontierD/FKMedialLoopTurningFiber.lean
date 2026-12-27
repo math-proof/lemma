@@ -4,7 +4,7 @@ public import Instance.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFi
 open Equiv Finset SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKMedialLoopTurningFiber.lean -/
 /-

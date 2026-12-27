@@ -30,6 +30,7 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- The homotopy equivalence relation on self-maps of `S`: two continuous maps `f, g : S → S`
 are related iff there is a homotopy from `f` to `g`. -/
+@[expose]
 def selfMapSetoid (S : TopCat.{0}) : Setoid (S ⟶ S) where
   r f g := Nonempty (TopCat.Homotopy f g)
   iseqv := {
@@ -39,6 +40,7 @@ def selfMapSetoid (S : TopCat.{0}) : Setoid (S ⟶ S) where
   }
 
 /-- Homotopy classes of self-maps of `S`, denoted `[S, S]`. -/
+@[expose]
 def SelfMapHomotopyClass (S : TopCat.{0}) := Quotient (selfMapSetoid S)
 
 end BrouwerFixedPoint

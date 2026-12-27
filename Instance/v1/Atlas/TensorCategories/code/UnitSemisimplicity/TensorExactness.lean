@@ -30,8 +30,8 @@ inference whenever an indecomposability hypothesis is supplied. -/
 instance instSimpleUnitOfUnitIsSimple (C : Type u) [Category.{v} C]
     [MonoidalCategory C] [Abelian C] [RightRigidCategory C] [LeftRigidCategory C] [MonoidalPreadditive C]
     [MonoidalBiexact C] [IsArtinianRing (End (𝟙_ C))] [IsArtinianObject (𝟙_ C)]
-    (hIndecomp : Indecomposable (𝟙_ C)) : Simple (𝟙_ C) :=
-  unitIsSimple C hIndecomp
+    [hIndecomp : Fact (Indecomposable (𝟙_ C))] : Simple (𝟙_ C) :=
+  unitIsSimple C hIndecomp.out
 
 end TensorCategories
 end

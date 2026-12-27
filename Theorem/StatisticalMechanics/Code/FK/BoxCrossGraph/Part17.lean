@@ -1,4 +1,12 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.BoxCrossGraph
+import all Abbrev.StatisticalMechanics.Code.FK.BoxCrossGraph.Part2
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part14
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part15
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part16
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part17
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -35,14 +43,18 @@ theorem crossComponentEquivAddFun_inl_mk (d n : ℕ)
     (hD : IsAnnulusWiring d n D) (x : boxVerts d n) :
     crossComponentEquivAddFun d n ω hD
         (Sum.inl ((innerWiredGraph d n ω).connectedComponentMk x))
-      = (crossWiredGraphAdd d n ω D).connectedComponentMk (boxVertIncl d n x) := rfl
+      = (crossWiredGraphAdd d n ω D).connectedComponentMk (boxVertIncl d n x) := by
+  unfold crossComponentEquivAddFun
+  rfl
 
 theorem crossComponentEquivAddFun_inr_mk (d n : ℕ)
     (ω : ConfigSpace (Sym2 (boxVerts d n))) {D : SimpleGraph (boxVerts d (n+1))}
     (hD : IsAnnulusWiring d n D) (a : AnnulusVert d n) :
     crossComponentEquivAddFun d n ω hD
         (Sum.inr ((annulusSubgraph d n D).connectedComponentMk a))
-      = (crossWiredGraphAdd d n ω D).connectedComponentMk a.1 := rfl
+      = (crossWiredGraphAdd d n ω D).connectedComponentMk a.1 := by
+  unfold crossComponentEquivAddFun
+  rfl
 
 
 theorem crossComponentEquivAddFun_injective (d n : ℕ)

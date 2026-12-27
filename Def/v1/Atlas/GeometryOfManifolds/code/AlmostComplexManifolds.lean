@@ -17,7 +17,8 @@ public import Theorem.v1.Atlas.GeometryOfManifolds.code.CompatibleComplexStructu
 public import Class.v1.Atlas.GeometryOfManifolds.code.TangentBundleDFS
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
-public import Class.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part2
+public import Structure.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds
+public import Class.IsContractible.Type
 
 @[expose] public section
 

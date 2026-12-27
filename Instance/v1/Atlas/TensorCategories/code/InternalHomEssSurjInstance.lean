@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCatEquiv.Part3
-public import Class.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part4
+public import Class.CategoryTheory.ModuleSubcategory.Type.Category.MonoidalCategory.Type.Category.LeftModuleCategoryStruct.Function_Prop
 public import Def.v1.Atlas.TensorCategories.code.InternalHomEssSurjInstance
 set_option autoImplicit false
 

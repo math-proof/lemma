@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
 
@@ -22,15 +23,15 @@ section PathSum
 variable {E M : Type*} [AddCommMonoid M]
 
 @[simp] theorem ons_pathSum_nil (step : E → E → M) :
-    ons_pathSum step [] = 0 := rfl
+    ons_pathSum step [] = 0 := by simp [ons_pathSum]
 
 @[simp] theorem ons_pathSum_singleton (step : E → E → M) (x : E) :
-    ons_pathSum step [x] = 0 := rfl
+    ons_pathSum step [x] = 0 := by simp [ons_pathSum]
 
 theorem ons_pathSum_cons_cons (step : E → E → M)
     (x y : E) (tail : List E) :
     ons_pathSum step (x :: y :: tail) =
-      step x y + ons_pathSum step (y :: tail) := rfl
+      step x y + ons_pathSum step (y :: tail) := by simp [ons_pathSum]
 
 theorem ons_pathSum_append_cons (step : E → E → M)
     (pre : List E) (x : E) (suffix : List E) :

@@ -1,4 +1,5 @@
 module
+import all Theorem.Analysis.Section_11_5
 public import Mathlib
 public import Abbrev.Analysis.Section_9_8
 public import Abbrev.Analysis.Section_11_5
@@ -21,121 +22,96 @@ Main constructions and results of this section:
 -/
 namespace Chapter11
 
-open Chapter9 BoundedInterval
+open Chapter9 Chapter11.BoundedInterval
 
-set_option maxHeartbeats 300000 in
+private theorem glue_steps {I J K : BoundedInterval} (h : K.joins I J)
+    {u v : ℝ → ℝ} (hu : PiecewiseConstantOn u I) (hv : PiecewiseConstantOn v J) :
+    ∃ w, PiecewiseConstantOn w K ∧ Set.EqOn w u I ∧ Set.EqOn w v J ∧
+      PiecewiseConstantOn.integ w K =
+        PiecewiseConstantOn.integ u I + PiecewiseConstantOn.integ v J := by
+  classical
+  let w := fun x => if x ∈ (I : Set ℝ) then u x else v x
+  have hi : Set.EqOn w u I := fun x hx => by simp [w, hx]
+  have hj : Set.EqOn w v J := by
+    intro x hx
+    have hn : x ∉ (I : Set ℝ) := fun hi => Set.eq_empty_iff_forall_notMem.mp h.1 x ⟨hi, hx⟩
+    simp [w, hn]
+  obtain ⟨hw, he⟩ := join_pc h (hu.congr' fun _ hx => (hi hx).symm)
+    (hv.congr' fun _ hx => (hj hx).symm)
+  refine ⟨w, hw, hi, hj, ?_⟩
+  rw [he, PiecewiseConstantOn.integ_congr (fun _ hx => hi hx),
+    PiecewiseConstantOn.integ_congr (fun _ hx => hj hx)]
+
+private theorem step_bounds (n : ℕ) {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ}
+    (hf : MonotoneOn f (Set.Icc a b)) {J : BoundedInterval}
+    (hj : J = Icc a b ∨ J = Ioc a b) :
+    ∃ l u, PiecewiseConstantOn l J ∧ PiecewiseConstantOn u J ∧
+      (∀ x ∈ (J : Set ℝ), l x ≤ f x ∧ f x ≤ u x) ∧
+      PiecewiseConstantOn.integ u J - PiecewiseConstantOn.integ l J =
+        (f b - f a) * (b - a) / 2 ^ n := by
+  induction n generalizing a b J with
+  | zero =>
+    refine ⟨_, _, (ConstantOn.of_const' (f a) J).piecewiseConstantOn,
+      (ConstantOn.of_const' (f b) J).piecewiseConstantOn, ?_, ?_⟩
+    · intro x hx
+      have h : x ∈ Set.Icc a b := by
+        rcases hj with rfl | rfl
+        · exact hx
+        · exact Set.Ioc_subset_Icc_self hx
+      exact ⟨hf (Set.left_mem_Icc.mpr hab) h h.1, hf h (Set.right_mem_Icc.mpr hab) h.2⟩
+    · have hl : J.length = b - a := by
+        rcases hj with rfl | rfl <;> simp [length, max_eq_left (sub_nonneg.mpr hab)]
+      rw [PiecewiseConstantOn.integ_const, PiecewiseConstantOn.integ_const, hl, sub_mul,
+        pow_zero, div_one]
+  | succ n ih =>
+    let c := (a + b) / 2
+    have hac : a ≤ c := by unfold c; linarith
+    have hcb : c ≤ b := by unfold c; linarith
+    obtain ⟨A, ha, hjoin⟩ : ∃ A, (A = Icc a c ∨ A = Ioc a c) ∧ J.joins A (Ioc c b) := by
+      rcases hj with rfl | rfl
+      · exact ⟨_, Or.inl rfl, join_Icc_Ioc hac hcb⟩
+      · exact ⟨_, Or.inr rfl, join_Ioc_Ioc hac hcb⟩
+    obtain ⟨l, u, pl, pu, hlu, he⟩ :=
+      ih hac (hf.mono (Set.Icc_subset_Icc le_rfl hcb)) ha
+    obtain ⟨l', u', pl', pu', hlu', he'⟩ :=
+      ih hcb (hf.mono (Set.Icc_subset_Icc hac le_rfl)) (J := Ioc c b) (Or.inr rfl)
+    obtain ⟨L, pL, hL, hL', eL⟩ := glue_steps hjoin pl pl'
+    obtain ⟨U, pU, hU, hU', eU⟩ := glue_steps hjoin pu pu'
+    refine ⟨L, U, pL, pU, ?_, ?_⟩
+    · intro x hx
+      rw [hjoin.2.1] at hx
+      rcases hx with hx | hx
+      · rw [hL hx, hU hx]; exact hlu x hx
+      · rw [hL' hx, hU' hx]; exact hlu' x hx
+    · rw [eL, eU, add_sub_add_comm, he, he']
+      unfold c
+      ring
+
 /-- Proposition 11.6.1 (i) -/
 theorem integ_of_monotone {a b:ℝ} {f:ℝ → ℝ} (hf: MonotoneOn f (Icc a b)) :
   IntegrableOn f (Icc a b) := by
-  -- This proof is adapted from the structure of the original text.
-  by_cases hab : 0 < b-a
-  swap
-  . apply (integ_on_subsingleton _).1; rw [←BoundedInterval.length_of_subsingleton]; aesop
-  have hbound := BddOn.of_monotone hf
-  set I := Icc a b
-  have hab' : a ≤ b := by linarith
-  have (ε:ℝ) (hε: 0 < ε) : upper_integral f I - lower_integral f I ≤ ((f b - f a) * (b-a)) *ε := by
-    choose N hN using exists_nat_gt (1/ε)
-    have hNpos : 0 < N := by rify; linarith [show 0 < 1/ε by positivity]
-    set δ := (b-a)/N
-    have hδpos : 0 < δ := by positivity
-    have hbeq : b = a + δ*N := by simp [δ]; field_simp; linarith
-    set e : ℕ ↪ BoundedInterval := {
-      toFun j := Ico (a + δ*j) (a + δ*(j+1))
-      inj' j k hjk := by simp at hjk; obtain _ | _ := hjk <;> linarith
-    }
-    set P : Partition I := {
-      intervals := insert (Icc b b) (.map e (.range N))
-      exists_unique := by
-        intro x hx; simp; by_cases hb: x = b
-        . apply ExistsUnique.intro (Icc b b)
-          . simp [hb, mem_iff]
-          rintro J ⟨ rfl | ⟨ j, hA, rfl ⟩, hJb ⟩; rfl
-          have hJb' : b ∈ Set.Ico (a + δ * (j:ℝ)) (a + δ * ((j:ℝ) + 1)) := by
-            rw [← hb]; exact hJb
-          simp [Set.mem_Ico, hbeq] at hJb'
-          have : (N:ℝ) < (j:ℝ) + 1 := by nlinarith [hδpos]
-          norm_cast at this
-          omega
-        simp [I, mem_iff] at hx
-        set j := ⌊ (x-a)/δ ⌋₊
-        have hxa : 0 ≤ x-a := by linarith
-        have hxaδ : 0 ≤ (x-a)/δ := by positivity
-        have hxb : x < b := lt_of_le_of_ne hx.2 hb
-        have hxj : x ∈ e j := by
-          simp [e, mem_iff, j]; split_ands
-          . calc
-              _ ≤ a + δ * ((x-a)/δ) := by gcongr; grind [Nat.floor_le]
-              _ = x := by grind
-          calc
-            _ = a + δ * ((x-a)/δ) := by field_simp; linarith
-            _ < _ := by gcongr; apply Nat.lt_floor_add_one
-        apply ExistsUnique.intro (e j)
-        . refine ⟨ ?_, hxj ⟩; right; use j; simp [j, Nat.floor_lt hxaδ, div_lt_iff₀' hδpos]; linarith
-        rintro J ⟨ rfl | ⟨ k, hk, rfl ⟩, hxJ ⟩
-        . simp [mem_iff] at hxJ; grind
-        have hxj' : x ∈ Set.Ico (a + δ * (j:ℝ)) (a + δ * ((j:ℝ) + 1)) := hxj
-        have hxJ' : x ∈ Set.Ico (a + δ * (k:ℝ)) (a + δ * ((k:ℝ) + 1)) := hxJ
-        simp [Set.mem_Ico] at hxj' hxJ'
-        obtain hjk | rfl | hjk := lt_trichotomy j k
-        · have : (j:ℝ) + 1 ≤ k := by norm_cast
-          nlinarith [hδpos]
-        · rfl
-        have : (k:ℝ) + 1 ≤ j := by norm_cast
-        nlinarith [hδpos]
-      contains J hJ := by
-        simp at hJ; obtain rfl | ⟨ j, hj, rfl ⟩ := hJ <;> simp [subset_iff, e, I]
-        . linarith
-        apply Set.Subset.trans Set.Ico_subset_Icc_self (Set.Icc_subset_Icc _ _)
-        . simp; positivity
-        simp [hbeq]; gcongr; norm_cast
-    }
-    have hup := calc
-      upper_integral f I ≤ ∑ J ∈ P.intervals, (sSup (f '' (J:Set ℝ))) * |J|ₗ := upper_integ_le_upper_sum hbound P
-      _ = ∑ j ∈ .range N, (sSup (f '' (Ico (a + δ*j) (a + δ*(j+1))))) * |Ico (a + δ*j) (a + δ*(j+1))|ₗ := by simp [P]; congr
-      _ ≤ ∑ j ∈ .range N, f (a + δ*(j+1)) * δ := by
-        apply Finset.sum_le_sum; intro j hj
-        convert (mul_le_mul_iff_left₀ hδpos).mpr ?_
-        . simp [length]; ring_nf; simp [le_of_lt hδpos]
-        apply csSup_le
-        . simp; grind
-        intro y hy; simp at hy; obtain ⟨ x, ⟨ hx1, hx2 ⟩, rfl ⟩ := hy
-        have : a + δ*(j+1) ≤ b := by simp [hbeq]; gcongr; norm_cast; grind
-        have hδj : 0 ≤ δ*j := by positivity
-        have hδj1 : 0 ≤ δ*(j+1) := by positivity
-        apply hf _ _ (by order) <;> simp [I, hδj1, this]; grind
-    have hdown := calc
-      lower_integral f I ≥ ∑ J ∈ P.intervals, (sInf (f '' (J:Set ℝ))) * |J|ₗ :=
-        lower_integ_ge_lower_sum hbound P
-      _ = ∑ j ∈ .range N, (sInf (f '' (Ico (a + δ*j) (a + δ*(j+1))))) * |Ico (a + δ*j) (a + δ*(j+1))|ₗ := by simp [P]; congr
-      _ ≥ ∑ j ∈ .range N, f (a + δ*j) * δ := by
-        apply Finset.sum_le_sum; intro j hj
-        convert (mul_le_mul_iff_left₀ hδpos).mpr ?_
-        . simp [length]; ring_nf; simp [le_of_lt hδpos]
-        apply le_csInf
-        . simp; grind
-        intro y hy; simp at hy; obtain ⟨ x, ⟨ hx1, hx2 ⟩, rfl ⟩ := hy
-        have hajb': a + δ*(j+1) ≤ b := by simp [hbeq]; gcongr; norm_cast; grind
-        have hδj : 0 ≤ δ*j := by positivity
-        have hδj1 : 0 ≤ δ*(j+1) := by positivity
-        apply_rules [hf] <;> simp [I, hδj] <;> grind
-    calc
-      _ ≤ ∑ j ∈ .range N, f (a + δ*(j+1)) * δ - ∑ j ∈ .range N, f (a + δ*j) * δ := by linarith
-      _ = (f b - f a) * δ := by
-        rw [←Finset.sum_sub_distrib]
-        have := Finset.sum_range_sub (fun n ↦ f (a + δ*n) * δ) N
-        simp only [Nat.cast_add, Nat.cast_one] at this
-        convert this using 1; simp [hbeq]; ring
-      _ ≤ _ := by
-        have : 0 ≤ f b - f a := by simp; apply hf <;> simp [I, hab']
-        simp [mul_assoc, δ]; gcongr
-        rw [div_le_iff₀', mul_comm, mul_assoc]
-        nth_rewrite 1 [←mul_one (b-a)]
-        gcongr; rw [←div_le_iff₀']; linarith
-        all_goals positivity
-  refine ⟨ hbound, ?_ ⟩
-  observe low_le_up : lower_integral f I ≤ upper_integral f I
-  linarith [nonneg_of_le_const_mul_eps this]
+  by_cases hab : a ≤ b
+  · have hb : BddOn f (Icc a b) := by
+      refine ⟨max |f a| |f b|, fun x hx => ?_⟩
+      have hx' : x ∈ Set.Icc a b := hx
+      have hl := hf (Set.left_mem_Icc.mpr hab) hx hx'.1
+      have hu := hf hx (Set.right_mem_Icc.mpr hab) hx'.2
+      exact abs_le.mpr ⟨(neg_le_neg (le_max_left _ _)).trans ((neg_abs_le _).trans hl),
+        hu.trans ((le_abs_self _).trans (le_max_right _ _))⟩
+    refine ⟨hb, (lower_integral_le_upper hb).antisymm ?_⟩
+    by_contra! h
+    have hd := sub_pos.mpr h
+    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt
+      ((f b - f a) * (b - a) / (upper_integral f (Icc a b) - lower_integral f (Icc a b)))
+      (by norm_num : (1 : ℝ) < 2)
+    obtain ⟨l, u, pl, pu, hl, he⟩ := step_bounds n hab hf (J := Icc a b) (Or.inl rfl)
+    have hu := upper_integral_le_integ hb (fun x hx => (hl x hx).2) pu
+    have hlo := integ_le_lower_integral hb (fun x hx => (hl x hx).1) pl
+    unfold PiecewiseConstantOn.integ' at hu hlo
+    have hgap := sub_le_sub hu hlo
+    rw [he, le_div_iff₀ (by positivity)] at hgap
+    exact (not_lt_of_ge hgap) (by simpa [mul_comm] using (div_lt_iff₀ hd).mp hn)
+  · exact (integ_on_subsingleton (by simp [length, max_eq_right (sub_nonpos.mpr (le_of_not_ge hab))])).1
 
 /-- Proposition 11.6.1 (ii) -/
 theorem integ_of_antitone {a b:ℝ} {f:ℝ → ℝ} (hf: AntitoneOn f (Icc a b)) :

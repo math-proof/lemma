@@ -150,11 +150,11 @@ theorem endUnit_isReduced {C : Type u} [Category.{v} C] [MonoidalCategory C]
   apply isReduced_of_sq_zero
   intro f hf
 
-  have hff : f ≫ f = 0 := hf
+  have hff : f.asHom ≫ f.asHom = 0 := congrArg End.asHom hf
 
-  have htensor : f ⊗ₘ f = 0 := tensorHom_sq_of_sq_zero f hff
+  have htensor : f.asHom ⊗ₘ f.asHom = 0 := tensorHom_sq_of_sq_zero f.asHom hff
 
-  exact tensorImage_zero_of_tensorHom_zero f htensor
+  exact congrArg End.of (tensorImage_zero_of_tensorHom_zero f.asHom htensor)
 
 /-- Under the standing assumptions (monoidally biexact, Artinian endomorphism ring),
 the commutative ring `End(𝟙_ C)` is semisimple. -/

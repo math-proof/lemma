@@ -1,4 +1,8 @@
 module
+import all Def.NumberTheory.HilbertWaring
+import all Def.NumberTheory.HilbertWaring.Part5
+import all Def.NumberTheory.HilbertWaring.Part6
+import all Def.NumberTheory.HilbertWaring.Part7
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Def.Combinatorics.Schnirelmann
@@ -34,6 +38,86 @@ namespace MathlibExt.NumberTheory.HilbertWaringWanted
 open Finset
 
 open scoped Pointwise
+private lemma hw_centered_toCentered (M : ℕ) (z : ℤ) (hz : z.natAbs ≤ M) :
+    hwCentered M (hwToCentered M z hz) = z := by
+  have hnzle : -z ≤ ((-z).natAbs : ℤ) := Int.le_natAbs
+  rw [Int.natAbs_neg] at hnzle
+  have habs : (z.natAbs : ℤ) ≤ M := by exact_mod_cast hz
+  have hlo : -(M : ℤ) ≤ z := by omega
+  have hz0 : 0 ≤ z + M := by omega
+  simp [hwCentered, hwToCentered, Int.toNat_of_nonneg hz0]
+
+private lemma hw_quadraticMap_mem (c N : ℕ) (a : Fin 3 → ℤ)
+    (ha : hwCoeffBound 2 c N a)
+    (p : {p // p ∈ hwMomentFinset 4 N (hwPolyEval 2 a)}) :
+    hwQuadraticMap c N a ha p ∈ hwCenteredFourTerm N (3 * c * N) := by
+  have hfactor (i : Fin 4) :
+      hwPolyEval 2 a (p.1.1 i) - hwPolyEval 2 a (p.1.2 i) =
+        ((p.1.1 i).val - (p.1.2 i).val) *
+          (a 2 * ((p.1.1 i).val + (p.1.2 i).val) + a 1) := by
+    simp [hwPolyEval, Fin.sum_univ_succ]
+    ring
+  have hsum : ∑ i,
+      (hwPolyEval 2 a (p.1.1 i) - hwPolyEval 2 a (p.1.2 i)) = 0 := by
+    rw [Finset.sum_sub_distrib]
+    have hp := (Finset.mem_filter.mp p.2).2
+    simpa [hwTupleSum] using sub_eq_zero.mpr hp
+  simp only [hwCenteredFourTerm, Finset.mem_filter, Finset.mem_univ, true_and]
+  dsimp [hwQuadraticMap]
+  simp_rw [hw_centered_toCentered]
+  simp_rw [← hfactor]
+  exact hsum
+
+private lemma hw_quadraticMap_injective (c N : ℕ) (a : Fin 3 → ℤ)
+    (ha : hwCoeffBound 2 c N a) (ha₂ : a 2 ≠ 0) :
+    Function.Injective (hwQuadraticMap c N a ha) := by
+  intro p q hpq
+  apply Subtype.ext
+  apply Prod.ext <;> funext i
+  · have hhenc := congrFun (congrArg Prod.fst hpq) i
+    have hmenc := congrFun (congrArg Prod.snd hpq) i
+    have hh := congrArg (hwCentered N) hhenc
+    have hm := congrArg (hwCentered (3 * c * N)) hmenc
+    simp only [hwQuadraticMap, hw_centered_toCentered] at hh hm
+    have hmul : a 2 * ((p.1.1 i).val + (p.1.2 i).val) =
+        a 2 * ((q.1.1 i).val + (q.1.2 i).val) := by linarith
+    have hs := Int.eq_of_mul_eq_mul_left ha₂ hmul
+    apply Fin.ext
+    omega
+  · have hhenc := congrFun (congrArg Prod.fst hpq) i
+    have hmenc := congrFun (congrArg Prod.snd hpq) i
+    have hh := congrArg (hwCentered N) hhenc
+    have hm := congrArg (hwCentered (3 * c * N)) hmenc
+    simp only [hwQuadraticMap, hw_centered_toCentered] at hh hm
+    have hmul : a 2 * ((p.1.1 i).val + (p.1.2 i).val) =
+        a 2 * ((q.1.1 i).val + (q.1.2 i).val) := by linarith
+    have hs := Int.eq_of_mul_eq_mul_left ha₂ hmul
+    apply Fin.ext
+    omega
+
+private lemma hw_quadratic_moment_le_centered (c N : ℕ) (a : Fin 3 → ℤ)
+    (ha : hwCoeffBound 2 c N a) (ha₂ : a 2 ≠ 0) :
+    #(hwMomentFinset 4 N (hwPolyEval 2 a)) ≤ #(hwCenteredFourTerm N (3 * c * N)) := by
+  let S := {p // p ∈ hwMomentFinset 4 N (hwPolyEval 2 a)}
+  let f : S → (Fin 4 → Fin (2 * N + 1)) ×
+      (Fin 4 → Fin (2 * (3 * c * N) + 1)) := hwQuadraticMap c N a ha
+  have himage : (Finset.univ : Finset S).image f ⊆ hwCenteredFourTerm N (3 * c * N) := by
+    intro q hq
+    rcases Finset.mem_image.mp hq with ⟨p, _, rfl⟩
+    exact hw_quadraticMap_mem c N a ha p
+  calc
+    #(hwMomentFinset 4 N (hwPolyEval 2 a)) = Fintype.card S := by
+      dsimp [S]
+      rw [Fintype.card_subtype]
+      simp
+    _ = #((Finset.univ : Finset S).image f) := by
+      calc
+        Fintype.card S = #(Finset.univ : Finset S) := by simp
+        _ = #((Finset.univ : Finset S).image f) :=
+          (Finset.card_image_of_injective Finset.univ
+            (hw_quadraticMap_injective c N a ha ha₂)).symm
+    _ ≤ #(hwCenteredFourTerm N (3 * c * N)) := Finset.card_le_card himage
+
 
 lemma hw_quadratic_moment_bound (c : ℕ) :
     ∃ C : ℕ, 0 < C ∧ ∀ (N : ℕ) (a : Fin 3 → ℤ), 0 < N →

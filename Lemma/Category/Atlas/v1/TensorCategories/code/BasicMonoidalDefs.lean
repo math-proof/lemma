@@ -1,6 +1,25 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part5
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Mathlib.CategoryTheory.Monoidal.Opposite
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
+public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+public import Mathlib.CategoryTheory.Monoidal.End
+public import Mathlib.CategoryTheory.Monoidal.Skeleton
+public import Mathlib.CategoryTheory.Monoidal.Transport
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Def.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part6
+public import Abbrev.TypeMax_Add_1
+public import Abbrev.MonoidalCategoryMonoidalOpposite.Type
 open CategoryTheory MonoidalCategory Category TensorCategories
 
 

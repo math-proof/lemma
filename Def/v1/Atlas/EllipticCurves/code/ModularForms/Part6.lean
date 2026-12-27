@@ -30,7 +30,9 @@ public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Structure.v1.Atlas.EllipticCurves.code.ModularForms.Part6
+public import Def.v1.Atlas.EllipticCurves.code.ModularForms.Part5
+public import Structure.HeckeAnalyticContinuation.CuspFormData.Nat.PosPartNat.FunctionNatComplex.EqCoeffs_0
+public import Structure.EulerProductNewform.NewformData.CuspFormData.EqCoeffsToCuspFormData_1
 public import Notation.Data.PNat
 
 @[expose] public section

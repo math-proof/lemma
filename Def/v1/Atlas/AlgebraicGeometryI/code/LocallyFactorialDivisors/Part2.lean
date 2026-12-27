@@ -47,6 +47,9 @@ def weilDivisorEquiv (R : Type*) [CommRing R] [IsDomain R] :
     WeilDivisorGroup R ≃+ (IsDedekindDomain.HeightOneSpectrum R →₀ ℤ) :=
   Finsupp.domCongr (heightOnePrimeEquiv R)
 
+variable {R : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
+
 /-- Convert a fractional ideal to a Weil divisor by taking valuations at each
 height-one prime. -/
 def fractionalIdealToWeil (I : FractionalIdeal R⁰ K) :

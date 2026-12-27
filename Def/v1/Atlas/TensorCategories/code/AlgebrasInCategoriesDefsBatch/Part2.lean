@@ -16,7 +16,8 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.ExactModuleCategor
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.CategoryTheory.Monoidal.Mod_
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Abbrev.v1.Atlas.TensorCategories.code.AlgebrasInCategoriesDefsBatch.Part2
+public import Mathlib.CategoryTheory.Monoidal.Mod
+public import Abbrev.CategoryTheory.Prop.Type
 
 @[expose] public section
 

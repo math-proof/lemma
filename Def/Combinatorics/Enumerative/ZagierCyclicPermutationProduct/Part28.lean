@@ -74,11 +74,12 @@ noncomputable def zagFullSlice {n : ℕ} (p : ZagPointedPlane n) :
     }
 termination_by n - (zagCycleMinPos p.order p.vertical p.point).val
 decreasing_by
-  have hlt : zagCycleMinPos p.order p.vertical p.point <
-      zagCycleMinPos e' π' p.point := by
-    exact m.first_lt_middle.trans m.middle_lt_third
-  change n - (zagCycleMinPos e' π' p.point).val <
-    n - (zagCycleMinPos p.order p.vertical p.point).val
-  omega
+  all_goals
+    have hlt : zagCycleMinPos p.order p.vertical p.point <
+        zagCycleMinPos e' π' p.point := by
+      exact m.first_lt_middle.trans m.middle_lt_third
+    change n - (zagCycleMinPos e' π' p.point).val <
+      n - (zagCycleMinPos p.order p.vertical p.point).val
+    omega
 
 end MetaMathlibExt

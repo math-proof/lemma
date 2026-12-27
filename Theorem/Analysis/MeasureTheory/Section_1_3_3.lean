@@ -35,39 +35,35 @@ theorem LowerUnsignedLebesgueIntegral.eq {d:ℕ} {f: EuclideanSpace' d → EReal
     -- Define g' = g * indicator(Nᶜ) = g where g ≤ f, 0 elsewhere
     let g' := fun x => g x * (EReal.indicator Nᶜ x)
     -- g' is a simple function (product of simple function with indicator of measurable set)
-    have hg'_simple : UnsignedSimpleFunction g' := by
-      -- This follows from the definition of simple functions as linear combinations of indicators
-      -- g = ∑ c_i • indicator(E_i), so g' = ∑ c_i • indicator(E_i ∩ Nᶜ)
-      obtain ⟨k, c, E, ⟨hcE, hg_eq⟩⟩ := hg
-      use k, c, fun i => E i ∩ Nᶜ
-      constructor
-      · intro i
-        constructor
-        · exact LebesgueMeasurable.inter (hcE i).1 (LebesgueMeasurable.complement hN_meas)
-        · exact (hcE i).2
-      · -- Prove g' = ∑ c_i • indicator(E_i ∩ Nᶜ) pointwise
-        funext x
-        simp only [g', hg_eq, EReal.indicator, Real.EReal_fun]
-        -- Use Finset.sum_fn to convert (∑ i, f i) x to ∑ i, f i x
-        conv_lhs => rw [Finset.sum_fn]; simp only [Pi.smul_apply]
-        conv_rhs => rw [Finset.sum_fn]; simp only [Pi.smul_apply]
-        by_cases hx : x ∈ Nᶜ
-        · -- x ∈ Nᶜ: multiply by 1, and E_i ∩ Nᶜ membership reduces to E_i membership
-          rw [Set.indicator'_of_mem hx, EReal.coe_one, mul_one]
-          apply Finset.sum_congr rfl
-          intro i _
-          simp only [Real.EReal_fun]
-          by_cases hEi : x ∈ E i
-          · rw [Set.indicator'_of_mem hEi, Set.indicator'_of_mem (Set.mem_inter hEi hx)]
-          · have hnotinter : x ∉ E i ∩ Nᶜ := fun h => hEi (Set.mem_of_mem_inter_left h)
-            rw [Set.indicator'_of_notMem hEi, Set.indicator'_of_notMem hnotinter]
-        · -- x ∉ Nᶜ: multiply by 0, and E_i ∩ Nᶜ is empty at x
-          rw [Set.indicator'_of_notMem hx, EReal.coe_zero, mul_zero]
-          symm
-          apply Finset.sum_eq_zero
-          intro i _
-          have hnotinter : x ∉ E i ∩ Nᶜ := fun h => hx (Set.mem_of_mem_inter_right h)
-          simp only [Real.EReal_fun, Set.indicator'_of_notMem hnotinter, EReal.coe_zero, smul_zero]
+    obtain ⟨k, c, E, hcE, hg_eq⟩ := hg
+    have hg'_eq : g' = ∑ i, c i • EReal.indicator (E i ∩ Nᶜ) := by
+      funext x
+      simp only [g', hg_eq, EReal.indicator, Real.EReal_fun]
+      -- Use Finset.sum_fn to convert (∑ i, f i) x to ∑ i, f i x
+      conv_lhs => rw [Finset.sum_fn]; simp only [Pi.smul_apply]
+      conv_rhs => rw [Finset.sum_fn]; simp only [Pi.smul_apply]
+      by_cases hx : x ∈ Nᶜ
+      · -- x ∈ Nᶜ: multiply by 1, and E_i ∩ Nᶜ membership reduces to E_i membership
+        rw [Set.indicator'_of_mem hx, EReal.coe_one, mul_one]
+        apply Finset.sum_congr rfl
+        intro i _
+        simp only [Real.EReal_fun]
+        by_cases hEi : x ∈ E i
+        · rw [Set.indicator'_of_mem hEi, Set.indicator'_of_mem (Set.mem_inter hEi hx)]
+        · have hnotinter : x ∉ E i ∩ Nᶜ := fun h => hEi (Set.mem_of_mem_inter_left h)
+          rw [Set.indicator'_of_notMem hEi, Set.indicator'_of_notMem hnotinter]
+      · -- x ∉ Nᶜ: multiply by 0, and E_i ∩ Nᶜ is empty at x
+        rw [Set.indicator'_of_notMem hx, EReal.coe_zero, mul_zero]
+        symm
+        apply Finset.sum_eq_zero
+        intro i _
+        have hnotinter : x ∉ E i ∩ Nᶜ := fun h => hx (Set.mem_of_mem_inter_right h)
+        simp only [Real.EReal_fun, Set.indicator'_of_notMem hnotinter, EReal.coe_zero, smul_zero]
+    have hm := fun i => LebesgueMeasurable.inter (hcE i).1 hN_meas.complement
+    have hc := fun i => (hcE i).2
+    have hg'_simple : UnsignedSimpleFunction g' :=
+      ⟨k, c, fun i => E i ∩ Nᶜ, fun i => ⟨hm i, hc i⟩, hg'_eq⟩
+    have hg : UnsignedSimpleFunction g := ⟨k, c, E, hcE, hg_eq⟩
     -- g' ≤ f everywhere
     have hg'_le_f : ∀ x, g' x ≤ f x := by
       intro x
@@ -84,27 +80,18 @@ theorem LowerUnsignedLebesgueIntegral.eq {d:ℕ} {f: EuclideanSpace' d → EReal
         have hmem : x ∈ Nᶜ := by simp only [Set.mem_compl_iff, N, Set.mem_setOf_eq, hx, not_true_eq_false, not_false_eq_true]
         rw [Set.indicator'_of_mem hmem, EReal.coe_one, mul_one]
         exact hx
-    -- g' = g almost everywhere (they differ only on N which is null)
-    have hg'_ae : AlmostEverywhereEqual g' g := by
-      unfold AlmostEverywhereEqual AlmostAlways IsNull
-      -- {x | g' x ≠ g x} ⊆ N, and N is null
-      have hsub : {x | g' x ≠ g x} ⊆ N := by
-        intro x hx
-        simp only [Set.mem_setOf_eq] at hx
-        by_contra hxN
-        -- If x ∉ N, then g' x = g x * 1 = g x
-        have hmem : x ∈ Nᶜ := by simp only [Set.mem_compl_iff, N, Set.mem_setOf_eq]; exact hxN
-        simp only [g', EReal.indicator, Real.EReal_fun, Set.indicator'_of_mem hmem,
-                   EReal.coe_one, mul_one] at hx
-        exact hx rfl
-      have hle : Lebesgue_outer_measure {x | g' x ≠ g x} ≤ 0 :=
-        calc Lebesgue_outer_measure {x | g' x ≠ g x}
-            ≤ Lebesgue_outer_measure N := Lebesgue_outer_measure.mono hsub
-          _ = 0 := hN_null
-      exact le_antisymm hle (Lebesgue_outer_measure.nonneg _)
-    -- By Exercise 1.3.1(iv), same integral
-    have hinteg_eq : hg'_simple.integ = hg.integ :=
-      UnsignedSimpleFunction.integral_eq_integral_of_aeEqual hg'_simple hg hg'_ae
+    -- Removing a null set leaves every term of the simple integral unchanged.
+    have hinteg_eq : hg'_simple.integ = hg.integ := by
+      rw [hg'_simple.integral_eq hm hc hg'_eq,
+        hg.integral_eq (fun i => (hcE i).1) hc hg_eq]
+      apply Finset.sum_congr rfl
+      intro i _
+      have hz : Lebesgue_measure (E i ∩ N) = 0 :=
+        hN_null.subset Set.inter_subset_right
+      have hu := Lebesgue_measure.union (hm i) ((hcE i).1.inter hN_meas)
+        (by ext x; simp; tauto)
+      rw [hz, add_zero, show (E i ∩ Nᶜ) ∪ (E i ∩ N) = E i by ext x; simp; tauto] at hu
+      rw [hu]
     -- Now construct the witness
     use g', hg'_simple
     intro x

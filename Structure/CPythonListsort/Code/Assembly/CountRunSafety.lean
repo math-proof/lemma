@@ -5,6 +5,7 @@ module
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
 public import Theorem.CPythonListsort.Code.Assembly.CountRunSafety
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
 /-!
 # `count_run` safety
 
@@ -31,7 +32,7 @@ universe u v
 
 variable {κ : Type u} {ν : Type v}
 
-structure CountTraceSafe (execution : TraceResult α) : Prop where
+structure CountTraceSafe (execution : AccessTrace.TraceResult α) : Prop where
   fuel : execution.trace.fuelExhausted = false
   noPushes : execution.trace.pushDepths = []
   bounds : execution.trace.allAccessesInBounds

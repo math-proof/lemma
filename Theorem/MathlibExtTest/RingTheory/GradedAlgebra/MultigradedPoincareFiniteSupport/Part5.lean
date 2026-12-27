@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 theorem compTermIsZero (i : ℕ) :
     IsZero ((HomologicalComplex.zero :
@@ -22,5 +22,5 @@ theorem compTermSubsingleton (α : Fin n →₀ Int) (i : ℕ) :
     Subsingleton ↥((compFn α).X i) :=
   ModuleCat.isZero_iff_subsingleton.mp (compTermIsZero i)
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

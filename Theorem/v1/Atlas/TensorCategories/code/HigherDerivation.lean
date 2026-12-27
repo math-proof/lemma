@@ -11,7 +11,7 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Structure.v1.Atlas.TensorCategories.code.HigherDerivation
+public import Lemma.Category.Atlas.v1.TensorCategories.code.HigherDerivation
 set_option maxHeartbeats 800000
 
 public section
@@ -25,29 +25,10 @@ section Ext1UnitVanishing
 
 /-- Main vanishing theorem (used in the proof of Theorem 1.27.4): on a finite-dimensional
 algebra in characteristic zero, the first higher derivation `χ 1` of any system is zero. -/
-theorem higher_derivation_vanishes [CharZero k] [FiniteDimensional k A] :
-    hds.χ 1 = 0 := by
-  by_contra hne
-  have hne' : ∃ a₀ : A, hds.χ 1 a₀ ≠ 0 := by
-    by_contra h; push Not at h; exact hne (LinearMap.ext h)
-  obtain ⟨a₀, ha₀⟩ := hne'
-  set a := a₀ - algebraMap k A (ε a₀)
-  have ha_ker : ε a = 0 := by
-    show ε (a₀ - algebraMap k A (ε a₀)) = 0
-    rw [map_sub, AlgHom.commutes]; exact sub_self _
-  have hχ₁a : hds.χ 1 a ≠ 0 := by
-    show hds.χ 1 (a₀ - algebraMap k A (ε a₀)) ≠ 0
-    rw [map_sub, hds.χ_one_algebraMap, sub_zero]; exact ha₀
-
-  have hli := hds.powers_linearIndependent ha_ker hχ₁a
-
-  set N := Module.finrank k A + 1
-  have hli_fin : LinearIndependent k ((fun n : ℕ => a ^ n) ∘ (Fin.val : Fin N → ℕ)) :=
-    hli.comp Fin.val Fin.val_injective
-
-  have hcard := hli_fin.fintype_card_le_finrank
-  rw [Fintype.card_fin] at hcard
-  omega
+theorem higher_derivation_vanishes {k A : Type w} [Field k] [Ring A] [Algebra k A]
+    {ε : A →ₐ[k] k} (hds : HigherDerivationSystem k A ε) [CharZero k] [FiniteDimensional k A] :
+    hds.χ 1 = 0 :=
+  higher_derivation_vanishes_eq hds
 
 end Ext1UnitVanishing
 end TensorCategories

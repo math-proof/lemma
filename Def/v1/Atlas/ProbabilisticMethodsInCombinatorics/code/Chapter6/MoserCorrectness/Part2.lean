@@ -13,7 +13,8 @@ module
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.MoserCorrectness.Part2
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.MoserCorrectness
+public import Structure.MoserCorrectness.KCNF.FunctionFin_Clause
 
 @[expose] public section
 

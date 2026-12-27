@@ -4,13 +4,13 @@
       <div class="scm-title"><span class="scm-name">Source Control</span></div>
       <div class="scm-actions">
         <button class="icon-btn" :class="{ active: viewAsTree }" :title="viewAsTree ? 'View as List' : 'View as Tree'" @click="toggleViewAsTree"><span class="codicon" :class="viewAsTree ? 'codicon-list-flat' : 'codicon-list-tree'" aria-hidden="true"></span></button>
-        <button class="icon-btn" title="Commit" @click="doCommit()">✓</button>
+        <button v-if="!readOnly" class="icon-btn" title="Commit" @click="doCommit()">✓</button>
         <button class="icon-btn" title="Refresh" @click="refresh">↻</button>
         <button class="icon-btn" title="Views and More Actions...">⋯</button>
       </div>
     </div>
 
-    <div class="commit-box">
+    <div v-if="!readOnly" class="commit-box">
       <div class="commit-input-wrap">
         <textarea
           :value="commitMessage" rows="1"
@@ -56,7 +56,7 @@
           <span class="caret" :class="{ collapsed: !stagedOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
           <span class="gt-label">Staged Changes</span>
           <div class="group-actions" @click.stop>
-            <button class="icon-btn" title="Unstage All Changes" @click="unstageAll()">−</button>
+            <button v-if="!readOnly" class="icon-btn" title="Unstage All Changes" @click="unstageAll()">−</button>
           </div>
           <span class="gt-count">{{ status.staged.length }}</span>
         </div>
@@ -76,7 +76,7 @@
                 <button class="icon-btn" title="Open File" @click="openFileForEdit(f)">
                   <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
                 </button>
-                <button class="icon-btn" title="Unstage Changes" @click="unstageFile(f)">−</button>
+                <button v-if="!readOnly" class="icon-btn" title="Unstage Changes" @click="unstageFile(f)">−</button>
               </div>
               <span class="status" :class="'s-' + (f.x || 'M')" :title="statusTitle(f)">{{ f.x || 'M' }}</span>
             </div>
@@ -102,7 +102,7 @@
                   <button class="icon-btn" title="Open File" @click="openFileForEdit(row.file)">
                     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
                   </button>
-                  <button class="icon-btn" title="Unstage Changes" @click="unstageFile(row.file)">−</button>
+                  <button v-if="!readOnly" class="icon-btn" title="Unstage Changes" @click="unstageFile(row.file)">−</button>
                 </div>
                 <span class="status" :class="'s-' + (row.file.x || 'M')" :title="statusTitle(row.file)">{{ row.file.x || 'M' }}</span>
               </div>
@@ -117,8 +117,8 @@
           <span class="caret" :class="{ collapsed: !changesOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
           <span class="gt-label">Changes</span>
           <div class="group-actions" @click.stop>
-            <button class="icon-btn" title="Stage All Changes" @click="stageAll()">＋</button>
-            <button class="icon-btn" title="Discard All Changes" @click="discardAll()">↶</button>
+            <button v-if="!readOnly" class="icon-btn" title="Stage All Changes" @click="stageAll()">＋</button>
+            <button v-if="!readOnly" class="icon-btn" title="Discard All Changes" @click="discardAll()">↶</button>
           </div>
           <span class="gt-count">{{ status.changes.length }}</span>
         </div>
@@ -139,8 +139,8 @@
                 <button class="icon-btn" title="Open File" @click="openFileForEdit(f)">
                   <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
                 </button>
-                <button class="icon-btn" title="Discard Changes" @click="discardFile(f)">↶</button>
-                <button class="icon-btn" title="Stage Changes" @click="stageFile(f)">＋</button>
+                <button v-if="!readOnly" class="icon-btn" title="Discard Changes" @click="discardFile(f)">↶</button>
+                <button v-if="!readOnly" class="icon-btn" title="Stage Changes" @click="stageFile(f)">＋</button>
               </div>
               <span class="status" :class="statusClass(f)" :title="statusTitle(f)">{{ statusGlyph(f) }}</span>
             </div>
@@ -156,8 +156,8 @@
                 <span class="caret" :class="{ collapsed: !row.open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                 <span class="folder-name">{{ row.name }}</span>
                 <div class="file-actions folder-actions" @click.stop>
-                  <button class="icon-btn" title="Discard Changes" @click="discardFolder(row.path)">↶</button>
-                  <button class="icon-btn" title="Stage Changes" @click="stageFolder(row.path)">＋</button>
+                  <button v-if="!readOnly" class="icon-btn" title="Discard Changes" @click="discardFolder(row.path)">↶</button>
+                  <button v-if="!readOnly" class="icon-btn" title="Stage Changes" @click="stageFolder(row.path)">＋</button>
                 </div>
                 <span class="folder-status-dot" :class="folderStatusClass(row.path)"
                       :title="folderTitle(row.path)" aria-hidden="true"></span>
@@ -173,8 +173,8 @@
                   <button class="icon-btn" title="Open File" @click="openFileForEdit(row.file)">
                     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
                   </button>
-                  <button class="icon-btn" title="Discard Changes" @click="discardFile(row.file)">↶</button>
-                  <button class="icon-btn" title="Stage Changes" @click="stageFile(row.file)">＋</button>
+                  <button v-if="!readOnly" class="icon-btn" title="Discard Changes" @click="discardFile(row.file)">↶</button>
+                  <button v-if="!readOnly" class="icon-btn" title="Stage Changes" @click="stageFile(row.file)">＋</button>
                 </div>
                 <span class="status" :class="statusClass(row.file)" :title="statusTitle(row.file)">{{ statusGlyph(row.file) }}</span>
               </div>
@@ -192,6 +192,7 @@
         <div class="context-menu-item" @click="contextOpenFile">Open File</div>
         <div class="context-menu-separator"></div>
       </template>
+      <template v-if="!readOnly">
       <template v-if="contextMenu.staged">
         <div class="context-menu-item" @click="contextUnstage">Unstage Changes</div>
       </template>
@@ -201,6 +202,7 @@
       </template>
       <div class="context-menu-separator"></div>
       <div class="context-menu-item" @click="contextIgnore">Add to .gitignore</div>
+      </template>
     </div>
   </aside>
 </template>
@@ -297,6 +299,7 @@ const self = new Vue({
   },
 
   computed: {
+    readOnly() { return this.$parent?.readOnly !== false; },
     /* Sidebar width is parent-owned UI state; read it directly (reactive). */
     sidebarWidth() {
       return this.$parent?.sidebarWidth ?? 260;
@@ -496,7 +499,7 @@ const self = new Vue({
 
     /* ---- row context menu ---- */
     openContextMenu(e, target, directory, staged) {
-      if (!target || !target.path) return;
+      if (!target || !target.path || (directory && this.readOnly)) return;
       const rect = this.$el.getBoundingClientRect();
       this.menuOpen = false;
       this.contextMenu = {
@@ -541,6 +544,7 @@ const self = new Vue({
       if (menu) this.discardFile(menu.target);
     },
     async addToGitignore(target) {
+      if (this.readOnly) return;
       if (!target?.path) return;
       const label = target.directory ? `folder "${target.path}"` : `"${target.path}"`;
       try {
@@ -741,6 +745,7 @@ const self = new Vue({
     /* Stage one path (`git add -- path`). The git call belongs here with the
        rest of the SCM view; editor-side navigation is handed to the parent. */
     async stageFile(f) {
+      if (this.readOnly) return;
       if (!f) return;
       const rows = this.viewAsTree
         ? this.changesTreeRows.filter((row) => row.kind === 'file').map((row) => row.file)
@@ -759,6 +764,7 @@ const self = new Vue({
     stageFolder(path) { return this.stageFile({ path, directory: true }); },
     /* Unstage one path (index → HEAD), keeping its worktree content. */
     async unstageFile(f) {
+      if (this.readOnly) return;
       if (!f) return;
       const next = f.directory
         ? null
@@ -781,6 +787,7 @@ const self = new Vue({
       await this.afterMutation();
     },
     async stageAll() {
+      if (this.readOnly) return;
       try {
         const { data } = await axios.post('api/git/stage', { all: true });
         if (!data.ok) { this.$parent?.showNotice?.(data.error || 'stage all failed', 'err'); return; }
@@ -791,6 +798,7 @@ const self = new Vue({
       await this.afterMutation();
     },
     async unstageAll() {
+      if (this.readOnly) return;
       try {
         const { data } = await axios.post('api/git/unstage', { all: true });
         if (!data.ok) { this.$parent?.showNotice?.(data.error || 'unstage all failed', 'err'); return; }
@@ -801,6 +809,7 @@ const self = new Vue({
       await this.afterMutation();
     },
     async discardFile(f) {
+      if (this.readOnly) return;
       if (!f) return;
       const target = f.directory ? `folder "${f.path}" and all its contents` : `"${f.path}"`;
       if (!confirm(`Discard changes to ${target}? This cannot be undone.`)) return;
@@ -815,6 +824,7 @@ const self = new Vue({
     },
     discardFolder(path) { return this.discardFile({ path, directory: true }); },
     async discardAll() {
+      if (this.readOnly) return;
       if (!confirm('Discard ALL uncommitted working tree changes? This cannot be undone.')) return;
       try {
         const { data } = await axios.post('api/git/discard', { all: true });
@@ -836,6 +846,7 @@ const self = new Vue({
     /* "Sync Changes": push outgoing commits. Owned here together with the
        in-flight flag; notices and post-mutation refresh are parent concerns. */
     async syncChanges() {
+      if (this.readOnly) return;
       if (this.syncing) return; // re-entry guard
       this.syncing = true;
       try {
@@ -971,6 +982,7 @@ const self = new Vue({
        COMMIT_EDITMSG editor (like `git commit`); otherwise stage all if
        needed, commit, clear the input, and optionally push. */
     async doCommit(mode = 'commit') {
+      if (this.readOnly) return;
       this.menuOpen = false;
       const msg = String(this.commitMessage || '').trim();
       if (!msg) {
@@ -1012,6 +1024,7 @@ const self = new Vue({
 });
 
 const {
+  readOnly,
   status, syncing, sidebarWidth, viewAsTree, stagedOpen, changesOpen, menuOpen, contextMenu, treeOpen, commitMessage, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,

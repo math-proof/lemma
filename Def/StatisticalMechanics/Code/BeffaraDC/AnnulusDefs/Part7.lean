@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5

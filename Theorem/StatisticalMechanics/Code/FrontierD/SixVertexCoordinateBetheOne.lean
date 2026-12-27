@@ -1,4 +1,6 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBetheOne
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part6
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBetheOne
 open Finset Matrix

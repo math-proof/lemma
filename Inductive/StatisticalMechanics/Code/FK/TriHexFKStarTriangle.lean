@@ -25,6 +25,7 @@ namespace PeriodicPlanar
 open FrontierA
 
 
+set_option backward.isDefEq.respectTransparency false in
 public inductive ThreeTerminalConnectivity
   | separate
   | pair01

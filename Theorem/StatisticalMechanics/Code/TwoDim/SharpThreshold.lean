@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.SubcriticalDecay.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.Percolation.Theta
@@ -49,7 +50,7 @@ theorem kst_subcriticalDensities_eq_coe (d : ℕ) :
   constructor
   · rintro ⟨hx0, hx1, hzero⟩
     refine ⟨⟨x, hx0⟩, ⟨by exact_mod_cast hx1, ?_⟩, rfl⟩
-    rw [kst_theta_eq_zero_iff]; exact hzero
+    exact (kst_theta_eq_zero_iff d ⟨x, hx0⟩ (by exact_mod_cast hx1)).mpr hzero
   · rintro ⟨p, ⟨hp1, hzero⟩, rfl⟩
     exact ⟨p.coe_nonneg, by exact_mod_cast hp1, (kst_theta_eq_zero_iff d p hp1).mp hzero⟩
 

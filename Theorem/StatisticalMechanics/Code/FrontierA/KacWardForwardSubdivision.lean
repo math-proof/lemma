@@ -20,20 +20,6 @@ open scoped Convex
 open Set
 
 
-theorem fin_add_one_plus_one
-    {n : ℕ} [NeZero n] (i : Fin n) :
-    i + (1 + 1) = i + 2 := by
-  have hone : (1 : Fin n) + 1 = 2 := by
-    apply Fin.ext
-    change (1 % n + 1 % n) % n = 2 % n
-    rw [← Nat.add_mod]
-  exact congrArg (fun q : Fin n ↦ i + q) hone
-
-theorem fin_add_one_add_one
-    {n : ℕ} [NeZero n] (i : Fin n) :
-    i + 1 + 1 = i + 2 :=
-  (add_assoc i 1 1).trans (fin_add_one_plus_one i)
-
 theorem openSegments_disjoint_of_common_forward
     {A B C : ℂ} (hAB : B - A ≠ 0)
     (hforward : ∃ r : ℝ, 0 < r ∧ C - B = r * (B - A)) :

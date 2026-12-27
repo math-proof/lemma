@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Sharpness.CurrentRep.Part5

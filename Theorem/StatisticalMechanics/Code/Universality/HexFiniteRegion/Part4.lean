@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertexClassification.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
 

@@ -13,7 +13,7 @@ module
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public section
 
 set_option autoImplicit false

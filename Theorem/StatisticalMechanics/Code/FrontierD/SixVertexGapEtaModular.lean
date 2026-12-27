@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDualGapAsymptotic.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexGapEtaModular
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexGapEulerLogs
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexGapEulerLogs.Part3
 public import Mathlib.NumberTheory.ModularForms.Discriminant
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexGapEtaModular
@@ -21,7 +24,9 @@ namespace StatMech.FrontierD
 noncomputable section
 
 theorem etaImaginaryPoint_coe (t : ℝ) (ht : 0 < t) :
-    ((etaImaginaryPoint t ht : UpperHalfPlane) : ℂ) = Complex.I * t := rfl
+    ((etaImaginaryPoint t ht : UpperHalfPlane) : ℂ) = Complex.I * t := by
+  unfold etaImaginaryPoint
+  rfl
 
 
 theorem eta_imaginary_pow_twentyFour {t : ℝ} (ht : 0 < t) :
@@ -106,7 +111,7 @@ theorem eta_imaginary_recip_pow_twentyFour {t : ℝ} (ht : 0 < t) :
   let z := etaImaginaryPoint t ht
   have h := congrFun ModularForm.discriminant_S_invariant z
   rw [ModularForm.SL_slash_apply, UpperHalfPlane.modular_S_smul] at h
-  simp [UpperHalfPlane.denom, ModularGroup.S] at h
+  simp [ModularForm.discriminant, ModularGroup.denom_S] at h
   change ModularForm.eta (-((z : ℂ))⁻¹) ^ 24 * ((((z : ℂ) ^ 12))⁻¹) =
     ModularForm.eta z ^ 24 at h
   field_simp [z.ne_zero] at h

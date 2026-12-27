@@ -26,7 +26,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Abbrev.v1.Atlas.DifferentialGeometry.code.GaussMap
-public import Structure.v1.Atlas.DifferentialGeometry.code.Geodesics.Part4
+public import Def.v1.Atlas.DifferentialGeometry.code.Geodesics.Part4
+public import Structure.CompactPositiveGaussCurvature.SetEuclideanSpaceRealFinAdd_1.IsHypersurfaceCarrier.IsCompactCarrier.IsConnectedCarrier.All_ImpIn_Domain_ImpInSymmEquiv2FunctionFinAdd_1Real_CarrierLt0GaussCurvature
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ open scoped InnerProductSpace BigOperators
 
 noncomputable section
 
-section GeodesicDistance
+namespace Geodesics
 
 variable {n : ℕ}
 
@@ -99,5 +100,5 @@ def IsCATZeroSpace (X : Type*) [MetricSpace X] : Prop :=
       dist ((1 - t / dist p₁ p₂) • q₁ + (t / dist p₁ p₂) • q₂)
            ((1 - s / dist p₁ p₃) • q₁ + (s / dist p₁ p₃) • q₃)
 
-end GeodesicDistance
+end Geodesics
 end

@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexRectangleTorusCut.Part5
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part6
@@ -71,7 +74,7 @@ theorem sixVertexRectanglePairSwitch_weight_product_le
       (sixVertexRectangleSwitchFirst mask omega eta).weight c *
         (sixVertexRectangleSwitchSecond mask omega eta).weight c := by
   simp only [SixVertexRectangleArrows.weight, <- Finset.prod_mul_distrib]
-  exact Finset.prod_le_prod
+  exact Finset.prod_le_prod₀
     (fun v _ => mul_nonneg
       (SixVertexRectangleArrows.localWeight_nonneg hc omega v)
       (SixVertexRectangleArrows.localWeight_nonneg hc eta v))

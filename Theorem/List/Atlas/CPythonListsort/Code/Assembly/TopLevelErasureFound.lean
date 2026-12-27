@@ -1,16 +1,42 @@
 module
-
 public import Mathlib
-
+public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety
+public import Def.CPythonListsort.Code.Transcription.FoundNewRun
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasure
+open CPythonListsort.AccessTrace CPythonListsort.MergeAtStableFrame
 public section
 
 
 namespace CPythonListsort
 
+private theorem erase_setTopPowerTraced
+  {κ : Type u}
+  {ν : Type v}
+  {state : MergeState κ ν}
+  {power : Nat} :
+-- imply
+  (setTopPowerTraced? state power).erase = setTopPower? state power := by
+-- proof
+  unfold setTopPowerTraced? setTopPower?
+  split
+  · rfl
+  · rw [TraceResult.erase_pendingRunPowerWrite]
+    have hnonnegative :
+      0 ≤ Int.ofNat (state.pending.size - 1) := Int.natCast_nonneg _
+    rw [if_pos hnonnegative]
+    have htoi :
+      (Int.ofNat (state.pending.size - 1)).toNat =
+        state.pending.size - 1 := rfl
+    rw [htoi]
+    generalize hlookup : state.pending[state.pending.size - 1]? = lookup
+    cases lookup <;> simp [Option.map, hlookup]
+
+
 /--
 [erase_foundNewRunLoopTraced_of_mergeAt](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureFound.lean)
 -/
-public theorem erase_foundNewRunLoopTraced_of_mergeAt
+theorem erase_foundNewRunLoopTraced_of_mergeAt
   {κ : Type u}
   {ν : Type v}
 -- given
@@ -23,7 +49,7 @@ public theorem erase_foundNewRunLoopTraced_of_mergeAt
   | zero =>
     intro state power
     simp [foundNewRunLoopTraced?, foundNewRunLoop?,
-      TraceResult.erase_markFuelExhausted, foundNewRunOutOfFuel_eq]
+      TraceResult.erase_markFuelExhausted, foundNewRunOutOfFuel]
     rfl
   | succ fuel ih =>
     intro state power
@@ -39,18 +65,18 @@ public theorem erase_foundNewRunLoopTraced_of_mergeAt
           state.pending.size - 2 := rfl
       rw [htoi]
       cases hpreceding : state.pending[state.pending.size - 2]? with
-      | none => simp
+      | none => simp [TraceResult.erase_failure]
       | some preceding =>
         simp only [Option.bind_some]
         cases hpower : preceding.power with
-        | none => simp
+        | none => simp [TraceResult.erase_failure]
         | some precedingPower =>
           simp only
           by_cases hcollapse : power < precedingPower
           · rw [if_pos hcollapse, if_pos hcollapse,
             TraceResult.erase_bind, hMergeAt]
             cases hmerged : mergeAt? state (state.pending.size - 2) with
-            | none => simp
+            | none => simp [TraceResult.erase_failure]
             | some merged =>
               simp only [Option.bind_some]
               by_cases hsuccess :
@@ -62,14 +88,14 @@ public theorem erase_foundNewRunLoopTraced_of_mergeAt
           · rw [if_neg hcollapse, if_neg hcollapse,
             TraceResult.erase_map, erase_setTopPowerTraced]
             cases hset : setTopPower? state power with
-            | none => simp
+            | none => simp [TraceResult.erase_failure]
             | some after =>
               simp only [Option.map_some]
               rfl
     · rw [if_neg hmany, if_neg hmany, TraceResult.erase_map,
       erase_setTopPowerTraced]
       cases hset : setTopPower? state power with
-      | none => simp
+      | none => simp [TraceResult.erase_failure]
       | some after =>
         simp only [Option.map_some]
         rfl
@@ -81,7 +107,7 @@ namespace CPythonListsort
 /--
 [erase_foundNewRunTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureFound.lean)
 -/
-public theorem erase_foundNewRunTraced
+theorem erase_foundNewRunTraced
   {κ : Type u}
   {ν : Type v}
   {state : MergeState κ ν}
@@ -103,7 +129,7 @@ public theorem erase_foundNewRunTraced
         state.pending.size - 1 := rfl
     rw [htoi]
     cases htop : state.pending[state.pending.size - 1]? with
-    | none => simp
+    | none => simp [TraceResult.erase_failure]
     | some top =>
       simp only [Option.bind_some]
       let guard :=
@@ -138,7 +164,7 @@ public theorem erase_foundNewRunTraced
             (BitVec.ofNat 64 n2) state.listlen).stopped) = true :=
           hstopped
           simp only [hstopped']
-          exact erase_foundNewRunLoopTraced_of_mergeAt erase_mergeAtTraced
+          exact erase_foundNewRunLoopTraced_of_mergeAt (fun _ _ => erase_mergeAtTraced)
             _ _ _
       · have hguard' : ¬
         ((!state.listlen.msb) && decide (state.basekeys ≤ top.base) &&

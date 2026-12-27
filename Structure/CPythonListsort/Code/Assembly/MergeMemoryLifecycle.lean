@@ -26,7 +26,7 @@ namespace CPythonListsort
 
 universe u v
 
-namespace MergeMemorySnapshot
+namespace MergeMemoryCallEvent
 
 /-- All semantic facts required of one actual directional merge record. -/
 structure Valid (mode : Bool) (call : MergeMemoryCallEvent) : Prop where
@@ -58,7 +58,7 @@ structure Valid (mode : Bool) (call : MergeMemoryCallEvent) : Prop where
         PY_SSIZE_T_MAX / PY_OBJECT_PTR_BYTES ∧
       PY_SSIZE_T_MAX / PY_OBJECT_PTR_BYTES = 2 ^ 60 - 1
   requestWithinLimit : call.request.toNat ≤ call.before.allocationLimit
-  getmem : call.GetmemValid
+  getmem : MergeMemorySnapshot.GetmemValid call
   neverGuardRejected : call.outcome ≠ .guardRejected
   requestFits : call.request.toNat ≤ call.afterGetmem.alloced.toNat
   keySlots : ∀ i, i < call.request.toNat →
@@ -67,11 +67,11 @@ structure Valid (mode : Bool) (call : MergeMemoryCallEvent) : Prop where
     ∀ i, i < call.request.toNat →
       call.afterGetmem.alloced.toNat + i <
         call.afterGetmem.physicalSlots
-  mergeStorageFrame : call.MergeStorageFrame
+  mergeStorageFrame : MergeMemorySnapshot.MergeStorageFrame call
   /-- Reuse preserves an already-established bound; growth establishes it
   from the exact allocation guard. -/
   physicalBoundPreserved : call.before.PhysicalBound →
     call.afterGetmem.PhysicalBound ∧ call.afterMerge.PhysicalBound
 
-end MergeMemorySnapshot
+end MergeMemoryCallEvent
 end CPythonListsort

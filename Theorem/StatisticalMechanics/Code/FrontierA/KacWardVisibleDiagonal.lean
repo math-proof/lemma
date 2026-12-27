@@ -148,7 +148,7 @@ theorem KWFiniteSimplePolygon.chordIsClean_of_heightBarrier
     rw [Set.disjoint_left] at hdisjoint ⊢
     intro z hzChord hzEdge
     exact hdisjoint hzChord ((sbtw_comm).mpr
-      (by simpa only [hsuccI] using hzEdge))
+      (by simpa only [Set.mem_ofPred_eq, hsuccI] using hzEdge))
   rw [Set.disjoint_left]
   intro z hzChord hzEdge
   obtain ⟨t, ht, htEq⟩ := hzChord.mem_image_Ioo

@@ -30,6 +30,7 @@ noncomputable section
 
 /-- The defining short exact sequence of the relative chain complex
 `0 → C_*(A) → C_*(X) → C_*(X, A) → 0`. -/
+@[expose]
 def bottomSES (X : Type) [TopologicalSpace X] (A : Set X) :
     ShortComplex (ChainComplex AddCommGrpCat ℕ) :=
   ShortComplex.mk (subspaceChainInclusion X A)
@@ -38,6 +39,7 @@ def bottomSES (X : Type) [TopologicalSpace X] (A : Set X) :
 /-- The short exact sequence with `A`-chains, small chains, and their cokernel:
 `0 → C_*(A) → C^{\{A, B\}}_*(X) → C^{\{A, B\}}_*(X) / C_*(A) → 0`. Used to compare with
 `bottomSES` via the excision SES morphism. -/
+@[expose]
 def topSES (X : Type) [TopologicalSpace X] (A B : Set X) :
     ShortComplex (ChainComplex AddCommGrpCat ℕ) :=
   ShortComplex.mk (smallChainInclusionA X A B)

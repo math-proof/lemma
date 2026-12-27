@@ -46,7 +46,14 @@ noncomputable def IntChainComplex.Subcomplex.quotientComplex
   X n := B.X n ⧸ A.toSubgroup n
   instAddCommGroup _ := inferInstance
   d n := A.quotientD B n
-  d_comp_d n := A.quotientD_comp_quotientD B n
+  d_comp_d n := by
+    apply QuotientAddGroup.addMonoidHom_ext
+    ext x
+    simp only [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply, quotientD,
+      QuotientAddGroup.lift_mk', QuotientAddGroup.mk'_apply]
+    have h := DFunLike.congr_fun (B.d_comp_d n) x
+    simp only [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply] at h
+    simp [h]
 
 /-- Transport a chain group along an equality of indices, packaged as a group
 homomorphism `C.X m →+ C.X n` when `m = n`. Used to bridge mismatched indices

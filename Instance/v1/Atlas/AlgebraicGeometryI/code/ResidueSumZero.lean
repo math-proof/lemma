@@ -20,7 +20,8 @@ public import Mathlib.AlgebraicGeometry.Spec
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib.RingTheory.Kaehler.Basic
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.ResidueSumZero.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ResidueSumZero.Part3
+public import Structure.ResidueSumZero.SmoothProperCurve.Scheme.Over_SpecOf.IsProper.SmoothOfRelativeDimension1.Type.CommRing.IsDomain.IsDedekindDomain.Algebra.Type.Field.Algebra.IsFractionRing.Algebra.IsScalarTower
 @[expose] public section
 
 noncomputable section

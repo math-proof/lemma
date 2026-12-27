@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.DifferentialGeometry.code.NormalCurvature
 
 public section
@@ -12,9 +11,7 @@ open Matrix Finset BigOperators
 /--
 [normalCurvature_denom_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/NormalCurvature.lean)
 -/
-@[path]
 public theorem normalCurvature_denom_pos
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -25,7 +22,7 @@ public theorem normalCurvature_denom_pos
 -- imply
   (0 : ℝ) < X ⬝ᵥ (firstFundamentalForm patch x).mulVec X := by
 -- proof
-  have hG := firstFundamentalForm_posDef patch x hx
+  have hG := firstFundamentalForm_posDef hx
   have h := hG.dotProduct_mulVec_pos (x := X) hX
   simp only [star_trivial] at h
   exact h
@@ -33,9 +30,7 @@ public theorem normalCurvature_denom_pos
 /--
 [normalCurvature_eq_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/NormalCurvature.lean)
 -/
-@[path]
 public theorem normalCurvature_eq_ratio
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -48,7 +43,7 @@ public theorem normalCurvature_eq_ratio
   unfold normalCurvature
   congr 1
   congr 1
-  have hG := firstFundamentalForm_posDef patch x hx
+  have hG := firstFundamentalForm_posDef hx
   have hdet : IsUnit (firstFundamentalForm patch x).det :=
     (Matrix.isUnit_iff_isUnit_det _).mp hG.isUnit
   unfold shapeOperator

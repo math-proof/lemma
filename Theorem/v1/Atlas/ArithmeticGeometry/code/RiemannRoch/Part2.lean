@@ -29,6 +29,7 @@ variable {F : Type*} [Field F] {P : Type*} {O : P → ValuationSubring F}
 
 namespace FunctionFieldAdeleRing
 
+variable {k : Type*} [Field k] [Algebra k F]
 variable [ConstantField k (O := O)]
 
 /-- Pointwise formula for the $k$-action on adeles: $(c \cdot \alpha)_p = c \cdot \alpha_p$. -/

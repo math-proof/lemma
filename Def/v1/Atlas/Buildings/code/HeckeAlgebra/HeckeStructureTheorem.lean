@@ -46,7 +46,13 @@ def algHomOmega : MonoidAlgebra k Ω →ₐ[k] ctx.H :=
 
 /-- The algebra isomorphism $k[Ω] ≃ₐ H_Ω$, where $H_Ω$ is the image subalgebra. -/
 def HOmega_algEquiv : MonoidAlgebra k Ω ≃ₐ[k] (ctx.algHomOmega).range :=
-  AlgEquiv.ofInjective ctx.algHomOmega ctx.algHomOmega_injective
+  AlgEquiv.ofInjective ctx.algHomOmega (by
+    intro x y hxy
+    apply MonoidAlgebra.coeff_injective
+    apply ctx.ch_linearIndependent
+    simp only [Finsupp.linearCombination_apply]
+    simp only [algHomOmega, MonoidAlgebra.lift_apply, chMonoidHom] at hxy
+    exact hxy)
 
 end BNPairOmegaContext
 end GoalTwentyFour

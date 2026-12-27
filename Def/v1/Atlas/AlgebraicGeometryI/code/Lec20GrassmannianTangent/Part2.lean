@@ -34,9 +34,8 @@ universe u v w
 
 section Proposition35
 
-variable (R : Type u) [CommRing R]
-
-variable (A : Type v) [CommRing A] [Algebra R A]
+variable (F : Type u) [Field F]
+variable (W : Type v) [AddCommGroup W] [Module F W]
 
 /-- The tautological subspace `V ⊂ W` associated to a point `V ∈ Gr(k, W)`. -/
 def tautologicalSubspace (kk : ℕ) (V : Module.Grassmannian F W kk) :

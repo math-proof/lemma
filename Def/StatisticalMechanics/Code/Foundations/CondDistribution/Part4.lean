@@ -21,6 +21,7 @@ section ConfigSpace
 variable {E : Type*} [Countable E]
 
 
+@[expose]
 noncomputable def gibbsConditional (μ : Measure (ConfigSpace E)) [IsFiniteMeasure μ]
     (Λ : Set E) : @Kernel (ConfigSpace E) (ConfigSpace E) (outsideSigma Λ) _ :=
   regularCondDistrib μ (outsideSigma Λ)

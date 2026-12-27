@@ -23,6 +23,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 def IsMaxFlow (N : FlowNetwork V) (fl : STFlow N) : Prop :=
   ∀ fl' : STFlow N, flowValue N fl' ≤ flowValue N fl
 
+@[expose]
 noncomputable def edgeCount (N : FlowNetwork V) : ℕ :=
   (Finset.univ.filter (fun e : V × V => N.cap e.1 e.2 > 0)).card
 

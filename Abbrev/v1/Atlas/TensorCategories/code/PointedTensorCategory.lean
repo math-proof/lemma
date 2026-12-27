@@ -10,7 +10,11 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
+public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor
+public import Def.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Structure.CategoryTheory.IsHopfAlgebraFiltration.All_Imp_ImpLeSLoewyLength
+public import Structure.CategoryTheory.IsFullHopfAlgebraFiltration.IsHopfAlgebraFiltration_LD.All_IffLeSLoewyLength
 public import Lemma.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
 public import Theorem.Category.Atlas.v1.TensorCategories.code.CoradicalFiltration
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
@@ -47,8 +51,8 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
+public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
+public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type

@@ -34,9 +34,7 @@ universe u v w
 
 section Proposition35
 
-variable (R : Type u) [CommRing R]
-
-variable (A : Type v) [CommRing A] [Algebra R A]
+variable (k : Type u) [Field k] (n : ℕ)
 
 /-- The standard basis `(dx_0, …, dx_n)` of `Ω_{k[x_0,…,x_n]/k}` as a free module of
 rank `n + 1`. -/

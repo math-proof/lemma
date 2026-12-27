@@ -22,9 +22,9 @@ noncomputable section
 
 universe u
 
-/-- The absolute Galois group `AbsGaloisGroup k` is a group under composition. -/
-noncomputable instance AbsGaloisGroup.instGroup (k : Type u) [Field k] :
-    Group (AbsGaloisGroup k) :=
+/-- The absolute Galois group `TorsorIffJacobian.AbsGaloisGroup k` is a group under composition. -/
+noncomputable instance TorsorIffJacobian.AbsGaloisGroup.instGroup (k : Type u) [Field k] :
+    Group (TorsorIffJacobian.AbsGaloisGroup k) :=
   inferInstance
 
 end

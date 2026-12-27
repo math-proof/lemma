@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part3
+import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 

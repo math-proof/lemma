@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKStarTriangle
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Theorem.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Def.StatisticalMechanics.Code.FK.TriHexFKStarTriangle
 open Finset

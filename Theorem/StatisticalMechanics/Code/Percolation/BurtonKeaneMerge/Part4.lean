@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BKUniqueness2
 public import Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4

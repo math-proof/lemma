@@ -47,6 +47,9 @@ noncomputable def fqAddBitOps (p d : ℕ) : ℕ := d * fpAddBitOps p
 /-- Bit-operation cost of subtraction in `𝔽_q`: identical to addition. -/
 noncomputable def fqSubBitOps (p d : ℕ) : ℕ := d * fpAddBitOps p
 
+open Polynomial
+variable {R : Type*} [CommRing R]
+
 /-- The discrete Fourier transform `DFT_ω(f)(i) := f(ω^i)` at an element `ω ∈ R`
 of order dividing `n`, returned as a function `Fin n → R`. Appears in
 Theorem 3.29 / Theorem 3.30. -/
@@ -211,6 +214,8 @@ def longDiv (a b : ℕ) : ℕ × ℕ :=
 /-- Bit-operation cost model for long division of an `m`-bit integer by an
 `n`-bit integer: `3 · m · n`. -/
 noncomputable def longDivCost (m n : ℕ) : ℕ := 3 * m * n
+
+variable {F : Type*} [Field F] [Fintype F]
 
 /-- The "different type" predicate from Theorem 3.44 (Rabin 1980): two nonzero
 elements `a, b ∈ 𝔽_q` (with char ≠ 2) have different type when their

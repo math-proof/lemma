@@ -26,7 +26,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import Abbrev.v1.Atlas.DifferentialGeometry.code.GaussMap
 public import Def.v1.Atlas.DifferentialGeometry.code.Geodesics.Part5
 public section
-open MeasureTheory intervalIntegral Hypersurface Finset
+open MeasureTheory intervalIntegral Hypersurface Finset Geodesics
 open scoped InnerProductSpace BigOperators
 
 noncomputable section

@@ -144,8 +144,8 @@ variable {κ : Type u} {ν : Type v}
 private theorem mergeHiMemoryEventFree_sourceRead
   (source : GallopKeySource κ ν) (index : Int) :
   MergeHiMemoryEventFree (source.readTraced? index) := by
-  simp [MergeHiMemoryEventFree, GallopKeySource.trace_readTraced,
-    AccessTrace.singletonAccess]
+  cases source <;> simp [MergeHiMemoryEventFree, GallopKeySource.readTraced?,
+    TraceResult.trace_sortSliceKeysRead, TraceResult.trace_tempPayloadRead, AccessTrace.singletonAccess]
 
 end CPythonListsort
 

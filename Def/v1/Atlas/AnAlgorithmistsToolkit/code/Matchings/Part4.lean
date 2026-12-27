@@ -19,7 +19,8 @@ public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Analysis.Convex.Birkhoff
-public import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part4
+public import Abbrev.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings
+public import Structure.Matchings.PartialMatching.Transition.ChainVertex.ChainVertex
 
 @[expose] public section
 

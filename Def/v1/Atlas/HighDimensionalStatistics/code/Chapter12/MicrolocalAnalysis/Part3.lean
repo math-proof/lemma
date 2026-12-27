@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
-public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter12.MicrolocalAnalysis.Part3
+public import Abbrev.Chapter12.SetProdRnS
 
 @[expose] public section
 

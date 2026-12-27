@@ -1,8 +1,9 @@
 module
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import Mathlib.Analysis.Distribution.FourierMultiplier
-public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3
-public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter11.AdvancedResults.Part3
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3
+public import Abbrev.Chapter11.FunctionTemperedDistributionSRn_Complex
 set_option maxHeartbeats 800000
 
 
@@ -37,9 +38,6 @@ Schwartz function vanishing on some fixed compact set. -/
 def HasCompactDistribSupport (u : 𝓢'(E, ℂ)) : Prop :=
   ∃ K : Set E, IsCompact K ∧
     ∀ φ : 𝓢(E, ℂ), (∀ x ∈ K, φ x = 0) → u φ = 0
-
-/-- Convolution `u * f` of a compactly-supported tempered distribution `u` with
-another tempered distribution `f`. -/
 
 end Prop_11_15_SingSuppConvolution
 

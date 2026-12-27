@@ -25,6 +25,6 @@ variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 /-- The realisation of the Weil-Châtelet group via Galois cohomology:
 $H^1(\mathrm{Gal}(\bar k/k), E(\bar k))$. -/
 noncomputable abbrev WeilChateletGroupReal (k : Type*) [Field k] (W : WeierstrassCurve k) :=
-  H1 (AbsGaloisGroup k) (ECurvePointsAlgClosure k W)
+  GaloisCohomology.H1 (AbsGaloisGroup k) (ECurvePointsAlgClosure k W)
 
 end PrincipalCrossedHom

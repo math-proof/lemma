@@ -2,6 +2,7 @@
 
 module
 
+public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part2
 public import Structure.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part5
 public import Structure.CPythonListsort.Code.Assembly.MergeGetmemRequestBound
 public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
@@ -69,7 +70,7 @@ structure MergeLoMachineInvariant (origin : MergeState κ ν)
   leftWordBound : machine.na ≤ PY_LIST_MAX
   rightWordBound : machine.nb ≤ PY_LIST_MAX
   tempCapacity : tempTotal ≤ machine.state.a.cells.size
-  tempValuesMode : TempRangeValuesMode machine.state.a 0 tempTotal
+  tempValuesMode : TempRangeInBounds.TempRangeValuesMode machine.state.a 0 tempTotal
   tempInvariant : TempStorageInv machine.state.a machine.state.alloced
   tempLive : machine.state.a.Live
   valuesMode :

@@ -15,19 +15,11 @@ public import Structure.v1.Atlas.ArithmeticGeometry.code.CanonicalDivisors
 
 @[expose] public section
 
-namespace PicardGroup
+namespace CanonicalDivisors
 
-section DegreeMap
-
-variable {Div : Type*} [AddCommGroup Div]
-
-variable {PrincDiv : AddSubgroup Div}
-
-variable (deg : Div →+ ℤ)
-
-variable (hdeg : PrincDiv ≤ deg.ker)
-
-omit [AddCommGroup Div] [Zero Ω] in
+variable {F : Type*} [Field F] {Div : Type*} [AddCommGroup Div]
+  {Ω : Type*} [Zero Ω] {Place : Type*}
+  (divF : F → Div) (divΩ : Ω → Div) (ordP : Place → Div → ℤ)
 
 def div_differential (ω : Ω) : Div := divΩ ω
 
@@ -36,17 +28,8 @@ def IsCanonical (D : Div) : Prop :=
 
 def ordOmega (P : Place) (ω : Ω) : ℤ := ordP P (divΩ ω)
 
-section APILemmas
-
-variable {Div : Type*} {Ω : Type*} {Place : Type*}
-
-variable {divΩ : Ω → Div} {ordP : Place → Div → ℤ}
-
-
-end APILemmas
 
 def LinearlyEquivalent (D₁ D₂ : Div) : Prop :=
   ∃ f : F, f ≠ 0 ∧ D₂ = D₁ + divF f
 
-end DegreeMap
-end PicardGroup
+end CanonicalDivisors

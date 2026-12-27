@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexGapLambertProduct
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
@@ -135,7 +138,7 @@ theorem tsum_sixVertexGapLambertTerm_eq_two_mul_alternatingLog
         ∑' n : ℕ, ∑' m : ℕ, gapLogDoubleTerm q (m, n) := by
     have hdouble' : Summable (Function.uncurry
         (fun m n : ℕ => gapLogDoubleTerm q (m, n))) := by
-      simpa [Function.uncurry] using hdouble
+      exact hdouble
     exact hdouble'.tsum_comm.symm
   rw [hrows, hcols] at hcomm
   linarith

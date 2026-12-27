@@ -4,7 +4,7 @@
       :selected-path="path"
       :selected-deleted="selectedDeleted"
       :missing-paths="missingPaths"
-      :external="readonly"
+      :external="self.$parent?.isExternalFile"
       @pick-file="pickFile($event)" />
     <div class="cm-host"></div>
   </div>
@@ -136,7 +136,7 @@ const self = new Vue({
       return this.$parent?.plainCaret ?? null;
     },
     readonly() {
-      return this.$parent?.isExternalFile ?? false;
+      return this.$parent?.readOnly !== false || this.$parent.isExternalFile;
     },
     selectedDeleted() {
       return this.$parent?.selectedDeleted ?? false;
@@ -237,7 +237,8 @@ const self = new Vue({
     /* CodeMirror read-only configuration for external (non-repo) files. */
     readonlyExtensions() {
       return this.readonly
-        ? [EditorState.readOnly.of(true), EditorView.editable.of(false)]
+        ? [EditorState.readOnly.of(true), EditorView.editable.of(false),
+           EditorState.changeFilter.of(() => !!this._syncing)]
         : [];
     },
     leanHintExtensions(path) {
@@ -260,6 +261,7 @@ const self = new Vue({
     },
     /* Edited text and caret position are state owned by vscode.vue. */
     onPlainInput(value) {
+      if (this.readonly) return;
       const p = this.$parent;
       if (p) p.plainText = value;
     },

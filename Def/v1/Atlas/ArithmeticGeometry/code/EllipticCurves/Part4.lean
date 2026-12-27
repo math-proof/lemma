@@ -38,25 +38,6 @@ attribute [instance] IsAlgebraicGroup.toIsTopologicalGroup
 open WeierstrassCurve
 
 
-namespace WeierstrassCurve
-
-variable {R : Type*} [CommRing R] (A B : R)
-
-section Theorem_23_16
-
-namespace WeierstrassCurve.Affine.Point
-
-variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} [DecidableEq F]
-
-namespace WeierstrassCurve.Affine.Point
-
-open WeierstrassCurve.Affine
-
-variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} [DecidableEq F]
-
-def nTorsionSubgroup (n : ℕ) : AddSubgroup G := (nsmulAddMonoidHom n : G →+ G).ker
-
-end WeierstrassCurve.Affine.Point
-end WeierstrassCurve.Affine.Point
-end Theorem_23_16
-end WeierstrassCurve
+@[expose]
+def nTorsionSubgroup {G : Type*} [AddCommGroup G] (n : ℕ) : AddSubgroup G :=
+  (nsmulAddMonoidHom n : G →+ G).ker

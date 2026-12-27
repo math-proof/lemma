@@ -193,8 +193,11 @@ theorem kwVectorPhaseCycle_chord_glue_lists
           kwVectorPhaseCycle (q.concat chord)) := by
   obtain ⟨pFirst, pTail, rfl⟩ := List.exists_cons_of_ne_nil hpne
   obtain ⟨qFirst, qTail, rfl⟩ := List.exists_cons_of_ne_nil hqne
+  have hpLast := List.getLast_eq_getLastD (a := pFirst) (l := pTail) hpne
+  have hqLast := List.getLast_eq_getLastD (a := qFirst) (l := qTail) hqne
   apply kwVectorPhaseCycle_chord_glue
-  simpa using hboundary
+  simpa [hpLast, hqLast, List.head_cons, List.getLastD_cons,
+    List.getLast?_cons, Option.getD_some] using hboundary
 
 
 theorem kwVectorPhaseCycle_chord_glue_lists_eq_neg_one

@@ -41,7 +41,7 @@ noncomputable section
 
 namespace ModularityTheorem
 
-open EllipticCurveLFunction EllipticCurveReduction NewformQExpansion ModularEllipticCurve
+open NewformQExpansion
 
 /-- The L-function of a newform: the Dirichlet L-series with coefficients
 `a_n ∈ ℂ`. -/

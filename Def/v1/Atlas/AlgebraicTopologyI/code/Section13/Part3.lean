@@ -1,4 +1,5 @@
 module
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section12.Subdivision
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section12
@@ -9,6 +10,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section13
 open Finset BigOperators Set Metric
+open CategoryTheory BarycentricSubdivision
 
 
 public section
@@ -27,7 +29,7 @@ namespace AlgebraicTopologyI
 `$^k` of the subdivision operator is chain-homotopic to the identity on
 `S_*(X)`. The witness is built by induction on `k`, composing the one-step
 subdivision chain homotopy with the previous iterate. -/
-def iteratedSubdivisionHomotopy (X : TopCat.{0}) (k : ℕ) :
+noncomputable def iteratedSubdivisionHomotopy (X : TopCat.{0}) (k : ℕ) :
     Homotopy
       (endoPow (subdivisionOperator.app X) k)
       (𝟙 (singularChainFunctorZ.obj X)) := by

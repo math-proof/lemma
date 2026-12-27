@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.CorridorSidesFromClusters
+import all Def.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths
+import all Def.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part2
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part4
 public import Def.StatisticalMechanics.Code.Percolation.CorridorSidesFromClusters
 

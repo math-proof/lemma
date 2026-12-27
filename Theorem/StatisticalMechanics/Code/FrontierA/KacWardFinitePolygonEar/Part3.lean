@@ -118,7 +118,7 @@ theorem KWStraightLineEmbedding.vectorTurnPhase_eq_turnPhase
         (embedding.vertex next.snd - embedding.vertex next.fst) =
       embedding.turnPhase dart next := by
   simpa only [kwVectorTurnPhase, kwAngleTurnPhase,
-    kwPrincipalHalfAnglePhase] using
+    kwPrincipalHalfAnglePhase, KWStraightLineEmbedding.dartAngle] using
       embedding.principalPhase_eq_turnPhase dart next
 
 
@@ -160,13 +160,16 @@ theorem KWStraightLineEmbedding.incident_collinear_sameRay
       ⟨hmid, embedding.vertex_injective.ne hBC.symm,
         embedding.vertex_injective.ne houter.symm⟩
     exact (embedding.vertex_not_strictly_between dart.symm next.snd
-      hBC.symm houter.symm hstrict).elim
+      (by simpa [SimpleGraph.Dart.symm] using hBC.symm)
+      (by simpa [SimpleGraph.Dart.symm] using houter.symm)
+      (by simpa [SimpleGraph.Dart.symm] using hstrict)).elim
   · have hstrict : Sbtw ℝ (embedding.vertex next.snd)
         (embedding.vertex dart.fst) (embedding.vertex dart.snd) :=
       ⟨hmid, embedding.vertex_injective.ne houter,
         embedding.vertex_injective.ne hAB⟩
     exact (embedding.vertex_not_strictly_between next.symm dart.fst
-      houter (by simpa only [hadj] using hAB) (by simpa only [hadj] using hstrict)).elim
+      houter (by simpa [SimpleGraph.Dart.symm, hadj] using hAB)
+      (by simpa [SimpleGraph.Dart.symm, hadj] using hstrict)).elim
 
 
 end StatMech.FrontierA

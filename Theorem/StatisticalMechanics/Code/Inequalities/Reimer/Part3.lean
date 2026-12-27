@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.BK.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.DisjointOccurrence.Part3
 public import Def.StatisticalMechanics.Code.Inequalities.Reimer.Part3
@@ -23,7 +25,7 @@ open ConfigSpace
 variable {E F : Type*}
 
 
-@[simp] lemma flipEquiv_apply (ω : ConfigSpace E) : flipEquiv ω = flipCfg ω := rfl
+@[simp] lemma flipEquiv_apply (ω : ConfigSpace E) : flipEquiv ω = flipCfg ω := by unfold flipEquiv; rfl
 
 
 lemma flipCfg_antitone {ω ω' : ConfigSpace E} (h : ω ≤ ω') : flipCfg ω' ≤ flipCfg ω := by

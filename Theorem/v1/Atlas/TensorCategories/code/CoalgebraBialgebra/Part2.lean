@@ -18,7 +18,9 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.CategoryTheory.Products.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part3
+public import Class.v1.Atlas.TensorCategories.code.CoalgebraBialgebra
+public import Instance.Comodule.Type.Type.Type
+public import Abbrev.TypeMax.Type.Type.Type
 public import Instance.RightComodule.Type.Type.Type
 set_option maxHeartbeats 400000
 

@@ -23,6 +23,7 @@ section PrincipalCrossedHom
 variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
 /-- The points of an elliptic curve over the algebraic closure $\bar k$: $E(\bar k)$. -/
+@[expose]
 def ECurvePointsAlgClosure (k : Type*) [Field k] (W : WeierstrassCurve k) :=
   (W.baseChange (AlgebraicClosure k)).toAffine.Point
 

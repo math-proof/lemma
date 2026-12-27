@@ -20,8 +20,10 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.EffectiveDivisors
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.EffectiveDivisors
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CanonicalDivisors
 public import Def.v1.Atlas.ArithmeticGeometry.code.CanonicalDivisors.Part2
-public import Class.v1.Atlas.ArithmeticGeometry.code.RiemannRoch.Part3
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.Divisors.Part3
+public import Class.RiemannRochData.Type.Type.Type.Field.Field.Algebra
 open scoped RestrictedProduct
+open ClosedPoint ClosedPoint.CurveWithOrd
 
 public section
 

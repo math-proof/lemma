@@ -10,13 +10,6 @@ namespace RealSimpleFunction.DisjointRepr
 
 open UnsignedSimpleFunction.IntegralWellDef
 
-/-- Single atoms are measurable -/
-lemma singleAtom_measurable {d k : ℕ} {E : Fin k → Set (EuclideanSpace' d)}
-    (hE : ∀ i, LebesgueMeasurable (E i)) (n : Fin (2^k)) :
-    LebesgueMeasurable (singleAtom E n) := by
-  simp only [singleAtom]
-  exact atom_measurable hE (fun i => Fin.elim0 i) ⟨n.val, by simp only [add_zero]; exact n.isLt⟩
-
 /-- On a point in singleAtom n, the original sum equals atomValue n -/
 lemma sum_indicator_eq_atomValue {d k : ℕ} (c : Fin k → ℝ) (E : Fin k → Set (EuclideanSpace' d))
     (n : Fin (2^k)) (x : EuclideanSpace' d) (hx : x ∈ singleAtom E n) :

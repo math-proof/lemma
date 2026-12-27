@@ -21,15 +21,7 @@ public import Notation.v1.Atlas.TheoryOfComputation.code.Reductions
 public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part3
 @[expose] public section
 
-namespace Decidability
-
 namespace TuringMachine
-
-variable {Γ : Type}
-
-namespace TuringMachine
-
-variable {Γ : Type}
 
 /-- The head movement directions `L` and `R` form a two-element `Fintype`. -/
 instance : Fintype Direction where
@@ -37,5 +29,3 @@ instance : Fintype Direction where
   complete := fun x => by cases x <;> simp
 
 end TuringMachine
-end TuringMachine
-end Decidability

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations
+import all Def.StatisticalMechanics.Code.IsingFK.FvES
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
@@ -39,7 +41,9 @@ theorem wiredColourEquiv_apply_val {q : ℕ} (b : Fin q) (ω : ConfigSpace (Sym2
     (v₀ : V) (hv₀ : bdry v₀)
     (σ : {σ : V → Fin q // ConstOnWired G bdry ω σ ∧ BoundaryFixed bdry b σ}) (x : V) :
     (wiredColourEquiv G bdry b ω v₀ hv₀ σ).1 ((wiredSub G bdry ω).connectedComponentMk x)
-      = σ.1 x := rfl
+      = σ.1 x := by
+  unfold wiredColourEquiv
+  rfl
 
 
 theorem sum_isingSpin : (∑ b : Fin 2, isingSpin b) = 0 := by

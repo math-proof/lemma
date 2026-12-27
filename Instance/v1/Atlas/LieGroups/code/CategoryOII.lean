@@ -24,17 +24,19 @@ universe uCatO
 
 universe u_V u_M u_P
 
-variable (R : Type*) [CommRing R]
-
-variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
-
-variable {R 𝔤}
+variable {L' M₁ M₂ : Type*} [LieRing L']
+  [AddCommGroup M₁] [LieRingModule L' M₁]
+  [AddCommGroup M₂] [LieRingModule L' M₂]
 
 noncomputable instance prodLieRingModule : LieRingModule L' (M₁ × M₂) where
   bracket x m := (⁅x, m.1⁆, ⁅x, m.2⁆)
   add_lie x y m := by ext <;> exact add_lie ..
   lie_add x m n := by ext <;> exact lie_add ..
   leibniz_lie x y m := by ext <;> [exact leibniz_lie x y m.1; exact leibniz_lie x y m.2]
+
+variable {R' : Type*} [CommRing R'] [LieAlgebra R' L']
+  [Module R' M₁] [LieModule R' L' M₁]
+  [Module R' M₂] [LieModule R' L' M₂]
 
 noncomputable instance prodLieModule : LieModule R' L' (M₁ × M₂) where
   smul_lie r x m := by ext <;> exact smul_lie ..

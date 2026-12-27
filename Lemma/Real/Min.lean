@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_9_2.Part2
+import Theorem.Analysis.Section_9_2
+import Abbrev.Chapter9.FunctionRealS
 open Chapter9
 
 

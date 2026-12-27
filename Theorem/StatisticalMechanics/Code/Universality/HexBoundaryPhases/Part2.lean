@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases.Part2
 
@@ -30,15 +32,15 @@ variable {D : HexDomain V} {P : D.InteriorPairing} {R : HexRegion}
   (H : HexPhaseData D P R)
 
 
-@[simp] theorem toRegionAssign_lam : H.toRegionAssign.lam = H.lam := rfl
+@[simp] theorem toRegionAssign_lam : H.toRegionAssign.lam = H.lam := by unfold toRegionAssign; rfl
 
-@[simp] theorem toRegionAssign_taup : H.toRegionAssign.taup = H.taup := rfl
+@[simp] theorem toRegionAssign_taup : H.toRegionAssign.taup = H.taup := by unfold toRegionAssign; rfl
 
-@[simp] theorem toRegionAssign_taum : H.toRegionAssign.taum = H.taum := rfl
+@[simp] theorem toRegionAssign_taum : H.toRegionAssign.taum = H.taum := by unfold toRegionAssign; rfl
 
-@[simp] theorem toRegionAssign_ups : H.toRegionAssign.ups = H.ups := rfl
+@[simp] theorem toRegionAssign_ups : H.toRegionAssign.ups = H.ups := by unfold toRegionAssign; rfl
 
-@[simp] theorem toRegionAssign_Fa : H.toRegionAssign.Fa = H.Fa := rfl
+@[simp] theorem toRegionAssign_Fa : H.toRegionAssign.Fa = H.Fa := by unfold toRegionAssign; rfl
 
 end HexPhaseData
 

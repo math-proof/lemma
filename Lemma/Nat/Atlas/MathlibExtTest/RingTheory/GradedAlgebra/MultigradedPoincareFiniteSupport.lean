@@ -5,41 +5,38 @@ open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits
 
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 /--
 [basisFinite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean)
 -/
-@[path]
-private lemma basisFinite (i : ℕ) : Finite (ι i) :=
+lemma basisFinite (i : ℕ) : Finite (ι i) :=
   inferInstance
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 /--
 [basisEmptyAbove](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean)
 -/
-@[path]
-private lemma basisEmptyAbove (i : ℕ) (_ : 0 < i) : IsEmpty (ι i) :=
+lemma basisEmptyAbove (i : ℕ) (_ : 0 < i) : IsEmpty (ι i) :=
   inferInstance
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 /--
 [poincareCoefficients_finiteSupport](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean)
 basis index type is empty, hence finite and empty above bound `0`. -/
-@[path]
-private theorem poincareCoefficients_finiteSupport :
+lemma poincareCoefficients_finiteSupport :
   Function.HasFiniteSupport (MetaMathlibExt.multigradedPoincareCoefficients bc) :=
   MetaMathlibExt.multigradedPoincareCoefficients_hasFiniteSupport_of_finiteResolution
     bc 0 basisFinite basisEmptyAbove
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-27

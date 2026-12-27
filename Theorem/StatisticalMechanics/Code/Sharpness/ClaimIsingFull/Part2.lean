@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsing
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsing.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Sharpness.ClaimIsing.Part2

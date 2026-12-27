@@ -1,5 +1,10 @@
 module
-public import Structure.v1.Atlas.DifferentialAnalysis.code.CompactSobolevEmbedding.Part2
+public import Def.v1.Atlas.DifferentialAnalysis.code.SobolevEmbedding.Part5
+public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevEmbedding
+public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.WeightedSobolevSchwartz
+public import Def.v1.Atlas.DifferentialAnalysis.code.WeightedSobolevSchwartz
+public import Instance.v1.Atlas.DifferentialAnalysis.code.CompactSobolevEmbedding
+public import Structure.SchwartzWeightedSobolev.MemAllWeightedSobolev.FunctionEuclideanSpaceRealFin_Complex.WeightedSobolevSpace.All_EqToFunS
 @[expose] public section
 
 

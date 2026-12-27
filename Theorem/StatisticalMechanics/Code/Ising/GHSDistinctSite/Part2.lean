@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSDistinctSite
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -32,7 +33,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 theorem ghsQFactor_eq (q : ConfigSpace V) (o x y : V) :
     ghsQFactor q o x y
-      = 1 - spin q x * spin q y - spin q o * spin q y - spin q o * spin q x := rfl
+      = 1 - spin q x * spin q y - spin q o * spin q y - spin q o * spin q x := by
+  unfold ghsQFactor
+  rfl
 
 
 theorem ghsQFactor_const_one (o x y : V) :

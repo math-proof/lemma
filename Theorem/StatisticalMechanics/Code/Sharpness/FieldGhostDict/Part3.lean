@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
@@ -36,7 +38,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
-@[simp] theorem flipV_apply (s : ConfigSpace V) (v : V) : flipV s v = ! s v := rfl
+@[simp] theorem flipV_apply (s : ConfigSpace V) (v : V) : flipV s v = ! s v := by
+  unfold flipV
+  rfl
 
 
 theorem spin_flipV (s : ConfigSpace V) (v : V) : spin (flipV s) v = - spin s v := by

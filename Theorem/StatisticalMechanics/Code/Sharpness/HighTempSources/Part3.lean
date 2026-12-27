@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.KWSelfDuality.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.CurrentRep.Part5
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part4

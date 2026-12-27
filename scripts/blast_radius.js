@@ -116,7 +116,17 @@ export function buildCallerGraph(files = listRepoLeanFiles()) {
   const modules = new Set(paths.keys());
   for (const file of files) {
     const module = moduleOf(file);
-    for (const imported of parseImports(fs.readFileSync(file, 'utf8'))) {
+    let source;
+    try {
+      source = fs.readFileSync(file, 'utf8');
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      paths.delete(module);
+      modules.delete(module);
+      reverse.delete(module);
+      continue;
+    }
+    for (const imported of parseImports(source)) {
       if (!modules.has(imported)) continue;
       addEdge(reverse, imported, module);
     }

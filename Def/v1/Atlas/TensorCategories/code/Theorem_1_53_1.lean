@@ -34,6 +34,8 @@ field `k`. -/
 def cartanMatrixOverField (C_mat : ι → ι → ℕ) : Matrix ι ι k :=
   Matrix.of (fun i j => (C_mat i j : k))
 
+variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
+
 /-- Left quantum trace of a morphism `a : V → V**` in a rigid monoidal category,
 defined via the coevaluation and evaluation as
 `η_V ≫ (a ▷ Vᘁ) ≫ ε_(Vᘁ, V**)`. -/

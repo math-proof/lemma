@@ -1,29 +1,22 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
-
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public section
-
 open DifferentialFormSpace
 
 
 /--
 [hodge_conjugation_symmetry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma hodge_conjugation_symmetry
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem hodge_conjugation_symmetry
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
+  (S : SymplecticManifold Ω VF) (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J)
   [hH : @HasHodgeNumbers Ω VF inst]
-  {p q : ℕ}
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J) :
+  (p q : ℕ) :
 -- imply
   hH.hodge p q = hH.hodge q p :=
 -- proof
@@ -32,18 +25,14 @@ lemma hodge_conjugation_symmetry
 /--
 [betti_eq_sum_hodge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma betti_eq_sum_hodge
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem betti_eq_sum_hodge
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
+  (S : SymplecticManifold Ω VF) (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J)
   [hH : @HasHodgeNumbers Ω VF inst]
-  {k : ℕ}
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J) :
+  (k : ℕ) :
 -- imply
   hH.betti k = (Finset.range (k + 1)).sum (fun p => hH.hodge p (k - p)) :=
 -- proof
@@ -52,8 +41,7 @@ lemma betti_eq_sum_hodge
 /--
 [compact_kahler_odd_betti_even](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma compact_kahler_odd_betti_even
+theorem compact_kahler_odd_betti_even
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
@@ -106,8 +94,7 @@ lemma compact_kahler_odd_betti_even
 /--
 [sqrt_div_eq_div_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma sqrt_div_eq_div_sqrt
+theorem sqrt_div_eq_div_sqrt
   {C : ℝ}
   {k : ℕ}
 -- given
@@ -121,11 +108,7 @@ lemma sqrt_div_eq_div_sqrt
 /--
 [nat_rpow_one_third_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma nat_rpow_one_third_le
-  {k : ℕ}
--- given
-  (hk : 1 ≤ k) :
+theorem nat_rpow_one_third_le (k : ℕ) (hk : 1 ≤ k) :
 -- imply
   (k : ℝ) ^ ((1:ℝ)/3) ≤ (k : ℝ) := by
 -- proof
@@ -136,12 +119,7 @@ lemma nat_rpow_one_third_le
 /--
 [exp_neg_linear_le_exp_neg_cuberoot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma exp_neg_linear_le_exp_neg_cuberoot
-  {lam : ℝ}
-  {k : ℕ}
--- given
-  (hlam : 0 < lam) :
+theorem exp_neg_linear_le_exp_neg_cuberoot (lam : ℝ) (hlam : 0 < lam) (k : ℕ) :
 -- imply
   Real.exp (-lam * (k : ℝ) / 3) ≤ Real.exp (-(lam / 3) * (k : ℝ) ^ ((1:ℝ)/3)) := by
 -- proof
@@ -154,8 +132,7 @@ lemma exp_neg_linear_le_exp_neg_cuberoot
 /--
 [IsExponentiallyClose.to_cube_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma IsExponentiallyClose.to_cube_root
+theorem IsExponentiallyClose.to_cube_root
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {wdn : WeightedDerivSupNorm Ω (inst := inst)}
@@ -163,19 +140,18 @@ lemma IsExponentiallyClose.to_cube_root
 -- given
   (h : IsExponentiallyClose wdn fam fam') :
 -- imply
-  IsExponentiallyCloseCubeRoot wdn fam fam' where same_bundle :=
--- proof
-  h.same_bundle
-    exp_close_all_derivs := by
-      obtain ⟨lam, hlam_pos, h_all⟩ := h.exp_close_all_derivs
-      refine ⟨lam / 3, div_pos hlam_pos (by linarith : (0:ℝ) < 3), ?_⟩
-      intro r
-      obtain ⟨C_r, hC_pos, h_bound⟩ := h_all r
-      refine ⟨C_r, hC_pos, ?_⟩
-      intro k p
-      calc wdn.weighted_supnorm k r (fam.section_ k p - fam'.section_ k p)
+  IsExponentiallyCloseCubeRoot wdn fam fam' where
+  same_bundle := h.same_bundle
+  exp_close_all_derivs := by
+    obtain ⟨lam, hlam_pos, h_all⟩ := h.exp_close_all_derivs
+    refine ⟨lam / 3, div_pos hlam_pos (by linarith : (0:ℝ) < 3), ?_⟩
+    intro r
+    obtain ⟨C_r, hC_pos, h_bound⟩ := h_all r
+    refine ⟨C_r, hC_pos, ?_⟩
+    intro k p
+    calc wdn.weighted_supnorm k r (fam.section_ k p - fam'.section_ k p)
         ≤ C_r * Real.exp (-lam * (k : ℝ) / 3) := h_bound k p
-        _ ≤ C_r * Real.exp (-(lam / 3) * (k : ℝ) ^ ((1:ℝ)/3)) := by
+      _ ≤ C_r * Real.exp (-(lam / 3) * (k : ℝ) ^ ((1:ℝ)/3)) := by
           apply mul_le_mul_of_nonneg_left
           · exact exp_neg_linear_le_exp_neg_cuberoot lam hlam_pos k
           · exact le_of_lt hC_pos
@@ -183,20 +159,21 @@ lemma IsExponentiallyClose.to_cube_root
 /--
 [spectral_gap_from_curvature_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma spectral_gap_from_curvature_bound
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [IsCompactSymplectic Ω VF]
-  [HasLieBracket Ω VF]
-  {greenCorrection : ℕ → Ω 0 → Ω 0}
-  {C_geom : ℝ}
--- given
+theorem spectral_gap_from_curvature_bound
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  [IsCompactSymplectic Ω VF] [HasLieBracket Ω VF]
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (hC_pos : C_geom > 0)
-  (hcurv_bound : ∀ (k : ℕ) (s : Ω 0), (k : ℝ) > C_geom → l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ 1 / ((k : ℝ) - C_geom) * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s)))
-  (hgeneral_bound : ∀ (k : ℕ), k ≠ 0 → ∀ (s : Ω 0), ∃ (B : ℝ), B > 0 ∧ l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ B * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s))) :
+  (greenCorrection : ℕ → Ω 0 → Ω 0)
+  (C_geom : ℝ) (hC_pos : C_geom > 0)
+  (hcurv_bound : ∀ (k : ℕ) (s : Ω 0), (k : ℝ) > C_geom →
+    l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤
+      1 / ((k : ℝ) - C_geom) *
+        (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s)))
+  (hgeneral_bound : ∀ (k : ℕ), k ≠ 0 → ∀ (s : Ω 0),
+    ∃ (B : ℝ), B > 0 ∧
+      l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤
+        B * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s))) :
 -- imply
   ∀ (k : ℕ) (_hk : k ≠ 0) (s : Ω 0), ∃ (c : ℝ), c > 0 ∧ l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ c / (k : ℝ) * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s)) := by
 -- proof
@@ -227,17 +204,14 @@ lemma spectral_gap_from_curvature_bound
 /--
 [green_corrected_family_is_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma green_corrected_family_is_holomorphic
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem green_corrected_family_is_holomorphic
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {gci : GreenCorrectionInput wdn l2 dol fam}
--- given
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (fam : ApproxHolomorphicSectionFamily (inst := inst)) :
+  (fam : ApproxHolomorphicSectionFamily (inst := inst))
+  (gci : GreenCorrectionInput wdn l2 dol fam) :
 -- imply
   IsHolomorphicFamily dol (correctedFamily wdn l2 dol fam gci) := by
 -- proof
@@ -254,17 +228,14 @@ lemma green_corrected_family_is_holomorphic
 /--
 [green_correction_exp_close](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma green_correction_exp_close
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem green_correction_exp_close
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {gci : GreenCorrectionInput wdn l2 dol fam}
--- given
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (fam : ApproxHolomorphicSectionFamily (inst := inst)) :
+  (fam : ApproxHolomorphicSectionFamily (inst := inst))
+  (gci : GreenCorrectionInput wdn l2 dol fam) :
 -- imply
   IsExponentiallyCloseCubeRoot wdn fam (correctedFamily wdn l2 dol fam gci) := by
 -- proof
@@ -296,16 +267,12 @@ lemma green_correction_exp_close
 /--
 [gaussian_peak_sections_exist_sorry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma gaussian_peak_sections_exist_sorry
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem gaussian_peak_sections_exist_sorry
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {S : SymplecticManifold Ω VF}
-  [HasGaussianPeakData Ω S J _hcompat]
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hcompat : IsCompatibleACS S J) :
+  (S : SymplecticManifold Ω VF) (J : AlmostComplexStr (inst := inst))
+  (_hcompat : IsCompatibleACS S J)
+  [HasGaussianPeakData Ω S J _hcompat] :
 -- imply
   ∃ (fam : ApproxHolomorphicSectionFamily (inst := inst)), IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧ ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) := by
 -- proof
@@ -335,18 +302,14 @@ lemma gaussian_peak_sections_exist_sorry
 /--
 [donaldson_prop1_legacy_internal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma donaldson_prop1_legacy_internal
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem donaldson_prop1_legacy_internal
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  [hpd : HasDonaldsonProofData Ω S J _hcompat]
--- given
-  (J : AlmostComplexStr (inst := inst))
+  (S : SymplecticManifold Ω VF) (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
-  (_hcompat : IsCompatibleACS S J) :
+  (_hcompat : IsCompatibleACS S J)
+  [hpd : HasDonaldsonProofData Ω S J _hcompat] :
 -- imply
   ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily hpd.dol fam' ∧ IsExponentiallyCloseCubeRoot hpd.wdn fam fam') := by
 -- proof
@@ -372,18 +335,13 @@ lemma donaldson_prop1_legacy_internal
 /--
 [donaldson_gaussian_peak_sections](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma donaldson_gaussian_peak_sections
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem donaldson_gaussian_peak_sections
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  [HasGaussianPeakData Ω S J _hcompat]
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J)
-  (_hcompat : IsCompatibleACS S J) :
+  (S : SymplecticManifold Ω VF) (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J) (_hcompat : IsCompatibleACS S J)
+  [HasGaussianPeakData Ω S J _hcompat] :
 -- imply
   ∃ (fam : ApproxHolomorphicSectionFamily (inst := inst)), IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧ ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) :=
 -- proof
@@ -392,8 +350,7 @@ lemma donaldson_gaussian_peak_sections
 /--
 [donaldson_proposition_1_with_hypotheses](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma donaldson_proposition_1_with_hypotheses
+theorem donaldson_proposition_1_with_hypotheses
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
@@ -463,8 +420,7 @@ set_option maxHeartbeats 800000 in
 /--
 [donaldson_proposition_1_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahler.lean)
 -/
-@[path]
-lemma donaldson_proposition_1_book
+theorem donaldson_proposition_1_book
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
@@ -579,13 +535,11 @@ private lemma derive_correction_l2_exp_bound_eq
 -/
 @[path]
 private lemma weitzenbock_uniform_constant_pos_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [wb : HasWeitzenbockDecomp Ω l2 dol]
--- given
   (l2 : L2NormSpace Ω (inst := inst))
-  (dol : DolbeaultOps (inst := inst)) :
+  (dol : DolbeaultOps (inst := inst))
+  [wb : HasWeitzenbockDecomp Ω l2 dol] :
 -- imply
   weitzenbock_uniform_constant_axiom l2 dol > 0 := by
 -- proof
@@ -596,13 +550,11 @@ private lemma weitzenbock_uniform_constant_pos_eq
 -/
 @[path]
 private lemma weitzenbock_uniform_l2_bound_axiom_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [wb : HasWeitzenbockDecomp Ω l2 dol]
--- given
   (l2 : L2NormSpace Ω (inst := inst))
-  (dol : DolbeaultOps (inst := inst)) :
+  (dol : DolbeaultOps (inst := inst))
+  [wb : HasWeitzenbockDecomp Ω l2 dol] :
 -- imply
   ∀ (k : ℕ) (_hk : k ≠ 0) (s : Ω 0), l2.l2norm ((weitzenbock_green_operator_axiom l2 dol).greenCorrection k s) * l2.l2norm ((weitzenbock_green_operator_axiom l2 dol).greenCorrection k s) ≤ (weitzenbock_uniform_constant_axiom l2 dol) / (k : ℝ) * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s)) := by
 -- proof
@@ -668,16 +620,14 @@ private lemma derive_gaussian_l2_bound'_eq
 -/
 @[path]
 private lemma cauchy_estimates_for_green_op'_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [HasWeitzenbockDecomp Ω l2 dol]
-  [hpde : HasDonaldsonPDEData Ω wdn l2 dol]
-  {greenOp : HasGreenOperator Ω l2 dol}
--- given
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
-  (dol : DolbeaultOps (inst := inst)) :
+  (dol : DolbeaultOps (inst := inst))
+  [HasWeitzenbockDecomp Ω l2 dol]
+  [hpde : HasDonaldsonPDEData Ω wdn l2 dol]
+  (greenOp : HasGreenOperator Ω l2 dol) :
 -- imply
   ∀ (r : ℕ), ∃ (C_r : ℝ), C_r > 0 ∧ ∀ (k : ℕ) (s : Ω 0), wdn.weighted_supnorm k r (greenOp.greenCorrection k s) ≤ C_r * l2.l2norm (greenOp.greenCorrection k s) := by
 -- proof
@@ -688,15 +638,13 @@ private lemma cauchy_estimates_for_green_op'_eq
 -/
 @[path]
 private lemma gaussian_decay_delbar_axiom_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [HasWeitzenbockDecomp Ω l2 dol]
-  [HasDonaldsonPDEData Ω wdn l2 dol]
--- given
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
+  [HasWeitzenbockDecomp Ω l2 dol]
+  [HasDonaldsonPDEData Ω wdn l2 dol]
   (fam : ApproxHolomorphicSectionFamily (inst := inst)) :
 -- imply
   ∃ (C_g : ℝ) (lam : ℝ), C_g > 0 ∧ lam > 0 ∧ ∀ (k : ℕ) (p : VF), l2.l2norm (dol.delbar (fam.section_ k p)) ≤ C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3)) := by
@@ -708,15 +656,13 @@ private lemma gaussian_decay_delbar_axiom_eq
 -/
 @[path]
 private lemma cauchy_estimates_axiom_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [HasWeitzenbockDecomp Ω l2 dol]
-  [HasDonaldsonPDEData Ω wdn l2 dol]
--- given
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
-  (dol : DolbeaultOps (inst := inst)) :
+  (dol : DolbeaultOps (inst := inst))
+  [HasWeitzenbockDecomp Ω l2 dol]
+  [HasDonaldsonPDEData Ω wdn l2 dol] :
 -- imply
   ∀ (r : ℕ), ∃ (C_r : ℝ), C_r > 0 ∧ ∀ (k : ℕ) (s : Ω 0), wdn.weighted_supnorm k r ((weitzenbock_green_operator_axiom l2 dol).greenCorrection k s) ≤ C_r * l2.l2norm ((weitzenbock_green_operator_axiom l2 dol).greenCorrection k s) := by
 -- proof
@@ -727,15 +673,13 @@ private lemma cauchy_estimates_axiom_eq
 -/
 @[path]
 private lemma correction_hol_at_zero_axiom_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [HasWeitzenbockDecomp Ω l2 dol]
-  [hpde : HasDonaldsonPDEData Ω _wdn l2 dol]
--- given
   (_wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
+  [HasWeitzenbockDecomp Ω l2 dol]
+  [hpde : HasDonaldsonPDEData Ω _wdn l2 dol]
   (fam : ApproxHolomorphicSectionFamily (inst := inst)) :
 -- imply
   ∀ (p : VF), dol.delbar (fam.section_ 0 p + (weitzenbock_green_operator_axiom l2 dol).greenCorrection 0 (fam.section_ 0 p)) = 0 := by
@@ -762,22 +706,19 @@ private lemma correction_bundle_eq_axiom_eq
 -/
 @[path]
 private lemma correction_l2_zero_edge_axiom_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  [HasWeitzenbockDecomp Ω l2 dol]
-  [hpde : HasDonaldsonPDEData Ω _wdn l2 dol]
-  {c_G : ℝ}
-  {C_g : ℝ}
-  {lam : ℝ}
--- given
   (_wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
+  [HasWeitzenbockDecomp Ω l2 dol]
+  [hpde : HasDonaldsonPDEData Ω _wdn l2 dol]
   (fam : ApproxHolomorphicSectionFamily (inst := inst))
-  (_hCg_pos : C_g > 0)
-  (_hlam_pos : lam > 0)
-  (_h_gauss : ∀ (k : ℕ) (p : VF), l2.l2norm (dol.delbar (fam.section_ k p)) ≤ C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3))) :
+  (c_G : ℝ) (C_g : ℝ) (lam : ℝ)
+  (_hCg_pos : C_g > 0) (_hlam_pos : lam > 0)
+  (_h_gauss : ∀ (k : ℕ) (p : VF),
+    l2.l2norm (dol.delbar (fam.section_ k p)) ≤
+      C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3))) :
 -- imply
   ∀ (p : VF), l2.l2norm ((weitzenbock_green_operator_axiom l2 dol).greenCorrection 0 (fam.section_ 0 p)) ≤ Real.sqrt c_G * C_g * Real.exp (-lam * (0 : ℝ) ^ ((1 : ℝ) / 3)) := by
 -- proof
@@ -788,15 +729,13 @@ private lemma correction_l2_zero_edge_axiom_eq
 -/
 @[path]
 private lemma correction_l2_exp_bound_from_spectral_gap_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {pde : GreenCorrectionPDEAxioms wdn l2 dol fam}
--- given
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (fam : ApproxHolomorphicSectionFamily (inst := inst)) :
+  (fam : ApproxHolomorphicSectionFamily (inst := inst))
+  (pde : GreenCorrectionPDEAxioms wdn l2 dol fam) :
 -- imply
   ∃ (C_l2 : ℝ) (lam_l2 : ℝ), C_l2 > 0 ∧ lam_l2 > 0 ∧ ∀ (k : ℕ) (p : VF), l2.l2norm (pde.greenCorrection k (fam.section_ k p)) ≤ C_l2 * Real.exp (-lam_l2 * (k : ℝ) ^ ((1 : ℝ) / 3)) := by
 -- proof

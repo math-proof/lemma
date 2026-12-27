@@ -18,10 +18,10 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace ContCrossedHom
+namespace GaloisCohomology.ContCrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
-    [TopologicalSpace G] [TopologicalSpace A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
+    [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
 
 /-- Zero on `ContCrossedHom`. -/
 instance : Zero (ContCrossedHom G A) := ⟨zero⟩
@@ -32,4 +32,4 @@ instance : Add (ContCrossedHom G A) := ⟨add⟩
 /-- Pointwise negation on `ContCrossedHom`. -/
 instance : Neg (ContCrossedHom G A) := ⟨neg⟩
 
-end ContCrossedHom
+end GaloisCohomology.ContCrossedHom

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.jc_leafremoval
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.EarContraction.Part9
 public import Def.StatisticalMechanics.Code.Walls.jc_leafremoval

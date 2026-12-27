@@ -27,7 +27,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.Algebra.Lie.Weights.RootSystem
-public import Structure.v1.Atlas.LieGroups.code.BorelWeil.Part4
+public import Def.v1.Atlas.LieGroups.code.BorelWeil.Part3
+public import Structure.CoadjointOrbitData.Type.Group.Function_Simeq.All_Eq_U2045Ad.Function_FunctionFunctionS.All_EqCoadjointAction
 
 @[expose] public section
 

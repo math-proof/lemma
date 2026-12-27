@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexSurgerySeams
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnEndgame

@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part7
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part6
 public import Mathlib
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section1
@@ -27,6 +29,9 @@ namespace Excision
 open AlgebraicTopology Set
 
 noncomputable section
+variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞]
+  {𝒜 ℬ 𝒳 : 𝒞} (φ : 𝒜 ⟶ 𝒳) (ψ : ℬ ⟶ 𝒳)
+
 
 attribute [instance] subspaceChainInclusion_mono
 

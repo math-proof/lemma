@@ -1,7 +1,9 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeIsingAdapter
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Abbrev.StatisticalMechanics.Code.FrontierA.Z2GaugeThinBox.Part2
+public import Instance.StatisticalMechanics.Code.FrontierA.Z2GaugeThinBox.Part2
+public import Abbrev.FrontierA.Type.Nat
+public import Abbrev.FrontierA.Type
 open scoped BigOperators
 open Finset
 set_option linter.unusedSectionVars false

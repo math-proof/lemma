@@ -45,7 +45,7 @@ theorem polesInFundParallelogram_finite
     rw [Metric.isBounded_iff_subset_closedBall α]
     refine ⟨‖L.ω₁‖ + ‖L.ω₂‖, ?_⟩
     intro z hz
-    rw [L.mem_fundamentalParallelogram_iff] at hz
+    rw [mem_fundamentalParallelogram_iff] at hz
     obtain ⟨t₁, t₂, ht₁_nn, ht₁_lt, ht₂_nn, ht₂_lt, rfl⟩ := hz
     rw [Metric.mem_closedBall, dist_eq_norm]
     have hsub : α + t₁ • L.ω₁ + t₂ • L.ω₂ - α = t₁ • L.ω₁ + t₂ • L.ω₂ := by abel

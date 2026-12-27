@@ -23,6 +23,7 @@ universe u v
 section CommGroupLemmas
 
 variable {A : Type*} [CommGroup A]
+variable {G : Type*} [Group G]
 
 /-- Rearrangement lemma: `a * b * c * d⁻¹ * e⁻¹ = 1` is equivalent to `e * d = a * b * c`
 in a commutative group. -/
@@ -35,6 +36,7 @@ lemma prod5_eq_one_iff {a b c d e : A} :
   exact div_eq_one
 
 /-- `d¹` of the pointwise inverse of a 1-cochain is the pointwise inverse of `d¹`. -/
+
 lemma d1_inv (η : Cochain1 G A) (g h : G) :
     d1 G A (fun x => (η x)⁻¹) g h = (d1 G A η g h)⁻¹ := by
   simp [d1, mul_inv_rev, mul_comm, inv_inv]

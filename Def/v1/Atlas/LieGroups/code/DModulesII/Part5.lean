@@ -24,7 +24,7 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Topology.Irreducible
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
-public import Class.v1.Atlas.LieGroups.code.DModulesII.Part3
+public import Class.DModulesII.IsAntidominant.Type.Field.Type.Set.Function_Function.𝔥star
 
 @[expose] public section
 
@@ -34,6 +34,8 @@ open CategoryTheory
 namespace DModulesII
 
 section DAffine
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u_dxmod u_aag
 

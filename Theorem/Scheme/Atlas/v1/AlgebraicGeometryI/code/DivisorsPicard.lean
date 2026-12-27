@@ -13,7 +13,6 @@ namespace DivisorsPicard
 /--
 [pic_eq_divC_mod_principal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem pic_eq_divC_mod_principal
   {A : Type*}
   [CommRing A]
@@ -34,7 +33,6 @@ namespace DivisorsPicard
 /--
 [ufd_dedekind_is_pid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem ufd_dedekind_is_pid
   {R : Type*}
   [CommRing R]
@@ -52,7 +50,6 @@ namespace DivisorsPicard
 /--
 [classGroup_subsingleton_of_ufd_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem classGroup_subsingleton_of_ufd_dedekind
   {R : Type*}
   [CommRing R]
@@ -62,7 +59,7 @@ theorem classGroup_subsingleton_of_ufd_dedekind
 -- imply
   Subsingleton (ClassGroup R) := by
 -- proof
-  haveI : IsPrincipalIdealRing R := ufd_dedekind_is_pid R
+  haveI : IsPrincipalIdealRing R := ufd_dedekind_is_pid (R := R)
   rw [← Fintype.card_le_one_iff_subsingleton]
   exact Nat.le_of_eq card_classGroup_eq_one
 
@@ -73,7 +70,6 @@ namespace DivisorsPicard
 /--
 [ufd_prime_contains_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem ufd_prime_contains_prime
   {R : Type*}
   [CommRing R]
@@ -95,7 +91,6 @@ namespace DivisorsPicard
 /--
 [weilCartierFactorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem weilCartierFactorization
   {R : Type*}
   [CommRing R]
@@ -114,8 +109,6 @@ theorem weilCartierFactorization
   have key := FractionalIdeal.finprod_heightOneSpectrum_factorization' (K := K) hI
   simp only [cartierToWeilDivisor, Finsupp.ofSupportFinite_coe] at key ⊢
   exact key
-variable (R : Type*) [CommRing R] [IsDomain R] [IsDedekindDomain R]
-  (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] in
 
 end DivisorsPicard
 
@@ -124,7 +117,6 @@ namespace DivisorsPicard
 /--
 [dvr_is_ufd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem dvr_is_ufd
   {R : Type*}
   [CommRing R]
@@ -150,7 +142,6 @@ namespace DivisorsPicard
 /--
 [dvr_is_pid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem dvr_is_pid
   {R : Type*}
   [CommRing R]
@@ -176,7 +167,6 @@ namespace DivisorsPicard
 /--
 [dedekind_isLocallyFactorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem dedekind_isLocallyFactorial
   {R : Type*}
   [CommRing R]
@@ -210,16 +200,7 @@ namespace DivisorsPicard
 /--
 [ufd_height_one_prime_isPrincipal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem ufd_height_one_prime_isPrincipal
-  {R : Type*}
-  [CommRing R]
-  [IsDomain R]
-  [IsDedekindDomain R]
-  {R : Type*}
-  [CommRing R]
-  [IsDomain R]
-  [IsDedekindDomain R]
   {R : Type*}
   [CommRing R]
   [UniqueFactorizationMonoid R]
@@ -246,16 +227,7 @@ namespace DivisorsPicard
 /--
 [ideal_locally_principal_of_locally_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem ideal_locally_principal_of_locally_factorial
-  {R : Type*}
-  [CommRing R]
-  [IsDomain R]
-  [IsDedekindDomain R]
-  {R : Type*}
-  [CommRing R]
-  [IsDomain R]
-  [IsDedekindDomain R]
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -293,9 +265,7 @@ theorem ideal_locally_principal_of_locally_factorial
       have hJcomap_prime : (J.comap (algebraMap R (Localization.AtPrime P))).IsPrime :=
         Ideal.IsPrime.comap (algebraMap R (Localization.AtPrime P))
       have hJcomap_le : J.comap (algebraMap R (Localization.AtPrime P)) ≤ I := by
-        calc J.comap (algebraMap R (Localization.AtPrime P))
-          ≤ (I.map (algebraMap R (Localization.AtPrime P))).comap
-            (algebraMap R (Localization.AtPrime P)) := Ideal.comap_mono hJle
+        calc J.comap (algebraMap R (Localization.AtPrime P)) ≤ (I.map (algebraMap R (Localization.AtPrime P))).comap (algebraMap R (Localization.AtPrime P)) := Ideal.comap_mono hJle
           _ = I := IsLocalization.comap_map_of_isPrime_disjoint P.primeCompl _ hI hdisj
       have hJcomap_ne : J.comap (algebraMap R (Localization.AtPrime P)) ≠ ⊥ := by
         intro h; apply hJne
@@ -304,9 +274,7 @@ theorem ideal_locally_principal_of_locally_factorial
           (IsLocalization.map_comap P.primeCompl (Localization.AtPrime P) J).symm
         rw [this, h, Ideal.map_bot]
       have heq := @hht1 _ hJcomap_prime hJcomap_le hJcomap_ne
-      calc J = (J.comap (algebraMap R (Localization.AtPrime P))).map
-        (algebraMap R (Localization.AtPrime P)) :=
-        (IsLocalization.map_comap P.primeCompl (Localization.AtPrime P) J).symm
+      calc J = (J.comap (algebraMap R (Localization.AtPrime P))).map (algebraMap R (Localization.AtPrime P)) := (IsLocalization.map_comap P.primeCompl (Localization.AtPrime P) J).symm
         _ = I.map (algebraMap R (Localization.AtPrime P)) := by rw [heq]
     exact @ufd_height_one_prime_isPrincipal _ _ hUFD _ hImap_prime hImap_ne hImap_min
   ·
@@ -322,7 +290,6 @@ namespace DivisorsPicard
 /--
 [ideal_locally_principal_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem ideal_locally_principal_dedekind
   {R : Type*}
   [CommRing R]
@@ -345,7 +312,7 @@ theorem ideal_locally_principal_dedekind
   Submodule.IsPrincipal (I.map (algebraMap R (Localization.AtPrime P))) := by
 -- proof
   haveI : IsDiscreteValuationRing (Localization.AtPrime P) :=
-    dedekind_localization_dvr R P hP
+    dedekind_localization_dvr R P (hP := ⟨hP⟩)
   haveI : IsPrincipalIdealRing (Localization.AtPrime P) := inferInstance
   exact IsPrincipalIdealRing.principal _
 
@@ -356,7 +323,6 @@ namespace DivisorsPicard
 /--
 [classGroup_measures_weil_cartier_obstruction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem classGroup_measures_weil_cartier_obstruction
   {R : Type*}
   [CommRing R]
@@ -385,7 +351,6 @@ namespace DivisorsPicard
 /--
 [pic_affine_line_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem pic_affine_line_trivial
   {R : Type*}
   [CommRing R]
@@ -409,7 +374,6 @@ namespace DivisorsPicard
 /--
 [power_series_ufd_of_pid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem power_series_ufd_of_pid
   {R : Type*}
   [CommRing R]
@@ -435,7 +399,6 @@ namespace DivisorsPicard
 /--
 [classNumber_one_of_pid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem classNumber_one_of_pid
   {R : Type*}
   [CommRing R]
@@ -461,7 +424,6 @@ namespace DivisorsPicard
 /--
 [classGroup_trivial_iff_pid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem classGroup_trivial_iff_pid
   {R : Type*}
   [CommRing R]
@@ -488,7 +450,6 @@ namespace DivisorsPicard
 /--
 [fg_torsionfree_free_of_pid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem fg_torsionfree_free_of_pid
   {R : Type*}
   [CommRing R]
@@ -520,7 +481,6 @@ namespace DivisorsPicard
 /--
 [mem_principalCartierDivisors_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DivisorsPicard.lean)
 -/
-@[path]
 theorem mem_principalCartierDivisors_iff
   {R : Type*}
   [CommRing R]

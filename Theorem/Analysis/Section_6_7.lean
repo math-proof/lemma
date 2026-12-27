@@ -30,9 +30,20 @@ namespace Chapter6
 open Sequence Real
 
 theorem Real.eq_lim_of_rat (α:ℝ) : ∃ q: ℕ → ℚ, ((fun n ↦ (q n:ℝ)):Sequence).TendsTo α := by
-  choose q hcauchy hLIM using (Chapter5.Real.equivR.symm α).eq_lim; use q
-  apply lim_eq_LIM at hcauchy
-  simp only [←hLIM, Equiv.apply_symm_apply] at hcauchy
-  convert hcauchy; aesop
+  have approx (n : ℕ) : ∃ q : ℚ, α < q ∧ (q : ℝ) < α + 1 / (n + 1 : ℝ) :=
+    exists_rat_btwn (lt_add_of_pos_right α (by positivity) : α < α + 1 / (n + 1 : ℝ))
+  choose q hq using approx
+  refine ⟨q, (Sequence.tendsTo_iff _ _).mpr ?_⟩
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
+  refine ⟨(N : ℤ), ?_⟩
+  intro n hn
+  have hn0 : n ≥ 0 := by omega
+  change |(if n ≥ 0 then (q n.toNat : ℝ) else 0) - α| ≤ ε
+  simp only [hn0, ↓reduceIte]
+  rw [abs_of_pos (sub_pos.mpr (hq n.toNat).1)]
+  exact le_trans (sub_lt_iff_lt_add'.mpr (hq n.toNat).2).le
+    ((one_div_le_one_div_of_le (by positivity)
+      (add_le_add_left (by exact_mod_cast (show N ≤ n.toNat by omega)) _)).trans hN.le)
 
 end Chapter6

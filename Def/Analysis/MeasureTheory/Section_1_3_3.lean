@@ -2,7 +2,7 @@ module
 public import Theorem.Analysis.MeasureTheory.Section_1_3_2.Part9
 
 
-public section
+@[expose] public section
 
 /-!
 # Introduction to Measure Theory, Section 1.3.3: Unsigned Lebesgue integrals

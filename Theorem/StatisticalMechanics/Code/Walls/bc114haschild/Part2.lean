@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc114haschild
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc113boundaryforest.Part6
 public import Def.StatisticalMechanics.Code.Walls.bc114haschild

@@ -224,6 +224,7 @@ The maps A and B are mutually inverse, establishing the bijection.
 
     For example, (7), (5,1,1), (3,3,1), (3,1,1,1,1), (1,1,1,1,1,1,1) are the
     partitions of 7 into odd parts. -/
+@[expose]
 def IsOddParts {n : ℕ} (p : Partition n) : Prop := ∀ i ∈ p.parts, Odd i
 
 /-- A partition into distinct parts is a partition whose parts are all different.
@@ -231,6 +232,7 @@ def IsOddParts {n : ℕ} (p : Partition n) : Prop := ∀ i ∈ p.parts, Odd i
 
     For example, (7), (6,1), (5,2), (4,3), (4,2,1) are the partitions of 7 into
     distinct parts. Note that repeated parts are not allowed. -/
+@[expose]
 def IsDistinctParts {n : ℕ} (p : Partition n) : Prop := p.parts.Nodup
 
 /-- The number of partitions of n into odd parts: `p_odd(n)`.

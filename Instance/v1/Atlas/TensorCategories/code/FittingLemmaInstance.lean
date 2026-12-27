@@ -41,11 +41,13 @@ noncomputable instance hasLocalEndOfIndecomposable_of_finiteDimensionalEnd
     [∀ (X Y : C), FiniteDimensional k (X ⟶ Y)] :
     FiniteAbelianCategory.HasLocalEndOfIndecomposable k C where
   isLocalRing_end_of_indecomposable P hP := by
-    haveI : Nontrivial (End P) :=
-      ⟨⟨0, 𝟙 P, fun h => hP.1 (by rw [IsZero.iff_id_eq_zero]; exact h.symm)⟩⟩
-    have hfd : FiniteDimensional k (End P) := ‹∀ X Y, FiniteDimensional k (X ⟶ Y)› P P
+    have : Nontrivial (End P) :=
+      ⟨⟨0, 1, fun h => hP.1 ((IsZero.iff_id_eq_zero P).mpr (congrArg End.asHom h.symm))⟩⟩
+    have hfd : FiniteDimensional k (End P) :=
+      Module.Finite.equiv (End.linearEquiv (R := k) (X := P)).symm
     exact @isLocalRing_of_finiteDimensional_of_no_nontrivial_idempotents k _ (End P) _ _ _ hfd
-      (fun e he => idem_trivial_of_indecomposable hP e he)
+      (fun e he => (idem_trivial_of_indecomposable hP e.asHom (congrArg End.asHom he)).imp
+        (congrArg End.of) (congrArg End.of))
 
 end
 end CategoryTheory

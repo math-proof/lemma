@@ -30,7 +30,7 @@ public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Abbrev.v1.Atlas.EllipticCurves.code.ModularForms.Part3
+public import Abbrev.HeckeOperatorProperties.Type
 public import Notation.Data.PNat
 
 @[expose] public section

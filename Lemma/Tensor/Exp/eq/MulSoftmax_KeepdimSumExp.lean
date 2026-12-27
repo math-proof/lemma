@@ -1,5 +1,3 @@
-import Lemma.Finset.NeUnivEmpty.of.Gt_0
-import Def.Data.Tensor.Prod
 import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
 import Lemma.List.InsertIdx.eq.Append_Cons.of.GeLength
 import Lemma.List.TakeInsertIdxEraseIdx.eq.Take
@@ -12,7 +10,6 @@ import Lemma.Tensor.Keepdim.eq.Cast.of.LeLength
 import Lemma.Tensor.Softmax.eq.One.of.LeLength
 import Lemma.Vector.GetRepeat.eq.Get_Mod.of.Lt_Mul
 import Lemma.Vector.GetSum.eq.Sum_Get
-import Def.Data.Tensor.Sum
 open Exp Fin Finset List Nat Real Tensor Vector
 
 
@@ -126,11 +123,11 @@ private lemma ndarray_go_nonneg
 -- imply
   0 ≤ NDArray.sum.go k f := by
 -- proof
-  induction k generalizing f with
+  induction k with
   | zero => exact le_rfl
   | succ k ih =>
     exact add_nonneg (h_f ⟨0, by omega⟩)
-      (ih (f := fun i => f[⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩])
+      (ih (f := fun i => f[(⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (k + 1))])
         (fun i => h_f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩))
 
 private lemma ndarray_go_pos
@@ -144,13 +141,14 @@ private lemma ndarray_go_pos
   0 < NDArray.sum.go k f := by
 -- proof
   have h_k : k > 0 := Nat.pos_of_ne_zero (NeZero.ne k)
-  induction k generalizing f with
+  cases k with
   | zero => exact absurd h_k (lt_irrefl 0)
-  | succ k ih =>
-    have htail : 0 ≤ NDArray.sum.go k (fun i => f[⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩]) :=
-      ndarray_go_nonneg (f := fun i => f[⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩])
+  | succ k =>
+    have htail : 0 ≤ NDArray.sum.go k (fun i => f[(⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (k + 1))]) :=
+      ndarray_go_nonneg
+        (f := fun i => f[(⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (k + 1))])
         (fun i => le_of_lt (h_f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩))
-    have hhead : 0 < f[⟨0, by omega⟩] := h_f _
+    have hhead : 0 < f[(⟨0, by omega⟩ : Fin (k + 1))] := h_f ⟨0, by omega⟩
     simpa [NDArray.sum.go] using add_pos_of_pos_of_nonneg hhead htail
 
 private lemma ndarray_keepdim_ne_zero

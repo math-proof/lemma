@@ -21,7 +21,9 @@ section IdealNorm
 
 variable {O : Type*} [CommRing O] [Nontrivial O] [IsDedekindDomain O] [Module.Free ℤ O]
 
-noncomputable abbrev idealNorm : Ideal O →*₀ ℕ := Ideal.absNorm
+noncomputable abbrev idealNorm : Ideal O →*₀ ℕ :=
+  letI : Infinite O := Module.Free.infinite ℤ O
+  Ideal.absNorm
 
 
 end IdealNorm

@@ -30,7 +30,7 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- The functor `Top ⥤ AddCommGrp` sending a space `X` to its `n`-th singular homology group
 $H_n(X; \mathbb{Z})$ with integer coefficients. -/
-abbrev homologyFunctorZ (n : ℕ) : TopCat.{0} ⥤ AddCommGrpCat :=
-  (singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of ℤ)
+noncomputable abbrev homologyFunctorZ (n : ℕ) : TopCat.{0} ⥤ AddCommGrpCat :=
+  homFunctorZ n
 
 end BrouwerFixedPoint

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTI
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTI.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.InfiniteVolume.Part9
 public import Theorem.StatisticalMechanics.Code.Ising.AeTailInvariantClose.Part2

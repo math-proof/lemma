@@ -21,6 +21,7 @@ namespace NetworkFlow
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+@[expose]
 noncomputable def diffFlow (N : FlowNetwork V) (fl fl_max : STFlow N) :
     STFlow (residualNetwork N fl) :=
   { f := diffFlowFun N fl fl_max

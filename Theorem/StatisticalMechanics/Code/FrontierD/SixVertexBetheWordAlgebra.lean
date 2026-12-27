@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheAmplitudeExchange
 
 

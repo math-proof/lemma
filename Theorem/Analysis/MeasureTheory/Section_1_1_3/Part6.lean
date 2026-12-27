@@ -1,12 +1,10 @@
 module
 public import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part4
 public import Def.Analysis.MeasureTheory.Section_1_1_3.Part6
-open BoundedInterval
-
-
+open BoundedInterval MeasureTheory
 public section
 
-@[ext]
+
 /-!
 # Introduction to Measure Theory, Section 1.1.3: Connections with the Riemann integral
 
@@ -26,32 +24,57 @@ lemma integral_neg {I: BoundedInterval} (g: PiecewiseConstantFunction I) :
   ext J
   ring
 
-/-- Helper: Convert a {name}`PiecewiseConstantFunction` to {name}`PiecewiseConstantOn` and relate integrals -/
-lemma to_PiecewiseConstantOn {I: BoundedInterval} (g: PiecewiseConstantFunction I) :
-    ∃ (h: PiecewiseConstantOn g.f I), h.integral = g.integral := by
-  have hg_agrees : g.agreesWith g.f := fun x hx => rfl
-  use ⟨g, hg_agrees⟩
-  exact PiecewiseConstantOn.integral_eq g.f ⟨g, hg_agrees⟩ g hg_agrees
+private theorem measurable_interval (I : BoundedInterval) : MeasurableSet I.toSet := by
+  cases I <;> simp only [BoundedInterval.toSet] <;> measurability
 
-/--
-Helper: Apply {name}`PiecewiseConstantFunction.integral_mono` between two
-{name}`PiecewiseConstantFunction`s via {name}`PiecewiseConstantOn`.
--/
+private theorem integral_spec {I : BoundedInterval} (g : PiecewiseConstantFunction I) :
+  IntegrableOn g.f I.toSet ∧ (∫ x in I.toSet, g.f x) = g.integral := by
+  let s := fun J : g.T => J.val.toSet
+  have cover : I.toSet = ⋃ J, s J := by
+    rw [g.cover]
+    ext x
+    simp [s]
+  have hm : ∀ J, MeasurableSet (s J) := fun J => measurable_interval J.val
+  have hi : ∀ J, IntegrableOn g.f (s J) := by
+    intro J
+    have hf : volume (s J) ≠ ⊤ :=
+      (Bornology.IsBounded.of_boundedInterval J.val).measure_lt_top.ne
+    exact (integrableOn_const (C := g.c J) hf).congr_fun
+      (fun x hx => (g.const J x hx).symm) (hm J)
+  rw [cover]
+  refine ⟨integrableOn_finite_iUnion.mpr hi, ?_⟩
+  rw [integral_iUnion_fintype hm (fun i j h => g.disjoint i.property j.property
+    (fun he => h (Subtype.ext he))) hi]
+  unfold integral
+  apply Finset.sum_congr rfl
+  intro J _
+  rw [setIntegral_congr_fun (g := fun _ => g.c J) (hm J) (g.const J), setIntegral_const,
+    smul_eq_mul, mul_comm]
+  congr 1
+  change volume.real J.val.toSet = J.val.length
+  have hreal (x : ℝ) : (ENNReal.ofReal x).toReal = max x 0 := by
+    rcases le_total 0 x with h | h
+    · rw [ENNReal.toReal_ofReal h, max_eq_left h]
+    · rw [ENNReal.ofReal_of_nonpos h, ENNReal.toReal_zero, max_eq_right h]
+  cases J.val <;> simp [Measure.real, BoundedInterval.toSet, BoundedInterval.length,
+    BoundedInterval.a, BoundedInterval.b, hreal]
+
+/-- The finite partition integral is monotone on the underlying interval. -/
 lemma integral_mono' {I: BoundedInterval}
-    (g h: PiecewiseConstantFunction I) (h_pointwise: ∀ x ∈ I.toSet, g.f x ≤ h.f x) :
-    g.integral ≤ h.integral := by
-  have hg_agrees : g.agreesWith g.f := fun x hx => rfl
-  have hh_agrees : h.agreesWith h.f := fun x hx => rfl
-  have hg_pc : PiecewiseConstantOn g.f I := ⟨g, hg_agrees⟩
-  have hh_pc : PiecewiseConstantOn h.f I := ⟨h, hh_agrees⟩
-  have h_integral_eq_g : hg_pc.integral = g.integral :=
-    PiecewiseConstantOn.integral_eq g.f hg_pc g hg_agrees
-  have h_integral_eq_h : hh_pc.integral = h.integral :=
-    PiecewiseConstantOn.integral_eq h.f hh_pc h hh_agrees
-  have h_mono : hg_pc.integral ≤ hh_pc.integral :=
-    PiecewiseConstantFunction.integral_mono hg_pc hh_pc h_pointwise
-  rw [h_integral_eq_g, h_integral_eq_h] at h_mono
-  exact h_mono
+  (g h: PiecewiseConstantFunction I) (h_pointwise: ∀ x ∈ I.toSet, g.f x ≤ h.f x) :
+  g.integral ≤ h.integral := by
+  rw [← (integral_spec g).2, ← (integral_spec h).2]
+  exact setIntegral_mono_on (integral_spec g).1 (integral_spec h).1
+    (measurable_interval I) h_pointwise
+
+/-- Passing to the existential representation preserves the integral. -/
+lemma to_PiecewiseConstantOn {I: BoundedInterval} (g: PiecewiseConstantFunction I) :
+  ∃ (h: PiecewiseConstantOn g.f I), h.integral = g.integral := by
+  have h : PiecewiseConstantOn g.f I := ⟨g, fun _ _ => rfl⟩
+  refine ⟨h, ?_⟩
+  change h.choose.integral = g.integral
+  rw [← (integral_spec h.choose).2, ← (integral_spec g).2]
+  exact setIntegral_congr_fun (measurable_interval I) h.choose_spec.symm
 
 end PiecewiseConstantFunction
 

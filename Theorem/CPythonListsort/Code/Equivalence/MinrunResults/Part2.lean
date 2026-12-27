@@ -39,7 +39,7 @@ theorem minrunNextN_eq_spec (calls : Nat) (state : MinrunState)
         rw [pyListMax_eq] at hlistMax
         norm_num at hpowLe hlistMax ⊢
         omega
-      have hstep := minrunNext_eq_spec state hexponent hmask hnoOverflow
+      have hstep := minrunNext_eq_spec (state := state) hexponent hmask hnoOverflow
       let next := minrunNext state
       let specified := minrunNextSpec state.listlen.toNat state.mr_current.toNat
         state.mr_e.toNat

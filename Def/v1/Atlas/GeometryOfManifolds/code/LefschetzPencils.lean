@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheory

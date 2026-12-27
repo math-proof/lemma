@@ -16,7 +16,7 @@ public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Group.TypeTags.Finite
 public import Mathlib.Data.Fintype.Perm
-public import Abbrev.v1.Atlas.Buildings.code.CoxeterGroup.SignedPermGroup.Part2
+public import Abbrev.SignedPerm.Type.Nat
 
 @[expose] public section
 

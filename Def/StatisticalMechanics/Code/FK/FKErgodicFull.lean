@@ -28,13 +28,13 @@ variable {d : ℕ}
 noncomputable def erg_wiredShiftedFinite {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q)
     (g : Multiplicative (Site d)) (n : ℕ) :
     ProbabilityMeasure (ConfigSpace (Sym2 (Site d))) :=
-  (wiredFiniteMeasure d n hp hp1 hq).map (continuous_shift g).measurable.aemeasurable
+  (wiredFiniteMeasure d n hp hp1 hq).map (shift g)
 
 
 noncomputable def erg_freeShiftedFinite {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q)
     (g : Multiplicative (Site d)) (n : ℕ) :
     ProbabilityMeasure (ConfigSpace (Sym2 (Site d))) :=
-  (freeFiniteMeasure d n hp hp1 hq).map (continuous_shift g).measurable.aemeasurable
+  (freeFiniteMeasure d n hp hp1 hq).map (shift g)
 
 
 end FK

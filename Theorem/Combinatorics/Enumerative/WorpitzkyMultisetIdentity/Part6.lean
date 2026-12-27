@@ -17,6 +17,7 @@ public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.Multiset.Count
 public import Mathlib.Data.Multiset.Filter
 public import Mathlib.Data.Fintype.Fin
+import all Def.Combinatorics.Enumerative.WorpitzkyMultisetIdentity
 public import Def.Combinatorics.Enumerative.WorpitzkyMultisetIdentity.Part6
 
 
@@ -46,12 +47,16 @@ theorem wmi_desPrefix_eq_card {m K : ℕ} (w : Fin K → Fin m) :
   rw [Finset.card_filter]
   apply Finset.sum_congr rfl
   intro j _
-  exact wmi_desInd_eq_ite w j
+  unfold desInd
+  by_cases h : j.val + 1 < K
+  · simp [h]
+  · simp [h]
 
 theorem wmi_card_isMono_prefix {m K x : ℕ} (w : Fin K → Fin m) :
     Fintype.card { e : Fin K → Fin x // IsMono w e } =
       Nat.choose (x + K - (desPrefix w K + 1)) K := by
-  rw [Fintype.card_congr (shiftEquiv w), wmi_card_monotone]
+  rw [Fintype.card_congr (shiftEquiv w), Fintype.card_congr wmiMonoEquivSym,
+    Sym.card_sym_eq_choose, Fintype.card_fin]
   by_cases hK : K = 0
   · subst K
     simp [desPrefix_zero]

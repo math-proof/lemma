@@ -32,6 +32,7 @@ variable {d : ℕ}
 
 namespace Flc2Witness
 
+@[expose]
 def starE (a b : Fin 4) : Prop := (a = 0 ∧ b ≠ 0) ∨ (b = 0 ∧ a ≠ 0)
 
 end Flc2Witness

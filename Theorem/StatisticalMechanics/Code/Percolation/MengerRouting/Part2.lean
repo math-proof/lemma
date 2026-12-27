@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part2
+import all Def.StatisticalMechanics.Code.Percolation.MengerRouting
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part3

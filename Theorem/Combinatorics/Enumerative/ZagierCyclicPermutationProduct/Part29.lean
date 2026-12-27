@@ -23,6 +23,89 @@ permutations having a prescribed number of cycles, counting fixed points as cycl
 -/
 namespace MetaMathlibExt
 
+/--
+[root_le_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ZagierCyclicPermutationProduct.lean)
+-/
+theorem ZagOddMarks.root_le_of_mem {n : ℕ}
+  {e π : Equiv.Perm (Fin n)} {root x : Fin n}
+  (m : ZagOddMarks e π root) (hx : x ∈ m.toList) : root ≤ x := by
+  induction m with
+  | terminal m =>
+    simp only [toList, List.mem_cons, List.not_mem_nil, or_false] at hx
+    obtain rfl | rfl | rfl := hx
+    · exact le_rfl
+    · exact m.first_lt_middle.le
+    · exact (m.first_lt_middle.trans m.middle_lt_third).le
+  | prepend first middle third first_mem middle_mem first_lt_middle
+    middle_lt_third tail ih =>
+    simp only [toList, List.mem_cons] at hx
+    obtain rfl | rfl | hx := hx
+    · exact le_rfl
+    · exact first_lt_middle.le
+    · exact first_lt_middle.le.trans (middle_lt_third.le.trans (ih hx))
+
+/--
+[mem_cycleMinima](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ZagierCyclicPermutationProduct.lean)
+-/
+theorem ZagOddMarks.mem_cycleMinima {n : ℕ}
+  {e π : Equiv.Perm (Fin n)} {root x : Fin n}
+  (m : ZagOddMarks e π root) (hx : x ∈ m.toList) :
+  x ∈ zagCycleMinima e π := by
+  induction m with
+  | terminal m =>
+    simp only [toList, List.mem_cons, List.not_mem_nil, or_false] at hx
+    obtain rfl | rfl | rfl := hx
+    · exact m.first_mem
+    · exact m.middle_mem
+    · exact m.third_mem
+  | prepend first middle third first_mem middle_mem first_lt_middle
+    middle_lt_third tail ih =>
+    simp only [toList, List.mem_cons] at hx
+    obtain rfl | rfl | hx := hx
+    · exact first_mem
+    · exact middle_mem
+    · exact ih hx
+
+/--
+[sortedLT_toList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ZagierCyclicPermutationProduct.lean)
+-/
+theorem ZagOddMarks.sortedLT_toList {n : ℕ}
+  {e π : Equiv.Perm (Fin n)} {root : Fin n}
+  (m : ZagOddMarks e π root) : m.toList.SortedLT := by
+  induction m with
+  | terminal m =>
+    simp [toList, List.sortedLT_cons, List.sortedLT_nil,
+      m.first_lt_middle, m.middle_lt_third,
+      m.first_lt_middle.trans m.middle_lt_third]
+  | prepend first middle third first_mem middle_mem first_lt_middle
+    middle_lt_third tail ih =>
+    rw [List.sortedLT_iff_pairwise] at ih ⊢
+    simp only [toList, List.pairwise_cons]
+    refine ⟨?_, ?_, ih⟩
+    · intro x hx
+      simp only [List.mem_cons] at hx
+      obtain rfl | hx := hx
+      · exact first_lt_middle
+      · exact first_lt_middle.trans (middle_lt_third.trans_le (tail.root_le_of_mem hx))
+    · intro x hx
+      exact middle_lt_third.trans_le (tail.root_le_of_mem hx)
+
+/--
+[nodup_toList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ZagierCyclicPermutationProduct.lean)
+-/
+theorem ZagOddMarks.nodup_toList {n : ℕ}
+  {e π : Equiv.Perm (Fin n)} {root : Fin n}
+  (m : ZagOddMarks e π root) : m.toList.Nodup :=
+  m.sortedLT_toList.nodup
+
+/--
+[head?_toList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ZagierCyclicPermutationProduct.lean)
+-/
+theorem ZagOddMarks.head?_toList {n : ℕ}
+  {e π : Equiv.Perm (Fin n)} {root : Fin n}
+  (m : ZagOddMarks e π root) : m.toList.head? = some root := by
+  cases m <;> rfl
+
 theorem ZagOddMarks.length_toList {n : ℕ}
     {e π : Equiv.Perm (Fin n)} {root : Fin n}
     (m : ZagOddMarks e π root) :

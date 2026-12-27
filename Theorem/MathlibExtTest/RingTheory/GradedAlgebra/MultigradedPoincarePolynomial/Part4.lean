@@ -1,7 +1,7 @@
 module
 public import Def.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 public import Theorem.Int.GradedAlgebra.MultigradedPoincarePolynomial
-public import Abbrev.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial.Part3
+public import Abbrev.MultigradedPoincarePolynomial.Decomposition.Nat
 open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits
 
@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 
 theorem diffPresAux : ∀ (i : ℕ) (β : Fin n →₀ Int)
     (x : ↥((MetaMathlibExt.baseChangedComplex resolution).X (i + 1))),
@@ -24,5 +24,5 @@ theorem diffPresAux : ∀ (i : ℕ) (β : Fin n →₀ Int)
   change _ = 0
   exact Subsingleton.elim _ _
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 end

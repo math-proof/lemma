@@ -4,7 +4,7 @@ public import Theorem.Analysis.Misc.NatBitwise
 public import Theorem.Analysis.MeasureTheory.Section_1_3_1.Part2
 
 
-public section
+@[expose] public section
 
 noncomputable def UnsignedSimpleFunction.integ {d:ℕ} {f: EuclideanSpace' d → EReal} (hf: UnsignedSimpleFunction f) : EReal := ∑ i, (hf.choose_spec.choose i) * Lebesgue_measure (hf.choose_spec.choose_spec.choose i)
 

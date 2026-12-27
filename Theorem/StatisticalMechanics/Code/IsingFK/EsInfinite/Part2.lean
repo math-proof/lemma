@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.IsingFK.EsInfinite
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.MagNonneg.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.TransitionFK

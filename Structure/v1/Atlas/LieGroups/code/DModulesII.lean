@@ -84,6 +84,8 @@ structure WeaklyEquivDModule
   groupAction_DLinear : ∀ (g : G) (d : D) (m : M),
     groupAction g (d • m) = d • (groupAction g m)
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 structure EquivDModule
     (M : Type*) [AddCommGroup M] [Module k M] [Module D M]
     extends WeaklyEquivDModule k G D M where

@@ -92,7 +92,7 @@ theorem KWFiniteSimplePolygon.cleanChordEndpointOrder_four
       ((polygon.rotate (2 : Fin 4)).prefixOfCleanChord
         (2 : Fin 4) (by decide) hcleanComplement')
         |>.earDecomposition_three |>.phaseCycle_eq_neg_one
-    simpa only [hneg] using hsecond'
+    convert hsecond'
   exact polygon.cleanChordEndpointOrder_of_three_phaseSigns
     (2 : Fin 4) (by decide) hclean (by omega) hcleanComplement
     polygon.phaseCycle_eq_neg_one_four hfirst hsecond

@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part2
 public import Mathlib
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section1

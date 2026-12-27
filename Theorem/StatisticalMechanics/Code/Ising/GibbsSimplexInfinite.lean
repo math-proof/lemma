@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Foundations.CondDistribution.Part3
+import all Def.StatisticalMechanics.Code.Foundations.CondDistribution.Part4
+import all Def.StatisticalMechanics.Code.Ising.DLR
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Coding
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part4
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.OSSS.Part6
 public import Def.StatisticalMechanics.Code.OSSS.Coding.Part4
@@ -53,7 +58,6 @@ lemma recon (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n → E) (hσ : Fun
           (fun g hg => (ihA g hg).symm)
       rw [hcong]
       have hH := H m (Nat.lt_succ_self m)
-      simp only at hH ⊢
       rw [hH]
     · have hne : f ≠ σ ⟨m, hmn⟩ := by
         intro h; rw [h] at hfm

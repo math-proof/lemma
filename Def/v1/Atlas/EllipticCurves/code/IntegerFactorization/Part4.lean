@@ -11,7 +11,9 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.EllipticCurves.code.IntegerFactorization.Part2
+public import Def.v1.Atlas.EllipticCurves.code.IntegerFactorization.Part3
+public import Structure.PollardPM1.ECMConfig.Nat.Nat.Nat.Lt1
+public import Structure.PollardPM1.ECMCurveParams.Int.Int.Int
 
 @[expose] public section
 

@@ -33,7 +33,9 @@ theorem denseRange_kwRatComplex : DenseRange kwRatComplex := by
     unfold toComplex
     fun_prop
   have hcomp := hsurj.denseRange.comp hpair hcontinuous
-  simpa only [Function.comp_def, realPair, toComplex, kwRatComplex,
-    Prod.map_apply] using hcomp
+  convert hcomp
+  funext q
+  simp [Function.comp_def, realPair, toComplex, kwRatComplex,
+    Prod.map_apply]
 
 end StatMech.FrontierA

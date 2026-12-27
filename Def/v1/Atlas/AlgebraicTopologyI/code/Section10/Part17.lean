@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Mathlib
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section1
@@ -26,17 +27,16 @@ namespace SphereHomology
 
 open AlgebraicTopology
 
-open AlgebraicTopology
+open scoped ContinuousMap
 
-/-- **Off-degree vanishing of sphere homology.** For `n > 0`, `0 < q ≠ n`, we have
-`H_q(S^n) = 0`. The proof is a two-variable induction on `q + n`, combining
-`sphere_h1_vanishing`, `sphere_zero_homology_vanishing`, and `suspension_vanishing_step`. -/
+/-- A homotopy equivalence `X ≃ₕ Y` induces an isomorphism `H_q(X; ℤ) ≅ H_q(Y; ℤ)` on
+singular homology for every `q`. -/
 noncomputable def homotopyEquiv_singularHomologyIso {X Y : Type} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₕ Y) (q : ℕ) :
     SingularHomologyGroup q X ≅ SingularHomologyGroup q Y := by
   open AlgebraicTopology CategoryTheory in
 
-  let F := ((singularHomologyFunctor AddCommGrpCat q).obj (AddCommGrpCat.of ℤ))
+  let F : TopCat.{0} ⥤ AddCommGrpCat.{0} := ((singularHomologyFunctor.{0,0,1} AddCommGrpCat.{0} q).obj (AddCommGrpCat.of ℤ))
   let fwd : (TopCat.of X) ⟶ (TopCat.of Y) := TopCat.ofHom e.toFun
   let bwd : (TopCat.of Y) ⟶ (TopCat.of X) := TopCat.ofHom e.invFun
 

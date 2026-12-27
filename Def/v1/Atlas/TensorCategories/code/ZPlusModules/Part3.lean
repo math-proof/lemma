@@ -15,7 +15,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.ZPlusModules.Part3
+public import Abbrev.ZPlusModule.Prop
 
 @[expose] public section
 

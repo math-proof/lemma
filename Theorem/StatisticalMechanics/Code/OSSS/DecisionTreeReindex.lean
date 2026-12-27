@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.OSSS.DecisionTreeReindex
 public import Theorem.StatisticalMechanics.Code.Inequalities.OSSS.Part6
 public import Def.StatisticalMechanics.Code.OSSS.DecisionTreeReindex
 
@@ -50,10 +52,8 @@ theorem queried_reindex (iota : I -> E) (T : DecisionTree I)
   | node i t f iht ihf =>
       simp only [reindex, queried, restrictConfig]
       by_cases h : omega (iota i)
-      · rw [if_pos h, if_pos h, iht]
-        simp
-      · rw [if_neg h, if_neg h, ihf]
-        simp
+      · simp [h, iht, restrictConfig]
+      · simp [h, ihf, restrictConfig]
 
 
 theorem mem_queried_reindex_iff (iota : I -> E) (hiota : Function.Injective iota)

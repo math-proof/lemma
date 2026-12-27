@@ -3,7 +3,16 @@ public import Def.Analysis.MeasureTheory.Section_1_4_2.Part8
 public import Theorem.Analysis.MeasureTheory.Section_1_4_3
 
 
-public section
+@[expose] public section
+
+/-- Lebesgue measure on the Boolean algebra of Lebesgue measurable sets. -/
+@[instance_reducible]
+noncomputable def FinitelyAdditiveMeasure.lebesgue (d : ℕ) :
+    FinitelyAdditiveMeasure (LebesgueMeasurable.boolean_algebra d) where
+  measure A := Lebesgue_measure A
+  measure_pos A _ := Lebesgue_outer_measure.nonneg A
+  measure_empty := Lebesgue_measure.empty
+  measure_finite_additive _ _ hE hF hdisj := Lebesgue_measure.union hE hF (Set.disjoint_iff_inter_eq_empty.mp hdisj)
 
 /-- Example 1.4.21 (restriction to a subalgebra) -/
 def FinitelyAdditiveMeasure.restrict_alg {X:Type*} {B: ConcreteBooleanAlgebra X} (μ: FinitelyAdditiveMeasure B) {B':ConcreteBooleanAlgebra X} (hBB': B' ≤ B) : FinitelyAdditiveMeasure B' :=

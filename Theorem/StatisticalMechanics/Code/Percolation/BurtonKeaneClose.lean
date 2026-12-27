@@ -36,7 +36,7 @@ theorem bkc_infinitePi_disjoint_cylinder
       = Measure.infinitePi μ (cylinder s S) * Measure.infinitePi μ (cylinder t T) := by
   have hind : iIndepFun (fun i (ω : Π i, X i) => ω i) (Measure.infinitePi μ) :=
     iIndepFun_infinitePi (𝓧 := X) (X := fun _ x => x) (fun i => measurable_id)
-  simpa only [cylinder] using
+  exact
     (hind.indepFun_finset s t hd (fun e => measurable_pi_apply e)).measure_inter_preimage_eq_mul
       S T hS hT
 
@@ -99,8 +99,8 @@ theorem bkc_infinitePi_map_piEquivPiSubtypeProd
     rw [Finset.mem_map] at ha1 ha2
     obtain ⟨j1, _, rfl⟩ := ha1
     obtain ⟨j2, _, hj2⟩ := ha2
-    simp only [Function.Embedding.subtype, Function.Embedding.coeFn_mk] at hj2
-    exact j2.2 (hj2 ▸ j1.2)
+    change j2.val = j1.val at hj2
+    exact j2.2 (hj2.symm ▸ j1.2)
 
 
 theorem bkc_pi_absolutelyContinuous_fin :

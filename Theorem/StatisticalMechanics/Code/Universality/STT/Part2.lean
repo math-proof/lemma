@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.STT.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ProductMeasure.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10

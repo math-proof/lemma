@@ -11,7 +11,8 @@ module
 
 public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.WeilDivisor.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.WeilDivisor
+public import Abbrev.WeilDivisor.Type.Type
 
 public section
 

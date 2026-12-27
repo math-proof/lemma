@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.SegmentConn

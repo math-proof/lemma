@@ -19,7 +19,7 @@ open groupCohomology
 
 public section
 
-namespace ContCrossedHom
+namespace GaloisCohomology.ContCrossedHom
 
 variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
     [TopologicalSpace G] [TopologicalSpace A]
@@ -29,4 +29,4 @@ variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
 theorem ext {α β : ContCrossedHom G A} (h : ∀ g, α g = β g) : α = β :=
   DFunLike.ext α β h
 
-end ContCrossedHom
+end GaloisCohomology.ContCrossedHom

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.MengerCorridors
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneAttachment.Part4
 public import Def.StatisticalMechanics.Code.Percolation.MengerCorridors

@@ -34,6 +34,7 @@ noncomputable def couplingIn (J : Sym2 V → ℝ) (S : Finset V) : Sym2 V → �
   fun e => if edgeInside S e then J e else 0
 
 
+@[expose]
 def isIn (S : Finset V) : (↥G.edgeFinset) → Prop := fun i => edgeInside S (i : Sym2 V)
 
 end Sharpness

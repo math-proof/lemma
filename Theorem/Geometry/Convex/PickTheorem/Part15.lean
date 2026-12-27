@@ -10,7 +10,8 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.Topology.Instances.ZMultiples
-public import Abbrev.Geometry.Convex.PickTheorem.Part2
+public import Theorem.Geometry.Convex.PickTheorem.Part14
+public import Abbrev.MetaMathlibExt.SetFunctionFin2Int.SetFunctionFin2Real
 
 
 public section
@@ -30,6 +31,20 @@ namespace MetaMathlibExt
 open Filter MeasureTheory
 
 open scoped Pointwise
+
+private theorem pick_mem_fundamentalDomain_iff (u v : Fin 2 → ℤ)
+  (h : pickDet u v ≠ 0) (x : Fin 2 → ℝ) :
+  x ∈ ZSpan.fundamentalDomain (pickBasis u v h) ↔
+    0 ≤ (pickBasis u v h).repr x 0 ∧ (pickBasis u v h).repr x 0 < 1 ∧
+      0 ≤ (pickBasis u v h).repr x 1 ∧ (pickBasis u v h).repr x 1 < 1 := by
+  rw [ZSpan.mem_fundamentalDomain]
+  constructor
+  · intro hx
+    exact ⟨(hx 0).1, (hx 0).2, (hx 1).1, (hx 1).2⟩
+  · rintro ⟨h00, h01, h10, h11⟩ i
+    fin_cases i
+    · exact ⟨h00, h01⟩
+    · exact ⟨h10, h11⟩
 
 theorem pick_repr_cast_u (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
     (pickBasis u v h).repr (pickCast u) = Finsupp.single 0 1 := by

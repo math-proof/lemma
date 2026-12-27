@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part3
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HamiltonianVectorFields
-public import Class.v1.Atlas.GeometryOfManifolds.code.ArnoldConjecture.Part3
+public import Structure.v1.Atlas.GeometryOfManifolds.code.ArnoldConjecture.Part2
+public import Class.HasFloerHomologyRank.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold.HamiltonianDiffeomorphism.IsNondegenerate
 public section
 
 set_option autoImplicit false

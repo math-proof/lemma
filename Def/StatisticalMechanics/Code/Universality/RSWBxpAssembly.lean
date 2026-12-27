@@ -31,6 +31,7 @@ open StatMech.RSW.Box
 open StatMech.RSW.Strip
 
 
+@[expose]
 noncomputable def rba_selfDualMeasure : Measure (ConfigSpace (Sym2 (Site 2))) :=
   bernoulliProductMeasure (E := Sym2 (Site 2)) (2⁻¹ : NNReal) half_le_one
 

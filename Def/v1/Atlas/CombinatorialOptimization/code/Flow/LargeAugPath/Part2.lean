@@ -21,6 +21,7 @@ namespace NetworkFlow
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+@[expose]
 noncomputable def residualNetwork (N : FlowNetwork V) (fl : STFlow N) : FlowNetwork V :=
   { s := N.s
     t := N.t
@@ -28,6 +29,7 @@ noncomputable def residualNetwork (N : FlowNetwork V) (fl : STFlow N) : FlowNetw
     cap := fun u v => resCap N fl u v
     cap_nonneg := fun u v => resCap_nonneg N fl u v }
 
+@[expose]
 noncomputable def diffFlowFun (N : FlowNetwork V) (fl fl_max : STFlow N) (u v : V) : ℝ :=
   max (fl_max.f u v - fl.f u v) 0 + max (fl.f v u - fl_max.f v u) 0
 

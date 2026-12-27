@@ -125,12 +125,13 @@ noncomputable def natTransHomotopy
     rw [heq]
     exact Homotopy.nullHomotopy' (natTransHomotopyData s X))
 
-/-- Acyclic models yields a natural chain-homotopy equivalence: if $F$ and $G$ are both
-$\mathcal{M}$-free and $\mathcal{M}$-exact on a common family of models, then any natural
-transformation $\varphi : F \to G$ covering an isomorphism of augmentations is a natural
-chain-homotopy equivalence. -/
-
 end AcyclicModels
+
+namespace KunnethTopological
+
+open AlgebraicTopology
+
+variable (R : Type) [CommRing R]
 
 /-- The $n$-th singular homology of a space $X$ with coefficients in the ring $R$
 (viewed as the regular $R$-module), as an object of $\mathrm{ModuleCat}\,R$. -/
@@ -156,4 +157,5 @@ def kunnethTorTerm (n : ℕ) (X Y : TopCat.{0}) : ModuleCat R :=
     ((Tor (ModuleCat R) 1).obj (singularHomologyMod R pq.1.1 X)).obj
       (singularHomologyMod R pq.1.2 Y)
 
+end KunnethTopological
 end

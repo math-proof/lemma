@@ -1,5 +1,5 @@
 module
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ManifoldDFS
 public import Def.v1.Atlas.GeometryOfManifolds.code.ManifoldDFS.Part2

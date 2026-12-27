@@ -44,6 +44,177 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem cubic_natDegree' (W : WeierstrassCurve F) : (cubic W).natDegree = 3 := by
+  unfold cubic
+  compute_degree <;> norm_num
+
+private theorem intDegree_cubicRat' (W : WeierstrassCurve F) :
+    (cubicRat W).intDegree = 3 := by
+  rw [cubicRat, RatFunc.intDegree_polynomial, cubic_natDegree']
+  norm_num
+
+private theorem intDegree_pow' {x : RatFunc F} (hx : x ≠ 0) (n : ℕ) :
+    (x ^ n).intDegree = (n : ℤ) * x.intDegree := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, RatFunc.intDegree_mul (pow_ne_zero n hx) hx, ih]
+    push_cast
+    ring
+
+private theorem intDegree_add_le_of_le' {x y : RatFunc F} {m : ℤ}
+    (hm : 0 ≤ m) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ m) :
+    (x + y).intDegree ≤ m := by
+  by_cases hxy : x + y = 0
+  · simp [hxy, hm]
+  by_cases hy0 : y = 0
+  · simpa [hy0] using hx
+  exact (RatFunc.intDegree_add_le hy0 hxy).trans (max_le hx hy)
+
+private theorem intDegree_add_sub_le_of_le' {x y z : RatFunc F} {m : ℤ}
+    (hm : 0 ≤ m) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ m)
+    (hz : z.intDegree ≤ m) : (x + y - z).intDegree ≤ m := by
+  rw [sub_eq_add_neg]
+  apply intDegree_add_le_of_le' (x := x + y) (y := -z) hm
+  · exact intDegree_add_le_of_le' (x := x) (y := y) hm hx hy
+  · rw [RatFunc.intDegree_neg]
+    exact hz
+
+private theorem intDegree_mul_le_of_le' {x y : RatFunc F} {m n : ℤ}
+    (hmn : 0 ≤ m + n) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ n) :
+    (x * y).intDegree ≤ m + n := by
+  by_cases hx0 : x = 0
+  · simp [hx0, hmn]
+  by_cases hy0 : y = 0
+  · simp [hy0, hmn]
+  rw [RatFunc.intDegree_mul hx0 hy0]
+  exact add_le_add hx hy
+
+private theorem intDegree_pow_le_zero' {x : RatFunc F} (hx : x.intDegree ≤ 0) (n : ℕ) :
+    (x ^ n).intDegree ≤ 0 := by
+  by_cases hx0 : x = 0
+  · cases n <;> simp [hx0]
+  rw [intDegree_pow' hx0]
+  exact mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg n) hx
+
+private theorem intDegree_cubic_paperX_le_zero' (W : WeierstrassCurve F)
+    {x : RatFunc F} (hx : x.intDegree ≤ 0) :
+    (x ^ 3 + RatFunc.C W.a₂ * x ^ 2 + RatFunc.C W.a₄ * x +
+      RatFunc.C W.a₆).intDegree ≤ 0 := by
+  have hx3 : (x ^ 3).intDegree ≤ 0 := intDegree_pow_le_zero' hx 3
+  have hx2 : (x ^ 2).intDegree ≤ 0 := intDegree_pow_le_zero' hx 2
+  have ha2 : (RatFunc.C W.a₂ * x ^ 2).intDegree ≤ 0 := by
+    simpa using intDegree_mul_le_of_le' (x := RatFunc.C W.a₂) (y := x ^ 2)
+      (m := 0) (n := 0) (by norm_num) (by simp) hx2
+  have ha4 : (RatFunc.C W.a₄ * x).intDegree ≤ 0 := by
+    simpa using intDegree_mul_le_of_le' (x := RatFunc.C W.a₄) (y := x)
+      (m := 0) (n := 0) (by norm_num) (by simp) hx
+  have h₁ := intDegree_add_le_of_le' (m := 0) (by norm_num) hx3 ha2
+  have h₂ := intDegree_add_le_of_le' (m := 0) (by norm_num) h₁ ha4
+  exact intDegree_add_le_of_le' (m := 0) (by norm_num) h₂ (by simp)
+
+private theorem intDegree_canceled_numerator_le_two'
+    (A r s : RatFunc F) (a b c : F) (hr : r.intDegree ≤ 0)
+    (hAs : (A * s).intDegree ≤ 1) :
+    ((RatFunc.X + r) * (RatFunc.C b + RatFunc.X * r) +
+      2 * (RatFunc.C a * RatFunc.X * r + RatFunc.C c) -
+      2 * A * s).intDegree ≤ 2 := by
+  have hXr : (RatFunc.X * r).intDegree ≤ 1 := by
+    simpa using intDegree_mul_le_of_le' (x := RatFunc.X) (y := r)
+      (m := 1) (n := 0) (by norm_num) (by simp) hr
+  have hXadd : (RatFunc.X + r).intDegree ≤ 1 :=
+    intDegree_add_le_of_le' (m := 1) (by norm_num) (by simp) (hr.trans (by norm_num))
+  have hbXr : (RatFunc.C b + RatFunc.X * r).intDegree ≤ 1 :=
+    intDegree_add_le_of_le' (m := 1) (by norm_num) (by simp) hXr
+  have hfirst :
+    ((RatFunc.X + r) * (RatFunc.C b + RatFunc.X * r)).intDegree ≤ 2 := by
+    simpa using intDegree_mul_le_of_le'
+      (x := RatFunc.X + r) (y := RatFunc.C b + RatFunc.X * r)
+      (m := 1) (n := 1) (by norm_num) hXadd hbXr
+  have haXr : (RatFunc.C a * RatFunc.X * r).intDegree ≤ 1 := by
+    have haX : (RatFunc.C a * RatFunc.X).intDegree ≤ 1 := by
+      simpa using intDegree_mul_le_of_le' (x := RatFunc.C a) (y := RatFunc.X)
+        (m := 0) (n := 1) (by norm_num) (by simp) (by simp)
+    simpa [mul_assoc] using intDegree_mul_le_of_le'
+      (x := RatFunc.C a * RatFunc.X) (y := r)
+      (m := 1) (n := 0) (by norm_num) haX hr
+  have hmiddleInside :
+    (RatFunc.C a * RatFunc.X * r + RatFunc.C c).intDegree ≤ 1 :=
+    intDegree_add_le_of_le' (m := 1) (by norm_num) haXr (by simp)
+  have hmiddle :
+    (2 * (RatFunc.C a * RatFunc.X * r + RatFunc.C c)).intDegree ≤ 1 := by
+    rw [show 2 * (RatFunc.C a * RatFunc.X * r + RatFunc.C c) =
+      (RatFunc.C a * RatFunc.X * r + RatFunc.C c) +
+        (RatFunc.C a * RatFunc.X * r + RatFunc.C c) by ring]
+    exact intDegree_add_le_of_le' (m := 1) (by norm_num) hmiddleInside hmiddleInside
+  have hlast : (2 * A * s).intDegree ≤ 1 := by
+    rw [show 2 * A * s = A * s + A * s by ring]
+    exact intDegree_add_le_of_le' (m := 1) (by norm_num) hAs hAs
+  exact intDegree_add_sub_le_of_le'
+    (x := (RatFunc.X + r) * (RatFunc.C b + RatFunc.X * r))
+    (y := 2 * (RatFunc.C a * RatFunc.X * r + RatFunc.C c))
+    (z := 2 * A * s) (m := 2) (by norm_num) hfirst
+      (hmiddle.trans (by norm_num)) (hlast.trans (by norm_num))
+
+private theorem intDegree_X_sub_eq_one' {r : RatFunc F} (hr : r.intDegree ≤ 0) :
+    (RatFunc.X - r).intDegree = 1 := by
+  have hneg : (-r).intDegree ≤ 1 := by
+    rw [RatFunc.intDegree_neg]
+    exact hr.trans (by norm_num)
+  have hdiffLe : (RatFunc.X - r).intDegree ≤ 1 := by
+    rw [sub_eq_add_neg]
+    exact intDegree_add_le_of_le' (x := RatFunc.X) (y := -r)
+      (m := 1) (by norm_num) (by simp) hneg
+  have hdiffNotLe : ¬(RatFunc.X - r).intDegree ≤ 0 := by
+    intro hdiff
+    have hbad : (RatFunc.X : RatFunc F).intDegree ≤ 0 := by
+      rw [show (RatFunc.X : RatFunc F) = (RatFunc.X - r) + r by ring]
+      exact intDegree_add_le_of_le' (x := RatFunc.X - r) (y := r)
+        (m := 0) (by norm_num) hdiff hr
+    norm_num at hbad
+  omega
+
+private theorem intDegree_canceled_expression_le_zero'
+    (A r s : RatFunc F) (a b c : F) (hr : r.intDegree ≤ 0)
+    (hAs : (A * s).intDegree ≤ 1) :
+    (((RatFunc.X + r) * (RatFunc.C b + RatFunc.X * r) +
+      2 * (RatFunc.C a * RatFunc.X * r + RatFunc.C c) - 2 * A * s) /
+      (RatFunc.X - r) ^ 2).intDegree ≤ 0 := by
+  let numerator :=
+    (RatFunc.X + r) * (RatFunc.C b + RatFunc.X * r) +
+      2 * (RatFunc.C a * RatFunc.X * r + RatFunc.C c) - 2 * A * s
+  have hnumerator : numerator.intDegree ≤ 2 := by
+    dsimp only [numerator]
+    exact intDegree_canceled_numerator_le_two' A r s a b c hr hAs
+  have hdiffDegree : (RatFunc.X - r).intDegree = 1 := intDegree_X_sub_eq_one' hr
+  have hdiffNe : RatFunc.X - r ≠ 0 := by
+    intro h
+    rw [h] at hdiffDegree
+    simp at hdiffDegree
+  have hdenDegree : ((RatFunc.X - r) ^ 2).intDegree = 2 := by
+    rw [intDegree_pow' hdiffNe, hdiffDegree]
+    norm_num
+  change (numerator / (RatFunc.X - r) ^ 2).intDegree ≤ 0
+  by_cases hn0 : numerator = 0
+  · simp [hn0]
+  rw [RatFunc.intDegree_div hn0 (pow_ne_zero 2 hdiffNe), hdenDegree]
+  omega
+
+private theorem badAtInfinity_neg' (W : WeierstrassCurve F)
+    [W.IsCharNeTwoNF] [W.IsElliptic] (P : (twist W).toAffine.Point) :
+    badAtInfinity W (-P) ↔ badAtInfinity W P := by
+  cases P with
+  | zero => rfl
+  | some x y hxy =>
+    rw [WeierstrassCurve.Affine.Point.neg_some]
+    rfl
+
+private theorem point_add_one' [Finite F] (hchar : ringChar F ≠ 2)
+    (W : WeierstrassCurve F) [W.IsCharNeTwoNF] [W.IsElliptic] (n : ℤ) :
+    point hchar W (n + 1) = point hchar W n + Q W := by
+  rw [point, point, add_one_zsmul]
+  abel
+
 lemma paper_coordinates_equation (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] {x y : RatFunc F}
     (hxy : (twist W).toAffine.Nonsingular x y) :
@@ -73,15 +244,15 @@ lemma intDegree_cubicRat_mul_paperY_le_one
   change cubicRat W * s ^ 2 =
     r ^ 3 + RatFunc.C W.a₂ * r ^ 2 + RatFunc.C W.a₄ * r + RatFunc.C W.a₆ at heq
   have hr : r.intDegree ≤ 0 := hx
-  have hcubic := intDegree_cubic_paperX_le_zero W hr
+  have hcubic := intDegree_cubic_paperX_le_zero' W hr
   have hproduct :
       (cubicRat W *
         (r ^ 3 + RatFunc.C W.a₂ * r ^ 2 + RatFunc.C W.a₄ * r +
           RatFunc.C W.a₆)).intDegree ≤ 3 := by
-    have := intDegree_mul_le_of_le (x := cubicRat W)
+    have := intDegree_mul_le_of_le' (x := cubicRat W)
       (y := r ^ 3 + RatFunc.C W.a₂ * r ^ 2 + RatFunc.C W.a₄ * r +
         RatFunc.C W.a₆) (m := 3) (n := 0) (by norm_num)
-      (by rw [intDegree_cubicRat]) hcubic
+      (by rw [intDegree_cubicRat']) hcubic
     norm_num at this ⊢
     exact this
   have hsquare : (cubicRat W * s) ^ 2 =
@@ -91,7 +262,7 @@ lemma intDegree_cubicRat_mul_paperY_le_one
     calc
       (cubicRat W * s) ^ 2 = cubicRat W * (cubicRat W * s ^ 2) := by ring
       _ = _ := by rw [heq]
-  rw [← hsquare, intDegree_pow hAs] at hproduct
+  rw [← hsquare, intDegree_pow' hAs] at hproduct
   norm_num at hproduct ⊢
   omega
 
@@ -155,7 +326,7 @@ lemma intDegree_paperX_addX_Q_le_zero
         ((twist W).toAffine.slope x (cubicRat W * RatFunc.X) y
           (cubicRat W ^ 2)))).intDegree ≤ 0 := by
   rw [paperX_addX_Q_canceled W hxy hx]
-  exact intDegree_canceled_expression_le_zero
+  exact intDegree_canceled_expression_le_zero'
     (cubicRat W) (paperX W x) (paperY W y) W.a₂ W.a₄ W.a₆ hdegree
       (intDegree_cubicRat_mul_paperY_le_one W hxy hdegree)
 
@@ -183,10 +354,10 @@ lemma badAtInfinity_add_Q (W : WeierstrassCurve F)
 lemma badAtInfinity_sub_Q (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] {P : (twist W).toAffine.Point}
     (hP : badAtInfinity W P) : badAtInfinity W (P - Q W) := by
-  have hnegP : badAtInfinity W (-P) := (badAtInfinity_neg W P).mpr hP
+  have hnegP : badAtInfinity W (-P) := (badAtInfinity_neg' W P).mpr hP
   have hadd := badAtInfinity_add_Q W hnegP
   rw [show P - Q W = -(-P + Q W) by abel]
-  exact (badAtInfinity_neg W (-P + Q W)).mpr hadd
+  exact (badAtInfinity_neg' W (-P + Q W)).mpr hadd
 
 lemma badAtInfinity_add_Q_iff (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] (P : (twist W).toAffine.Point) :
@@ -205,7 +376,7 @@ lemma pZero_not_badAtInfinity [Finite F] (hchar : ringChar F ≠ 2)
     ¬badAtInfinity W (P₀ hchar W) := by
   intro hbad
   change (paperX W (pZeroX W)).intDegree ≤ 0 at hbad
-  rw [paperX_pZeroX, intDegree_pow RatFunc.X_ne_zero] at hbad
+  rw [paperX_pZeroX, intDegree_pow' RatFunc.X_ne_zero] at hbad
   simp only [RatFunc.intDegree_X, mul_one] at hbad
   have hcard : (0 : ℤ) < Nat.card F := by exact_mod_cast Nat.card_pos
   omega
@@ -218,11 +389,11 @@ lemma point_not_badAtInfinity [Finite F] (hchar : ringChar F ≠ 2)
   · intro k _ hk hbad
     apply hk
     apply (badAtInfinity_add_Q_iff W (point hchar W k)).mp
-    rw [← point_add_one hchar W k]
+    rw [← point_add_one' hchar W k]
     exact hbad
   · intro k _ hk hbad
     apply hk
-    have hstep := point_add_one hchar W (k - 1)
+    have hstep := point_add_one' hchar W (k - 1)
     rw [show k - 1 + 1 = k by ring] at hstep
     rw [hstep]
     exact (badAtInfinity_add_Q_iff W (point hchar W (k - 1))).mpr hbad

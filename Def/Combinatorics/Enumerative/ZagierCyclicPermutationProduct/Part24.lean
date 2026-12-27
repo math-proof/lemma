@@ -23,6 +23,7 @@ permutations having a prescribed number of cycles, counting fixed points as cycl
 -/
 namespace MetaMathlibExt
 
+@[expose]
 noncomputable def zagSliceTerminalTriple {n : ℕ}
     (e π : Equiv.Perm (Fin n)) (ε : Fin n)
     (hε : zagNontrivialAntiExceedance e π ε)
@@ -61,6 +62,7 @@ noncomputable def zagSliceTerminalTriple {n : ℕ}
     middle_lt_third := (zagBlockMiddle_bounds i j l hij hjl).2
   }
 
+@[expose]
 noncomputable def zagSliceResidualTriple {n : ℕ}
     (e π : Equiv.Perm (Fin n)) (ε : Fin n)
     (hε : zagNontrivialAntiExceedance e π ε)

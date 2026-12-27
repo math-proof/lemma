@@ -10,7 +10,9 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Class.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical.Part2
+public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
+public import Class.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical
+public import Class.FusionCategoryBridge.CategoricalMultitensorData.Type.Field.Type.Category.Preadditive.Linear.MonoidalCategory.MonoidalPreadditive
 public import Structure.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical
 
 @[expose] public section

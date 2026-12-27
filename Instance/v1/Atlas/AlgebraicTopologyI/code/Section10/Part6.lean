@@ -37,8 +37,7 @@ instance inclTopMono {X : Type} [TopologicalSpace X] (A : Set X) :
 /-- The chain-level inclusion `inclChain` is a monomorphism. -/
 instance inclChainMono (X : Type) [TopologicalSpace X] (A : Set X) :
     Mono (inclChain X A) := by
-  haveI := singularChainZ_preserves_mono
-  exact Functor.PreservesMonomorphisms.preserves _
+  exact Functor.map_mono singularChainZF (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
 
 
 end

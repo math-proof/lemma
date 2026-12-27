@@ -7,7 +7,8 @@ public import Mathlib.Data.Finset.Filter
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Nat.Prime.Basic
-public import Structure.Combinatorics.IsogenyVolcano.Part2
+public import Theorem.Combinatorics.IsogenyVolcano
+public import Structure.IsogenyVolcano.Prime.Type.Fintype.DecidableEq.Multigraph.Nat.Function_FinAddDepth1.SurjectiveLevel.Nat.LeSurfaceDegree2.All_ImpEqS.All_ImpGtLevel_0EqDegreeOnGraph_Fun_EqAdd_1.All_Imp_OrAndEqSLevel_0OrEqSAdd_1.All_ImpLtLevel_DepthEqDegreeGraph_Add_1.IsConnected
 
 @[expose] public section
 

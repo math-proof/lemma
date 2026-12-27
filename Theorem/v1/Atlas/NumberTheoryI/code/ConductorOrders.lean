@@ -35,9 +35,8 @@ open Ideal Polynomial Algebra IsDedekindDomain nonZeroDivisors
 
 section ConductorFiniteness
 
-variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+variable {A : Type*} [CommRing A]
 
-omit [IsDomain A] in
 lemma nonZeroDivisors_le_comap_atPrime (𝔭 : Ideal A) [𝔭.IsPrime] :
     A⁰ ≤ Submonoid.comap (algebraMap A (Localization.AtPrime 𝔭)) (Localization.AtPrime 𝔭)⁰ := by
   intro a ha

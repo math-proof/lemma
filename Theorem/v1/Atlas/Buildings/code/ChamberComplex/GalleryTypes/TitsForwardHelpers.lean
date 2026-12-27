@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.Buildings.code.CoxeterGroup.DeletionInjectivity
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Lemma.List.All.of.All.IsChain.Ne
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
@@ -42,7 +43,7 @@ theorem mulEquiv_simple_eq_toCoxeterSystem_simple
     cs.mulEquiv (cs.simple s) = M.toCoxeterSystem.simple s := by
 
 
-  simp [CoxeterSystem.simple, CoxeterMatrix.toCoxeterSystem]
+  exact cs.mulEquiv.apply_symm_apply _
 
 /-- The `mulEquiv` of the deletion-condition Coxeter system maps a generator to the corresponding
 simple reflection of the canonical Coxeter system. -/

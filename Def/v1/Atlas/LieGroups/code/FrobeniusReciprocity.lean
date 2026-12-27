@@ -60,7 +60,7 @@ def verma_hom_forward
     {M : Type u} [AddCommGroup M] [Module R M]
     [LieRingModule 𝔤 M] [LieModule R 𝔤 M]
     {wt : Δ.𝔥 →ₗ[R] R}
-    (hV : IsVermaModule Δ M wt)
+    (hV : TriangularDecomposition.IsVermaModule Δ M wt)
     {W : Type u} [AddCommGroup W] [Module R W]
     [LieRingModule 𝔤 W] [LieModule R 𝔤 W]
     (φ : M →ₗ⁅R, 𝔤⁆ W) : singularVectorsOfWeight Δ W wt :=
@@ -79,7 +79,7 @@ def verma_hom_backward
     {M : Type u} [AddCommGroup M] [Module R M]
     [LieRingModule 𝔤 M] [LieModule R 𝔤 M]
     {wt : Δ.𝔥 →ₗ[R] R}
-    (hV : IsVermaModule Δ M wt)
+    (hV : TriangularDecomposition.IsVermaModule Δ M wt)
     {W : Type u} [AddCommGroup W] [Module R W]
     [LieRingModule 𝔤 W] [LieModule R 𝔤 W]
     (w : singularVectorsOfWeight Δ W wt) : M →ₗ⁅R, 𝔤⁆ W :=

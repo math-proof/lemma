@@ -23,6 +23,7 @@ variable {V E D : Type*} [Fintype V] [DecidableEq V]
   [Fintype E] [DecidableEq E] [Fintype D] [DecidableEq D]
 
 
+@[expose]
 noncomputable def finiteCRSFWitnessNext (X : finiteCRSFWitness V) : V -> V :=
   fun v => if h : X.1 v = v then X.2 ⟨v, h⟩ else X.1.symm v
 

@@ -29,8 +29,6 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-/-- The function-field extension data associated to an isogeny $\varphi$: a pair of
-fields $k(E_1) \supseteq \varphi^* k(E_2)$ with the inclusion as an algebra map. -/
 namespace EllipticCurveIsogeny
 
 variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
@@ -53,7 +51,7 @@ variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
 end EllipticCurveIsogeny
 
 open scoped Classical in
-/-- Variant of Corollary 24.10 over an algebraic closure: $E(\bar k)[n]$ is finite. -/
+/-- Base change from ℚ to the p-adic numbers preserves ellipticity. -/
 noncomputable instance baseChange_padic_isElliptic
     {p : ℕ} [Fact (Nat.Prime p)]
     {W : WeierstrassCurve ℚ} [W.IsElliptic] :

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5

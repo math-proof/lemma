@@ -36,9 +36,8 @@ def smallHomotopyOpK {X : Type*} [TopologicalSpace X]
     (𝒜 : Set (Set X)) (n : ℕ) (k : ℕ) :
     (smallChainSubgroup n 𝒜 : AddSubgroup (SingularChains n X)) →+
     (smallChainSubgroup (n + 1) 𝒜 : AddSubgroup (SingularChains (n + 1) X)) :=
-  ((homotopyOpK n k).restrict (smallChainSubgroup n 𝒜)).codRestrict
-    (smallChainSubgroup (n + 1) 𝒜)
-    (fun ⟨c, hc⟩ => homotopyOpK_mem_smallChainSubgroup 𝒜 n k c hc)
+  (homotopyOpK n k).restrict (fun {c} hc =>
+    homotopyOpK_mem_smallChainSubgroup 𝒜 n k c hc)
 
 end LocalityPrinciple
 end

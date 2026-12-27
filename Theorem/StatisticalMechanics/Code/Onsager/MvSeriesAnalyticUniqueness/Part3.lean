@@ -73,16 +73,15 @@ theorem ons_coeff_eq_zero_of_degreeFiberCoeff
     simp only [T, Finset.mem_filter, Set.Finite.mem_toFinset,
       Set.mem_setOf_eq]
     exact ⟨le_rfl, rfl⟩
-  have hcoeff : MvPolynomial.coeff m P =
+  have hcoeff : P.coeff m =
       MvPowerSeries.coeff m series := by
-    change MvPolynomial.coeff m
-        (∑ d ∈ T,
-          MvPolynomial.monomial d (MvPowerSeries.coeff d series)) = _
+    change (∑ d ∈ T,
+          MvPolynomial.monomial d (MvPowerSeries.coeff d series)).coeff m = _
     rw [MvPolynomial.coeff_sum]
     rw [Finset.sum_eq_single m]
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
     · intro d hd hdm
-      rw [MvPolynomial.coeff_monomial, if_neg]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right]
       exact hdm
     · exact fun hnot ↦ (hnot hmT).elim
   rw [hP] at hcoeff

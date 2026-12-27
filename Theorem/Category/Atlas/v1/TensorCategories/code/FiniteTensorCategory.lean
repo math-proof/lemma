@@ -39,8 +39,8 @@ public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
 public import Theorem.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part3
 public import Theorem.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part4
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
+public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
+public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type

@@ -21,7 +21,8 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Class.v1.Atlas.TensorCategories.code.QuasiBialgebra.Part2
+public import Structure.v1.Atlas.TensorCategories.code.QuasiBialgebra
+public import Class.QuasiHopfAlgebra.Type.Type.CommSemiring.Semiring.Algebra
 
 @[expose] public section
 

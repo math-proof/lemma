@@ -24,13 +24,7 @@ public import Instance.v1.Atlas.TheoryOfComputation.code.Decidability
 
 namespace Decidability
 
-namespace TuringMachine
-
-variable {Γ : Type}
-
-namespace TuringMachine
-
-variable {Γ : Type}
+open _root_.TuringMachine
 
 /-- A language is "finitely Turing-decidable" if it is decided by some TM whose state set is
 `Fin n` for some `n`. Up to renaming of states this is no weaker than `IsTuringDecidable`, but
@@ -38,6 +32,4 @@ restricting to `Fin n` makes the collection of such machines countable. -/
 def IsTuringDecidableFinite {Γ : Type} (A : Set (List Γ)) : Prop :=
   ∃ (n : ℕ) (M : TM (Fin n) Γ), M.isDecider ∧ M.language = A
 
-end TuringMachine
-end TuringMachine
 end Decidability

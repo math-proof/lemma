@@ -18,7 +18,9 @@ private lemma deletionCanonicalHom_map_word_prod_eq
   (hgen_inv : ∀ s, gen s * gen s = 1)
   (hgen_ne : ∀ s t, s ≠ t → gen s * gen t ≠ 1) :
 -- imply
-  let M := deletionCoxeterMatrix gen hgen_inv hgen_ne let φ := deletionCanonicalHom gen hgen_inv hgen_ne φ ((word.map M.simple).prod) = (word.map gen).prod := by
+  let M := deletionCoxeterMatrix gen hgen_inv hgen_ne
+  let φ := deletionCanonicalHom gen hgen_inv hgen_ne
+  φ ((word.map M.simple).prod) = (word.map gen).prod := by
 -- proof
   apply CoxeterSystemFromDeletion.deletionCanonicalHom_map_word_prod gen hgen_inv hgen_ne word
 
@@ -27,7 +29,6 @@ private lemma deletionCanonicalHom_map_word_prod_eq
 -/
 @[path]
 private lemma deletionCanonicalHom_injective_eq
-  [Group W]
   [Group W]
   {gen : B → W}
 -- given
@@ -42,3 +43,4 @@ private lemma deletionCanonicalHom_injective_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-27

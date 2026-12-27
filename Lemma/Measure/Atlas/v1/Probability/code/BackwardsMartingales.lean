@@ -1,6 +1,10 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Structure.v1.Atlas.Probability.code.BackwardsMartingales.Part2
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Def.Probability.BackwardsMartingales
+public import Structure.TheoryOfProbability3.IsBackwardsMartingale.Integrable.All.All_MEq_Get
 open MeasureTheory Filter TheoryOfProbability3
 open scoped NNReal ENNReal MeasureTheory ProbabilityTheory Topology
 

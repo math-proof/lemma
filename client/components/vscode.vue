@@ -212,8 +212,11 @@ const self = new Vue({
 		},
 		/* TerminalPanel owns the bottom panel; these two views drive the
 		   editor-group maximize class before/after the child mounts. */
+		readOnly() {
+			return this.TerminalPanel?.readOnly !== false;
+		},
 		panelOpen() {
-			return this.TerminalPanel?.panelOpen ?? false;
+			return this.TerminalPanel?.enabled === true && this.TerminalPanel.panelOpen;
 		},
 		panelMaximized() {
 			return this.TerminalPanel?.panelMaximized ?? false;
@@ -297,7 +300,7 @@ const self = new Vue({
 		   Working Tree view (Index/HEAD are read-only) and only when the file
 		   still exists on disk (not a deletion). */
 		canEditRight() {
-			return !!this.selected && !this.selected.staged && !this.selectedDeleted;
+			return !this.readOnly && !!this.selected && !this.selected.staged && !this.selectedDeleted;
 		},
 		/* A file with no git changes is opened as a plain single editor, not a diff. */
 		isPlainFile() {
@@ -653,6 +656,7 @@ const self = new Vue({
 		},
 		/* ---- untitled editors (Open Editors: New Untitled Text File, Ctrl+Alt+N) ---- */
 		newUntitled() {
+			if (this.readOnly) return;
 			this.stashUntitled();
 			let n = 1;
 			while (this.plainTabs.some((t) => t.untitled && t.path === `Untitled-${n}.txt`)) n++;
@@ -686,6 +690,7 @@ const self = new Vue({
 			this.requestPlainCaret(this.plainText.length);
 		},
 		async saveUntitled() {
+			if (this.readOnly) return;
 			const suggested = this.selected.path.endsWith('.txt') ? this.selected.path : `${this.selected.path}.txt`;
 			const input = window.prompt('Save as (relative to repo root):', suggested);
 			if (input == null) return;
@@ -1051,6 +1056,7 @@ const self = new Vue({
 		},
 
 		async post(endpoint, body = {}) {
+			if (this.readOnly) throw new Error('Read-only workspace');
 			const { data } = await axios.post('api/git/' + endpoint, body);
 			return data;
 		},
@@ -1064,6 +1070,7 @@ const self = new Vue({
 		   this delegator keeps programmatic callers — the commit-message editor
 		   close flow — working unchanged. */
 		doCommit(mode = 'commit') {
+			if (this.readOnly) return;
 			return this.SourceControl?.doCommit?.(mode);
 		},
 
@@ -1211,6 +1218,7 @@ const self = new Vue({
 			return true;
 		},
 		async saveFile() {
+			if (this.readOnly) return;
 			if (this.saving) return;
 			// External files (toolchain sources) are read-only.
 			if (this.isExternalFile) return;
@@ -1489,7 +1497,7 @@ const self = new Vue({
 			onKeydown(e) {
 				// Bottom panel toggle (VSCode: Ctrl+`); Ctrl+J also accepted.
 				// These stay global so they work even while the terminal is focused.
-				if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey
+				if (this.TerminalPanel?.enabled === true && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey
 					&& (e.key === '`' || e.key === '~' || e.key === 'j' || e.key === 'J')) {
 					e.preventDefault();
 					this.togglePanel();
@@ -1769,7 +1777,7 @@ const self = new Vue({
 			const ctrl = e.ctrlKey || e.metaKey;
 			// Ctrl+N is reserved by the browser (new tab). Ctrl+Alt+N opens
 			// an untitled text file instead. e.code stays KeyN while Alt is held.
-			if (ctrl && e.altKey && !e.shiftKey && (e.code === 'KeyN' || e.key === 'n' || e.key === 'N')) {
+			if (!this.readOnly && ctrl && e.altKey && !e.shiftKey && (e.code === 'KeyN' || e.key === 'n' || e.key === 'N')) {
 				e.preventDefault();
 				e.stopPropagation();
 				this.newUntitled();

@@ -12,7 +12,9 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Class.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part7
+public import Class.HasSobolevSpaces.FunctionNat.Type.DifferentialFormSpace
+public import Class.IsSmoothing.FunctionNat.Type.DifferentialFormSpace.HasSobolevSpaces.All_Function
 public section
 
 set_option autoImplicit false

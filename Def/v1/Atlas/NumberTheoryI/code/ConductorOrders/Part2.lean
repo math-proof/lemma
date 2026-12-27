@@ -36,7 +36,7 @@ open Ideal Polynomial Algebra IsDedekindDomain nonZeroDivisors
 
 section ConductorFiniteness
 
-variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+variable {A : Type*} [CommRing A] [IsDomain A]
 
 def FractionalIdeal.IsPrimeTo [IsNoetherianRing A]
     (I : FractionalIdeal A⁰ (Localization A⁰)) (J : Ideal A) : Prop :=

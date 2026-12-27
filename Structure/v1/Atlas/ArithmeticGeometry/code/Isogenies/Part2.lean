@@ -30,31 +30,7 @@ public import Theorem.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part2
 public section
 
 open WeierstrassCurve
-
-/-- The function-field extension data associated to an isogeny $\varphi$: a pair of
-fields $k(E_1) \supseteq \varphi^* k(E_2)$ with the inclusion as an algebra map. -/
-
-
-namespace EllipticCurveIsogeny
-
-variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
-    [W₁.IsElliptic] [W₂.IsElliptic]
-
-end EllipticCurveIsogeny
-
-namespace EllipticCurveIsogeny
-
-variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
-    [W₁.IsElliptic] [W₂.IsElliptic]
-
-end EllipticCurveIsogeny
-
-namespace EllipticCurveIsogeny
-
-variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
-    [W₁.IsElliptic] [W₂.IsElliptic]
-
-end EllipticCurveIsogeny
+open scoped Classical
 
 /-- The $p$-adic filtration on $E(\mathbb{Q}_p)$: a decreasing family of
 subgroups $E = E_0 \supseteq E_1 \supseteq E_2 \supseteq \cdots$ defined via

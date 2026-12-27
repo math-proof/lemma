@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.KestenHalf
 public import Theorem.StatisticalMechanics.Code.Universality.KestenHalf
 public import Theorem.StatisticalMechanics.Code.Universality.RSWStrip.Part3
 open MeasureTheory Set Filter Topology
@@ -58,9 +59,7 @@ theorem kzh_crossing_to_one_of_union
     have h1 : Tendsto (fun n => (1 : ℝ) - halfMeasure.real (A n ∪ B n)) atTop (𝓝 0) := by
       have := hunion.const_sub (1 : ℝ); simpa using this
     have h2 : Tendsto (fun n => Real.sqrt (1 - halfMeasure.real (A n ∪ B n))) atTop (𝓝 0) := by
-      convert (Real.continuous_sqrt.tendsto 0).comp h1 using 1
-      ext n
-      simp [Function.comp]
+      simpa [Function.comp_def] using (Real.continuous_sqrt.tendsto 0).comp h1
     have := h2.const_sub (1 : ℝ); simpa using this
   
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlbtends tendsto_const_nhds hlb hub

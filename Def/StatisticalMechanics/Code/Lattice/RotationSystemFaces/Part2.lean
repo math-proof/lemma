@@ -31,7 +31,6 @@ noncomputable def rsf_componentDarts {a : Site 2} (Vc : (hypercubicLattice 2).Wa
     (fun v => {e : Dart | IsBoundaryDart (offSupportComponent Vc (v : Site 2)) e})
     (by
       intro u v p _
-      simp only
       rw [rsf_fcb_reachable_offSupportComponent_eq Vc ⟨p⟩])
 
 end Lattice

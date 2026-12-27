@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part12
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part6

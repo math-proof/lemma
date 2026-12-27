@@ -1,5 +1,17 @@
 module
-public import Abbrev.v1.Atlas.EllipticCurves.code.AlgebraicGeometry.Part2
+public import Mathlib.Topology.Irreducible
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Instance.v1.Atlas.EllipticCurves.code.AlgebraicGeometry
+public import Abbrev.Type.MvPolynomialFin3.Type
+public import Abbrev.TypeMax.SetFunction.Type.Type
 @[expose] public section
 
 

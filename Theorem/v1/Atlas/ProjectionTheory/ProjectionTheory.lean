@@ -122,7 +122,12 @@ public import Theorem.v1.Atlas.ProjectionTheory.code.Linnik
 public import Def.v1.Atlas.ProjectionTheory.code.LinnikLargeSieve
 public import Theorem.v1.Atlas.ProjectionTheory.code.LinnikParseval
 public import Def.v1.Atlas.ProjectionTheory.code.MainLemma2F
-public import Structure.v1.Atlas.ProjectionTheory.code.MainLemma2R.Part3
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.MainLemma2R.Part3
+public import Structure.ProjectionTheory.FrequencyDecomposition.Function_FunctionEuclideanSpace_Fin2Real.FinsetReal.All_In_DyadicScalesR.All_EqTubeSum.All_ImpGtNorm_Div1_EqFourierTransformR2.Any_AndLt0_LeSum_Integral_Square_Mul_Integral_SquareTubeSum
 public import Def.v1.Atlas.ProjectionTheory.code.MainLemmaFF
 public import Def.v1.Atlas.ProjectionTheory.code.MainLemmaReal.Part2
 public import Def.v1.Atlas.ProjectionTheory.code.Marstrand

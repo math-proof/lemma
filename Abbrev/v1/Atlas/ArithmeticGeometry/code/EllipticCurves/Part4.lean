@@ -21,7 +21,7 @@ public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveComplete
 public import Def.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/EllipticCurves.lean -/
 /-
@@ -38,25 +38,5 @@ attribute [instance] IsAlgebraicGroup.toIsTopologicalGroup
 open WeierstrassCurve
 
 
-namespace WeierstrassCurve
-
-variable {R : Type*} [CommRing R] (A B : R)
-
-section Theorem_23_16
-
-namespace WeierstrassCurve.Affine.Point
-
-variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} [DecidableEq F]
-
-namespace WeierstrassCurve.Affine.Point
-
-open WeierstrassCurve.Affine
-
-variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} [DecidableEq F]
-
-abbrev multiplicationByN (n : ℕ) : G →+ G := nsmulAddMonoidHom n
-
-end WeierstrassCurve.Affine.Point
-end WeierstrassCurve.Affine.Point
-end Theorem_23_16
-end WeierstrassCurve
+abbrev multiplicationByN {G : Type*} [AddCommGroup G] (n : ℕ) : G →+ G :=
+  nsmulAddMonoidHom n

@@ -6,20 +6,18 @@ public import Def.v1.Atlas.EllipticCurves.code.PointCounting.Part2
 
 public section
 
-open Hasse GroupExponentBound BSGSOrder QuadraticTwist Mestre
+open Hasse BSGSOrder QuadraticTwist Mestre
 
 
 /--
 [inseparable_add_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma inseparable_add_iff
   [Ring R]
-  {IsInsep}
-  {ax : InsepAxioms IsInsep}
   {α β : R}
 -- given
-  (IsInsep : R → Prop)
+  {IsInsep : R → Prop}
+  (ax : InsepAxioms IsInsep)
   (hα : IsInsep α) :
 -- imply
   IsInsep (α + β) ↔ IsInsep β := by
@@ -50,60 +48,42 @@ lemma inseparable_add_iff
 /--
 [separable_add_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma separable_add_iff
   [Ring R]
-  {IsInsep}
-  {ax : InsepAxioms IsInsep}
   {α β : R}
 -- given
-  (IsInsep : R → Prop)
+  {IsInsep : R → Prop}
+  (ax : InsepAxioms IsInsep)
   (hα : IsInsep α) :
 -- imply
   ¬ IsInsep (α + β) ↔ ¬ IsInsep β :=
 -- proof
   (inseparable_add_iff ax hα).not
-namespace PointCounting
-variable {F : Type*} [Field F] [DecidableEq F]
-variable {E : WeierstrassCurve.Affine F}
-/-- The predicate "$\varphi$ is an inseparable endomorphism" on the endomorphism ring of
-an elliptic curve $E/F$, as a Prop-valued function on `EllipticCurve.EndomorphismRing E`. -/
-end PointCounting
-namespace Hasse
 set_option maxHeartbeats 400000
 universe u
-variable {F : Type u} [Field F] [Fintype F] [DecidableEq F]
-variable {W : WeierstrassCurve.Affine F}
 
 namespace Hasse
 
 /--
 [numPoints_eq_card_sub_trace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma numPoints_eq_card_sub_trace
   {F : Type u}
   [Field F]
   [Fintype F]
   [DecidableEq F]
-  {W : WeierstrassCurve.Affine F}
   {W : WeierstrassCurve.Affine F} :
 -- imply
   (numPoints W : ℤ) = (Fintype.card F : ℤ) + 1 - traceFrobenius W := by
 -- proof
   simp [traceFrobenius]
-/-- The degree of the endomorphism $r \cdot [F] - s \cdot \mathrm{id}$ (where $[F]$ is
-the Frobenius) equals the quadratic form $r^2 q - r s t + s^2$, and this degree is a
-natural number. This is the key positivity input for Hasse's bound. -/
 end Hasse
 namespace GroupExponent
 
-end Hasse
 
 /--
 [oneOverSqHom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma oneOverSqHom_eq
   {n : ℕ} :
 -- imply
@@ -114,8 +94,7 @@ lemma oneOverSqHom_eq
 /--
 [oneOverSqHom_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
-lemma oneOverSqHom_summable
+lemma oneOverSqHom_summable :
 -- imply
   Summable (fun n => ‖oneOverSqHom n‖) :=
 -- proof
@@ -124,8 +103,7 @@ lemma oneOverSqHom_summable
 /--
 [eulerProduct_zeta2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
-lemma eulerProduct_zeta2
+lemma eulerProduct_zeta2 :
 -- imply
   HasProd (fun p : Nat.Primes => (1 - 1 / ((p : ℕ) : ℝ) ^ 2)⁻¹) (Real.pi ^ 2 / 6) := by
 -- proof
@@ -142,9 +120,8 @@ lemma eulerProduct_zeta2
 /--
 [eulerFactor_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma eulerFactor_ge_one
-  {p : Nat.Primes} :
+  (p : Nat.Primes) :
 -- imply
   1 ≤ (1 - 1 / ((p : ℕ) : ℝ) ^ 2)⁻¹ := by
 -- proof
@@ -157,7 +134,6 @@ lemma eulerFactor_ge_one
 /--
 [partialInvProduct_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma partialInvProduct_le
   {s : Finset Nat.Primes} :
 -- imply
@@ -165,11 +141,12 @@ lemma partialInvProduct_le
 -- proof
   (show Monotone (fun s : Finset Nat.Primes =>
     ∏ p ∈ s, (1 - 1 / ((p : ℕ) : ℝ) ^ 2)⁻¹) from by
-    intro s t hst; exact Finset.prod_le_prod_of_subset_of_one_le hst
-      (fun p _ => le_of_lt (lt_of_lt_of_le zero_lt_one (eulerFactor_ge_one p)))
+    intro s t hst; exact Finset.prod_le_prod_of_subset_of_one_le₀ hst
+      (fun p _ => le_trans zero_le_one (eulerFactor_ge_one p))
       (fun p _ _ => eulerFactor_ge_one p)
   ).ge_of_tendsto eulerProduct_zeta2 s
-namespace GroupExponentBound
+end GroupExponent
+open GroupExponent
 set_option maxHeartbeats 400000
 
 namespace GroupExponentBound
@@ -177,7 +154,6 @@ namespace GroupExponentBound
 /--
 [lcm_orderOf_map_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma lcm_orderOf_map_dvd
   [Group G]
   [Group H]
@@ -197,7 +173,6 @@ namespace GroupExponentBound
 /--
 [finite_euler_product_gt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma finite_euler_product_gt
   {n : ℕ}
 -- given
@@ -217,10 +192,9 @@ lemma finite_euler_product_gt
     apply Finset.prod_nbij f
     · intro a ha; exact Finset.mem_image_of_mem f ha
     · intro a₁ ha₁ a₂ ha₂ h
-      simp only [f, dite_eq_left (hs a₁ ha₁), dite_eq_left (hs a₂ ha₂)] at h
-      exact Subtype.mk.inj h
+      simpa [f, hs a₁ ha₁, hs a₂ ha₂] using congrArg Subtype.val h
     · rw [Set.SurjOn, Finset.coe_image]
-    · intro a ha; simp only [f, dite_eq_left (hs a ha)]
+    · intro a ha; simp [f, hs a ha]
   obtain ⟨q, hq, hq_ndvd⟩ : ∃ q, Nat.Prime q ∧ ¬ q ∣ n := by
     by_contra h; push Not at h
     exact (Set.Finite.subset n.primeFactors.finite_toSet
@@ -248,7 +222,7 @@ lemma finite_euler_product_gt
       _ = ∏ p ∈ n.primeFactors ∪ {q}, (1 - 1 / (p : ℝ) ^ 2)⁻¹ := by
         rw [Finset.prod_union (Finset.disjoint_singleton_right.mpr hq_notin),
           Finset.prod_singleton]
-      _ ≤ Real.pi ^ 2 / 6 := by rw [transfer _ hall]; exact partialInvProduct_le _
+      _ ≤ Real.pi ^ 2 / 6 := by rw [transfer _ hall]; exact partialInvProduct_le
   have hpf_pos : 0 < ∏ p ∈ n.primeFactors, (1 - 1 / (p : ℝ) ^ 2) := by
     apply Finset.prod_pos; intro p hp
     have : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast (hpf p hp).two_le
@@ -265,7 +239,6 @@ namespace GroupExponentBound
 /--
 [exponent_ge_two_of_nontrivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma exponent_ge_two_of_nontrivial
   {G : Type*}
   [CommGroup G]
@@ -285,30 +258,21 @@ namespace GroupExponentBound
 /--
 [six_div_pi_sq_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
-lemma six_div_pi_sq_lt_one
+lemma six_div_pi_sq_lt_one :
 -- imply
   6 / Real.pi ^ 2 < 1 := by
 -- proof
   rw [div_lt_one (by positivity : (0 : ℝ) < Real.pi ^ 2)]
   nlinarith [Real.pi_gt_three]
-/-- Theorem 7.6 (full statement): for any finite abelian group $G$, the probability
-that two random elements have orders with LCM equal to the group exponent strictly
-exceeds $6/\pi^2$. The trivial-group case is handled separately. -/
 end GroupExponentBound
-namespace BSGSOrder
 
-end GroupExponentBound
 
 namespace BSGSOrder
 
 /--
 [nat_div_dvd_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma nat_div_dvd_div
-  [AddGroup G]
-  [DecidableEq G]
   {q a b : ℕ}
 -- given
   (hqa : q ∣ a)
@@ -330,7 +294,6 @@ namespace BSGSOrder
 /--
 [stripPrimeFactor_nsmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma stripPrimeFactor_nsmul
   [AddGroup G]
   [DecidableEq G]
@@ -357,7 +320,6 @@ namespace BSGSOrder
 /--
 [stripPrimeFactor_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma stripPrimeFactor_dvd
   [AddGroup G]
   [DecidableEq G]
@@ -383,7 +345,6 @@ namespace BSGSOrder
 /--
 [stripPrimeFactor_prime_stripped](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma stripPrimeFactor_prime_stripped
   [AddGroup G]
   [DecidableEq G]
@@ -402,7 +363,7 @@ lemma stripPrimeFactor_prime_stripped
     rw [stripPrimeFactor]
     split_ifs with h
     · exact ih _ (Nat.div_lt_self h.1 hp)
-      (Nat.div_pos (Nat.le_of_dvd hm_pos h.2.1) (by omega)) h.2.2
+        (Nat.div_pos (Nat.le_of_dvd hm_pos h.2.1) (by omega)) h.2.2
     · push Not at h
       exact fun hd => h hm_pos hd
 
@@ -413,7 +374,6 @@ namespace BSGSOrder
 /--
 [computeOrder_nsmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma computeOrder_nsmul
   [AddGroup G]
   [DecidableEq G]
@@ -430,8 +390,8 @@ lemma computeOrder_nsmul
   | cons p ps ih =>
     simp only [computeOrder]
     split_ifs with hp
-    · exact ih _ (stripPrimeFactor_nsmul P p hp m hm)
-    · exact ih _ hm
+    · exact ih (stripPrimeFactor_nsmul hp hm)
+    · exact ih hm
 
 end BSGSOrder
 
@@ -440,7 +400,6 @@ namespace BSGSOrder
 /--
 [computeOrder_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma computeOrder_dvd
   [AddGroup G]
   [DecidableEq G]
@@ -455,8 +414,8 @@ lemma computeOrder_dvd
   | cons p ps ih =>
     unfold computeOrder
     split_ifs with hp
-    · exact dvd_trans (ih _) (stripPrimeFactor_dvd P p hp m)
-    · exact ih _
+    · exact dvd_trans ih (stripPrimeFactor_dvd hp)
+    · exact ih
 
 end BSGSOrder
 
@@ -465,7 +424,6 @@ namespace BSGSOrder
 /--
 [computeOrder_correct_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma computeOrder_correct_aux
   [AddGroup G]
   [DecidableEq G]
@@ -493,22 +451,22 @@ lemma computeOrder_correct_aux
     simp only [computeOrder] at hq_dvd ⊢
     by_cases hp : 1 < p
     · simp only [hp, dite_true] at hq_dvd ⊢
-      have hm'_ann := stripPrimeFactor_nsmul P p hp m hm_ann
-      have hm'_dvd := stripPrimeFactor_dvd P p hp m
+      have hm'_ann := stripPrimeFactor_nsmul hp hm_ann
+      have hm'_dvd := stripPrimeFactor_dvd (P := P) (m := m) hp
       have hm'_pos : 0 < stripPrimeFactor P p hp m := Nat.pos_of_ne_zero
         (fun h => by rw [h] at hm'_dvd; exact absurd (Nat.eq_zero_of_zero_dvd hm'_dvd) (by omega))
       have hsrc : q ∈ ps ∨ (stripPrimeFactor P p hp m / q) • P ≠ 0 := by
         obtain hmem | hcond := hq_src
         · rcases List.mem_cons.mp hmem with heq | htail
           · right; subst heq
-            exact stripPrimeFactor_prime_stripped P q hp m hm_pos hm_ann
-              (dvd_trans hq_dvd (computeOrder_dvd P ps _))
+            exact stripPrimeFactor_prime_stripped hp hm_pos hm_ann
+              (dvd_trans hq_dvd (computeOrder_dvd))
           · left; exact htail
         · right; intro h_ann; apply hcond
           exact addOrderOf_dvd_iff_nsmul_eq_zero.mp
             (dvd_trans (addOrderOf_dvd_iff_nsmul_eq_zero.mpr h_ann)
-              (nat_div_dvd_div (dvd_trans hq_dvd (computeOrder_dvd P ps _)) hm'_dvd))
-      exact ih hps_tail _ hm'_pos hm'_ann hq_dvd hsrc
+              (nat_div_dvd_div (dvd_trans hq_dvd (computeOrder_dvd)) hm'_dvd))
+      exact ih hps_tail hm'_pos hm'_ann hq_dvd hsrc
     · simp only [hp, dite_false] at hq_dvd ⊢
       have hsrc : q ∈ ps ∨ (m / q) • P ≠ 0 := by
         obtain hmem | hcond := hq_src
@@ -516,10 +474,8 @@ lemma computeOrder_correct_aux
           · subst heq; exact absurd hq_prime.one_lt hp
           · left; exact htail
         · right; exact hcond
-      exact ih hps_tail m hm_pos hm_ann hq_dvd hsrc
+      exact ih hps_tail hm_pos hm_ann hq_dvd hsrc
 end BSGSOrder
-namespace QuadraticTwist
-universe u
 
 
 namespace QuadraticTwist
@@ -528,7 +484,6 @@ variable {F : Type u} [Field F]
 /--
 [quadraticTwistCurve_a₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma quadraticTwistCurve_a₁ (W : WeierstrassCurve.Affine F) (s : F) :
   (quadraticTwistCurve W s).a₁ = 0 :=
   rfl
@@ -541,7 +496,6 @@ variable {F : Type u} [Field F]
 /--
 [quadraticTwistCurve_a₂](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma quadraticTwistCurve_a₂ (W : WeierstrassCurve.Affine F) (s : F) :
   (quadraticTwistCurve W s).a₂ = 0 :=
   rfl
@@ -554,7 +508,6 @@ variable {F : Type u} [Field F]
 /--
 [quadraticTwistCurve_a₃](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma quadraticTwistCurve_a₃ (W : WeierstrassCurve.Affine F) (s : F) :
   (quadraticTwistCurve W s).a₃ = 0 :=
   rfl
@@ -567,7 +520,6 @@ variable {F : Type u} [Field F]
 /--
 [quadraticTwistCurve_a₄](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma quadraticTwistCurve_a₄ (W : WeierstrassCurve.Affine F) (s : F) :
   (quadraticTwistCurve W s).a₄ = s ^ 2 * W.a₄ :=
   rfl
@@ -580,7 +532,6 @@ variable {F : Type u} [Field F]
 /--
 [quadraticTwistCurve_a₆](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma quadraticTwistCurve_a₆ (W : WeierstrassCurve.Affine F) (s : F) :
   (quadraticTwistCurve W s).a₆ = s ^ 3 * W.a₆ :=
   rfl
@@ -592,10 +543,8 @@ namespace QuadraticTwist
 /--
 [numPoints_add_twist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma numPoints_add_twist
   {F : Type u}
-  [Field F]
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -608,17 +557,14 @@ lemma numPoints_add_twist
   unfold twistNumPoints
   omega
 end QuadraticTwist
-namespace Mestre
 set_option maxHeartbeats 800000
 
-end QuadraticTwist
 
 namespace Mestre
 
 /--
 [mestre_inequality_of_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma mestre_inequality_of_bounds
   {p m n M N : ℕ}
 -- given
@@ -650,9 +596,10 @@ lemma mestre_inequality_of_bounds
     rw [← h1, ← h2]
     have hq : 0 ≤ (Real.sqrt p - 1) ^ 4 / (16 * p) := by positivity
     exact sq_lt_sq' (by nlinarith) hmn_lower
-  calc (Real.sqrt ↑p - 1) ^ 8
-    < (m : ℝ) ^ 2 * n ^ 2 * (256 * (p : ℝ) ^ 2) := by
-      rwa [gt_iff_lt, div_lt_iff₀ (by positivity : (0 : ℝ) < 256 * (p : ℝ) ^ 2)] at hmn_sq
+  calc
+    (Real.sqrt ↑p - 1) ^ 8
+      < (m : ℝ) ^ 2 * n ^ 2 * (256 * (p : ℝ) ^ 2) := by
+        rwa [gt_iff_lt, div_lt_iff₀ (by positivity : (0 : ℝ) < 256 * (p : ℝ) ^ 2)] at hmn_sq
     _ ≤ 64 * (p : ℝ) * (256 * (p : ℝ) ^ 2) := by nlinarith
     _ = 16384 * (p : ℝ) ^ 3 := by ring
 
@@ -663,7 +610,6 @@ namespace Mestre
 /--
 [poly_bound_132](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma poly_bound_132
   {s : ℝ}
 -- given
@@ -684,7 +630,6 @@ namespace Mestre
 /--
 [inequality_large_case](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma inequality_large_case
   {p : ℕ}
 -- given
@@ -698,7 +643,7 @@ lemma inequality_large_case
         Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 132)]]
     exact Real.sqrt_le_sqrt (by exact_mod_cast hp)
   have hsq : Real.sqrt (↑p) ^ 2 = (p : ℝ) := Real.sq_sqrt (Nat.cast_nonneg p)
-  have h4 := poly_bound_132 (Real.sqrt p) hs
+  have h4 := poly_bound_132 hs
   calc (Real.sqrt p - 1) ^ 8
     = ((Real.sqrt p - 1) ^ 4) ^ 2 := by ring
     _ ≥ (128 * (Real.sqrt p) ^ 3) ^ 2 := by
@@ -715,7 +660,6 @@ namespace Mestre
 /--
 [int_bound_small_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma int_bound_small_range
   {p : ℕ}
 -- given
@@ -724,10 +668,7 @@ lemma int_bound_small_range
 -- imply
   (p - 263 : ℤ) ^ 4 ≥ 16384 * (p : ℤ) ^ 3 := by
 -- proof
-  have hp1 : (17413 : ℤ) ≤ (p : ℤ) := by exact_mod_cast h1
-  have hp2 : (p : ℤ) ≤ 17423 := by exact_mod_cast h2
-  nlinarith [sq_nonneg ((p : ℤ) - 17413), sq_nonneg ((p : ℤ) - 17423),
-    sq_nonneg ((p : ℤ) - 17418)]
+  interval_cases p <;> norm_num
 
 end Mestre
 
@@ -736,7 +677,6 @@ namespace Mestre
 /--
 [inequality_small_case](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma inequality_small_case
   {p : ℕ}
 -- given
@@ -745,7 +685,7 @@ lemma inequality_small_case
 -- imply
   (Real.sqrt p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
 -- proof
-  have hint := int_bound_small_range p h1 (by omega)
+  have hint := int_bound_small_range h0 (by omega)
   have hint_real : ((p : ℝ) - 263) ^ 4 ≥ 16384 * (p : ℝ) ^ 3 := by
     have := Int.cast_le (R := ℝ).mpr hint; push_cast at this; linarith
   have hsq : Real.sqrt (↑p) ^ 2 = (p : ℝ) := Real.sq_sqrt (Nat.cast_nonneg p)
@@ -753,7 +693,7 @@ lemma inequality_small_case
     rw [show (132 : ℝ) = Real.sqrt (17424 : ℝ) from by
       rw [show (17424 : ℝ) = 132 ^ 2 from by norm_num,
         Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 132)]]
-    exact Real.sqrt_lt_sqrt (Nat.cast_nonneg p) (by exact_mod_cast h2)
+    exact Real.sqrt_lt_sqrt (Nat.cast_nonneg p) (by exact_mod_cast h1)
   have hgt : (p : ℝ) - 263 < (Real.sqrt p - 1) ^ 2 := by
     rw [sub_sq, hsq, mul_one, one_pow]; linarith
   have h_nn : (0 : ℝ) ≤ (p : ℝ) - 263 :=
@@ -770,7 +710,6 @@ namespace Mestre
 /--
 [inequality_fails_large_p](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma inequality_fails_large_p
   {p : ℕ}
 -- given
@@ -779,8 +718,8 @@ lemma inequality_fails_large_p
   (Real.sqrt p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
 -- proof
   by_cases h : 17424 ≤ p
-  · exact inequality_large_case p h
-  · exact inequality_small_case p hp (by omega)
+  · exact inequality_large_case h
+  · exact inequality_small_case hp (by omega)
 
 end Mestre
 
@@ -789,7 +728,6 @@ namespace Mestre
 /--
 [not_unique_implies_lt_width](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
 -/
-@[path]
 lemma not_unique_implies_lt_width
   {N : ℕ}
   {p : ℕ}
@@ -831,9 +769,6 @@ lemma not_unique_implies_lt_width
       have := mul_le_mul_of_nonneg_right this (Nat.cast_nonneg N)
       push_cast at this ⊢; linarith
     linarith [show (Real.sqrt ↑p + 1) ^ 2 - (Real.sqrt ↑p - 1) ^ 2 = 4 * Real.sqrt ↑p from by ring]
-/-- Bounded range case of Mestre's theorem ($229 < p < 17413$), to be discharged by a
-finite computer search. Asserts that under the bound $m^2 n^2 \leq 64 p$, one of the
-two annihilators $N_E, M_{E^t}$ has a unique multiple in the Hasse interval. -/
 
 end Mestre
 
@@ -849,7 +784,7 @@ private lemma quadraticTwistCurve_a_eq
 -- imply
   (quadraticTwistCurve W s).a₁ = 0 := by
 -- proof
-  apply QuadraticTwist.quadraticTwistCurve_a W s
+  rfl
 
 /--
 [quadraticTwistCurve_a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
@@ -863,7 +798,7 @@ private lemma quadraticTwistCurve_a_eq_2
 -- imply
   (quadraticTwistCurve W s).a₂ = 0 := by
 -- proof
-  apply QuadraticTwist.quadraticTwistCurve_a W s
+  rfl
 
 /--
 [quadraticTwistCurve_a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
@@ -877,7 +812,7 @@ private lemma quadraticTwistCurve_a_eq_3
 -- imply
   (quadraticTwistCurve W s).a₃ = 0 := by
 -- proof
-  apply QuadraticTwist.quadraticTwistCurve_a W s
+  rfl
 
 /--
 [quadraticTwistCurve_a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
@@ -891,7 +826,7 @@ private lemma quadraticTwistCurve_a_eq_4
 -- imply
   (quadraticTwistCurve W s).a₄ = s ^ 2 * W.a₄ := by
 -- proof
-  apply QuadraticTwist.quadraticTwistCurve_a W s
+  rfl
 
 /--
 [quadraticTwistCurve_a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/PointCounting.lean)
@@ -905,7 +840,7 @@ private lemma quadraticTwistCurve_a_eq_5
 -- imply
   (quadraticTwistCurve W s).a₆ = s ^ 3 * W.a₆ := by
 -- proof
-  apply QuadraticTwist.quadraticTwistCurve_a W s
+  rfl
 
 
 -- created on 2026-10-23

@@ -18,13 +18,14 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace DiscreteValuation
+namespace PadicIntegers
 
-variable {R : Type*} [CommRing R] (v : DiscreteValuation R)
+open PadicInt
+variable (p : ℕ) [Fact p.Prime]
 
 /-- Forward map of the isomorphism $\mathbb{Z}_p \simeq \varprojlim \mathbb{Z}/p^n\mathbb{Z}$:
 sends $x \in \mathbb{Z}_p$ to the compatible sequence of its reductions modulo $p^n$. -/
-def padicIntToInvLim : ℤ_[p] →+* (zmodInvLimSubring p) where
+noncomputable def padicIntToInvLim : ℤ_[p] →+* (zmodInvLimSubring p) where
   toFun x := ⟨fun n => toZModPow n x, fun m n h =>
     RingHom.congr_fun (PadicInt.zmod_cast_comp_toZModPow m n h) x⟩
   map_one' := Subtype.ext (funext fun _ => map_one _)
@@ -34,12 +35,12 @@ def padicIntToInvLim : ℤ_[p] →+* (zmodInvLimSubring p) where
 
 /-- Inverse map of the isomorphism $\mathbb{Z}_p \simeq \varprojlim \mathbb{Z}/p^n\mathbb{Z}$:
 obtained via the universal property `PadicInt.lift` from the family of compatible projections. -/
-def invLimToPadicInt : (zmodInvLimSubring p) →+* ℤ_[p] :=
+noncomputable def invLimToPadicInt : (zmodInvLimSubring p) →+* ℤ_[p] :=
   PadicInt.lift (invLimProj_compat p)
 
 /-- Theorem 4.6 (inverse-limit description): the ring isomorphism $\mathbb{Z}_p \simeq
 \varprojlim_n \mathbb{Z}/p^n\mathbb{Z}$. -/
-def padicIntEquivInvLim : ℤ_[p] ≃+* (zmodInvLimSubring p) :=
+noncomputable def padicIntEquivInvLim : ℤ_[p] ≃+* (zmodInvLimSubring p) :=
   RingEquiv.ofRingHom
     (padicIntToInvLim p)
     (invLimToPadicInt p)
@@ -62,4 +63,4 @@ def padicIntEquivInvLim : ℤ_[p] ≃+* (zmodInvLimSubring p) :=
         PadicInt.lift_spec]
       simp [invLimProj, padicIntToInvLim])
 
-end DiscreteValuation
+end PadicIntegers

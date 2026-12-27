@@ -390,7 +390,9 @@ lemma autGroup_isCyclic
 -- imply
   IsCyclic (autGroup F W) := by
 -- proof
-  haveI : Finite (autGroup F W) := autGroup_finite h2 h3
+  haveI : NeZero (2 : F) := ⟨h2⟩
+  haveI : NeZero (3 : F) := ⟨h3⟩
+  haveI : Finite (autGroup F W) := inferInstance
   exact isCyclic_of_injective_ringHom (autGroupToFHom h2 h3) (autGroupToFHom_injective h2 h3)
 
 end WeierstrassCurve

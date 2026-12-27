@@ -14,7 +14,7 @@ open Polynomial
 
 public section
 
-/-- Every meromorphic function on the Riemann sphere (i.e., a function on `ℂ` that is meromorphic
+/- Every meromorphic function on the Riemann sphere (i.e., a function on `ℂ` that is meromorphic
 both on `ℂ` and at infinity via `f ∘ Inv.inv` at `0`) is rational: there exist polynomials `p` and
 `q` with `q ≠ 0` such that `f z = p.eval z / q.eval z` away from the roots of `q`. -/
 

@@ -3,8 +3,9 @@ public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part5
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2Concrete
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QBinomial
 public import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2
-public import Class.v1.Atlas.TensorCategories.code.QuantumSl2Instance.Part2
-open Coalgebra HopfAlgebra
+public import Def.v1.Atlas.TensorCategories.code.QuantumSl2Instance.Part2
+public import Class.SmallQuantumSl2Instance.QuantumSl2StructuralAxioms.Nat.Type.Field.Type.QuantumSl2Hypotheses
+open Coalgebra HopfAlgebra SmallQuantumSl2
 open scoped TensorProduct
 set_option synthInstance.maxHeartbeats 800000
 

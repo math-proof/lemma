@@ -29,7 +29,8 @@ open scoped Pointwise
 
 
 @[reducible]
-def galois_gmodule_fractional_ideals :
+def galois_gmodule_fractional_ideals {B : Type*} [CommRing B]
+    (G : Type*) [Group G] [MulSemiringAction G B] :
     MulSemiringAction G (Ideal B) :=
   inferInstance
 

@@ -27,7 +27,8 @@ noncomputable section
 theorem fkIsingSquareWiredExpandedAdj_symm
     (n : Nat) (hn : 0 < n)
     (omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)) :
-    Symmetric (fkIsingSquareWiredExpandedAdj n hn omega) := by
+    Std.Symm (fkIsingSquareWiredExpandedAdj n hn omega) := by
+  refine ⟨?_⟩
   intro x y h
   rcases h with h | h | h
   · rcases h with ⟨a, b, rfl, rfl, hab⟩
@@ -39,7 +40,7 @@ theorem fkIsingSquareWiredExpandedAdj_symm
 theorem fkIsingSquareWiredExpandedAdj_irrefl
     (n : Nat) (hn : 0 < n)
     (omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)) :
-    Irreflexive (fkIsingSquareWiredExpandedAdj n hn omega) := by
+    ∀ x, ¬ fkIsingSquareWiredExpandedAdj n hn omega x x := by
   intro x h
   rcases h with h | h | h
   · rcases h with ⟨a, b, hxa, hxb, hab⟩

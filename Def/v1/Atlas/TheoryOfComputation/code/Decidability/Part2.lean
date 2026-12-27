@@ -30,12 +30,12 @@ variable {Γ : Type}
 
 /-- `d.accepts` holds when the underlying TM `d.tm` accepts the input `d.input`. -/
 def TMDesc.accepts (d : TMDesc Γ) : Prop :=
-  @TM.accepts d.Q Γ d.decEq d.tm d.input
+  @_root_.TuringMachine.TM.accepts d.Q Γ d.decEq d.tm d.input
 
 /-- `d.halts` holds when the underlying TM `d.tm` halts (accepts or rejects) on the input
 `d.input`. -/
 def TMDesc.halts (d : TMDesc Γ) : Prop :=
-  @TM.halts d.Q Γ d.decEq d.tm d.input
+  @_root_.TuringMachine.TM.halts d.Q Γ d.decEq d.tm d.input
 
 end TuringMachine
 end Decidability

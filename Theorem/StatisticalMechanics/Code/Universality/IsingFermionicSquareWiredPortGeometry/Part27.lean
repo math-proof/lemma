@@ -32,7 +32,9 @@ theorem fkIsingSquareWiredBoundaryEmbedding_south_eq_source_early
     (e, .south) = fkIsingSquareWiredSourceDart n hn := by
   obtain ⟨i, hi⟩ := h
   cases i with
-  | bottom => simpa [fkIsingSquareWiredSourceDart] using hi.symm
+  | bottom =>
+      simpa [fkIsingSquareWiredSourceDart,
+        fkIsingSquareWiredBoundaryEmbedding] using hi.symm
   | west k | north k | top =>
       have hs := congrArg Prod.snd hi
       simp [fkIsingSquareWiredBoundaryEmbedding,
@@ -58,9 +60,12 @@ theorem fkIsingSquareWiredBoundaryEmbedding_north_eq_terminal_or_north_early
         fkIsingSquareDirectionDart,
         fkIsingSquareEndpointForDirection,
         fkIsingSquareCornerSide] at hs
-  | north k => exact Or.inr ⟨k, hi.symm⟩
+  | north k =>
+      exact Or.inr ⟨k, by
+        simpa [fkIsingSquareWiredBoundaryEmbedding] using hi.symm⟩
   | top => exact Or.inl (by
-      simpa [fkIsingSquareWiredTerminalDart] using hi.symm)
+      simpa [fkIsingSquareWiredTerminalDart,
+        fkIsingSquareWiredBoundaryEmbedding] using hi.symm)
 
 theorem fkIsingSquareWiredPortMacroStepWord_ne_nil
     (n : Nat) (hn : 0 < n)

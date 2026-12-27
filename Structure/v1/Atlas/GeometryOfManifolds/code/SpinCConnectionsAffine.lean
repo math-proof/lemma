@@ -15,6 +15,7 @@ public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.FourManifoldsSW
 public section
 
 set_option autoImplicit false
+attribute [local instance] SpinCStructure.instACGPlus SpinCStructure.instACGMinus
 
 
 /-- A spin-c connection on a spin-c structure: a pair of additive connections

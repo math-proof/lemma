@@ -1,4 +1,6 @@
 module
+import all Def.Geometry.Convex.PickTheorem.Part10
+import all Def.Geometry.Convex.PickTheorem.Part11
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.Convex.Between

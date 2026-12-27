@@ -24,6 +24,7 @@ LICENSE file in the root directory of this source tree.
 namespace StatMech.FrontierA
 
 open StatMech StatMech.Ising StatMech.Sharpness
+open scoped Classical
 
 variable {E P V : Type*} [Fintype E] [DecidableEq E]
   [Fintype P] [DecidableEq P] [Fintype V] [DecidableEq V]

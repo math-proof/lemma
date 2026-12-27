@@ -35,9 +35,7 @@ $\mathcal{A}$-small chains, giving the differential of $S_*^{\mathcal{A}}(X)$. -
 def smallBoundaryMap {X : Type*} [TopologicalSpace X] (n : ℕ) (𝒜 : Set (Set X)) :
     (smallChainSubgroup (n + 1) 𝒜 : AddSubgroup (SingularChains (n + 1) X)) →+
     (smallChainSubgroup n 𝒜 : AddSubgroup (SingularChains n X)) :=
-  ((boundaryMap n X).restrict (smallChainSubgroup (n + 1) 𝒜)).codRestrict
-    (smallChainSubgroup n 𝒜)
-    (fun ⟨c, hc⟩ => boundaryMap_mem_smallChainSubgroup 𝒜 c hc)
+  (boundaryMap n X).restrict (fun _ hc => boundaryMap_mem_smallChainSubgroup 𝒜 _ hc)
 
 set_option maxHeartbeats 400000 in
 
@@ -46,9 +44,13 @@ making singular chains into a chain complex. -/
 def singularChainsLift (X : TopCat.{0}) (n : ℕ) :
     SingularChains n X →+
       (singularChainComplexZ X).X n :=
+  let coordinates : C(Convexity.StdSimplex ℝ (Fin (n + 1)), ↥(stdSimplex ℝ (Fin (n + 1)))) :=
+    ⟨fun t => ⟨t.weights, fun i => t.nonneg i, by
+      exact (t.weights.sum_fintype (fun _ r => r) (fun _ => rfl)).symm.trans t.total⟩,
+      (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n + 1))).continuous.subtype_mk _⟩
   FreeAbelianGroup.lift (fun (σ : SingularSimplex n X) =>
     (Limits.Sigma.ι (fun _ : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk n)) ↦
-      AddCommGrpCat.of ℤ) ((TopCat.toSSetObjEquiv X (Opposite.op (SimplexCategory.mk n))).symm σ)) (1 : ℤ))
+      AddCommGrpCat.of ℤ) ((TopCat.toSSetObjEquiv X (Opposite.op (SimplexCategory.mk n))).symm (ContinuousMap.comp σ coordinates))) (1 : ℤ))
 
 end LocalityPrinciple
 end

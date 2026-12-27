@@ -33,6 +33,7 @@ open AlgebraicTopology
 noncomputable section
 
 /-- Local copy of `pairSES` for the suspension-isomorphism proof. -/
+@[expose]
 def suspPairSES (X : Type) [TopologicalSpace X] (A : Set X) :
     ShortComplex (ChainComplex AddCommGrpCat ℕ) :=
   ShortComplex.mk (suspInclChain X A) (cokernel.π (suspInclChain X A)) (cokernel.condition _)

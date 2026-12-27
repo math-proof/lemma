@@ -14,7 +14,10 @@ public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Functor.Category
 public import Mathlib.CategoryTheory.Equivalence
-public import Structure.v1.Atlas.TensorCategories.code.Theorem_2_11_2.Part3
+public import Instance.v1.Atlas.TensorCategories.code.Theorem_2_11_2
+public import Structure.CategoryTheory.InternalHomData₂.Type.Functor.AlgObj₂.FunctorModC₂endAlg.FunctorModC₂endAlg.ActOnGen
+public import Structure.CategoryTheory.InternalHomRightExact₂.All_FunctionEpiS
+public import Structure.CategoryTheory.InternalHomGeneration₂.All_Any_Epi
 
 @[expose] public section
 

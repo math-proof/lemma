@@ -4,9 +4,8 @@ public import Theorem.Analysis.MeasureTheory.Section_1_1_3.Part5
 open BoundedInterval
 
 
-public section
+@[expose] public section
 
-@[ext]
 /-!
 # Introduction to Measure Theory, Section 1.1.3: Connections with the Riemann integral
 

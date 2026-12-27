@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part5

@@ -13,6 +13,7 @@ module
 public import Def.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part3
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Isogenies
 public import Def.v1.Atlas.ArithmeticGeometry.code.IsogenyKernelAut
+public import Instance.FunLike.EllipticCurveIsogeny.PointToAffine.PointToAffine
 public section
 
 open WeierstrassCurve
@@ -21,6 +22,9 @@ open WeierstrassCurve
 namespace EllipticCurveIsogeny
 
 attribute [instance] KernelAutData.field_top KernelAutData.field_bot KernelAutData.algebra_inst
+
+variable {F : Type*} [Field F] [DecidableEq F]
+    {W₁ W₂ : WeierstrassCurve F} [W₁.IsElliptic] [W₂.IsElliptic]
 
 /-- For an elliptic curve isogeny $\varphi \colon W_1 \to W_2$, a `TranslationPullbackData`
 packages the function field extension data with the translation-pullback action on the function

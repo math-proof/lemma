@@ -1,6 +1,8 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+import all Def.v1.Atlas.ArithmeticGeometry.code.JInvariant.Part3
+import all Def.v1.Atlas.ArithmeticGeometry.code.JInvariant
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
 open AlgebraicGeometry CategoryTheory Limits ArithmeticGeometry
 
@@ -12,11 +14,9 @@ namespace ArithmeticGeometry
 /--
 [AreTwists.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Twists.lean)
 -/
-@[path]
 theorem AreTwists.refl
   {k : Type u}
   [Field k]
-  {k}
   {X : Scheme.{u}}
   [X.Over (specOf k)] :
 -- imply
@@ -31,11 +31,9 @@ namespace ArithmeticGeometry
 /--
 [AreTwists.symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Twists.lean)
 -/
-@[path]
 theorem AreTwists.symm
   {k : Type u}
   [Field k]
-  {k}
   {X Y : Scheme.{u}}
   [X.Over (specOf k)]
   [Y.Over (specOf k)]
@@ -53,11 +51,9 @@ namespace ArithmeticGeometry
 /--
 [AreTwists.trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Twists.lean)
 -/
-@[path]
 theorem AreTwists.trans
   {k : Type u}
   [Field k]
-  {k}
   {X Y Z : Scheme.{u}}
   [X.Over (specOf k)]
   [Y.Over (specOf k)]
@@ -79,19 +75,16 @@ universe v
 /--
 [GenusOneCurve.exists_ellipticCurve_twist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Twists.lean)
 -/
-@[path]
 theorem GenusOneCurve.exists_ellipticCurve_twist
-  {k : Type v}
-  [Field k]
   {k : Type v}
   [Field k]
   {C : GenusOneCurve k} :
 -- imply
   ∃ E : EllipticCurveOver k, C.IsTwistOfEllipticCurve E := by
 -- proof
-  obtain ⟨E, hE⟩ := j_invariant_surjective C.jInvariant
+  obtain ⟨E, hE⟩ := shortWeierstrassCurve.j_invariant_surjective (shortWeierstrassCurve.GenusOneCurve.jInvariant C)
   refine ⟨E, ?_⟩
-  rw [IsTwistOfEllipticCurve]
+  rw [ArithmeticGeometry.GenusOneCurve.IsTwistOfEllipticCurve]
   haveI := C.Jacobian.isElliptic
   haveI := E.isElliptic
   exact isomorphic_over_closure_of_j_eq C.Jacobian.curve E.curve hE.symm
@@ -99,10 +92,7 @@ theorem GenusOneCurve.exists_ellipticCurve_twist
 /--
 [Rat.no_fourth_root_of_four](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Twists.lean)
 -/
-@[path]
-theorem Rat.no_fourth_root_of_four
-  {k : Type v}
-  [Field k] :
+theorem Rat.no_fourth_root_of_four :
 -- imply
   ∀ q : ℚ, q ^ 4 ≠ 4 := by
 -- proof
@@ -126,10 +116,7 @@ theorem Rat.no_fourth_root_of_four
 /--
 [not_iso_y2x3mx_y2x3m4x](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Twists.lean)
 -/
-@[path]
-theorem not_iso_y2x3mx_y2x3m4x
-  {k : Type v}
-  [Field k] :
+theorem not_iso_y2x3mx_y2x3m4x :
 -- imply
   ¬∃ σ : WeierstrassCurve.VariableChange ℚ, (WeierstrassCurve.mk 0 0 0 (-1) 0 : WeierstrassCurve ℚ) = σ • (WeierstrassCurve.mk 0 0 0 (-4) 0 : WeierstrassCurve ℚ) := by
 -- proof

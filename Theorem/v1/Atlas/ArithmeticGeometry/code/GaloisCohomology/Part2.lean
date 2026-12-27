@@ -22,7 +22,7 @@ namespace GaloisCohomology
 
 namespace CrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
 /-- The zero crossed hom evaluates to $0$ at every $g \in G$. -/
 @[simp] theorem zero_apply (g : G) : (0 : CrossedHom G A) g = 0 := rfl

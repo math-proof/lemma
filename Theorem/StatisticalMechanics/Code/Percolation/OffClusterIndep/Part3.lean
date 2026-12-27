@@ -10,6 +10,7 @@ open scoped NNReal ENNReal
 
 
 public section
+set_option backward.isDefEq.respectTransparency false
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Percolation/OffClusterIndep.lean -/
 /-
@@ -44,7 +45,7 @@ theorem extract_box (ω : ConfigSpace (Sym2 (Site d))) (C : Set (Site d)) (y v :
   have hpC : ∀ i, p.getVert i ∉ C := by
     intro i
     have hgv : (p.getVert i) = ((hw'.getVert i : {z : Site d | z ∉ C}) : Site d) := by
-      rw [hp, SimpleGraph.Walk.getVert_copy, SimpleGraph.Walk.getVert_map]; rfl
+      exact SimpleGraph.Walk.getVert_map e.toHom hw' i
     rw [hgv]; exact (hw'.getVert i).2
   have hyT : y ∈ box d n \ C := ⟨hybox, hyC⟩
   have hDinT : ∀ i, p.getVert i ∈ box d (n - 1) → p.getVert i ∈ box d n \ C :=

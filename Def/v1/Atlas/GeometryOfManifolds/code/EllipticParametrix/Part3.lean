@@ -13,7 +13,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Geometry.Manifold.Instances.Real
-public import Structure.v1.Atlas.GeometryOfManifolds.code.EllipticParametrix.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.EllipticParametrix.Part2
+public import Structure.IsSmoothingOperator.All_Any_AndGt_0All_LeSobolevNormAdd_1_Mul_SobolevNorm
 
 @[expose] public section
 

@@ -35,6 +35,7 @@ open StatMech.Lattice
 variable {d : ℕ}
 
 
+@[expose]
 def OutsideOnlyComp (d n : ℕ) (ψ : ConfigSpace (Sym2 (boxVerts d (n+1)))) : Type :=
   {c : (outsideGraph d n ψ).ConnectedComponent // IsOutsideOnly d n ψ c}
 

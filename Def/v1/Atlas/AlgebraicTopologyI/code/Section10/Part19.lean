@@ -12,7 +12,7 @@ public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section10.Part12
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section10.lean -/
 /-
@@ -23,6 +23,9 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 namespace BrouwerFixedPoint
+universe u
+open EilenbergSteenrod
+attribute [local instance] HomologyTheory.instAddCommGroup
 
 open Metric Set Inner
 
@@ -33,7 +36,7 @@ def quotientBasepoint {X : Type u} [TopologicalSpace X] (A : Set X)
 
 /-- The pointed pair `(X / A, [a])` where `[a]` is the collapsed image of `A`. -/
 def quotientPair {X : Type u} [TopologicalSpace X] (A : Set X)
-    {a : X} (ha : a ∈ A) : TopPair where
+    {a : X} (ha : a ∈ A) : EilenbergSteenrod.TopPair where
   space := QuotientSpace X A
   instTop := inferInstance
   sub := {quotientBasepoint A ha}
@@ -47,7 +50,7 @@ def collapseMapOfPairs {X : Type u} [TopologicalSpace X] (A : Set X)
   mapsTo := fun _ hx => Quotient.sound (Or.inr ⟨hx, ha⟩)
 
 /-- The pair `(B, A ∩ B)` viewed inside `B` via the subtype inclusion `↥B ↪ X`. -/
-def subspacePair {X : Type u} [TopologicalSpace X] (A B : Set X) : TopPair where
+def subspacePair {X : Type u} [TopologicalSpace X] (A B : Set X) : EilenbergSteenrod.TopPair where
   space := ↥B
   instTop := inferInstance
   sub := Subtype.val ⁻¹' A
@@ -65,7 +68,7 @@ variable {X : Type u} [TopologicalSpace X]
 direction. -/
 def subspacePairToExcisePair (A B : Set X) :
     MapOfPairs (subspacePair A B)
-      ((⟨X, inferInstance, A⟩ : TopPair).excisePair Bᶜ) where
+      ((⟨X, inferInstance, A⟩ : EilenbergSteenrod.TopPair).excisePair Bᶜ) where
   toFun := fun ⟨x, hx⟩ => ⟨x, by rw [compl_compl]; exact hx⟩
   continuous_toFun := Continuous.subtype_mk continuous_subtype_val _
   mapsTo := fun ⟨_, _⟩ hxA => hxA
@@ -73,7 +76,7 @@ def subspacePairToExcisePair (A B : Set X) :
 /-- Identification of the excised pair `(X ∖ Bᶜ, A ∖ Bᶜ)` with `(B, A ∩ B)` in the reverse
 direction. Inverse to `subspacePairToExcisePair`. -/
 def excisePairToSubspacePair (A B : Set X) :
-    MapOfPairs ((⟨X, inferInstance, A⟩ : TopPair).excisePair Bᶜ)
+    MapOfPairs ((⟨X, inferInstance, A⟩ : EilenbergSteenrod.TopPair).excisePair Bᶜ)
       (subspacePair A B) where
   toFun := fun ⟨x, hx⟩ => ⟨x, by rwa [compl_compl] at hx⟩
   continuous_toFun := Continuous.subtype_mk continuous_subtype_val _

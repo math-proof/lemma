@@ -66,7 +66,6 @@ public theorem firstFundamentalForm_posDef
 -/
 public theorem secondFundamentalForm_symmetric
   {n : ℕ}
-  {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
   {i j : Fin n}
@@ -117,7 +116,6 @@ public theorem dotProduct_sum_smul
 -/
 public theorem generalizedCross_linear_combination
   {n : ℕ}
-  {n : ℕ}
   {v : Fin n → (Fin (n + 1) → ℝ)}
   {A : Matrix (Fin n) (Fin n) ℝ} :
 -- imply
@@ -138,7 +136,6 @@ public theorem generalizedCross_linear_combination
 [gaussNormal_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 public theorem gaussNormal_coordinate_change
-  {n : ℕ}
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -189,7 +186,6 @@ public theorem gaussNormal_coordinate_change
 -/
 public theorem firstFundamentalForm_coordinate_change
   {n : ℕ}
-  {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
   {x : Fin n → ℝ}
@@ -234,7 +230,6 @@ public theorem firstFundamentalForm_coordinate_change
 -/
 public theorem secondFundamentalForm_coordinate_change_of_entries
   {n : ℕ}
-  {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
   {x : Fin n → ℝ}
@@ -252,7 +247,6 @@ public theorem secondFundamentalForm_coordinate_change_of_entries
 [shapeOperator_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 public theorem shapeOperator_coordinate_change
-  {n : ℕ}
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -281,8 +275,8 @@ public theorem shapeOperator_coordinate_change
     simp only [mul_one, mul_assoc]
     rw [← mul_assoc G G⁻¹, mul_nonsing_inv _ hG_det, one_mul]
   have key := congr_arg ((Dφ.transpose * G * Dφ)⁻¹ * ·) h
-  simp only at key
-  rwa [nonsing_inv_mul_cancel_left _ _ hAtBA] at key
+  rw [nonsing_inv_mul_cancel_left _ _ hAtBA] at key
+  exact key.symm
 noncomputable section
 open Matrix Finset BigOperators
 
@@ -291,13 +285,12 @@ open Matrix Finset BigOperators
 -/
 public theorem firstFundamentalForm_eq_transpose_mul
   {n : ℕ}
-  {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
 -- imply
   firstFundamentalForm patch x = (jacobianMatrix patch x).transpose * (jacobianMatrix patch x) := by
 -- proof
-  have h := firstFundamentalForm_eq_conjTranspose_mul patch x
+  have h := firstFundamentalForm_eq_conjTranspose_mul (patch := patch) (x := x)
   rwa [conjTranspose_eq_transpose_of_trivial] at h
 end
 noncomputable section
@@ -307,7 +300,6 @@ open Matrix Finset BigOperators
 [dotProduct_self_eq_one_of_sqrt_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 public theorem dotProduct_self_eq_one_of_sqrt_eq_one
-  {n : ℕ}
   {n : ℕ}
   {ν : Fin (n + 1) → ℝ}
 -- given
@@ -347,7 +339,6 @@ open Matrix Finset BigOperators
 [shapeOperatorLinkingMatrix_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 public theorem shapeOperatorLinkingMatrix_det
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :

@@ -2,6 +2,7 @@ module
 public import Theorem.Analysis.MeasureTheory.Section_1_2_3.Part2
 public import Theorem.Analysis.Misc.NatBitwise
 public import Def.Analysis.MeasureTheory.Section_1_3_1.Part9
+import all Theorem.Analysis.MeasureTheory.Section_1_3_1.Part2
 
 
 public section
@@ -227,3 +228,62 @@ lemma UnsignedSimpleFunction.integral_indicator {d:ℕ} {E: Set (EuclideanSpace'
   have h := integral_eq (indicator hE) (fun _ => hE) (fun _ => zero_le_one) hrep
   simpa [Fin.sum_univ_one] using h
 
+open UnsignedSimpleFunction.IntegralWellDef
+
+namespace RealSimpleFunction.DisjointRepr
+
+/-- Single atoms are measurable -/
+lemma singleAtom_measurable {d k : ℕ} {E : Fin k → Set (EuclideanSpace' d)}
+    (hE : ∀ i, LebesgueMeasurable (E i)) (n : Fin (2^k)) :
+    LebesgueMeasurable (singleAtom E n) := by
+  simp only [singleAtom]
+  exact atom_measurable hE (fun i => Fin.elim0 i) ⟨n.val, by simp only [add_zero]; exact n.isLt⟩
+
+end RealSimpleFunction.DisjointRepr
+
+open scoped Classical in
+private lemma abs_of_atom_values {d k : ℕ} {Y : Type*} [RCLike Y]
+    {f : EuclideanSpace' d → Y} {E : Fin k → Set (EuclideanSpace' d)}
+    (hE : ∀ i, LebesgueMeasurable (E i)) (c : Fin k → Y)
+    (hf : ∀ x, f x = ∑ i, if x ∈ E i then c i else 0) :
+    UnsignedSimpleFunction (EReal.abs_fun f) := by
+  classical
+  let v := fun n : Fin (2^k) => ∑ i : Fin k, if n.val.testBit i.val then c i else 0
+  refine ⟨2^k, fun n => ‖v n‖.toEReal, singleAtom E, fun n =>
+    ⟨RealSimpleFunction.DisjointRepr.singleAtom_measurable hE n,
+      EReal.coe_nonneg.mpr (norm_nonneg _)⟩, ?_⟩
+  funext x
+  obtain ⟨n, hn, hu⟩ := exists_unique_singleAtom E x
+  have hx : f x = v n := by
+    rw [hf]
+    exact Finset.sum_congr rfl fun i _ => if_congr ((mem_singleAtom_iff E n x).mp hn i).symm rfl rfl
+  simp only [EReal.abs_fun, hx, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.sum_eq_single n]
+  · rw [EReal.indicator_of_mem hn, mul_one]
+  · intro m _ hmn
+    rw [EReal.indicator_of_notMem (show x ∉ singleAtom E m from fun h => hmn (hu m h)), mul_zero]
+  · simp
+
+lemma RealSimpleFunction.abs {d : ℕ} {f : EuclideanSpace' d → ℝ} (hf : RealSimpleFunction f) :
+    UnsignedSimpleFunction (EReal.abs_fun f) := by
+  obtain ⟨k, c, E, hE, rfl⟩ := hf
+  apply abs_of_atom_values hE c
+  intro x
+  rw [Finset.sum_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : x ∈ E i
+  · simp [h, Set.indicator'_of_mem]
+  · simp [h, Set.indicator'_of_notMem]
+
+lemma ComplexSimpleFunction.abs {d : ℕ} {f : EuclideanSpace' d → ℂ} (hf : ComplexSimpleFunction f) :
+    UnsignedSimpleFunction (EReal.abs_fun f) := by
+  obtain ⟨k, c, E, hE, rfl⟩ := hf
+  apply abs_of_atom_values hE c
+  intro x
+  rw [Finset.sum_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : x ∈ E i
+  · simp [Complex.indicator, Real.complex_fun, h, Set.indicator'_of_mem]
+  · simp [Complex.indicator, Real.complex_fun, h, Set.indicator'_of_notMem]

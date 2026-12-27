@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
-public import Class.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields
+public import Class.HasLieBracket.FunctionNat.Type.DifferentialFormSpace
 public section
 
 set_option autoImplicit false

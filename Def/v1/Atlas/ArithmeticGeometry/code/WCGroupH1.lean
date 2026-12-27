@@ -22,6 +22,39 @@ universe u
 
 open GaloisCohomology
 
+/-- Torsor equivalence, as in Atlas WeilChatelet. -/
+@[expose]
+def ETorsor.setoid {k : Type u} [Field k] {W : WeierstrassCurve k} [W.IsElliptic]
+    {E_pts : Type u} [AddCommGroup E_pts] : Setoid (ETorsor k W E_pts) where
+  r := ETorsor.Equiv
+  iseqv := by
+    constructor
+    · intro T
+      exact ⟨Equiv.refl _, ⟨.refl_equiv _⟩, fun _ _ => rfl⟩
+    · rintro T U ⟨e, hk, h⟩
+      refine ⟨e.symm, ⟨.symm_equiv hk.is_k_rational⟩, ?_⟩
+      letI := T.torsor.toAddTorsor
+      letI := U.torsor.toAddTorsor
+      intro p q
+      apply e.injective
+      rw [Equiv.apply_symm_apply, h, Equiv.apply_symm_apply]
+    · rintro T U V ⟨e, he, h⟩ ⟨f, hf, h₂⟩
+      refine ⟨e.trans f, ⟨.trans_equiv he.is_k_rational hf.is_k_rational⟩, ?_⟩
+      letI := T.torsor.toAddTorsor
+      letI := U.torsor.toAddTorsor
+      letI := V.torsor.toAddTorsor
+      intro p q
+      simp only [Equiv.trans_apply, h, h₂]
+
+attribute [local instance] ETorsor.setoid
+
+/-- The *Weil-Châtelet set* of $E/k$: the set of $E$-torsors over $k$ up to $k$-isomorphism,
+realised as the quotient of `ETorsor` by the equivalence relation. -/
+@[expose]
+def WC (k : Type u) [Field k] (W : WeierstrassCurve k) [W.IsElliptic]
+    (E_pts : Type u) [AddCommGroup E_pts] : Type (u + 1) :=
+  Quotient (ETorsor.setoid (k := k) (W := W) (E_pts := E_pts))
+
 /-- Explicit bijection $\mathrm{WC}(E/k) \simeq H^1(G, E_{\mathrm{pts}})$ given a choice of
 `WCH1Data`. -/
 noncomputable def wc_h1_setEquiv {k : Type u} [Field k] {W : WeierstrassCurve k} [W.IsElliptic]

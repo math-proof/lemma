@@ -1,26 +1,18 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part12
-
 public section
-
 open DifferentialFormSpace
 
 
 /--
 [Codifferential.formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma Codifferential.formula
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {p : ℕ}
-  {ω : Ω (p + 1)}
--- given
+theorem Codifferential.formula
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   (cod : Codifferential (inst := inst))
-  (h : p + 1 ≤ cod.manifold_dim) :
+  {p : ℕ} (h : p + 1 ≤ cod.manifold_dim) (ω : Ω (p + 1)) :
 -- imply
   cod.dstar ω = cod.sign_factor (p + 1) • cast (by congr 1; omega) (cod.star_deg (by omega : cod.manifold_dim - (p + 1) + 1 ≤ cod.manifold_dim) (inst.d (cod.star_deg h ω))) :=
 -- proof
@@ -29,13 +21,10 @@ lemma Codifferential.formula
 /--
 [L2InnerProduct.inner_product_axioms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma L2InnerProduct.inner_product_axioms
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem L2InnerProduct.inner_product_axioms
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ} :
+  (ip : L2InnerProduct cod) {p : ℕ} :
 -- imply
   (∀ (α β : Ω p), ip.inner α β = ip.inner β α) ∧ (∀ (α β γ : Ω p), ip.inner (α + β) γ = ip.inner α γ + ip.inner β γ) ∧ (∀ (r : ℝ) (α β : Ω p), ip.inner (r • α) β = r * ip.inner α β) ∧ (∀ (α : Ω p), (0 : ℝ) ≤ ip.inner α α) ∧ (∀ (α : Ω p), ip.inner α α = 0 → α = 0) :=
 -- proof
@@ -45,13 +34,9 @@ lemma L2InnerProduct.inner_product_axioms
 /--
 [Codifferential.dstar_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma Codifferential.dstar_zero
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {p : ℕ}
--- given
-  (cod : Codifferential (inst := inst)) :
+theorem Codifferential.dstar_zero
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : Codifferential (inst := inst)) {p : ℕ} :
 -- imply
   cod.dstar (0 : Ω (p + 1)) = (0 : Ω p) := by
 -- proof
@@ -61,14 +46,10 @@ lemma Codifferential.dstar_zero
 /--
 [L2InnerProduct.inner_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma L2InnerProduct.inner_zero_left
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem L2InnerProduct.inner_zero_left
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α : Ω p} :
+  (ip : L2InnerProduct cod) {p : ℕ} (α : Ω p) :
 -- imply
   ip.inner 0 α = 0 := by
 -- proof
@@ -78,15 +59,11 @@ lemma L2InnerProduct.inner_zero_left
 /--
 [harmonic_iff_closed_coclosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma harmonic_iff_closed_coclosed
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
-  (cod : Codifferential (inst := inst)) :
+theorem harmonic_iff_closed_coclosed
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : Codifferential (inst := inst))
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   IsHarmonic cod α ↔ (inst.d α = 0 ∧ cod.dstar α = 0) := by
 -- proof
@@ -117,36 +94,40 @@ lemma harmonic_iff_closed_coclosed
   ·
     intro ⟨hclosed, hcoclosed⟩
     unfold IsHarmonic laplacian
-    rw [hclosed, hcoclosed, d_zero_val, Codifferential.dstar_zero]
+    have hd : inst.d (0 : Ω p) = 0 := by
+      simpa only [zero_smul] using inst.d_smul 0 (0 : Ω p)
+    rw [hclosed, hcoclosed, hd, Codifferential.dstar_zero]
     simp
 
 /--
 [kahler_box_eq_box_bar_blocker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_box_eq_box_bar_blocker
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_box_eq_box_bar_blocker
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {dol : DolbeaultOps (inst := inst)}
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {wells : KahlerWellsIdentities S J _hK dol_lap}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
+  {dol : DolbeaultOps (inst := inst)}
+  {cod : @Codifferential Ω VF inst}
+  (dol_lap : DolbeaultLaplacian dol cod)
+
   (del_star : ∀ {p : ℕ}, Ω (p + 1) → Ω p)
   (delbar_star : ∀ {p : ℕ}, Ω (p + 1) → Ω p)
+
   (box : ∀ {p : ℕ}, Ω (p + 1) → Ω (p + 1))
   (box_bar : ∀ {p : ℕ}, Ω (p + 1) → Ω (p + 1))
-  (hbox_def : ∀ {p : ℕ} (α : Ω (p + 1)), box α = dol.del (del_star α) + del_star (dol.del α))
-  (hbox_bar_def : ∀ {p : ℕ} (α : Ω (p + 1)), box_bar α = dol.delbar (delbar_star α) + delbar_star (dol.delbar α))
+  (hbox_def : ∀ {p : ℕ} (α : Ω (p + 1)),
+    box α = dol.del (del_star α) + del_star (dol.del α))
+  (hbox_bar_def : ∀ {p : ℕ} (α : Ω (p + 1)),
+    box_bar α = dol.delbar (delbar_star α) + delbar_star (dol.delbar α))
+
+  (wells : KahlerWellsIdentities S J _hK dol_lap)
+
   (h_del_star : ∀ {p : ℕ} (α : Ω (p + 1)), del_star α = dol_lap.del_star α)
-  (h_delbar_star : ∀ {p : ℕ} (α : Ω (p + 1)), delbar_star α = dol_lap.delbar_star α) :
+  (h_delbar_star : ∀ {p : ℕ} (α : Ω (p + 1)), delbar_star α = dol_lap.delbar_star α)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   box α = box_bar α := by
 -- proof
@@ -168,22 +149,19 @@ lemma kahler_box_eq_box_bar_blocker
 /--
 [kahler_del_delbar_star_anticommute_blocker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_del_delbar_star_anticommute_blocker
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_del_delbar_star_anticommute_blocker
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
+  (S : SymplecticManifold Ω VF)
+  (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J)
   {dol : DolbeaultOps (inst := inst)}
   {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {wells : KahlerWellsIdentities S J _hK dol_lap}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J) :
+  (dol_lap : DolbeaultLaplacian dol cod)
+
+  (wells : KahlerWellsIdentities S J _hK dol_lap)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   dol.del (dol_lap.delbar_star α) + dol_lap.delbar_star (dol.del α) = 0 :=
 -- proof
@@ -192,22 +170,19 @@ lemma kahler_del_delbar_star_anticommute_blocker
 /--
 [kahler_delbar_del_star_anticommute_blocker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_delbar_del_star_anticommute_blocker
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_delbar_del_star_anticommute_blocker
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
+  (S : SymplecticManifold Ω VF)
+  (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J)
   {dol : DolbeaultOps (inst := inst)}
   {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {wells : KahlerWellsIdentities S J _hK dol_lap}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J) :
+  (dol_lap : DolbeaultLaplacian dol cod)
+
+  (wells : KahlerWellsIdentities S J _hK dol_lap)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   dol.delbar (dol_lap.del_star α) + dol_lap.del_star (dol.delbar α) = 0 :=
 -- proof
@@ -216,22 +191,18 @@ lemma kahler_delbar_del_star_anticommute_blocker
 /--
 [kahler_two_box_bar_blocker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_two_box_bar_blocker
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_two_box_bar_blocker
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
+  (S : SymplecticManifold Ω VF)
+  (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J)
   {dol : DolbeaultOps (inst := inst)}
   {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {wells : KahlerWellsIdentities S J _hK dol_lap}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J) :
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (wells : KahlerWellsIdentities S J _hK dol_lap)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α := by
 -- proof
@@ -271,22 +242,21 @@ lemma kahler_two_box_bar_blocker
 /--
 [kahler_laplacian_eq_box_plus_box_bar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_laplacian_eq_box_plus_box_bar
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_laplacian_eq_box_plus_box_bar
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [HasLieBracket Ω VF]
-  {_S : SymplecticManifold Ω VF}
-  {dol : DolbeaultOps (inst := inst)}
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (_S : SymplecticManifold Ω VF)
   (_J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler _S _J)
-  (h_del_delbar_star : ∀ {p : ℕ} (α : Ω (p + 1)), dol.del (dol_lap.delbar_star α) + dol_lap.delbar_star (dol.del α) = 0)
-  (h_delbar_del_star : ∀ {p : ℕ} (α : Ω (p + 1)), dol.delbar (dol_lap.del_star α) + dol_lap.del_star (dol.delbar α) = 0) :
+  {dol : DolbeaultOps (inst := inst)}
+  {cod : @Codifferential Ω VF inst}
+  (dol_lap : DolbeaultLaplacian dol cod)
+
+  (h_del_delbar_star : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol.del (dol_lap.delbar_star α) + dol_lap.delbar_star (dol.del α) = 0)
+  (h_delbar_del_star : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol.delbar (dol_lap.del_star α) + dol_lap.del_star (dol.delbar α) = 0)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   laplacian cod α = dol_lap.box α + dol_lap.box_bar α := by
 -- proof
@@ -313,23 +283,25 @@ lemma kahler_laplacian_eq_box_plus_box_bar
 /--
 [box_eq_box_bar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma box_eq_box_bar
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem box_eq_box_bar
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {dol : DolbeaultOps (inst := inst)}
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (hK : IsKahler S J)
-  (h_del_delbar_star : ∀ {p : ℕ} (α : Ω (p + 1)), dol.del (dol_lap.delbar_star α) + dol_lap.delbar_star (dol.del α) = 0)
-  (h_delbar_del_star : ∀ {p : ℕ} (α : Ω (p + 1)), dol.delbar (dol_lap.del_star α) + dol_lap.del_star (dol.delbar α) = 0)
-  (h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)), dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α) :
+  {dol : DolbeaultOps (inst := inst)}
+  {cod : @Codifferential Ω VF inst}
+  (dol_lap : DolbeaultLaplacian dol cod)
+
+  (h_del_delbar_star : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol.del (dol_lap.delbar_star α) + dol_lap.delbar_star (dol.del α) = 0)
+  (h_delbar_del_star : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol.delbar (dol_lap.del_star α) + dol_lap.del_star (dol.delbar α) = 0)
+
+  (h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α
+)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   dol_lap.box α = dol_lap.box_bar α := by
 -- proof
@@ -342,22 +314,18 @@ lemma box_eq_box_bar
 /--
 [kahler_laplacian_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_laplacian_identity
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_laplacian_identity
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {wells : KahlerWellsIdentities S J _hK dol_lap}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
   (cod : Codifferential (inst := inst))
-  (dol : DolbeaultOps (inst := inst)) :
+  (dol : DolbeaultOps (inst := inst))
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (wells : KahlerWellsIdentities S J _hK dol_lap)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   laplacian cod α = dol_lap.box α + dol_lap.box α ∧ laplacian cod α = dol_lap.box_bar α + dol_lap.box_bar α ∧ dol_lap.box α = dol_lap.box_bar α := by
 -- proof
@@ -398,21 +366,19 @@ lemma kahler_laplacian_identity
 /--
 [dolbeault_identification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma dolbeault_identification
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem dolbeault_identification
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {k : ℕ}
-  {α : Ω (k + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (hK : IsKahler S J)
   (cod : Codifferential (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)), dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α) :
+  (dol_lap : DolbeaultLaplacian dol cod)
+
+  (h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α)
+  {k : ℕ} (α : Ω (k + 1)) :
 -- imply
   laplacian cod α = 0 ↔ dol_lap.box_bar α = 0 := by
 -- proof
@@ -428,13 +394,12 @@ lemma dolbeault_identification
   ·
     intro hbox
     have h := box_bar_eq_half_laplacian S J hK dol_lap (h_two_box_bar := h_two_box_bar) α
-    rwa [hbox, add_zero] at h
+    simpa only [hbox, add_zero] using h.symm
 
 /--
 [JActsOnForms.J_form_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma JActsOnForms.J_form_neg
+theorem JActsOnForms.J_form_neg
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {J : AlmostComplexStr (inst := inst)}
@@ -451,8 +416,7 @@ lemma JActsOnForms.J_form_neg
 /--
 [JActsOnForms.J_form_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma JActsOnForms.J_form_zero
+theorem JActsOnForms.J_form_zero
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {J : AlmostComplexStr (inst := inst)}
@@ -468,18 +432,19 @@ lemma JActsOnForms.J_form_zero
 /--
 [JActsOnForms.laplacian_commutes_J](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma JActsOnForms.laplacian_commutes_J
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem JActsOnForms.laplacian_commutes_J
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {J : AlmostComplexStr (inst := inst)}
-  {Jf : JActsOnForms J}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (Jf : JActsOnForms J)
   (cod : Codifferential (inst := inst))
+
+
   (d_commutes_J : ∀ {p : ℕ} (α : Ω p), inst.d (Jf.J_form α) = Jf.J_form (inst.d α))
-  (dstar_commutes_J : ∀ {p : ℕ} (α : Ω (p + 1)), cod.dstar (Jf.J_form α) = Jf.J_form (cod.dstar α)) :
+
+
+  (dstar_commutes_J : ∀ {p : ℕ} (α : Ω (p + 1)),
+    cod.dstar (Jf.J_form α) = Jf.J_form (cod.dstar α))
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   laplacian cod (Jf.J_form α) = Jf.J_form (laplacian cod α) := by
 -- proof
@@ -491,19 +456,19 @@ lemma JActsOnForms.laplacian_commutes_J
 /--
 [kahler_identity_Lstar_dstar_commute](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_identity_Lstar_dstar_commute
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_identity_Lstar_dstar_commute
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
-  {lef : LefschetzOp S}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α : Ω (p + 3)}
--- given
+  (lef : LefschetzOp S)
   (cod : Codifferential (inst := inst))
+  (ip : L2InnerProduct cod)
+
   (dl : DualLefschetz (inst := inst))
-  (adjoint_L : ∀ {q : ℕ} (γ : Ω q) (δ : Ω (q + 2)), ip.inner (lef.L_op γ) δ = ip.inner γ (dl.Λ_op δ)) :
+
+
+  (adjoint_L : ∀ {q : ℕ} (γ : Ω q) (δ : Ω (q + 2)),
+    ip.inner (lef.L_op γ) δ = ip.inner γ (dl.Λ_op δ))
+  {p : ℕ} (α : Ω (p + 3)) :
 -- imply
   dl.Λ_op (cod.dstar α) = cod.dstar (dl.Λ_op α) := by
 -- proof
@@ -540,23 +505,27 @@ lemma kahler_identity_Lstar_dstar_commute
 /--
 [kahler_identities_all_four](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_identities_all_four
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_identities_all_four
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {Jf : JActsOnForms J}
-  {lef : LefschetzOp S}
-  {ip : L2InnerProduct cod}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
+  (Jf : JActsOnForms J)
+  (lef : LefschetzOp S)
   (cod : Codifferential (inst := inst))
+  (ip : L2InnerProduct cod)
   (dl : DualLefschetz (inst := inst))
-  (adjoint_L : ∀ {q : ℕ} (γ : Ω q) (δ : Ω (q + 2)), ip.inner (lef.L_op γ) δ = ip.inner γ (dl.Λ_op δ))
-  (identity3_L_dstar : ∀ {p : ℕ} (α : Ω (p + 1)), lef.L_op (cod.dstar α) + -(cod.dstar (lef.L_op α)) = d_C_form Jf α)
-  (identity4_Λ_d : ∀ {p : ℕ} (α : Ω (p + 2)), dl.Λ_op (inst.d α) + -(inst.d (dl.Λ_op α)) = -(d_C_star_form Jf cod α)) :
+
+
+  (adjoint_L : ∀ {q : ℕ} (γ : Ω q) (δ : Ω (q + 2)),
+    ip.inner (lef.L_op γ) δ = ip.inner γ (dl.Λ_op δ))
+
+  (identity3_L_dstar : ∀ {p : ℕ} (α : Ω (p + 1)),
+    lef.L_op (cod.dstar α) + -(cod.dstar (lef.L_op α)) = d_C_form Jf α)
+
+  (identity4_Λ_d : ∀ {p : ℕ} (α : Ω (p + 2)),
+    dl.Λ_op (inst.d α) + -(inst.d (dl.Λ_op α)) = -(d_C_star_form Jf cod α)) :
 -- imply
   (∀ {p : ℕ} (α : Ω p), lef.L_op (inst.d α) = inst.d (lef.L_op α)) ∧ (∀ {p : ℕ} (α : Ω (p + 3)), dl.Λ_op (cod.dstar α) = cod.dstar (dl.Λ_op α)) ∧ (∀ {p : ℕ} (α : Ω (p + 1)), lef.L_op (cod.dstar α) + -(cod.dstar (lef.L_op α)) = d_C_form Jf α) ∧ (∀ {p : ℕ} (α : Ω (p + 2)), dl.Λ_op (inst.d α) + -(inst.d (dl.Λ_op α)) = -(d_C_star_form Jf cod α)) :=
 -- proof
@@ -568,22 +537,21 @@ lemma kahler_identities_all_four
 /--
 [laplacian_J_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma laplacian_J_invariant
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem laplacian_J_invariant
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {Jf : JActsOnForms J}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
+  (Jf : JActsOnForms J)
   (cod : Codifferential (inst := inst))
+
   (d_commutes_J : ∀ {p : ℕ} (α : Ω p), inst.d (Jf.J_form α) = Jf.J_form (inst.d α))
-  (dstar_commutes_J : ∀ {p : ℕ} (α : Ω (p + 1)), cod.dstar (Jf.J_form α) = Jf.J_form (cod.dstar α)) :
+
+  (dstar_commutes_J : ∀ {p : ℕ} (α : Ω (p + 1)),
+    cod.dstar (Jf.J_form α) = Jf.J_form (cod.dstar α))
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   laplacian cod (Jf.J_form α) = Jf.J_form (laplacian cod α) :=
 -- proof
@@ -592,15 +560,10 @@ lemma laplacian_J_invariant
 /--
 [IsCompactOrientedRiemannian.codifferential_from_star](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma IsCompactOrientedRiemannian.codifferential_from_star
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem IsCompactOrientedRiemannian.codifferential_from_star
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [hR : IsCompactOrientedRiemannian Ω VF]
-  {p : ℕ}
-  {ω : Ω (p + 1)}
--- given
-  (h : p + 1 ≤ hR.cod.manifold_dim) :
+  {p : ℕ} (h : p + 1 ≤ hR.cod.manifold_dim) (ω : Ω (p + 1)) :
 -- imply
   hR.cod.dstar ω = hR.cod.sign_factor (p + 1) • cast (by congr 1; omega) (hR.cod.star_deg (by omega : hR.cod.manifold_dim - (p + 1) + 1 ≤ hR.cod.manifold_dim) (inst.d (hR.cod.star_deg h ω))) :=
 -- proof
@@ -609,13 +572,10 @@ lemma IsCompactOrientedRiemannian.codifferential_from_star
 /--
 [IsCompactOrientedRiemannian.l2_inner_eq_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma IsCompactOrientedRiemannian.l2_inner_eq_integral
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem IsCompactOrientedRiemannian.l2_inner_eq_integral
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [hR : IsCompactOrientedRiemannian Ω VF]
-  {p : ℕ}
-  {α β : Ω p} :
+  {p : ℕ} (α β : Ω p) :
 -- imply
   hR.ip.inner α β = hR.integrate (hR.wedge_star p α β) :=
 -- proof
@@ -624,10 +584,8 @@ lemma IsCompactOrientedRiemannian.l2_inner_eq_integral
 /--
 [IsSmoothing.iterate_improvement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma IsSmoothing.iterate_improvement
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem IsSmoothing.iterate_improvement
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [sob : HasSobolevSpaces Ω VF]
   {S : ∀ {p : ℕ}, Ω (p + 1) → Ω (p + 1)}
   [hS : IsSmoothing (inst := inst) S] :
@@ -647,24 +605,24 @@ lemma IsSmoothing.iterate_improvement
 /--
 [elliptic_regularity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma elliptic_regularity
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  [IsCompactSymplectic Ω VF]
-  [HasSobolevSpaces Ω VF]
-  {p : ℕ}
-  {ξ : Ω (p + 1)}
-  {s : ℕ}
--- given
+theorem elliptic_regularity
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  [IsCompactSymplectic Ω VF] [HasSobolevSpaces Ω VF]
   (L : ∀ {p : ℕ}, Ω (p + 1) → Ω (p + 1))
   (param : HasParametrixDFS (inst := inst) L)
   (IsSmoothSection : ∀ {p : ℕ}, Ω (p + 1) → Prop)
   (IsSobolevRegular : ℕ → ∀ {p : ℕ}, Ω (p + 1) → Prop)
+
   (P_preserves_smooth : ∀ {p : ℕ} (β : Ω (p + 1)), IsSmoothSection β → IsSmoothSection (param.P β))
-  (S_left_maps_sobolev_to_smooth : ∀ (s : ℕ) {p : ℕ} (α : Ω (p + 1)), IsSobolevRegular s α → IsSmoothSection (param.S_left α))
-  (smooth_sub : ∀ {p : ℕ} (a b : Ω (p + 1)), IsSmoothSection a → IsSmoothSection b → IsSmoothSection (a - b))
-  (hξ_sob : IsSobolevRegular s ξ)
+
+
+  (S_left_maps_sobolev_to_smooth : ∀ (s : ℕ) {p : ℕ} (α : Ω (p + 1)),
+    IsSobolevRegular s α → IsSmoothSection (param.S_left α))
+
+  (smooth_sub : ∀ {p : ℕ} (a b : Ω (p + 1)),
+    IsSmoothSection a → IsSmoothSection b → IsSmoothSection (a - b))
+  {p : ℕ} {ξ : Ω (p + 1)}
+  (s : ℕ) (hξ_sob : IsSobolevRegular s ξ)
   (hLξ_smooth : IsSmoothSection (L ξ)) :
 -- imply
   IsSmoothSection ξ := by
@@ -682,14 +640,10 @@ lemma elliptic_regularity
 /--
 [L2InnerProduct.inner_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma L2InnerProduct.inner_add_right
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem L2InnerProduct.inner_add_right
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α β γ : Ω p} :
+  (ip : L2InnerProduct cod) {p : ℕ} (α β γ : Ω p) :
 -- imply
   ip.inner α (β + γ) = ip.inner α β + ip.inner α γ := by
 -- proof
@@ -698,15 +652,11 @@ lemma L2InnerProduct.inner_add_right
 /--
 [laplacian_self_adjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma laplacian_self_adjoint
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α β : Ω (p + 1)}
--- given
-  (cod : Codifferential (inst := inst)) :
+theorem laplacian_self_adjoint
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : Codifferential (inst := inst))
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (α β : Ω (p + 1)) :
 -- imply
   ip.inner (laplacian cod α) β = ip.inner α (laplacian cod β) := by
 -- proof
@@ -727,17 +677,13 @@ lemma laplacian_self_adjoint
 /--
 [green_operator_image_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma green_operator_image_orthogonal
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem green_operator_image_orthogonal
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactOrientedRiemannian Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
-  (gd : @HasGreenOperatorDecomp Ω VF inst (fun α => laplacian cod α)) :
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+  (gd : @HasGreenOperatorDecomp Ω VF inst (fun α => laplacian cod α))
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   (∃ β, gd.G (laplacian cod β) = α) ↔ (∀ h : Ω (p + 1), IsHarmonic cod h → ip.inner h α = 0) := by
 -- proof
@@ -779,16 +725,14 @@ lemma green_operator_image_orthogonal
 /--
 [hodge_decomposition_three_way](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma hodge_decomposition_three_way
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem hodge_decomposition_three_way
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactOrientedRiemannian Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
-  (h_green : Nonempty (@HasGreenOperatorDecomp Ω VF inst (fun α => laplacian cod α))) :
+  (cod : @Codifferential Ω VF inst)
+
+
+  (h_green : Nonempty (@HasGreenOperatorDecomp Ω VF inst (fun α => laplacian cod α)))
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   ∃ (h : Ω (p + 1)) (β : Ω p) (γ : Ω (p + 2)), IsHarmonic cod h ∧ α = h + inst.d β + cod.dstar γ := by
 -- proof
@@ -802,22 +746,16 @@ lemma hodge_decomposition_three_way
     have hLG' : inst.d (cod.dstar (gd.G α)) + cod.dstar (inst.d (gd.G α)) = α + -gd.H α := hLG
     have step : gd.H α + (inst.d (cod.dstar (gd.G α)) + cod.dstar (inst.d (gd.G α))) = α := by
       rw [hLG']; abel
-    rwa [← add_assoc] at step
+    simpa only [← add_assoc] using step.symm
 
 /--
 [orthog_harmonic_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma orthog_harmonic_exact
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {β : Ω p}
--- given
-  (h : Ω (p + 1))
-  (hh : IsHarmonic cod h) :
+theorem orthog_harmonic_exact
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (h : Ω (p + 1)) (hh : IsHarmonic cod h) (β : Ω p) :
 -- imply
   ip.inner h (inst.d β) = 0 := by
 -- proof
@@ -830,17 +768,11 @@ lemma orthog_harmonic_exact
 /--
 [orthog_harmonic_coexact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma orthog_harmonic_coexact
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {γ : Ω (p + 2)}
--- given
-  (h : Ω (p + 1))
-  (hh : IsHarmonic cod h) :
+theorem orthog_harmonic_coexact
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (h : Ω (p + 1)) (hh : IsHarmonic cod h) (γ : Ω (p + 2)) :
 -- imply
   ip.inner h (cod.dstar γ) = 0 := by
 -- proof
@@ -851,15 +783,11 @@ lemma orthog_harmonic_coexact
 /--
 [orthog_exact_coexact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma orthog_exact_coexact
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {β : Ω p}
-  {γ : Ω (p + 2)} :
+theorem orthog_exact_coexact
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (β : Ω p) (γ : Ω (p + 2)) :
 -- imply
   ip.inner (inst.d β) (cod.dstar γ) = 0 := by
 -- proof
@@ -870,16 +798,14 @@ lemma orthog_exact_coexact
 /--
 [hodge_decomposition_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma hodge_decomposition_orthogonal
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem hodge_decomposition_orthogonal
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactOrientedRiemannian Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
   [h_green : HasLaplacianGreenDecomp cod]
-  {p : ℕ}
-  {α : Ω (p + 1)} :
+
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   (∃ (h : Ω (p + 1)) (β : Ω p) (γ : Ω (p + 2)), IsHarmonic cod h ∧ α = h + inst.d β + cod.dstar γ ∧ ip.inner h (inst.d β) = 0 ∧ ip.inner h (cod.dstar γ) = 0 ∧ ip.inner (inst.d β) (cod.dstar γ) = 0) ∧ (∀ (h₁ h₂ : Ω (p + 1)) (β₁ β₂ : Ω p) (γ₁ γ₂ : Ω (p + 2)), IsHarmonic cod h₁ → IsHarmonic cod h₂ → α = h₁ + inst.d β₁ + cod.dstar γ₁ → α = h₂ + inst.d β₂ + cod.dstar γ₂ → h₁ = h₂) := by
 -- proof
@@ -937,18 +863,15 @@ lemma hodge_decomposition_orthogonal
 /--
 [hodge_representative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma hodge_representative
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem hodge_representative
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactOrientedRiemannian Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+
+
   (h_green : Nonempty (HasGreenOperatorDecomp (inst := inst) (fun α => laplacian cod α)))
-  (hclosed : inst.d α = 0) :
+  {p : ℕ} (α : Ω (p + 1)) (hclosed : inst.d α = 0) :
 -- imply
   ∃ (h : Ω (p + 1)) (β : Ω p), IsHarmonic cod h ∧ α = h + inst.d β := by
 -- proof
@@ -971,18 +894,12 @@ lemma hodge_representative
 /--
 [harmonic_exact_is_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma harmonic_exact_is_zero
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {γ : Ω p}
--- given
-  (h : Ω (p + 1))
-  (hHarm : IsHarmonic cod h)
-  (hExact : h = inst.d γ) :
+theorem harmonic_exact_is_zero
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (h : Ω (p + 1)) (hHarm : IsHarmonic cod h)
+  (γ : Ω p) (hExact : h = inst.d γ) :
 -- imply
   h = 0 := by
 -- proof
@@ -998,13 +915,10 @@ lemma harmonic_exact_is_zero
 /--
 [Codifferential.dstar_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma Codifferential.dstar_neg
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {p : ℕ}
-  {α : Ω (p + 1)} :
+theorem Codifferential.dstar_neg
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   cod.dstar (-α) = -cod.dstar α := by
 -- proof
@@ -1013,13 +927,10 @@ lemma Codifferential.dstar_neg
 /--
 [laplacian_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma laplacian_sub
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {p : ℕ}
-  {α β : Ω (p + 1)} :
+theorem laplacian_sub
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  {p : ℕ} (α β : Ω (p + 1)) :
 -- imply
   laplacian cod (α - β) = laplacian cod α - laplacian cod β := by
 -- proof
@@ -1032,19 +943,13 @@ lemma laplacian_sub
 /--
 [hodge_representative_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma hodge_representative_unique
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {γ : Ω p}
--- given
-  (h₁ h₂ : Ω (p + 1))
-  (hHarm₁ : IsHarmonic cod h₁)
-  (hHarm₂ : IsHarmonic cod h₂)
-  (hDiff : h₁ - h₂ = inst.d γ) :
+theorem hodge_representative_unique
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
+  {p : ℕ} (h₁ h₂ : Ω (p + 1))
+  (hHarm₁ : IsHarmonic cod h₁) (hHarm₂ : IsHarmonic cod h₂)
+  (γ : Ω p) (hDiff : h₁ - h₂ = inst.d γ) :
 -- imply
   h₁ = h₂ := by
 -- proof
@@ -1059,12 +964,9 @@ lemma hodge_representative_unique
 /--
 [d_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma d_sub
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {p : ℕ}
-  {α β : Ω p} :
+theorem d_sub
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  {p : ℕ} (α β : Ω p) :
 -- imply
   inst.d (α - β) = inst.d α - inst.d β := by
 -- proof
@@ -1074,16 +976,13 @@ lemma d_sub
 /--
 [hodge_representative_exists_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma hodge_representative_exists_unique
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem hodge_representative_exists_unique
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [hR : IsCompactOrientedRiemannian Ω VF]
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+
+
   (h_green : Nonempty (@HasGreenOperatorDecomp Ω VF inst (fun α => laplacian hR.cod α)))
-  (hclosed : inst.d α = 0) :
+  {p : ℕ} (α : Ω (p + 1)) (hclosed : inst.d α = 0) :
 -- imply
   ∃! (h : Ω (p + 1)), IsHarmonic hR.cod h ∧ ∃ (β : Ω p), α = h + inst.d β := by
 -- proof
@@ -1105,32 +1004,72 @@ lemma hodge_representative_exists_unique
 /--
 [kahler_hodge_decomposition_cohomology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_hodge_decomposition_cohomology
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_hodge_decomposition_cohomology
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {ip : L2InnerProduct cod}
-  {n : ℕ}
-  {bg : HasBigrading J n}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {k : ℕ}
-  {α₁ α₂ : Ω (k + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
   (cod : Codifferential (inst := inst))
+
+  (ip : L2InnerProduct cod)
   (dol : DolbeaultOps (inst := inst))
-  (h_harmonic_bigrading : ∀ {k : ℕ} (h_form : Ω (k + 1)) (_h_harmonic : laplacian cod h_form = 0), ∃ (component : Fin (k + 2) → Ω (k + 1)), (∀ (j : Fin (k + 2)), ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)), cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt))) (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧ (∀ j, dol.del (component j) = 0) ∧ (∀ j, dol.delbar (component j) = 0) ∧ (∀ j, laplacian cod (component j) = 0) ∧ h_form = Finset.univ.sum component)
-  (h_hodge_rep : ∀ {p : ℕ} (α' : Ω (p + 1)), inst.d α' = 0 → ∃ (h : Ω (p + 1)) (β : Ω p), laplacian cod h = 0 ∧ α' = h + inst.d β)
-  (h_dolbeault_id : ∀ {k' : ℕ} (α' : Ω (k' + 1)), laplacian cod α' = 0 ↔ dol_lap.box_bar α' = 0)
+  {n : ℕ} (bg : HasBigrading J n)
+  (dol_lap : DolbeaultLaplacian dol cod)
+
+
+  (h_harmonic_bigrading :
+    ∀ {k : ℕ} (h_form : Ω (k + 1)) (_h_harmonic : laplacian cod h_form = 0),
+      ∃ (component : Fin (k + 2) → Ω (k + 1)),
+        (∀ (j : Fin (k + 2)),
+          ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)),
+            cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt)))
+              (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧
+        (∀ j, dol.del (component j) = 0) ∧
+        (∀ j, dol.delbar (component j) = 0) ∧
+        (∀ j, laplacian cod (component j) = 0) ∧
+        h_form = Finset.univ.sum component)
+
+  (h_hodge_rep : ∀ {p : ℕ} (α' : Ω (p + 1)), inst.d α' = 0 →
+    ∃ (h : Ω (p + 1)) (β : Ω p),
+      laplacian cod h = 0 ∧ α' = h + inst.d β)
+
+  (h_dolbeault_id : ∀ {k' : ℕ} (α' : Ω (k' + 1)),
+    laplacian cod α' = 0 ↔ dol_lap.box_bar α' = 0)
+
+  {k : ℕ}
+
+  (α₁ α₂ : Ω (k + 1))
   (hclosed₁ : inst.d α₁ = 0)
   (hclosed₂ : inst.d α₂ = 0)
   (hcohom : IsDRCohomologous (inst := inst) (k := k) α₁ α₂) :
--- imply
-  (∀ (h₁ h₂ : Ω (k + 1)) (β₁ β₂ : Ω k), IsHarmonic cod h₁ → α₁ = h₁ + inst.d β₁ → IsHarmonic cod h₂ → α₂ = h₂ + inst.d β₂ → h₁ = h₂) ∧ (∃ (component : Fin (k + 2) → Ω (k + 1)) (β : Ω k), (∀ (j : Fin (k + 2)), ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)), cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt))) (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧ (∀ j, dol.del (component j) = 0) ∧ (∀ j, dol.delbar (component j) = 0) ∧ (∀ j, laplacian cod (component j) = 0) ∧ (∀ j, dol_lap.box_bar (component j) = 0) ∧ (α₁ = (Finset.univ.sum component) + inst.d β) ∧ (∃ (β' : Ω k), α₂ = (Finset.univ.sum component) + inst.d β')) := by
+
+
+  (∀ (h₁ h₂ : Ω (k + 1)) (β₁ β₂ : Ω k),
+    IsHarmonic cod h₁ → α₁ = h₁ + inst.d β₁ →
+    IsHarmonic cod h₂ → α₂ = h₂ + inst.d β₂ →
+    h₁ = h₂) ∧
+
+
+  (∃ (component : Fin (k + 2) → Ω (k + 1)) (β : Ω k),
+
+    (∀ (j : Fin (k + 2)),
+      ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)),
+        cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt)))
+          (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧
+
+    (∀ j, dol.del (component j) = 0) ∧
+
+    (∀ j, dol.delbar (component j) = 0) ∧
+
+    (∀ j, laplacian cod (component j) = 0) ∧
+
+    (∀ j, dol_lap.box_bar (component j) = 0) ∧
+
+
+    (α₁ = (Finset.univ.sum component) + inst.d β) ∧
+    (∃ (β' : Ω k), α₂ = (Finset.univ.sum component) + inst.d β')) := by
 -- proof
   obtain ⟨γ, hγ⟩ := hcohom
   constructor
@@ -1176,29 +1115,74 @@ set_option maxHeartbeats 400000 in
 /--
 [corollary4_kahler_hodge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma corollary4_kahler_hodge
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem corollary4_kahler_hodge
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {cod : @Codifferential Ω VF inst}
-  {ip : L2InnerProduct cod}
-  {n : ℕ}
-  {bg : HasBigrading J n}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {wells : KahlerWellsIdentities S J hK dol_lap}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (hK : IsKahler S J)
+  (cod : @Codifferential Ω VF inst)
+  (ip : L2InnerProduct cod)
   (dol : DolbeaultOps (inst := inst))
-  (h_box_bar_pres : ∀ (k p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q'), ∃ ω' : bg.Ω_pq p' q', cast (congrArg Ω h) (bg.incl p' q' ω') = dol_lap.box_bar (cast (congrArg Ω h) (bg.incl p' q' ω)))
-  (h_harmonic_bigrading : ∀ {k : ℕ} (h_form : Ω (k + 1)) (_h_harmonic : laplacian cod h_form = 0), ∃ (component : Fin (k + 2) → Ω (k + 1)), (∀ (j : Fin (k + 2)), ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)), cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt))) (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧ (∀ j, dol.del (component j) = 0) ∧ (∀ j, dol.delbar (component j) = 0) ∧ (∀ j, laplacian cod (component j) = 0) ∧ h_form = Finset.univ.sum component)
+  {n : ℕ} (bg : HasBigrading J n)
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (wells : KahlerWellsIdentities S J hK dol_lap)
+
+
+  (h_box_bar_pres : ∀ (k p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q'),
+    ∃ ω' : bg.Ω_pq p' q',
+      cast (congrArg Ω h) (bg.incl p' q' ω') =
+        dol_lap.box_bar (cast (congrArg Ω h) (bg.incl p' q' ω)))
+
+
+  (h_harmonic_bigrading :
+    ∀ {k : ℕ} (h_form : Ω (k + 1)) (_h_harmonic : laplacian cod h_form = 0),
+      ∃ (component : Fin (k + 2) → Ω (k + 1)),
+        (∀ (j : Fin (k + 2)),
+          ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)),
+            cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt)))
+              (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧
+        (∀ j, dol.del (component j) = 0) ∧
+        (∀ j, dol.delbar (component j) = 0) ∧
+        (∀ j, laplacian cod (component j) = 0) ∧
+        h_form = Finset.univ.sum component)
+
   (_hC : @HasComplexStructure Ω VF inst)
-  (h_hodge_rep : ∀ {p : ℕ} (α' : Ω (p + 1)), inst.d α' = 0 → ∃ (h : Ω (p + 1)) (β : Ω p), laplacian cod h = 0 ∧ α' = h + inst.d β) :
--- imply
-  (∀ (k : ℕ) (p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q'), ∃ ω' : bg.Ω_pq p' q', cast (congrArg Ω h) (bg.incl p' q' ω') = laplacian cod (cast (congrArg Ω h) (bg.incl p' q' ω))) ∧ (∀ {k : ℕ} (α₁ α₂ : Ω (k + 1)) (hclosed₁ : inst.d α₁ = 0) (hclosed₂ : inst.d α₂ = 0) (hcohom : IsDRCohomologous (inst := inst) (k := k) α₁ α₂), (∀ (h₁ h₂ : Ω (k + 1)) (β₁ β₂ : Ω k), IsHarmonic cod h₁ → α₁ = h₁ + inst.d β₁ → IsHarmonic cod h₂ → α₂ = h₂ + inst.d β₂ → h₁ = h₂) ∧ (∃ (component : Fin (k + 2) → Ω (k + 1)) (β : Ω k), (∀ (j : Fin (k + 2)), ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)), cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt))) (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧ (∀ j, dol.del (component j) = 0) ∧ (∀ j, dol.delbar (component j) = 0) ∧ (∀ j, laplacian cod (component j) = 0) ∧ (∀ j, dol_lap.box_bar (component j) = 0) ∧ (α₁ = (Finset.univ.sum component) + inst.d β) ∧ (∃ (β' : Ω k), α₂ = (Finset.univ.sum component) + inst.d β'))) := by
+
+  (h_hodge_rep : ∀ {p : ℕ} (α' : Ω (p + 1)), inst.d α' = 0 →
+    ∃ (h : Ω (p + 1)) (β : Ω p),
+      laplacian cod h = 0 ∧ α' = h + inst.d β) :
+
+
+  (∀ (k : ℕ) (p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q'),
+    ∃ ω' : bg.Ω_pq p' q',
+      cast (congrArg Ω h) (bg.incl p' q' ω') =
+        laplacian cod (cast (congrArg Ω h) (bg.incl p' q' ω))) ∧
+
+
+  (∀ {k : ℕ} (α₁ α₂ : Ω (k + 1))
+    (hclosed₁ : inst.d α₁ = 0) (hclosed₂ : inst.d α₂ = 0)
+    (hcohom : IsDRCohomologous (inst := inst) (k := k) α₁ α₂),
+
+
+    (∀ (h₁ h₂ : Ω (k + 1)) (β₁ β₂ : Ω k),
+      IsHarmonic cod h₁ → α₁ = h₁ + inst.d β₁ →
+      IsHarmonic cod h₂ → α₂ = h₂ + inst.d β₂ →
+      h₁ = h₂) ∧
+
+
+    (∃ (component : Fin (k + 2) → Ω (k + 1)) (β : Ω k),
+      (∀ (j : Fin (k + 2)),
+        ∃ (ω : bg.Ω_pq j.val (k + 1 - j.val)),
+          cast (congrArg Ω (Nat.add_sub_cancel' (Nat.lt_succ_iff.mp j.isLt)))
+            (bg.incl j.val (k + 1 - j.val) ω) = component j) ∧
+      (∀ j, dol.del (component j) = 0) ∧
+      (∀ j, dol.delbar (component j) = 0) ∧
+      (∀ j, laplacian cod (component j) = 0) ∧
+      (∀ j, dol_lap.box_bar (component j) = 0) ∧
+      (α₁ = (Finset.univ.sum component) + inst.d β) ∧
+      (∃ (β' : Ω k), α₂ = (Finset.univ.sum component) + inst.d β'))) := by
 -- proof
   have h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)),
     dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α :=
@@ -1217,18 +1201,11 @@ lemma corollary4_kahler_hodge
 /--
 [HasBigrading.star_bigraded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma HasBigrading.star_bigraded
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {J : AlmostComplexStr (inst := inst)}
-  {n : ℕ}
-  {bg : HasBigrading J n}
-  {p q : ℕ}
-  {β : bg.Ω_pq p q}
--- given
-  (hp : p ≤ n)
-  (hq : q ≤ n) :
+theorem HasBigrading.star_bigraded
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  {J : AlmostComplexStr (inst := inst)} {n : ℕ}
+  (bg : HasBigrading J n)
+  {p q : ℕ} (hp : p ≤ n) (hq : q ≤ n) (β : bg.Ω_pq p q) :
 -- imply
   ∃ γ : bg.Ω_pq (n - q) (n - p), bg.incl (n - q) (n - p) γ = cast (congrArg Ω (by omega)) (bg.star_total (by omega : p + q ≤ 2 * n) (bg.incl p q β)) := by
 -- proof
@@ -1241,18 +1218,12 @@ lemma HasBigrading.star_bigraded
 /--
 [HasBigrading.star_pq_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma HasBigrading.star_pq_spec
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {J : AlmostComplexStr (inst := inst)}
-  {n : ℕ}
-  {bg : HasBigrading J n}
-  {p q : ℕ}
-  {β : bg.Ω_pq p q}
--- given
-  (hp : p ≤ n)
-  (hq : q ≤ n) :
+theorem HasBigrading.star_pq_spec
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  {J : AlmostComplexStr (inst := inst)} {n : ℕ}
+  (bg : HasBigrading J n)
+  {p q : ℕ} (hp : p ≤ n) (hq : q ≤ n)
+  (β : bg.Ω_pq p q) :
 -- imply
   bg.incl (n - q) (n - p) (bg.star_pq hp hq β) = cast (congrArg Ω (by omega)) (bg.star_total (by omega : p + q ≤ 2 * n) (bg.incl p q β)) :=
 -- proof
@@ -1261,19 +1232,12 @@ lemma HasBigrading.star_pq_spec
 /--
 [hodge_star_pq_type](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma hodge_star_pq_type
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem hodge_star_pq_type
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {J : AlmostComplexStr (inst := inst)}
-  {n : ℕ}
-  {bg : HasBigrading J n}
-  {p q : ℕ}
-  {α : Ω (p + q)}
--- given
-  (hp : p ≤ n)
-  (hq : q ≤ n)
-  (hα : bg.is_pq_form p q α) :
+  {n : ℕ} (bg : HasBigrading J n)
+  {p q : ℕ} (hp : p ≤ n) (hq : q ≤ n)
+  (α : Ω (p + q)) (hα : bg.is_pq_form p q α) :
 -- imply
   bg.is_pq_form (n - q) (n - p) (cast (congrArg Ω (by omega)) (bg.star_total (by omega : p + q ≤ 2 * n) α)) := by
 -- proof
@@ -1284,18 +1248,13 @@ lemma hodge_star_pq_type
 /--
 [delbar_adjoint_from_stokes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma delbar_adjoint_from_stokes
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {dbs : DelbarStar dol}
-  {cip : ComplexL2InnerProduct cod dol dbs}
-  {p : ℕ}
-  {α : Ω p}
-  {β : Ω (p + 1)}
--- given
-  (dol : DolbeaultOps (inst := inst)) :
+theorem delbar_adjoint_from_stokes
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (dol : DolbeaultOps (inst := inst))
+  (dbs : DelbarStar dol)
+  (cip : ComplexL2InnerProduct cod dol dbs)
+  {p : ℕ} (α : Ω p) (β : Ω (p + 1)) :
 -- imply
   cip.inner (dol.delbar α) β = cip.inner α (dbs.delbar_star β) := by
 -- proof
@@ -1305,19 +1264,14 @@ lemma delbar_adjoint_from_stokes
 /--
 [delbar_star_L2_adjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma delbar_star_L2_adjoint
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem delbar_star_L2_adjoint
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {dbs : DelbarStar dol}
-  {cip : ComplexL2InnerProduct cod dol dbs}
-  {p : ℕ}
-  {α : Ω p}
-  {β : Ω (p + 1)}
--- given
-  (dol : DolbeaultOps (inst := inst)) :
+  (cod : @Codifferential Ω VF inst)
+  (dol : DolbeaultOps (inst := inst))
+  (dbs : DelbarStar dol)
+  (cip : ComplexL2InnerProduct cod dol dbs)
+  {p : ℕ} (α : Ω p) (β : Ω (p + 1)) :
 -- imply
   cip.inner (dol.delbar α) β = cip.inner α (dbs.delbar_star β) :=
 -- proof
@@ -1326,18 +1280,13 @@ lemma delbar_star_L2_adjoint
 /--
 [del_adjoint_from_stokes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma del_adjoint_from_stokes
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ds : DelStar dol}
-  {cip : ComplexL2InnerProductDel cod dol ds}
-  {p : ℕ}
-  {α : Ω p}
-  {β : Ω (p + 1)}
--- given
-  (dol : DolbeaultOps (inst := inst)) :
+theorem del_adjoint_from_stokes
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
+  (dol : DolbeaultOps (inst := inst))
+  (ds : DelStar dol)
+  (cip : ComplexL2InnerProductDel cod dol ds)
+  {p : ℕ} (α : Ω p) (β : Ω (p + 1)) :
 -- imply
   cip.inner (dol.del α) β = cip.inner α (ds.del_star β) := by
 -- proof
@@ -1347,19 +1296,14 @@ lemma del_adjoint_from_stokes
 /--
 [del_star_L2_adjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma del_star_L2_adjoint
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem del_star_L2_adjoint
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {ds : DelStar dol}
-  {cip : ComplexL2InnerProductDel cod dol ds}
-  {p : ℕ}
-  {α : Ω p}
-  {β : Ω (p + 1)}
--- given
-  (dol : DolbeaultOps (inst := inst)) :
+  (cod : @Codifferential Ω VF inst)
+  (dol : DolbeaultOps (inst := inst))
+  (ds : DelStar dol)
+  (cip : ComplexL2InnerProductDel cod dol ds)
+  {p : ℕ} (α : Ω p) (β : Ω (p + 1)) :
 -- imply
   cip.inner (dol.del α) β = cip.inner α (ds.del_star β) :=
 -- proof
@@ -1368,18 +1312,15 @@ lemma del_star_L2_adjoint
 /--
 [lemma2_L2_adjointness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma lemma2_L2_adjointness
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem lemma2_L2_adjointness
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {dbs : DelbarStar dol}
-  {ds : DelStar dol}
-  {cip_delbar : ComplexL2InnerProduct cod dol dbs}
-  {cip_del : ComplexL2InnerProductDel cod dol ds}
--- given
-  (dol : DolbeaultOps (inst := inst)) :
+  (cod : @Codifferential Ω VF inst)
+  (dol : DolbeaultOps (inst := inst))
+  (dbs : DelbarStar dol)
+  (ds : DelStar dol)
+  (cip_delbar : ComplexL2InnerProduct cod dol dbs)
+  (cip_del : ComplexL2InnerProductDel cod dol ds) :
 -- imply
   (∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)), cip_delbar.inner (dol.delbar α) β = cip_delbar.inner α (dbs.delbar_star β)) ∧ (∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)), cip_del.inner (dol.del α) β = cip_del.inner α (ds.del_star β)) :=
 -- proof
@@ -1389,18 +1330,17 @@ lemma lemma2_L2_adjointness
 /--
 [box_bar_harmonic_implies_delbar_closed_coclosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma box_bar_harmonic_implies_delbar_closed_coclosed
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+theorem box_bar_harmonic_implies_delbar_closed_coclosed
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
   (dol : DolbeaultOps (inst := inst))
-  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)), ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (ip : L2InnerProduct cod)
+
+
+  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)),
+    ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
+  {p : ℕ} (α : Ω (p + 1))
   (hBox : dol_lap.box_bar α = 0) :
 -- imply
   dol.delbar α = 0 ∧ dol_lap.delbar_star α = 0 := by
@@ -1432,21 +1372,16 @@ lemma box_bar_harmonic_implies_delbar_closed_coclosed
 /--
 [box_bar_harmonic_delbar_exact_is_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma box_bar_harmonic_delbar_exact_is_zero
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {ip : L2InnerProduct cod}
-  {p : ℕ}
-  {γ : Ω p}
--- given
+theorem box_bar_harmonic_delbar_exact_is_zero
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
   (dol : DolbeaultOps (inst := inst))
-  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)), ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
-  (h : Ω (p + 1))
-  (hBox : dol_lap.box_bar h = 0)
-  (hExact : h = dol.delbar γ) :
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (ip : L2InnerProduct cod)
+  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)),
+    ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
+  {p : ℕ} (h : Ω (p + 1)) (hBox : dol_lap.box_bar h = 0)
+  (γ : Ω p) (hExact : h = dol.delbar γ) :
 -- imply
   h = 0 := by
 -- proof
@@ -1462,15 +1397,12 @@ lemma box_bar_harmonic_delbar_exact_is_zero
 /--
 [delbar_star_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma delbar_star_neg
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem delbar_star_neg
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {cod : @Codifferential Ω VF inst}
   {dol : DolbeaultOps (inst := inst)}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {p : ℕ}
-  {α : Ω (p + 1)} :
+  (dol_lap : DolbeaultLaplacian dol cod)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   dol_lap.delbar_star (-α) = -dol_lap.delbar_star α := by
 -- proof
@@ -1479,14 +1411,10 @@ lemma delbar_star_neg
 /--
 [delbar_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma delbar_neg
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {p : ℕ}
-  {α : Ω p}
--- given
-  (dol : DolbeaultOps (inst := inst)) :
+theorem delbar_neg
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (dol : DolbeaultOps (inst := inst))
+  {p : ℕ} (α : Ω p) :
 -- imply
   dol.delbar (-α) = -dol.delbar α := by
 -- proof
@@ -1495,15 +1423,12 @@ lemma delbar_neg
 /--
 [box_bar_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma box_bar_sub
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem box_bar_sub
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {cod : @Codifferential Ω VF inst}
   {dol : DolbeaultOps (inst := inst)}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {p : ℕ}
-  {α β : Ω (p + 1)} :
+  (dol_lap : DolbeaultLaplacian dol cod)
+  {p : ℕ} (α β : Ω (p + 1)) :
 -- imply
   dol_lap.box_bar (α - β) = dol_lap.box_bar α - dol_lap.box_bar β := by
 -- proof
@@ -1517,26 +1442,23 @@ lemma box_bar_sub
 /--
 [box_bar_harmonic_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma box_bar_harmonic_unique
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem box_bar_harmonic_unique
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {ip : L2InnerProduct cod}
-  {p' : ℕ}
-  {a b : Ω p'}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (hK : IsKahler S J)
+  (cod : @Codifferential Ω VF inst)
   (dol : DolbeaultOps (inst := inst))
-  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)), ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
-  (h₁ h₂ : Ω (p' + 1))
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (ip : L2InnerProduct cod)
+  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)),
+    ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
+  {p' : ℕ} (h₁ h₂ : Ω (p' + 1))
   (hHarm₁ : dol_lap.box_bar h₁ = 0)
   (hHarm₂ : dol_lap.box_bar h₂ = 0)
+  (a b : Ω p')
   (hcohom : h₁ + dol.delbar a = h₂ + dol.delbar b) :
 -- imply
   h₁ = h₂ := by
@@ -1560,18 +1482,15 @@ lemma box_bar_harmonic_unique
 /--
 [harmonic_is_delbar_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma harmonic_is_delbar_closed
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
-  {cod : @Codifferential Ω VF inst}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {ip : L2InnerProduct cod}
-  {p' : ℕ}
--- given
+theorem harmonic_is_delbar_closed
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
+  (cod : @Codifferential Ω VF inst)
   (dol : DolbeaultOps (inst := inst))
-  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)), ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
-  (h : Ω (p' + 1))
+  (dol_lap : DolbeaultLaplacian dol cod)
+  (ip : L2InnerProduct cod)
+  (h_adj_delbar : ∀ {p : ℕ} (α : Ω p) (β : Ω (p + 1)),
+    ip.inner (dol.delbar α) β = ip.inner α (dol_lap.delbar_star β))
+  {p' : ℕ} (h : Ω (p' + 1))
   (hBox : dol_lap.box_bar h = 0) :
 -- imply
   dol.delbar h = 0 :=
@@ -1581,14 +1500,11 @@ lemma harmonic_is_delbar_closed
 /--
 [JActsOnForms.d_C_sq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma JActsOnForms.d_C_sq_zero
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem JActsOnForms.d_C_sq_zero
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {J : AlmostComplexStr (inst := inst)}
-  {Jf : JActsOnForms J}
-  {p : ℕ}
-  {α : Ω p} :
+  (Jf : JActsOnForms J)
+  {p : ℕ} (α : Ω p) :
 -- imply
   Jf.d_C (Jf.d_C α) = 0 := by
 -- proof
@@ -1597,25 +1513,22 @@ lemma JActsOnForms.d_C_sq_zero
   rw [Jf.J_form_sq]
   rw [neg_neg]
   rw [inst.d_squared]
-  rwa [Jf.J_form_zero]
+  rw [Jf.J_form_zero, neg_zero]
 
 /--
 [kahler_d_commutes_J](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_d_commutes_J
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_d_commutes_J
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {Jf : JActsOnForms J}
+  (S : SymplecticManifold Ω VF)
+  (J : AlmostComplexStr (inst := inst))
+  (_hK : IsKahler S J)
+  (Jf : JActsOnForms J)
   {dol : DolbeaultOps (inst := inst)}
   {cod : @Codifferential Ω VF inst}
   {dol_lap : DolbeaultLaplacian dol cod}
--- given
-  (J : AlmostComplexStr (inst := inst))
-  (_hK : IsKahler S J)
   (hJD : KahlerJDolbeaultComm dol Jf cod dol_lap) :
 -- imply
   ∀ {p : ℕ} (α : Ω p), inst.d (Jf.J_form α) = Jf.J_form (inst.d α) := by
@@ -1627,20 +1540,17 @@ lemma kahler_d_commutes_J
 /--
 [kahler_dstar_commutes_J](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma kahler_dstar_commutes_J
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem kahler_dstar_commutes_J
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {Jf : JActsOnForms J}
-  {cod : @Codifferential Ω VF inst}
-  {dol : DolbeaultOps (inst := inst)}
-  {dol_lap : DolbeaultLaplacian dol cod}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (_hK : IsKahler S J)
+  (Jf : JActsOnForms J)
+  (cod : @Codifferential Ω VF inst)
+  {dol : DolbeaultOps (inst := inst)}
+  {dol_lap : DolbeaultLaplacian dol cod}
   (hJD : KahlerJDolbeaultComm dol Jf cod dol_lap) :
 -- imply
   ∀ {p : ℕ} (α : Ω (p + 1)), cod.dstar (Jf.J_form α) = Jf.J_form (cod.dstar α) := by
@@ -1652,23 +1562,19 @@ lemma kahler_dstar_commutes_J
 /--
 [JActsOnForms.laplacian_C_eq_laplacian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma JActsOnForms.laplacian_C_eq_laplacian
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem JActsOnForms.laplacian_C_eq_laplacian
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [IsCompactSymplectic Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {Jf : JActsOnForms J}
-  {cod : @Codifferential Ω VF inst}
-  {dol : DolbeaultOps (inst := inst)}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {p : ℕ}
-  {α : Ω (p + 1)}
--- given
+  (S : SymplecticManifold Ω VF)
   (J : AlmostComplexStr (inst := inst))
   (hK : IsKahler S J)
-  (hJD : KahlerJDolbeaultComm dol Jf cod dol_lap) :
+  (Jf : JActsOnForms J)
+  (cod : @Codifferential Ω VF inst)
+  {dol : DolbeaultOps (inst := inst)}
+  {dol_lap : DolbeaultLaplacian dol cod}
+  (hJD : KahlerJDolbeaultComm dol Jf cod dol_lap)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   Jf.laplacian_C cod α = laplacian cod α := by
 -- proof
@@ -1682,15 +1588,12 @@ lemma JActsOnForms.laplacian_C_eq_laplacian
 /--
 [JActsOnForms.laplacian_C_eq_dC_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
-@[path]
-lemma JActsOnForms.laplacian_C_eq_dC_decomp
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+theorem JActsOnForms.laplacian_C_eq_dC_decomp
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   {J : AlmostComplexStr (inst := inst)}
-  {Jf : JActsOnForms J}
-  {cod : @Codifferential Ω VF inst}
-  {p : ℕ}
-  {α : Ω (p + 1)} :
+  (Jf : JActsOnForms J)
+  (cod : @Codifferential Ω VF inst)
+  {p : ℕ} (α : Ω (p + 1)) :
 -- imply
   Jf.laplacian_C cod α = Jf.d_C (Jf.d_C_star cod α) + Jf.d_C_star cod (Jf.d_C α) := by
 -- proof
@@ -1729,26 +1632,27 @@ private lemma box_bar_eq_half_laplacian_eq
 [laplacian_preserves_bidegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/HodgeTheory.lean)
 -/
 @[path]
-private lemma laplacian_preserves_bidegree_eq
-  {Ω : ℕ → Type*}
-  [inst : DifferentialFormSpace Ω VF]
+private theorem laplacian_preserves_bidegree_eq
+  {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
   [HasLieBracket Ω VF]
-  {S : SymplecticManifold Ω VF}
-  {dol_lap : DolbeaultLaplacian dol cod}
-  {J : AlmostComplexStr (inst := inst)}
-  {n : ℕ}
-  {bg : HasBigrading J n}
-  {k : ℕ}
-  {p' q' : ℕ}
-  {ω : bg.Ω_pq p' q'}
--- given
+  (S : SymplecticManifold Ω VF)
   (J' : AlmostComplexStr (inst := inst))
   (hK : IsKahler S J')
   (cod : Codifferential (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (h_box_bar_pres : ∀ (k p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q'), ∃ ω' : bg.Ω_pq p' q', cast (congrArg Ω h) (bg.incl p' q' ω') = dol_lap.box_bar (cast (congrArg Ω h) (bg.incl p' q' ω)))
-  (h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)), dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α)
-  (h : p' + q' = k + 1) :
+  (dol_lap : DolbeaultLaplacian dol cod)
+  {J : AlmostComplexStr (inst := inst)}
+  {n : ℕ}
+  (bg : HasBigrading J n)
+
+  (h_box_bar_pres : ∀ (k p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q'),
+    ∃ ω' : bg.Ω_pq p' q',
+      cast (congrArg Ω h) (bg.incl p' q' ω') =
+        dol_lap.box_bar (cast (congrArg Ω h) (bg.incl p' q' ω)))
+
+  (h_two_box_bar : ∀ {p : ℕ} (α : Ω (p + 1)),
+    dol_lap.box_bar α + dol_lap.box_bar α = laplacian cod α)
+  (k : ℕ) (p' q' : ℕ) (h : p' + q' = k + 1) (ω : bg.Ω_pq p' q') :
 -- imply
   ∃ ω' : bg.Ω_pq p' q', cast (congrArg Ω h) (bg.incl p' q' ω') = laplacian cod (cast (congrArg Ω h) (bg.incl p' q' ω)) := by
 -- proof

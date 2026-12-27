@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TailLimit
 public import Mathlib
 public import Def.StatisticalMechanics.Code.FK.CriticalPoint.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.SubcriticalDecay.Part2
@@ -46,7 +47,7 @@ theorem fkBoundaryConnReal_tendsto_fkTheta {p q : ℝ}
   have hne : μ (percolationEvent d) ≠ ∞ := measure_ne_top μ _
   have hreal := (ENNReal.tendsto_toReal hne).comp htends
   
-  convert hreal using 2 with n
+  exact hreal
 
 
 theorem fkTheta_eq_lim_boundary {p q : ℝ}

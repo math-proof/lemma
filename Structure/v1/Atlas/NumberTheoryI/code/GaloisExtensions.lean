@@ -20,7 +20,7 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.FieldTheory.SeparableClosure
 public import Mathlib.FieldTheory.Galois.Basic
-public import Abbrev.v1.Atlas.NumberTheoryI.code.GaloisExtensions.Part4
+public import Abbrev.Type.Any_IsFrobeniusElement.Nat.Ideal.Type
 public section
 
 open Ideal

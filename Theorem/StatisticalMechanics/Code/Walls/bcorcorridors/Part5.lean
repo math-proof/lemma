@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors.Part2
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors.Part3
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
 public import Theorem.StatisticalMechanics.Code.Lattice.StraightWalk.Part4
@@ -45,13 +49,15 @@ theorem bcor_corridors_refl {n : ℕ} {u₁ u₂ u₃ : Site 2}
     (hC : bcor_Corridors n u₁ u₂ u₃) :
     bcor_Corridors n (bcor_reflFun u₁) (bcor_reflFun u₂) (bcor_reflFun u₃) := by
   obtain ⟨P₁, P₂, P₃, hp1, hp2, hp3, hb1, hb2, hb3, hd12, hd13, hd23⟩ := hC
-  have hstart : bcor_reflFun ![0, 0] = (![0, 0] : Site 2) := by simp
+  have hstart : bcor_reflIso.toHom ![0, 0] = (![0, 0] : Site 2) := by
+    change bcor_reflFun ![0, 0] = _
+    simp
   let M₁ := P₁.map bcor_reflIso.toHom
   let M₂ := P₂.map bcor_reflIso.toHom
   let M₃ := P₃.map bcor_reflIso.toHom
-  let Q₁ : (hypercubicLattice 2).Walk ![0, 0] (bcor_reflFun u₁) := M₁.copy hstart rfl
-  let Q₂ : (hypercubicLattice 2).Walk ![0, 0] (bcor_reflFun u₂) := M₂.copy hstart rfl
-  let Q₃ : (hypercubicLattice 2).Walk ![0, 0] (bcor_reflFun u₃) := M₃.copy hstart rfl
+  let Q₁ : (hypercubicLattice 2).Walk ![0, 0] (bcor_reflIso.toHom u₁) := M₁.copy hstart rfl
+  let Q₂ : (hypercubicLattice 2).Walk ![0, 0] (bcor_reflIso.toHom u₂) := M₂.copy hstart rfl
+  let Q₃ : (hypercubicLattice 2).Walk ![0, 0] (bcor_reflIso.toHom u₃) := M₃.copy hstart rfl
   have hq1 : Q₁.IsPath := by
     simpa [Q₁, M₁, Walk.isPath_copy] using
       P₁.map_isPath_of_injective bcor_reflEquiv.injective hp1
@@ -61,43 +67,49 @@ theorem bcor_corridors_refl {n : ℕ} {u₁ u₂ u₃ : Site 2}
   have hq3 : Q₃.IsPath := by
     simpa [Q₃, M₃, Walk.isPath_copy] using
       P₃.map_isPath_of_injective bcor_reflEquiv.injective hp3
+  have hs₁ : Q₁.support = P₁.support.map bcor_reflFun := by
+    exact (Walk.support_copy M₁ hstart rfl).trans (Walk.support_map _ _)
+  have hs₂ : Q₂.support = P₂.support.map bcor_reflFun := by
+    exact (Walk.support_copy M₂ hstart rfl).trans (Walk.support_map _ _)
+  have hs₃ : Q₃.support = P₃.support.map bcor_reflFun := by
+    exact (Walk.support_copy M₃ hstart rfl).trans (Walk.support_map _ _)
   refine ⟨Q₁, Q₂, Q₃, hq1, hq2, hq3, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro z hz
-    simp only [Q₁, M₁, Walk.support_copy, Walk.support_map, List.mem_map] at hz
+    have hz := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₁).mp hz)
     obtain ⟨x, hx, rfl⟩ := hz
     exact bcor_refl_mem_box (hb1 x hx)
   · intro z hz
-    simp only [Q₂, M₂, Walk.support_copy, Walk.support_map, List.mem_map] at hz
+    have hz := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₂).mp hz)
     obtain ⟨x, hx, rfl⟩ := hz
     exact bcor_refl_mem_box (hb2 x hx)
   · intro z hz
-    simp only [Q₃, M₃, Walk.support_copy, Walk.support_map, List.mem_map] at hz
+    have hz := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₃).mp hz)
     obtain ⟨x, hx, rfl⟩ := hz
     exact bcor_refl_mem_box (hb3 x hx)
   · intro z hz1 hz2
-    simp only [Q₁, M₁, Walk.support_copy, Walk.support_map, List.mem_map] at hz1
-    simp only [Q₂, M₂, Walk.support_copy, Walk.support_map, List.mem_map] at hz2
+    have hz1 := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₁).mp hz1)
+    have hz2 := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₂).mp hz2)
     obtain ⟨x, hx, rfl⟩ := hz1
     obtain ⟨y, hy, heq⟩ := hz2
     have hxy : x = y := bcor_reflEquiv.injective heq.symm
     subst y
-    simpa using congrArg bcor_reflFun (hd12 x hx hy)
+    simpa using! congrArg bcor_reflFun (hd12 x hx hy)
   · intro z hz1 hz3
-    simp only [Q₁, M₁, Walk.support_copy, Walk.support_map, List.mem_map] at hz1
-    simp only [Q₃, M₃, Walk.support_copy, Walk.support_map, List.mem_map] at hz3
+    have hz1 := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₁).mp hz1)
+    have hz3 := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₃).mp hz3)
     obtain ⟨x, hx, rfl⟩ := hz1
     obtain ⟨y, hy, heq⟩ := hz3
     have hxy : x = y := bcor_reflEquiv.injective heq.symm
     subst y
-    simpa using congrArg bcor_reflFun (hd13 x hx hy)
+    simpa using! congrArg bcor_reflFun (hd13 x hx hy)
   · intro z hz2 hz3
-    simp only [Q₂, M₂, Walk.support_copy, Walk.support_map, List.mem_map] at hz2
-    simp only [Q₃, M₃, Walk.support_copy, Walk.support_map, List.mem_map] at hz3
+    have hz2 := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₂).mp hz2)
+    have hz3 := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs₃).mp hz3)
     obtain ⟨x, hx, rfl⟩ := hz2
     obtain ⟨y, hy, heq⟩ := hz3
     have hxy : x = y := bcor_reflEquiv.injective heq.symm
     subst y
-    simpa using congrArg bcor_reflFun (hd23 x hx hy)
+    simpa using! congrArg bcor_reflFun (hd23 x hx hy)
 
 
 theorem bcor_corridors_RTL (n : ℕ) (hn : 1 ≤ n) (s t r : ℤ)

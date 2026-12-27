@@ -3,17 +3,19 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section33.Part2
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section26.Part3
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section33
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section33.Part2
 
 public section
 
-open CategoryTheory AlgebraicTopology Limits SingularCohomology in
-open SingularCohomology
+open CategoryTheory AlgebraicTopology Limits SingularCohomology
+set_option maxHeartbeats 800000 in
 
 
 /--
 [SingularCohomology.kroneckerPairing_natural](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section33.lean)
 -/
-@[path]
 lemma SingularCohomology.kroneckerPairing_natural
   {R : Type}
   [CommRing R]
@@ -42,12 +44,12 @@ lemma SingularCohomology.kroneckerPairing_natural
     (ShortComplex.homologyMap φcc b) = γcc.φH.hom (SccY.moduleCatHomologyIso.hom.hom b) :=
     congr_arg (·.hom b) γcc.homologyMap_comm
   have hc : ScY.moduleCatHomologyIso.hom.hom
-    (ShortComplex.homologyMap φc x) = γc.φH.hom (ScX.moduleCatHomologyIso.hom.hom x) :=
+    (homologyPushforward R X Y f p x) = γc.φH.hom (ScX.moduleCatHomologyIso.hom.hom x) :=
     congr_arg (·.hom x) γc.homologyMap_comm
-  simp only [kroneckerPairing, cohomologyPullback, homologyPushforward,
+  simp only [kroneckerPairing, cohomologyPullback,
     HomologicalComplex.homologyFunctor_map,
     LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply]
-  erw [hcc, hc]
+  erw [LinearMap.comp_apply, LinearMap.comp_apply (x := homologyPushforward R X Y f p x), hcc, hc]
   refine Submodule.Quotient.induction_on _
     (SccY.moduleCatHomologyIso.hom.hom b) (fun β => ?_)
   refine Submodule.Quotient.induction_on _
@@ -65,7 +67,6 @@ lemma SingularCohomology.kroneckerPairing_natural
 /--
 [SingularCohomology.kroneckerPairing_prodIsoProd_compat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section33.lean)
 -/
-@[path]
 lemma SingularCohomology.kroneckerPairing_prodIsoProd_compat
   {R : Type}
   [CommRing R]
@@ -77,12 +78,7 @@ lemma SingularCohomology.kroneckerPairing_prodIsoProd_compat
 -- imply
   SingularCohomology.kroneckerPairing R (TopCat.of (↑X × ↑Y)) n ((singularCohomologyMap R (TopCat.prodIsoProd X Y).inv n).hom c) h = SingularCohomology.kroneckerPairing R (X ⨯ Y) n c ((SingularCohomology.homologyPushforward R (TopCat.of (↑X × ↑Y)) (X ⨯ Y) (TopCat.prodIsoProd X Y).inv n).hom h) :=
 -- proof
-  SingularCohomology.kroneckerPairing_natural R (TopCat.of (↑X × ↑Y)) (X ⨯ Y)
-    (TopCat.prodIsoProd X Y).inv n c h
-/-- Cochain-level form of **Lemma 33.2**: the Kronecker pairing of the
-Alexander–Whitney cup product cohomology cross product with the pushforward of
-a homology cross product equals $(-1)^{pq}$ times the product of the individual
-Kronecker pairings. -/
+  SingularCohomology.kroneckerPairing_natural (R := R) (f := (TopCat.prodIsoProd X Y).inv) (p := n) (b := c) (x := h)
 
 /--
 [down_prev_eq_up_next](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section33.lean)

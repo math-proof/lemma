@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part2
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2

@@ -1,3 +1,4 @@
+import Def.Tactic.Attr.NDArrayFin
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EqProd_0.is.In0
 import Lemma.List.TailAppend.eq.AppendTail.of.Ne_Nil
@@ -132,6 +133,8 @@ private lemma ndarray
       change (i.val * (b ++ s').prod + j.val) % s.prod = (0 + j.val) % s.prod at hmod
       simpa only [Nat.zero_add] using hmod
 
+#ndarray_fin_providers ndarray
+
 
 -- created on 2026-07-04
--- updated on 2026-12-16
+-- updated on 2026-12-27

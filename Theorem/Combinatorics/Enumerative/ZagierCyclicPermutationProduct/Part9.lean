@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part9
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -33,13 +34,13 @@ theorem zagBlockSwap_congr_right {n : ℕ} (a b c d : Fin n)
 theorem zagBlockSwap_val {n : ℕ} (a b c p : Fin n)
     (hab : a < b) (hbc : b < c) :
     (zagBlockSwap a b c hab hbc p : ℕ) = zagBlockSwapNat a b c p :=
-  rfl
+  by unfold zagBlockSwap; rfl
 
 @[simp]
 theorem zagBlockSwap_symm_val {n : ℕ} (a b c p : Fin n)
     (hab : a < b) (hbc : b < c) :
     ((zagBlockSwap a b c hab hbc).symm p : ℕ) =
       zagBlockUnswapNat a b c p :=
-  rfl
+  by unfold zagBlockSwap; rfl
 
 end MetaMathlibExt

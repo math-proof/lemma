@@ -16,3 +16,12 @@ Tagged so that the `ext` tactic applies to these measures. -/
   subst hm
   rfl
 
+theorem ConcreteBooleanAlgebra.restrict_iff {X : Type*} {B : ConcreteBooleanAlgebra X}
+    {A : Set X} (h : B.measurable A) (E : Set A) :
+    (B.restrict A).measurable E ↔ B.measurable (Subtype.val '' E) := by
+  constructor
+  · rintro ⟨F, hF, rfl⟩
+    rw [Set.image_preimage_eq_inter_range, Subtype.range_val, Set.inter_eq_compl_compl_union_compl]
+    exact B.compl_mem _ (B.union_mem _ _ (B.compl_mem _ hF) (B.compl_mem _ h))
+  · intro hE
+    exact ⟨_, hE, (Set.preimage_image_eq _ Subtype.val_injective).symm⟩

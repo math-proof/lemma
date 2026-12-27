@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.SharpnessUnconditional
+import all Def.StatisticalMechanics.Code.Percolation.SubcriticalDecay.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.Sharpness.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly
 public import Theorem.StatisticalMechanics.Code.Percolation.DctItem2.Part2

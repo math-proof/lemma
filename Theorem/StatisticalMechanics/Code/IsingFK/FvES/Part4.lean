@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired.Part4
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired.Part5
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4

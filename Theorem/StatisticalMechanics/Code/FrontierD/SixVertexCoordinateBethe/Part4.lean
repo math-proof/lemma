@@ -1,4 +1,6 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPerron.Part9
@@ -25,13 +27,17 @@ noncomputable section
 @[simp] theorem sixVertexSectorTransferComplex_apply
     (N n : ℕ) (c : ℝ) (x y : SixVertexSector N n) :
     sixVertexSectorTransferComplex N n c x y =
-      (sixVertexSectorTransfer N n c x y : ℂ) := rfl
+      (sixVertexSectorTransfer N n c x y : ℂ) := by
+  unfold sixVertexSectorTransferComplex
+  rfl
 
 theorem sixVertexSectorTransferComplex_mulVec_apply
     (N n : ℕ) (c : ℝ) (v : SixVertexSector N n → ℂ)
     (x : SixVertexSector N n) :
     (sixVertexSectorTransferComplex N n c).mulVec v x =
-      ∑ y, (sixVertexSectorTransfer N n c x y : ℂ) * v y := rfl
+      ∑ y, (sixVertexSectorTransfer N n c x y : ℂ) * v y := by
+  unfold sixVertexSectorTransferComplex
+  rfl
 
 theorem sixVertexSectorRowDistance_eq_card_symmDiff
     {N n : ℕ} (x y : SixVertexSector N n) :

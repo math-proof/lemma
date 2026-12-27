@@ -93,17 +93,17 @@ public theorem AllApartmentsIsomorphic
   ∀ A ∈ b.apartmentSystem.apartments, ∀ A' ∈ b.apartmentSystem.apartments, SimplicialComplexIso A A' := by
 -- proof
   intro A hA A' hA'
-  obtain ⟨C, hCA, hCmaxA⟩ := apartment_has_chamber b A hA
-  obtain ⟨C', hC'A', hC'maxA'⟩ := apartment_has_chamber b A' hA'
-  have hCmax_bldg := apartment_chamber_is_building_chamber b A hA C hCmaxA
-  have hC'max_bldg := apartment_chamber_is_building_chamber b A' hA' C' hC'maxA'
+  obtain ⟨C, hCA, hCmaxA⟩ := apartment_has_chamber (b := b) hA
+  obtain ⟨C', hC'A', hC'maxA'⟩ := apartment_has_chamber (b := b) hA'
+  have hCmax_bldg := apartment_chamber_is_building_chamber (b := b) hA hCmaxA
+  have hC'max_bldg := apartment_chamber_is_building_chamber (b := b) hA' hC'maxA'
   obtain ⟨B, hB, hCB, hC'B⟩ := b.apartmentSystem.contains_pair C C' hCmax_bldg hC'max_bldg
-  have hCmaxB := building_chamber_in_apartment_is_apartment_chamber b B hB C hCB hCmax_bldg
-  have hC'maxB := building_chamber_in_apartment_is_apartment_chamber b B hB C' hC'B hC'max_bldg
+  have hCmaxB := building_chamber_in_apartment_is_apartment_chamber (b := b) hB hCB hCmax_bldg
+  have hC'maxB := building_chamber_in_apartment_is_apartment_chamber (b := b) hB hC'B hC'max_bldg
   have hAB : SimplicialComplexIso A B :=
-    iso_exists_gives_iso b A hA B hB C hCA hCB hCmaxA
+    iso_exists_gives_iso (b := b) hA hB hCA hCB hCmaxA
   have hBA' : SimplicialComplexIso B A' :=
-    iso_exists_gives_iso b B hB A' hA' C' hC'B hC'A' hC'maxB
+    iso_exists_gives_iso (b := b) hB hA' hC'B hC'A' hC'maxB
   exact simplicialComplexIso_trans A B A' hAB hBA'
 
 
@@ -188,10 +188,10 @@ public theorem iso_pullback_maximal
   · intro y hy hsub
     have hy_A : y.image φ ∈ A.faces := (hφ_face y).mp hy
     have hsub' : C ⊆ y.image φ := by
-      rw [← image_inv_image_eq hright C]
+      rw [← image_inv_image_eq (s := C) hright]
       exact Finset.image_subset_image hsub
     have := hCmax.2 _ hy_A hsub'
-    rw [this]; exact image_phi_image_eq hleft y
+    rw [this]; exact image_phi_image_eq (s := y) hleft
 
 
 public theorem iso_preserves_coxeter_type
@@ -225,8 +225,8 @@ public theorem iso_preserves_coxeter_type
   refine ⟨ccA, hccA_eq, fun C => φ₀ (C.image inv), ?_, ?_, ?_⟩
   ·
     intro C hCmax D hDmax heq
-    have hC_inv_max := iso_pullback_maximal hright hleft hφ_face C hCmax
-    have hD_inv_max := iso_pullback_maximal hright hleft hφ_face D hDmax
+    have hC_inv_max := iso_pullback_maximal hright hleft hφ_face hCmax
+    have hD_inv_max := iso_pullback_maximal hright hleft hφ_face hDmax
     have := hinj₀ _ hC_inv_max _ hD_inv_max heq
     have h1 : (C.image inv).image φ_iso = (D.image inv).image φ_iso := by rw [this]
     rwa [image_inv_image_eq hright, image_inv_image_eq hright] at h1
@@ -241,18 +241,18 @@ public theorem iso_preserves_coxeter_type
         have hy_A₀ : y.image inv ∈ A₀.faces := by
           rw [hφ_face]; rwa [image_inv_image_eq hright]
         have hsub' : C₀ ⊆ y.image inv := by
-          rw [← image_phi_image_eq hleft C₀]
+          rw [← image_phi_image_eq (s := C₀) hleft]
           exact Finset.image_subset_image hsub
         have h := hC₀max.2 _ hy_A₀ hsub'
-        rw [← image_inv_image_eq hright y, ← h]
+        rw [← image_inv_image_eq (s := y) hright, ← h]
     ·
       show φ₀ ((C₀.image φ_iso).image inv) = w
       rw [image_phi_image_eq hleft, hC₀w]
   ·
     intro C C' hadj_A
     obtain ⟨hCmax, hC'max, hne, F, hFC, hFC'⟩ := hadj_A
-    have hC_inv_max := iso_pullback_maximal hright hleft hφ_face C hCmax
-    have hC'_inv_max := iso_pullback_maximal hright hleft hφ_face C' hC'max
+    have hC_inv_max := iso_pullback_maximal hright hleft hφ_face hCmax
+    have hC'_inv_max := iso_pullback_maximal hright hleft hφ_face hC'max
     have hne_inv : C.image inv ≠ C'.image inv := by
       intro h
       apply hne
@@ -262,14 +262,14 @@ public theorem iso_preserves_coxeter_type
       refine ⟨⟨?_, ?_, Finset.image_subset_image hFC.1.2.2⟩, ?_⟩
       · rw [hφ_face]; rw [image_inv_image_eq hright]; exact hFC.1.1
       · exact hC_inv_max.1
-      · rw [← finset_image_sdiff_of_inj hinv_inj C F hFC.1.2.2,
+      · rw [← finset_image_sdiff_of_inj (V := V) hinv_inj hFC.1.2.2,
         Finset.card_image_of_injective _ hinv_inj]
         exact hFC.2
     have hF_inv_face_C' : A₀.IsFacet (F.image inv) (C'.image inv) := by
       refine ⟨⟨?_, ?_, Finset.image_subset_image hFC'.1.2.2⟩, ?_⟩
       · rw [hφ_face]; rw [image_inv_image_eq hright]; exact hFC'.1.1
       · exact hC'_inv_max.1
-      · rw [← finset_image_sdiff_of_inj hinv_inj C' F hFC'.1.2.2,
+      · rw [← finset_image_sdiff_of_inj (V := V) hinv_inj hFC'.1.2.2,
         Finset.card_image_of_injective _ hinv_inj]
         exact hFC'.2
     exact hadj₀ _ _ ⟨hC_inv_max, hC'_inv_max, hne_inv,

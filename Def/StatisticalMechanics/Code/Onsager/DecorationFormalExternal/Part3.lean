@@ -17,6 +17,7 @@ namespace StatMech.Onsager
 
 open BigOperators Finset
 
+@[expose]
 def ons_decIsFirstReturnLoop
     {L n : ℕ} [NeZero n] (d : ons_Dart L)
     (loop : Fin n → ons_Dart L) : Prop :=

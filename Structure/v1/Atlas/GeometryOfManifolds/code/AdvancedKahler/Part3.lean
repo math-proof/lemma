@@ -14,7 +14,11 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ConnectionsCurvature
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part4
+public import Structure.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part2
+public import Class.ManifoldDist.Type
+public import Class.L2NormSpace.FunctionNat.Type.DifferentialFormSpace
+public import Class.WeightedDerivSupNorm.FunctionNat.Type.DifferentialFormSpace
+public import Class.PointwiseEval.FunctionNat.Type.DifferentialFormSpace
 public section
 
 set_option autoImplicit false

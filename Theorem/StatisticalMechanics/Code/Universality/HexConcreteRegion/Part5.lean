@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexPairingMaps.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part4
 

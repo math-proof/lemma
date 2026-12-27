@@ -171,7 +171,7 @@ theorem KWStairParameterData.horizontalLeg_disjoint_verticalLeg
   · have hparam : data.parameter i q.succ < data.parameter i k.castSucc := by
       apply data.parameter_strictMono i
       have : q.val + 1 < k.val := by omega
-      simpa using this
+      rwa [Fin.lt_def, Fin.val_succ, Fin.val_castSucc]
     linarith [hv.2]
 
 
@@ -203,7 +203,7 @@ theorem KWStairParameterData.verticalLeg_disjoint_horizontalLeg
     have hparam : data.parameter i k.succ <
         data.parameter i q.castSucc := by
       apply data.parameter_strictMono i
-      simpa using hkSuccLe
+      rwa [Fin.lt_def, Fin.val_succ, Fin.val_castSucc]
     linarith [hv.1]
   · have hparam : data.parameter i q.castSucc <
         data.parameter i k.castSucc := by

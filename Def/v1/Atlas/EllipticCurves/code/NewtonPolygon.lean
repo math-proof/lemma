@@ -56,7 +56,7 @@ the monomials of `f` whose exponents lie on `γ` (Definition 1.1). -/
 def edgeRestriction (f : MvPolynomial (Fin 2) k)
     (γ : Set (Fin 2 → ℝ)) : MvPolynomial (Fin 2) k :=
   f.support.sum fun m =>
-    if exponentToReal m ∈ γ then MvPolynomial.monomial m (MvPolynomial.coeff m f) else 0
+    if exponentToReal m ∈ γ then MvPolynomial.monomial m (f.coeff m) else 0
 
 /-- The integer lattice `ℤ² ⊆ ℝ²` viewed as a subset of `Fin 2 → ℝ`. -/
 def integerLattice : Set (Fin 2 → ℝ) :=
@@ -125,7 +125,7 @@ total degree by inserting an auxiliary variable in the third coordinate. -/
 def homogenize (f : MvPolynomial (Fin 2) k) : MvPolynomial (Fin 3) k :=
   let d := f.totalDegree
   f.support.sum fun m =>
-    MvPolynomial.monomial (liftExponent m d) (MvPolynomial.coeff m f)
+    MvPolynomial.monomial (liftExponent m d) (f.coeff m)
 
 /-- A point `p ∈ k̄³` is a singular point of a homogeneous polynomial `F` if it lies on
 the variety `{F = 0}` and all partial derivatives of `F` vanish at `p`. -/

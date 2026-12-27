@@ -3,8 +3,9 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.LinearAlgebra.Dual.Defs
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace.Part2
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace
 public import Instance.Module.ResidueField.ZariskiTangentSpace
+public import Abbrev.Type.Type
 open IsLocalRing
 public section
 

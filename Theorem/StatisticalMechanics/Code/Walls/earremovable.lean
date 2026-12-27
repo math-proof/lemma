@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.earremovable
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.EarExistence.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.EarContraction.Part9

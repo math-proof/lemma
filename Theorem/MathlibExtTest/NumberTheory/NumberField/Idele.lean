@@ -41,7 +41,7 @@ example : TopologicalIdeleGroup.principalEmbedding ℤ ℚ 1 = 1 := by
   simp
 
 example : Function.Injective (TopologicalIdeleGroup.principalEmbedding ℤ ℚ) :=
-  TopologicalIdeleGroup.principalEmbedding_injective ℤ ℚ
+  TopologicalIdeleGroup.principalEmbedding_injective
 
 example : (QuotientGroup.mk (s := TopologicalIdeleGroup.principalIdeles ℤ ℚ)
     (TopologicalIdeleGroup.principalEmbedding ℤ ℚ 1) :

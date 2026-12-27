@@ -23,6 +23,7 @@ variable {V E D : Type*} [Fintype V] [DecidableEq V]
   [Fintype E] [DecidableEq E] [Fintype D] [DecidableEq D]
 
 
+@[expose]
 noncomputable def finiteCRSFWitnessTerm
     (conductance transport : V -> V -> Complex)
     (X : finiteCRSFWitness V) : Complex :=

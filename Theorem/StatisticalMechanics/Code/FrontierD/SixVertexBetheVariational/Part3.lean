@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part3
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
@@ -29,18 +36,18 @@ theorem hasFDerivAt_sixVertexTheta {c : ℝ} (hc : 2 < c) (x y : ℝ) :
   have hy : HasFDerivAt (fun xy : ℝ × ℝ => xy.2) fy (x, y) := fy.hasFDerivAt
   have hsinx : HasFDerivAt (fun xy : ℝ × ℝ => Real.sin xy.1)
       ((Real.cos x) • fx) (x, y) := by
-    simpa using (Real.hasDerivAt_sin x).comp_hasFDerivAt (x, y) hx
+    exact (Real.hasDerivAt_sin x).comp_hasFDerivAt (x, y) hx
   have hsiny : HasFDerivAt (fun xy : ℝ × ℝ => Real.sin xy.2)
       ((Real.cos y) • fy) (x, y) := by
-    simpa using (Real.hasDerivAt_sin y).comp_hasFDerivAt (x, y) hy
+    exact (Real.hasDerivAt_sin y).comp_hasFDerivAt (x, y) hy
   have hcosx : HasFDerivAt (fun xy : ℝ × ℝ => Real.cos xy.1)
       ((-Real.sin x) • fx) (x, y) := by
     have h := (Real.hasDerivAt_cos x).comp_hasFDerivAt (x, y) hx
-    convert h using 1
+    exact h
   have hcosy : HasFDerivAt (fun xy : ℝ × ℝ => Real.cos xy.2)
       ((-Real.sin y) • fy) (x, y) := by
     have h := (Real.hasDerivAt_cos y).comp_hasFDerivAt (x, y) hy
-    convert h using 1
+    exact h
   have hnum := hsinx.sub hsiny
   have hden := (hcosx.add hcosy).sub_const (2 * sixVertexDelta c)
   have hden0 : sixVertexThetaDenominator c x y ≠ 0 :=
@@ -52,15 +59,15 @@ theorem hasFDerivAt_sixVertexTheta {c : ℝ} (hc : 2 < c) (x y : ℝ) :
   let g : ℝ × ℝ → ℝ := fun xy => sixVertexTheta c xy.1 xy.2
   have hgdiff : DifferentiableAt ℝ g (x, y) := by
     dsimp [g, sixVertexTheta]
-    simpa only [div_eq_mul_inv] using htheta.differentiableAt
+    simpa only [div_eq_mul_inv] using! htheta.differentiableAt
   have hg := hgdiff.hasFDerivAt
   have hlineLeft : HasDerivAt (fun t => g (t, y))
       (fderiv ℝ g (x, y) (1, 0)) x := by
-    have hpath := (hasDerivAt_id x).prodMk (hasDerivAt_const x y)
+    have hpath := HasDerivAt.prodMk (hasDerivAt_id x) (hasDerivAt_const x y)
     simpa [Function.comp_def] using hg.comp_hasDerivAt x hpath
   have hlineRight : HasDerivAt (fun t => g (x, t))
       (fderiv ℝ g (x, y) (0, 1)) y := by
-    have hpath := (hasDerivAt_const y x).prodMk (hasDerivAt_id y)
+    have hpath := HasDerivAt.prodMk (hasDerivAt_const y x) (hasDerivAt_id y)
     simpa [Function.comp_def] using hg.comp_hasDerivAt y hpath
   have hleft : fderiv ℝ g (x, y) (1, 0) =
       4 * sixVertexDelta c * sixVertexBetheIntegratingFactor c y /

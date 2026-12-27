@@ -16,7 +16,7 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
-public import Abbrev.v1.Atlas.EllipticCurves.code.Divisors.Part2
+public import Abbrev.CurveDiv.Type.FunctionFieldDiv
 
 @[expose] public section
 
@@ -70,11 +70,11 @@ def pointSumHom (P : Type*) [AddCommGroup P] : CurveDiv P →+ P where
 /-- A divisor on an elliptic curve (group `P`) is principal iff it has degree
 zero and its point-sum vanishes. This is the standard "sum-to-zero" criterion
 for principal divisors (cf. Theorem 23.17). -/
-def abelJacobiDiv (p : P) : DivZero P := abelJacobiDivAt 0 p
+def abelJacobiDiv [AddCommGroup P] (p : P) : DivZero P := abelJacobiDivAt 0 p
 
 /-- The point-sum map restricted to degree-zero divisors, as an additive group
 homomorphism `Div⁰ C → P`. -/
-def pointSumHomDivZero : DivZero P →+ P :=
+def pointSumHomDivZero [AddCommGroup P] : DivZero P →+ P :=
   (pointSumHom P).comp (DivZero P).subtype
 
 end CurveDiv

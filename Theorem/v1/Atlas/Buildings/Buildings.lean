@@ -327,7 +327,9 @@ public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.R
 public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.ThreeChamber.Part2
 public import Theorem.v1.Atlas.Buildings.code.Building.CombinatorialGeometry
 public import Theorem.v1.Atlas.Buildings.code.Building.CompactOpenPointwiseFixer
-public import Structure.v1.Atlas.Buildings.code.Building.CompactSubgroups.Part2
+public import Def.v1.Atlas.Buildings.code.Building.CompactSubgroups
+public import Structure.CompactSubgroups.IsSpecialVertex.All_ImpIn_RangeLinearPartAny_AndIn_ClosurePropertyToCoxeterSystem_Simple_SDiffUnivBrace_EqLinearPart
+public import Structure.CompactSubgroups.GoodMaximalBounded.Subgroup.IsMaximalBoundedBorn.LeBBp.Type.Eq_StandardParabolicBpSDiffUnivBraceVertex.IsSpecialVertex_LinearPartVertex
 public import Def.v1.Atlas.Buildings.code.Building.Convexity
 public import Def.v1.Atlas.Buildings.code.Building.CoxeterComplexFoldings
 public import Def.v1.Atlas.Buildings.code.Building.DiagBlockEmbed.Part2
@@ -447,7 +449,7 @@ public import Structure.v1.Atlas.Buildings.code.GeometricAlgebra.CoordinateExamp
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.CorBilinearHermitianForms
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.ExtendingIsometries
 public import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.FlagEquivalenceInstance
-public import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part3
+public import Class.GeometricAlgebra.FlagEquivalenceProperty.Type.Field.Type.AddCommGroup.Module
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.HyperbolicCancellation
 public import Theorem.v1.Atlas.Buildings.code.GeometricAlgebra.IsotropicExtensionStep
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.IsotropicFlagsParabolics.Part2
@@ -463,7 +465,12 @@ public import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.SemidirectExiste
 public import Theorem.v1.Atlas.Buildings.code.GeometricAlgebra.WittAssembly
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittCancellationDirectSum.Part3
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
-public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.Generalized.Part3
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.Generalized.Part2
+public import Structure.GeneralizedHecke.HeckeConvolutionIdentities.Type_RingHAlgH.Function.Function.Function_Function.Function_Function.All_EqMulCh_omega_Ch_weyl_Ch_full.All_EqMulCh_weyl_Ch_omega_Ch_full_OmegaConj
 public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.Generic.Part2
 public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.GenericAlgebraUniqueness
 public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.HeckeStructureTheorem.Part2

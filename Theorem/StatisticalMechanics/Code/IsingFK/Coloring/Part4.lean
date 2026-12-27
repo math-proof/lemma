@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part2
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -30,7 +34,7 @@ omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 @[simp]
 theorem coloring_apply {q : ℕ} (ω : ConfigSpace (Sym2 V))
     (τ : (openSub G ω).ConnectedComponent → Fin q) (x : V) :
-    coloring G ω τ x = τ ((openSub G ω).connectedComponentMk x) := rfl
+    coloring G ω τ x = τ ((openSub G ω).connectedComponentMk x) := by unfold coloring; rfl
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 
@@ -49,7 +53,7 @@ omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 
 theorem coloring_eq_constOnOpenEquiv {q : ℕ} (ω : ConfigSpace (Sym2 V))
     (τ : (openSub G ω).ConnectedComponent → Fin q) :
-    coloring G ω τ = (constOnOpenEquiv G ω τ).1 := rfl
+    coloring G ω τ = (constOnOpenEquiv G ω τ).1 := by unfold coloring; rfl
 
 
 theorem card_compatible {q : ℕ} (ω : ConfigSpace (Sym2 V)) :

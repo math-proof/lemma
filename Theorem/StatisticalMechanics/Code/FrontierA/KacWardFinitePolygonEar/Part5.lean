@@ -355,10 +355,10 @@ theorem KWFiniteSimplePolygon.diagonal_zero_two_disjoint
     exact polygon.vertex_not_strictly_between k 1 hk1.symm hkSucc hzk
   · exact (Set.disjoint_left.mp
       (polygon.edgeInteriors_disjoint 0 k hk0.symm))
-        (by simpa only [h01idx] using hz01) hzk
+        (by simpa only [Set.mem_ofPred_eq, h01idx] using hz01) hzk
   · exact (Set.disjoint_left.mp
       (polygon.edgeInteriors_disjoint 1 k hk1.symm))
-        (by simpa only [h12idx] using hz12) hzk
+        (by simpa only [Set.mem_ofPred_eq, h12idx] using hz12) hzk
 
 
 end StatMech.FrontierA

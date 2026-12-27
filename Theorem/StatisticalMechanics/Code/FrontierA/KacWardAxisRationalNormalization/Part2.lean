@@ -272,7 +272,8 @@ theorem KWFiniteSimplePolygon.exists_rational_axis_phaseModel
   have htargetTurn : ∀ i, KWRawTurnAdmissible target i :=
     KWRawTurnAdmissible.of_pos_edge_scales hturn scale hscalePos (by
       intro i
-      simpa only [KWFiniteSimplePolygon.edgeVector] using hedgeScale i)
+      simpa only [KWFiniteSimplePolygon.edgeVector, kwRawEdge] using
+        hedgeScale i)
   have htargetNonincident : ∀ i j : Fin n, KWEdgesNonincident i j →
       Disjoint (kwRawClosedEdge target i) (kwRawClosedEdge target j) := by
     intro i j hij

@@ -37,7 +37,9 @@ public theorem wedge_transpose
 -- imply
   (wedge v w)ᵀ = -(wedge v w) := by
 -- proof
-  ext i j; simp only [transpose_apply, wedge_apply, neg_apply]; ring
+  ext i j
+  rw [transpose_apply, Matrix.neg_apply, wedge_apply, wedge_apply]
+  ring
 
 end ExteriorAlgebra
 
@@ -53,7 +55,7 @@ public theorem wedge_mem_antisymm
 -- imply
   wedge v w ∈ antisymmMatrices n R :=
 -- proof
-  wedge_transpose v w
+  wedge_transpose (v := v) (w := w)
 
 end ExteriorAlgebra
 

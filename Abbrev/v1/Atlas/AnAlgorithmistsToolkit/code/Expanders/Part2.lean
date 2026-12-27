@@ -30,7 +30,6 @@ namespace ExpanderDiameter
 
 open Polynomial Matrix Finset BigOperators SimpleGraph
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable abbrev diameter {V : Type*} (G : SimpleGraph V) : ℕ := G.diam
 

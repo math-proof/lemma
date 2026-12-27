@@ -10,6 +10,7 @@
  * It imports the classifier helpers from `defPath.js` one-way.
  */
 import fs from "fs";
+import { applyMoveEdits } from "./moveVerification.js";
 import path from "path";
 import { pathToFileURL } from "url";
 import { spawnSync } from "node:child_process";
@@ -302,6 +303,22 @@ function sameFingerprintValue(before, after) {
   return normalizeFingerprintValue(before) === normalizeFingerprintValue(after);
 }
 
+// Unlike shared match helpers, these declarations must travel under their
+// exact owner and name, with the original universe parameters, type and body.
+export function verifiedMovedAuxiliaries(name, sourceBefore, sourceAfter, targetBefore, targetAfter) {
+  const moved = new Set();
+  for (const [decl, value] of sourceBefore) {
+    if (!decl.startsWith(name + ".") ||
+        !/^(?:_auto_\d+|_f|_sunfold|_unsafe_rec)$/.test(decl.slice(name.length + 1))) continue;
+    if (sourceAfter.has(decl)) continue;
+    if (targetBefore.has(decl) || !targetAfter.has(decl) ||
+        !sameFingerprintValue(value, targetAfter.get(decl)))
+      throw Error(`Moving ${name} changes or drops elaborated auxiliary ${decl}`);
+    moved.add(decl);
+  }
+  return moved;
+}
+
 export function isGeneratedHelperName(name) {
   const text = String(name ?? "").replace(/^«|»$/gu, "");
   // `<decl>._proof_N` is an elaborator auxiliary (numeric-literal side proofs,
@@ -408,7 +425,7 @@ function copyModuleArtifacts(build, artifacts, file) {
   }
 }
 
-function verifyMove(original, source, target, sourceRel, targetRel, name, existingTarget, targetModule) {
+function verifyMove(original, source, target, sourceRel, targetRel, name, existingTarget, targetModule, consolidate = false) {
   if (path.isAbsolute(sourceRel) || sourceRel.split(path.sep).includes("..")) {
     throw new Error("Open-context verification requires a source file inside the repository");
   }
@@ -463,6 +480,14 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
       throw new Error(`The target imports itself: ${targetModule}`);
     }
     const before = requireRows(sourceRel, original);
+    if (consolidate) {
+      // The original destination depends on the pre-move source. Never use
+      // a stale repository olean to establish its reference fingerprint.
+      const baseline = run(sourceRel, original, ["-o", artifact(sourceRel)]);
+      if (baseline.status !== 0) throw Error("Cannot build original source: " + compileFailure(baseline));
+      const visible = run("OriginalCaller.lean", `module\npublic import ${sourceModule}\n#check _root_.${name}\n`);
+      if (visible.status !== 0) throw Error("Consolidation requires a public declaration: " + name);
+    }
     const targetRows = requireRows(targetRel, target);
     const sourceBefore = new Map(fingerprintRows(before));
     const targetAfter = new Map(fingerprintRows(targetRows));
@@ -491,13 +516,14 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
       const legacy = !/^\s*module\s*$/m.test(preEdit);
       const alreadyReexported = importEntries(preEdit).some(entry =>
         entry.module === targetModule && (legacy || entry.prefix === "public import"));
-      if (targetBefore.size && (legacy || bridge?.prefix === "public import") && !alreadyReexported) {
+      if (!consolidate && targetBefore.size && (legacy || bridge?.prefix === "public import") && !alreadyReexported) {
         throw new Error("The compatibility import could expose existing target declarations to source callers");
       }
     }
     target = pruneOpens(target, text => probe(targetRel, text).rows, targetRows);
     const oldTargetImports = new Set(importEntries(existingTarget ?? "")
       .filter(entry => entry.prefix.includes("public")).map(entry => entry.module));
+    if (consolidate) for (const entry of importEntries(original)) oldTargetImports.add(entry.module);
     const dependsOnSource = text => dependsOnModule(text, sourceModule);
     const dependsOnTarget = text => dependsOnModule(text, targetModule);
     if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
@@ -514,6 +540,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
     const sourceRows = requireRows(sourceRel, source);
     const sourceAfter = new Map(fingerprintRows(sourceRows));
+    const movedAux = verifiedMovedAuxiliaries(name, sourceBefore, sourceAfter, targetBefore, targetAfter);
     const sourceHelpersBefore = generatedHelperMultiset(sourceBefore);
     const sourceHelpersAfter = generatedHelperMultiset(sourceAfter);
     const targetHelpersBefore = generatedHelperMultiset(targetBefore);
@@ -527,7 +554,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
         !sameFingerprintValue(sourceBefore.get(decl), value))
       .map(([decl]) => decl);
     const droppedSourceDecls = [...sourceBefore]
-      .filter(([decl]) => !isGeneratedHelperName(decl) && decl !== name && !sourceAfter.has(decl))
+      .filter(([decl]) => !isGeneratedHelperName(decl) && decl !== name && !movedAux.has(decl) && !sourceAfter.has(decl))
       .map(([decl]) => decl);
     const changedSourceHelpers = uncoveredHelpers(sourceHelpersAfter, sourceHelpersBefore);
     if (changedSourceDecls.length || droppedSourceDecls.length || changedSourceHelpers.length) {
@@ -549,7 +576,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     }
     const introducedTargetHelpers = uncoveredHelpers(targetHelpersAfter, knownHelpers);
     const introducedTargetDecls = [...targetAfter]
-      .filter(([decl]) => !isGeneratedHelperName(decl) && !targetBefore.has(decl) && decl !== name)
+      .filter(([decl]) => !isGeneratedHelperName(decl) && !targetBefore.has(decl) && decl !== name && !movedAux.has(decl))
       .map(([decl]) => decl);
     if (introducedTargetDecls.length || introducedTargetHelpers.length) {
       throw new Error(`Moving ${name} introduces elaborated declarations: ` +
@@ -1049,10 +1076,21 @@ function containsDeclaration(node) {
  * after the last declaration is moved. A directive with a nested command is
  * still content and therefore blocks retirement.
  */
-export function isImportOnly(source) {
-  for (const node of topChildren(compileForDefPath(source))) {
+export function isImportOnly(source, compile = compileForDefPath) {
+  const lines = source.split("\n");
+  let variableIndent = null;
+  for (const node of topChildren(compile(source))) {
     const kind = cls(node);
     if (isCaret(node) || node.is_comment?.()) continue;
+    // The parser may emit indented instance binders of a multiline
+    // variable command as separate siblings. Never accept a bare bracket
+    // outside that command, or an attribute mixed into the binder list.
+    const indent = lines[node.line - 1]?.search(/\S/) ?? -1;
+    if (variableIndent !== null && indent > variableIndent) {
+      const parts = kind === "LeanArgsSpaceSeparated" ? node.args : [node];
+      if (parts.length && parts.every(p => cls(p) === "LeanBracket") && !containsDeclaration(node)) continue;
+    }
+    variableIndent = null;
     if (kind === "LeanImport" || kind === "LeanNamespace" ||
         kind === "LeanSection" || kind === "LeanEnd") continue;
     if (kind === "LeanToken" && String(node).trim() === "module") continue;
@@ -1065,7 +1103,10 @@ export function isImportOnly(source) {
       const keyword = cls(head) === "LeanToken"
         ? head.text
         : String(head).trim().split(/\s+/)[0];
-      if (["variable", "universe", "omit"].includes(keyword) && !containsDeclaration(node)) continue;
+      if (["variable", "universe", "omit"].includes(keyword) && !containsDeclaration(node)) {
+        if (keyword === "variable" && indent >= 0) variableIndent = indent;
+        continue;
+      }
     }
     return false;
   }
@@ -1275,19 +1316,31 @@ export function moveDef(filePath, defName, options = {}) {
   const newSource = newSourceLines.join("\n");
 
   const tgtModule = info.expected.replace(/\.lean$/, "").replace(/\//g, ".");
+  const srcModule = info.actual.replace(/\.lean$/, "").replace(/\//g, ".");
   const sourceIsModule = /^\s*module\s*$/m.test(source);
   const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*(?:def|abbrev|lemma|theorem)\b/.test(block);
   // A public import of a non-empty target would re-export its other declarations
   // to everyone who imports the source. Keep the bridge only when the target
   // has nothing else to expose. Otherwise the source imports the target
   // privately, and only when its remaining text still mentions the declaration.
-  const publicBridge = sourceIsModule && !isPrivate && !targetHasDeclarations;
+  const incoming = importEntries(existingTarget ?? "").filter(e => e.module === srcModule);
+  const consolidate = incoming.length > 0;
+  if (consolidate && (!defName || options.force || options.build === false || isPrivate ||
+      !sourceIsModule || !isImportOnly(newSource) || incoming.length !== 1 ||
+      incoming[0].prefix !== "public import" || importEntries(source).some(e => e.prefix !== "public import")))
+    throw Error("Consolidation requires explicit --def, strict builds, public imports and an import-only residual source");
+  const publicBridge = sourceIsModule && !isPrivate && (!targetHasDeclarations || consolidate);
   const sourceNeedsTarget = mentionsDeclaration(newSource, info.name);
   let sourceWithImport = (publicBridge || sourceNeedsTarget)
     ? ensureImport(newSource, tgtModule, publicBridge)
     : newSource;
   sourceWithImport = normalizeModuleHeader(sourceWithImport);
   let targetSource = existingTarget ?? (sourceIsModule ? "module\n@[expose] public section\n" : "");
+  if (consolidate) {
+    const expanded = expandImportOnlyModule(srcModule, source)?.find(e => e.abs === targetAbs);
+    if (!expanded || expanded.original !== existingTarget) throw Error("Cannot safely expand the destination import");
+    targetSource = expanded.updated;
+  }
   for (const entry of importEntries(source)) {
     if (moduleDependsOn(entry.module, tgtModule)) continue;
     if (importEntries(targetSource).some(other =>
@@ -1304,9 +1357,17 @@ export function moveDef(filePath, defName, options = {}) {
   const namespaceEnd = existingTarget && context.namespace
     ? namespaceEndLine(targetSource, context.namespace)
     : null;
-  const merged = namespaceEnd
+  let merged = namespaceEnd
     ? insertIntoNamespaceBody(targetSource, namespaceEnd, bodyBlock)
     : targetSource.trimEnd() + "\n\n" + trimmedBlock;
+  if (consolidate) {
+    const lines = targetSource.split("\n");
+    const last = importEntries(targetSource).at(-1)?.index ?? 0;
+    const at = lines.findIndex((line, i) => i > last && line.trim());
+    if (at < 0 || !PUBLIC_SECTION.test(lines[at])) throw Error("Expected public section after destination imports");
+    lines.splice(at + 1, 0, "", trimmedBlock);
+    merged = lines.join("\n");
+  }
   let tgt = normalizeModuleHeader(merged.trimEnd() + "\n");
   // `--force` opts out of elaborated-signature fingerprints (universe-parameter
   // names). It still runs `pruneOpens` and `minimizeImports`, accepting a
@@ -1326,23 +1387,31 @@ export function moveDef(filePath, defName, options = {}) {
     if (!options.dryRun) {
       console.error(`warning: --force: skipping elaborated-signature verification for ${info.name}`);
     }
-  } else if (!options.dryRun) {
+  } else if (!options.dryRun || options.verifyDryRun || consolidate) {
     const verified = verifyMove(
       source, sourceWithImport, tgt, sourceRel, info.expected,
-      info.name, existingTarget, tgtModule,
+      info.name, existingTarget, tgtModule, consolidate,
     );
     sourceWithImport = verified.source;
     tgt = verified.target;
   }
 
-  const srcModule = info.actual.replace(/\.lean$/, "").replace(/\//g, ".");
-  const callers = !isPrivate && isImportOnly(newSource)
-    ? expandImportOnlyModule(srcModule, sourceWithImport)
+  let callers = !isPrivate && isImportOnly(newSource)
+    ? expandImportOnlyModule(srcModule, consolidate ? `module\npublic import ${tgtModule}\n` : sourceWithImport)
     : null;
+  if (consolidate) {
+    if (!callers?.some(e => e.abs === targetAbs && e.original === existingTarget))
+      throw Error("Destination changed or import expansion is unsafe");
+    callers = callers.filter(e => e.abs !== targetAbs);
+  }
   const directCallers = !isPrivate && sourceIsModule && !publicBridge
     ? callersNeedingDirectImport(srcModule, info.name, tgtModule, [abs, targetAbs])
     : [];
   const callerEdits = mergeCallerEdits(callers ?? [], directCallers, tgtModule);
+  // Existing destination importers also see the enlarged public surface.
+  // Enumerate them for validation only; their imports stay unchanged.
+  const targetCallers = consolidate ? expandImportOnlyModule(tgtModule, existingTarget) : [];
+  if (!targetCallers) throw Error("Cannot safely enumerate existing destination importers");
   let buildResult = null;
   if (!options.dryRun) {
     const edits = [
@@ -1350,21 +1419,12 @@ export function moveDef(filePath, defName, options = {}) {
       ...callerEdits,
       { abs, original: source, updated: callers ? null : sourceWithImport },
     ];
-    const applied = [];
-    try {
-      for (const edit of edits) {
-        if (edit.updated === null) {
-          fs.unlinkSync(edit.abs);
-        } else {
-          fs.mkdirSync(path.dirname(edit.abs), { recursive: true });
-          fs.writeFileSync(edit.abs, edit.updated, "utf8");
-        }
-        applied.push(edit);
-      }
+    applyMoveEdits(edits, () => {
       if (options.build !== false) {
         const modules = [
           ...(callers ? callers.map(caller => caller.module) : [srcModule]),
           ...directCallers.map(caller => caller.module),
+          ...targetCallers.map(caller => caller.module),
           tgtModule,
         ];
         const r = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
@@ -1382,13 +1442,7 @@ export function moveDef(filePath, defName, options = {}) {
           throw new Error(`Import expansion failed to build. Restoring the original files.\n${buildResult.output}`);
         }
       }
-    } catch (error) {
-      for (const edit of applied.reverse()) {
-        if (edit.original === null) fs.unlinkSync(edit.abs);
-        else fs.writeFileSync(edit.abs, edit.original, "utf8");
-      }
-      throw error;
-    }
+    });
     if (callers) pruneEmptyParents(path.dirname(abs));
   }
 
@@ -1410,6 +1464,7 @@ export function moveDef(filePath, defName, options = {}) {
     retired: callers !== null,
     callers: callers?.map(caller => caller.file) ?? [],
     directCallers: directCallers.map(caller => caller.file),
+    targetCallers: targetCallers.map(caller => caller.file),
   };
 }
 
@@ -1426,6 +1481,7 @@ function renderMove(report) {
   if (report.forced) {
     out.push("  verification: skipped (--force)");
   }
+  for (const file of report.targetCallers ?? []) out.push(`  check destination caller: ${file}`);
   if (report.prunedUnderForce) {
     out.push("  imports: pruned under --force");
     out.push(`  target imports: ${report.targetImports?.length ? report.targetImports.join(", ") : "(none)"}`);

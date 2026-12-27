@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part3
@@ -20,7 +22,7 @@ open List
 
 
 @[simp]
-theorem bridgeRecompose_nil : bridgeRecompose [] = [] := rfl
+theorem bridgeRecompose_nil : bridgeRecompose [] = [] := by unfold bridgeRecompose; rfl
 
 @[simp]
 theorem bridgeRecompose_cons (b : HexBridge) (bs : List HexBridge) :

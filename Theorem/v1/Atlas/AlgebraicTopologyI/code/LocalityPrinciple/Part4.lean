@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part4
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.SubdivisionSmall.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.SubdivisionSmall
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6
@@ -37,8 +38,8 @@ lemma isSmallChain_homotopyOpK_of {X : Type*} [TopologicalSpace X]
     (𝒜 : Set (Set X)) (n : ℕ) (k : ℕ)
     (σ : SingularSimplex n X) (hσ : IsSmall 𝒜 σ) :
     IsSmallChain 𝒜 (homotopyOpK n k (FreeAbelianGroup.of σ)) := by
-  show IsSmallChain 𝒜 ((FreeAbelianGroup.lift _) (FreeAbelianGroup.of σ))
-  rw [FreeAbelianGroup.lift_apply_of]
+  unfold homotopyOpK
+  erw [FreeAbelianGroup.lift_apply_of]
   intro τ hτ
   obtain ⟨A, hA, hrange⟩ := hσ
   exact ⟨A, hA, (range_subset_of_mem_support_map

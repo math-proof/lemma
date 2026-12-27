@@ -14,7 +14,6 @@ namespace NetworkFlow
 /--
 [zero_of_flowSupport_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma zero_of_flowSupport_empty
   [Fintype V]
   [DecidableEq V]
@@ -39,7 +38,6 @@ namespace NetworkFlow
 /--
 [s_mem_reachableSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma s_mem_reachableSet
   [Fintype V]
   [DecidableEq V]
@@ -58,7 +56,6 @@ namespace NetworkFlow
 /--
 [reachable_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma reachable_step
   [Fintype V]
   [DecidableEq V]
@@ -81,7 +78,6 @@ namespace NetworkFlow
 /--
 [flow_zero_across_reachable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma flow_zero_across_reachable
   [Fintype V]
   [DecidableEq V]
@@ -95,7 +91,7 @@ lemma flow_zero_across_reachable
   fl.f u v = 0 := by
 -- proof
   by_contra h
-  exact hv (reachable_step N fl u v hu (lt_of_le_of_ne (fl.flow_nonneg u v) (Ne.symm h)))
+  exact hv (reachable_step hu (lt_of_le_of_ne (fl.flow_nonneg u v) (Ne.symm h)))
 
 end NetworkFlow
 
@@ -104,7 +100,6 @@ namespace NetworkFlow
 /--
 [flowValue_nonpos_of_t_unreachable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma flowValue_nonpos_of_t_unreachable
   [Fintype V]
   [DecidableEq V]
@@ -124,7 +119,7 @@ lemma flowValue_nonpos_of_t_unreachable
       intro v _ hvs
       have hvt : v ≠ N.t := fun h => ht (h ▸ ‹v ∈ S›)
       linarith [fl.conservation v hvs hvt]
-    rw [← Finset.add_sum_erase S _ (s_mem_reachableSet N fl)]
+    rw [← Finset.add_sum_erase S _ (s_mem_reachableSet (fl := fl))]
     simp only [Finset.sum_eq_zero (fun v hv => hcons v (Finset.mem_of_mem_erase hv)
       (Finset.ne_of_mem_erase hv)), add_zero]
   rw [hval]
@@ -139,7 +134,7 @@ lemma flowValue_nonpos_of_t_unreachable
   have hcross_zero : ∑ v ∈ S, ∑ w ∈ Sᶜ, fl.f v w = 0 :=
     Finset.sum_eq_zero fun v hv =>
       Finset.sum_eq_zero fun w hw =>
-        flow_zero_across_reachable N fl v w hv (Finset.mem_compl.mp hw)
+        flow_zero_across_reachable hv (Finset.mem_compl.mp hw)
   have hback_nonneg : 0 ≤ ∑ v ∈ S, ∑ w ∈ Sᶜ, fl.f w v :=
     Finset.sum_nonneg fun v _ => Finset.sum_nonneg fun w _ => fl.flow_nonneg w v
   linarith [Finset.sum_comm (f := fun v w => fl.f v w) (s := S) (t := S)]
@@ -151,7 +146,6 @@ namespace NetworkFlow
 /--
 [t_reachable_of_pos_value](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma t_reachable_of_pos_value
   [Fintype V]
   [DecidableEq V]
@@ -162,7 +156,7 @@ lemma t_reachable_of_pos_value
 -- imply
   N.t ∈ reachableSet N fl := by
 -- proof
-  by_contra ht; linarith [flowValue_nonpos_of_t_unreachable N fl ht]
+  by_contra ht; linarith [flowValue_nonpos_of_t_unreachable (fl := fl) ht]
 
 end NetworkFlow
 
@@ -171,7 +165,6 @@ namespace NetworkFlow
 /--
 [IsChain_zip_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma IsChain_zip_tail
   [Fintype V]
   [DecidableEq V]
@@ -201,7 +194,6 @@ namespace NetworkFlow
 /--
 [FlowPath.edges_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma FlowPath.edges_nonempty
   [Fintype V]
   [DecidableEq V]
@@ -227,7 +219,6 @@ namespace NetworkFlow
 /--
 [exists_nodup_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma exists_nodup_chain
   [Fintype V]
   [DecidableEq V]
@@ -254,11 +245,11 @@ lemma exists_nodup_chain
     intro l hne hchain hhead hlast hlen
     by_cases hnodup : l.Nodup
     · have hlen2 : l.length ≥ 2 := by
-      obtain _ | ⟨x, _ | ⟨y, t⟩⟩ := l
-      · exact absurd rfl hne
-      · simp [List.head_cons] at hhead hlast
-        exact absurd (hhead ▸ hlast : a = b) hab
-      · simp
+        obtain _ | ⟨x, _ | ⟨y, t⟩⟩ := l
+        · exact absurd rfl hne
+        · simp [List.head_cons] at hhead hlast
+          exact absurd (hhead ▸ hlast : a = b) hab
+        · simp
       exact ⟨l, hne, hchain, hnodup, hhead, hlast, hlen2⟩
     · rw [List.nodup_iff_getElem?_ne_getElem?] at hnodup
       push_neg at hnodup
@@ -325,7 +316,6 @@ namespace NetworkFlow
 /--
 [exists_flow_path_of_pos_value](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma exists_flow_path_of_pos_value
   [Fintype V]
   [DecidableEq V]
@@ -336,12 +326,12 @@ lemma exists_flow_path_of_pos_value
 -- imply
   ∃ (p : FlowPath N), ∀ e ∈ p.edges, fl.f e.1 e.2 > 0 := by
 -- proof
-  have hreach := t_reachable_of_pos_value N fl hval
-  simp only [reachableSet, mem_filter, mem_univ, true_and, reachableInSupport] at hreach
+  have hreach := t_reachable_of_pos_value (fl := fl) hval
+  have hsupport := (Finset.mem_filter.mp hreach).2
   obtain ⟨l, hne, hchain, hnodup, hhead, hlast, hlen2⟩ :=
-    exists_nodup_chain (fun a b => fl.f a b > 0) N.s N.t N.s_ne_t hreach
+    exists_nodup_chain (fun a b => fl.f a b > 0) N.s_ne_t hsupport
   exact ⟨⟨l, hne, hhead, hlast, hlen2, hnodup⟩,
-    IsChain_zip_tail _ l hchain⟩
+    IsChain_zip_tail (V := V) _ hchain⟩
 
 end NetworkFlow
 
@@ -350,7 +340,6 @@ namespace NetworkFlow
 /--
 [remove_cycle_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma remove_cycle_step
   [Fintype V]
   [DecidableEq V]
@@ -372,7 +361,7 @@ lemma remove_cycle_step
     · subst hvs; unfold flowValue at hval; linarith
     · by_cases hvt : v = N.t
       · have htotal : ∑ w : V, ∑ u : V, fl.f u w = ∑ w : V, ∑ u : V, fl.f w u := by
-        conv_lhs => rw [Finset.sum_comm]
+          conv_lhs => rw [Finset.sum_comm]
         have hlhs : ∑ w : V, ∑ u : V, fl.f u w =
           ∑ u, fl.f u N.s + ∑ u, fl.f u N.t +
           ∑ w ∈ (univ.erase N.s).erase N.t, ∑ u, fl.f u w := by
@@ -435,9 +424,9 @@ lemma remove_cycle_step
     by_contra hne
     obtain halt | halt := lt_or_gt_of_ne hne
     · exact Nat.find_min hPex (show b - a - 1 < Nat.find hPex from by omega)
-      ⟨a, b, halt, by omega, hab⟩
+        ⟨a, b, halt, by omega, hab⟩
     · exact Nat.find_min hPex (show a - b - 1 < Nat.find hPex from by omega)
-      ⟨b, a, halt, by omega, hab.symm⟩
+        ⟨b, a, halt, by omega, hab.symm⟩
   let cycleEdges : Finset (V × V) :=
     (Finset.range (j - i)).image (fun k => (walk (i + k), walk (i + k + 1)))
   have hcycle_ne : cycleEdges.Nonempty := by
@@ -496,12 +485,12 @@ lemma remove_cycle_step
           have hsnd := (Prod.mk.inj hkuv).2
           by_cases hkj : i + k + 1 = j
           · have hm0 : m = 0 := by
-            have h1 : walk i = v := by
-              have h3 : walk j = v := by rw [← hkj]; exact hsnd
-              exact hcycle_eq.trans h3
-            have := hinj i (i+m) (le_refl _) (by omega) (by omega) (by omega)
-              (h1.trans hvm.symm)
-            omega
+              have h1 : walk i = v := by
+                have h3 : walk j = v := by rw [← hkj]; exact hsnd
+                exact hcycle_eq.trans h3
+              have := hinj i (i+m) (le_refl _) (by omega) (by omega) (by omega)
+                (h1.trans hvm.symm)
+              omega
             simp only [pred, hm0, ite_true, ← hfst]; congr 1; omega
           · have hlt : i + k + 1 < j := by omega
             have := hinj (i+k+1) (i+m) (by omega) hlt (by omega) (by omega)
@@ -589,7 +578,6 @@ namespace NetworkFlow
 /--
 [decompose_one_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowDecomposition.lean)
 -/
-@[path]
 lemma decompose_one_step
   [Fintype V]
   [DecidableEq V]
@@ -600,7 +588,7 @@ lemma decompose_one_step
 -- imply
   ∃ (p : FlowPath N) (w : ℝ) (fl' : STFlow N), 0 < w ∧ (∀ u v, fl.f u v = fl'.f u v + if p.mem_edges u v then w else 0) ∧ flowSupport N fl' ⊂ flowSupport N fl := by
 -- proof
-  obtain ⟨p, hp_edges⟩ := exists_flow_path_of_pos_value N fl hval
+  obtain ⟨p, hp_edges⟩ := exists_flow_path_of_pos_value (fl := fl) hval
   let edgeSet : Finset (V × V) := p.edges.toFinset
   have hne' : edgeSet.Nonempty := by
     obtain ⟨x, hx⟩ := List.exists_mem_of_ne_nil _ p.edges_nonempty

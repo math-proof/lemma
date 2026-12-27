@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part3
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -47,7 +50,7 @@ theorem connProb_eq_sum_fkProb (p q : ℝ) (x y : V) :
     connProb G p q x y =
       ∑ ω ∈ Finset.univ.filter (fun ω : ConfigSpace (Sym2 V) => Connected G ω x y),
         fkProb G p q ω :=
-  rfl
+  by unfold connProb; rfl
 
 end FK
 end StatMech

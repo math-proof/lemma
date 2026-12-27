@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Abbrev.FC.Erdos138_dvd_two_pow_solution.Part2
+public import Def.FC.Erdos138_dvd_two_pow_solution.Part2
+public import Abbrev.Erdos138.Type.Nat
 
 @[expose] public section
 

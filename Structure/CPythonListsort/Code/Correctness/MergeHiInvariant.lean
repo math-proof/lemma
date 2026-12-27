@@ -4,6 +4,7 @@ module
 
 public import Def.CPythonListsort.Code.Assembly.GallopCorrectness
 public import Theorem.CPythonListsort.Code.Assembly.MergeHiSafety.Part5
+public import Def.CPythonListsort.Code.Assembly.MergeHiSafety.Part4
 public import Def.CPythonListsort.Code.Correctness.MergeMovementCorrectness.Part2
 public import Structure.CPythonListsort.Code.Correctness.MergeSemanticPre
 public import Def.CPythonListsort.Code.Correctness.SortSliceRange
@@ -25,6 +26,8 @@ public section
 
 namespace CPythonListsort
 
+open MergeHiStableFrame.MergeHiStorageFrame.MergeHiCursorInvariant
+
 universe u v
 
 variable {alpha : Type u} {nu : Type v}
@@ -41,7 +44,7 @@ structure MergeHiSemanticCursorInvariant
     (lt : BoolComparator alpha)
     (call : MergeAtCall (Occurrence alpha) nu)
     (cursor : MergeHiCursor (Occurrence alpha) nu) : Prop where
-  safety : MergeHiCursorInvariant (mergeHiAllocated call).state call.nb cursor
+  safety : MergeHiStableFrame.MergeHiStorageFrame.MergeHiCursorInvariant (mergeHiAllocated call).state call.nb cursor
   basea_eq : cursor.basea = call.ssa
   comparator : cursor.state.key_compare = occurrenceComparator lt
   leftCount : cursor.na <= call.na
@@ -61,7 +64,7 @@ structure MergeHiSemanticCursorInvariant
     mergeHiFilledEntries call cursor =
       (mergeHiTargetEntries lt call).drop (cursor.na + cursor.nb)
   frame :
-    SortSlice.EqualOutsideRange call.state.data cursor.state.data
+    EqualOutsideRange call.state.data cursor.state.data
       call.ssa.toNat (call.na + call.nb)
   lowSentinel :
     ∃ leftFirst rightFirst,

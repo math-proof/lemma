@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.DisjointArmEndsClose
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationCount.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

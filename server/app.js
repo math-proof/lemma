@@ -77,8 +77,8 @@ import { attachTerminalPty } from './terminalSocket.js';
 import { killTerminalSession } from './terminalSession.js';
 import { findLeanDefinition } from './lean/definitionLookup.js';
 
-// Local development enables the shell; deployment sets LEAN_TERMINAL=disabled.
-const TERMINAL_ENABLED = process.env.LEAN_TERMINAL !== 'disabled';
+// HTTP and WebSocket terminal access require an explicit opt-in.
+const TERMINAL_ENABLED = process.env.LEAN_TERMINAL === 'enabled';
 
 const VIEWS = path.join(REPO_ROOT, 'server', 'views');
 
@@ -125,6 +125,21 @@ function ensureProjectUser(req, res, next) {
 
 app.set('view engine', 'ejs');
 app.set('views', VIEWS);
+
+function readOnlyResponse(res) {
+  return res.status(403).json({ ok: false, readOnly: true, error: 'Repository is read-only.' });
+}
+
+// Reject writes before parsing request bodies. Only explicit read operations
+// may use POST in production. Terminal routes retain their own 403 payload.
+app.use(['/:userSegment/api', '/:userSegment/request'], (req, res, next) => {
+  if (TERMINAL_ENABLED) return next();
+  if (/^\/git\/commit-msg\.json\/?$/i.test(req.path)) return readOnlyResponse(res);
+  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
+  if (req.method === 'POST' && /^\/(?:exists\.json|sections|disambiguate|segment_detection|hierarchy|fingerprint|conclusion|proof|terminal\/(?:new|exec))\/?$/i.test(req.path))
+    return next();
+  return readOnlyResponse(res);
+});
 
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(express.json({ limit: '2mb' }));
@@ -334,8 +349,8 @@ app.post('/:userSegment/api/exists.json', ensureProjectUser, async (req, res) =>
 
 /* ---- Integrated terminal (bottom panel, Ctrl+J) ---- */
 app.get('/:userSegment/api/terminal/info.json', ensureProjectUser, (_req, res) => {
-  if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true, error: 'Terminal is disabled.' }); return; }
-  res.json({ ...getTerminalInfo(), enabled: true });
+  if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true, readOnly: true, error: 'Terminal is disabled.' }); return; }
+  res.json({ ...getTerminalInfo(), enabled: true, readOnly: false });
 });
 app.post('/:userSegment/api/terminal/new', ensureProjectUser, async (req, res) => {
   if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true }); return; }
@@ -886,7 +901,7 @@ async function loadLemmaVueCode(module, abs, { proof = true } = {}) {
           code = codeFromMysqlRow(row, module, PROJECT_USER, { proof });
           if (code) {
             fromMysql = true;
-            if (!fileExists(echoAbs)) ensureEmptyEchoFile(echoAbs);
+            if (TERMINAL_ENABLED && !fileExists(echoAbs)) ensureEmptyEchoFile(echoAbs);
           }
         }
       } catch (e) {
@@ -1194,6 +1209,7 @@ async function handleLeanPostSearch(req, res) {
   const hasLemmaPayload =
     body.lemma != null && typeof body.lemma === 'object' && Object.keys(body.lemma).length > 0;
   if (moduleRaw && hasLemmaPayload) {
+    if (!TERMINAL_ENABLED) return readOnlyResponse(res);
     await handleLemmaSavePost(res, userSegment, body);
     return;
   }

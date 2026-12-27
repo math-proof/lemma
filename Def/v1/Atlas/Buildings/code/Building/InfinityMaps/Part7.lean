@@ -13,7 +13,10 @@ module
 public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
 public import Def.v1.Atlas.Buildings.code.Building.Labels
 public import Mathlib.Data.NNReal.Basic
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityMaps.Part3
+public import Theorem.Set.PointsAtInfinity.of.Vertices
+public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
+public import Def.v1.Atlas.Buildings.code.Building.InfinityMaps.Part6
+public import Structure.AffineBuilding.InfinityLabelling.FunctionSimplexAtInfinity_MdFinset.All_Function_Imp_SubsetLabelMapS
 
 @[expose] public section
 

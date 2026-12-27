@@ -249,17 +249,18 @@ theorem kw_MvSeriesEvalSummable_GraphFormalLog
     simpa only [norm_div, norm_neg, Complex.norm_ofNat] using hdiv
   have hswap : Summable fun p : (Sym2 V →₀ ℕ) × ℕ ↦
       ‖-term p.2 p.1 / 2‖ := by
-    simpa only [Function.comp_apply] using
-      ((Equiv.prodComm (Sym2 V →₀ ℕ) ℕ).summable_iff.mpr hnormScaled)
+    convert ((Equiv.prodComm (Sym2 V →₀ ℕ) ℕ).summable_iff.mpr
+        hnormScaled)
+    all_goals first | rfl | (funext p; simp [Function.comp_apply])
   have houter : Summable fun m : Sym2 V →₀ ℕ ↦
       ∑' r : ℕ, ‖-term r m / 2‖ := hswap.prod
   apply Summable.of_nonneg_of_le
     (fun m ↦ norm_nonneg _) (fun m ↦ ?_) houter
   rw [kwGraphFormalLog_evalTerm_eq_bucketTsum]
   have hfixedNorm : Summable fun r : ℕ ↦ ‖-term r m / 2‖ := by
-    simpa only [Function.comp_apply] using
-      hswap.comp_injective (i := fun r : ℕ ↦ (m, r))
+    convert hswap.comp_injective (i := fun r : ℕ ↦ (m, r))
         (fun _ _ h ↦ congrArg Prod.snd h)
+    all_goals first | rfl | (funext r; simp [Function.comp_apply])
   exact norm_tsum_le_tsum_norm hfixedNorm
 
 theorem kw_mvSeriesEval_GraphFormalLog

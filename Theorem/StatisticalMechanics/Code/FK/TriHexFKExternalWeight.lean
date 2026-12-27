@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKExternalWeight
+import all Def.StatisticalMechanics.Code.FK.TriHexFKStarTriangle
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKStarTriangle
 public import Def.StatisticalMechanics.Code.FK.TriHexFKExternalWeight
 open Finset

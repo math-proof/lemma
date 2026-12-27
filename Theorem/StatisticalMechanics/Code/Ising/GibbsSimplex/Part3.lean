@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.DLR
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Ising.DLR
 public import Instance.StatisticalMechanics.Code.Ising.GibbsSimplex
@@ -112,7 +113,10 @@ theorem isDLRState_add_smul (β h : ℝ) {a b : ENNReal} (hab : a + b = 1)
         ((outsideSigma (box d n)).prod inferInstance) f (a • μ₁ + b • μ₂)
       = a • (@Measure.map _ _ _ ((outsideSigma (box d n)).prod inferInstance) f μ₁)
         + b • (@Measure.map _ _ _ ((outsideSigma (box d n)).prod inferInstance) f μ₂) := by
-    rw [Measure.map_add _ _ hf, Measure.map_smul, Measure.map_smul]
+    letI : MeasurableSpace (ConfigSpace (Site d) × ConfigSpace (Site d)) :=
+      (outsideSigma (box d n)).prod inferInstance
+    rw [Measure.map_add _ _ hf, Measure.map_smul a (hf.aemeasurable (μ := μ₁)),
+      Measure.map_smul b (hf.aemeasurable (μ := μ₂))]
   rw [hLHS, hRHS, e₁, e₂]
 
 

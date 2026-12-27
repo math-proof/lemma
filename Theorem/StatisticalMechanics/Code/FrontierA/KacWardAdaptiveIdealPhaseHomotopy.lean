@@ -53,10 +53,10 @@ theorem KWAdaptivePatchedData.idealAxisHomotopy_angle_continuous
     exact (patch.idealAxisHomotopyVertex_continuous (k + 1)).continuousAt.sub
       (patch.idealAxisHomotopyVertex_continuous k).continuousAt
   have hne := patch.idealAxisHomotopy_rawEdge_ne_zero hcoords ht k
-  simpa only [Function.comp_apply] using
-    ((Complex.continuousAt_arg_coe_angle hne).comp
+  convert ((Complex.continuousAt_arg_coe_angle hne).comp
       (f := fun s : ℝ ↦
         kwRawEdge (patch.idealAxisHomotopyVertex s) k) hedge).continuousWithinAt
+  rfl
 
 
 theorem KWAdaptivePatchedData.idealAxisHomotopy_phaseProduct
@@ -87,7 +87,7 @@ theorem KWAdaptivePatchedData.idealAxisHomotopy_phaseProduct
   have hinvariant := kwLoopPhaseProduct_principal_homotopy
     angle (fun k : Fin (n * (2 * (M + 1))) ↦ k) hcontinuous
   simpa only [kwLoopPhaseProduct, kwPrincipalHalfAnglePhase,
-    kwVectorTurnPhase, angle,
+    kwVectorTurnPhase, kwAngleTurnPhase, angle,
     KWAdaptivePatchedData.idealAxisHomotopyVertex_zero,
     KWAdaptivePatchedData.idealAxisHomotopyVertex_one] using hinvariant
 

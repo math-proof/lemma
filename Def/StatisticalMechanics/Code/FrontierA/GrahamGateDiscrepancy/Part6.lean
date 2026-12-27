@@ -7,7 +7,7 @@ public import Mathlib.Data.Finset.Max
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part6
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/GrahamGateDiscrepancy.lean -/
 /-

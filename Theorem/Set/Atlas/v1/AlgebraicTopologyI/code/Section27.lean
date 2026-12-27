@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section27
 
 public section
@@ -14,7 +13,6 @@ namespace UniversalCoefficientTheorem
 /--
 [splitting_from_biprod_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section27.lean)
 -/
-@[path]
 lemma splitting_from_biprod_iso
   [Category C]
   [Preadditive C]
@@ -49,5 +47,4 @@ lemma splitting_from_biprod_iso
 end UniversalCoefficientTheorem
 
 
--- created on 2026-10-23
 end

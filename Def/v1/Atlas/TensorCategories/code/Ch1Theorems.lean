@@ -13,7 +13,7 @@ public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctorProjective
 public import Theorem.v1.Atlas.TensorCategories.code.UnitSemisimplicity
-public import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part3
+public import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
 public import Structure.v1.Atlas.TensorCategories.code.Ch1Theorems
 set_option maxHeartbeats 400000
 open CategoryTheory MonoidalCategory Limits

@@ -151,6 +151,8 @@ export class LeanMul extends LeanArithmetic {
             n instanceof L.LeanArgsSpaceSeparated && !!n.factorialPowerLatexFormat();
         if (
             (rhs instanceof L.LeanParenthesis && rhs.arg instanceof LeanDiv) ||
+            // Adjacent stack binders look like a single nested stack after cast elision.
+            (lhsShown instanceof L.LeanStack && rhsShown instanceof L.LeanStack) ||
             // A cast can elide to a numeric literal (`(1 : T)` → `1`), and
             // juxtaposing `-∞ 1` or `2 3` would merge the symbols.
             (rhsShown instanceof L.LeanToken && /^\d+$/.test(rhsShown.text)) ||

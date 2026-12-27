@@ -16,6 +16,7 @@ namespace StatMech.Onsager
 
 open BigOperators Finset
 
+@[expose]
 noncomputable def ons_decLoopSetBothExponent
     (L : ℕ) [Fact (2 < L)] (a b : Fin 2)
     {n : ℕ} [NeZero n] (d : ons_Dart L)

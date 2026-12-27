@@ -14,7 +14,7 @@ public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
 public import Mathlib.CategoryTheory.Monoidal.Bimod
-public import Mathlib.CategoryTheory.Monoidal.Mod_
+public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Abbrev.v1.Atlas.TensorCategories.code.AlgebrasInCategoriesDefsBatch
 
@@ -44,7 +44,7 @@ def Definition_2_9_18_MoritaEquivalence
 /-- An algebra `A` in the category `C` is exact if the module category `Mod_C(A)` is exact. -/
 def Definition_2_9_21_ExactAlgebra
     (A : C) [MonObj A]
-    [LeftModuleCategory C (Mod_ C A)] : Prop :=
-  Nonempty (ExactModuleCategory C (Mod_ C A))
+    [LeftModuleCategory C (Mod C A)] : Prop :=
+  Nonempty (ExactModuleCategory C (Mod C A))
 
 end CategoryTheory

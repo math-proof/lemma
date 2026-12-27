@@ -67,10 +67,10 @@ theorem KWPolygonPerturbationCertificate.pathPolygon_angle_continuous
     rw [sub_ne_zero]
     exact (h.pathPolygon target htarget t).vertex_injective.ne
       ((h.pathPolygon target htarget t).add_one_ne_self k)
-  simpa only [Function.comp_apply] using
-    (Complex.continuousAt_arg_coe_angle hne).comp_continuousWithinAt
+  convert (Complex.continuousAt_arg_coe_angle hne).comp_continuousWithinAt
       (f := fun s : ℝ ↦
         (h.pathPolygon target htarget s).edgeVector k) hedge
+  rfl
 
 theorem edgeList_eq_of_vertex_eq
     {n : ℕ} [NeZero n] {p q : KWFiniteSimplePolygon n}
@@ -104,7 +104,7 @@ theorem KWPolygonPerturbationCertificate.phaseCycle_eq
     rw [KWFiniteSimplePolygon.edgeList, kwVectorPhaseCycle_ofFn,
       KWFiniteSimplePolygon.edgeList, kwVectorPhaseCycle_ofFn]
     simpa only [kwLoopPhaseProduct, kwPrincipalHalfAnglePhase,
-      kwVectorTurnPhase, angle] using hinvariant
+      kwVectorTurnPhase, kwAngleTurnPhase, angle] using hinvariant
   have hzeroVertex : (path (0 : ℝ)).vertex = polygon.vertex := by
     rw [show (path (0 : ℝ)).vertex = AffineMap.lineMap polygon.vertex
         target.vertex (0 : ℝ) by

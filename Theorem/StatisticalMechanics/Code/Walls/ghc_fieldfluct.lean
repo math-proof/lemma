@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.GHSFull
+import all Def.StatisticalMechanics.Code.Walls.ghc_fieldfluct
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.GHSFull.Part3
 public import Def.StatisticalMechanics.Code.Walls.ghc_fieldfluct
@@ -27,7 +30,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 @[simp] lemma totalSpinM_eq (s : ConfigSpace V) :
-    totalSpinM s = totalSpin s := rfl
+    totalSpinM s = totalSpin s := by
+  unfold totalSpinM
+  rfl
 
 
 theorem ghc_field_fluctuation_hasDerivAt (β h : ℝ) (f : ConfigSpace V → ℝ) :

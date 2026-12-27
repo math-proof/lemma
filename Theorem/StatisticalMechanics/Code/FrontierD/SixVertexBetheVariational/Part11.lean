@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part11
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part9
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
@@ -31,7 +41,7 @@ theorem hasFDerivAt_sixVertexBethePotential
     have hj := hasFDerivAt_apply (𝕜 := ℝ) j p
     have h := (hasDerivAt_sixVertexBetheOneBodyPotential hc N
       (sixVertexCentralQuantumNumber j) (p j)).comp_hasFDerivAt p hj
-    simpa using h
+    exact h
   · apply HasFDerivAt.fun_sum
     intro j _
     apply HasFDerivAt.fun_sum

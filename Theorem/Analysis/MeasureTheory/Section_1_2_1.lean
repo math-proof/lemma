@@ -84,6 +84,69 @@ theorem Lebesgue_outer_measure.nonneg {d: ℕ} (E : Set (EuclideanSpace' d)) :
     exact le_max_right _ _
   exact EReal.coe_nonneg.mpr hvol
 
+private theorem coe_tsum_nonneg (f : ℕ → EReal) (h : ∀ n, 0 ≤ f n) :
+  (∑' n, f n) = ((∑' n, (f n).toENNReal : ENNReal) : EReal) := by
+  let φ : ENNReal →+ EReal := ⟨⟨fun x => x, by simp⟩, EReal.coe_ennreal_add⟩
+  have hs : HasSum (fun n => ((f n).toENNReal : EReal)) ((∑' n, (f n).toENNReal : ENNReal) : EReal) :=
+    (ENNReal.summable (f := fun n => (f n).toENNReal)).hasSum.map φ continuous_coe_ennreal_ereal
+  simpa only [EReal.coe_toENNReal (h _)] using hs.tsum_eq
+
+/-- Countable subadditivity, by combining covers with summably small errors. -/
+theorem Lebesgue_outer_measure.union_le {d : ℕ} (E : ℕ → Set (EuclideanSpace' d)) :
+  Lebesgue_outer_measure (⋃ i, E i) ≤ ∑' i, Lebesgue_outer_measure (E i) := by
+  let m := fun i => (Lebesgue_outer_measure (E i)).toENNReal
+  rw [coe_tsum_nonneg _ (fun i => Lebesgue_outer_measure.nonneg (E i)),
+    ← EReal.coe_toENNReal (Lebesgue_outer_measure.nonneg (⋃ i, E i)),
+    EReal.coe_ennreal_le_coe_ennreal_iff]
+  change _ ≤ ∑' i, m i
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · by_cases h : (⋃ i, E i).Nonempty
+    · obtain ⟨x, hx⟩ := id h
+      obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+      apply le_trans _ (ENNReal.le_tsum (f := m) i)
+      simp [m, Lebesgue_outer_measure_of_dim_zero, h, Set.nonempty_of_mem hi]
+    · simp [Lebesgue_outer_measure_of_dim_zero, h]
+  let v := fun B : Box d => B.volume.toEReal.toENNReal
+  have cost (S : ℕ → Box d) :
+      (∑' n, (S n).volume.toEReal) = ((∑' n, v (S n) : ENNReal) : EReal) := by
+    apply coe_tsum_nonneg
+    intro i
+    apply EReal.coe_nonneg.mpr
+    exact Finset.prod_nonneg (fun _ _ => le_max_right _ _)
+  apply ENNReal.le_of_forall_pos_le_add
+  intro ε hε hb
+  obtain ⟨δ, hδ, hsum⟩ := ENNReal.exists_pos_sum_of_countable (ENNReal.coe_pos.2 hε).ne' ℕ
+  apply le_trans _ (add_le_add_right hsum.le _)
+  rw [← ENNReal.tsum_add]
+  have approx (i : ℕ) : ∃ S : ℕ → Box d, E i ⊆ ⋃ n, (S n).toSet ∧
+      (∑' n, v (S n)) < m i + δ i := by
+    have hlt : m i < m i + δ i :=
+      ENNReal.lt_add_right ((ENNReal.le_tsum (f := m) i).trans_lt hb).ne (ENNReal.coe_pos.mpr (hδ i)).ne'
+    have hm := EReal.coe_ennreal_lt_coe_ennreal_iff.mpr hlt
+    unfold m at hm
+    rw [EReal.coe_toENNReal (Lebesgue_outer_measure.nonneg _),
+      Lebesgue_outer_measure_eq_nat_indexed hd] at hm
+    obtain ⟨_, ⟨S, hs, rfl⟩, hc⟩ := sInf_lt_iff.mp hm
+    dsimp only at hc
+    rw [cost, ← Lebesgue_outer_measure_eq_nat_indexed hd] at hc
+    exact ⟨S, hs, EReal.coe_ennreal_lt_coe_ennreal_iff.mp hc⟩
+  choose S hS hcost using approx
+  apply le_trans _ (ENNReal.tsum_le_tsum fun i => (hcost i).le)
+  let T := fun n => S (Nat.unpair n).1 (Nat.unpair n).2
+  have ht : (⋃ i, E i) ⊆ ⋃ n, (T n).toSet := by
+    intro x hx
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp (hS i hi)
+    exact Set.mem_iUnion.mpr ⟨Nat.pair i j, by simpa [T] using hj⟩
+  rw [← ENNReal.tsum_prod, ← Nat.pairEquiv.symm.tsum_eq]
+  rw [Lebesgue_outer_measure_eq_nat_indexed hd]
+  have hl := EReal.toENNReal_le_toENNReal (sInf_le
+    (s := (fun U : ℕ → Box d => ∑' n, (U n).volume.toEReal) '' {U | (⋃ i, E i) ⊆ ⋃ n, (U n).toSet})
+    ⟨T, ht, rfl⟩)
+  dsimp only at hl
+  rw [cost, EReal.toENNReal_coe] at hl
+  exact hl
+
 /-- Finite subadditivity -/
 theorem Lebesgue_outer_measure.finite_union_le {d n:ℕ} (E: Fin n → Set (EuclideanSpace' d)) :
     Lebesgue_outer_measure (⋃ i, E i) ≤ ∑ i, Lebesgue_outer_measure (E i) := by

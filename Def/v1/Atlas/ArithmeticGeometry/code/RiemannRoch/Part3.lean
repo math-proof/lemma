@@ -21,7 +21,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.EffectiveDivisors
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.EffectiveDivisors
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CanonicalDivisors
 public import Def.v1.Atlas.ArithmeticGeometry.code.CanonicalDivisors.Part2
-public import Class.v1.Atlas.ArithmeticGeometry.code.RiemannRoch.Part2
+public import Class.FunctionFieldAdeleRing.DiscreteValuationFamily.Type.Type.Type.Field.Field.Algebra
 
 @[expose] public section
 
@@ -32,6 +32,7 @@ variable {F : Type*} [Field F] {P : Type*} {O : P → ValuationSubring F}
 
 namespace FunctionFieldAdeleRing
 
+variable (k : Type*) [Field k] [Algebra k F]
 variable [ConstantField k (O := O)]
 
 variable [DiscreteValuationFamily P F k]

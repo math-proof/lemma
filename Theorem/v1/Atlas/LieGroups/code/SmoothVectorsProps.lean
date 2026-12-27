@@ -6,6 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.Basic
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import Def.v1.Atlas.LieGroups.code.SmoothVectorsProps
+import all Def.v1.Atlas.LieGroups.code.SmoothVectorsProps
 
 
 public section

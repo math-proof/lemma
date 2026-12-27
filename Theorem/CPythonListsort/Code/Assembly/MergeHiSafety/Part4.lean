@@ -8,6 +8,7 @@ public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
 public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety.Part4
 public import Theorem.CPythonListsort.Code.Assembly.MergeHiSafety.Part3
 public import Theorem.CPythonListsort.Code.Assembly.MergeHiSafety.Helpers
+open CPythonListsort.TempRangeInBounds
 /-!
 # `merge_hi` traced execution and safety
 
@@ -129,8 +130,8 @@ public theorem mergeHi_lockstep
             hcopy.exactErasure
       _ = _ := congrArg
         (fun option => option.bind (mergeHiReferenceAfterCopy call))
-        (mainToTempMemcpy_eq_mergeHiMemcpyDataToTemp .initialDataToTemp rfl
-          call.nb (mergeHiAllocated call).state 0 call.ssb)
+        (mainToTempMemcpy_eq_mergeHiMemcpyDataToTemp (site := .initialDataToTemp)
+          (count := call.nb) (state := (mergeHiAllocated call).state) (dst := 0) (src := call.ssb) rfl)
   have hwholeTagged := MergeHiCorePost.reference_eq hwhole hreference
   have hentryGuard :
       0 < call.na ∧ 0 < call.nb ∧ call.na ≤ PY_SSIZE_T_MAX ∧

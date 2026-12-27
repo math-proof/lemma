@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVTranslationInvariance
 public import Theorem.StatisticalMechanics.Code.FK.FKErgodicFull.Part2
 public import Theorem.StatisticalMechanics.Code.Foundations.WeakConvergence
 public import Def.StatisticalMechanics.Code.FK.IVTranslationInvariance

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare

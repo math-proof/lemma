@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.CurrentWeight
+import all Def.StatisticalMechanics.Code.Ising.CurrentWeight.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Sharpness.TwoReplica.Part3

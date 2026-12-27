@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.atcattachstep
+import all Def.StatisticalMechanics.Code.Walls.fbcconnected
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsSingleCircuit.Part4

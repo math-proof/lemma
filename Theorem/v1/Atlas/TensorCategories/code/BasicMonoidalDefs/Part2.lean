@@ -26,7 +26,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part3
+public import Def.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part3
 set_option maxHeartbeats 800000
 
 open CategoryTheory MonoidalCategory Category

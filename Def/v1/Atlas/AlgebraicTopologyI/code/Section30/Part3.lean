@@ -41,6 +41,24 @@ attribute [instance] CompactSurface.compact CompactSurface.connected
 /-- The underlying topological space of the connected sum `S₁ ♯ S₂` of two
 compact surfaces: remove an open disk from each surface and glue along the
 resulting boundary circles. -/
+noncomputable def connectedSumTopCat (S₁ S₂ : CompactSurface) : TopCat.{0} := by sorry
+
+/-- A charted space structure on the connected sum modelled on `ℝ²`. -/
+noncomputable def connectedSum_charted (S₁ S₂ : CompactSurface) :
+    ChartedSpace (EuclideanSpace ℝ (Fin 2)) (connectedSumTopCat S₁ S₂) := by sorry
+
+/-- The connected sum `S₁ ♯ S₂` of two compact surfaces, packaged as a
+`CompactSurface`. -/
+def connectedSum (S₁ S₂ : CompactSurface) : CompactSurface where
+  toTopCat := connectedSumTopCat S₁ S₂
+  compact := by sorry
+  connected := by sorry
+  t2 := by sorry
+  charted := connectedSum_charted S₁ S₂
+  isManifold := by
+    letI := connectedSum_charted S₁ S₂
+    infer_instance
+
 def orthogonalDirectSumForm
     {V₁ V₂ : Type} [AddCommGroup V₁] [Module (ZMod 2) V₁]
     [AddCommGroup V₂] [Module (ZMod 2) V₂]
@@ -71,13 +89,25 @@ def puncturedSurface (S : CompactSurface) : TopCat.{0} :=
 the original surface. -/
 def puncturedSurfaceInclusion (S : CompactSurface) :
     puncturedSurface S ⟶ S.toTopCat :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
+
+
+/-- Inclusion of the first punctured factor `S₁ ∖ B₁` into the connected
+sum `S₁ ♯ S₂`. -/
+noncomputable def puncturedSurfaceInclusionConnectedSum₁ (S₁ S₂ : CompactSurface) :
+    puncturedSurface S₁ ⟶ (connectedSum S₁ S₂).toTopCat := by sorry
+
+
+/-- Inclusion of the second punctured factor `S₂ ∖ B₂` into the connected
+sum `S₁ ♯ S₂`. -/
+noncomputable def puncturedSurfaceInclusionConnectedSum₂ (S₁ S₂ : CompactSurface) :
+    puncturedSurface S₂ ⟶ (connectedSum S₁ S₂).toTopCat := by sorry
 
 
 /-- The inclusion of the punctured surface into the surface induces an
 isomorphism on `H¹(–; F₂)` (removing an open disk does not change `H¹`). -/
 def connectedSum_mv_restrictionMap (S₁ S₂ : CompactSurface) :
-    CohomZMod2 (S₁ ♯ S₂).toTopCat 1 →ₗ[ZMod 2]
+    CohomZMod2 (connectedSum S₁ S₂).toTopCat 1 →ₗ[ZMod 2]
       CohomZMod2 (puncturedSurface S₁) 1 × CohomZMod2 (puncturedSurface S₂) 1 :=
   LinearMap.prod
     (singularCohomologyMap (ZMod 2)
@@ -88,6 +118,7 @@ def connectedSum_mv_restrictionMap (S₁ S₂ : CompactSurface) :
 
 /-- The Mayer–Vietoris connecting homomorphism in degree zero,
 `H⁰(S¹; F₂) ≅ F₂ → H¹(S₁ ♯ S₂; F₂)`. -/
+@[expose]
 def connectedSum_mv_restrictionMap₀ (_S₁ _S₂ : CompactSurface) :
     ZMod 2 × ZMod 2 →ₗ[ZMod 2] ZMod 2 :=
   { toFun := fun p => p.1 + p.2

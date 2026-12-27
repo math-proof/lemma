@@ -6,6 +6,7 @@ public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
 public import Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
 
 
 public section

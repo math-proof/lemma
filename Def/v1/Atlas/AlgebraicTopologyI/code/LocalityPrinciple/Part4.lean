@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part3
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.SubdivisionSmall.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.SubdivisionSmall
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6
@@ -36,9 +37,8 @@ def smallIterateSubdivision {X : Type*} [TopologicalSpace X]
     (𝒜 : Set (Set X)) (n : ℕ) (k : ℕ) :
     (smallChainSubgroup n 𝒜 : AddSubgroup (SingularChains n X)) →+
     (smallChainSubgroup n 𝒜 : AddSubgroup (SingularChains n X)) :=
-  ((iterateSubdivisionHom n k).restrict (smallChainSubgroup n 𝒜)).codRestrict
-    (smallChainSubgroup n 𝒜)
-    (fun ⟨c, hc⟩ => iterateSubdivision_mem_smallChainSubgroup 𝒜 n k c hc)
+  (iterateSubdivisionHom n k).restrict (fun {c} hc =>
+    iterateSubdivision_mem_smallChainSubgroup 𝒜 n k c hc)
 
 /-- The subdivision operator commutes with the boundary on the standard simplex,
 verified by transporting to the categorical singular chain complex via

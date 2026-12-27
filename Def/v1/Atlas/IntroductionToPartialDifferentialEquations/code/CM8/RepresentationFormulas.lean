@@ -42,6 +42,9 @@ the general `laplacian` to dimension three. -/
 def laplacian3 (f : (Fin 3 → ℝ) → ℝ) (x : Fin 3 → ℝ) : ℝ :=
   laplacian f x
 
+/-- The outward unit normal vector $\hat{N}(\sigma)$ to a domain $\Omega \subseteq \mathbb{R}^n$
+at a boundary point $\sigma$. Declared opaque since the construction is not relevant here. -/
+opaque outwardUnitNormal : {n : ℕ} → Set (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)
 /-- Leibniz/differentiation-under-the-integral for the Newtonian potential: if $f$ is smooth and
 compactly supported, then $\Delta(\Phi * f)(x) = \int \Phi(x-y) \Delta f(y) \, d^3y$. -/
 def normalDeriv {n : ℕ} (Ω : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ)

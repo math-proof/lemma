@@ -525,11 +525,17 @@ theorem fkIsingSquareWiredExpandedGraph_exists_path_bulge
   let p := SimpleGraph.Walk.cons h0 (SimpleGraph.Walk.cons h1
     (SimpleGraph.Walk.cons h2 SimpleGraph.Walk.nil))
   refine ⟨p, ?_, by simp [p], by simp [p], ?_⟩
-  simp [p, SimpleGraph.Walk.isPath_def,
-    fkIsingSquareWiredExpandedStart, fkIsingSquareWiredExpandedMiddle,
-    fkIsingSquareWiredExpandedEnd]
-  simp [p, fkIsingSquareWiredExpandedBulgeEdge,
-    fkIsingSquareWiredExpandedBulgeEndpoints]
+  · rw [SimpleGraph.Walk.isPath_def]
+    have hsupp : p.support =
+        [fkIsingSquareWiredExpandedStart n hn k, .inr k,
+          fkIsingSquareWiredExpandedMiddle n hn k,
+          fkIsingSquareWiredExpandedEnd n hn k] := by
+      simp [p]
+    rw [hsupp]
+    simp [fkIsingSquareWiredExpandedStart, fkIsingSquareWiredExpandedMiddle,
+      fkIsingSquareWiredExpandedEnd, List.nodup_cons]
+  · simp [p, fkIsingSquareWiredExpandedBulgeEdge,
+      fkIsingSquareWiredExpandedBulgeEndpoints]
 
 
 theorem fkIsingSquareWiredExpandedGraph_exists_path_bulge_avoids_local

@@ -32,6 +32,13 @@ def uniqueNeighbors {L R : Type*} [DecidableEq L] [DecidableEq R]
     (neighbors : L → Finset R) (S : Finset L) : Finset R :=
   (S.biUnion neighbors).filter fun r => (S.filter fun l => r ∈ neighbors l).card = 1
 
+end HallTheorem
+
+namespace SimpleGraph
+
+variable {L R : Type*} [Fintype L] [Fintype R] [DecidableEq L] [DecidableEq R]
+variable (G : SimpleGraph (L ⊕ R)) [DecidableRel G.Adj]
+
 def rightDegreeInS (S : Finset L) (r : R) : ℕ :=
   (S.filter fun l => G.Adj (Sum.inl l) (Sum.inr r)).card
 
@@ -45,4 +52,4 @@ def IsBipartiteOn : Prop :=
   (∀ l₁ l₂ : L, ¬G.Adj (Sum.inl l₁) (Sum.inl l₂)) ∧
   (∀ r₁ r₂ : R, ¬G.Adj (Sum.inr r₁) (Sum.inr r₂))
 
-end HallTheorem
+end SimpleGraph

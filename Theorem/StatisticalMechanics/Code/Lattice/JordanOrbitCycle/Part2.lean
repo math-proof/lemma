@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Lattice.JordanClusterBridge
+import all Def.StatisticalMechanics.Code.Lattice.JordanOrbitCycle
+import all Def.StatisticalMechanics.Code.Lattice.JordanOrbitCycle.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanClusterBridge.Part8
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6

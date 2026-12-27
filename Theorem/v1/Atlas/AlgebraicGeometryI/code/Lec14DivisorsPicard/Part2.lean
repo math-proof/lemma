@@ -12,7 +12,8 @@ public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.DivisorsPicard.Part3
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.WeilDivisor
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.PicardGroup
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.CohomologyPicard
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec14DivisorsPicard.Part2
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.Lec14DivisorsPicard
+public import Abbrev.Lec14DivisorsPicard.Type.Type.Type
 open AlgebraicGeometry CategoryTheory
 
 

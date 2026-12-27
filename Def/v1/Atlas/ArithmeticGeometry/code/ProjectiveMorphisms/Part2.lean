@@ -1,7 +1,8 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
 public import Mathlib.Algebra.MvPolynomial.Monad
-public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveMorphisms.Part2
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.ProjectiveMorphisms
+public import Structure.ProjectiveRegularFunction.ProjectiveRatFun.SetHomogeneousRep.Nonempty.All_EquivOn.All_ImpAny_EquivOn
 
 
 public section

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVTranslationInvariance
+import all Def.StatisticalMechanics.Code.FK.IntegralShiftDecay
+import all Def.StatisticalMechanics.Code.FK.IntegralShiftDecay.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IVTranslationInvariance.Part2
 public import Def.StatisticalMechanics.Code.FK.IntegralShiftDecay.Part2
 open MeasureTheory Filter Topology BoundedContinuousFunction

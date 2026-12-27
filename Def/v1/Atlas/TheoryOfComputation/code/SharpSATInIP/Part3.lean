@@ -14,7 +14,8 @@ public import Def.v1.Atlas.TheoryOfComputation.code.InteractiveProofs.Part2
 public import Def.v1.Atlas.TheoryOfComputation.code.SharpSAT
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.Ring
-public import Structure.v1.Atlas.TheoryOfComputation.code.SharpSATInIP.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.SharpSATInIP.Part2
+public import Structure.SharpSATInIP.SumCheckEncoding.SharpSATEncoding.Nat.NeZero.Nat.Lt0BitsPerField.FunctionFunctionFinBitsPerFieldBoolZMod.FunctionZMod_Function_Function_List.FunctionList_OptionProdZModS.All_EqDecodeTripleEncodeTriple.FunctionZMod_List.FunctionList_OptionZMod.All_EqDecodeFieldEncodeField_Some
 
 @[expose] public section
 

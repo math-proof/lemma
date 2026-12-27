@@ -25,7 +25,6 @@ namespace CPythonListsort
 /--
 [mergeAt_bindOptionAcross_none](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma mergeAt_bindOptionAcross_none
   {α : Type w}
   {β : Type x}
@@ -42,7 +41,6 @@ namespace CPythonListsort
 /--
 [mergeAt_bindOptionAcross_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma mergeAt_bindOptionAcross_some
   {α : Type w}
   {β : Type x}
@@ -60,7 +58,6 @@ namespace CPythonListsort
 /--
 [mergeAtSuccess_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma mergeAtSuccess_eq
   {κ : Type u}
   {ν : Type v}
@@ -77,7 +74,6 @@ namespace CPythonListsort
 /--
 [mergeAtOutOfFuel_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma mergeAtOutOfFuel_eq
   {κ : Type u}
   {ν : Type v}
@@ -94,7 +90,6 @@ namespace CPythonListsort
 /--
 [fromMergeLo_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma fromMergeLo_eq
   {κ : Type u}
   {ν : Type v}
@@ -111,7 +106,6 @@ namespace CPythonListsort
 /--
 [fromMergeHi_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma fromMergeHi_eq
   {κ : Type u}
   {ν : Type v}
@@ -128,7 +122,6 @@ namespace CPythonListsort
 /--
 [combinePendingAt_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma combinePendingAt_eq
   {κ : Type u}
   {ν : Type v}
@@ -148,7 +141,6 @@ variable {κ : Type u} {ν : Type v}
 /--
 [combinePendingAt_layoutFrame](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 private theorem combinePendingAt_layoutFrame (state : MergeState κ ν) (i : Nat)
   (left right : PendingRun) :
   let combined := { left with len := left.len + right.len }
@@ -161,7 +153,7 @@ private theorem combinePendingAt_layoutFrame (state : MergeState κ ν) (i : Nat
     combinedState.pending =
       (state.pending.setIfInBounds i combined).eraseIdxIfInBounds (i + 1) := by
   simp [combinePendingAt]
-attribute [aesop safe forward] mergeLo_layout_frame_of_eq_some
+attribute [aesop safe forward] List.Atlas.CPythonListsort.Code.Transcription.MergeLo.mergeLo_layout_frame_of_eq_some
   mergeHi_layoutFrame_of_eq_some
 
 end CPythonListsort
@@ -169,12 +161,11 @@ end CPythonListsort
 namespace CPythonListsort
 
 set_option linter.flexible false in
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 950000 in
 set_option maxRecDepth 10000 in
 /--
 [prepareMergeAt_lo_callsite_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma prepareMergeAt_lo_callsite_of_eq_some
   {κ : Type u}
   {ν : Type v}
@@ -212,12 +203,11 @@ end CPythonListsort
 namespace CPythonListsort
 
 set_option linter.flexible false in
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 950000 in
 set_option maxRecDepth 10000 in
 /--
 [prepareMergeAt_hi_callsite_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma prepareMergeAt_hi_callsite_of_eq_some
   {κ : Type u}
   {ν : Type v}
@@ -260,7 +250,6 @@ set_option linter.flexible false in
 /--
 [prepareMergeAt_frame_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 private theorem prepareMergeAt_frame_of_eq_some
   (state : MergeState κ ν) (i : Nat) (prepared : MergeAtPreparation κ ν)
   (h : prepareMergeAt? state i = some prepared) :
@@ -297,11 +286,10 @@ end CPythonListsort
 namespace CPythonListsort
 
 variable {κ : Type u} {ν : Type v}
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 950000 in
 /--
 [finishMergeAtPreparation_layoutFrame](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 private theorem finishMergeAtPreparation_layoutFrame
   (prepared : MergeAtPreparation κ ν) (result : MergeAtResult κ ν)
   (h : finishMergeAtPreparation? prepared = some result) :
@@ -321,7 +309,7 @@ private theorem finishMergeAtPreparation_layoutFrame
     rename_i mergeResult hmerge
     rw [← h]
     simpa [fromMergeLo, MergeAtPreparation.state] using
-      mergeLo_layout_frame_of_eq_some call.state call.ssa call.ssb call.na
+      List.Atlas.CPythonListsort.Code.Transcription.MergeLo.mergeLo_layout_frame_of_eq_some call.state call.ssa call.ssb call.na
         call.nb mergeResult hmerge
   | mergeHi call =>
     simp only [finishMergeAtPreparation?] at h
@@ -339,7 +327,6 @@ namespace CPythonListsort
 /--
 [mergeAt_pending_frame_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma mergeAt_pending_frame_of_eq_some
   {κ : Type u}
   {ν : Type v}
@@ -374,7 +361,6 @@ namespace CPythonListsort
 /--
 [mergeAt_slide_regression](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/MergeAt.lean)
 -/
-@[path]
 public lemma mergeAt_slide_regression :
 -- imply
   (mergeAt? mergeAtSlideExampleState 0).map (fun result => (result.returnCode, result.fuelExhausted, result.state.pending.toList)) = some (0, false, [{ base := 0, len := 2, power := some 4 }, { base := 2, len := 1, power := none }]) := by
@@ -382,7 +368,3 @@ public lemma mergeAt_slide_regression :
   native_decide
 
 end CPythonListsort
-
-
--- created on 2026-10-23
--- updated on 2026-11-17

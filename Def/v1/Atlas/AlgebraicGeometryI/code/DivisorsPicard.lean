@@ -54,7 +54,9 @@ def cartierToWeilDivisor (R : Type*) [CommRing R] [IsDomain R] [IsDedekindDomain
     exact h.subset fun v hv => hv)
 
 /-- Restriction of the Cartier-to-Weil map to invertible fractional ideals. -/
-def cartierToWeilFun (I : (FractionalIdeal R⁰ K)ˣ) :
+def cartierToWeilFun (R : Type*) [CommRing R] [IsDomain R] [IsDedekindDomain R]
+    (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
+    (I : (FractionalIdeal R⁰ K)ˣ) :
     WeilDivisorGroup (IsDedekindDomain.HeightOneSpectrum R) :=
   Finsupp.ofSupportFinite (fun v => FractionalIdeal.count K v I.val) (by
     have h := FractionalIdeal.finite_factors (I : FractionalIdeal R⁰ K)

@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.HilbertWaring.Part6
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Def.Combinatorics.Schnirelmann

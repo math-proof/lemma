@@ -1,7 +1,11 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part7
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Tactic
+public import Def.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part5
+public import Structure.HasFirstChernClass.FunctionFinRankH2ObsDataInt
 open scoped Manifold
 public section
 

@@ -35,7 +35,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Conformal
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Structure.v1.Atlas.FourierAnalysis.code.BrownianMotion.Part4
+public import Def.v1.Atlas.FourierAnalysis.code.BrownianMotion.Part5
+public import Structure.GaussianLinearTransform.IsWienerBrownianMotion.All_Eq_0.All_ImpLe0_ImpLe_PiEqIntegral.All_ImpAllS.All_ImpLe0_ImpLe_PiImp_Imp_EqIntegral_Mul.All_ContinuousOn_Icc0Pi
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Class.v1.Atlas.TensorCategories.code.Ext1UnitVanishing.Part2
+public import Class.TensorCategories.HasDerivationFromExtension.Type.Field.Type.Category.FiniteRingCategory.SimpleTensorUnit
 
 public section
 

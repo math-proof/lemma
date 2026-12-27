@@ -34,9 +34,7 @@ universe u v w
 
 section Proposition35
 
-variable (R : Type u) [CommRing R]
-
-variable (A : Type v) [CommRing A] [Algebra R A]
+variable (k : Type u) [Field k] (n : ℕ)
 
 /-- The module of Kähler differentials of `k[x_0,…,x_n]` is free. -/
 instance euler_seq_kahler_free :

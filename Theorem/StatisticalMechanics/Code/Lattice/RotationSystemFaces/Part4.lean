@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.FaceComponentBijection
+import all Def.StatisticalMechanics.Code.Lattice.RotationSystemFaces.Part2
+import all Def.StatisticalMechanics.Code.Lattice.RotationSystemFaces.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.DartDef.Part4

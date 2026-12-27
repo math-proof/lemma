@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.RingTheory.HahnSeries.LaurentSeries.Part6
+import Abbrev.Laurent.Type
 open AlgebraicCombinatorics.FPS.Laurent
 open LaurentPolynomial
 open HahnSeries

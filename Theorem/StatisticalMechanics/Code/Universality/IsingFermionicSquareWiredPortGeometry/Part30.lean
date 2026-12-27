@@ -144,6 +144,7 @@ theorem fkIsingSquareWiredOrdinaryBondSlotVertexWord_head
       fkIsingSquareWiredBondArcBase, hturn, if_pos]
     rw [List.head_ofFn]
     simp [fkIsingSquareWiredDartSlot]
+    rfl
   · let base := fkIsingSquareWiredBondArcBase n hn d
     have hdclock : (fkIsingSquareSideCorner d.2).2 = .clockwise := by
       cases hx : (fkIsingSquareSideCorner d.2).2 <;> simp_all
@@ -286,6 +287,7 @@ theorem fkIsingSquareWiredOrdinaryBondSlotVertexWord_left_eq_singleton
         simp [fkIsingSquareWiredDartSlot, hbaseEndpoint, hbaseDirection,
           hbaseTurn, hL, u, hdir, hclockwise,
           fkIsingSquareWiredPortSlot]
+        rfl
       · have hu1 : u.1 1 = -(n : Int) := by
           simp [fkIsingSquareDirectionAvailable] at hs
           omega
@@ -329,6 +331,9 @@ theorem fkIsingSquareWiredOrdinaryBondSlotVertexWord_left_eq_singleton
       simp [fkIsingSquareWiredDartSlot, hbaseEndpoint, hbaseDirection,
         hbaseTurn, hL, u, hdir, hclockwise,
         fkIsingSquareWiredPortSlot]
+      apply Fin.ext
+      simp [Fin.val_add]
+      rfl
   | west =>
       exfalso
       simp [fkIsingSquareDirectionAvailable, u, hu0, hdir] at havail
@@ -468,6 +473,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_ordinary_path_exact
       · rw [hqSupport] at hpSupport
         simp only [fkIsingSquareWiredForwardRingSlotWord] at hpSupport
         rw [List.ofFn_succ'] at hpSupport
+        rw [SimpleGraph.Walk.support_copy]
         simpa [fkIsingSquareWiredOrdinaryBondSlotVertexWord,
           base, fkIsingSquareWiredBondArcBase, hccw, u, dir,
           fkIsingSquareWiredDartSlot, fkIsingSquareBondMate,
@@ -505,6 +511,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_ordinary_path_exact
         simpa [p'] using hp
       · rw [SimpleGraph.Walk.support_reverse, hqSupport] at hpSupport
         rw [fkIsingSquareWiredForwardRingSlotWord_reverse] at hpSupport
+        rw [SimpleGraph.Walk.support_copy]
         simpa [fkIsingSquareWiredOrdinaryBondSlotVertexWord,
           base, fkIsingSquareWiredBondArcBase, hccw, hclock, u, dir,
           fkIsingSquareWiredDartSlot, fkIsingSquareBondMate,

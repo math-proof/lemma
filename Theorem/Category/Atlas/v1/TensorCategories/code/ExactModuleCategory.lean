@@ -3,7 +3,25 @@ module
 public import Mathlib
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory
-public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part3
+public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+public import Abbrev.v1.Atlas.TensorCategories.code.FiniteAbelianCategoryDef
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+public import Mathlib.CategoryTheory.Limits.Preserves.Finite
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.CategoryTheory.Simple
+public import Mathlib.CategoryTheory.Preadditive.Schur
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.CategoryTheory.Noetherian
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Class.CategoryTheory.ExactModuleCategory.QuasiFrobeniusProperty.Type.Category
+public import Instance.Injective.Type
+public import Instance.Projective.Type
+public import Class.CategoryTheory.ExactModuleCategory.ModuleRigidityCompat.Type.Category.MonoidalCategory.LeftRigidCategory.Type.Category.ExactModuleCategory
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part2
 
 public section

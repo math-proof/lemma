@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor
-public import Class.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Def.v1.Atlas.TensorCategories.code.ChevalleyProperty
+public import Class.CategoryTheory.IsPointedTensorCategory
 set_option maxHeartbeats 400000
 
 open CategoryTheory MonoidalCategory CategoryTheory.Limits

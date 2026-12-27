@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part6
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part7
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part7
 
@@ -21,6 +24,6 @@ open BigOperators Finset
     (L : ℕ) [Fact (2 < L)] (d : ons_Dart L)
     (atoms : List (ons_DecFirstReturnAtom L d)) :
     (ons_decFirstReturnAtomsEquivFactorList L d atoms).1 =
-      ons_decFirstReturnAtomsSegments d atoms := rfl
+      ons_decFirstReturnAtomsSegments d atoms := by unfold ons_decFirstReturnAtomsEquivFactorList; rfl
 
 end StatMech.Onsager

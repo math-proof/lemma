@@ -5,7 +5,7 @@ public import Theorem.Analysis.MeasureTheory.Section_1_3_2.Part8
 set_option doc.verso.suggestions false
 
 
-public section
+@[expose] public section
 
 /-- Remark 1.3.10: The inverse image of a Lebesgue measurable set by a measurable function
     need not be Lebesgue measurable.

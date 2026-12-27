@@ -262,7 +262,6 @@ theorem wiredFiniteMeasure_fkExistsOpenWalk_le (n m : ℕ) (hd : 0 < d) {p q : �
       have hstep := Finset.single_le_sum
         (f := fun w => (extendEdge d n ⁻¹' wordEvent (fkExtWord m hd w) m).indicator (fun _ => (1 : ℝ)) ω)
         (fun i _ => Set.indicator_nonneg (fun _ _ => zero_le_one) ω) hmem
-      simp only [] at hstep
       rwa [Set.indicator_of_mem hωmem] at hstep
     · rw [Set.indicator_of_notMem hω]
       exact Finset.sum_nonneg (fun w _ => Set.indicator_nonneg (fun _ _ => zero_le_one) ω)

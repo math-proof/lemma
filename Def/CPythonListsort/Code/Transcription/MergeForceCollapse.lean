@@ -30,7 +30,7 @@ def mergeForceCollapseOutOfFuel (state : MergeState κ ν) :
     MergeForceCollapseResult κ ν :=
   { state := state, returnCode := -1, fuelExhausted := true }
 
-def fromMergeAt (result : MergeAtResult κ ν) :
+def MergeForceCollapseResult.fromMergeAt (result : MergeAtResult κ ν) :
     MergeForceCollapseResult κ ν :=
   { state := result.state
     returnCode := result.returnCode
@@ -78,7 +78,7 @@ def mergeForceCollapseLoop? :
                 if merged.returnCode = 0 ∧ !merged.fuelExhausted then
                   mergeForceCollapseLoop? fuel merged.state
                 else
-                  some (fromMergeAt merged)
+                  some (MergeForceCollapseResult.fromMergeAt merged)
       else
         some (mergeForceCollapseSuccess state)
 

@@ -8,6 +8,8 @@ public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopLeftSafety
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopRightSafety
 public import Def.CPythonListsort.Code.Assembly.MergeLoSafety.Part4
+public import Structure.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part4
+public import Structure.CPythonListsort.MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant.MergeLoCorePost.EqResultExecutionSomeResult.EqReturnCodeResult0.EqFuelExhaustedResultFalse.MovementTraceSafeHasAccessAccessTraceMovementAccessOnlyMergeMovementFrameExecution.EqEraseExecutionReference.LeTempTotalSizeCellsAStateResult.TempStorageInvA_AllocedStateResult.Live.ValuesModeInvariantHasValuesA_DataStateResult.MergeLoStableFrameOriginStateResult.MergeLoStorageFrameOriginStateResult
 /-!
 # `merge_lo` lockstep safety
 
@@ -48,7 +50,8 @@ structure MergeLoInitialStage
     SortSlice.ValuesModeInvariant call.state.a.hasValues call.state.data
   allocationPost : MergeGetmemStoragePost call.state
     (BitVec.ofNat 64 call.na) (mergeLoAllocated call)
-  copyPost : MainToTempMemcpyPost (.lo .initialDataToTemp)
+  copyPost : TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainToTempMemcpyPost
+    (.lo .initialDataToTemp)
     mergeLoInitialDataToTempPermit call.na (mergeLoAllocated call).state copied
     0 call.ssa
   initialInvariant : MergeLoMachineInvariant (mergeLoAllocated call).state call.na

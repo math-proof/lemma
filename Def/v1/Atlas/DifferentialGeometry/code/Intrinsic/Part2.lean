@@ -32,9 +32,7 @@ open Matrix Finset BigOperators
 
 variable {n : ℕ}
 
-namespace ChristoffelSymbols
-
-namespace ChristoffelFromMetric
+namespace MovingFrame
 
 open ChristoffelSymbols
 
@@ -75,6 +73,10 @@ def metricPartialDeriv (patch : HypersurfacePatch n)
     (x : Fin n → ℝ) (j : Fin n) : Matrix (Fin n) (Fin n) ℝ :=
   matrixPartialDeriv (firstFundamentalForm patch) x j
 
+end MovingFrame
+
+namespace NormalCoordinates
+
 def transformedMetricLinear
     (G B : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Bᵀ * G * B
@@ -83,9 +85,21 @@ def metricDerivAfterQuadraticChange
     (S T : Fin n → Fin n → Fin n → ℝ) (i j k : Fin n) : ℝ :=
   S i j k - T i j k - T j i k
 
+end NormalCoordinates
+
+namespace RiemannIntrinsic
+
+open MovingFrame
+
 def riemannCurvature (patch : HypersurfacePatch n)
     (x : Fin n → ℝ) (i j k s : Fin n) : ℝ :=
   riemannCurvatureMatrix patch x j k i s
+
+end RiemannIntrinsic
+
+namespace GaussEquation
+
+open ChristoffelSymbols
 
 noncomputable def riemannCurvature {n : ℕ} (patch : HypersurfacePatch n)
     (x : Fin n → ℝ) (i j k s : Fin n) : ℝ :=
@@ -103,6 +117,10 @@ noncomputable def thirdDerivTangComp (patch : HypersurfacePatch n)
   ((firstFundamentalForm patch x)⁻¹ *ᵥ
     (fun l => (thirdPartialDeriv patch x i j k) ⬝ᵥ (patch.partialDeriv x l))) s
 
+end GaussEquation
+
+namespace IntrinsicCurvatures
+
 noncomputable def exteriorPowerShapeOp (patch : HypersurfacePatch n)
     (x : Fin n → ℝ) (i j k s : Fin n) : ℝ :=
   shapeOperator patch x i k * shapeOperator patch x j s -
@@ -112,6 +130,5 @@ noncomputable def exteriorPowerShapeOpMatrix (patch : HypersurfacePatch n)
     (x : Fin n → ℝ) : Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ :=
   Matrix.of (fun p q => exteriorPowerShapeOp patch x p.1 p.2 q.1 q.2)
 
-end ChristoffelFromMetric
-end ChristoffelSymbols
+end IntrinsicCurvatures
 end

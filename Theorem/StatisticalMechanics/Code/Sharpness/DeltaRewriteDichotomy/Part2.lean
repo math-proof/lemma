@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaRewrite
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingDichotomy.Part2

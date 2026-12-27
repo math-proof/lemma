@@ -5,7 +5,7 @@ public import Theorem.Analysis.MeasureTheory.Section_1_3_2.Part4
 set_option doc.verso.suggestions false
 
 
-public section
+@[expose] public section
 
 /-- Binary digit extraction: bⱼ(x) = ⌊2^j · x⌋ mod 2.
     For x ∈ \[0,1), this extracts the j-th binary digit.

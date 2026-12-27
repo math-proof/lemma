@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.Basics.Part6
+public meta import Def.Combinatorics.Enumerative.Partition.Basics.Part6
 open Nat Finset BigOperators PowerSeries
 open scoped PowerSeries.WithPiTopology
 

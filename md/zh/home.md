@@ -29,6 +29,7 @@
   - [旋转位置编码 RoPE 的 恒等式验证](md/arxiv/rope/旋转位置编码RoPE的Lean4恒等式验证.md)
   - [滑动窗口下KV-Cache正确性验证](md/arxiv/kv_cache/滑动窗口下KV-Cache正确性验证.md)
 * [Tensor](../?lemma=Tensor) 形式化张量演算，语义上与 **torch.Tensor** 对齐，用于深度学习算法的形式化表述与验证
+  - [Hugging Face Transformers 模型相关 arXiv 论文解读](md/arxiv/myhz0606/)
 * [Random](../?lemma=Random) 概率论与随机过程，例：
   - [独立高斯之和](../?lemma=Random.Distributed_GaussianRealSumS.All_Distributed_GaussianReal_SquareGet.All_IndepGetS)、[𝒳²(n)](../?lemma=Random.DistributedSum_Square_ChiSquare.All_Distributed_GaussianReal01.All_IndepGetS)、[Fisher](../?lemma=Random.Distributed_FisherReal_Mul_Sub_1.All_And_Distributed_GaussianReal_Square.Gt_1.Gt_1)、[弱大数定律](../?lemma=Random.EqLim_Prob_BraceLtAbsSubDivSum_Get.All_EqVar_Get.All_EqExpect_Get.All_IndepGetS.All_MemLp_2Pi.All_PSpacePiGet)、[克拉默](../?lemma=Random.SatisfiesLDP_EmpiricalMeanLawPi_CramerRateFromSanov.of.All_BddAbove.HasFiniteMGF)
   - [朴素贝叶斯文档分类](../?lemma=Random.ArgMax_Prob_CondGetS.eq.ArgMax_Mul_Prod_Prob_CondGetS.All_FunctionLt0_Function_CondIndepGetS)

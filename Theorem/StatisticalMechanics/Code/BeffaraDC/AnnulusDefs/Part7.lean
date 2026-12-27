@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part5
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
@@ -24,7 +26,9 @@ namespace StatMech
 
 namespace BeffaraDC
 
-@[simp] theorem diagReflIso_apply (x : Site 2) : diagReflIso x = diagReflFun x := rfl
+@[simp] theorem diagReflIso_apply (x : Site 2) : diagReflIso x = diagReflFun x := by
+  unfold diagReflIso
+  rfl
 
 
 end BeffaraDC

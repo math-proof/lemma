@@ -29,11 +29,13 @@ open AlgebraicTopology
 noncomputable section
 
 /-- The continuous inclusion `A ↪ X` of a subspace, as a morphism in `TopCat`. -/
+@[expose]
 def subspaceTopInclusion {X : Type} [TopologicalSpace X] (A : Set X) :
     TopCat.of A ⟶ TopCat.of X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
 
 /-- The chain map `C_*(A; ℤ) → C_*(X; ℤ)` induced by the subspace inclusion `A ↪ X`. -/
+@[expose]
 def subspaceChainInclusion (X : Type) [TopologicalSpace X] (A : Set X) :
     singularChainZ.obj (TopCat.of A) ⟶ singularChainZ.obj (TopCat.of X) :=
   singularChainZ.map (subspaceTopInclusion A)

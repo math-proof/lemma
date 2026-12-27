@@ -17,7 +17,6 @@ namespace CPythonListsort
 /--
 [PendingRunsCover.mergeAdjacent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeAtPreservation.lean)
 -/
-@[path]
 public lemma PendingRunsCover.mergeAdjacent
   {cursor limit : Nat}
   {before after : List PendingRun}
@@ -69,7 +68,6 @@ namespace CPythonListsort
 /--
 [PendingRunsCover.pair_spec](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeAtPreservation.lean)
 -/
-@[path]
 public lemma PendingRunsCover.pair_spec
   {cursor limit : Nat}
   {before after : List PendingRun}
@@ -99,7 +97,6 @@ namespace CPythonListsort
 /--
 [PendingLayout.pairFits](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeAtPreservation.lean)
 -/
-@[path]
 public lemma PendingLayout.pairFits
   {κ : Type u}
   {ν : Type v}
@@ -114,7 +111,7 @@ public lemma PendingLayout.pairFits
   left.len.toNat + right.len.toNat < 2 ^ 63 := by
 -- proof
   obtain ⟨hlistNonnegative, _, hscanned, hcover⟩ := hlayout
-  have htotal := hcover.totalLength
+  have htotal := List.Atlas.CPythonListsort.Code.Policy.PendingLayout hcover
   rw [hsplit] at htotal
   simp only [List.map_append, List.map_cons, List.sum_append, List.sum_cons] at htotal
   have hpairLe : left.len.toNat + right.len.toNat ≤ scanned := by
@@ -132,7 +129,6 @@ namespace CPythonListsort
 /--
 [Array.toList_set_eraseIdx_adjacent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeAtPreservation.lean)
 -/
-@[path]
 public lemma Array.toList_set_eraseIdx_adjacent
   {α : Type u}
   {xs : Array α}
@@ -162,7 +158,6 @@ variable {κ : Type u} {ν : Type v}
 [pendingLayout_after_mergeAdjacent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeAtPreservation.lean)
 transport `PendingLayout`; merge data and comparator behavior are irrelevant.
 -/
-@[path]
 private theorem pendingLayout_after_mergeAdjacent
   (state state' : MergeState κ ν) (scanned : Nat)
   (before after : List PendingRun) (left right : PendingRun)
@@ -196,7 +191,6 @@ namespace CPythonListsort
 /--
 [mergeAt_preserves_pendingLayout](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeAtPreservation.lean)
 -/
-@[path]
 public lemma mergeAt_preserves_pendingLayout
   {κ : Type u}
   {ν : Type v}

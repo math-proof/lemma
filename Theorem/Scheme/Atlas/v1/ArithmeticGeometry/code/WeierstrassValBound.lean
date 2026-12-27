@@ -101,17 +101,21 @@ public theorem rhs_norm_le_one
     rw [norm_pow]; exact le_trans (pow_le_pow_left₀ (norm_nonneg _) hx_le 3) (one_pow 3).le
   have h2 : ‖a₂ * x ^ 2‖ ≤ 1 := by
     rw [norm_mul, norm_pow]
-    calc ‖a₂‖ * ‖x‖ ^ 2 ≤ 1 * 1 ^ 2 := by
-      apply mul_le_mul hn₂ (pow_le_pow_left₀ (norm_nonneg _) hx_le 2) (pow_nonneg (norm_nonneg _) _) zero_le_one
+    calc
+      ‖a₂‖ * ‖x‖ ^ 2 ≤ 1 * 1 ^ 2 := by
+        apply mul_le_mul hn₂ (pow_le_pow_left₀ (norm_nonneg _) hx_le 2) (pow_nonneg (norm_nonneg _) _) zero_le_one
       _ = 1 := by ring
   have h3 : ‖a₄ * x‖ ≤ 1 := by
     rw [norm_mul]
-    calc ‖a₄‖ * ‖x‖ ≤ 1 * 1 := by
-      apply mul_le_mul hn₄ hx_le (norm_nonneg _) zero_le_one
+    calc
+      ‖a₄‖ * ‖x‖ ≤ 1 * 1 := by
+        apply mul_le_mul hn₄ hx_le (norm_nonneg _) zero_le_one
       _ = 1 := one_mul 1
-  calc ‖x ^ 3 + a₂ * x ^ 2 + a₄ * x + a₆‖
+  calc
+    ‖x ^ 3 + a₂ * x ^ 2 + a₄ * x + a₆‖
     ≤ max (max (max ‖x ^ 3‖ ‖a₂ * x ^ 2‖) ‖a₄ * x‖) ‖a₆‖ := by
-      calc ‖x ^ 3 + a₂ * x ^ 2 + a₄ * x + a₆‖
+      calc
+        ‖x ^ 3 + a₂ * x ^ 2 + a₄ * x + a₆‖
         ≤ max ‖x ^ 3 + a₂ * x ^ 2 + a₄ * x‖ ‖a₆‖ := Padic.nonarchimedean _ _
         _ ≤ max (max ‖x ^ 3 + a₂ * x ^ 2‖ ‖a₄ * x‖) ‖a₆‖ := by
           apply max_le_max_right; exact Padic.nonarchimedean _ _
@@ -139,16 +143,18 @@ public theorem rhs_norm_eq_cube
 -- proof
   have h_a2x2 : ‖a₂ * x ^ 2‖ < ‖x ^ 3‖ := by
     rw [norm_mul, norm_pow, norm_pow]
-    calc ‖a₂‖ * ‖x‖ ^ 2 ≤ 1 * ‖x‖ ^ 2 := by
-      apply mul_le_mul_of_nonneg_right hn₂ (pow_nonneg (norm_nonneg _) _)
+    calc
+      ‖a₂‖ * ‖x‖ ^ 2 ≤ 1 * ‖x‖ ^ 2 := by
+        apply mul_le_mul_of_nonneg_right hn₂ (pow_nonneg (norm_nonneg _) _)
       _ = ‖x‖ ^ 2 := one_mul _
       _ < ‖x‖ ^ 3 := by
         rw [show ‖x‖ ^ 3 = ‖x‖ ^ 2 * ‖x‖ from by ring]
         exact lt_mul_of_one_lt_right (pow_pos (by linarith) 2) hx_gt
   have h_a4x : ‖a₄ * x‖ < ‖x ^ 3‖ := by
     rw [norm_mul, norm_pow]
-    calc ‖a₄‖ * ‖x‖ ≤ 1 * ‖x‖ := by
-      apply mul_le_mul_of_nonneg_right hn₄ (norm_nonneg _)
+    calc
+      ‖a₄‖ * ‖x‖ ≤ 1 * ‖x‖ := by
+        apply mul_le_mul_of_nonneg_right hn₄ (norm_nonneg _)
       _ = ‖x‖ := one_mul _
       _ < ‖x‖ ^ 3 := by nlinarith [sq_nonneg ‖x‖]
   have h_a6 : ‖a₆‖ < ‖x ^ 3‖ := by
@@ -212,16 +218,18 @@ public theorem weierstrass_valuation_bound_proof
     have hRHS_le := rhs_norm_le_one hn₂ hn₄ hn₆ hx_le
     have h_a1xy : ‖a₁ * x * y‖ < ‖y ^ 2‖ := by
       rw [norm_mul, norm_mul, norm_pow]
-      calc ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * 1 * ‖y‖ := by
-        apply mul_le_mul_of_nonneg_right
-        · exact mul_le_mul hn₁ hx_le (norm_nonneg _) zero_le_one
-        · exact norm_nonneg _
+      calc
+        ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * 1 * ‖y‖ := by
+          apply mul_le_mul_of_nonneg_right
+          · exact mul_le_mul hn₁ hx_le (norm_nonneg _) zero_le_one
+          · exact norm_nonneg _
         _ = ‖y‖ := by ring
         _ < ‖y‖ ^ 2 := by nlinarith [sq_nonneg ‖y‖]
     have h_a3y : ‖a₃ * y‖ < ‖y ^ 2‖ := by
       rw [norm_mul, norm_pow]
-      calc ‖a₃‖ * ‖y‖ ≤ 1 * ‖y‖ := by
-        apply mul_le_mul_of_nonneg_right hn₃ (norm_nonneg _)
+      calc
+        ‖a₃‖ * ‖y‖ ≤ 1 * ‖y‖ := by
+          apply mul_le_mul_of_nonneg_right hn₃ (norm_nonneg _)
         _ = ‖y‖ := one_mul _
         _ < ‖y‖ ^ 2 := by nlinarith [sq_nonneg ‖y‖]
     have hLHS : ‖y ^ 2 + a₁ * x * y + a₃ * y‖ = ‖y‖ ^ 2 := by
@@ -237,19 +245,22 @@ public theorem weierstrass_valuation_bound_proof
     have hLHS_le : ‖y ^ 2 + a₁ * x * y + a₃ * y‖ ≤ ‖x‖ := by
       have h1 : ‖y ^ 2‖ ≤ ‖x‖ := by
         rw [norm_pow]
-        calc ‖y‖ ^ 2 ≤ 1 ^ 2 := by
-          exact pow_le_pow_left₀ (norm_nonneg _) hy_le 2
+        calc
+          ‖y‖ ^ 2 ≤ 1 ^ 2 := by
+            exact pow_le_pow_left₀ (norm_nonneg _) hy_le 2
           _ = 1 := one_pow 2
           _ ≤ ‖x‖ := le_of_lt hx_gt
       have h2 : ‖a₁ * x * y‖ ≤ ‖x‖ := by
         rw [norm_mul, norm_mul]
-        calc ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * ‖x‖ * 1 := by
-          gcongr
+        calc
+          ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * ‖x‖ * 1 := by
+            gcongr
           _ = ‖x‖ := by ring
       have h3 : ‖a₃ * y‖ ≤ ‖x‖ := by
         rw [norm_mul]
-        calc ‖a₃‖ * ‖y‖ ≤ 1 * 1 := by
-          apply mul_le_mul hn₃ hy_le (norm_nonneg _) zero_le_one
+        calc
+          ‖a₃‖ * ‖y‖ ≤ 1 * 1 := by
+            apply mul_le_mul hn₃ hy_le (norm_nonneg _) zero_le_one
           _ = 1 := one_mul 1
           _ ≤ ‖x‖ := le_of_lt hx_gt
       calc ‖y ^ 2 + a₁ * x * y + a₃ * y‖
@@ -274,13 +285,15 @@ public theorem weierstrass_valuation_bound_proof
         exact pow_le_pow_left₀ (norm_nonneg _) hyx 2
       have h2 : ‖a₁ * x * y‖ ≤ ‖x‖ ^ 2 := by
         rw [norm_mul, norm_mul]
-        calc ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * ‖x‖ * ‖x‖ := by
-          gcongr
+        calc
+          ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * ‖x‖ * ‖x‖ := by
+            gcongr
           _ = ‖x‖ ^ 2 := by ring
       have h3 : ‖a₃ * y‖ ≤ ‖x‖ ^ 2 := by
         rw [norm_mul]
-        calc ‖a₃‖ * ‖y‖ ≤ 1 * ‖x‖ := by
-          apply mul_le_mul hn₃ hyx (norm_nonneg _) zero_le_one
+        calc
+          ‖a₃‖ * ‖y‖ ≤ 1 * ‖x‖ := by
+            apply mul_le_mul hn₃ hyx (norm_nonneg _) zero_le_one
           _ = ‖x‖ := one_mul _
           _ ≤ ‖x‖ ^ 2 := by nlinarith
       calc ‖y ^ 2 + a₁ * x * y + a₃ * y‖
@@ -297,17 +310,19 @@ public theorem weierstrass_valuation_bound_proof
     linarith
   have h_a1xy_lt : ‖a₁ * x * y‖ < ‖y ^ 2‖ := by
     rw [norm_mul, norm_mul, norm_pow]
-    calc ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * ‖x‖ * ‖y‖ := by
-      apply mul_le_mul_of_nonneg_right
-      · exact mul_le_mul_of_nonneg_right hn₁ (norm_nonneg _)
-      · exact norm_nonneg _
+    calc
+      ‖a₁‖ * ‖x‖ * ‖y‖ ≤ 1 * ‖x‖ * ‖y‖ := by
+        apply mul_le_mul_of_nonneg_right
+        · exact mul_le_mul_of_nonneg_right hn₁ (norm_nonneg _)
+        · exact norm_nonneg _
       _ = ‖x‖ * ‖y‖ := by ring
       _ < ‖y‖ * ‖y‖ := by nlinarith
       _ = ‖y‖ ^ 2 := by ring
   have h_a3y_lt : ‖a₃ * y‖ < ‖y ^ 2‖ := by
     rw [norm_mul, norm_pow]
-    calc ‖a₃‖ * ‖y‖ ≤ 1 * ‖y‖ := by
-      apply mul_le_mul_of_nonneg_right hn₃ (norm_nonneg _)
+    calc
+      ‖a₃‖ * ‖y‖ ≤ 1 * ‖y‖ := by
+        apply mul_le_mul_of_nonneg_right hn₃ (norm_nonneg _)
       _ = ‖y‖ := one_mul _
       _ < ‖y‖ ^ 2 := by nlinarith [sq_nonneg ‖y‖]
   have hLHS : ‖y ^ 2 + a₁ * x * y + a₃ * y‖ = ‖y‖ ^ 2 := by

@@ -1,4 +1,5 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalSeries
 public import Theorem.StatisticalMechanics.Code.Onsager.MvSeriesAnalyticUniqueness.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationMiddleBalanced
 
@@ -224,7 +225,7 @@ theorem ons_detWalkRoot_decMiddleBalanced_affine
       (∑ loop ∈ ons_loopSetBoth (n := n + 1) e r,
         ons_loopWeight Mt loop) = 0 := by
     intro n
-    simpa only [e, r, Mt, ons_decMiddleAugRev] using
+    simpa only [e, r, Mt, ons_decMiddleAugRev, zero_add] using
       ons_decMiddleBalanced_lemma5
         (n := n + 1) L decWeight omega t lambda
         homega hI hlambda site e
@@ -238,7 +239,7 @@ theorem ons_detWalkRoot_decMiddleBalanced_affine
             (∃ i, loop i = r) ∧ ¬ ∃ j, loop j = e),
           ons_loopWeight Mt loop := by
     intro n
-    simpa only [e, r, Mt, ons_decMiddleAugRev] using
+    simpa only [e, r, Mt, ons_decMiddleAugRev, zero_add] using
       ons_matrixLoopSum_orientation_symm_of_loopRev
         (n := n + 1) (ons_decMiddleAugRev L)
         (ons_decMiddleAugRev_involutive L) Mt

@@ -259,7 +259,7 @@ private lemma unitIsSimple_eq
 -- given
   (hIndecomp : Indecomposable (𝟙_ C)) :
 -- imply
-  Simple (𝟙_ C) where mono_isIso_iff_nonzero {Y} f := by
+  Simple (𝟙_ C) := by
 -- proof
   apply TensorCategories.unitIsSimple C hIndecomp
 

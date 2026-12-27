@@ -22,6 +22,7 @@ public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds.Part5
 public section
 
 namespace Hypersurface
+open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 

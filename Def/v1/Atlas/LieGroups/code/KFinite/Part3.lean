@@ -58,6 +58,7 @@ def subrepresentation
       (Continuous.prodMk continuous_fst
         (continuous_subtype_val.comp continuous_snd))
 
+@[expose]
 def IsotypicComponent [IsTopologicalGroup G]
     {Wσ : Type*} [AddCommGroup Wσ] [Module ℂ Wσ] [TopologicalSpace Wσ]
     (π : ContinuousRep G V) (K : Subgroup G)

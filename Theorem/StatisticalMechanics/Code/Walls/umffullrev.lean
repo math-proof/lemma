@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.GaussBonnet.Part2
+import all Def.StatisticalMechanics.Code.Lattice.GaussBonnet.Part4
+import all Def.StatisticalMechanics.Code.Walls.umffullrev
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10

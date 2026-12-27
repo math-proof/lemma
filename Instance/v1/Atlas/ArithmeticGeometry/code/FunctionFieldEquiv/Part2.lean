@@ -13,7 +13,8 @@ module
 public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part10
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CurveTheory
-public import Structure.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv.Part2
+public import Instance.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv
+public import Structure.ArithmeticGeometry.Thm19_2.FunctionFieldCat.Hom.FunctionCarrierS
 public import Instance.Category.FunctionFieldCat
 @[expose] public section
 

@@ -32,6 +32,7 @@ variable {d : ℕ}
 
 namespace Flc2Witness
 
+@[expose]
 def starG : SimpleGraph (Fin 4) := SimpleGraph.fromRel starE
 
 end Flc2Witness

@@ -23,7 +23,7 @@ universe u
 
 /-- The *absolute Galois group* $\mathrm{Gal}(\bar k / k)$ of a field $k$: ring automorphisms of an
 algebraic closure of $k$. -/
-abbrev AbsGaloisGroup (k : Type u) [Field k] : Type u :=
+abbrev TorsorIffJacobian.AbsGaloisGroup (k : Type u) [Field k] : Type u :=
   AlgebraicClosure k ≃+* AlgebraicClosure k
 
 end

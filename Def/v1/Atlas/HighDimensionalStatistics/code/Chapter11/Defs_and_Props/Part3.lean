@@ -12,7 +12,7 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part2
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part2
 
 @[expose] public section
 

@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
 public import Theorem.StatisticalMechanics.Code.FrontierA.PermCycleQuotientCount.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3

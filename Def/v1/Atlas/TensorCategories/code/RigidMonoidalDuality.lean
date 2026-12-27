@@ -44,6 +44,10 @@ def prop_1_10_4_left_iso {X₁ X₂ Y : C}
     (p₁ : ExactPairing X₁ Y) (p₂ : ExactPairing X₂ Y) : X₁ ≅ X₂ :=
   leftDualIso p₁ p₂
 
+end Prop_1_10_4
+
+section Prop_1_10_9
+
 /-- Proposition 1.10.9 (i, first equivalence): `Hom(U ⊗ V, W) ≃ Hom(U, W ⊗ V')` for an
 exact pairing `(V, V')`. -/
 def prop_1_10_9_right (U V V' W : C) [ExactPairing V V'] :

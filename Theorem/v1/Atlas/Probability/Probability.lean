@@ -19,7 +19,11 @@ public import Theorem.Measure.Atlas.v1.Probability.code.StrongLaw
 public import Theorem.Measure.Atlas.v1.Probability.code.UIConvergenceEquiv
 public import Theorem.Measure.Atlas.v1.Probability.code.WaldEquation
 public import Def.Probability.AeCauchyFromKMI
-public import Structure.v1.Atlas.Probability.code.BackwardsMartingales.Part2
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Def.Probability.BackwardsMartingales
+public import Structure.TheoryOfProbability3.IsBackwardsMartingale.Integrable.All.All_MEq_Get
 public import Lemma.Measure.Atlas.v1.Probability.code.BackwardsMartingales
 public import Theorem.Measure.Atlas.v1.Probability.code.BallotTheorem
 public import Theorem.Measure.Atlas.v1.Probability.code.Blumenthal01

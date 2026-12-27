@@ -18,10 +18,10 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace ContCrossedHom
+namespace GaloisCohomology.ContCrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
-    [TopologicalSpace G] [TopologicalSpace A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
+    [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
 
 /-- Continuous crossed homomorphisms form an additive commutative group. -/
 instance : AddCommGroup (ContCrossedHom G A) where
@@ -36,4 +36,4 @@ instance : AddCommGroup (ContCrossedHom G A) where
   nsmul := nsmulRec
   zsmul := zsmulRec
 
-end ContCrossedHom
+end GaloisCohomology.ContCrossedHom

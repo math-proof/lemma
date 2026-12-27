@@ -6,7 +6,6 @@ open BoundedInterval
 
 public section
 
-@[ext]
 /-!
 # Introduction to Measure Theory, Section 1.1.3: Connections with the Riemann integral
 

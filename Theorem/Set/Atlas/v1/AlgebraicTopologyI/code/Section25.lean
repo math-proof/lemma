@@ -4,50 +4,35 @@ public import Mathlib
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section25.Part3
 
 public section
+open CategoryTheory MonoidalCategory Limits
 
-open CategoryTheory MonoidalCategory Limits AcyclicModels in TensorChainComplex
-open AcyclicModels CategoryTheory
-open AlgebraicTopology
-
+noncomputable section
 
 namespace TensorChainComplex
 
-/--
-[moduleCat_free_resolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem moduleCat_free_resolution
-  {R : Type}
-  [CommRing R]
-  [IsPrincipalIdealRing R]
-  {M : ModuleCat.{0} R} :
--- imply
-  Nonempty (ProjectiveResolution M) :=
--- proof
-  HasProjectiveResolution.out
+variable (R : Type) [CommRing R]
+variable [IsPrincipalIdealRing R]
+
 set_option linter.unusedSectionVars false in
-/- The Künneth decomposition isomorphism at the level of homology: for chain complexes
-$C, D$ of $R$-modules over a PID $R$ with $C$ free, the homology of the tensor product
-splits as a direct sum
-$$H_n(C \otimes D) \;\cong\; \bigoplus_{p + q = n} H_p(C) \otimes H_q(D)
-\;\oplus\; \bigoplus_{p + q = n - 1} \mathrm{Tor}_1(H_p(C), H_q(D)).$$ -/
+/-- Every $R$-module $M$ admits a projective (in particular free) resolution; this is the
+existence input needed to define $\mathrm{Tor}$. -/
+theorem moduleCat_free_resolution (M : ModuleCat.{0} R) :
+    Nonempty (ProjectiveResolution M) :=
+  HasProjectiveResolution.out
+
 end TensorChainComplex
-namespace FreeResolutions
-open CategoryTheory
-
-
 namespace AcyclicModels
 
-/--
-[freeAbelianCoyoneda_map_of_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem freeAbelianCoyoneda_map_of_id
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {M X : 𝒞}
-  {φ : M ⟶ X} :
--- imply
-  (ConcreteCategory.hom ((freeAbelianCoyoneda M).map φ)) (FreeAbelianGroup.of (𝟙 M)) = FreeAbelianGroup.of φ := by
--- proof
+universe u v
+
+variable {𝒞 : Type u} [Category.{v} 𝒞]
+
+/-- The free-abelian-coyoneda functor sends $\mathrm{id}_M$ to the generator
+$\mathrm{id}_M \in \mathbb{Z}\langle \mathrm{Hom}(M, M) \rangle$, and sends $\varphi$
+applied to this generator to $\varphi \in \mathbb{Z}\langle \mathrm{Hom}(M, X) \rangle$. -/
+lemma freeAbelianCoyoneda_map_of_id {M X : 𝒞} (φ : M ⟶ X) :
+    (ConcreteCategory.hom ((freeAbelianCoyoneda M).map φ)) (FreeAbelianGroup.of (𝟙 M)) =
+    FreeAbelianGroup.of φ := by
   show (ConcreteCategory.hom (AddCommGrpCat.free.map ((coyoneda.obj (Opposite.op M)).map φ)))
     (FreeAbelianGroup.of (𝟙 M)) = _
   rw [AddCommGrpCat.free_map_coe]
@@ -55,115 +40,75 @@ public theorem freeAbelianCoyoneda_map_of_id
     (FreeAbelianGroup.of (𝟙 M)) = _
   rw [FreeAbelianGroup.map_of_apply]; simp [coyoneda]
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[freeAbelianCoyoneda_hasLiftingProperty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem freeAbelianCoyoneda_hasLiftingProperty
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {M : 𝒞}
-  {G G' : 𝒞 ⥤ AddCommGrpCat.{v}}
-  {η : G' ⟶ G}
-  {f : freeAbelianCoyoneda M ⟶ G}
--- given
-  (hM : M ∈ 𝓜)
-  (hη : IsMEpi 𝓜 η) :
--- imply
-  ∃ f' : freeAbelianCoyoneda M ⟶ G', f = f' ≫ η := by
--- proof
+/-- Lifting property of free-abelian-coyoneda functors: any natural transformation
+$f : \mathbb{Z}\langle \mathrm{Hom}(M, -)\rangle \to G$ lifts through an $\mathcal{M}$-epi
+$\eta : G' \to G$, provided $M \in \mathcal{M}$. -/
+theorem freeAbelianCoyoneda_hasLiftingProperty
+    {𝓜 : Set 𝒞} {M : 𝒞} (hM : M ∈ 𝓜)
+    {G G' : 𝒞 ⥤ AddCommGrpCat.{v}} (η : G' ⟶ G) (hη : IsMEpi 𝓜 η)
+    (f : freeAbelianCoyoneda M ⟶ G) :
+    ∃ f' : freeAbelianCoyoneda M ⟶ G', f = f' ≫ η := by
   obtain ⟨c, hc⟩ := hη M hM ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M)))
   use liftNatTrans c
   ext X : 2; apply AddCommGrpCat.hom_ext; apply FreeAbelianGroup.lift_ext; intro φ
   simp only [NatTrans.comp_app]; dsimp [liftNatTrans]
   erw [AddMonoidHom.comp_apply, FreeAbelianGroup.lift_apply_of]
   have hf_nat : (ConcreteCategory.hom (f.app X)) (FreeAbelianGroup.of φ) =
-    (ConcreteCategory.hom (G.map φ))
-      ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M))) := by
+      (ConcreteCategory.hom (G.map φ))
+        ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M))) := by
     have := congr_arg (fun h => (ConcreteCategory.hom h) (FreeAbelianGroup.of (𝟙 M)))
       (f.naturality φ)
-    simp only [ConcreteCategory.comp_apply] at this
+    change (ConcreteCategory.hom (f.app X)) ((ConcreteCategory.hom ((freeAbelianCoyoneda M).map φ)) (FreeAbelianGroup.of (𝟙 M))) = _ at this
     rw [freeAbelianCoyoneda_map_of_id] at this; exact this
   have hη_nat : (ConcreteCategory.hom (η.app X)) ((ConcreteCategory.hom (G'.map φ)) c) =
-    (ConcreteCategory.hom (G.map φ)) ((ConcreteCategory.hom (η.app M)) c) := by
+      (ConcreteCategory.hom (G.map φ)) ((ConcreteCategory.hom (η.app M)) c) := by
     have := congr_arg (fun h => (ConcreteCategory.hom h) c) (η.naturality φ)
     simp only [ConcreteCategory.comp_apply] at this; exact this
   show (ConcreteCategory.hom (f.app X)) (FreeAbelianGroup.of φ) =
     (ConcreteCategory.hom (η.app X)) ((ConcreteCategory.hom (G'.map φ)) c)
   rw [hf_nat, hη_nat, hc]
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[isMFree_hasLiftingProperty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem isMFree_hasLiftingProperty
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {F : 𝒞 ⥤ AddCommGrpCat.{v}}
-  {G G' : 𝒞 ⥤ AddCommGrpCat.{v}}
-  {η : G' ⟶ G}
-  {f : F ⟶ G}
--- given
-  (hF : IsMFree 𝓜 F)
-  (hη : IsMEpi 𝓜 η) :
--- imply
-  ∃ f' : F ⟶ G', f = f' ≫ η := by
--- proof
+/-- Lifting property of $\mathcal{M}$-free functors: any natural transformation
+$f : F \to G$ from an $\mathcal{M}$-free $F$ lifts through an $\mathcal{M}$-epi
+$\eta : G' \to G$. Generalises `freeAbelianCoyoneda_hasLiftingProperty` to arbitrary
+direct sums of corepresentables. -/
+theorem isMFree_hasLiftingProperty {𝓜 : Set 𝒞} {F : 𝒞 ⥤ AddCommGrpCat.{v}}
+    (hF : IsMFree 𝓜 F) {G G' : 𝒞 ⥤ AddCommGrpCat.{v}} (η : G' ⟶ G) (hη : IsMEpi 𝓜 η)
+    (f : F ⟶ G) : ∃ f' : F ⟶ G', f = f' ≫ η := by
   obtain ⟨ι, models, hmodels, ⟨e⟩⟩ := hF
   have hlift : ∀ i, ∃ f'_i : freeAbelianCoyoneda (models i) ⟶ G',
-    Sigma.ι (fun i => freeAbelianCoyoneda (models i)) i ≫ e.inv ≫ f = f'_i ≫ η :=
+      Sigma.ι (fun i => freeAbelianCoyoneda (models i)) i ≫ e.inv ≫ f = f'_i ≫ η :=
     fun i => freeAbelianCoyoneda_hasLiftingProperty (hmodels i) η hη _
   choose f'_i hf'_i using hlift
   use e.hom ≫ Limits.Sigma.desc f'_i
   rw [Category.assoc]
   have hdesc_comp : Limits.Sigma.desc f'_i ≫ η =
-    Limits.Sigma.desc (fun i => f'_i i ≫ η) := by
+      Limits.Sigma.desc (fun i => f'_i i ≫ η) := by
     apply Sigma.hom_ext; intro i; simp [Sigma.ι_desc_assoc, Sigma.ι_desc]
   rw [hdesc_comp]
   have hsubst : (fun i => f'_i i ≫ η) = (fun i => Sigma.ι _ i ≫ e.inv ≫ f) :=
     funext (fun i => (hf'_i i).symm)
   rw [hsubst]
   have hdesc_inv : Limits.Sigma.desc
-    (fun i => Sigma.ι _ i ≫ (e.inv ≫ f)) = e.inv ≫ f := by
+      (fun i => Sigma.ι _ i ≫ (e.inv ≫ f)) = e.inv ≫ f := by
     apply Sigma.hom_ext; intro i; simp [Sigma.ι_desc]
   rw [hdesc_inv, Iso.hom_inv_id_assoc]
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[freeAbelianCoyoneda_hasLiftingProperty_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem freeAbelianCoyoneda_hasLiftingProperty_exact
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {M : 𝒞}
-  {G' G G'' : 𝒞 ⥤ AddCommGrpCat.{v}}
-  {η : G' ⟶ G}
-  {ψ : G ⟶ G''}
-  {f : freeAbelianCoyoneda M ⟶ G}
--- given
-  (hM : M ∈ 𝓜)
-  (hExact : IsMExact 𝓜 η ψ)
-  (hf : f ≫ ψ = 0) :
--- imply
-  ∃ f' : freeAbelianCoyoneda M ⟶ G', f = f' ≫ η := by
--- proof
+/-- Exact-sequence version of the lifting property for free-abelian-coyoneda functors: in
+an $\mathcal{M}$-exact sequence $G' \xrightarrow{\eta} G \xrightarrow{\psi} G''$, any
+natural transformation $f : \mathbb{Z}\langle \mathrm{Hom}(M, -) \rangle \to G$ killed by
+$\psi$ factors through $\eta$. -/
+theorem freeAbelianCoyoneda_hasLiftingProperty_exact
+    {𝓜 : Set 𝒞} {M : 𝒞} (hM : M ∈ 𝓜)
+    {G' G G'' : 𝒞 ⥤ AddCommGrpCat.{v}} (η : G' ⟶ G) (ψ : G ⟶ G'')
+    (hExact : IsMExact 𝓜 η ψ)
+    (f : freeAbelianCoyoneda M ⟶ G) (hf : f ≫ ψ = 0) :
+    ∃ f' : freeAbelianCoyoneda M ⟶ G', f = f' ≫ η := by
   have hfM_ker : (ConcreteCategory.hom (ψ.app M))
-    ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M))) = 0 := by
+      ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M))) = 0 := by
     have := congr_arg (fun h => (ConcreteCategory.hom (h.app M)) (FreeAbelianGroup.of (𝟙 M))) hf
     simp only [NatTrans.comp_app, ConcreteCategory.comp_apply] at this
-    simpa using this
+    exact this
   obtain ⟨_, hsurj⟩ := hExact M hM
   obtain ⟨c, hc⟩ := hsurj _ hfM_ker
   use liftNatTrans c
@@ -171,47 +116,31 @@ public theorem freeAbelianCoyoneda_hasLiftingProperty_exact
   simp only [NatTrans.comp_app]; dsimp [liftNatTrans]
   erw [AddMonoidHom.comp_apply, FreeAbelianGroup.lift_apply_of]
   have hf_nat : (ConcreteCategory.hom (f.app X)) (FreeAbelianGroup.of φ) =
-    (ConcreteCategory.hom (G.map φ))
-      ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M))) := by
+      (ConcreteCategory.hom (G.map φ))
+        ((ConcreteCategory.hom (f.app M)) (FreeAbelianGroup.of (𝟙 M))) := by
     have := congr_arg (fun h => (ConcreteCategory.hom h) (FreeAbelianGroup.of (𝟙 M)))
       (f.naturality φ)
-    simp only [ConcreteCategory.comp_apply] at this
+    change (ConcreteCategory.hom (f.app X)) ((ConcreteCategory.hom ((freeAbelianCoyoneda M).map φ)) (FreeAbelianGroup.of (𝟙 M))) = _ at this
     rw [freeAbelianCoyoneda_map_of_id] at this; exact this
   have hη_nat : (ConcreteCategory.hom (η.app X)) ((ConcreteCategory.hom (G'.map φ)) c) =
-    (ConcreteCategory.hom (G.map φ)) ((ConcreteCategory.hom (η.app M)) c) := by
+      (ConcreteCategory.hom (G.map φ)) ((ConcreteCategory.hom (η.app M)) c) := by
     have := congr_arg (fun h => (ConcreteCategory.hom h) c) (η.naturality φ)
     simp only [ConcreteCategory.comp_apply] at this; exact this
   show (ConcreteCategory.hom (f.app X)) (FreeAbelianGroup.of φ) =
     (ConcreteCategory.hom (η.app X)) ((ConcreteCategory.hom (G'.map φ)) c)
   rw [hf_nat, hη_nat, hc]
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[isMFree_hasLiftingProperty_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem isMFree_hasLiftingProperty_exact
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {F : 𝒞 ⥤ AddCommGrpCat.{v}}
-  {G' G G'' : 𝒞 ⥤ AddCommGrpCat.{v}}
-  {η : G' ⟶ G}
-  {ψ : G ⟶ G''}
-  {f : F ⟶ G}
--- given
-  (hF : IsMFree 𝓜 F)
-  (hExact : IsMExact 𝓜 η ψ)
-  (hf : f ≫ ψ = 0) :
--- imply
-  ∃ f' : F ⟶ G', f = f' ≫ η := by
--- proof
+/-- Exact-sequence lifting property for $\mathcal{M}$-free functors: any natural
+transformation $f : F \to G$ from an $\mathcal{M}$-free $F$ that is killed by $\psi$
+factors through $\eta$, given $\eta, \psi$ form an $\mathcal{M}$-exact sequence. -/
+theorem isMFree_hasLiftingProperty_exact {𝓜 : Set 𝒞} {F : 𝒞 ⥤ AddCommGrpCat.{v}}
+    (hF : IsMFree 𝓜 F) {G' G G'' : 𝒞 ⥤ AddCommGrpCat.{v}} (η : G' ⟶ G) (ψ : G ⟶ G'')
+    (hExact : IsMExact 𝓜 η ψ)
+    (f : F ⟶ G) (hf : f ≫ ψ = 0) : ∃ f' : F ⟶ G', f = f' ≫ η := by
   obtain ⟨ι, models, hmodels, ⟨e⟩⟩ := hF
   have hlift : ∀ i, ∃ f'_i : freeAbelianCoyoneda (models i) ⟶ G',
-    Sigma.ι (fun i => freeAbelianCoyoneda (models i)) i ≫ e.inv ≫ f =
-      f'_i ≫ η := by
+      Sigma.ι (fun i => freeAbelianCoyoneda (models i)) i ≫ e.inv ≫ f =
+        f'_i ≫ η := by
     intro i
     apply freeAbelianCoyoneda_hasLiftingProperty_exact (hmodels i) η ψ hExact
     simp only [Category.assoc, hf, comp_zero]
@@ -219,65 +148,40 @@ public theorem isMFree_hasLiftingProperty_exact
   use e.hom ≫ Limits.Sigma.desc f'_i
   rw [Category.assoc]
   have hdesc_comp : Limits.Sigma.desc f'_i ≫ η =
-    Limits.Sigma.desc (fun i => f'_i i ≫ η) := by
+      Limits.Sigma.desc (fun i => f'_i i ≫ η) := by
     apply Sigma.hom_ext; intro i; simp [Sigma.ι_desc_assoc, Sigma.ι_desc]
   rw [hdesc_comp]
   have hsubst : (fun i => f'_i i ≫ η) = (fun i => Sigma.ι _ i ≫ e.inv ≫ f) :=
     funext (fun i => (hf'_i i).symm)
   rw [hsubst]
   have hdesc_inv : Limits.Sigma.desc
-    (fun i => Sigma.ι _ i ≫ (e.inv ≫ f)) = e.inv ≫ f := by
+      (fun i => Sigma.ι _ i ≫ (e.inv ≫ f)) = e.inv ≫ f := by
     apply Sigma.hom_ext; intro i; simp [Sigma.ι_desc]
   rw [hdesc_inv, Iso.hom_inv_id_assoc]
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[IsMExactAugmented.augmentation_isMEpi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem IsMExactAugmented.augmentation_isMEpi
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {G : AugChainComplexFunctor 𝒞}
--- given
-  (hG : IsMExactAugmented 𝓜 G) :
--- imply
-  IsMEpi 𝓜 G.augmentation := by
--- proof
+/-- The augmentation of an $\mathcal{M}$-exact augmented chain-complex functor is an
+$\mathcal{M}$-epi: extraction of the surjectivity clause from `IsMExactAugmented`. -/
+theorem IsMExactAugmented.augmentation_isMEpi {𝓜 : Set 𝒞} {G : AugChainComplexFunctor 𝒞}
+    (hG : IsMExactAugmented 𝓜 G) :
+    IsMEpi 𝓜 G.augmentation := by
   intro M hM
   exact (hG M hM).2.1
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[IsMExactAugmented.dNat_isMExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem IsMExactAugmented.dNat_isMExact
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {G : AugChainComplexFunctor 𝒞}
-  {n : ℕ}
--- given
-  (hG : IsMExactAugmented 𝓜 G) :
--- imply
-  IsMExact 𝓜 (G.dNat (n + 2) (n + 1)) (G.dNat (n + 1) n) := by
--- proof
+/-- Consecutive differentials of an $\mathcal{M}$-exact augmented functor form an
+$\mathcal{M}$-exact pair in positive degrees: extraction of the higher-exactness clause. -/
+theorem IsMExactAugmented.dNat_isMExact {𝓜 : Set 𝒞} {G : AugChainComplexFunctor 𝒞}
+    (hG : IsMExactAugmented 𝓜 G) (n : ℕ) :
+    IsMExact 𝓜 (G.dNat (n + 2) (n + 1)) (G.dNat (n + 1) n) := by
   intro M hM
   obtain ⟨hexact, _, _⟩ := hG M hM
   refine ⟨fun y => ?_, fun x hx => ?_⟩
   ·
     show ((G.chainFun.obj M).d (n + 1) n) ((G.chainFun.obj M).d (n + 2) (n + 1) y) = 0
     rw [← CategoryTheory.comp_apply
-      ((G.chainFun.obj M).d (n + 2) (n + 1))
-      ((G.chainFun.obj M).d (n + 1) n) y,
-      (G.chainFun.obj M).d_comp_d (n + 2) (n + 1) n]
-    simp
+        ((G.chainFun.obj M).d (n + 2) (n + 1))
+        ((G.chainFun.obj M).d (n + 1) n) y,
+        (G.chainFun.obj M).d_comp_d (n + 2) (n + 1) n]
+    rfl
   ·
     have hexact_at := hexact n
     rw [HomologicalComplex.exactAt_iff' (G.chainFun.obj M)
@@ -287,23 +191,11 @@ public theorem IsMExactAugmented.dNat_isMExact
     rw [ShortComplex.ab_exact_iff] at hexact_at
     exact hexact_at x hx
 
-end AcyclicModels
-
-namespace AcyclicModels
-
-/--
-[IsMExactAugmented.augmentation_dNat_isMExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem IsMExactAugmented.augmentation_dNat_isMExact
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {G : AugChainComplexFunctor 𝒞}
--- given
-  (hG : IsMExactAugmented 𝓜 G) :
--- imply
-  IsMExact 𝓜 (G.dNat 1 0) G.augmentation := by
--- proof
+/-- The differential $d_{1,0}$ and the augmentation form an $\mathcal{M}$-exact pair: the
+zero-degree exactness clause of `IsMExactAugmented`. -/
+theorem IsMExactAugmented.augmentation_dNat_isMExact {𝓜 : Set 𝒞} {G : AugChainComplexFunctor 𝒞}
+    (hG : IsMExactAugmented 𝓜 G) :
+    IsMExact 𝓜 (G.dNat 1 0) G.augmentation := by
   intro M hM
   obtain ⟨_, _, hcomp, hexact0⟩ := hG M hM
   refine ⟨fun y => ?_, fun x hx => ?_⟩
@@ -318,30 +210,32 @@ public theorem IsMExactAugmented.augmentation_dNat_isMExact
 
 end AcyclicModels
 
-/--
-[AcyclicModels.acyclic_models_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem AcyclicModels.acyclic_models_existence
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {F_aug G_aug : AugChainComplexFunctor 𝒞}
-  {θ : F_aug.target ⟶ G_aug.target}
--- given
-  (hF_free : ∀ n : ℕ, IsMFree 𝓜 (F_aug.componentFun n))
-  (hG_exact : IsMExactAugmented 𝓜 G_aug)
-  (hF_d_aug : F_aug.dNat 1 0 ≫ F_aug.augmentation = 0) :
--- imply
-  ∃ Φ : F_aug.chainFun ⟶ G_aug.chainFun, Covers F_aug G_aug Φ θ := by
--- proof
+open AcyclicModels CategoryTheory in
+/-- **Acyclic Models — existence**. Given an $\mathcal{M}$-free augmented chain functor
+$F$ and an $\mathcal{M}$-exact augmented chain functor $G$, any natural transformation
+$\theta$ between their targets is covered by a chain map $F \to G$. The proof builds the
+chain map degree-by-degree using the lifting properties of $\mathcal{M}$-free functors. -/
+theorem AcyclicModels.acyclic_models_existence
+    {𝒞 : Type u} [Category.{v} 𝒞]
+    (𝓜 : Set 𝒞)
+    (F_aug G_aug : AugChainComplexFunctor 𝒞)
+    (θ : F_aug.target ⟶ G_aug.target)
+    (hF_free : ∀ n : ℕ, IsMFree 𝓜 (F_aug.componentFun n))
+    (hG_exact : IsMExactAugmented 𝓜 G_aug)
+    (hF_d_aug : F_aug.dNat 1 0 ≫ F_aug.augmentation = 0) :
+    ∃ Φ : F_aug.chainFun ⟶ G_aug.chainFun, Covers F_aug G_aug Φ θ := by
+
   obtain ⟨φ₀, hφ₀⟩ := isMFree_hasLiftingProperty (hF_free 0)
     G_aug.augmentation (hG_exact.augmentation_isMEpi) (F_aug.augmentation ≫ θ)
+
   have hzero1 : (F_aug.dNat 1 0 ≫ φ₀) ≫ G_aug.augmentation = 0 := by
-    rw [Category.assoc, ← hφ₀, ← Category.assoc, hF_d_aug, zero_comp]
+    rw [Category.assoc, ← hφ₀]
+    exact (Category.assoc _ _ _).symm.trans (by rw [hF_d_aug, zero_comp])
   obtain ⟨φ₁, hφ₁⟩ := isMFree_hasLiftingProperty_exact (hF_free 1)
     (G_aug.dNat 1 0) G_aug.augmentation
     hG_exact.augmentation_dNat_isMExact
     (F_aug.dNat 1 0 ≫ φ₀) hzero1
+
   have ind_step : ∀ (n : ℕ)
     (φ_n : F_aug.componentFun n ⟶ G_aug.componentFun n)
     (φ_np1 : F_aug.componentFun (n + 1) ⟶ G_aug.componentFun (n + 1))
@@ -360,6 +254,7 @@ public theorem AcyclicModels.acyclic_models_existence
       (G_aug.dNat (n + 2) (n + 1)) (G_aug.dNat (n + 1) n)
       (hG_exact.dNat_isMExact n)
       (F_aug.dNat (n + 2) (n + 1) ≫ φ_np1) hzero
+
   let ChainPair (n : ℕ) := { p : (F_aug.componentFun n ⟶ G_aug.componentFun n) ×
     (F_aug.componentFun (n + 1) ⟶ G_aug.componentFun (n + 1)) //
     F_aug.dNat (n + 1) n ≫ p.1 = p.2 ≫ G_aug.dNat (n + 1) n }
@@ -367,29 +262,32 @@ public theorem AcyclicModels.acyclic_models_existence
     ⟨(φnp1, (ind_step n φn φnp1 hc).choose), (ind_step n φn φnp1 hc).choose_spec⟩
   let base : ChainPair 0 := ⟨(φ₀, φ₁), hφ₁⟩
   let seq : (n : ℕ) → ChainPair n := fun n => Nat.rec base (fun k ih => advance k ih) n
+
   let φ : (n : ℕ) → (F_aug.componentFun n ⟶ G_aug.componentFun n) := fun n => (seq n).val.1
+
   have hshift : ∀ n, (seq (n + 1)).val.1 = (seq n).val.2 := fun n => rfl
   have hcomm : ∀ n, F_aug.dNat (n + 1) n ≫ φ n = φ (n + 1) ≫ G_aug.dNat (n + 1) n := by
     intro n
     show F_aug.dNat (n + 1) n ≫ (seq n).val.1 = (seq (n + 1)).val.1 ≫ G_aug.dNat (n + 1) n
     rw [hshift n]
     exact (seq n).property
+
   refine ⟨?_, ?_⟩
   · exact {
-    app := fun X => {
-      f := fun n => (φ n).app X
-      comm' := fun i j (hij : (ComplexShape.down ℕ).Rel i j) => by
-        rw [ComplexShape.down_Rel] at hij
-        subst hij
-        have := congr_arg (fun α => NatTrans.app α X) (hcomm j)
-        simp only [NatTrans.comp_app, AugChainComplexFunctor.dNat] at this
-        exact this.symm
-    }
-    naturality := fun X Y f => by
-      ext n : 2
-      simp only [HomologicalComplex.comp_f,
-        AugChainComplexFunctor.componentFun]
-      exact congr_arg AddCommGrpCat.Hom.hom ((φ n).naturality f)
+      app := fun X => {
+        f := fun n => (φ n).app X
+        comm' := fun i j (hij : (ComplexShape.down ℕ).Rel i j) => by
+          rw [ComplexShape.down_Rel] at hij
+          subst hij
+          have := congr_arg (fun α => NatTrans.app α X) (hcomm j)
+          simp only [NatTrans.comp_app, AugChainComplexFunctor.dNat] at this
+          exact this.symm
+      }
+      naturality := fun X Y f => by
+        ext n : 2
+        simp only [HomologicalComplex.comp_f,
+          AugChainComplexFunctor.componentFun]
+        exact congr_arg AddCommGrpCat.Hom.hom ((φ n).naturality f)
     }
   ·
     intro X
@@ -399,27 +297,26 @@ public theorem AcyclicModels.acyclic_models_existence
     have := congr_arg (fun α => NatTrans.app α X) hφ₀
     simp only [NatTrans.comp_app] at this
     exact this.symm
+
 section
 open AcyclicModels CategoryTheory
 
-/--
-[AcyclicModels.acyclic_models_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem AcyclicModels.acyclic_models_uniqueness
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {F_aug G_aug : AugChainComplexFunctor 𝒞}
-  {θ : F_aug.target ⟶ G_aug.target}
-  {Φ₁ Φ₂ : F_aug.chainFun ⟶ G_aug.chainFun}
--- given
-  (hF_free : ∀ n : ℕ, IsMFree 𝓜 (F_aug.componentFun n))
-  (hG_exact : IsMExactAugmented 𝓜 G_aug)
-  (hΦ₁ : Covers F_aug G_aug Φ₁ θ)
-  (hΦ₂ : Covers F_aug G_aug Φ₂ θ) :
--- imply
-  ObjectwiseHomotopic Φ₁ Φ₂ := by
--- proof
+/-- **Acyclic Models — uniqueness**. Any two natural chain maps $F \to G$ covering the
+same augmentation morphism are objectwise chain homotopic. The proof again proceeds by
+induction, using the exact lifting property of $\mathcal{M}$-free functors to build the
+chain homotopy degree-by-degree. -/
+theorem AcyclicModels.acyclic_models_uniqueness
+    {𝒞 : Type u} [Category.{v} 𝒞]
+    (𝓜 : Set 𝒞)
+    (F_aug G_aug : AugChainComplexFunctor 𝒞)
+    (θ : F_aug.target ⟶ G_aug.target)
+    (hF_free : ∀ n : ℕ, IsMFree 𝓜 (F_aug.componentFun n))
+    (hG_exact : IsMExactAugmented 𝓜 G_aug)
+    (Φ₁ Φ₂ : F_aug.chainFun ⟶ G_aug.chainFun)
+    (hΦ₁ : Covers F_aug G_aug Φ₁ θ)
+    (hΦ₂ : Covers F_aug G_aug Φ₂ θ) :
+    ObjectwiseHomotopic Φ₁ Φ₂ := by
+
   let ℓ : ∀ n : ℕ, F_aug.componentFun n ⟶ G_aug.componentFun n := fun n =>
     { app := fun X => (Φ₁.app X).f n - (Φ₂.app X).f n
       naturality := fun X Y f => by
@@ -428,9 +325,8 @@ public theorem AcyclicModels.acyclic_models_uniqueness
         have nat1 := congr_arg (fun α => HomologicalComplex.Hom.f α n) (Φ₁.naturality f)
         have nat2 := congr_arg (fun α => HomologicalComplex.Hom.f α n) (Φ₂.naturality f)
         simp only [HomologicalComplex.comp_f] at nat1 nat2
-        exact show (F_aug.chainFun.map f).f n ≫ ((Φ₁.app Y).f n - (Φ₂.app Y).f n) =
-          ((Φ₁.app X).f n - (Φ₂.app X).f n) ≫ (G_aug.chainFun.map f).f n from by
-          rw [Preadditive.comp_sub, Preadditive.sub_comp, nat1, nat2] }
+        rw [nat1, nat2] }
+
   have hℓ_chain : ∀ n, F_aug.dNat (n + 1) n ≫ ℓ n = ℓ (n + 1) ≫ G_aug.dNat (n + 1) n := by
     intro n
     ext X
@@ -438,21 +334,25 @@ public theorem AcyclicModels.acyclic_models_uniqueness
       AugChainComplexFunctor.componentFun, Functor.comp_obj, HomologicalComplex.eval_obj,
       Preadditive.comp_sub, Preadditive.sub_comp,
       (Φ₁.app X).comm' (n + 1) n rfl, (Φ₂.app X).comm' (n + 1) n rfl]
+
   have hℓ0_ker : ℓ 0 ≫ G_aug.augmentation = 0 := by
     ext X
     simp only [NatTrans.comp_app, ℓ, AugChainComplexFunctor.componentFun, Functor.comp_obj,
       HomologicalComplex.eval_obj, Preadditive.sub_comp, hΦ₁ X, hΦ₂ X, sub_self]
     rfl
+
   obtain ⟨s₀, hs₀⟩ := isMFree_hasLiftingProperty_exact (hF_free 0)
     (G_aug.dNat 1 0) G_aug.augmentation
     hG_exact.augmentation_dNat_isMExact
     (ℓ 0) hℓ0_ker
+
   have hzero1 : (ℓ 1 - F_aug.dNat 1 0 ≫ s₀) ≫ G_aug.dNat 1 0 = 0 := by
     rw [Preadditive.sub_comp, Category.assoc, ← hs₀, hℓ_chain 0, sub_self]
   obtain ⟨s₁, hs₁⟩ := isMFree_hasLiftingProperty_exact (hF_free 1)
     (G_aug.dNat 2 1) (G_aug.dNat 1 0)
     (hG_exact.dNat_isMExact 0)
     (ℓ 1 - F_aug.dNat 1 0 ≫ s₀) hzero1
+
   have advance_htpy : ∀ (n : ℕ)
     (s_n : F_aug.componentFun n ⟶ G_aug.componentFun (n + 1))
     (s_np1 : F_aug.componentFun (n + 1) ⟶ G_aug.componentFun (n + 2))
@@ -465,9 +365,9 @@ public theorem AcyclicModels.acyclic_models_uniqueness
       simp only [NatTrans.comp_app, AugChainComplexFunctor.dNat]
       exact (F_aug.chainFun.obj X).d_comp_d (n + 2) (n + 1) n
     have hzero : (ℓ (n + 2) - F_aug.dNat (n + 2) (n + 1) ≫ s_np1) ≫
-      G_aug.dNat (n + 2) (n + 1) = 0 := by
+        G_aug.dNat (n + 2) (n + 1) = 0 := by
       have h1 : F_aug.dNat (n + 2) (n + 1) ≫ s_np1 ≫ G_aug.dNat (n + 2) (n + 1) =
-        F_aug.dNat (n + 2) (n + 1) ≫ (ℓ (n + 1) - F_aug.dNat (n + 1) n ≫ s_n) := by
+          F_aug.dNat (n + 2) (n + 1) ≫ (ℓ (n + 1) - F_aug.dNat (n + 1) n ≫ s_n) := by
         congr 1; exact hchain.symm
       have key : (ℓ (n + 2) - F_aug.dNat (n + 2) (n + 1) ≫ s_np1) ≫ G_aug.dNat (n + 2) (n + 1) =
         ℓ (n + 2) ≫ G_aug.dNat (n + 2) (n + 1) - F_aug.dNat (n + 2) (n + 1) ≫ s_np1 ≫
@@ -478,6 +378,7 @@ public theorem AcyclicModels.acyclic_models_uniqueness
       (G_aug.dNat (n + 3) (n + 2)) (G_aug.dNat (n + 2) (n + 1))
       (hG_exact.dNat_isMExact (n + 1))
       (ℓ (n + 2) - F_aug.dNat (n + 2) (n + 1) ≫ s_np1) hzero
+
   let HtpyPair (n : ℕ) := { p : (F_aug.componentFun n ⟶ G_aug.componentFun (n + 1)) ×
     (F_aug.componentFun (n + 1) ⟶ G_aug.componentFun (n + 2)) //
     ℓ (n + 1) - F_aug.dNat (n + 1) n ≫ p.1 = p.2 ≫ G_aug.dNat (n + 2) (n + 1) }
@@ -489,15 +390,16 @@ public theorem AcyclicModels.acyclic_models_uniqueness
     fun n => (seq n).val.1
   have hshift : ∀ n, (seq (n + 1)).val.1 = (seq n).val.2 := fun n => rfl
   have hhtpy_eq : ∀ n,
-    ℓ (n + 1) - F_aug.dNat (n + 1) n ≫ s n = s (n + 1) ≫ G_aug.dNat (n + 2) (n + 1) := by
+      ℓ (n + 1) - F_aug.dNat (n + 1) n ≫ s n = s (n + 1) ≫ G_aug.dNat (n + 2) (n + 1) := by
     intro n
     show ℓ (n + 1) - F_aug.dNat (n + 1) n ≫ (seq n).val.1 =
       (seq (n + 1)).val.1 ≫ G_aug.dNat (n + 2) (n + 1)
     rw [hshift n]
     exact (seq n).property
   have hhtpy_base : ℓ 0 = s 0 ≫ G_aug.dNat 1 0 := hs₀
+
   have heq : ∀ X : 𝒞, Φ₁.app X - Φ₂.app X =
-    Homotopy.nullHomotopicMap' (natTransHomotopyData s X) := by
+      Homotopy.nullHomotopicMap' (natTransHomotopyData s X) := by
     intro X
     ext n
     cases n with
@@ -528,31 +430,30 @@ public theorem AcyclicModels.acyclic_models_uniqueness
       simp only [NatTrans.comp_app] at h
       conv at h => rhs; rw [add_comm]
       exact congrArg (fun g => AddCommGrpCat.Hom.hom g _) h
+
   intro X
   exact ⟨natTransHomotopy Φ₁ Φ₂ s heq X⟩
 end
 
-/--
-[AcyclicModels.acyclic_models](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section25.lean)
--/
-public theorem AcyclicModels.acyclic_models
-  {𝒞 : Type u}
-  [Category.{v} 𝒞]
-  {𝓜 : Set 𝒞}
-  {F_aug G_aug : AugChainComplexFunctor 𝒞}
-  {θ : F_aug.target ⟶ G_aug.target}
--- given
-  (hF_free : ∀ n : ℕ, IsMFree 𝓜 (F_aug.componentFun n))
-  (hG_exact : IsMExactAugmented 𝓜 G_aug)
-  (hF_d_aug : F_aug.dNat 1 0 ≫ F_aug.augmentation = 0) :
--- imply
-  (∃ Φ : F_aug.chainFun ⟶ G_aug.chainFun, Covers F_aug G_aug Φ θ) ∧ (∀ Φ₁ Φ₂ : F_aug.chainFun ⟶ G_aug.chainFun, Covers F_aug G_aug Φ₁ θ → Covers F_aug G_aug Φ₂ θ → ObjectwiseHomotopic Φ₁ Φ₂) :=
--- proof
+open AcyclicModels CategoryTheory in
+/-- **Theorem 25.11 (Acyclic Models)**. Combining existence and uniqueness: for an
+$\mathcal{M}$-free augmented functor $F$ and an $\mathcal{M}$-exact augmented functor $G$,
+any natural transformation between their targets is covered by a chain map that is unique
+up to objectwise chain homotopy. -/
+theorem AcyclicModels.acyclic_models
+    {𝒞 : Type u} [Category.{v} 𝒞]
+    (𝓜 : Set 𝒞)
+    (F_aug G_aug : AugChainComplexFunctor 𝒞)
+    (θ : F_aug.target ⟶ G_aug.target)
+    (hF_free : ∀ n : ℕ, IsMFree 𝓜 (F_aug.componentFun n))
+    (hG_exact : IsMExactAugmented 𝓜 G_aug)
+    (hF_d_aug : F_aug.dNat 1 0 ≫ F_aug.augmentation = 0) :
+    (∃ Φ : F_aug.chainFun ⟶ G_aug.chainFun, Covers F_aug G_aug Φ θ) ∧
+    (∀ Φ₁ Φ₂ : F_aug.chainFun ⟶ G_aug.chainFun,
+      Covers F_aug G_aug Φ₁ θ → Covers F_aug G_aug Φ₂ θ →
+      ObjectwiseHomotopic Φ₁ Φ₂) :=
   ⟨acyclic_models_existence 𝓜 F_aug G_aug θ hF_free hG_exact hF_d_aug,
-    fun Φ₁ Φ₂ hΦ₁ hΦ₂ => acyclic_models_uniqueness 𝓜 F_aug G_aug θ hF_free hG_exact Φ₁ Φ₂ hΦ₁ hΦ₂⟩
-namespace KunnethTopological
-open AlgebraicTopology
-variable (R : Type) [CommRing R]
+   fun Φ₁ Φ₂ hΦ₁ hΦ₂ => acyclic_models_uniqueness 𝓜 F_aug G_aug θ hF_free hG_exact Φ₁ Φ₂ hΦ₁ hΦ₂⟩
 
 
--- created on 2026-10-23
+end

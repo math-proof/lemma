@@ -7,7 +7,7 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.LocalityPrinciple
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
-public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
+public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part6
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part3
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
@@ -34,7 +34,7 @@ instance smallSingularInclusion_mono (X : Type) [TopologicalSpace X]
   apply HomologicalComplex.mono_of_mono_f
   intro i
   exact ConcreteCategory.mono_of_injective _
-    (LocalityPrinciple.smallSingularInclusion_injective (TopCat.of X) 𝒜 i)
+    ((LocalityPrinciple.singularChainsLift_injective (TopCat.of X) i).comp Subtype.val_injective)
 
 
 end

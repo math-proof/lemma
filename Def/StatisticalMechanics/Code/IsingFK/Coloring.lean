@@ -24,6 +24,7 @@ open StatMech.FK StatMech.Potts
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def Compatible {q : ℕ} (σ : V → Fin q) (ω : ConfigSpace (Sym2 V)) : Prop :=
   ∀ x y, G.Adj x y → ω s(x, y) = true → σ x = σ y
 

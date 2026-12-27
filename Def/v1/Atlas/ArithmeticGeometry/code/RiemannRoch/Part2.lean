@@ -32,6 +32,7 @@ variable {F : Type*} [Field F] {P : Type*} {O : P → ValuationSubring F}
 
 namespace FunctionFieldAdeleRing
 
+variable (k : Type*) [Field k] [Algebra k F]
 variable [ConstantField k (O := O)]
 
 /-- The diagonal embedding $k \hookrightarrow \mathbb{A}_F$ sending a constant $c$ to the

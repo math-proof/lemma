@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part5
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part5
 open Finset Matrix Filter Topology

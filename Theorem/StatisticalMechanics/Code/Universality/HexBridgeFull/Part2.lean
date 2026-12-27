@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeFull
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeFull.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part9
@@ -24,15 +28,15 @@ open HexWalk
 
 @[simp]
 theorem hxb_walkOf_turns (a : ℂ) (h0 : ℤ) (γ : List (ℕ × ℤ)) :
-    (hxb_walkOf a h0 γ).turns = hxb_rungTurns γ := rfl
+    (hxb_walkOf a h0 γ).turns = hxb_rungTurns γ := by unfold hxb_walkOf; rfl
 
 @[simp]
 theorem hxb_walkOf_startMid (a : ℂ) (h0 : ℤ) (γ : List (ℕ × ℤ)) :
-    (hxb_walkOf a h0 γ).startMid = a := rfl
+    (hxb_walkOf a h0 γ).startMid = a := by unfold hxb_walkOf; rfl
 
 @[simp]
 theorem hxb_walkOf_h0 (a : ℂ) (h0 : ℤ) (γ : List (ℕ × ℤ)) :
-    (hxb_walkOf a h0 γ).h0 = h0 := rfl
+    (hxb_walkOf a h0 γ).h0 = h0 := by unfold hxb_walkOf; rfl
 
 
 @[simp]

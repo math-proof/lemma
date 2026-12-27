@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part4
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Def.NumberTheory.QuadraticForms.ThreeSquares
 public import Theorem.Nat.QuadraticForms.ThreeSquares

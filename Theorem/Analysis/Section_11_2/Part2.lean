@@ -41,7 +41,8 @@ open BoundedInterval
 
 theorem ConstantOn.eq {f: ℝ → ℝ} {X: Set ℝ} (h: ConstantOn f X) {x:ℝ} (hx: x ∈ X) :
   f x = constant_value_on f X := by
-  convert Constant.eq h ⟨ _, hx ⟩
+  rw [constant_value_on, constant_value, dif_pos h]
+  exact h.choose_spec ⟨x, hx⟩
 
 theorem ConstantOn.of_const {f:ℝ → ℝ} {X: Set ℝ} {c:ℝ} (h: ∀ x ∈ X, f x = c) :
   ConstantOn f X := ⟨ c, by grind ⟩
@@ -58,7 +59,10 @@ theorem ConstantOn.congr {f g: ℝ → ℝ} {X: Set ℝ} (h: ∀ x ∈ X, f x = 
 theorem ConstantOn.congr' {f g: ℝ → ℝ} {X: Set ℝ} (hf: ConstantOn f X) (h: ∀ x ∈ X, f x = g x) : ConstantOn g X := (congr h).mp hf
 
 theorem ConstantOn.of_subsingleton {f: ℝ → ℝ} {X: Set ℝ} [Subsingleton X] :
-  ConstantOn f X := Constant.of_subsingleton
+  ConstantOn f X := by
+  by_cases hn : X.Nonempty
+  · exact ⟨f hn.some, fun x => congrArg (fun y : X => f y) (Subsingleton.elim x ⟨_, hn.some_mem⟩)⟩
+  · exact ⟨0, fun x => (hn ⟨x.val, x.property⟩).elim⟩
 
 theorem constant_value_on_congr {f g: ℝ → ℝ} {X: Set ℝ} (h: ∀ x ∈ X, f x = g x) :
   constant_value_on f X = constant_value_on g X := by

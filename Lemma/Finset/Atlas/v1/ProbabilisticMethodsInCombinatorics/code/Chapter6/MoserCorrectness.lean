@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.MoserCorrectness.Part3
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Finset.Basic
+import Mathlib.Tactic
+import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.MoserCorrectness.Part2
+import Structure.MoserCorrectness.EntropyCompression.FinsetFinPow2Mul.LeCardFailingStringsMulPowS2.All_FunctionNotIn_FailingStringsSatisfiable
 open Finset MoserCorrectness
 
 

@@ -175,7 +175,7 @@ public import Def.v1.Atlas.NumberTheoryI.code.Chapter4.TensorSplitting.Part2
 public import Theorem.v1.Atlas.NumberTheoryI.code.Chapter4.Theorem440
 public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields.Part2
 public import Def.v1.Atlas.NumberTheoryI.code.ComplexAnalysis.Part2
-public import Class.v1.Atlas.NumberTheoryI.code.ConductorOrders.Part2
+public import Class.IsAOrder_AKLB.Type.Type.CommRing.IsDomain.IsNoetherianRing.CommRing.IsDomain.Algebra.Subalgebra
 public import Abbrev.v1.Atlas.NumberTheoryI.code.Cor1015
 public import Theorem.v1.Atlas.NumberTheoryI.code.Cor1015IntegralClosureDVR
 public import Def.v1.Atlas.NumberTheoryI.code.Cor1126

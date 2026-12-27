@@ -3,6 +3,8 @@
 module
 
 public import Def.CPythonListsort.Code.Correctness.EntrySnapshotPermutation
+public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety.Part3
+public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Theorem.CPythonListsort.Code.Correctness.MergeHiInvariant
 /-!
 # Public functional postcondition for `merge_hi`
@@ -20,6 +22,8 @@ public section
 
 
 namespace CPythonListsort
+
+open MergeHiStableFrame.MergeHiStorageFrame.MergeHiCursorInvariant
 
 universe u v
 
@@ -53,7 +57,7 @@ structure MergeHiCorrectnessPost
       (call.na + call.nb)).toList.Perm
       (sortSliceRangeEntries call.state.data call.ssa.toNat
         (call.na + call.nb)).toList
-  frame : SortSlice.EqualOutsideRange call.state.data result.state.data
+  frame : EqualOutsideRange call.state.data result.state.data
     call.ssa.toNat (call.na + call.nb)
 
 /-- Functional portion proved against the untraced transcription.  Separating
@@ -68,7 +72,7 @@ structure MergeHiRawCorrectnessPost
   exactRange :
     (sortSliceRangeEntries result.state.data call.ssa.toNat
       (call.na + call.nb)).toList = mergeHiTargetEntries lt call
-  frame : SortSlice.EqualOutsideRange call.state.data result.state.data
+  frame : EqualOutsideRange call.state.data result.state.data
     call.ssa.toNat (call.na + call.nb)
 
 end CPythonListsort

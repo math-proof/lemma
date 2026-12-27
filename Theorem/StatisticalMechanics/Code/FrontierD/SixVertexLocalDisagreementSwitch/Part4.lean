@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexRectangleTorusCut.Part5
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part5

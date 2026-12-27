@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeRepresentative.Part2
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeRepresentative
+public import Structure.HodgeRepresentative.HodgeData.GreenDecomp.FunctionΩk1SHd.FunctionΩk1SHd.All_IsHarmonicHd.All_EqDK1Hd_0.All_EqDstarK1Hd_0.All_Eq_AddAdd_DK_DstarK1Hd_DstarK2_DK1
 
 public section
 

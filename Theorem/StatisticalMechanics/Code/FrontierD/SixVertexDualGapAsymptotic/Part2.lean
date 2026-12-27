@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDualGapAsymptotic.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDualGapAsymptotic.Part2
 open Filter Topology

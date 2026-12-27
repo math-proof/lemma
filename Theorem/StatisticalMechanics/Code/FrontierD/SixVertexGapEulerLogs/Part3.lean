@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDualGapAsymptotic
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexGapEulerLogs
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexGapEulerLogs.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexGapLambertProduct
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDualGapAsymptotic.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexGapEulerLogs.Part3

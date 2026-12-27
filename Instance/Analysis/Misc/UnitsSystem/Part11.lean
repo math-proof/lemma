@@ -9,7 +9,7 @@ set_option doc.verso.suggestions false
 
 public section
 
-attribute [implicit_reducible, instance] UnitsSystem.addCommGroup
+attribute [local implicit_reducible, instance] UnitsSystem.addCommGroup
 
 
 namespace UnitsSystem

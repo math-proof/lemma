@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.TwoReplica.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Switching.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10

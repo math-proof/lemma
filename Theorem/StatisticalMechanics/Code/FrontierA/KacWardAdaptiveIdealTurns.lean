@@ -69,16 +69,6 @@ theorem KWAdaptiveConnectorData.secondVector_axis
     rw [h]
     simp
 
-theorem scaled_forward
-    {z : ℂ} {d₁ d₂ : ℝ} (hd₁ : d₁ ≠ 0) :
-    (d₂ : ℂ) * z = ((d₂ / d₁ : ℝ) : ℂ) * ((d₁ : ℂ) * z) := by
-  calc
-    (d₂ : ℂ) * z = (((d₂ / d₁) * d₁ : ℝ) : ℂ) * z := by
-      rw [div_mul_cancel₀ d₂ hd₁]
-    _ = ((d₂ / d₁ : ℝ) : ℂ) * ((d₁ : ℂ) * z) := by
-      push_cast
-      ring
-
 theorem KWAdaptivePatchedData.idealRawEdge_ne_zero
     {n M : ℕ} [NeZero n] [NeZero M]
     {polygon : KWFiniteSimplePolygon n}

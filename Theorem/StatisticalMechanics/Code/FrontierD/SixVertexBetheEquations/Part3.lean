@@ -121,8 +121,7 @@ theorem hasDerivAt_sixVertexTheta_left {c : ℝ} (hc : 2 < c)
   have harctan := hratio.arctan
   have htheta := ((hasDerivAt_const x y).sub (hasDerivAt_id x)).add
     (HasDerivAt.const_mul 2 harctan)
-  convert htheta using 1
-  dsimp only
+  convert htheta using 1 <;> try rfl
   change
     4 * sixVertexDelta c * (Real.cos y - sixVertexDelta c) /
         (a ^ 2 + b ^ 2) =

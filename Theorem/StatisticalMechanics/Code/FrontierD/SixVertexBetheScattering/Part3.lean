@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2

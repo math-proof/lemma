@@ -100,7 +100,7 @@ public theorem mergeHiGallopBTraced_safe
         some left := by
     change (TraceResult.sortSliceKeysRead? afterB.state.data afterB.ssa).erase =
       some left
-    simpa using hleft
+    simpa only [TraceResult.erase_sortSliceKeysRead] using hleft
   have hleftSafe := mergeHiMainKeyReadTraced_safe afterB.state.data afterB.ssa
     hssa
   have hprefixInitialized : MergeHiTempPrefixInitialized afterB.state.a
@@ -123,8 +123,8 @@ public theorem mergeHiGallopBTraced_safe
         afterB.nb)) := by
     simpa [mergeHiTraceOption, htemp] using MovementTraceSafe.pure temp
   have hagrees := initializedTempPrefix_agreesWithSlice_of_eq_some
-    afterB.state.a afterB.nb temp htemp
-  rcases gallopLeft_temporary_safe afterB.state afterB.state.a 0 temp 0
+    htemp
+  rcases gallopLeft_safe afterB.state (.temporary afterB.state.a 0) temp 0
       left.key afterB.nb (afterB.nb - 1) hinvariant.temporaryValidRange
       hinvariant.tempLive hagrees (by omega) (by omega)
       hinvariant.rightWordBound with
@@ -153,7 +153,7 @@ public theorem mergeHiGallopBTraced_safe
           (afterB.nb - 1))
         (fun gallop => mergeHiGallopBAfter? afterB aCount gallop next))
       result := by
-    apply hgallopPost.reference_eq
+    apply MergeHiCorePost.reference_eq hgallopPost
     rw [hgallopErase]
     unfold mergeHiBindOptionAcross
     cases gallopLeft? afterB.state temp 0 left.key afterB.nb
@@ -181,7 +181,7 @@ public theorem mergeHiGallopBTraced_safe
             (afterB.nb - 1))
           (fun gallop => mergeHiGallopBAfter? afterB aCount gallop next))
       result := by
-    apply htempPost.reference_eq
+    apply MergeHiCorePost.reference_eq htempPost
     rw [erase_mergeHiTraceOption]
   have hleftPost := MergeHiCorePost.prepend origin request
     (TraceResult.sortSliceKeysRead? afterB.state.data afterB.ssa)
@@ -198,7 +198,7 @@ public theorem mergeHiGallopBTraced_safe
             (afterB.nb - 1))
           (fun gallop => mergeHiGallopBAfter? afterB aCount gallop next))
     left result hleftResult hleftSafe htempPost'
-  have hleftPost' := hleftPost.reference_eq
+  have hleftPost' := MergeHiCorePost.reference_eq hleftPost
     (mergeHiGallopB_eq_helpers afterB aCount next).symm
   exact ⟨result, by
     simpa only [mergeHiGallopBTraced?, TraceResult.erase_sortSliceKeysRead]
@@ -224,7 +224,7 @@ public theorem mergeHiGallopRoundFinishTraced_safe
       simpa [mergeHiGallopRoundFinishTraced?, mergeHiGallopRoundFinish?,
         hnaZero] using hresult⟩
   · have hna : 0 < movedA.na := Nat.pos_of_ne_zero hnaZero
-    rcases mergeHiCopyTempDecrTraced_safe origin request movedA hinvariant
+    rcases mergeHiCopyTempDecrTraced_safe hinvariant
         (by omega) with
       ⟨copiedB, hcopy, hcopySafe, hcopiedInv, _hdst, _hsrc⟩
     let afterB : MergeHiCursor κ ν :=
@@ -284,7 +284,7 @@ public theorem mergeHiGallopRoundFinishTraced_safe
       tracedTail tail copiedB result hcopy hcopySafe htail
     exact ⟨result, by
       simpa [mergeHiGallopRoundFinishTraced?, mergeHiGallopRoundFinish?,
-        hnaZero, tracedTail, tail] using hpost⟩
+        hnaZero, erase_mergeHiCopyTempDecrTraced, tracedTail, tail] using hpost⟩
 
 public theorem mergeHiGallopRoundAfterTraced_safe
     (origin : MergeState κ ν) (request fuel : Nat)
@@ -307,8 +307,8 @@ public theorem mergeHiGallopRoundAfterTraced_safe
   let aCount := cursor.na - gallopA.index
   have haCount : aCount ≤ adjusted.na := by
     simp [aCount, adjusted]
-  rcases mergeHiMoveABlockTraced_safe origin request adjusted hinvariant
-      aCount haCount with
+  rcases mergeHiMoveABlockTraced_safe hinvariant
+      haCount with
     ⟨movedA, hmove, hmoveSafe, hmovedInv, hmovedNa, hmovedNb⟩
   have hmovedBudget : movedA.na + movedA.nb ≤ fuel := by
     have hf := hfuel
@@ -344,7 +344,7 @@ public theorem mergeHiGallopRoundAfterTraced_safe
     movedA result hmove hmoveSafe hfinish
   exact ⟨result, by
     simpa [mergeHiGallopRoundAfterTraced?, mergeHiGallopRoundAfter?,
-      hnotFuel, adjusted, aCount] using hpost⟩
+      hnotFuel, erase_mergeHiMoveABlockTraced, adjusted, aCount] using hpost⟩
 
 public theorem mergeHiGallopRoundTraced_safe
     (origin : MergeState κ ν) (request fuel : Nat)
@@ -363,7 +363,7 @@ public theorem mergeHiGallopRoundTraced_safe
   let adjusted : MergeHiCursor κ ν :=
     { cursor with state := state, minGallop := minGallop }
   have hadjustedInv : MergeHiCursorInvariant origin request adjusted := by
-    exact hinvariant.setMinGallop minGallop
+    exact hinvariant.setMinGallop
   have hnbPositive : 0 < adjusted.nb := by
     simpa [adjusted] using Nat.zero_lt_of_lt hnb
   rcases hadjustedInv.tempReadable hnbPositive with ⟨right, hright⟩
@@ -412,7 +412,7 @@ public theorem mergeHiGallopRoundTraced_safe
         (fun gallop =>
           mergeHiGallopRoundAfter? cursor minGallop state gallop next))
       result := by
-    apply hgallopPost.reference_eq
+    apply MergeHiCorePost.reference_eq hgallopPost
     rw [hgallopErase]
     unfold mergeHiBindOptionAcross
     cases gallopRight? state state.data cursor.basea right.key cursor.na
@@ -444,9 +444,9 @@ public theorem mergeHiGallopRoundTraced_safe
           (fun gallop =>
             mergeHiGallopRoundAfter? cursor minGallop state gallop next))
       result := by
-    apply hrightPost.reference_eq
+    apply MergeHiCorePost.reference_eq hrightPost
     rw [erase_mergeTempRead]
-  have hrightPost'' := hrightPost'.reference_eq
+  have hrightPost'' := MergeHiCorePost.reference_eq hrightPost'
     (by simpa [minGallop, state] using
       (mergeHiGallopRound_eq_helpers cursor next).symm)
   exact ⟨result, by
@@ -600,8 +600,8 @@ public theorem mergeHiLoopTraced_safe
                   (tracedAfterLeft right left)
                   (referenceAfterLeft right left) result := by
                 by_cases hcompare :
-                    cursor.state.key_compare right.key left.key = true
-                · rcases mergeHiCopyDataDecrTraced_safe origin request cursor
+                    iflt cursor.state.key_compare right.key left.key = true
+                · rcases mergeHiCopyDataDecrTraced_safe
                       hinvariant hna with
                     ⟨copied, hcopy, hcopySafe, hcopiedInv, _hdst, _hsrc⟩
                   let nextCount := aCount + 1
@@ -625,11 +625,11 @@ public theorem mergeHiLoopTraced_safe
                     by_cases hcross :
                         mergeHiCountAtLeast nextCount cursor.minGallop = true
                     · simpa [next, nextCount, hcross] using
-                        hcopiedInv.setControl (cursor.minGallop + 1)
-                          (.galloping nextCount 0)
+                        hcopiedInv.setControl (minGallop := cursor.minGallop + 1)
+                          (phase := .galloping nextCount 0)
                     · simpa [next, nextCount, hcross] using
-                        hcopiedInv.setControl cursor.minGallop
-                          (.straight nextCount 0)
+                        hcopiedInv.setControl (minGallop := cursor.minGallop)
+                          (phase := .straight nextCount 0)
                   have hnextFuel : MergeHiFuelInvariant fuel next := by
                     unfold MergeHiFuelInvariant at hfuel ⊢
                     simp only [next]
@@ -675,7 +675,7 @@ public theorem mergeHiLoopTraced_safe
                   exact ⟨result, by
                     simpa [tracedAfterLeft, referenceAfterLeft, hcompare,
                       erase_mergeHiCopyDataDecrTraced] using hcopyPost⟩
-                · rcases mergeHiCopyTempDecrTraced_safe origin request cursor
+                · rcases mergeHiCopyTempDecrTraced_safe
                       hinvariant hnbPositive with
                     ⟨copied, hcopy, hcopySafe, hcopiedInv, _hdst, _hsrc⟩
                   let nextCount := bCount + 1
@@ -699,11 +699,11 @@ public theorem mergeHiLoopTraced_safe
                     by_cases hcross :
                         mergeHiCountAtLeast nextCount cursor.minGallop = true
                     · simpa [next, nextCount, hcross] using
-                        hcopiedInv.setControl (cursor.minGallop + 1)
-                          (.galloping 0 nextCount)
+                        hcopiedInv.setControl (minGallop := cursor.minGallop + 1)
+                          (phase := .galloping 0 nextCount)
                     · simpa [next, nextCount, hcross] using
-                        hcopiedInv.setControl cursor.minGallop
-                          (.straight 0 nextCount)
+                        hcopiedInv.setControl (minGallop := cursor.minGallop)
+                          (phase := .straight 0 nextCount)
                   have hnextFuel : MergeHiFuelInvariant fuel next := by
                     unfold MergeHiFuelInvariant at hfuel ⊢
                     simp only [next]
@@ -763,7 +763,7 @@ public theorem mergeHiLoopTraced_safe
                   (referenceAfterLeft entry)
               have hleftPost' : MergeHiCorePost origin request
                   (tracedAfterRight right) (referenceAfterRight right) result := by
-                simpa [tracedAfterRight, referenceAfterRight] using hleftPost
+                simpa [tracedAfterRight, referenceAfterRight, TraceResult.erase_sortSliceKeysRead] using hleftPost
               have hrightPost := MergeHiCorePost.prepend origin request
                 (TraceResult.tempPayloadRead? cursor.state.a cursor.ssb)
                 tracedAfterRight referenceAfterRight right result hrightResult
@@ -773,7 +773,7 @@ public theorem mergeHiLoopTraced_safe
                     cursor.ssb).bind tracedAfterRight)
                   ((mergeTempRead? cursor.state.a cursor.ssb).bind
                     referenceAfterRight) result := by
-                apply hrightPost.reference_eq
+                apply MergeHiCorePost.reference_eq hrightPost
                 rw [erase_mergeTempRead]
               exact ⟨result, by
                 simpa [mergeHiLoopTraced?, mergeHiLoop?, hterminal, hnbOne,

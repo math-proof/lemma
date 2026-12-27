@@ -37,9 +37,6 @@ sum of pole multiplicities in the fundamental parallelogram with corner `0`. -/
 def ellipticOrder (f : ℂ → ℂ) (hf : L.IsEllipticFunction f) : ℕ :=
   (polesInFundParallelogram_finite hf 0).toFinset.sum (fun z => poleMultiplicity f z)
 
-/-- The order of an elliptic function is independent of the choice of fundamental
-parallelogram. -/
-
 variable (L)
 
 /-- `f` is a nonzero elliptic function for `L` if it is elliptic and not identically

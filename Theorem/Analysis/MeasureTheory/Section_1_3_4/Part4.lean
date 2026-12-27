@@ -39,3 +39,54 @@ lemma UnsignedLebesgueIntegral.nonneg {d:ℕ} {f: EuclideanSpace' d → EReal} (
   · have : h_simple.integ = 0 := UnsignedSimpleFunction.integ_zero
     rw [this]
 
+theorem UnsignedLebesgueIntegral.eq_zero_aeZero {d : ℕ} {f : EuclideanSpace' d → EReal}
+    (hf : UnsignedMeasurable f) : hf.integ = 0 ↔ AlmostAlways (fun x => f x = 0) := by
+  change LowerUnsignedLebesgueIntegral f = 0 ↔ _
+  constructor
+  · intro hz
+    have hall : AlmostAlways (fun x => ∀ n : ℕ, ¬ f x > ((1 / (n + 1 : ℝ) : ℝ) : EReal)) := by
+      apply AlmostAlways.countable (P := fun (n : ℕ) x => ¬ f x > ((1 / (n + 1 : ℝ) : ℝ) : EReal))
+      intro n
+      let c : ℝ := 1 / (n + 1 : ℝ)
+      have hc : 0 < c := by unfold c; positivity
+      let S := {x | f x > (c : EReal)}
+      have hm : ∀ t, LebesgueMeasurable {x | f x > t} := ((UnsignedMeasurable.TFAE hf.1).out 1 5).mp hf
+      have hs : LebesgueMeasurable S := hm c
+      have hi := UnsignedSimpleFunction.indicator hs
+      have hle : LowerUnsignedLebesgueIntegral ((c : EReal) • (Real.toEReal ∘ S.indicator')) ≤
+          LowerUnsignedLebesgueIntegral f := by
+        unfold LowerUnsignedLebesgueIntegral
+        apply sSup_le_sSup
+        rintro R ⟨u, hu, h⟩
+        refine ⟨u, hu, fun x => ⟨(h x).1.trans ?_, (h x).2⟩⟩
+        by_cases hx : x ∈ S
+        · simpa [Set.indicator'_of_mem hx] using (show (c : EReal) < f x from hx).le
+        · simpa [Set.indicator'_of_notMem hx] using hf.1 x
+      have him : UnsignedMeasurable (Real.toEReal ∘ S.indicator') :=
+        ⟨fun x => by
+          by_cases hx : x ∈ S
+          · simp [Set.indicator'_of_mem hx]
+          · simp [Set.indicator'_of_notMem hx],
+          fun _ => _, fun _ => hi, fun _ => tendsto_const_nhds⟩
+      rw [LowerUnsignedLebesgueIntegral.hom him hc.le, LowerUnsignedLebesgueIntegral.eq_simpleIntegral hi,
+        UnsignedSimpleFunction.integral_indicator hs, hz] at hle
+      unfold AlmostAlways
+      simp only [not_not]
+      change Lebesgue_outer_measure S = 0
+      exact le_antisymm (le_of_not_gt fun hp => (EReal.mul_pos (EReal.coe_pos.mpr hc) hp).not_ge hle)
+        (Lebesgue_outer_measure.nonneg _)
+    apply hall.mp
+    intro x hx
+    refine le_antisymm (le_of_not_gt fun hp => ?_) (hf.1 x)
+    obtain ⟨r, hr, hrf⟩ := EReal.exists_between_coe_real hp
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt (EReal.coe_pos.mp hr)
+    exact hx n ((EReal.coe_lt_coe hn).trans hrf)
+  · intro heq
+    have hzero : UnsignedSimpleFunction (0 : EuclideanSpace' d → EReal) :=
+      ⟨0, Fin.elim0, Fin.elim0, (fun i => Fin.elim0 i), by simp⟩
+    have hm : UnsignedMeasurable (0 : EuclideanSpace' d → EReal) :=
+      ⟨fun _ => le_rfl, fun _ => 0, fun _ => hzero, fun _ => tendsto_const_nhds⟩
+    have h := LowerUnsignedLebesgueIntegral.mono hf hm (heq.mp fun _ hx => hx.le)
+    rw [LowerUnsignedLebesgueIntegral.eq_simpleIntegral hzero, UnsignedSimpleFunction.integ_zero] at h
+    exact le_antisymm h (UnsignedLebesgueIntegral.nonneg hf)
+

@@ -215,7 +215,7 @@ theorem ons_KWmatDecorationWeightedPhase_scaleMiddle_rankTwo
         t • (ons_decMiddleU L decWeight omega site *
           ons_decMiddleV L decWeight omega u v site) := by
   ext d₂ d₁
-  simp only [Matrix.add_apply, smul_apply]
+  simp only [Matrix.add_apply, Matrix.smul_apply]
   unfold ons_KWmatDecorationWeightedPhase
   rw [ons_decTransitionWeight_scale_chain_one]
   rw [ons_decTransitionWeight_scale_chain_one]

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part5
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part6
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerDoubled2
 public import Mathlib.Data.Finset.Prod
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep

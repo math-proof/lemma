@@ -15,7 +15,7 @@ public import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2
 
 public section
 
-open Coalgebra HopfAlgebra
+open Coalgebra HopfAlgebra SmallQuantumSl2
 open scoped TensorProduct
 
 set_option synthInstance.maxHeartbeats 800000

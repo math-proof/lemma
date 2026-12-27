@@ -8,7 +8,8 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.LocallyFactorialDivisors.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.LocallyFactorialDivisors.Part5
+public import Abbrev.LocallyFactorialDivisors.Type.Type.Type
 
 
 public section

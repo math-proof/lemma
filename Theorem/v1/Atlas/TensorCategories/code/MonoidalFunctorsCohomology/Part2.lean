@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.TensorCategories.code.MonoidalFunctorsCohomology.Part2
 public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Mathlib.GroupTheory.GroupAction.Basic

@@ -27,7 +27,9 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.Algebra.Lie.Weights.RootSystem
-public import Structure.v1.Atlas.LieGroups.code.BorelWeil.Part5
+public import Def.v1.Atlas.LieGroups.code.BorelWeil.Part4
+public import Structure.NilpotentConeOrbitData.FunctionSet_Nat.EqDimVarietyNilpotentCone.EvenDimVarietyNilpotentCone.EvenDimVarietyNilpotentCone_singularLocus.LtDimVarietyS
+public import Structure.NilpotentConeCoordRingData.Type.CommRingSymAlg.Algebra_SymAlg.FunctionSymAlgFunction.IdealSymAlg.All_IffIn_VanishingIdealAll_EqEval_𝔤.IsNoetherianRingSymAlg.IsPrime
 
 
 @[expose] public noncomputable section

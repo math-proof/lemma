@@ -23,6 +23,7 @@ namespace FK
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def constOnOpenEquiv {q : ℕ} (ω : ConfigSpace (Sym2 V)) :
     ((openSub G ω).ConnectedComponent → Fin q) ≃ {σ : V → Fin q // ConstOnOpen G ω σ} where
   toFun τ := ⟨fun v => τ ((openSub G ω).connectedComponentMk v), by

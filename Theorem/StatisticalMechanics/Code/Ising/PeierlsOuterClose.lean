@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PeierlsOuterClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.PeierlsOuterContour.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsContourFinal.Part4

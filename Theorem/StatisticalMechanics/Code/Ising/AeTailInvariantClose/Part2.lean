@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AeTailInvariantClose.Part2
+import all Def.StatisticalMechanics.Code.Ising.TIChoquetClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.TIChoquetClose.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5

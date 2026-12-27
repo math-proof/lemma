@@ -30,6 +30,7 @@ noncomputable section
 
 /-- The chain-level inclusion `C_*(A) → C_*(X)` for a subspace `A ⊆ X` (local copy of
 `subspaceChainInclusion` in the `SphereHomology` namespace). -/
+@[expose]
 def inclChain (X : Type) [TopologicalSpace X] (A : Set X) :
     singularChainZF.obj (TopCat.of A) ⟶ singularChainZF.obj (TopCat.of X) :=
   singularChainZF.map (TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)

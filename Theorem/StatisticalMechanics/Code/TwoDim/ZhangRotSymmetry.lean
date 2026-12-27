@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.SelfDualDichotomy
+import all Def.StatisticalMechanics.Code.Universality.KestenHalf
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangClose.Part2
 public import Theorem.StatisticalMechanics.Code.TwoDim.SelfDualDichotomy
 open MeasureTheory Set Filter Topology

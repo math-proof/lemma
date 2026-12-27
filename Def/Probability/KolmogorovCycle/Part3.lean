@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.Probability.code.FiniteMarkovChain
-public import Structure.v1.Atlas.Probability.code.KolmogorovCycle.Part2
+public import Def.Probability.KolmogorovCycle.Part2
+public import Structure.StochasticMatrix.KolmogorovCycleCondition.All_ImpGtSProb.All_Imp_ImpGt_0EqProdS_Prob
 
 @[expose] public section
 

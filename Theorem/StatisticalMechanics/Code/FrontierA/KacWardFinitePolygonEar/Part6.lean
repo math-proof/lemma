@@ -45,14 +45,22 @@ theorem KWFiniteSimplePolygon.vertexOneRemovalIsSimple_of_diagonalIsClean
             have hk2 : f s.succ ≠ 2 := by
               rw [← hf1]
               exact hfInjective.ne hjsucc
-            simpa only [kwRemoveVertexOne, f] using
-              hclean.1 (f s.succ) hk0 hk1 hk2
+            have h01 : (0 : Fin (m + 2)) + 1 = 1 := by
+              apply Fin.ext
+              simp [Nat.mod_eq_of_lt (by omega : 1 < m + 2)]
+            change ¬Sbtw ℝ (polygon.vertex (f 0))
+              (polygon.vertex (f s.succ))
+              (polygon.vertex (f ((0 : Fin (m + 2)) + 1)))
+            rw [hf0, h01, hf1]
+            exact hclean.1 (f s.succ) hk0 hk1 hk2
     | succ q =>
         let old : Fin (m + 3) := f q.succ
         have hendVertex : polygon.vertex (f (q.succ + 1)) =
             polygon.vertex (old + 1) := by
-          simpa only [f, old, kwRemoveVertexOne] using
-            kwRemoveVertexOne_succ_add_one polygon.vertex q
+          change kwRemoveVertexOne polygon.vertex (q.succ + 1) =
+            polygon.vertex (old + 1)
+          rw [kwRemoveVertexOne_succ_add_one]
+          simp [old, f, kwRemoveVertexOne]
         have hend : f (q.succ + 1) = old + 1 :=
           polygon.vertex_injective hendVertex
         have hjOld : f j ≠ old := hfInjective.ne hji
@@ -80,8 +88,10 @@ theorem KWFiniteSimplePolygon.vertexOneRemovalIsSimple_of_diagonalIsClean
                 (polygon.vertex (f (qj.succ + 1)))}
             have hendVertex : polygon.vertex (f (qj.succ + 1)) =
                 polygon.vertex (f qj.succ + 1) := by
-              simpa only [f, kwRemoveVertexOne] using
-                kwRemoveVertexOne_succ_add_one polygon.vertex qj
+              change kwRemoveVertexOne polygon.vertex (qj.succ + 1) =
+                polygon.vertex (f qj.succ + 1)
+              rw [kwRemoveVertexOne_succ_add_one]
+              simp [f, kwRemoveVertexOne]
             rw [hendVertex]
             exact hclean.2 (f qj.succ) hk0 hk1
     | succ qi =>
@@ -94,8 +104,10 @@ theorem KWFiniteSimplePolygon.vertexOneRemovalIsSimple_of_diagonalIsClean
               Fin.succAbove_ne (1 : Fin (m + 3)) qi.succ
             have hendVertex : polygon.vertex (f (qi.succ + 1)) =
                 polygon.vertex (f qi.succ + 1) := by
-              simpa only [f, kwRemoveVertexOne] using
-                kwRemoveVertexOne_succ_add_one polygon.vertex qi
+              change kwRemoveVertexOne polygon.vertex (qi.succ + 1) =
+                polygon.vertex (f qi.succ + 1)
+              rw [kwRemoveVertexOne_succ_add_one]
+              simp [f, kwRemoveVertexOne]
             change Disjoint
               {z : ℂ | Sbtw ℝ (polygon.vertex (f qi.succ)) z
                 (polygon.vertex (f (qi.succ + 1)))}
@@ -106,12 +118,16 @@ theorem KWFiniteSimplePolygon.vertexOneRemovalIsSimple_of_diagonalIsClean
             have holdNe : f qi.succ ≠ f qj.succ := hfInjective.ne hij
             have hiEndVertex : polygon.vertex (f (qi.succ + 1)) =
                 polygon.vertex (f qi.succ + 1) := by
-              simpa only [f, kwRemoveVertexOne] using
-                kwRemoveVertexOne_succ_add_one polygon.vertex qi
+              change kwRemoveVertexOne polygon.vertex (qi.succ + 1) =
+                polygon.vertex (f qi.succ + 1)
+              rw [kwRemoveVertexOne_succ_add_one]
+              simp [f, kwRemoveVertexOne]
             have hjEndVertex : polygon.vertex (f (qj.succ + 1)) =
                 polygon.vertex (f qj.succ + 1) := by
-              simpa only [f, kwRemoveVertexOne] using
-                kwRemoveVertexOne_succ_add_one polygon.vertex qj
+              change kwRemoveVertexOne polygon.vertex (qj.succ + 1) =
+                polygon.vertex (f qj.succ + 1)
+              rw [kwRemoveVertexOne_succ_add_one]
+              simp [f, kwRemoveVertexOne]
             change Disjoint
               {z : ℂ | Sbtw ℝ (polygon.vertex (f qi.succ)) z
                 (polygon.vertex (f (qi.succ + 1)))}

@@ -8,7 +8,7 @@ public import Lemma.Nat.EqMin_SubMulS
 public import Lemma.Nat.EqAddMulDiv
 public import Lemma.List.Prod.eq.MulProdS
 public import Theorem.Algebra.Power.Part2
-public import Class.Data.Vector.Basic.Part2
+public import Class.OuterProd.Type.Type.OutParamType
 
 open Nat Lean
 open scoped BigOperators

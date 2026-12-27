@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.CPythonListsort.Code.Assembly.CountRunSafety.Part3
+import Lemma.List.Atlas.CPythonListsort.Code.Assembly.CountRunErasure
 open CPythonListsort
 
 
@@ -430,133 +431,6 @@ lemma countRunTraced_policyEvents_eq_nil
             exact finishDescendingTraced_policyEvents_eq_nil _ _ _ _ _
   · rw [if_neg hguard]
     rfl
-
-end CPythonListsort
-
-namespace CPythonListsort
-
-/--
-[erase_ascendingScanTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean)
--/
-@[path]
-lemma erase_ascendingScanTraced
-  {κ : Type u}
-  {ν : Type v}
-  {fuel : Nat}
-  {lt : BoolComparator κ}
-  {slice : SortSlice κ ν}
-  {base : Int}
-  {nremaining n : Nat} :
--- imply
-  (ascendingScanTraced? fuel lt slice base nremaining n).erase = ascendingScan? fuel lt slice base nremaining n := by
--- proof
-  induction fuel generalizing n with
-  | zero =>
-    by_cases h : n < nremaining <;>
-      simp [ascendingScanTraced?, ascendingScan?, ascendingScanResult, h]
-  | succ fuel ih =>
-    by_cases h : n < nremaining
-    · simp only [ascendingScanTraced?, ascendingScan?, h, if_true,
-      TraceResult.erase_bind, TraceResult.erase_sortSliceKeysRead]
-      unfold countRunBindOptionAcross
-      cases hprevious : slice.read? (base + Int.ofNat (n - 1)) with
-      | none => simp
-      | some previous =>
-        simp only [Option.bind_some]
-        cases hnext : slice.read? (base + Int.ofNat n) with
-        | none => simp
-        | some next =>
-          simp only [Option.bind_some]
-          by_cases hcomparison : iflt lt next.key previous.key = true
-          · change lt next.key previous.key = true at hcomparison
-            simp [hcomparison, ascendingScanResult]
-          · have hcomparison' : ¬lt next.key previous.key = true := by
-            simpa [iflt] using hcomparison
-            simp [hcomparison', ih]
-    · simp [ascendingScanTraced?, ascendingScan?, h, ascendingScanResult]
-
-end CPythonListsort
-
-namespace CPythonListsort
-
-/--
-[erase_reverseLastEqualTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean)
--/
-@[path]
-lemma erase_reverseLastEqualTraced
-  {κ : Type u}
-  {ν : Type v}
-  {valuesPresent : Bool}
-  {slice : SortSlice κ ν}
-  {base : Int}
-  {n neq : Nat} :
--- imply
-  (reverseLastEqualTraced? valuesPresent slice base n neq).erase = reverseLastEqual? slice base n neq := by
--- proof
-  by_cases hzero : neq = 0
-  · simp [reverseLastEqualTraced?, reverseLastEqual?, hzero]
-  · simp only [reverseLastEqualTraced?, reverseLastEqual?, hzero, if_false,
-    TraceResult.erase_map, erase_sortsliceReverseTraced]
-    cases hreverse : sortsliceReverse? slice
-      (base + Int.ofNat n - Int.ofNat (neq + 1)) (neq + 1) <;>
-      simp
-
-end CPythonListsort
-
-namespace CPythonListsort
-
-/--
-[erase_finishDescendingTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean)
--/
-@[path]
-lemma erase_finishDescendingTraced
-  {κ : Type u}
-  {ν : Type v}
-  {state : MergeState κ ν}
-  {slice : SortSlice κ ν}
-  {base : Int}
-  {nremaining n : Nat} :
--- imply
-  (finishDescendingTraced? state slice base nremaining n).erase = finishDescending? state slice base nremaining n := by
--- proof
-  unfold finishDescendingTraced? finishDescending?
-  rw [TraceResult.erase_bind, erase_descendingScanTraced]
-  cases hdescending : descendingScan? nremaining state.key_compare slice base
-    nremaining n 0 with
-  | none => rfl
-  | some descending =>
-    simp only [Option.bind_eq_bind, Option.bind_some]
-    cases hdescendingFuel : descending.fuelExhausted with
-    | true => simp only [if_true, TraceResult.erase_pure]
-    | false =>
-      simp only [Bool.false_eq_true, if_false, TraceResult.erase_bind,
-        erase_reverseLastEqualTraced]
-      cases hequal : reverseLastEqual? descending.slice base descending.length
-        descending.equalTail with
-      | none => simp only [Option.bind_none]
-      | some equalTailReversed =>
-        simp only [Option.bind_some]
-        cases hequalFuel : equalTailReversed.fuelExhausted with
-        | true =>
-          simp only [if_true, TraceResult.erase_pure]
-        | false =>
-          simp only [Bool.false_eq_true, if_false,
-            TraceResult.erase_bind, erase_sortsliceReverseTraced]
-          cases hwhole : sortsliceReverse? equalTailReversed.slice base
-            descending.length with
-          | none => simp only [Option.bind_none]
-          | some wholeReversed =>
-            simp only [Option.bind_some]
-            cases hwholeFuel : wholeReversed.fuelExhausted with
-            | true =>
-              simp only [if_true, TraceResult.erase_pure]
-            | false =>
-              simp only [Bool.false_eq_true, if_false,
-                TraceResult.erase_map, erase_ascendingScanTraced]
-              unfold countRunBindOptionAcross
-              cases ascendingScan? nremaining state.key_compare
-                wholeReversed.slice base nremaining descending.length <;>
-                rfl
 
 end CPythonListsort
 

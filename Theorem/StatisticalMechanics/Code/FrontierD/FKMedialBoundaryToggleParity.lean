@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity
 open Equiv

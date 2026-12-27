@@ -15,7 +15,8 @@ public import Def.StatisticalMechanics.Code.Universality.IsingFermionicMedialCom
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFiniteDuality
 public import Theorem.StatisticalMechanics.Code.Lattice.EarContraction.Part9
 public import Mathlib.Combinatorics.SimpleGraph.Matching
-public import Inductive.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part3
+public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part10
+public import Inductive.StatMech.Universality.FKIsingSquareEdgeAxis.horizontalhorizontal
 
 
 namespace StatMech.Universality

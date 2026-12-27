@@ -42,6 +42,8 @@ def EllipticCurveIsomorphicOverC (L L' : ComplexLattice) : Prop :=
   ∃ C : WeierstrassCurve.VariableChange ℂ,
     C • L.ellipticCurveOfLattice = L'.ellipticCurveOfLattice
 
+open scoped UpperHalfPlane
+
 /-- The standard (closed) fundamental domain for the action of `SL(2, ℤ)` on
 the upper half plane, as defined in mathlib via `ModularGroup.fd`. -/
 def standardFundamentalDomain : Set ℍ := ModularGroup.fd
@@ -61,7 +63,7 @@ over ℂ is isomorphic, via a Weierstrass variable change, to the curve
 `y² = x³ - (g₂/4) x - (g₃/4)` of some lattice `L`. -/
 def scaleLattice (c : ℂ) (hc : c ≠ 0) (L : ComplexLattice) : ComplexLattice :=
   ComplexLattice.mk' (c * L.ω₁) (c * L.ω₂) (by
-    have hL := L.linearIndependent
+    have hL := L.indep
     rw [linearIndependent_fin2] at hL ⊢
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at hL ⊢
     constructor

@@ -32,6 +32,7 @@ set_option maxRecDepth 4000
 set_option maxHeartbeats 800000
 
 
+@[expose]
 def bcor_reflFun (x : Site 2) : Site 2 := ![x 0, -x 1]
 
 end StatMech.Walls

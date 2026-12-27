@@ -21,7 +21,9 @@ public import Mathlib.FieldTheory.Perfect
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Abbrev.v1.Atlas.EllipticCurves.code.AlgebraicGeometry.Part2
+public import Instance.v1.Atlas.EllipticCurves.code.AlgebraicGeometry
+public import Abbrev.Type.MvPolynomialFin3.Type
+public import Abbrev.TypeMax.SetFunction.Type.Type
 public import Instance.IsDomain.CoordinateRing
 public import Instance.Field.AffineFunctionField
 

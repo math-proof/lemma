@@ -1,4 +1,9 @@
 module
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part28
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part29
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part22
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part23
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part25
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -66,66 +71,91 @@ theorem zagFullMerge_prepend_out {n : ℕ}
 theorem zagFullMerge_fullSlice {n : ℕ} (p : ZagPointedPlane n) :
     (zagFullMerge (zagFullSlice p).out).out = p := by
   classical
-  fun_induction zagFullSlice p with
-  | case1 p e' π' hres m p' next hmfirst hmmiddle hmiddle_root ih2 ih1 =>
-      rw [zagFullMerge_prepend_out]
-      let innerResult := zagFullMerge ⟨next.out.order, next.out.vertical,
-        next.out.root, next.out.marks⟩
-      let inner := innerResult.out
-      let m₂ : ZagMarkedTriple inner.order inner.vertical := {
-        first := m.first
-        middle := m.middle
-        third := next.out.root
-        first_mem := innerResult.preserves_before m.first
-          (m.first_lt_middle.trans hmiddle_root) hmfirst
-        middle_mem := innerResult.preserves_before m.middle hmiddle_root hmmiddle
-        third_mem := by
-          have hmem := zag_cycleMinPos_mem_cycleMinima inner.order inner.vertical
-            inner.point
-          rwa [innerResult.root_eq] at hmem
-        first_lt_middle := m.first_lt_middle
-        middle_lt_third := hmiddle_root
-      }
-      let r₂ : ZagResidualMarkedPlane n :=
-        ⟨inner.order, inner.vertical, m₂, inner.point, inner.point_property,
-          innerResult.root_eq⟩
-      let r₁ : ZagResidualMarkedPlane n :=
-        ⟨p'.order, p'.vertical, m, p'.point, p'.point_property,
-          zagSliceResidualTriple_third p.order p.vertical p.point
-            p.point_property hres⟩
-      have hinner : inner = p' := by
-        exact ih2
-      have he := congrArg ZagPointedPlane.order hinner
-      have hπ := congrArg ZagPointedPlane.vertical hinner
-      have hpoint := congrArg ZagPointedPlane.point hinner
-      have hm : HEq m₂ m := by
-        apply zagMarkedTriple_heq_of_fields he hπ
-        · rfl
-        · rfl
-        · exact next.root_eq.trans
-            (zagSliceResidualTriple_third p.order p.vertical p.point
-              p.point_property hres).symm
-      have hr : r₂ = r₁ := by
-        exact zagResidualMarkedPlane_ext he hπ hm hpoint
-      change zagMergeStep (Sum.inr r₂) = p
-      rw [hr]
-      apply zagPointedPlane_ext
-      · exact
-          zagResidualMerge_slice_order p.order p.vertical p.point
-            p.point_property hres
-      · exact
-          zagResidualMerge_slice_vertical p.order p.vertical p.point
-            p.point_property hres
+  let e' := zagSliceOrder p.order p.vertical p.point p.point_property
+  let π' := zagSliceVertical p.order p.vertical p.point p.point_property
+  rw [zagFullSlice]
+  by_cases hres : zagNontrivialAntiExceedance e' π' p.point
+  · rw [dite_eq_left hres]
+    let m := zagSliceResidualTriple p.order p.vertical p.point
+      p.point_property hres
+    let p' : ZagPointedPlane n := ⟨e', π', p.point, hres⟩
+    let next := zagFullSlice p'
+    have hmfirst : m.first ∈ zagCycleMinima next.out.order next.out.vertical := by
+      apply next.preserves_before m.first
+      · exact m.first_lt_middle.trans m.middle_lt_third
+      · exact m.first_mem
+    have hmmiddle : m.middle ∈ zagCycleMinima next.out.order next.out.vertical := by
+      apply next.preserves_before m.middle m.middle_lt_third m.middle_mem
+    have hmiddle_root : m.middle < next.out.root := by
+      rw [next.root_eq]
+      exact m.middle_lt_third
+    rw [zagFullMerge_prepend_out]
+    let innerResult := zagFullMerge ⟨next.out.order, next.out.vertical,
+      next.out.root, next.out.marks⟩
+    let inner := innerResult.out
+    let m₂ : ZagMarkedTriple inner.order inner.vertical := {
+      first := m.first
+      middle := m.middle
+      third := next.out.root
+      first_mem := innerResult.preserves_before m.first
+        (m.first_lt_middle.trans hmiddle_root) hmfirst
+      middle_mem := innerResult.preserves_before m.middle hmiddle_root hmmiddle
+      third_mem := by
+        have hmem := zag_cycleMinPos_mem_cycleMinima inner.order inner.vertical
+          inner.point
+        rwa [innerResult.root_eq] at hmem
+      first_lt_middle := m.first_lt_middle
+      middle_lt_third := hmiddle_root
+    }
+    let r₂ : ZagResidualMarkedPlane n :=
+      ⟨inner.order, inner.vertical, m₂, inner.point, inner.point_property,
+        innerResult.root_eq⟩
+    let r₁ : ZagResidualMarkedPlane n :=
+      ⟨p'.order, p'.vertical, m, p'.point, p'.point_property,
+        zagSliceResidualTriple_third p.order p.vertical p.point
+          p.point_property hres⟩
+    have hinner : inner = p' := by
+      exact zagFullMerge_fullSlice p'
+    have he := congrArg ZagPointedPlane.order hinner
+    have hπ := congrArg ZagPointedPlane.vertical hinner
+    have hpoint := congrArg ZagPointedPlane.point hinner
+    have hm : HEq m₂ m := by
+      apply zagMarkedTriple_heq_of_fields he hπ
       · rfl
-  | case2 p e' π' hterm m =>
-      rw [zagFullMerge_terminal_out]
-      apply zagPointedPlane_ext
-      · exact zagMerge_slice_terminal_order p.order p.vertical p.point
-          p.point_property hterm
-      · exact zagMerge_slice_terminal_vertical p.order p.vertical p.point
-          p.point_property hterm
-      · exact zagMerge_slice_terminal_point p.order p.vertical p.point
-          p.point_property hterm
+      · rfl
+      · exact next.root_eq.trans
+          (zagSliceResidualTriple_third p.order p.vertical p.point
+            p.point_property hres).symm
+    have hr : r₂ = r₁ := by
+      exact zagResidualMarkedPlane_ext he hπ hm hpoint
+    change zagMergeStep (Sum.inr r₂) = p
+    rw [hr]
+    apply zagPointedPlane_ext
+    · exact
+        zagResidualMerge_slice_order p.order p.vertical p.point
+          p.point_property hres
+    · exact
+        zagResidualMerge_slice_vertical p.order p.vertical p.point
+          p.point_property hres
+    · rfl
+  · rw [dite_eq_right hres]
+    rw [zagFullMerge_terminal_out]
+    apply zagPointedPlane_ext
+    · exact zagMerge_slice_terminal_order p.order p.vertical p.point
+        p.point_property hres
+    · exact zagMerge_slice_terminal_vertical p.order p.vertical p.point
+        p.point_property hres
+    · exact zagMerge_slice_terminal_point p.order p.vertical p.point
+        p.point_property hres
+termination_by n - (zagCycleMinPos p.order p.vertical p.point).val
+decreasing_by
+  all_goals
+    have hlt : zagCycleMinPos p.order p.vertical p.point <
+        zagCycleMinPos e' π' p.point := by
+      exact m.first_lt_middle.trans m.middle_lt_third
+    change n - (zagCycleMinPos e' π' p.point).val <
+      n - (zagCycleMinPos p.order p.vertical p.point).val
+    omega
 
 theorem zagFullSlice_fullMerge {n : ℕ} (q : ZagOddMarkedPlane n) :
     (zagFullSlice (zagFullMerge q).out).out = q := by

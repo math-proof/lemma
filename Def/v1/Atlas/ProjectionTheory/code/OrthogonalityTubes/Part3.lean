@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.ProjectionTheory.code.OrthogonalityTubes.Part2
+public import Def.v1.Atlas.ProjectionTheory.code.OrthogonalityTubes.Part2
+public import Structure.OrthogonalityTubes.Rectangle.EuclideanSpaceRealFin2.EuclideanSpaceRealFin2.EqNormDirection1
 
 @[expose] public section
 

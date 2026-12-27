@@ -32,20 +32,21 @@ open Matrix Finset BigOperators
 
 variable {n : ℕ}
 
-namespace ChristoffelSymbols
+namespace IntrinsicCurvatures
 
-namespace ChristoffelFromMetric
-
-open ChristoffelSymbols
+open ChristoffelSymbols.ChristoffelFromMetric
 
 noncomputable def exteriorPowerShapeOpMatrix_antisym (patch : HypersurfacePatch n)
     (x : Fin n → ℝ) : Matrix (AntisymIndex n) (AntisymIndex n) ℝ :=
   Matrix.of (fun p q => exteriorPowerShapeOp patch x p.val.1 p.val.2 q.val.1 q.val.2)
 
+end IntrinsicCurvatures
+
+namespace TheoremaEgregium
+
 def riemannCurvature (patch : HypersurfacePatch 2)
     (x : Fin 2 → ℝ) (i j k s : Fin 2) : ℝ :=
   GaussEquation.riemannCurvature patch x i j k s
 
-end ChristoffelFromMetric
-end ChristoffelSymbols
+end TheoremaEgregium
 end

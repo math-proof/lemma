@@ -7,7 +7,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
-public import Structure.v1.Atlas.TensorCategories.code.NicholsZoeller.Part2
+public import Class.v1.Atlas.TensorCategories.code.NicholsZoeller
+public import Structure.SubHopfAlgebra.Subalgebra.All_ImpInS_ToSubalgebra
 public import Instance.CoeOut.SubHopfAlgebra.Subalgebra
 public import Instance.CoeSort.SubHopfAlgebra.Type
 public import Instance.Module.Type.Type

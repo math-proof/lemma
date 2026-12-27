@@ -18,7 +18,8 @@ public import Theorem.Finset.IsMaximalToSimplicialComplex.of.IsMaximal.In_Apartm
 public import Def.v1.Atlas.Buildings.code.Building.Labels
 public import Def.v1.Atlas.Buildings.code.Building.RetractionDef
 public import Structure.v1.Atlas.Buildings.code.Building.ApartmentsCoxeter
-public import Structure.v1.Atlas.Buildings.code.BNPair.FromBuilding.Part2
+public import Def.v1.Atlas.Buildings.code.BNPair.FromBuilding.Part2
+public import Structure.BNPairFromBuildingData.GroupAction.SimplicialComplex.In_ApartmentsApartmentSystem.Finset.IsMaximal.FunctionFinset_GroupMatrixCt.All_FunctionIsMaximal_All_Function_ImpEqS.All_Any_AndIsMaximal_Eq.Eq_1.IsStronglyTransitive.All_IsMaximalSmulFaceAct.All_Eq_Mul.All_Any_Eq_MulMul
 
 @[expose] public section
 

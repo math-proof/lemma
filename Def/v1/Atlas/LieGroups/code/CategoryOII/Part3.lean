@@ -16,7 +16,11 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-def LieModule.CompositionSeriesOf.countFactorsIso
+open Classical TriangularDecomposition
+
+variable {R : Type*} [CommRing R] {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
+
+noncomputable def LieModule.CompositionSeriesOf.countFactorsIso
     {Δ : TriangularDecomposition R 𝔤}
     {rd : PositiveRootData Δ}
     {M : Type*} [AddCommGroup M] [Module R M]

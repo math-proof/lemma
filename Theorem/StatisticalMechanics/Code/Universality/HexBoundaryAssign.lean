@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign
 public import Theorem.StatisticalMechanics.Code.Universality.HexFamilyAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign
 

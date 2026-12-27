@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.NumberTheoryI.code.FractionalIdeals.Part3
+public import Abbrev.Type.Type
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 open nonZeroDivisors FractionalIdeal
@@ -263,7 +263,7 @@ private lemma isInvertible_iff_exists_mul_eq_one_path
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
+  IsInvertible A K I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
 -- proof
   Iff.rfl
 
@@ -279,7 +279,7 @@ private lemma Definition_2_19_path
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
+  IsInvertible A K I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
 -- proof
   isInvertible_iff_exists_mul_eq_one_path
 
@@ -295,7 +295,7 @@ private lemma isInvertible_iff_mul_inv_cancel_path
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ I * I⁻¹ = 1 :=
+  IsInvertible A K I ↔ I * I⁻¹ = 1 :=
 -- proof
   (FractionalIdeal.mul_inv_cancel_iff K).symm
 
@@ -327,7 +327,7 @@ private lemma isInvertible_iff_isUnit_path
   [Algebra A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ IsUnit I :=
+  IsInvertible A K I ↔ IsUnit I :=
 -- proof
   isUnit_iff_exists_inv.symm
 
@@ -366,7 +366,7 @@ private lemma isInvertible_iff_mul_inv_eq_one_path
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ I * I⁻¹ = 1 := by
+  IsInvertible A K I ↔ I * I⁻¹ = 1 := by
 -- proof
   constructor
   ·
@@ -399,7 +399,7 @@ private lemma Lemma_2_20_path
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ I * I⁻¹ = 1 :=
+  IsInvertible A K I ↔ I * I⁻¹ = 1 :=
 -- proof
   isInvertible_iff_mul_inv_eq_one_path
 
@@ -415,7 +415,7 @@ private lemma mem_idealGroup_iff_path
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsUnit I ↔ I.IsInvertible :=
+  IsUnit I ↔ IsInvertible A K I :=
 -- proof
   (isInvertible_iff_isUnit_path (I := I)).symm
 
@@ -665,7 +665,7 @@ public abbrev FractionalIdeal.isInvertible_iff_exists_mul_eq_one
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
+  IsInvertible A K I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
 -- proof
   isInvertible_iff_exists_mul_eq_one_path
 
@@ -680,7 +680,7 @@ public abbrev FractionalIdeal.Definition_2_19
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
+  IsInvertible A K I ↔ ∃ J : FractionalIdeal A⁰ K, I * J = 1 :=
 -- proof
   Definition_2_19_path
 
@@ -695,7 +695,7 @@ public abbrev FractionalIdeal.isInvertible_iff_mul_inv_cancel
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ I * I⁻¹ = 1 :=
+  IsInvertible A K I ↔ I * I⁻¹ = 1 :=
 -- proof
   isInvertible_iff_mul_inv_cancel_path
 
@@ -725,7 +725,7 @@ public abbrev FractionalIdeal.isInvertible_iff_isUnit
   [Algebra A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ IsUnit I :=
+  IsInvertible A K I ↔ IsUnit I :=
 -- proof
   isInvertible_iff_isUnit_path
 
@@ -756,7 +756,7 @@ public abbrev FractionalIdeal.isInvertible_iff_mul_inv_eq_one
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ I * I⁻¹ = 1 :=
+  IsInvertible A K I ↔ I * I⁻¹ = 1 :=
 -- proof
   isInvertible_iff_mul_inv_eq_one_path
 
@@ -771,7 +771,7 @@ public abbrev FractionalIdeal.Lemma_2_20
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsInvertible I ↔ I * I⁻¹ = 1 :=
+  IsInvertible A K I ↔ I * I⁻¹ = 1 :=
 -- proof
   Lemma_2_20_path
 
@@ -786,7 +786,7 @@ public abbrev mem_idealGroup_iff
   [IsFractionRing A K]
   {I : FractionalIdeal A⁰ K} :
 -- imply
-  IsUnit I ↔ I.IsInvertible :=
+  IsUnit I ↔ IsInvertible A K I :=
 -- proof
   mem_idealGroup_iff_path
 
@@ -803,4 +803,4 @@ public abbrev IdealClassGroup.eq_classGroup
 
 
 -- created on 2026-10-23
--- updated on 2026-12-19
+-- updated on 2026-12-27

@@ -12,7 +12,9 @@ public import Def.v1.Atlas.LieGroups.code.KFiniteProps.Part4
 public import Def.v1.Atlas.LieGroups.code.IsotypicPeterWeyl.Part3
 public import Theorem.v1.Atlas.LieGroups.code.SmoothVectorsProps
 public import Def.v1.Atlas.LieGroups.code.CompactMeasures
-public import Abbrev.v1.Atlas.LieGroups.code.PlancherelCompact.Part2
+public import Def.v1.Atlas.LieGroups.code.PlancherelCompact.Part2
+public import Abbrev.PlancherelCompact.Prop.Type.ContinuousRep.ModelWithCornersReal
+public import Abbrev.PlancherelCompact.SubmoduleComplex.ContinuousRep.ModelWithCornersReal
 set_option autoImplicit false
 open scoped Topology Manifold
 open MeasureTheory

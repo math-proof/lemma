@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWAspectInduction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWConstantMaintenance
 public import Def.StatisticalMechanics.Code.Universality.RSWAspectInduction
 open Set MeasureTheory SimpleGraph
@@ -30,7 +31,7 @@ variable (μ : Measure (ConfigSpace (Sym2 (Site 2)))) [IsProbabilityMeasure μ]
 
 omit [IsProbabilityMeasure μ] in
 @[simp] theorem rai_cross_def (n : ℤ) (k : ℕ) :
-    rai_cross μ n k = μ.real (horizontalCrossingEvent 0 ((k : ℤ) * n) 0 n) := rfl
+    rai_cross μ n k = μ.real (horizontalCrossingEvent 0 ((k : ℤ) * n) 0 n) := by unfold rai_cross; rfl
 
 
 theorem rai_step (hpa : PositivelyAssociated μ) {n : ℤ} (hn : 0 < n)

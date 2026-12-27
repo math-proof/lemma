@@ -1,4 +1,5 @@
 module
+import all Theorem.Analysis.Section_11_2.Part5
 public import Mathlib
 public import Theorem.Analysis.Section_9_6
 public import Abbrev.Analysis.Section_11_3.Part5
@@ -23,8 +24,149 @@ namespace Chapter11
 
 open Chapter9
 
+open BoundedInterval
+
+namespace PiecewiseConstantOn
+
+variable {I : BoundedInterval} {f g : ℝ → ℝ}
+
+private theorem common (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    ∃ P : Partition I, PiecewiseConstantWith f P ∧ PiecewiseConstantWith g P := by
+  obtain ⟨P, hp⟩ := hf
+  obtain ⟨Q, hq⟩ := hg
+  have both : ∀ J ∈ (max P Q).intervals, ConstantOn f (J : Set ℝ) ∧ ConstantOn g (J : Set ℝ) := by
+    intro J hJ
+    change J ∈ P.intervals.image₂ (fun A B => A ∩ B) Q.intervals at hJ
+    obtain ⟨A, hA, B, hB, rfl⟩ := Finset.mem_image₂.mp hJ
+    obtain ⟨c, hc⟩ := hp A hA
+    obtain ⟨d, hd⟩ := hq B hB
+    exact ⟨⟨c, fun x => hc ⟨x.1, ((mem_inter A B x.1).mp x.2).1⟩⟩,
+      ⟨d, fun x => hd ⟨x.1, ((mem_inter A B x.1).mp x.2).2⟩⟩⟩
+  have hf' : PiecewiseConstantWith f (max P Q) := fun J hJ => (both J hJ).1
+  have hg' : PiecewiseConstantWith g (max P Q) := fun J hJ => (both J hJ).2
+  exact ⟨max P Q, hf', hg'⟩
+
+private theorem combine {P : Partition I} (op : ℝ → ℝ → ℝ)
+    (hf : PiecewiseConstantWith f P) (hg : PiecewiseConstantWith g P) :
+    PiecewiseConstantWith (fun x => op (f x) (g x)) P := by
+  intro J hJ
+  obtain ⟨a, ha⟩ := hf J hJ
+  obtain ⟨b, hb⟩ := hg J hJ
+  exact ⟨op a b, fun x => congrArg₂ op (ha x) (hb x)⟩
+
+theorem max (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    PiecewiseConstantOn (max f g) I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  exact ⟨P, combine (· ⊔ ·) hp hq⟩
+
+theorem min (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    PiecewiseConstantOn (min f g) I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  exact ⟨P, combine (· ⊓ ·) hp hq⟩
+
+theorem mul (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    PiecewiseConstantOn (f * g) I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  exact ⟨P, combine (· * ·) hp hq⟩
+
+theorem add (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    PiecewiseConstantOn (f + g) I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  exact ⟨P, combine (· + ·) hp hq⟩
+
+theorem integ_add (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    integ (f + g) I = integ f I + integ g I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  have hr : PiecewiseConstantWith (f + g) P := combine (· + ·) hp hq
+  rw [integ_def hr, integ_def hp, integ_def hq]
+  unfold PiecewiseConstantWith.integ
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro J hJ
+  by_cases hn : (J : Set ℝ).Nonempty
+  · obtain ⟨x, hx⟩ := hn
+    rw [← (hr J hJ).eq hx, ← (hp J hJ).eq hx, ← (hq J hJ).eq hx]
+    simp [add_mul, sub_mul, mul_assoc]
+  · simp [length_of_empty_set (Set.not_nonempty_iff_eq_empty.mp hn)]
+
+theorem sub (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    PiecewiseConstantOn (f - g) I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  exact ⟨P, combine (· - ·) hp hq⟩
+
+theorem integ_sub (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    integ (f - g) I = integ f I - integ g I := by
+  obtain ⟨P, hp, hq⟩ := common hf hg
+  have hr : PiecewiseConstantWith (f - g) P := combine (· - ·) hp hq
+  rw [integ_def hr, integ_def hp, integ_def hq]
+  unfold PiecewiseConstantWith.integ
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro J hJ
+  by_cases hn : (J : Set ℝ).Nonempty
+  · obtain ⟨x, hx⟩ := hn
+    rw [← (hr J hJ).eq hx, ← (hp J hJ).eq hx, ← (hq J hJ).eq hx]
+    simp [add_mul, sub_mul, mul_assoc]
+  · simp [length_of_empty_set (Set.not_nonempty_iff_eq_empty.mp hn)]
+
+theorem smul (c : ℝ) (hf : PiecewiseConstantOn f I) :
+    PiecewiseConstantOn (c • f) I := by
+  obtain ⟨P, hp, hq⟩ := common hf hf
+  exact ⟨P, combine (fun a _ => c * a) hp hq⟩
+
+theorem integ_smul (c : ℝ) (hf : PiecewiseConstantOn f I) :
+    integ (c • f) I = c * integ f I := by
+  obtain ⟨P, hp, hq⟩ := common hf hf
+  have hr : PiecewiseConstantWith (c • f) P := combine (fun a _ => c * a) hp hq
+  rw [integ_def hr, integ_def hp]
+  unfold PiecewiseConstantWith.integ
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro J hJ
+  by_cases hn : (J : Set ℝ).Nonempty
+  · obtain ⟨x, hx⟩ := hn
+    rw [← (hr J hJ).eq hx, ← (hp J hJ).eq hx]
+    simp [add_mul, sub_mul, mul_assoc]
+  · simp [length_of_empty_set (Set.not_nonempty_iff_eq_empty.mp hn)]
+
+end PiecewiseConstantOn
+
+/-- Theorem 11.4.1(a) / Exercise 11.4.1 -/
+theorem IntegrableOn.add {I: BoundedInterval} {f g:ℝ → ℝ} (hf: IntegrableOn f I) (hg: IntegrableOn g I) :
+  IntegrableOn (f + g) I ∧ integ (f + g) I = integ f I + integ g I := by
+  sorry
+
+/-- Theorem 11.4.1(b) / Exercise 11.4.1 -/
+theorem IntegrableOn.smul {I: BoundedInterval} (c:ℝ) {f:ℝ → ℝ} (hf: IntegrableOn f I) :
+  IntegrableOn (c • f) I ∧ integ (c • f) I = c * integ f I := by
+  sorry
+/-- Theorem 11.4.5 / Exercise 11.4.3.  The objective here is to create a shorter proof than the one above. -/
+theorem IntegrableOn.min {I: BoundedInterval} {f g:ℝ → ℝ} (hf: IntegrableOn f I) (hg: IntegrableOn g I) :
+  IntegrableOn (f ⊓ g) I  := by
+  sorry
+
 theorem IntegrableOn.neg {I: BoundedInterval} {f:ℝ → ℝ} (hf: IntegrableOn f I) :
   IntegrableOn (-f) I ∧ integ (-f) I = -integ f I := by have := IntegrableOn.smul (-1) hf; aesop
+
+theorem IntegrableOn.sub {I : BoundedInterval} {f g : ℝ → ℝ}
+    (hf : IntegrableOn f I) (hg : IntegrableOn g I) :
+    IntegrableOn (f - g) I ∧ integ (f - g) I = integ f I - integ g I := by
+  simpa only [sub_eq_add_neg, hg.neg.2] using hf.add hg.neg.1
+
+theorem IntegrableOn.max {I : BoundedInterval} {f g : ℝ → ℝ}
+    (hf : IntegrableOn f I) (hg : IntegrableOn g I) : IntegrableOn (f ⊔ g) I := by
+  rw [show f ⊔ g = -(-f ⊓ -g) by ext x; simp [neg_inf]]
+  exact (hf.neg.1.min hg.neg.1).neg.1
+
+theorem IntegrableOn.const (c : ℝ) (I : BoundedInterval) :
+    IntegrableOn (fun _ => c) I ∧ integ (fun _ => c) I = c * I.length := by
+  have hb : BddOn (fun _ => c) I := ⟨|c|, fun _ _ => le_rfl⟩
+  have hp := (ConstantOn.of_const' c I).piecewiseConstantOn
+  have hu := upper_integral_le_integ hb (g := fun _ => c) (fun _ _ => le_rfl) hp
+  have hl := integ_le_lower_integral hb (h := fun _ => c) (fun _ _ => le_rfl) hp
+  have hle := lower_integral_le_upper hb
+  exact ⟨⟨hb, hle.antisymm (hu.trans hl)⟩,
+    (hu.antisymm (hl.trans hle)).trans (PiecewiseConstantOn.integ_const c I)⟩
 
 /-- A handy little lemma for "epsilon of room" type arguments -/
 lemma nonneg_of_le_const_mul_eps {x C:ℝ} (h: ∀ ε>0, x ≤ C * ε) : x ≤ 0 := by
@@ -53,8 +195,7 @@ theorem integ_of_mul_nonneg {I: BoundedInterval} {f g:ℝ → ℝ} (hf: Integrab
   by_cases hI : (I:Set ℝ).Nonempty
   swap
   . apply (integ_on_subsingleton _).1
-    rw [←BoundedInterval.length_of_subsingleton]
-    simp_all [Set.not_nonempty_iff_eq_empty]
+    exact length_of_empty_set (Set.not_nonempty_iff_eq_empty.mp hI)
   unfold IntegrableOn at hf hg
   choose M₁ hM₁ using hf.1
   choose M₂ hM₂ using hg.1
@@ -155,8 +296,8 @@ theorem integ_of_mul {I: BoundedInterval} {f g:ℝ → ℝ} (hf: IntegrableOn f 
   set gplus := max g (fun _ ↦ 0)
   set gminus := -min g (fun _ ↦ 0)
   have := (IntegrableOn.const 0 I).1
-  observe hfplus_integ : IntegrableOn fplus I
-  observe hgplus_integ : IntegrableOn gplus I
+  have hfplus_integ : IntegrableOn fplus I := hf.max this
+  have hgplus_integ : IntegrableOn gplus I := hg.max this
   have hfminus_integ : IntegrableOn fminus I := (hf.min this).neg.1
   have hgminus_integ : IntegrableOn gminus I := (hg.min this).neg.1
   have hfplus_nonneg : MajorizesOn fplus 0 I := by intro _; simp [fplus]

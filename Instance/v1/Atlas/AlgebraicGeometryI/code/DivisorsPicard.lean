@@ -32,16 +32,16 @@ namespace DivisorsPicard
 
 /-- Localizing a Dedekind domain at a non-zero prime gives a DVR. -/
 instance dedekind_localization_dvr (R : Type*) [CommRing R] [IsDomain R]
-    [IsDedekindDomain R] (P : Ideal R) [P.IsPrime] (hP : P ≠ ⊥) :
+    [IsDedekindDomain R] (P : Ideal R) [P.IsPrime] [hP : Fact (P ≠ ⊥)] :
     IsDiscreteValuationRing (Localization.AtPrime P) :=
-  IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain R hP _
+  IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain R hP.out _
 
 /-- Localizing a Dedekind domain at a non-zero prime gives a PID. -/
 instance dedekind_localization_pid (R : Type*) [CommRing R] [IsDomain R]
-    [IsDedekindDomain R] (P : Ideal R) [P.IsPrime] (hP : P ≠ ⊥) :
+    [IsDedekindDomain R] (P : Ideal R) [P.IsPrime] [Fact (P ≠ ⊥)] :
     IsPrincipalIdealRing (Localization.AtPrime P) := by
   haveI : IsDiscreteValuationRing (Localization.AtPrime P) :=
-    dedekind_localization_dvr R P hP
+    dedekind_localization_dvr R P
   exact inferInstance
 
 

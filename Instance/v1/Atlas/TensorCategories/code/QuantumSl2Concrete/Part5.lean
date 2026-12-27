@@ -46,26 +46,26 @@ variable {n : ℕ} {k : Type*} [Field k] {q : k}
 `SmallQuantumSl2Alg n k q` is a `QuantumSl2`. -/
 noncomputable instance instQuantumSl2
     [hd : SmallQuantumSl2HopfData n k q]
-    (hn : 2 ≤ n) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
+    [hn : Fact (2 ≤ n)] [hq : Fact (q ≠ 0)] [hq2 : Fact (q ^ 2 ≠ 1)] :
     QuantumSl2 k (SmallQuantumSl2Alg n k q) where
   q := q
-  hq_ne_zero := hq
-  hq_sq_ne_one := hq2
+  hq_ne_zero := hq.out
+  hq_sq_ne_one := hq2.out
   K := K n k q
   Kinv := Kinv n k q
   E := E n k q
   F := F n k q
-  K_mul_Kinv := K_mul_Kinv n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn))
-  Kinv_mul_K := Kinv_mul_K n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn))
+  K_mul_Kinv := K_mul_Kinv n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn.out))
+  Kinv_mul_K := Kinv_mul_K n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn.out))
   K_E_Kinv := by
 
     have hKE := K_mul_E_eq n k q
-    have hKKinv := K_mul_Kinv n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn))
+    have hKKinv := K_mul_Kinv n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn.out))
     rw [hKE, smul_mul_assoc, mul_assoc, hKKinv, mul_one]
   K_F_Kinv := by
 
     have hKF := K_mul_F_eq n k q
-    have hKKinv := K_mul_Kinv n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn))
+    have hKKinv := K_mul_Kinv n k q (Nat.one_le_of_lt (Nat.lt_of_lt_of_le one_lt_two hn.out))
     rw [hKF, smul_mul_assoc, mul_assoc, hKKinv, mul_one]
   EF_comm := E_mul_F_comm n k q
   comul_K := by rw [comul_eq]; exact hd.comulHom_K

@@ -10,7 +10,8 @@ module
 
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.Basics.Part8
-public import Abbrev.Combinatorics.Enumerative.Partition.PentagonalJacobi.Part3
+public import Def.Combinatorics.Enumerative.Partition.PentagonalJacobi.Part4
+public import Abbrev.AlgebraicCombinatorics.Type
 public section
 
 open scoped Nat PowerSeries

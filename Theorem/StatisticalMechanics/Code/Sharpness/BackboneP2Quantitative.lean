@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneProps.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.HdomNativeWeight.Part3

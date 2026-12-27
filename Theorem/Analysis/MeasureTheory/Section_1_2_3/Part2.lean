@@ -12,6 +12,44 @@ public section
 A companion to (the introduction to) Section 1.2.3 of the book "An introduction to Measure Theory".
 
 -/
+private theorem outer_translate_le {d : ℕ} (E : Set (EuclideanSpace' d)) (x : EuclideanSpace' d) :
+  Lebesgue_outer_measure (E + {x}) ≤ Lebesgue_outer_measure E := by
+  unfold Lebesgue_outer_measure
+  apply le_sInf
+  rintro _ ⟨X, S, hs, rfl⟩
+  choose T ht hv using fun i => Box.volume_of_translate (S i) x
+  apply sInf_le
+  refine ⟨X, T, ?_, by simp only [hv]⟩
+  rintro _ ⟨a, ha, b, hb, rfl⟩
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hs ha)
+  exact Set.mem_iUnion.mpr ⟨i, by rw [ht]; exact ⟨a, hi, b, hb, rfl⟩⟩
+
+theorem Lebesgue_outer_measure.translate {d : ℕ} (E : Set (EuclideanSpace' d)) (x : EuclideanSpace' d) :
+  Lebesgue_outer_measure (E + {x}) = Lebesgue_outer_measure E := by
+  refine le_antisymm (outer_translate_le E x) ?_
+  refine (Lebesgue_outer_measure.mono ?_).trans (outer_translate_le (E + {x}) (-x))
+  intro a ha
+  exact ⟨a + x, ⟨a, ha, x, rfl, rfl⟩, -x, rfl, add_neg_cancel_right a x⟩
+
+private theorem measurable_translate {d : ℕ} {E : Set (EuclideanSpace' d)}
+  (h : LebesgueMeasurable E) (x : EuclideanSpace' d) : LebesgueMeasurable (E + {x}) := by
+  intro ε hε
+  obtain ⟨U, ho, hs, hm⟩ := h ε hε
+  refine ⟨U + {x}, ho.add_right, Set.add_subset_add_right hs, ?_⟩
+  refine (Lebesgue_outer_measure.mono ?_).trans ((outer_translate_le (U \ E) x).trans hm)
+  rintro y ⟨⟨a, ha, b, hb, rfl⟩, hn⟩
+  exact ⟨a, ⟨ha, fun he => hn ⟨a, he, b, hb, rfl⟩⟩, b, hb, rfl⟩
+
+theorem LebesgueMeasurable.translate {d : ℕ} (E : Set (EuclideanSpace' d)) (x : EuclideanSpace' d) :
+  LebesgueMeasurable E ↔ LebesgueMeasurable (E + {x}) := by
+  refine ⟨fun h => measurable_translate h x, fun h => ?_⟩
+  simpa only [add_assoc, Set.singleton_add_singleton, add_neg_cancel, Set.singleton_zero, add_zero] using measurable_translate h (-x)
+
+theorem Lebesgue_measure.translate {d : ℕ} {E : Set (EuclideanSpace' d)}
+  (x : EuclideanSpace' d) (_h : LebesgueMeasurable E) :
+  Lebesgue_measure (E + {x}) = Lebesgue_measure E :=
+  Lebesgue_outer_measure.translate E x
+
 /-- Each element of the Vitali set is in \[0,1\] -/
 lemma VitaliSet_subset_unit_interval : VitaliSet ⊆ Set.Icc 0 1 := by
   intro x hx
@@ -286,7 +324,7 @@ theorem VitaliSet.nonmeasurable : ¬ LebesgueMeasurable (Real.equiv_EuclideanSpa
         _ = 3 := h_interval_measure2
     rw [h_union_measure] at h_le_three
     -- ⊤ ≤ 3 is a contradiction
-    have h_three_ne_top : (3 : EReal) ≠ ⊤ := by decide
+    have h_three_ne_top : (3 : EReal) ≠ ⊤ := by exact_mod_cast EReal.coe_ne_top (3 : ℝ)
     exact h_three_ne_top (le_antisymm le_top h_le_three)
 
 /-- Proposition 1.2.18 -/

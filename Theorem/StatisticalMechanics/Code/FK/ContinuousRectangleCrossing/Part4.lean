@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8
 public import Theorem.StatisticalMechanics.Code.Lattice.StraightWalk.Part4

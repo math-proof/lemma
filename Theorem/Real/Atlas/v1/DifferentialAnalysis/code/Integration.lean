@@ -1,7 +1,21 @@
 module
 
 public import Mathlib
-public import Abbrev.v1.Atlas.DifferentialAnalysis.code.Integration.Part2
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.Data.Real.ConjExponents
+public import Mathlib.Algebra.Order.Group.PosPart
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.Data.EReal.Operations
+public import Def.v1.Atlas.DifferentialAnalysis.code.Integration
+public import Abbrev.LebesgueIntegration.Prop.Measure.Set.Function_Real
+public import Abbrev.LebesgueIntegration.Real.Measure.Set.Function_Real
+public import Abbrev.NormedSpaces.Prop.Type.Type
 
 public section
 
@@ -27,12 +41,6 @@ public theorem Lp_isBanachSpace
   IsBanachSpace ℝ (Lp E p μ) :=
 -- proof
   Lp.instCompleteSpace
-open scoped ENNReal
-section MinkowskiInequality
-
-end MinkowskiInequality
-
-namespace NormedSpaces
 
 /--
 [minkowski_inequality_eLpNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/Integration.lean)
@@ -50,13 +58,10 @@ public theorem minkowski_inequality_eLpNorm
 -- imply
   eLpNorm (f + g) p μ ≤ eLpNorm f p μ + eLpNorm g p μ :=
 -- proof
-  eLpNorm_add_le hf.aestronglyMeasurable hg.aestronglyMeasurable hp_one.le
+  eLpNorm_add_le hp_one.le
 end NormedSpaces
 namespace Integration
 section LIntegralZero
-
-
-namespace Integration
 
 /--
 [lintegral_eq_zero_iff_measure_pos_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/Integration.lean)
@@ -75,7 +80,7 @@ public theorem lintegral_eq_zero_iff_measure_pos_eq_zero
   rw [setLIntegral_eq_zero_iff hE hf, ae_iff]
   have : {a | ¬(a ∈ E → f a = 0)} = {x ∈ E | 0 < f x} := by
     ext x
-    simp only [mem_setOf_eq, _root_.not_imp, pos_iff_ne_zero, ne_eq]
+    simp only [mem_setOf_eq, pos_iff_ne_zero, ne_eq]; tauto
   rw [this]
 end LIntegralZero
 
@@ -154,7 +159,7 @@ public theorem rpow_mul_rpow_eq_add_iff
   constructor
   · intro heq
     by_contra hab
-    exact absurd heq (ne_of_lt (rpow_mul_rpow_lt_add a b γ ha hb hγ₀ hγ₁ hab))
+    exact absurd heq (ne_of_lt (rpow_mul_rpow_lt_add ha hb hγ₀ hγ₁ hab))
   · intro heq
     subst heq
     obtain rfl | ha' := eq_or_lt_of_le ha
@@ -178,7 +183,7 @@ public theorem rpow_mul_rpow_le_add_and_eq_iff
 -- imply
   a ^ γ * b ^ (1 - γ) ≤ γ * a + (1 - γ) * b ∧ (a ^ γ * b ^ (1 - γ) = γ * a + (1 - γ) * b ↔ a = b) :=
 -- proof
-  ⟨rpow_mul_rpow_le_add a b γ ha hb hγ₁ hγ₂, rpow_mul_rpow_eq_add_iff a b γ ha hb hγ₁ hγ₂⟩
+  ⟨rpow_mul_rpow_le_add ha hb hγ₁ hγ₂, rpow_mul_rpow_eq_add_iff ha hb hγ₁ hγ₂⟩
 
 end Integration
 
@@ -228,7 +233,6 @@ public theorem fatou_lemma
 -- proof
   lintegral_liminf_le hf
 end Integration
-namespace MonotoneConvergence
 open MeasureTheory Filter ENNReal Topology
 
 

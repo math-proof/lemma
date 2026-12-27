@@ -56,7 +56,7 @@ theorem KWRawNonbacktrackingSimpleData.halfOpenEdge_disjoint_succ
   · subst z
     exact hzi.ne_right rfl
   · exact Set.disjoint_left.mp (h.adjacent_disjoint i) hzi
-      (by simpa only [hi2] using hzj)
+      (by simpa only [Set.mem_ofPred_eq, hi2] using hzj)
 
 
 theorem KWRawNonbacktrackingSimpleData.halfOpenEdge_disjoint

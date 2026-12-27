@@ -4,6 +4,7 @@ module
 
 public import Def.CPythonListsort.Code.Assembly.GallopCorrectness
 public import Structure.CPythonListsort.Code.Assembly.MergeLoSafety.Part4
+public import Def.CPythonListsort.Code.Assembly.MergeLoSafety.Part3
 public import Structure.CPythonListsort.Code.Correctness.MergeSemanticPre
 public import Def.CPythonListsort.Code.Correctness.MergeMovementCorrectness.Part2
 public import Def.CPythonListsort.Code.Correctness.SortSliceRange
@@ -26,6 +27,8 @@ public section
 
 namespace CPythonListsort
 
+open MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant
+
 universe u v
 
 variable {alpha : Type u} {nu : Type v}
@@ -40,7 +43,7 @@ structure MergeLoSemanticMachineInvariant
     (lt : BoolComparator alpha)
     (call : MergeAtCall (Occurrence alpha) nu)
     (machine : MergeLoMachine (Occurrence alpha) nu) : Prop where
-  safety : MergeLoMachineInvariant (mergeLoAllocated call).state call.na
+  safety : MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant (mergeLoAllocated call).state call.na
     (call.ssb + Int.ofNat call.nb) machine
   comparator : machine.state.key_compare = occurrenceComparator lt
   leftCount : machine.na ≤ call.na
@@ -61,7 +64,7 @@ structure MergeLoSemanticMachineInvariant
         ((mergeLoRightEntries call).drop (call.nb - machine.nb)) =
       (mergeLoTargetEntries lt call).drop (mergeLoEmittedCount call machine)
   frame :
-    SortSlice.EqualOutsideRange call.state.data machine.state.data
+    EqualOutsideRange call.state.data machine.state.data
       call.ssa.toNat (call.na + call.nb)
   lastStrict : machine.nb > 0 →
     ∃ lastLeft lastRight,
@@ -81,7 +84,7 @@ structure MergeLoSemanticOutput
   exactRange :
     (sortSliceRangeEntries state.data call.ssa.toNat
       (call.na + call.nb)).toList = mergeLoTargetEntries lt call
-  frame : SortSlice.EqualOutsideRange call.state.data state.data
+  frame : EqualOutsideRange call.state.data state.data
     call.ssa.toNat (call.na + call.nb)
 
 end CPythonListsort

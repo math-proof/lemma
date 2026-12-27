@@ -26,7 +26,7 @@ namespace GaloisCohomology
 
 namespace CrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
 /-- The zero crossed homomorphism $\alpha \equiv 0$. -/
 def zero : CrossedHom G A where
@@ -35,18 +35,18 @@ def zero : CrossedHom G A where
 
 /-- Pointwise addition of two crossed homomorphisms is again a crossed homomorphism. -/
 def add (α β : CrossedHom G A) : CrossedHom G A where
-  toFun := α + β
+  toFun := α.toFun + β.toFun
   cocycle_condition τ σ := by
     simp only [Pi.add_apply]
-    rw [α.cocycle_condition_eq, β.cocycle_condition_eq, smul_add]
+    rw [α.cocycle_condition τ σ, β.cocycle_condition τ σ, smul_add]
     abel
 
 /-- Pointwise negation of a crossed homomorphism is again a crossed homomorphism. -/
 def neg (α : CrossedHom G A) : CrossedHom G A where
-  toFun := -α
+  toFun := -α.toFun
   cocycle_condition τ σ := by
     simp only [Pi.neg_apply]
-    rw [α.cocycle_condition_eq, smul_neg]
+    rw [α.cocycle_condition τ σ, smul_neg]
     abel
 
 end CrossedHom

@@ -5,12 +5,12 @@ public import Initialize.Tactic.Attr.Basic
 public import Instance.v1.Atlas.LieGroups.code.MaximalQuotients
 
 public section
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /--
 [MaximalQuotient.factors_through](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MaximalQuotients.lean)
 -/
-@[path]
-private lemma MaximalQuotient.factors_through
+theorem MaximalQuotient.factors_through
   {R : Type*}
   [CommRing R]
   {𝔤 : Type*}
@@ -50,8 +50,8 @@ private lemma MaximalQuotient.factors_through
     simp only [map_sub] at h2
     exact sub_eq_zero.mp h2
   exact ⟨(maximalQuotientIdeal χ).ringCon.liftₐ hic.ueaAction hker,
-    fun u _ => by
-      show (hic.ueaAction u) _ = ((maximalQuotientIdeal χ).ringCon.liftₐ hic.ueaAction hker ((maximalQuotientIdeal χ).ringCon.mk' u)) _
+    fun u m => by
+      show (hic.ueaAction u) m = ((maximalQuotientIdeal χ).ringCon.liftₐ hic.ueaAction hker ((maximalQuotientIdeal χ).ringCon.mk' u)) m
       simp [RingCon.liftₐ_mk]⟩
 
 /--
@@ -59,13 +59,6 @@ private lemma MaximalQuotient.factors_through
 -/
 @[path]
 private lemma uea_ad_stable_mul
-  {R : Type*}
-  [CommRing R]
-  {𝔤 : Type*}
-  [LieRing 𝔤]
-  [LieAlgebra R 𝔤]
-  [LieRing 𝔤]
-  [LieAlgebra ℂ 𝔤]
   {R : Type*}
   [CommRing R]
   {𝔤 : Type*}
@@ -83,7 +76,7 @@ private lemma uea_ad_stable_mul
   · have leibniz : UniversalEnvelopingAlgebra.ι R x * (a * b) - a * b * UniversalEnvelopingAlgebra.ι R x =
     (UniversalEnvelopingAlgebra.ι R x * a - a * UniversalEnvelopingAlgebra.ι R x) * b +
     a * (UniversalEnvelopingAlgebra.ι R x * b - b * UniversalEnvelopingAlgebra.ι R x) := by
-    simp only [sub_mul, mul_sub, mul_assoc]; abel
+      simp only [sub_mul, mul_sub, mul_assoc]; abel
     rw [leibniz]
     exact Submodule.add_mem _
       (Submodule.mul_mem_mul (hSa x a ha) hb)
@@ -91,7 +84,7 @@ private lemma uea_ad_stable_mul
   · have : UniversalEnvelopingAlgebra.ι R x * (u + v) - (u + v) * UniversalEnvelopingAlgebra.ι R x =
     (UniversalEnvelopingAlgebra.ι R x * u - u * UniversalEnvelopingAlgebra.ι R x) +
     (UniversalEnvelopingAlgebra.ι R x * v - v * UniversalEnvelopingAlgebra.ι R x) := by
-    simp only [mul_add, add_mul]; abel
+      simp only [mul_add, add_mul]; abel
     rw [this]
     exact Submodule.add_mem _ hu hv
 
@@ -105,19 +98,14 @@ private lemma uea_adjoint_locally_finite
   {𝔤 : Type*}
   [LieRing 𝔤]
   [LieAlgebra R 𝔤]
-  [LieRing 𝔤]
-  [LieAlgebra ℂ 𝔤]
-  {R : Type*}
-  [CommRing R]
-  {𝔤 : Type*}
-  [LieRing 𝔤]
-  [LieAlgebra R 𝔤]
   [Module.Finite R 𝔤] :
 -- imply
   ∀ (u : UniversalEnvelopingAlgebra R 𝔤), ∃ (S : Submodule R (UniversalEnvelopingAlgebra R 𝔤)), Module.Finite R S ∧ u ∈ S ∧ ∀ (x : 𝔤) (s : UniversalEnvelopingAlgebra R 𝔤), s ∈ S → (UniversalEnvelopingAlgebra.ι R x * s - s * UniversalEnvelopingAlgebra.ι R x) ∈ S := by
 -- proof
   intro u
-  obtain ⟨t, rfl⟩ := RingQuot.mkAlgHom_surjective R (UniversalEnvelopingAlgebra.Rel R 𝔤) u
+  have hsurj : Function.Surjective (UniversalEnvelopingAlgebra.mkAlgHom R 𝔤) :=
+    RingCon.mk'_surjective (UniversalEnvelopingAlgebra.ringCon R 𝔤)
+  obtain ⟨t, rfl⟩ := hsurj u
   induction t using TensorAlgebra.induction with
   | algebraMap r =>
     refine ⟨LinearMap.range (Algebra.linearMap R (UniversalEnvelopingAlgebra R 𝔤)),
@@ -144,7 +132,7 @@ private lemma uea_adjoint_locally_finite
     · rw [Module.Finite.iff_fg]
       exact (Module.Finite.iff_fg.mp hSa_fin).mul (Module.Finite.iff_fg.mp hSb_fin)
     · rw [map_mul]; exact Submodule.mul_mem_mul ha_mem hb_mem
-    · exact uea_ad_stable_mul R 𝔤 Sa Sb hSa_stable hSb_stable
+    · exact uea_ad_stable_mul hSa_stable hSb_stable
   | add a b iha ihb =>
     obtain ⟨Sa, hSa_fin, ha_mem, hSa_stable⟩ := iha
     obtain ⟨Sb, hSb_fin, hb_mem, hSb_stable⟩ := ihb
@@ -168,11 +156,7 @@ private lemma uea_adjoint_locally_finite
 -/
 @[path]
 private lemma corollary_14_3_HC
-  {R : Type*}
-  [CommRing R]
   {𝔤 : Type*}
-  [LieRing 𝔤]
-  [LieAlgebra R 𝔤]
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [LieAlgebra.IsSemisimple ℂ 𝔤]
@@ -184,9 +168,9 @@ private lemma corollary_14_3_HC
   constructor
   intro m
   have hsurj : Function.Surjective (MaximalQuotient.proj χ) :=
-    RingCon.mk'_surjective _
+    RingCon.mk'_surjective (maximalQuotientIdeal χ).ringCon
   obtain ⟨u, hu⟩ := hsurj m
-  obtain ⟨S, hS_fin, hu_mem, hS_stable⟩ := uea_adjoint_locally_finite ℂ 𝔤 u
+  obtain ⟨S, hS_fin, hu_mem, hS_stable⟩ := uea_adjoint_locally_finite u
   let projLin : UniversalEnvelopingAlgebra ℂ 𝔤 →ₗ[ℂ] MaximalQuotient χ :=
     (MaximalQuotient.proj χ).toLinearMap
   refine ⟨Submodule.map projLin S, Module.Finite.map S projLin, ?_, ?_⟩
@@ -207,13 +191,6 @@ private lemma corollary_14_3_HC
 -/
 @[path]
 private lemma algebraic_end_has_eigenvalue
-  {R : Type*}
-  [CommRing R]
-  {𝔤 : Type*}
-  [LieRing 𝔤]
-  [LieAlgebra R 𝔤]
-  [LieRing 𝔤]
-  [LieAlgebra ℂ 𝔤]
   [Field K]
   [IsAlgClosed K]
   [AddCommGroup V]
@@ -248,7 +225,7 @@ private lemma algebraic_end_has_eigenvalue
     rw [← map_mul, ← hq, hpT]
   by_cases hqT : Polynomial.aeval T q = 0
   · have hq_ne : q ≠ 0 := by intro hq0; rw [hq0, mul_zero] at hq; exact hp hq
-    exact algebraic_end_has_eigenvalue T q hq_ne hqT hV
+    exact algebraic_end_has_eigenvalue (T := T) (p := q) hq_ne hqT hV
   ·
     have : ¬∀ x, Polynomial.aeval T q x = 0 := by
       intro h; apply hqT; ext; exact h _
@@ -277,13 +254,6 @@ decreasing_by
 -/
 @[path]
 private lemma isIrreducible_of_isAtom_lieSubmodule
-  {R : Type*}
-  [CommRing R]
-  {𝔤 : Type*}
-  [LieRing 𝔤]
-  [LieAlgebra R 𝔤]
-  [LieRing 𝔤]
-  [LieAlgebra ℂ 𝔤]
   [LieRing 𝔤']
   [AddCommGroup V]
   [Module ℂ V]
@@ -317,13 +287,7 @@ universe u_bimod_carrier
 -/
 @[path]
 private lemma weyl_irred_submodule_of_ad_stable
-  {R : Type*}
-  [CommRing R]
   {𝔤 : Type*}
-  [LieRing 𝔤]
-  [LieAlgebra R 𝔤]
-  [LieRing 𝔤]
-  [LieAlgebra ℂ 𝔤]
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [LieAlgebra.IsSemisimple ℂ 𝔤]
@@ -357,7 +321,7 @@ private lemma weyl_irred_submodule_of_ad_stable
   obtain ⟨A, hA_atom, _hA_le⟩ :=
     (IsAtomic.eq_bot_or_exists_atom_le (⊤ : LieSubmodule ℂ 𝔤 S_lie)).resolve_left htop_ne_bot
   have hA_irred : LieModule.IsIrreducible ℂ 𝔤 A :=
-    isIrreducible_of_isAtom_lieSubmodule A hA_atom
+    isIrreducible_of_isAtom_lieSubmodule hA_atom
   haveI : Module.Finite ℂ A := inferInstance
   let ι_comp : A →ₗ[ℂ] M.carrier := S_lie.incl.toLinearMap.comp A.incl.toLinearMap
   have hι_inj : Function.Injective ι_comp := by
@@ -393,7 +357,7 @@ private lemma adjoint_irred_submodule
 -- proof
   obtain ⟨m, hm⟩ := hirr.1
   obtain ⟨S, hS_fin, hm_mem, hS_stable⟩ := hlocfin.locally_finite m
-  exact weyl_irred_submodule_of_ad_stable M S hS_fin ⟨m, hm_mem, hm⟩ hS_stable
+  exact weyl_irred_submodule_of_ad_stable (M := M) (S := S) hS_fin ⟨m, hm_mem, hm⟩ hS_stable
 
 /--
 [canonical_element_image_is_subbimodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MaximalQuotients.lean)
@@ -490,7 +454,7 @@ private lemma lift_centralizes_eq
 -- imply
   ∀ u, UniversalEnvelopingAlgebra.lift R f u * E = E * UniversalEnvelopingAlgebra.lift R f u := by
 -- proof
-  apply UniversalEnvelopingAlgebra.lift_centralizes R 𝔤 f E hf
+  apply UniversalEnvelopingAlgebra.lift_centralizes f E hf
 
 
 -- created on 2026-10-23

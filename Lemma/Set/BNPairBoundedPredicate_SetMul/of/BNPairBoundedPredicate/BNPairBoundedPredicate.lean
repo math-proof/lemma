@@ -1,6 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.Building.CompactSubgroups.Part2
+import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
+import Def.v1.Atlas.Buildings.code.BNPair.ParabolicDefs.Part2
+import Theorem.Nat.NonemptyBruhatCell
+import Def.v1.Atlas.Buildings.code.Building.CompactSubgroups
+import Structure.CompactSubgroups.IsSpecialVertex.All_ImpIn_RangeLinearPartAny_AndIn_ClosurePropertyToCoxeterSystem_Simple_SDiffUnivBrace_EqLinearPart
+import Structure.CompactSubgroups.GoodMaximalBounded.Subgroup.IsMaximalBoundedBorn.LeBBp.Type.Eq_StandardParabolicBpSDiffUnivBraceVertex.IsSpecialVertex_LinearPartVertex
 open CompactSubgroups
 
 

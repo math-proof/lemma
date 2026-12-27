@@ -28,12 +28,14 @@ variable {R : Type u} [CommRing R]
 
 /-- The additive group structure on the graded piece `𝔪^n / 𝔪^{n+1}`. -/
 instance assocGradedPiece.addCommGroup (𝔪 : Ideal R) (n : ℕ) :
-    AddCommGroup (assocGradedPiece 𝔪 n) :=
-  inferInstanceAs (AddCommGroup (↥(𝔪 ^ n) ⧸ _))
+    AddCommGroup (assocGradedPiece 𝔪 n) := by
+  unfold assocGradedPiece
+  infer_instance
 
 /-- The `R`-module structure on the graded piece `𝔪^n / 𝔪^{n+1}`. -/
 instance assocGradedPiece.module (𝔪 : Ideal R) (n : ℕ) :
-    Module R (assocGradedPiece 𝔪 n) :=
-  inferInstanceAs (Module R (↥(𝔪 ^ n) ⧸ _))
+    Module R (assocGradedPiece 𝔪 n) := by
+  unfold assocGradedPiece
+  infer_instance
 
 end Lec20TangentCone

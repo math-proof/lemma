@@ -18,12 +18,13 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-section PrincipalCrossedHom
+namespace GaloisCohomology
 
-variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
 /-- The canonical projection $\mathrm{ContCrossedHom}(G, A) \to H^1(G, A)$. -/
-def H1.mk (α : ContCrossedHom G A) : H1 G A :=
+def H1.mk (G A : Type*) [Group G] [AddCommGroup A] [DistribMulAction G A]
+    [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
+    [ContinuousSMul G A] (α : ContCrossedHom G A) : H1 G A :=
   QuotientAddGroup.mk α
 
-end PrincipalCrossedHom
+end GaloisCohomology

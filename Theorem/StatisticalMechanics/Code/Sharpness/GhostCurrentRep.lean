@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.TwoReplica.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingCovariance
@@ -130,7 +134,6 @@ theorem gcr_pairCount_pair (m : ↥G.edgeFinset → ℕ) (A : Finset V) (u v : V
         
         have : A = RandomCurrent.sources (endsM G m) univ := by
           have h2 := congrArg (fun X => X ∆ ({u, v} : Finset V)) h
-          simp only at h2
           rwa [symmDiff_symmDiff_cancel_right, symmDiff_symmDiff_cancel_right] at h2
         exact hAm this.symm
       rw [if_neg hne, mul_zero]

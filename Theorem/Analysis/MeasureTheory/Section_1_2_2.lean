@@ -10,6 +10,19 @@ public section
 A companion to (the introduction to) Section 1.2.2 of the book "An introduction to Measure Theory".
 
 -/
+theorem dist_of_disj_compact_pos {d : ℕ} (E F : Set (EuclideanSpace' d))
+  (hEn : E.Nonempty) (hFn : F.Nonempty) (hE : IsCompact E) (hF : IsCompact F)
+  (hdisj : E ∩ F = ∅) : set_dist E F > 0 := by
+  let f := fun p : EuclideanSpace' d × EuclideanSpace' d => dist p.1 p.2
+  have hc := (hE.prod hF).image (show Continuous f from continuous_fst.dist continuous_snd)
+  obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, he⟩ := hc.sInf_mem ((hEn.prod hFn).image f)
+  unfold set_dist
+  rw [← he]
+  change 0 < dist x y
+  apply dist_pos.mpr
+  rintro rfl
+  exact Set.notMem_empty x (hdisj ▸ (show x ∈ E ∩ F from ⟨hx, hy⟩))
+
 /-- Lemma 1.2.13(i) (Every open set is Lebesgue measurable). -/
 theorem IsOpen.measurable {d:ℕ} {E: Set (EuclideanSpace' d)} (hE: IsOpen E) : LebesgueMeasurable E := by
   -- Strategy: For any ε > 0, choose U = E itself

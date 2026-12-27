@@ -24,9 +24,20 @@ namespace Chapter6
 /-- Theorem 6.6.8 (Bolzano-Weierstrass theorem) -/
 theorem Sequence.convergent_of_subseq_of_bounded {a:ℕ→ ℝ} (ha: (a:Sequence).IsBounded) :
     ∃ b:ℕ → ℝ, Sequence.subseq a b ∧ (b:Sequence).Convergent := by
-  -- This proof is written to follow the structure of the original text.
-  obtain ⟨ ⟨ L_plus, hL_plus ⟩, ⟨ _, _ ⟩ ⟩ := finite_limsup_liminf_of_bounded ha
-  have := limit_point_of_limsup hL_plus
-  rw [limit_point_iff_subseq] at this; peel 2 this; solve_by_elim
+  obtain ⟨M, _, hM⟩ := ha
+  have hb : ∀ n, a n ∈ Set.Icc (-M) M := by
+    intro n
+    apply abs_le.mp
+    simpa using hM n
+  obtain ⟨L, _, φ, hφ, hL⟩ := isCompact_Icc.tendsto_subseq hb
+  refine ⟨a ∘ φ, ⟨φ, hφ, fun _ => rfl⟩, L, ?_⟩
+  rw [tendsTo_iff]
+  intro ε hε
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hL ε hε
+  use N
+  intro n hn
+  have hpos : n ≥ 0 := by omega
+  rw [ge_iff_le, ← Int.le_toNat hpos] at hn
+  simpa [hpos, Real.dist_eq] using (hN n.toNat hn).le
 
 end Chapter6

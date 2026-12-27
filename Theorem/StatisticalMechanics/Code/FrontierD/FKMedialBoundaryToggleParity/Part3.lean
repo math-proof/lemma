@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 open Equiv
@@ -35,12 +42,17 @@ theorem fkMedialBlackBoundaryPerm_toggle
   rcases d with ⟨⟨w, side⟩, hd⟩
   by_cases hw : w = v
   · subst w
+    rw [Equiv.Perm.mul_apply, fkMedialBlackBoundaryPerm_val, fkMedialBlackBoundaryPerm_val]
+    unfold fkMedialBlackDartSwap
+    rw [Equiv.swap_apply_def]
+    have he (a b : FKMedialBlackDart T) : a = b ↔ a.val = b.val := Subtype.ext_iff
+    simp only [he]
     cases hp : pairing v <;>
       cases hc : fkMedialVertexParity v <;> cases side <;>
-      simp [fkMedialBlackBoundaryPerm_val, fkMedialBlackDartSwap,
+      simp [
         fkMedialBlackDart0, fkMedialBlackDart1, fkMedialCheckerColor,
         fkMedialSideVertical, fkMedialTogglePairingAt, fkMedialLocalMate,
-        Equiv.Perm.mul_apply, hp, hc] at hd ⊢
+        hp, hc] at hd ⊢
   · have hne0 : (⟨w, side⟩ : FKMedialDart T) ≠
         (fkMedialBlackDart0 v).1 := by
       intro h

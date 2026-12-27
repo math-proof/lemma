@@ -3,7 +3,7 @@ public import Mathlib
 public import Instance.Analysis.Section_2_3_api
 
 
-public section
+@[expose] public section
 
 /-!
 # Analysis I, Chapter 2 epilogue: Isomorphism with the Mathlib natural numbers
@@ -46,14 +46,41 @@ abbrev Chapter2.Nat.equivNat : Chapter2.Nat ≃ ℕ where
   left_inv n := by
     induction' n with n hn; rfl
     simp [hn]
-    rw [succ_eq_add_one]
+    rw [Chapter2.Nat.add_comm, Chapter2.Nat.one_add]
   right_inv n := by
     induction' n with n hn; rfl
-    simp [←succ_eq_add_one, hn]
+    change ((↑(n + 1) : Chapter2.Nat).toNat) = n + 1
+    rw [Nat.cast_add, Nat.cast_one, Chapter2.Nat.add_comm, Chapter2.Nat.one_add]
+    change ((n : Chapter2.Nat).toNat + 1) = n + 1
+    change (n : Chapter2.Nat).toNat = n at hn
+    rw [hn]
 
-abbrev Chapter2.Nat.equivNat_ordered_ring : Chapter2.Nat ≃+*o ℕ where
-  toEquiv := equivNat
-  map_add' := map_add
-  map_mul' := map_mul
-  map_le_map_iff' := map_le_map_iff
+abbrev Chapter2.Nat.equivNat_ordered_ring : Chapter2.Nat ≃+*o ℕ := by
+  have hadd (a b : Chapter2.Nat) : equivNat (a + b) = equivNat a + equivNat b := by
+    apply equivNat.symm.injective
+    simp only [Equiv.symm_apply_apply]
+    change a + b = ((equivNat a + equivNat b : ℕ) : Chapter2.Nat)
+    rw [Nat.cast_add]
+    change a + b = equivNat.symm (equivNat a) + equivNat.symm (equivNat b)
+    rw [equivNat.symm_apply_apply, equivNat.symm_apply_apply]
+  refine { toEquiv := equivNat, map_add' := hadd, map_mul' := ?_, map_le_map_iff' := ?_ }
+  · intro a b
+    change equivNat (a * b) = equivNat a * equivNat b
+    apply equivNat.symm.injective
+    simp only [Equiv.symm_apply_apply]
+    change a * b = ((equivNat a * equivNat b : ℕ) : Chapter2.Nat)
+    rw [Nat.cast_mul]
+    change a * b = equivNat.symm (equivNat a) * equivNat.symm (equivNat b)
+    rw [equivNat.symm_apply_apply, equivNat.symm_apply_apply]
+  · intro a b
+    change equivNat a ≤ equivNat b ↔ a ≤ b
+    rw [Chapter2.Nat.le_iff]
+    constructor
+    · intro h
+      obtain ⟨c, hc⟩ := Nat.exists_eq_add_of_le h
+      refine ⟨equivNat.symm c, equivNat.injective ?_⟩
+      rw [hadd, equivNat.apply_symm_apply, hc]
+    · rintro ⟨c, rfl⟩
+      rw [hadd]
+      exact Nat.le_add_right _ _
 

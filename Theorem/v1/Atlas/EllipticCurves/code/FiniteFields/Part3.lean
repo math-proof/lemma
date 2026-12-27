@@ -24,9 +24,7 @@ public import Def.v1.Atlas.EllipticCurves.code.FiniteFields.Part3
 
 public section
 
-section Theorem_3_6
-
-variable (p : ℕ) [Fact p.Prime] (n : ℕ)
+section Theorem_3_12
 
 open Subgroup in
 /-- Theorem 3.12: every finite subgroup of the multiplicative group `kˣ` of a

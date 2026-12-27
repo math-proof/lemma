@@ -8,7 +8,6 @@ public section
 /--
 [algebraMap_mem_imageOfB](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/ExtensionDiscriminant.lean)
 -/
-@[path]
 lemma algebraMap_mem_imageOfB
   [CommRing A] [CommRing B] [Algebra A B]
   {L : Type u} [Field L] [Algebra B L] [Algebra A L] [IsScalarTower A B L]
@@ -21,7 +20,6 @@ lemma algebraMap_mem_imageOfB
 /--
 [extensionDiscriminant_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/ExtensionDiscriminant.lean)
 -/
-@[path]
 lemma extensionDiscriminant_eq
   [CommRing A] [Field K] [CommRing B] [Algebra A K] [Algebra A B]
   {L : Type u} [Field L] [Algebra B L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L] [FiniteDimensional K L] :
@@ -34,7 +32,6 @@ lemma extensionDiscriminant_eq
 /--
 [discr_mem_extensionDiscriminant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/ExtensionDiscriminant.lean)
 -/
-@[path]
 lemma discr_mem_extensionDiscriminant
   [CommRing A] [Field K] [CommRing B] [Algebra A K] [Algebra A B]
   {L : Type u} [Field L] [Algebra B L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L] [FiniteDimensional K L]
@@ -61,4 +58,4 @@ private lemma mem_imageOfB_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-11-30
+-- updated on 2026-12-27

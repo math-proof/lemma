@@ -156,7 +156,11 @@ public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.Ind
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.LatinSquares
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.LopsidedLLL
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.LovaszLocalLemma
-public import Structure.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.MoserCorrectness.Part3
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Tactic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.MoserCorrectness.Part2
+public import Structure.MoserCorrectness.EntropyCompression.FinsetFinPow2Mul.LeCardFailingStringsMulPowS2.All_FunctionNotIn_FailingStringsSatisfiable
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.NonnegDependence.Part2
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.RandomInjection
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.SphereCuttingBound

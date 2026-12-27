@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part5
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part6
+import all Def.StatisticalMechanics.Code.OSSS.CovLowerBound
+import all Def.StatisticalMechanics.Code.OSSS.Poincare.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.Poincare.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.IncreasingEvent.Part2
 public import Def.StatisticalMechanics.Code.OSSS.CovLowerBound

@@ -27,7 +27,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.RingTheory.FractionalIdeal.Extended
 public import Mathlib.RingTheory.Invariant.Basic
-public import Structure.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part3
+public import Structure.IdealGroupData.Type.Type.Type.Group.Finite.IsCyclic.CommGroup.CommGroup.MulDistribMulAction.Function.Function.InjectiveExtensionMap.Nat.Lt0.Lt0IndexRangeNormMap.LeRangeExtensionMapSubgroup.All_EqHaveExtensionMapNormMap.All_ImpAllS.EqIndexSubgroupOfRangeExtensionMapSubgroup
 
 @[expose] public section
 

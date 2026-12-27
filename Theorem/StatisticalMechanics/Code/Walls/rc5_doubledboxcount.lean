@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc5_doubledboxcount
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
 public import Def.StatisticalMechanics.Code.Walls.rc5_doubledboxcount
 open Finset
@@ -28,7 +32,9 @@ variable {α : Type*} [DecidableEq α]
 
 
 theorem rc5_dpairsCount_eq_card_dpairs (𝒜 ℬ : Finset (Finset α)) :
-    dpairsCount 𝒜 ℬ = (rc5_dpairs 𝒜 ℬ).card := rfl
+    dpairsCount 𝒜 ℬ = (rc5_dpairs 𝒜 ℬ).card := by
+  unfold dpairsCount
+  rfl
 
 
 theorem rc5_dbl_injOn_dpairs (𝒜 ℬ : Finset (Finset α)) :
@@ -37,7 +43,9 @@ theorem rc5_dbl_injOn_dpairs (𝒜 ℬ : Finset (Finset α)) :
 
 
 theorem rc5_boxDoubled_eq_image (𝒜 ℬ : Finset (Finset α)) :
-    boxDoubled 𝒜 ℬ = (rc5_dpairs 𝒜 ℬ).image (fun p => dbl p.1 p.2) := rfl
+    boxDoubled 𝒜 ℬ = (rc5_dpairs 𝒜 ℬ).image (fun p => dbl p.1 p.2) := by
+  unfold boxDoubled
+  rfl
 
 
 theorem rc5_card_boxDoubled_eq_card_dpairs (𝒜 ℬ : Finset (Finset α)) :

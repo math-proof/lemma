@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
@@ -37,10 +40,14 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 @[simp] theorem ghostCoupling_some_some (h β : ℝ) (J : Sym2 V → ℝ) (x y : V) :
-    ghostCoupling h β J s(some x, some y) = J s(x, y) := rfl
+    ghostCoupling h β J s(some x, some y) = J s(x, y) := by
+  unfold ghostCoupling
+  rfl
 
 @[simp] theorem ghostCoupling_some_none (h β : ℝ) (J : Sym2 V → ℝ) (x : V) :
-    ghostCoupling h β J s(some x, none) = h := rfl
+    ghostCoupling h β J s(some x, none) = h := by
+  unfold ghostCoupling
+  rfl
 
 
 theorem bond_map_some (s : ConfigSpace (Option V)) (e : Sym2 V) :

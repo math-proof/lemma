@@ -13,7 +13,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
-public import Structure.v1.Atlas.TensorCategories.code.MonoidalFunctorDef.Part2
+public import Def.v1.Atlas.TensorCategories.code.MonoidalFunctorDef
+public import Structure.TensorCategories.def_1_4_1_MonoidalFunctor.Functor.Monoidal
 
 @[expose] public section
 

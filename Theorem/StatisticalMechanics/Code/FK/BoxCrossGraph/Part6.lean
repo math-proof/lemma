@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -133,7 +134,7 @@ theorem inner_reachable_of_crossWiredGraph (d n : ℕ)
     have hyinner : IsInnerVert d n (boxVertIncl d n y) := isInnerVert_boxVertIncl d n y
     have := H (boxVertIncl d n y) h hyinner
     
-    convert this using 2
+    convert this using 2 <;> rfl
   intro w hw hwinner
   induction hw with
   | refl =>

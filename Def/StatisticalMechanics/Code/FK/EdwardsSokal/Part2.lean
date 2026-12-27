@@ -23,6 +23,7 @@ namespace FK
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def ConstOnOpen {q : ℕ} (ω : ConfigSpace (Sym2 V)) (σ : V → Fin q) : Prop :=
   ∀ x y, (openSub G ω).Adj x y → σ x = σ y
 

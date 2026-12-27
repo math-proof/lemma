@@ -20,10 +20,9 @@ noncomputable section
 
 open MeasureTheory MeasureTheory.Measure Submodule Module ZSpan Set Metric
 
-namespace Lattices
+namespace Lattice2D
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 def IsReducedBasis (u v : E) : Prop :=
   ‖u‖ ≤ ‖v‖ ∧ 2 * |@inner ℝ E _ u v| ≤ ‖u‖ ^ 2
@@ -31,8 +30,13 @@ def IsReducedBasis (u v : E) : Prop :=
 def IsLatticeVector (u v : E) (w : E) : Prop :=
   ∃ a b : ℤ, w = (a : ℝ) • u + (b : ℝ) • v
 
+end Lattice2D
+
+open InnerProductSpace
+
+variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
 def gramSchmidtCoeff (f : Fin n → E) (i k : Fin n) : ℝ :=
   @inner ℝ E _ (gramSchmidt ℝ f k) (f i) / (‖gramSchmidt ℝ f k‖ ^ 2)
 
-end Lattices
 end

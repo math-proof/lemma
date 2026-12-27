@@ -34,7 +34,7 @@ open Matrix Finset
 
 namespace Sparsification
 
-variable {n : Type*} {𝕜 : Type*} [RCLike 𝕜]
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
 def GraphLoewnerLE (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj] : Prop :=
   H.lapMatrix ℝ ≤ G.lapMatrix ℝ

@@ -2,6 +2,7 @@
 
 module
 
+public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Def.CPythonListsort.Code.Correctness.EntrySnapshotPermutation
 public import Theorem.CPythonListsort.Code.Correctness.MergeHiInvariant
 public import Structure.CPythonListsort.Code.Correctness.MergeHiCorrectness
@@ -36,7 +37,7 @@ def MergeHiSemanticResult
     (result : MergeHiResult (Occurrence alpha) nu) : Prop :=
   (sortSliceRangeEntries result.state.data call.ssa.toNat
       (call.na + call.nb)).toList = mergeHiTargetEntries lt call ∧
-    SortSlice.EqualOutsideRange call.state.data result.state.data
+    CPythonListsort.EqualOutsideRange call.state.data result.state.data
       call.ssa.toNat (call.na + call.nb)
 
 /-- Semantic contract required of the recursive continuation passed to a

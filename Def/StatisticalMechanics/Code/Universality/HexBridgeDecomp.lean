@@ -21,6 +21,7 @@ open List
 
 namespace HexBridge
 
+@[expose]
 def rungs (b : HexBridge) : List (ℕ × ℤ) := b.content.map (fun t => (b.width, t))
 
 

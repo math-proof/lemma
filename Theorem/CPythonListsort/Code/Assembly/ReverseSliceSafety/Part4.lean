@@ -3,7 +3,8 @@ module
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.ReverseSlice
-public import Structure.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part4
+public import Theorem.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part3
+public import Structure.CPythonListsort.ReverseSlicePhase.ReverseSliceSafetyPost.EqResultSortsliceReverseTracedOptionValuesPresentBeforeBase_SomeResult.EqFuelExhaustedResultFalse.EqFuelExhaustedTraceSortsliceReverseTracedOptionValuesPresentBeforeBase_False.AllAccessesInBoundsTraceSortsliceReverseTracedOptionValuesPresentBeforeBase.TempPayloadAccessesLiveTraceSortsliceReverseTracedOptionValuesPresentBeforeBase.EqPushDepthsTraceSortsliceReverseTracedOptionValuesPresentBeforeBase.EqEraseSortsliceReverseTracedOptionValuesPresent_Base_SortsliceReverseOptionBefore.ValuesModeInvariantValuesPresentSliceResult.EqSizeSEntries
 
 /-!
 # Slice-reversal safety
@@ -26,6 +27,22 @@ universe u v
 variable {κ : Type u} {ν : Type v}
 
 namespace ReverseSlicePhase
+
+open AccessTrace
+
+private theorem erase_sortsliceReverseTraced (valuesPresent : Bool) (slice : SortSlice κ ν)
+    (base : Int) (n : Nat) :
+  (sortsliceReverseTraced? valuesPresent slice base n).erase = sortsliceReverse? slice base n := by
+-- proof
+  cases valuesPresent
+  · simp [sortsliceReverseTraced?, sortsliceReverse?, TraceResult.erase_bind, erase_reverseSlicePhaseTraced, TraceResult.erase_pure]
+  · unfold sortsliceReverseTraced? sortsliceReverse?
+    rw [TraceResult.erase_bind, erase_reverseSlicePhaseTraced]
+    cases hresult : reverseSlice? slice base (base + Int.ofNat n) with
+    | none => rfl
+    | some result =>
+      simp only [Option.bind_some, if_true, erase_reverseSlicePhaseTraced]
+      exact hresult
 
 /-- `sortslice_reverse` is adequate and safe on every valid half-open range.
 The optional second physical phase is controlled by the explicit C-pointer

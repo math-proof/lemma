@@ -1,6 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 
 module
+public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
@@ -25,6 +26,7 @@ for every total Boolean comparator, including inconsistent ones.
 
 
 namespace CPythonListsort
+open AccessTrace ReverseSlicePhase
 
 universe u v
 

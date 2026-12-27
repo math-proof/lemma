@@ -31,6 +31,8 @@ public import Def.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part2
 
 public section
 
+open scoped Polynomial
+
 namespace FiniteFieldArith
 
 variable (intMulCost : ℕ → ℕ)

@@ -1,6 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.ProjectionTheory.code.MainLemma2R.Part3
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Analysis.Fourier.FourierTransform
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import Def.v1.Atlas.ProjectionTheory.code.MainLemma2R.Part3
+import Structure.ProjectionTheory.FrequencyDecomposition.Function_FunctionEuclideanSpace_Fin2Real.FinsetReal.All_In_DyadicScalesR.All_EqTubeSum.All_ImpGtNorm_Div1_EqFourierTransformR2.Any_AndLt0_LeSum_Integral_Square_Mul_Integral_SquareTubeSum
 open MeasureTheory Metric Set Finset ProjectionTheory
 open scoped Classical InnerProductSpace
 

@@ -2,6 +2,7 @@
   <!-- VSCode status bar -->
   <div class="status-bar">
     <div class="sb-left">
+      <strong v-if="self.$parent?.readOnly !== false" class="sb-item">Read-only</strong>
       <span class="sb-item sb-remote" :title="remoteTooltip">
         <span class="codicon codicon-remote" aria-hidden="true"></span>
         WSL: {{ wslDistro }}

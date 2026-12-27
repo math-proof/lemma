@@ -36,12 +36,14 @@ theorem kwPrefixPositions_flatten_map
   | nil => simp [kwIndexedPrefixBlocks]
   | cons word tail ih =>
       have hzero : (word.map stepOf).sum = start 1 - start 0 := by
-        simpa using hstep 0 (by simp)
+        have h0 := hstep 0 (by simp)
+        simpa [List.map_cons] using h0
       have htail : ∀ k (hk : k < tail.length),
           (((tail[k]'hk).map stepOf).sum) =
             start (k + 1 + 1) - start (k + 1) := by
         intro k hk
-        simpa [Nat.add_assoc] using hstep (k + 1) (by simpa using hk)
+        have hk' := hstep (k + 1) (by simpa using hk)
+        simpa [Nat.add_assoc, List.map_cons, List.getElem_cons_succ] using hk'
       have hi := ih (fun k ↦ start (k + 1)) htail
       rw [List.flatten_cons, kwPrefixPositions_append, List.map_append]
       simp only [kwIndexedPrefixBlocks, List.mapIdx_cons,

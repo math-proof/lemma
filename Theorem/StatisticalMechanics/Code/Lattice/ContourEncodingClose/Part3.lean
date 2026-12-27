@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.ContourEncodingClose.Part2
+import all Def.StatisticalMechanics.Code.Lattice.ContourEncodingClose.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.ClusterContourBijection.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.CanonicalContour.Part6

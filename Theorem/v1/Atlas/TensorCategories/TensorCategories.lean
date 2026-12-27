@@ -89,14 +89,28 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSemisimple
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSphericalConcrete
 public import Lemma.Category.Atlas.v1.TensorCategories.code.ZPlusModules
 public import Def.v1.Atlas.TensorCategories.code.AlgebrasInCategoriesDefs.Part3
-public import Abbrev.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part5
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Mathlib.CategoryTheory.Monoidal.Opposite
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Def.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part6
+public import Abbrev.TypeMax_Add_1
+public import Abbrev.MonoidalCategoryMonoidalOpposite.Type
 public import Theorem.v1.Atlas.TensorCategories.code.BialgebraReconstruction
 public import Abbrev.v1.Atlas.TensorCategories.code.Bimodule
 public import Theorem.v1.Atlas.TensorCategories.code.BuildStubAudit
 public import Theorem.v1.Atlas.TensorCategories.code.BuildVerified
 public import Theorem.v1.Atlas.TensorCategories.code.CategoricalDimension
 public import Def.v1.Atlas.TensorCategories.code.Ch1Theorems
-public import Structure.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Def.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Structure.CategoryTheory.IsHopfAlgebraFiltration.All_Imp_ImpLeSLoewyLength
+public import Structure.CategoryTheory.IsFullHopfAlgebraFiltration.IsHopfAlgebraFiltration_LD.All_IffLeSLoewyLength
 public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
 public import Def.v1.Atlas.TensorCategories.code.ComoduleDuals
 public import Theorem.v1.Atlas.TensorCategories.code.ConcreteInstancesModule
@@ -151,7 +165,7 @@ public import Def.v1.Atlas.TensorCategories.code.ExactModuleCatEquiv.Part3
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCriteria
 public import Abbrev.CategoryTheory.ExactModuleCategory.InternalHomExactInSecondVar
-public import Class.v1.Atlas.TensorCategories.code.Ext1UnitVanishing.Part2
+public import Class.TensorCategories.HasDerivationFromExtension.Type.Field.Type.Category.FiniteRingCategory.SimpleTensorUnit
 public import Def.v1.Atlas.TensorCategories.code.FPdimCategory
 public import Theorem.v1.Atlas.TensorCategories.code.FPdimCosine
 public import Theorem.v1.Atlas.TensorCategories.code.FPdimFunctor
@@ -184,8 +198,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Module.Projective
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
+public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
+public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
@@ -216,7 +230,7 @@ public import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
 public import Instance.v1.Atlas.TensorCategories.code.K0Bimodule.Part5
 public import Def.v1.Atlas.TensorCategories.code.Lemma285
 public import Def.v1.Atlas.TensorCategories.code.Lemma_1_30_2
-public import Class.v1.Atlas.TensorCategories.code.Lemma_1_51_1.Part2
+public import Class.CategoryTheory.HasDistinguishedInvertibleData_1_51.Type.Category.MonoidalCategory.RigidCategory
 public import Structure.v1.Atlas.TensorCategories.code.Lemma_2_14_7
 public import Def.v1.Atlas.TensorCategories.code.LocalEndRingsInstance
 public import Abbrev.v1.Atlas.TensorCategories.code.LocallyFiniteDefs
@@ -286,7 +300,7 @@ public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part5
 public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Instance
 public import Theorem.v1.Atlas.TensorCategories.code.QuantumTrace
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
-public import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part3
+public import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
 public import Structure.v1.Atlas.TensorCategories.code.ReductiveGroup
 public import Structure.v1.Atlas.TensorCategories.code.RegularElement
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
@@ -342,7 +356,13 @@ public import Def.v1.Atlas.TensorCategories.code.VecSemisimple
 public import Instance.HasFinitelyManySimples.FGModuleCat
 public import Theorem.v1.Atlas.TensorCategories.code.VecSphericalConcrete
 public import Def.v1.Atlas.TensorCategories.code.VecTensorDualCoherence
-public import Structure.v1.Atlas.TensorCategories.code.ZPlusModules.Part6
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Def.v1.Atlas.TensorCategories.code.ZPlusModules.Part4
+public import Structure.ZPlusModule.IsZPlusDecomposition.All_Any_In.All_Function_Disjoint.All_Nonempty.All_IsActionClosed
 
 
 public section

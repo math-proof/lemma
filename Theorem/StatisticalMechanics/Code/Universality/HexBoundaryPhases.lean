@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases
 

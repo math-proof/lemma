@@ -6,7 +6,8 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.ReesAlgebra
 public import Mathlib.AlgebraicGeometry.Scheme
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part8
+public import Abbrev.Lec20TangentCone.Type.Type
 open Polynomial
 
 
@@ -24,7 +25,7 @@ namespace Lec20TangentCone
 
 universe u
 
-variable {R : Type u} [CommRing R]
+variable (R : Type u) [CommRing R] [IsLocalRing R]
 
 /-- The (Zariski) tangent space scheme `Spec(Sym(T*_x X))` at the closed point. -/
 noncomputable def tangentSpaceScheme : AlgebraicGeometry.Scheme :=

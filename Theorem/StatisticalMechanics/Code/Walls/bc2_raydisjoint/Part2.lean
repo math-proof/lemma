@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc2_raydisjoint
+import all Def.StatisticalMechanics.Code.Walls.bkm_dccthreeaxes
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bkm_dccthreeaxes

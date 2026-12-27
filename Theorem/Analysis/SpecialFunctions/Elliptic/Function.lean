@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-public import Structure.Analysis.SpecialFunctions.Elliptic.Function.Part2
+public import Def.Analysis.SpecialFunctions.Elliptic.Function.Part2
+public import Structure.PeriodPair.IsEllipticFunction.Meromorphic.IsLatticePeriodic
 
 /-!
 # Elliptic functions

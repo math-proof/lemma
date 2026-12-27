@@ -4,7 +4,7 @@ public import Theorem.Analysis.Misc.NatBitwise
 public import Theorem.Analysis.MeasureTheory.Section_1_3_1.Part3
 
 
-public section
+@[expose] public section
 
 namespace UnsignedSimpleFunction.IntegralWellDef
 

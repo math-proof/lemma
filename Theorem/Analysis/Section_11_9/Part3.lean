@@ -8,7 +8,8 @@ public import Theorem.Analysis.Section_10_1.Part2
 public import Abbrev.Analysis.Section_10_2
 public import Theorem.Analysis.Section_11_6
 public import Abbrev.Analysis.Section_11_8.Part7
-public import Abbrev.Analysis.Section_11_9.Part2
+public import Theorem.Analysis.Section_11_9.Part2
+public import Abbrev.Chapter11.Prop.BoundedInterval.FunctionRealS.FunctionRealS
 
 
 public section

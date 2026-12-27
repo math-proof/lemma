@@ -1,4 +1,11 @@
 module
+import all Def.Combinatorics.Enumerative.Stirling
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part6
+import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
+import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part2
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part30
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part31
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part34
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -22,6 +29,42 @@ cyclic permutations. It also identifies unsigned Stirling numbers of the first k
 permutations having a prescribed number of cycles, counting fixed points as cycles.
 -/
 namespace MetaMathlibExt
+private theorem zagCard_trivialAntiExceedances {n : ℕ}
+  (e π : Equiv.Perm (Fin n)) :
+  Nat.card {x : Fin n // zagTrivialAntiExceedance e π x} =
+    cycleQuotientCount π := by
+  rw [cycleQuotientCount]
+  exact (Nat.card_congr (zagCycleTrivialAntiExceedanceEquiv e π)).symm
+
+private theorem zagCard_nontrivialAntiExceedances {n : ℕ}
+  (e π : Equiv.Perm (Fin n)) :
+  Nat.card {x : Fin n // zagNontrivialAntiExceedance e π x} =
+    n - Nat.card {x : Fin n // zagExceedance e π x} -
+      cycleQuotientCount π := by
+  classical
+  have hsplit :
+    Nat.card {x : {x : Fin n // ¬zagExceedance e π x} //
+      ¬zagTrivialAntiExceedance e π x.1} =
+      Nat.card {x : Fin n // ¬zagExceedance e π x} -
+        Nat.card {x : {x : Fin n // ¬zagExceedance e π x} //
+          zagTrivialAntiExceedance e π x.1} := by
+    simp only [Nat.card_eq_fintype_card]
+    exact Fintype.card_subtype_compl _
+  have hanti :
+    Nat.card {x : Fin n // ¬zagExceedance e π x} =
+      n - Nat.card {x : Fin n // zagExceedance e π x} := by
+    simp only [Nat.card_eq_fintype_card, Fintype.card_subtype_compl,
+      Fintype.card_fin]
+  have htrivial :
+    Nat.card {x : {x : Fin n // ¬zagExceedance e π x} //
+      zagTrivialAntiExceedance e π x.1} = cycleQuotientCount π := by
+    calc
+      _ = Nat.card {x : Fin n // zagTrivialAntiExceedance e π x} :=
+        (Nat.card_congr (zagTrivialAntiExceedanceEquiv e π)).symm
+      _ = cycleQuotientCount π := zagCard_trivialAntiExceedances e π
+  rw [Nat.card_congr (zagNontrivialAntiExceedanceEquiv e π), hsplit,
+    hanti, htrivial]
+
 
 theorem zagCard_original_add_reflected {n k : ℕ} (hn : 0 < n)
     (q : ZagPlaneConfig n hn k) :

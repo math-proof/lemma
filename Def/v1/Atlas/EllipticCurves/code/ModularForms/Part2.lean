@@ -58,12 +58,6 @@ def CuspFormForSL2Z.toWeakModularForm {k : ℤ} (f : CuspFormForSL2Z k) :
 
 end CuspForms
 
-namespace FLT
-
-/-- The Taylor–Wiles theorem: every semistable elliptic curve over `ℚ` is modular. -/
-
-end FLT
-
 namespace MinimalModel
 
 /-- Predicate stating that an integral Weierstrass model `W` is a model for the

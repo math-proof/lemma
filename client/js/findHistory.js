@@ -384,6 +384,7 @@ export class VSCodeSearchPanel {
 
     // VSCode's left chevron expands/collapses the Replace row.
     this.expandBtn = this.mkIcon("toggle-replace", "Toggle Replace", "chevron-right");
+    this.expandBtn.hidden = this.view.state.readOnly;
     this.expandBtn.addEventListener("click", () => this.toggleReplace());
 
     this.prevBtn = this.mkIcon("prev", "Previous Match (Shift+F3)", "arrow-up");
@@ -462,6 +463,7 @@ export class VSCodeSearchPanel {
   }
 
   toggleReplace() {
+    if (this.view.state.readOnly) return;
     this.replaceOpen = !this.replaceOpen;
     this.replaceRow.hidden = !this.replaceOpen;
     this.expandBtn.replaceChildren(
@@ -504,6 +506,10 @@ export class VSCodeSearchPanel {
   }
 
   update(update) {
+    if (update.startState.readOnly !== update.state.readOnly) {
+      this.expandBtn.hidden = update.state.readOnly;
+      this.replaceRow.hidden = update.state.readOnly || !this.replaceOpen;
+    }
     for (const tr of update.transactions) {
       for (const eff of tr.effects) {
         if (eff.is(setSearchQuery) && !eff.value.eq(this.query)) {

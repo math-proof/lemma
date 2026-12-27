@@ -50,6 +50,7 @@ variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} [DecidableEq F]
 
 namespace WeierstrassCurve
 
+@[expose]
 noncomputable def autGroup (R : Type*) [CommRing R] (W : WeierstrassCurve R) :
     Subgroup (VariableChange R) :=
   MulAction.stabilizer (VariableChange R) W

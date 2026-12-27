@@ -8,10 +8,9 @@ public import Lemma.Nat.MulAddEqAddMulS
 public import Lemma.Nat.All.of.All_Nat_induction
 public import Lemma.Nat.Eq0Add
 public import Lemma.Nat.Eq_Add
-public import Theorem.Nat.Mul.eq.AddMul
+public import Lemma.Nat.Mul.eq.AddMul
 public import Lemma.Nat.EqMul__0
 open Chapter2.Nat Nat
-public section
 
 
 /--
@@ -32,4 +31,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-11-30
+-- updated on 2026-12-27

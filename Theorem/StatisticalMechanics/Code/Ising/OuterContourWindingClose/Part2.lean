@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.Peierls.Part3
+import all Def.StatisticalMechanics.Code.Percolation.Theta
+import all Def.StatisticalMechanics.Code.Ising.OuterContourWindingClose
+import all Def.StatisticalMechanics.Code.Ising.OuterContourWindingClose.Part2
+import all Def.StatisticalMechanics.Code.Ising.PeierlsOuterClose
+import all Def.StatisticalMechanics.Code.Lattice.ContourEncodingClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.PeierlsOuterClose.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsContourFinal.Part4
@@ -161,7 +167,7 @@ theorem axisAnchor_of_faceBoundaryConnected {n : ℕ} {K : Finset (Site 2)}
   have hcluster : cluster 2 ω (origin 2) = (↑K : Set (Site 2)) :=
     cluster_indicatorConfig K hKconn
   have hcluster' : cluster 2 ω (StatMech.Percolation.origin 2) =
-      (↑K : Set (Site 2)) := by simpa using hcluster
+      (↑K : Set (Site 2)) := hcluster
   have hfin : (cluster 2 ω (origin 2)).Finite := cluster_indicatorConfig_finite K hKconn
   let j := exitIndex (ω := ω) hfin
   let f := exitFaceUp (ω := ω) hfin

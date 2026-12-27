@@ -12,7 +12,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mod_
 public import Mathlib.CategoryTheory.Monoidal.Mon_
-public import Structure.v1.Atlas.TensorCategories.code.ModuleOverAlgebra.Part2
+public import Def.v1.Atlas.TensorCategories.code.ModuleOverAlgebra
+public import Structure.CategoryTheory.AModuleHom.U27F6.GgEqGgAct_HomHom
 @[expose] public section
 
 set_option maxHeartbeats 800000

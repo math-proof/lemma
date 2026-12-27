@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GibbsSimplexInfinite
+import all Def.StatisticalMechanics.Code.Ising.DLR
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme
@@ -197,6 +199,7 @@ theorem gec_cond_isTranslationInvariant {μ : Measure (ConfigSpace E)}
     rwa [hinv g] at h
   refine ⟨measurable_shift g, ?_⟩
   rw [ProbabilityTheory.cond, Measure.map_smul, hrestr.map_eq]
+  exact hrestr.measurable.aemeasurable
 
 
 theorem gec_invariant_decomp {μ : Measure (ConfigSpace E)} [IsFiniteMeasure μ]

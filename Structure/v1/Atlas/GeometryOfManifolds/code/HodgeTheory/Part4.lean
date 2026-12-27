@@ -13,6 +13,7 @@ module
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part4
+public import Class.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
 public section
 
 set_option autoImplicit false

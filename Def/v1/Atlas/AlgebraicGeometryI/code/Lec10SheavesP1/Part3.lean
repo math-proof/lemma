@@ -23,7 +23,8 @@ public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.Data.Multiset.Sort
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
-public import Class.v1.Atlas.AlgebraicGeometryI.code.Lec10SheavesP1.Part2
+public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec10SheavesP1
+public import Class.SheafOfModules.IsLocallyFree.Type.Category.GrothendieckTopology.Sheaf_RingCat.All_HasSheafCompose_Forget₂RingCatAddCommGrpCat.All_HasWeakSheafify_AddCommGrpCat.All_WEqualsLocallyBijective_AddCommGrpCat.SheafOfModules.Nat
 
 @[expose] public section
 

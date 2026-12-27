@@ -42,22 +42,28 @@ variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G]
 
 variable (μ : MeasureTheory.Measure G) [μ.IsAddLeftInvariant]
 
-def bodyOfRevolution (s : Set ℝ) (f : ℝ → ℝ) : Set (ℝ × E) :=
+def bodyOfRevolution {E : Type*} [SeminormedAddCommGroup E] (s : Set ℝ) (f : ℝ → ℝ) : Set (ℝ × E) :=
   {p | p.1 ∈ s ∧ ‖p.2‖ ≤ f p.1}
 
 def slice {E : Type*} (K : Set (ℝ × E)) (t : ℝ) : Set E :=
   {x | (t, x) ∈ K}
 
 
-end BrunnsTheorem
+end BrunnMinkowski
 
-open Real
+namespace GrunbaumsTheorem
+
+open MeasureTheory Set Real
+
+variable {n : ℕ}
 
 noncomputable def centroid (K : Set (Fin (n + 1) → ℝ)) : Fin (n + 1) → ℝ :=
   ((volume K).toReal)⁻¹ • ∫ x in K, x ∂volume
 
 def closedHalfspace (f : (Fin (n + 1) → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) : Set (Fin (n + 1) → ℝ) :=
   {x | f x ≤ c}
+
+end GrunbaumsTheorem
 
 namespace IsoperimetricInequality
 

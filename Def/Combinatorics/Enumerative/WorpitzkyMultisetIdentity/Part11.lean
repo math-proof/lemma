@@ -20,7 +20,7 @@ public import Mathlib.Data.Fintype.Fin
 public import Theorem.Combinatorics.Enumerative.WorpitzkyMultisetIdentity.Part10
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/WorpitzkyMultisetIdentity.lean -/
 /-

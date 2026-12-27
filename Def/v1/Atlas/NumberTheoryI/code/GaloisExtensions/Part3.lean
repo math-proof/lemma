@@ -20,28 +20,38 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.FieldTheory.SeparableClosure
 public import Mathlib.FieldTheory.Galois.Basic
-public import Abbrev.v1.Atlas.NumberTheoryI.code.GaloisExtensions.Part3
+public import Def.v1.Atlas.NumberTheoryI.code.GaloisExtensions.Part2
+public import Abbrev.Subgroup.Ideal.Type
 
 @[expose] public section
 
 open Ideal
 open scoped Pointwise
 
+section
+
+variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {p : Ideal A}
+  (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
+
 attribute [local instance] Ideal.Quotient.field
 
 
 noncomputable def decompositionQuotientInertiaEquiv
     (Q : Ideal B) [Q.IsPrime] [Q.LiesOver p] :
-    MulAction.stabilizer G Q ⧸ (Q.inertia G).subgroupOf (MulAction.stabilizer G Q) ≃*
+    MulAction.stabilizer G Q ⧸ Q.inertia (MulAction.stabilizer G Q) ≃*
       ((B ⧸ Q) ≃ₐ[A ⧸ p] (B ⧸ Q)) :=
   Ideal.Quotient.stabilizerQuotientInertiaEquiv G p Q
 
 @[deprecated decompositionQuotientInertiaEquiv (since := "2025-05-04")]
 noncomputable def exact_sequence_inertia_decomposition
     (Q : Ideal B) [Q.IsPrime] [Q.LiesOver p] :
-    MulAction.stabilizer G Q ⧸ (Q.inertia G).subgroupOf (MulAction.stabilizer G Q) ≃*
+    MulAction.stabilizer G Q ⧸ Q.inertia (MulAction.stabilizer G Q) ≃*
       ((B ⧸ Q) ≃ₐ[A ⧸ p] (B ⧸ Q)) :=
   decompositionQuotientInertiaEquiv G Q
+
+end
+
+variable {B : Type*} [CommRing B] (G : Type*) [Group G] [MulSemiringAction G B]
 
 def IsFrobeniusElement (σ : G) (Q : Ideal B) (q : ℕ) : Prop :=
   ∀ x : B, (σ • x - x ^ q) ∈ Q

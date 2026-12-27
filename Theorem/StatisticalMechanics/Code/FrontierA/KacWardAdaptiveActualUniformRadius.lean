@@ -16,25 +16,6 @@ namespace StatMech.FrontierA
 
 open scoped NNReal
 
-theorem exists_uniform_radius_finset
-    {ι : Type*} (s : Finset ι) (Q : ι → NNReal → Prop)
-    (hQ : ∀ i ∈ s, ∃ r : NNReal, 0 < r ∧ Q i r)
-    (hmono : ∀ i ∈ s, ∀ {r r' : NNReal}, r' ≤ r → Q i r → Q i r') :
-    ∃ r : NNReal, 0 < r ∧ ∀ i ∈ s, Q i r := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨1, by norm_num, by simp⟩
-  | @insert j s hj ih =>
-      obtain ⟨rj, hrj, hQj⟩ := hQ j (by simp)
-      obtain ⟨rs, hrs, hQs⟩ := ih
-        (fun i hi ↦ hQ i (by simp [hi]))
-        (fun i hi r r' hle h ↦ hmono i (by simp [hi]) hle h)
-      refine ⟨min rj rs, lt_min hrj hrs, ?_⟩
-      intro i hi
-      rcases Finset.mem_insert.mp hi with rfl | his
-      · exact hmono _ (by simp) (min_le_left _ _) hQj
-      · exact hmono i (by simp [his]) (min_le_right _ _) (hQs i his)
-
 theorem KWAdaptivePatchedData.exists_uniform_remoteParameter_dist_separation
     {n M : ℕ} [NeZero n] [NeZero M] {polygon : KWFiniteSimplePolygon n}
     (patch : KWAdaptivePatchedData (M := M) polygon)

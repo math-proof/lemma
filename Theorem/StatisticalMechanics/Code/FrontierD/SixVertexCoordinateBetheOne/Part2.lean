@@ -1,4 +1,13 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBetheOne
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBetheOne.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part6
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBetheOne.Part2
 open Finset Matrix
@@ -132,7 +141,7 @@ theorem sum_sixVertexBethePhase_pow_eq_zero {N : ℕ} {p : ℝ}
         ∑ i ∈ Finset.range N, sixVertexBethePhase p ^ i := by
     apply Finset.sum_congr rfl
     intro i hi
-    rw [dif_pos (Finset.mem_range.mp hi)]
+    rw [dite_eq_left (Finset.mem_range.mp hi)]
   have hgeom := geom_sum_mul (sixVertexBethePhase p) N
   rw [hperiodic, sub_self] at hgeom
   rw [hrewrite]

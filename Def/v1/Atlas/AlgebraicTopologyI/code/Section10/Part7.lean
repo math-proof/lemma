@@ -30,6 +30,9 @@ noncomputable section
 
 attribute [instance] subspaceChainInclusion_mono
 
+variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞]
+  {𝒜 ℬ 𝒳 : 𝒞} (φ : 𝒜 ⟶ 𝒳) (ψ : ℬ ⟶ 𝒳)
+
 /-- Forward direction of the abstract second isomorphism: a map from `coker(pullback.snd)`
 to `coker(biprod.inl ∘ factorThruImage)`, induced by the inclusion of `ℬ` into the
 biproduct. -/

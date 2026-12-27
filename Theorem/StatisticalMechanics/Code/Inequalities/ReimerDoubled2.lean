@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part4
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part5
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part6
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part6
 public import Mathlib.Combinatorics.SetFamily.Compression.UV
 open Finset

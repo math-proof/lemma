@@ -3,7 +3,7 @@ public import Abbrev.Analysis.MeasureTheory.Section_1_2_2.Part3
 open scoped Pointwise
 
 
-public section
+@[expose] public section
 
 /-!
 # Introduction to Measure Theory, Section 1.2.3: Non-measurable sets

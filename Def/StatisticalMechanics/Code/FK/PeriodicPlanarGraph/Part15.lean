@@ -30,7 +30,7 @@ variable {V : Type*} [DecidableEq V]
 
 def hexagonalGraph : SimpleGraph HexVertex where
   Adj := hexagonalAdj
-  symm := hexagonalAdj_symm
+  symm := ⟨fun _ _ h => hexagonalAdj_symm h⟩
   loopless := hexagonalAdj_irrefl
 
 end PeriodicPlanar

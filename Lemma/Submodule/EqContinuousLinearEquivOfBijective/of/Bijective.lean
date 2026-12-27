@@ -3,6 +3,9 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
 public import Theorem.v1.Atlas.LieGroups.code.SmoothVectorsProps
+import all Def.v1.Atlas.LieGroups.code.Admissible.Part3
+import all Def.v1.Atlas.LieGroups.code.KFinite.Part3
+import all Def.v1.Atlas.LieGroups.code.SmoothVectorsProps
 open scoped ComplexOrder Manifold
 public section
 

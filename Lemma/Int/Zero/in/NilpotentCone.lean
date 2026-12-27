@@ -1,7 +1,24 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
-public import Structure.v1.Atlas.LieGroups.code.NilpotentCone.Part5
+public import Mathlib.Algebra.Lie.Basic
+public import Mathlib.Algebra.Lie.Nilpotent
+public import Mathlib.Algebra.Lie.Semisimple.Basic
+public import Mathlib.Algebra.Lie.CartanSubalgebra
+public import Mathlib.Algebra.Lie.Sl2
+public import Mathlib.Algebra.Lie.Rank
+public import Mathlib.Algebra.Lie.CartanExists
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Lie.UniversalEnveloping
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Irreducible
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Def.v1.Atlas.LieGroups.code.NilpotentCone.Part6
+public import Structure.LieAlgebra.PBWSymbolData.Type.Ring.IsDomain_ToSemiringInstRing.Function.All_ImpNeS_0.All_ImpNe_0Imp_Imp_EqMul
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 open Set LieAlgebra

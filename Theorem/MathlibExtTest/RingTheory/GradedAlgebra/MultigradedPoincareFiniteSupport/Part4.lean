@@ -1,7 +1,7 @@
 module
 public import Theorem.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 public import Lemma.Int.GradedAlgebra.MultigradedPoincareFiniteSupport
-public import Abbrev.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport.Part3
+public import Abbrev.MultigradedPoincareFiniteSupport.Decomposition.Nat
 open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits
 
@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 theorem diffPresAux : ∀ (i : ℕ) (β : Fin n →₀ Int)
     (x : ↥((MetaMathlibExt.baseChangedComplex resolution).X (i + 1))),
@@ -24,5 +24,5 @@ theorem diffPresAux : ∀ (i : ℕ) (β : Fin n →₀ Int)
   change _ = 0
   exact Subsingleton.elim _ _
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

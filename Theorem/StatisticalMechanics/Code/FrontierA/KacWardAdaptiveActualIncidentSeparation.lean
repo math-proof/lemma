@@ -39,12 +39,6 @@ theorem mem_segment_im_eq
     Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, h]
   ring
 
-theorem parameter_eq_of_scaled_coordinate
-    {a x s t : ℝ} (hx : x ≠ 0) (h : a + s * x = a + t * x) :
-    s = t := by
-  apply mul_right_cancel₀ hx
-  linarith
-
 theorem isCompact_complexSegment (a b : ℂ) :
     IsCompact (segment ℝ a b) := by
   rw [segment_eq_image_lineMap]

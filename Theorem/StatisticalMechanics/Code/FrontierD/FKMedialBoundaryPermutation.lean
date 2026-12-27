@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
 public import Theorem.StatisticalMechanics.Code.FrontierA.PermCycleQuotientCount.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
@@ -23,7 +26,7 @@ variable {T : EvenTorus}
 @[simp] theorem fkMedialBoundaryStep_apply
     (pairing : FKMedialLoopPairing T) (d : FKMedialDart T) :
     fkMedialBoundaryStep pairing d =
-      fkMedialBondMate T (fkMedialLocalMate pairing d) := rfl
+      fkMedialBondMate T (fkMedialLocalMate pairing d) := by unfold fkMedialBoundaryStep; rfl
 
 
 theorem fkMedialCheckerColor_boundaryStep

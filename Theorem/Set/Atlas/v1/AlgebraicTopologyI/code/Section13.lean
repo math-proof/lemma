@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section13.Part3
-open Finset BigOperators Set Metric AlgebraicTopologyI SubdivisionDiameter LocalityPrinciple
-open CategoryTheory AlgebraicTopology BarycentricSubdivision
+open Finset BigOperators Set Metric AlgebraicTopologyI
+open CategoryTheory AlgebraicTopology
 
 
 public section
@@ -13,7 +13,6 @@ namespace AlgebraicTopologyI
 /--
 [lebesgue_covering_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem lebesgue_covering_lemma
   [PseudoMetricSpace M]
   [CompactSpace M]
@@ -25,7 +24,7 @@ theorem lebesgue_covering_lemma
   ∃ ε > 0, ∀ x : M, ∃ i, ball x ε ⊆ U i := by
 -- proof
   obtain ⟨δ, hδ_pos, hδ⟩ := lebesgue_number_lemma_of_metric isCompact_univ hU_open hU_cover
-  exact ⟨δ, hδ_pos, fun x => hδ x (mem_univ x)⟩
+  exact ⟨δ, hδ_pos, fun x => hδ x (Set.mem_univ x)⟩
 end AlgebraicTopologyI
 noncomputable section
 
@@ -35,7 +34,6 @@ namespace SubdivisionDiameter
 /--
 [barycenter_sub_vertex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem barycenter_sub_vertex
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -57,7 +55,6 @@ namespace SubdivisionDiameter
 /--
 [barycenter_mem_convexHull](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem barycenter_mem_convexHull
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -70,7 +67,7 @@ theorem barycenter_mem_convexHull
   rw [show (↑(n + 1) : ℝ)⁻¹ • ∑ i, v i =
     Finset.univ.centerMass (fun _ : Fin (n + 1) => (1 : ℝ)) v from ?_]
   · exact centerMass_mem_convexHull _ (fun _ _ => le_of_lt one_pos)
-    (by simp; positivity) (fun i _ => mem_range.mpr ⟨i, rfl⟩)
+      (by simp; positivity) (fun i _ => mem_range.mpr ⟨i, rfl⟩)
   · unfold Finset.centerMass
     simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one, one_smul]
 
@@ -81,7 +78,6 @@ namespace SubdivisionDiameter
 /--
 [dist_barycenter_vertex_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem dist_barycenter_vertex_le
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -97,9 +93,10 @@ theorem dist_barycenter_vertex_le
   have hsum : ∑ j : Fin (n + 1), (v j - v i) = ∑ j ∈ univ.erase i, (v j - v i) := by
     rw [← add_sum_erase _ _ (mem_univ i)]; simp
   rw [hsum]
-  calc ‖(↑(n + 1) : ℝ)⁻¹ • ∑ j ∈ univ.erase i, (v j - v i)‖
-    = (↑(n + 1) : ℝ)⁻¹ * ‖∑ j ∈ univ.erase i, (v j - v i)‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn1)]
+  calc
+    ‖(↑(n + 1) : ℝ)⁻¹ • ∑ j ∈ univ.erase i, (v j - v i)‖
+      = (↑(n + 1) : ℝ)⁻¹ * ‖∑ j ∈ univ.erase i, (v j - v i)‖ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn1)]
     _ ≤ (↑(n + 1) : ℝ)⁻¹ * ∑ j ∈ univ.erase i, ‖v j - v i‖ := by
       gcongr; exact norm_sum_le _ _
     _ ≤ (↑(n + 1) : ℝ)⁻¹ * ∑ j ∈ univ.erase i, diam (range v) := by
@@ -117,7 +114,6 @@ namespace SubdivisionDiameter
 /--
 [dist_barycenter_convexHull_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem dist_barycenter_convexHull_le
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -134,7 +130,7 @@ theorem dist_barycenter_convexHull_le
   calc dist (barycenter n v) p = dist p (barycenter n v) := dist_comm _ _
     _ ≤ dist (v j) (barycenter n v) := hpx
     _ = dist (barycenter n v) (v j) := dist_comm _ _
-    _ ≤ _ := dist_barycenter_vertex_le n v j
+    _ ≤ _ := dist_barycenter_vertex_le
 
 end SubdivisionDiameter
 
@@ -143,7 +139,6 @@ namespace SubdivisionDiameter
 /--
 [range_comp_succAbove_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem range_comp_succAbove_subset
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -162,7 +157,6 @@ namespace SubdivisionDiameter
 /--
 [subdivSimplex_subset_convexHull](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem subdivSimplex_subset_convexHull
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E] :
@@ -174,8 +168,8 @@ theorem subdivSimplex_subset_convexHull
   | cone v k τ _ ih =>
     intro x hx; simp only [mem_insert_iff] at hx
     obtain rfl | hx := hx
-    · exact barycenter_mem_convexHull _ v
-    · exact convexHull_mono (range_comp_succAbove_subset v k) (ih hx)
+    · exact barycenter_mem_convexHull
+    · exact convexHull_mono (range_comp_succAbove_subset (v := v) (k := k)) (ih hx)
 
 end SubdivisionDiameter
 
@@ -184,7 +178,6 @@ namespace SubdivisionDiameter
 /--
 [subdivSimplex_isBounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem subdivSimplex_isBounded
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E] :
@@ -202,7 +195,6 @@ namespace SubdivisionDiameter
 /--
 [diam_face_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem diam_face_le
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -212,7 +204,7 @@ theorem diam_face_le
 -- imply
   diam (range (v ∘ Fin.succAbove k)) ≤ diam (range v) :=
 -- proof
-  Metric.diam_mono (range_comp_succAbove_subset v k) (finite_range v).isBounded
+  Metric.diam_mono (range_comp_succAbove_subset (v := v) (k := k)) (finite_range v).isBounded
 
 end SubdivisionDiameter
 
@@ -221,7 +213,6 @@ namespace SubdivisionDiameter
 /--
 [diam_subdivSimplex_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem diam_subdivSimplex_le
   [SeminormedAddCommGroup E]
   [NormedSpace ℝ E] :
@@ -242,20 +233,19 @@ theorem diam_subdivSimplex_le
     have h_mono : (↑n : ℝ) / (↑n + 1) ≤ (↑n + 1) / (↑n + 2) := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith
     have h_diam_nn : (0 : ℝ) ≤ diam (range v) := diam_nonneg
-    obtain rfl | hx <;> rcases hy with rfl | hy := hx
+    rcases hx with rfl | hx <;> rcases hy with rfl | hy
     · simp only [dist_self]; positivity
-    · exact dist_barycenter_convexHull_le (n + 1) v y (hτ_cvx hy)
+    · exact dist_barycenter_convexHull_le (hτ_cvx hy)
     · rw [dist_comm]
-      exact dist_barycenter_convexHull_le (n + 1) v x (hτ_cvx hx)
+      exact dist_barycenter_convexHull_le (hτ_cvx hx)
     · calc dist x y ≤ diam τ := dist_le_diam_of_mem hτ_bdd hx hy
       _ ≤ ↑n / (↑n + 1) * diam (range (v ∘ Fin.succAbove k)) := ih
       _ ≤ ↑n / (↑n + 1) * diam (range v) := by
-        gcongr; exact diam_face_le v k
+        gcongr; exact diam_face_le
       _ ≤ (↑n + 1) / (↑n + 2) * diam (range v) :=
         mul_le_mul_of_nonneg_right h_mono h_diam_nn
       _ = ↑(n + 1) / (↑(n + 1) + 1) * diam (range v) := by push_cast; ring
 end SubdivisionDiameter
-namespace LocalityPrinciple
 open CategoryTheory AlgebraicTopology BarycentricSubdivision
 
 
@@ -264,7 +254,6 @@ namespace LocalityPrinciple
 /--
 [endoPow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem endoPow_succ
   {C : ChainComplex AddCommGrpCat ℕ}
   {f : C ⟶ C}
@@ -281,7 +270,6 @@ namespace LocalityPrinciple
 /--
 [iterated_subdivision_homotopic_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 theorem iterated_subdivision_homotopic_id
   {X : TopCat.{0}}
   {k : ℕ} :
@@ -296,14 +284,13 @@ end
 /--
 [endoPow_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section13.lean)
 -/
-@[path]
 private theorem endoPow_zero_eq
   {C : ChainComplex AddCommGrpCat ℕ}
   {f : C ⟶ C} :
 -- imply
   endoPow f 0 = 𝟙 C := by
 -- proof
-  apply LocalityPrinciple.endoPow_zero f
+  rfl
 
 
 -- created on 2026-10-23

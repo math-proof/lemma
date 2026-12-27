@@ -14,7 +14,11 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.DedekindCurve
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannRochCurves
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitzFormula
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitzApplications
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
+public import Mathlib.Tactic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.ChevalleyImage
+public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyImage
+public import Def.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
+public import Structure.BertiniArithmetic.BertiniThm221.EqAdd_SubSubN_D_1Sub.LtSubN_1.Any_IsSmoothSection
 public import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityCurves.Part2
 public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannRochRiemannForm
 public import Def.v1.Atlas.AlgebraicGeometryI.code.GrothendieckBirkhoffGeometric.Part2

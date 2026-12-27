@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.NumberTheoryI.code.ConductorOrders.Part2
+import Class.IsAOrder_AKLB.Type.Type.CommRing.IsDomain.IsNoetherianRing.CommRing.IsDomain.Algebra.Subalgebra
 open Ideal Polynomial Algebra IsDedekindDomain nonZeroDivisors
 open nonZeroDivisors
 

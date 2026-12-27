@@ -4,12 +4,12 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2Concrete
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QBinomial
 public import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2
 public import Theorem.v1.Atlas.TensorCategories.code.QuantumSl2Instance
-open Coalgebra HopfAlgebra
+open Coalgebra HopfAlgebra SmallQuantumSl2
 open scoped TensorProduct
 set_option synthInstance.maxHeartbeats 800000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Instance.lean -/
 /-

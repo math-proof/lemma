@@ -9,7 +9,7 @@ public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
-open Set in
+open Set
 
 
 public section

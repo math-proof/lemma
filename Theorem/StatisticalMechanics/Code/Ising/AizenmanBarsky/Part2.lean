@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -35,7 +37,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
     cov3sym G β h o s(x, y)
       = isingExpectation G β h (fun s => spin s o * (spin s x * spin s y))
           - isingExpectation G β h (fun s => spin s o)
-              * isingExpectation G β h (fun s => spin s x * spin s y) := rfl
+              * isingExpectation G β h (fun s => spin s x * spin s y) := by
+  unfold cov3sym
+  rfl
 
 
 end Ising

@@ -51,7 +51,8 @@ structure HasHolomorphicCoords
 
 /-- An almost complex structure on a manifold: a pointwise endomorphism $J_x: T_x M \to T_x M$
 with $J_x^2 = -\mathrm{id}$. -/
-structure ACSOnMfd (I : ModelWithCorners ℝ E H)
+structure ACSOnMfd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] where
   J : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x
   sq_neg : ∀ (x : M) (v : TangentSpace I x), J x (J x v) = -v

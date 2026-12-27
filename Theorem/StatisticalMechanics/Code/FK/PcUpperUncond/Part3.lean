@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PcUpperUncond.Part3
 public import Mathlib
 public import Def.StatisticalMechanics.Code.FK.CriticalPoint.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
@@ -32,7 +33,7 @@ namespace FK
 open StatMech.Lattice StatMech.Percolation
 
 
-@[simp] lemma fkPcRatio_def (d : ℕ) (p : ℝ) : fkPcRatio d p = (2 * d : ℝ) * (1 - p) := rfl
+@[simp] lemma fkPcRatio_def (d : ℕ) (p : ℝ) : fkPcRatio d p = (2 * d : ℝ) * (1 - p) := by unfold fkPcRatio; rfl
 
 
 lemma fkPcSummand_eq (d : ℕ) (p : ℝ) (ℓ : ℕ) :
@@ -78,7 +79,7 @@ lemma fkPcUpperBound_tendsto_one (d : ℕ) :
     filter_upwards [hlt] with p hp
     exact fkPcUpperBound_eq_closedForm d p hp
   rw [tendsto_congr' hev]
-  simpa using fkPcClosedForm_tendsto_zero.comp (fkPcRatio_tendsto_one d)
+  simpa [Function.comp_def] using! fkPcClosedForm_tendsto_zero.comp (fkPcRatio_tendsto_one d)
 
 
 theorem exists_p_lt_one_fkPcUpperBound_lt_one (d : ℕ) :

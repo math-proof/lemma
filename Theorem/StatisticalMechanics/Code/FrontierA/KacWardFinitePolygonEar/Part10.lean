@@ -201,8 +201,9 @@ theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_crossEar
     apply Fin.ext
     simp [Fin.val_neg]
   rw [hindex] at hlocal
-  simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-    List.getLast_ofFn, hm] using hlocal
+  convert hlocal
+  all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+    List.getLast_ofFn, hm, Fin.last, Fin.ext_iff]
 
 
 theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_alignedSideEar
@@ -247,8 +248,9 @@ theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_alignedSideEar
     apply Fin.ext
     simp [Fin.val_neg]
   rw [hindex] at hlocal
-  simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-    List.getLast_ofFn, hm] using hlocal
+  convert hlocal
+  all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+    List.getLast_ofFn, hm, Fin.last, Fin.ext_iff]
 
 
 theorem KWFiniteSimplePolygon.vertexOneGeometricEar_of_alignedSideEar
@@ -467,8 +469,9 @@ theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_doubleWrapEar
     apply Fin.ext
     simp [Fin.val_neg]
   rw [hindex] at hlocal
-  simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-    List.getLast_ofFn, hm] using hlocal
+  convert hlocal
+  all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+    List.getLast_ofFn, hm, Fin.last, Fin.ext_iff]
 
 
 theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_strictParityEar
@@ -503,8 +506,9 @@ theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_strictParityEar
     apply Fin.ext
     simp [Fin.val_neg]
   rw [hindex] at hlocal
-  simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-    List.getLast_ofFn, hm] using hlocal
+  convert hlocal
+  all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+    List.getLast_ofFn, hm, Fin.last, Fin.ext_iff]
 
 
 theorem KWFiniteSimplePolygon.vertexOneGeometricEar_of_strictParityEar
@@ -607,8 +611,9 @@ theorem KWFiniteSimplePolygon.vertexOneStrictParityEar_of_geometricEar
           (polygon.edgeVector 0 + polygon.edgeVector 1) *
         kwVectorTurnPhase (polygon.edgeVector 0 + polygon.edgeVector 1)
           (polygon.edgeVector 2) := by
-      simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-        List.getLast_ofFn, hm, phasePrevious] using hear.2
+      convert hear.2
+      all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+        List.getLast_ofFn, hm, phasePrevious, Fin.last, Fin.ext_iff]
     rw [hphasePrevious] at hlocal
     have hneg := hlocal.symm.trans hmixed
     have hzero : kwVectorTurnPhase (polygon.edgeVector (-1))
@@ -632,8 +637,9 @@ theorem KWFiniteSimplePolygon.vertexOneStrictParityEar_of_geometricEar
           (polygon.edgeVector 0 + polygon.edgeVector 1) *
         kwVectorTurnPhase (polygon.edgeVector 0 + polygon.edgeVector 1)
           (polygon.edgeVector 2) := by
-      simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-        List.getLast_ofFn, hm, phasePrevious] using hear.2
+      convert hear.2
+      all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+        List.getLast_ofFn, hm, phasePrevious, Fin.last, Fin.ext_iff]
     rw [hphasePrevious] at hlocal
     have hneg := hlocal.symm.trans hmixed
     have hzero : kwVectorTurnPhase (polygon.edgeVector (-1))
@@ -692,8 +698,9 @@ theorem KWFiniteSimplePolygon.vertexOnePhaseEar_of_collinear
     simp [Fin.val_neg]
   simp only [zero_sub, zero_add] at hlocal
   rw [hindex] at hlocal
-  simpa [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
-    List.getLast_ofFn, hm] using hlocal
+  convert hlocal
+  all_goals simp [KWFiniteSimplePolygon.VertexOnePhaseEar, List.ofFn_succ,
+    List.getLast_ofFn, hm, Fin.last, Fin.ext_iff]
 
 
 theorem KWFiniteSimplePolygon.exists_removable_of_exists_collinear

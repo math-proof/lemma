@@ -23,6 +23,7 @@ namespace Universality
 open StatMech.Lattice StatMech.TwoDim
 
 
+@[expose]
 noncomputable def halfMeasure : Measure (ConfigSpace (Sym2 (Site 2))) :=
   bernoulliProductMeasure (2⁻¹ : NNReal) half_le_one
 

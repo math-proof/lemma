@@ -9,7 +9,11 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part7
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Tactic
+public import Def.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part5
+public import Structure.HasFirstChernClass.FunctionFinRankH2ObsDataInt
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PontrjaginObstructions
 
 public section

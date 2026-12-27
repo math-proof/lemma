@@ -30,6 +30,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 variable (bdry : V → Prop) [DecidablePred bdry]
 
 
+@[expose]
 def BoundaryFixed {q : ℕ} (b : Fin q) (σ : V → Fin q) : Prop := ∀ x, bdry x → σ x = b
 
 end IsingFK

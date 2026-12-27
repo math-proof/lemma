@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexVertexClassification
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertex.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part5
@@ -34,17 +36,29 @@ namespace HexSawClassification
 variable (C : HexSawClassification region a h0 v du)
 
 
-@[simp] theorem toEnum_pairs : C.toEnum.pairs = C.pairs := rfl
+@[simp] theorem toEnum_pairs : C.toEnum.pairs = C.pairs := by
+  unfold toEnum
+  rfl
 
-@[simp] theorem toEnum_triplets : C.toEnum.triplets = C.triplets := rfl
+@[simp] theorem toEnum_triplets : C.toEnum.triplets = C.triplets := by
+  unfold toEnum
+  rfl
 
-@[simp] theorem toEnum_pairBase : C.toEnum.pairBase = C.pairBase := rfl
+@[simp] theorem toEnum_pairBase : C.toEnum.pairBase = C.pairBase := by
+  unfold toEnum
+  rfl
 
-@[simp] theorem toEnum_pairLq : C.toEnum.pairLq = C.pairLq := rfl
+@[simp] theorem toEnum_pairLq : C.toEnum.pairLq = C.pairLq := by
+  unfold toEnum
+  rfl
 
-@[simp] theorem toEnum_pairLr : C.toEnum.pairLr = C.pairLr := rfl
+@[simp] theorem toEnum_pairLr : C.toEnum.pairLr = C.pairLr := by
+  unfold toEnum
+  rfl
 
-@[simp] theorem toEnum_tripBase : C.toEnum.tripBase = C.tripBase := rfl
+@[simp] theorem toEnum_tripBase : C.toEnum.tripBase = C.tripBase := by
+  unfold toEnum
+  rfl
 
 end HexSawClassification
 

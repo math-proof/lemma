@@ -19,7 +19,9 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Class.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW
+public import Class.AreHomeomorphic4Manifolds.Type.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4.Has4ManifoldTopology.Has4ManifoldTopology
+public import Class.IsCompactSimplyConnected4Manifold.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4
 open Manifold
 
 set_option autoImplicit false

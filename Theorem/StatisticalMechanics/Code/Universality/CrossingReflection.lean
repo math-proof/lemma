@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.CrossingReflection
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part3
 public import Def.StatisticalMechanics.Code.Universality.CrossingReflection
 open Set MeasureTheory SimpleGraph
@@ -32,7 +33,9 @@ open StatMech.RSW.Strip
 @[simp] theorem crf_swap_one (x : Site 2) : (crf_swap x) 1 = x 0 := by
   simp [crf_swap, crf_swapFun]
 
-@[simp] theorem crf_swap_symm : crf_swap.symm = crf_swap := rfl
+@[simp] theorem crf_swap_symm : crf_swap.symm = crf_swap := by
+  unfold crf_swap
+  rfl
 
 @[simp] theorem crf_swap_involutive (x : Site 2) : crf_swap (crf_swap x) = x := by
   funext i; fin_cases i <;> simp

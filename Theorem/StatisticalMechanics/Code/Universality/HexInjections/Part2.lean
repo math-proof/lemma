@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridge
+import all Def.StatisticalMechanics.Code.Universality.HexInjections.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnEndgame
@@ -26,7 +29,7 @@ open scoped BigOperators
 theorem hexColumnOfWidth_colSum (a : ℂ) (h0 : ℤ) (T : ℕ) (χ : ℝ)
     (mem : List ℤ → Prop) (hreach hsummable hle_one) (y : ℝ) :
     (hexColumnOfWidth a h0 T χ mem hreach hsummable hle_one).colSum y
-      = ∑' w : {ts // mem ts}, y ^ (HexWalk.ofTurns a h0 w.1).numVertices := rfl
+      = ∑' w : {ts // mem ts}, y ^ (HexWalk.ofTurns a h0 w.1).numVertices := by unfold hexColumnOfWidth; rfl
 
 
 end StatMech.Universality

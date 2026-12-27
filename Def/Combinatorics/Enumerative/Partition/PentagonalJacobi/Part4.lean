@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.Basics.Part8
-public import Abbrev.Combinatorics.Enumerative.Partition.PentagonalJacobi.Part2
+public import Abbrev.AlgebraicCombinatorics.Type
+public import Theorem.Combinatorics.Enumerative.Partition.PentagonalJacobi.Part2
 open scoped Nat PowerSeries
 
 

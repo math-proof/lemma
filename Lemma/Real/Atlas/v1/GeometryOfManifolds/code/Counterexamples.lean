@@ -1,6 +1,12 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.Counterexamples.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
+public import Def.v1.Atlas.GeometryOfManifolds.code.Counterexamples.Part5
+public import Structure.KodairaThurstonManifold.FunctionNat.Type.DifferentialFormSpace_VF.IsCompactSymplectic_VFInst.HasLieBracket_VFInst.SymplecticManifold_VFInst.AlmostComplexStr_VFInst.HasHodgeNumbers_VFInst.EqBettiHodge13
+public import Structure.CP2TripleSumData.FunctionNat.Type.DifferentialFormSpace_VF.AlmostComplexStr_VFInst.NotNonemptySymplecticManifold_VFInst.All_NotIsIntegrable_VFInst
 open DifferentialFormSpace KTGamma
 
 

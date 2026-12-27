@@ -39,20 +39,18 @@ def cochainCohomologyFunctor (R : Type v) [Ring R] (n : ℕ) :
     CochainComplexRMod R ⥤ ModuleCat R :=
   HomologicalComplex.homologyFunctor (ModuleCat.{v} R) (ComplexShape.up ℕ) n
 
-end DerivedFunctor
+end ChainHomotopy
 
 namespace LongExactDerived
 
 open CategoryTheory
 
-universe v
-
 variable {R : Type v} [Ring R]
 
 def cochainConnectingHomomorphism
-    {S : ShortComplex (DerivedFunctor.CochainComplexRMod R)}
+    {S : ShortComplex (ChainHomotopy.CochainComplexRMod R)}
     (hS : S.ShortExact) (n : ℕ) :
-    DerivedFunctor.cochainCohomology S.X₃ n ⟶ DerivedFunctor.cochainCohomology S.X₁ (n + 1) :=
+    ChainHomotopy.cochainCohomology S.X₃ n ⟶ ChainHomotopy.cochainCohomology S.X₁ (n + 1) :=
   hS.δ n (n + 1) rfl
 
 end LongExactDerived

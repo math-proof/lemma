@@ -52,28 +52,20 @@ lemma Sequence.pow_succ (a:Sequence) (k:ℕ): a^(k+1) = a^k * a := by
 /-- Corollary 6.5.1 -/
 theorem Sequence.lim_of_power_decay {k:ℕ} :
     ((fun (n:ℕ) ↦ 1/((n:ℝ)+1)^(1/(k+1:ℝ))):Sequence).TendsTo 0 := by
-  -- This proof is written to follow the structure of the original text.
-  set a := ((fun (n:ℕ) ↦ 1/((n:ℝ)+1)^(1/(k+1:ℝ))):Sequence)
-  have ha : a.BddBelow := by use 0; intro n _; simp [a]; positivity
-  have ha' : a.IsAntitone := by
-    intro n hn; observe hn' : 0 ≤ n+1; simp [a,hn,hn']
-    rw [inv_le_inv₀, Real.rpow_le_rpow_iff] <;> try positivity
-    simp
-  apply convergent_of_antitone ha at ha'
-  have hpow (n:ℕ): (a^(n+1)).Convergent ∧ lim (a^(n+1)) = (lim a)^(n+1) := by
-    induction' n with n ih
-    . simp [ha', -dite_pow]
-    rw [pow_succ]; convert lim_mul ih.1 ha' using 1; rw [ih.2]; grind
-  have hlim : (lim a)^(k+1) = 0 := by
-    rw [←(hpow k).2]; convert lim_harmonic.2; ext; rfl
-    change (inst_npow.npow (k + 1) a).seq _ = _
-    unfold inst_npow
-    simp only [a]
-    split_ifs with h
-    · simp
-      rw [←Real.rpow_natCast,←Real.rpow_mul (by positivity)]
-      convert Real.rpow_one _; field_simp; push_cast; ring
-    · simp
-  simp [lim_eq, ha', eq_zero_of_pow_eq_zero hlim]
+  have h : Filter.Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ (1 / (k + 1 : ℝ)))
+      Filter.atTop (nhds 0) := by
+    simp only [one_div]
+    exact Filter.Tendsto.inv_tendsto_atTop
+      ((tendsto_rpow_atTop (by positivity)).comp
+        (Filter.tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop))
+  rw [Metric.tendsto_atTop] at h
+  rw [tendsTo_iff]
+  intro ε hε
+  obtain ⟨N, hN⟩ := h ε hε
+  use N
+  intro n hn
+  have hpos : n ≥ 0 := by omega
+  rw [ge_iff_le, ← Int.le_toNat hpos] at hn
+  simpa [hpos, Real.dist_eq] using (hN n.toNat hn).le
 
 end Chapter6

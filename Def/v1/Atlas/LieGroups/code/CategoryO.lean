@@ -31,7 +31,7 @@ variable {R 𝔤}
 def HasWeightDecomposition (Δ : TriangularDecomposition R 𝔤)
     (M : Type*) [AddCommGroup M] [Module R M]
     [LieRingModule 𝔤 M] [LieModule R 𝔤 M] : Prop :=
-  ∀ m : M, ∃ (S : Finset (Δ.𝔥 →ₗ[R] R)) (v : (μ : Δ.𝔥 →ₗ[R] R) → WeightSpace Δ M μ),
+  ∀ m : M, ∃ (S : Finset (Δ.𝔥 →ₗ[R] R)) (v : (μ : Δ.𝔥 →ₗ[R] R) → TriangularDecomposition.WeightSpace Δ M μ),
     m = ∑ μ ∈ S, (v μ : M)
 
 end

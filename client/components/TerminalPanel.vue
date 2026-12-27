@@ -1,5 +1,5 @@
 <template>
-	<div class="panel-host" :class="{ maximized: panelMaximized }" v-show="panelOpen">
+	<div v-if="enabled" class="panel-host" :class="{ maximized: panelMaximized }" v-show="panelOpen">
 		<span :ref="$refs.termClip" v-clipboard :data-clipboard-text="termSelectionText" class="term-clip"></span>
 		<div class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
 		<div class="panel" :class="{ maximized: panelMaximized }" :style="panelMaximized ? null : { height: panelHeight + 'px' }">
@@ -15,17 +15,7 @@
 			</div>
 		</div>
 		<div class="panel-body" @click="focusTerminalInput">
-			<div v-if="enabled" class="xterm-host"><div class="term-gutter"></div></div>
-			<div v-else-if="availabilityLoaded" class="terminal-locked" @click.stop>
-				<span class="terminal-lock-icon" aria-hidden="true">
-					<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-						<rect x="5" y="10" width="14" height="10" rx="2"></rect>
-						<path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-					</svg>
-				</span>
-				<div class="terminal-locked-title">Terminal disabled</div>
-				<div class="terminal-locked-hint">The integrated terminal is disabled by server configuration.</div>
-			</div>
+			<div class="xterm-host"><div class="term-gutter"></div></div>
 			<div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
 		</div>
 		</div>
@@ -139,7 +129,7 @@ const self = new Vue({
 	data() {
 		return {
 			enabled: false,
-			availabilityLoaded: false,
+			readOnly: true,
 			termConnecting: false,
 			// Latest xterm selection; right-click copies it via the hidden v-clipboard span.
 			termSelectionText: '',
@@ -174,12 +164,12 @@ const self = new Vue({
 		document.addEventListener('visibilitychange', this._onPageVisibility);
 		try {
 			const { data } = await axios.get('api/terminal/info.json');
-			this.enabled = data?.enabled === true;
+			this.readOnly = data?.readOnly !== false;
+			this.enabled = !this.readOnly && data?.enabled === true;
 			this.repoRoot = data?.cwd || '';
 		} catch {
 			this.enabled = false;
 		} finally {
-			this.availabilityLoaded = true;
 			if (this.enabled && this.panelOpen) this.$nextTick(() => this.ensureTerminal());
 		}
 	},
@@ -212,7 +202,7 @@ const self = new Vue({
 			}).catch(() => { /* clipboard unreadable without permission */ });
 		},
 		closePanel() { this.panelOpen = false; },
-		togglePanel() { this.panelOpen = !this.panelOpen; },
+		togglePanel() { if (this.enabled) this.panelOpen = !this.panelOpen; },
 		togglePanelMaximized() { this.panelMaximized = !this.panelMaximized; },
 		/* Opening a file while maximized restores the editor area but keeps the
 		   terminal open at its normal size (VSCode behaviour). */
@@ -891,7 +881,7 @@ const self = new Vue({
 
 const {
 	$refs,
-	enabled, availabilityLoaded,
+	enabled,
 	termConnecting, termSelectionText, newTerminal, clearTerminal, focusTerminalInput, closePanel,
 	panelOpen, panelHeight, panelResizing, panelMaximized,
 	startPanelResize, togglePanelMaximized,
@@ -1007,24 +997,6 @@ const {
    Left padding reserves the command-decoration gutter (blue dot / circle). */
 .xterm-host { position: relative; height: 100%; padding: 4px 6px 4px 22px; box-sizing: border-box; }
 .term-connecting { padding: 8px 12px; color: #858585; }
-.terminal-locked {
-  height: 100%;
-  min-height: 90px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  text-align: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #969696;
-  padding: 14px;
-  box-sizing: border-box;
-}
-.terminal-lock-icon { color: #858585; display: inline-flex; margin-bottom: 2px; }
-.terminal-locked-title { color: #d4d4d4; font-size: 13px; font-weight: 600; }
-.terminal-locked-hint { max-width: 520px; font-size: 12px; line-height: 1.45; }
-.terminal-locked-hint code { color: #ce9178; }
 /* Left-gutter command decorations: a BLUE filled dot marks an already-executed
    command; a hollow circle marks the current prompt line. */
 .term-gutter { position: absolute; left: 0; pointer-events: none; z-index: 5; }

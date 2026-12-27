@@ -10,7 +10,7 @@ public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part2
 open Polynomial
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean -/
 /-
@@ -53,6 +53,7 @@ noncomputable def tangentCone_isoExceptionalFiber (𝔪 : Ideal R) :
     (assocGradedRing_ringEquivExceptionalFiber 𝔪).symm.toCommRingCatIso.op
 
 /-- The `n`-th graded piece `𝔪^n / 𝔪^{n+1}` of the associated graded ring `gr_𝔪(R)`. -/
+@[expose]
 def assocGradedPiece (𝔪 : Ideal R) (n : ℕ) : Type _ :=
   ↥(𝔪 ^ n) ⧸ (𝔪 • ⊤ : Submodule R ↥(𝔪 ^ n))
 

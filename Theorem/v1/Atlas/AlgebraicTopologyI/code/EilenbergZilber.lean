@@ -27,13 +27,12 @@ namespace EilenbergZilber
 
 universe u
 
-/-- **Theorem 25.13 (Eilenberg–Zilber theorem)**. There is a natural chain homotopy
+/-! **Theorem 25.13 (Eilenberg–Zilber theorem)**. There is a natural chain homotopy
 equivalence
 $$S_*(X; M) \otimes S_*(Y; M) \simeq S_*(X \times Y; M)$$
 covering the canonical isomorphism in degree $0$. This packaged form provides both the
 forward (shuffle) map and a chain homotopy inverse (Alexander–Whitney), unique up to
 chain homotopy. -/
-theorem. -/
 
 end EilenbergZilber
 end

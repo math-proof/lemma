@@ -2,7 +2,7 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.DedekindDomain.PID
 public import Mathlib.RingTheory.DedekindDomain.Dvr
-public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
@@ -30,6 +30,9 @@ open IsDedekindDomain
 namespace LocallyFactorialDivisors
 
 attribute [instance] HeightOnePrime.isPrime
+open Multiplicative
+variable {R : Type*} [CommRing R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- The Cartier-to-Weil map packaged as a monoid homomorphism into the
 multiplicative form of the Weil divisor group. -/

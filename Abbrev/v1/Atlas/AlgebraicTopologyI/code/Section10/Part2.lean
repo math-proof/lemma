@@ -31,7 +31,7 @@ noncomputable section
 /-- Local copy of `singularChainZ` in the `SphereHomology` namespace: the integer singular
 chain complex functor `X ↦ C_*(X; ℤ)`. -/
 abbrev singularChainZF : TopCat.{0} ⥤ ChainComplex AddCommGrpCat ℕ :=
-  (singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ)
+  (singularChainComplexFunctor.{0} AddCommGrpCat.{0}).obj (AddCommGrpCat.of ℤ)
 
 
 end

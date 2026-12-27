@@ -1,5 +1,9 @@
 module
-public import Structure.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
+public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor
+public import Def.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+public import Structure.CategoryTheory.IsHopfAlgebraFiltration.All_Imp_ImpLeSLoewyLength
+public import Structure.CategoryTheory.IsFullHopfAlgebraFiltration.IsHopfAlgebraFiltration_LD.All_IffLeSLoewyLength
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 open CategoryTheory MonoidalCategory CategoryTheory.Limits

@@ -15,7 +15,8 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec23DerivedFunctors.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec23DerivedFunctors
+public import Structure.Lec23.Resolution.CochainComplex_Nat.All_HasHomologyCocomplex.ObjSingle₀.QuasiIso
 
 @[expose] public section
 

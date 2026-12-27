@@ -10,13 +10,14 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheory
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
 public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part12
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
-public import Class.v1.Atlas.GeometryOfManifolds.code.LefschetzPencils.Part2
+public import Structure.v1.Atlas.GeometryOfManifolds.code.LefschetzPencils
+public import Class.ThurstonSplittingData.FunctionNat.Type.DifferentialFormSpace.FunctionNat.Type.DifferentialFormSpace.FunctionNat.Type.DifferentialFormSpace.SymplecticFibration.SymplecticManifold.Nat2.EqPullbackFiberInclusion
 public section
 
 set_option autoImplicit false

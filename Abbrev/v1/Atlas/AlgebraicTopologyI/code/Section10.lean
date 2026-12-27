@@ -31,7 +31,7 @@ noncomputable section
 /-- The singular chain complex functor with integer coefficients,
 `X ↦ C_*(X; \mathbb{Z})`. -/
 abbrev singularChainZ : TopCat.{0} ⥤ ChainComplex AddCommGrpCat ℕ :=
-  (singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ)
+  (singularChainComplexFunctor.{0} AddCommGrpCat.{0}).obj (AddCommGrpCat.of ℤ)
 
 end
 end Excision

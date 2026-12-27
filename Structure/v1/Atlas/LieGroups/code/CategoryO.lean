@@ -23,6 +23,8 @@ public import Def.v1.Atlas.LieGroups.code.CategoryO
 
 public noncomputable section
 
+open TriangularDecomposition
+
 variable (R : Type*) [CommRing R]
 
 variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]

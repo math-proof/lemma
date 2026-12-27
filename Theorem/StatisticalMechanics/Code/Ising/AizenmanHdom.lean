@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanInclusionExclusion
+import all Def.StatisticalMechanics.Code.Ising.AizenmanInclusionExclusion.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Switching.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2

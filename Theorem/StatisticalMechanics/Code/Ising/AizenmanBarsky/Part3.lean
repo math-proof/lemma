@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -33,7 +35,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 @[simp] theorem ghsBoundSym_mk (β h : ℝ) (o x y : V) :
     ghsBoundSym G β h o s(x, y)
-      = cov2 G β h o x * onePt G β h y + cov2 G β h o y * onePt G β h x := rfl
+      = cov2 G β h o x * onePt G β h y + cov2 G β h o y * onePt G β h x := by
+  unfold ghsBoundSym
+  rfl
 
 
 end Ising

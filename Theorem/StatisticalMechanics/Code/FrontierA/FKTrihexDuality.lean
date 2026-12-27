@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
+import all Def.StatisticalMechanics.Code.Universality.STT
 public import Theorem.StatisticalMechanics.Code.FrontierA.FKCriticalAlgebra
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.Duality
 public import Theorem.StatisticalMechanics.Code.Universality.STT.Part4

@@ -25,7 +25,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec14QCohProjective.Part3
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.Lec14QCohProjective
+public import Structure.GrMod.ShortExact.FunctionCarrierS.FunctionCarrierS.Injective.Surjective.EqKer_Range
 
 @[expose] public section
 

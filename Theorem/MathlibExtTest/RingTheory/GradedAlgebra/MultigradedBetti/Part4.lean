@@ -1,6 +1,6 @@
 module
 public import Def.RingTheory.GradedAlgebra.MultigradedBetti.Part2
-public import Abbrev.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedBetti.Part3
+public import Abbrev.MetaMathlibExtTest.Decomposition.Nat
 open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits
 

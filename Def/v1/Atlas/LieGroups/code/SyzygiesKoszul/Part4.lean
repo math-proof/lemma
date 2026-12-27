@@ -37,7 +37,8 @@ public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-public import Structure.v1.Atlas.LieGroups.code.SyzygiesKoszul.Part2
+public import Def.v1.Atlas.LieGroups.code.SyzygiesKoszul.Part3
+public import Structure.KoszulComplex.Function_FunctionHpNat.All_Eq_Choose.All_FunctionFunctionSFin_MvPolynomialFin.All_EqCompDifferentialS
 
 @[expose] public section
 

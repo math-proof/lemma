@@ -12,7 +12,6 @@ namespace ComplexLattice
 /--
 [periodic_int_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EllipticFunction.lean)
 -/
-@[path]
 theorem periodic_int_mul
   {L : ComplexLattice}
   {f : ℂ → ℂ}
@@ -44,10 +43,8 @@ namespace ComplexLattice
 /--
 [isLatticePeriodic_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/EllipticFunction.lean)
 -/
-@[path]
 theorem isLatticePeriodic_const
   {L : ComplexLattice}
-  {L}
   {c : ℂ} :
 -- imply
   L.IsLatticePeriodic (fun _ => c) :=
@@ -62,8 +59,6 @@ end ComplexLattice
 @[path]
 private theorem polesInFundParallelogram_finite_eq
   {L : ComplexLattice}
-  {L}
-  (L)
   {f : ℂ → ℂ}
   {α : ℂ}
 -- given
@@ -71,7 +66,7 @@ private theorem polesInFundParallelogram_finite_eq
 -- imply
   Set.Finite (L.polesInFundParallelogram f α) := by
 -- proof
-  apply ComplexLattice.polesInFundParallelogram_finite L hf α
+  exact ComplexLattice.polesInFundParallelogram_finite hf α
 
 
 -- created on 2026-10-23

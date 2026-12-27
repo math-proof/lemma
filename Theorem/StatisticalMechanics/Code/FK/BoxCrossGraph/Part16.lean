@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.BoxCrossGraph
+import all Abbrev.StatisticalMechanics.Code.FK.BoxCrossGraph.Part2
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part14
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part15
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part16
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -67,7 +74,7 @@ theorem inner_reachable_of_crossWiredGraphAdd (d n : ℕ)
         ∀ (hw : IsInnerVert d n w),
           (innerWiredGraph d n ω).Reachable x ⟨(w : Site d), hw⟩ by
     have := H (boxVertIncl d n y) h (isInnerVert_boxVertIncl d n y)
-    convert this using 2
+    exact this
   intro w hw hwinner
   induction hw with
   | refl =>

@@ -2,7 +2,7 @@ module
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler
-public import Class.IsKahlerForm.FunctionNat.Type.DifferentialFormSpace._2
+public import Class.IsKahlerForm.FunctionNat.Type.DifferentialFormSpace.Nat2
 public import Class.IsVeryAmple.FunctionNat.Type.DifferentialFormSpace.LineBundleData
 @[expose] public section
 open DifferentialFormSpace

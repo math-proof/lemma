@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
+import Mathlib.Tactic
+import Theorem.v1.Atlas.AlgebraicGeometryI.code.ChevalleyImage
+import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyImage
+import Def.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
+import Structure.BertiniArithmetic.BertiniThm221.EqAdd_SubSubN_D_1Sub.LtSubN_1.Any_IsSmoothSection
 open BertiniArithmetic
 
 

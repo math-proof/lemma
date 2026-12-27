@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerClose2
 public import Theorem.StatisticalMechanics.Code.Inequalities.BK.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer.Part3
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerClose2

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneAttachment
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneAttachment.Part4
 open MeasureTheory Set

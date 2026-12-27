@@ -1,6 +1,13 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.DifferentialGeometry.code.Minkowski.Part2
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Def.v1.Atlas.DifferentialGeometry.code.Minkowski.Part2
+import Structure.Minkowski.IsGaussNormal.EqMinkowskiInner.All_EqMinkowskiInner.GtDetOrientationMatrixF
 open Finset Minkowski
 
 

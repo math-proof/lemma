@@ -11,7 +11,9 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.AlgorithmicLLL.Part2
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.AlgorithmicLLL
+public import Structure.AlgorithmicLLL.KCNF.Nat.Nat.Nat.Nat.Le3.Lt0NumVars
+public import Structure.AlgorithmicLLL.MoserKCNF.KCNF.LeMaxSharedPow2Sub_3
 
 @[expose] public section
 

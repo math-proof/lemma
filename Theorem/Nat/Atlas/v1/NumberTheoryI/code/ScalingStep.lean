@@ -13,7 +13,7 @@ open Polynomial IsLocalRing
 [primitive_exists_coeff_not_in_maxIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem primitive_exists_coeff_not_in_maxIdeal
+private theorem primitive_exists_coeff_not_in_maxIdeal
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -40,7 +40,7 @@ public theorem primitive_exists_coeff_not_in_maxIdeal
 [dvd_content_of_coeff_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem dvd_content_of_coeff_unit
+private theorem dvd_content_of_coeff_unit
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -72,7 +72,7 @@ public theorem dvd_content_of_coeff_unit
 [f_in_image_of_dvd_content](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem f_in_image_of_dvd_content
+private theorem f_in_image_of_dvd_content
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -107,7 +107,7 @@ public theorem f_in_image_of_dvd_content
 [primPart_irred_of_map_irred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem primPart_irred_of_map_irred
+private theorem primPart_irred_of_map_irred
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -152,7 +152,7 @@ variable {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
 [coeff_in_maxIdeal_of_not_inA](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem coeff_in_maxIdeal_of_not_inA
+private theorem coeff_in_maxIdeal_of_not_inA
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -174,13 +174,14 @@ public theorem coeff_in_maxIdeal_of_not_inA
 -- proof
   rw [mem_maximalIdeal]
   intro hu
-  exact hnotinA (f_in_image_of_dvd_content h b hb f hmap (dvd_content_of_coeff_unit h b f hmap j a ha hu))
+  exact hnotinA (f_in_image_of_dvd_content (b := b) (f := f) h hb hmap
+    (dvd_content_of_coeff_unit (b := b) (f := f) (j := j) (a := a) h hmap ha hu))
 
 /--
 [natDegree_primPart_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem natDegree_primPart_eq
+private theorem natDegree_primPart_eq
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -212,7 +213,7 @@ set_option maxHeartbeats 300000 in
 [hensel_kurschak_scaling_step'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
 @[path]
-public theorem hensel_kurschak_scaling_step'
+private theorem hensel_kurschak_scaling_step'
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -242,16 +243,16 @@ public theorem hensel_kurschak_scaling_step'
   set g := h.primPart
   obtain ⟨a₀, ha₀⟩ := hconst
   obtain ⟨aₙ, haₙ⟩ := hlead
-  have hirr_g : Irreducible g := primPart_irred_of_map_irred h hne b hb_ne f hirr hmap
+  have hirr_g : Irreducible g := primPart_irred_of_map_irred (b := b) (f := f) h hne hb_ne hirr hmap
   have hprim_coeff : ∃ i, g.coeff i ∉ maximalIdeal A :=
-    primitive_exists_coeff_not_in_maxIdeal g h.isPrimitive_primPart
+    primitive_exists_coeff_not_in_maxIdeal (g := g) g.isPrimitive_primPart
   have hconst_mem : g.coeff 0 ∈ maximalIdeal A :=
-    coeff_in_maxIdeal_of_not_inA h b hb_ne f hmap hnotinA 0 a₀ ha₀
+    coeff_in_maxIdeal_of_not_inA (b := b) (f := f) (j := 0) (a := a₀) h hb_ne hmap hnotinA ha₀
   have hdeg : g.natDegree = f.natDegree :=
-    natDegree_primPart_eq h hne b hb_ne f hmap
+    natDegree_primPart_eq (b := b) (f := f) h hne hb_ne hmap
   have hlead_mem : g.coeff g.natDegree ∈ maximalIdeal A := by
     rw [hdeg]
-    exact coeff_in_maxIdeal_of_not_inA h b hb_ne f hmap hnotinA f.natDegree aₙ haₙ
+    exact coeff_in_maxIdeal_of_not_inA (b := b) (f := f) (j := f.natDegree) (a := aₙ) h hb_ne hmap hnotinA haₙ
   exact ⟨g, hirr_g, hconst_mem, hlead_mem, hprim_coeff⟩
 end ScalingStepMain
 

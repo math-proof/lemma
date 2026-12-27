@@ -2,21 +2,20 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part5
+import Notation.Algebra.Power
 open Coalgebra HopfAlgebra SmallQuantumSl2 SmallQuantumSl2Alg
 open scoped TensorProduct
-
-
 public section
+
 
 namespace SmallQuantumSl2
 
 /--
 [coeff_finset_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
-@[path]
 theorem coeff_finset_sum
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {s : Finset (Fin n × Fin n × Fin n)}
   {f : Fin n × Fin n × Fin n → SmallQuantumSl2 n k}
   {j : Fin n × Fin n × Fin n} :
@@ -34,8 +33,8 @@ end SmallQuantumSl2
 -/
 @[path]
 private theorem coeff_zero'_eq
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {i : Fin n × Fin n × Fin n} :
 -- imply
   (0 : SmallQuantumSl2 n k).coeff i = 0 := by
@@ -47,8 +46,8 @@ private theorem coeff_zero'_eq
 -/
 @[path]
 private theorem coeff_add_eq
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {a b : SmallQuantumSl2 n k}
   {i : Fin n × Fin n × Fin n} :
 -- imply
@@ -61,22 +60,22 @@ private theorem coeff_add_eq
 -/
 @[path]
 private theorem coeff_neg_eq
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {a : SmallQuantumSl2 n k}
   {i : Fin n × Fin n × Fin n} :
 -- imply
   (-a).coeff i = -a.coeff i := by
 -- proof
-  apply SmallQuantumSl2.coeff_neg a i
+  apply a.coeff_neg i
 
 /--
 [coeff_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
 @[path]
 private theorem coeff_sub_eq
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {a b : SmallQuantumSl2 n k}
   {i : Fin n × Fin n × Fin n} :
 -- imply
@@ -89,23 +88,23 @@ private theorem coeff_sub_eq
 -/
 @[path]
 private theorem coeff_smul_eq
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {r : k}
   {a : SmallQuantumSl2 n k}
   {i : Fin n × Fin n × Fin n} :
 -- imply
   (r • a).coeff i = r * a.coeff i := by
 -- proof
-  apply SmallQuantumSl2.coeff_smul r a i
+  apply a.coeff_smul r i
 
 /--
 [coeff_basisVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
 @[path]
 private theorem coeff_basisVec_eq
-  {n : ℕ}
   [Field k]
+  {n : ℕ}
   {i j : Fin n × Fin n × Fin n} :
 -- imply
   (basisVec i : SmallQuantumSl2 n k).coeff j = if i = j then 1 else 0 := by
@@ -117,14 +116,11 @@ private theorem coeff_basisVec_eq
 -/
 @[path]
 private theorem K_pow_n_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k} :
 -- imply
-  (K n k q) ^ n = 1 := by
+  K n k q ^ n = 1 := by
 -- proof
   apply SmallQuantumSl2Alg.K_pow_n_eq n k q
 
@@ -133,14 +129,11 @@ private theorem K_pow_n_eq_eq
 -/
 @[path]
 private theorem E_pow_n_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k} :
 -- imply
-  (E n k q) ^ n = 0 := by
+  E n k q ^ n = 0 := by
 -- proof
   apply SmallQuantumSl2Alg.E_pow_n_eq n k q
 
@@ -149,14 +142,11 @@ private theorem E_pow_n_eq_eq
 -/
 @[path]
 private theorem F_pow_n_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k} :
 -- imply
-  (F n k q) ^ n = 0 := by
+  F n k q ^ n = 0 := by
 -- proof
   apply SmallQuantumSl2Alg.F_pow_n_eq n k q
 
@@ -165,14 +155,11 @@ private theorem F_pow_n_eq_eq
 -/
 @[path]
 private theorem K_mul_E_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k} :
 -- imply
-  K n k q * E n k q = q ^ 2 • (E n k q * K n k q) := by
+  K n k q * E n k q = q² • (E n k q * K n k q) := by
 -- proof
   apply SmallQuantumSl2Alg.K_mul_E_eq n k q
 
@@ -181,14 +168,11 @@ private theorem K_mul_E_eq_eq
 -/
 @[path]
 private theorem K_mul_F_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k} :
 -- imply
-  K n k q * F n k q = (q ^ 2)⁻¹ • (F n k q * K n k q) := by
+  K n k q * F n k q = (q²)⁻¹ • (F n k q * K n k q) := by
 -- proof
   apply SmallQuantumSl2Alg.K_mul_F_eq n k q
 
@@ -197,11 +181,8 @@ private theorem K_mul_F_eq_eq
 -/
 @[path]
 private theorem E_mul_F_comm_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k} :
 -- imply
   E n k q * F n k q - F n k q * E n k q = (q - q⁻¹)⁻¹ • (K n k q - K n k q ^ (n - 1)) := by
@@ -213,99 +194,72 @@ private theorem E_mul_F_comm_eq
 -/
 @[path]
 private theorem K_mul_Kinv_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k}
 -- given
-  (hn : 1 ≤ n) :
+  (h : n ≥ 1) :
 -- imply
   K n k q * Kinv n k q = 1 := by
 -- proof
-  apply SmallQuantumSl2Alg.K_mul_Kinv n k q hn
+  apply SmallQuantumSl2Alg.K_mul_Kinv n k q h
 
 /--
 [Kinv_mul_K](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
 @[path]
 private theorem Kinv_mul_K_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
   {q : k}
 -- given
-  (hn : 1 ≤ n) :
+  (h : n ≥ 1) :
 -- imply
   Kinv n k q * K n k q = 1 := by
 -- proof
-  apply SmallQuantumSl2Alg.Kinv_mul_K n k q hn
+  apply SmallQuantumSl2Alg.Kinv_mul_K n k q h
 
 /--
 [comul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
 @[path]
 private theorem comul_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
-  {q : k}
-  {n : ℕ}
-  [Field k]
-  {q : k}
-  [hd : SmallQuantumSl2HopfData n k q]
+  {q : k} [hd : SmallQuantumSl2HopfData n k q]
   {x : SmallQuantumSl2Alg n k q} :
 -- imply
   comul (R := k) x = hd.comulHom x := by
 -- proof
-  apply SmallQuantumSl2Alg.comul_eq n k q x
+  apply x.comul_eq
 
 /--
 [counit_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
 @[path]
 private theorem counit_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
-  {q : k}
-  {n : ℕ}
-  [Field k]
-  {q : k}
-  [hd : SmallQuantumSl2HopfData n k q]
+  {q : k} [hd : SmallQuantumSl2HopfData n k q]
   {x : SmallQuantumSl2Alg n k q} :
 -- imply
   counit (R := k) x = hd.counitHom x := by
 -- proof
-  apply SmallQuantumSl2Alg.counit_eq n k q x
+  apply x.counit_eq
 
 /--
 [antipode_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuantumSl2Concrete.lean)
 -/
 @[path]
 private theorem antipode_eq_eq
-  {n : ℕ}
   [Field k]
   {n : ℕ}
-  {k : Type*}
-  [Field k]
-  {q : k}
-  {n : ℕ}
-  [Field k]
-  {q : k}
-  [hd : SmallQuantumSl2HopfData n k q]
+  {q : k} [hd : SmallQuantumSl2HopfData n k q]
   {x : SmallQuantumSl2Alg n k q} :
 -- imply
   antipode k x = hd.antipodeLin x := by
 -- proof
-  apply SmallQuantumSl2Alg.antipode_eq n k q x
+  apply x.antipode_eq
 
 
 -- created on 2026-10-23

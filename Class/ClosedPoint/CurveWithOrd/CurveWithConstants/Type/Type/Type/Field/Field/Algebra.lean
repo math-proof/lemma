@@ -6,6 +6,9 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part8
 @[expose] public section
 
 
+attribute [instance] ClosedPointRes.residueFieldField ClosedPointRes.residueFieldAlgebra
+    ClosedPointRes.finiteDimensional
+
 namespace ClosedPoint.CurveWithOrd
 
 variable {G : Type*} {C : Type*} [Group G] [MulAction G C]

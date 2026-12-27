@@ -12,7 +12,6 @@ namespace TensorCategories
 /--
 [evaluation_ne_zero_of_nonzero_obj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/EvalCoeval.lean)
 -/
-@[path]
 theorem evaluation_ne_zero_of_nonzero_obj
   {C : Type u}
   [Category.{v} C]

@@ -14,6 +14,30 @@ public section
 A companion to (the introduction to) Section 1.2.1 of the book "An introduction to Measure Theory".
 
 -/
+/-- Finite partial unions give the matching lower bound for the Jordan inner measure. -/
+theorem Lebesgue_outer_measure.eq_Jordan_inner_of_boxes {d : ℕ}
+  (E : Set (EuclideanSpace' d)) (B : ℕ → Box d)
+  (hE : E = ⋃ n, (B n).toSet) (h : Pairwise (Function.onFun AlmostDisjoint B)) :
+  Lebesgue_outer_measure E = Jordan_inner_measure' E := by
+  subst E
+  apply le_antisymm
+  · rw [Lebesgue_outer_measure.union_of_almost_disjoint h]
+    apply EReal.tsum_le_of_sum_range_le_of_nonneg (fun n => Lebesgue_outer_measure.nonneg _)
+    intro N
+    rw [← Fin.sum_univ_eq_sum_range (fun i => Lebesgue_outer_measure (B i).toSet) N]
+    have he := IsElementary.iUnion_boxes (fun i : Fin N => B i.val)
+    have hs := he.almost_disjoint (fun i : Fin N => B i.val) rfl (AlmostDisjoint.restrict_fin h N)
+    apply le_sSup
+    refine ⟨_, he, Set.iUnion_subset (fun i => Set.subset_iUnion (fun n => (B n).toSet) i.val), ?_⟩
+    rw [hs, EReal.coe_finset_sum (fun i _ => Box.volume_nonneg (B i.val))]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Lebesgue_outer_measure.elementary _ (IsElementary.box _), IsElementary.measure_of_box]
+  · apply sSup_le
+    rintro _ ⟨A, hA, hs, rfl⟩
+    rw [← Lebesgue_outer_measure.elementary _ hA]
+    exact Lebesgue_outer_measure.mono hs
+
 /-- The dyadic cube containing x at scale n indeed contains x. -/
 lemma dyadicCubeContaining_mem {d:ℕ} (n:ℤ) (x : EuclideanSpace' d) :
     x ∈ (dyadicCubeContaining n x).toSet := by

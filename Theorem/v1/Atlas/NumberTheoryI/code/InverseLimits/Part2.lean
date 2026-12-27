@@ -21,7 +21,8 @@ public import Mathlib.RingTheory.AdicCompletion.Topology
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Abbrev.v1.Atlas.NumberTheoryI.code.InverseLimits.Part2
+public import Theorem.v1.Atlas.NumberTheoryI.code.InverseLimits
+public import Abbrev.Prop.All_Function_Function
 
 public section
 

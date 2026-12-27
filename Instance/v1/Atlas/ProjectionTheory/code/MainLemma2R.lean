@@ -14,7 +14,8 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import Structure.v1.Atlas.ProjectionTheory.code.MainLemma2R.Part2
+public import Def.v1.Atlas.ProjectionTheory.code.MainLemma2R.Part2
+public import Structure.ProjectionTheory.TubeCollection.Real.Le1.Type.Fintype.Function_Tube.All_EqRTubes.Function_FunctionEuclideanSpace_Fin2Real.All_ContDiffReal.All_Integrable_Volume.Real.All_ImpGtNorm_FourierSupportBoundEqFourierTransformR2
 
 @[expose] public section
 

@@ -8,7 +8,13 @@ public import Mathlib.Algebra.Lie.Submodule
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Structure.v1.Atlas.LieGroups.code.PrincipalSeries.Part6
+public import Def.v1.Atlas.LieGroups.code.PrincipalSeries.Part5
+public import Structure.LieGroupData.Type.Type.Function.Function_Function
+public import Structure.SmoothSectionsFinite.Type.AddCommGroupCarrier.Module_Carrier.PS_IsHarishChandraBimodule.All_FGSpan.All_EqRightActionHc_structure.All_EqLeftActionHc_structure
+public import Structure.MatrixCoefficientMap.FunctionCarrierType_Carrier.All_EqToFunHAdd_CarrierType.All_EqToFun_SMul_ToFun.InjectiveToFun.SurjectiveToFun.All_EqToFun_LeftActionHcStructure.All_EqToFun_RightActionHcStructure
+public import Structure.LieGroupRepresentation.FunctionGC_Function.FunctionGC_Function.All_Eq.All_Eq
+public import Structure.SmoothSectionsEval.FunctionCarrier_FunctionGC.All_Eq_AddMul_Eval.All_ImpAll_EqEvalS
+public import Structure.FunctorHLambda.Type.AddCommGroup.Module.LieRingModule.LieModule.IsVermaModule
 
 
 public section

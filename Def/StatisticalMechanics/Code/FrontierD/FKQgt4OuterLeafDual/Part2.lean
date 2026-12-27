@@ -20,6 +20,7 @@ open StatMech.Lattice StatMech.BeffaraDC StatMech.Ising
 
 noncomputable section
 
+@[expose]
 def pfdOuterLeafBoundary (P : PlanarZ2Subgraph) :
     pfdOuterLeafVertex P → Prop
   | Sum.inl _ => False

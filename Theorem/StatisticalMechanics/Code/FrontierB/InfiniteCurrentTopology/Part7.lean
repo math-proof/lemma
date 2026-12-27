@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part7
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
@@ -22,7 +23,7 @@ namespace FrontierB
 
 theorem measurable_currentShift {E H : Type*} [Group H] [MulAction H E]
     (g : H) : Measurable (currentShift g : InfiniteCurrentConfig E → InfiniteCurrentConfig E) :=
-  measurable_pi_lambda _ fun e => measurable_pi_apply (g⁻¹ • e)
+  measurable_pi_lambda fun e => measurable_pi_apply (g⁻¹ • e)
 
 theorem continuous_currentShift {E H : Type*} [Group H] [MulAction H E]
     (g : H) : Continuous (currentShift g : InfiniteCurrentConfig E → InfiniteCurrentConfig E) :=

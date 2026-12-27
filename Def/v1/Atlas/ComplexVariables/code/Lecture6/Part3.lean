@@ -13,7 +13,8 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.MetricSpace.Basic
-public import Structure.v1.Atlas.ComplexVariables.code.Lecture6.Part2
+public import Def.v1.Atlas.ComplexVariables.code.Lecture6.Part2
+public import Structure.Lecture6.MoebiusTransformation.Complex.Complex.Complex.Complex.NeSubMulS
 
 @[expose] public section
 

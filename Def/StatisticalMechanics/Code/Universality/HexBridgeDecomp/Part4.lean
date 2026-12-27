@@ -19,10 +19,12 @@ namespace StatMech.Universality
 open List
 
 
+@[expose]
 def hexHW_leadRun (p : ℕ × ℤ) (rest : List (ℕ × ℤ)) : List (ℕ × ℤ) :=
   (p :: rest).takeWhile (fun q => q.1 == p.1)
 
 
+@[expose]
 def hexHW_dropRun (p : ℕ × ℤ) (rest : List (ℕ × ℤ)) : List (ℕ × ℤ) :=
   (p :: rest).dropWhile (fun q => q.1 == p.1)
 

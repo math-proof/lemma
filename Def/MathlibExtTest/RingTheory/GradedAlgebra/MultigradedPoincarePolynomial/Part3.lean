@@ -11,12 +11,13 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 
+@[expose]
 def compFn : (Fin n →₀ Int) →
     HomologicalComplex (ModuleCat K) (ComplexShape.down ℕ) :=
   fun _ => (HomologicalComplex.zero :
     HomologicalComplex (ModuleCat K) (ComplexShape.down ℕ))
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 end

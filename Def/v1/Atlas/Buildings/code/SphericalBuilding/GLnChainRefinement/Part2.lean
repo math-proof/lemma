@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnSimultaneousRefinement
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Structure.v1.Atlas.Buildings.code.SphericalBuilding.GLnChainRefinement.Part2
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnChainRefinement
+public import Structure.GLnBuilding.FlagInsertionHyp.All_Function_ImpEqLength_Sub_1Imp_Imp_Imp_Any_And_And_And_And_All_AndNeS
 
 @[expose] public section
 

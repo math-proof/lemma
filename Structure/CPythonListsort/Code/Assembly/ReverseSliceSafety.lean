@@ -2,6 +2,9 @@
 
 module
 
+public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part7
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part5
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.ReverseSlice
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety
@@ -28,7 +31,7 @@ variable {κ : Type u} {ν : Type v}
 
 namespace ReverseSlicePhase
 
-structure ReverseTraceSafe (execution : TraceResult α) : Prop where
+structure ReverseTraceSafe (execution : AccessTrace.TraceResult α) : Prop where
   fuel : execution.trace.fuelExhausted = false
   noPushes : execution.trace.pushDepths = []
   bounds : execution.trace.allAccessesInBounds

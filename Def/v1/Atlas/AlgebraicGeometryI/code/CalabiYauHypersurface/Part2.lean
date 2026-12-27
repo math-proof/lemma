@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.CalabiYauHypersurface.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CalabiYauHypersurface
+public import Structure.SmoothProjectiveHypersurface.Nat.Nat.Le1.Le1
 
 @[expose] public section
 

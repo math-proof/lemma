@@ -162,8 +162,9 @@ export function classSignature(node) {
   const parameters = state.binders.flatMap((binder) => {
     // Explicit application is not part of the name. A dependent type
     // such as Ω 2 can leave only its numeric index after variable elision.
+    // Use Nat2 because the repository ignores _* files and directories.
     let token = classNameOfType(binder.typeNode, bound)
-      .replace(/^@/, "").replaceAll("⥤", "Functor").replace(/^(?=\d)/, "_");
+      .replace(/^@/, "").replaceAll("⥤", "Functor").replace(/^(?=\d)/, "Nat");
     // Dᴹᵒᵖ is MonoidalOpposite D. The superscript is a notation token,
     // and a bound D should disappear just as it does in prefix form.
     if (token.includes("ᴹᵒᵖ")) {

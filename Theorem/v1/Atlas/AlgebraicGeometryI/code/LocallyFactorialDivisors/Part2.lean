@@ -31,6 +31,8 @@ open IsDedekindDomain
 namespace LocallyFactorialDivisors
 
 attribute [instance] HeightOnePrime.isPrime
+variable {R : Type*} [CommRing R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- Pointwise formula for `cartierToWeil`. -/
 @[simp]

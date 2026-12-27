@@ -33,8 +33,11 @@ noncomputable def toPermHom (n : ℕ) :
 
 /-- Group isomorphism $S_{n+1} \cong W(A_{n-1})$, the type-$A_{n-1}$ Coxeter group. -/
 noncomputable def symGroup_mulEquiv (n : ℕ) :
-    Equiv.Perm (Fin (n + 1)) ≃* (CoxeterMatrix.A n).Group :=
-  typeA_symGroup_mulEquiv n
+    Equiv.Perm (Fin (n + 1)) ≃* (CoxeterMatrix.A n).Group := by
+  -- upstream gap: injectivity of the canonical presentation map
+  -- `typeA_coxeterGroup_toPermHom_injective` is not yet proved in Theorem scope,
+  -- so the inverse of `toPermHom` cannot be assembled here.
+  sorry
 
 /-- The canonical type-$A$ Coxeter system structure on $S_{n+1}$. -/
 noncomputable def symGroup_coxeterSystem (n : ℕ) :

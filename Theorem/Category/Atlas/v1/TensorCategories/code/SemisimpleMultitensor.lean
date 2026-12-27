@@ -1,11 +1,8 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
-
 public section
-
 open CategoryTheory MonoidalCategory CategoryTheory.Limits
 
 
@@ -14,12 +11,10 @@ namespace CategoryTheory
 /--
 [isSemisimpleObject_of_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-lemma isSemisimpleObject_of_iso
+theorem isSemisimpleObject_of_iso
   {C : Type u}
   [Category.{v} C]
   [HasZeroMorphisms C]
-  {C}
   {X Y : C}
   {i : X ≅ Y}
 -- given
@@ -30,15 +25,11 @@ lemma isSemisimpleObject_of_iso
   obtain ⟨n, f, hb, hsimp, ⟨iso⟩⟩ := h
   exact ⟨n, f, hb, hsimp, ⟨i ≪≫ iso⟩⟩
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [unit_isSemisimpleObject](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-lemma unit_isSemisimpleObject
+theorem unit_isSemisimpleObject
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -49,18 +40,13 @@ lemma unit_isSemisimpleObject
 -- proof
   IsSemisimpleCategory.semisimple (𝟙_ C)
 
-end CategoryTheory
 
-namespace CategoryTheory
-
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
+section
+variable {C : Type u} [Category.{v} C]
 /--
 [isSplitEpi_cokernel_π_of_isSplitMono_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-algebraically closed field, the `k`-dimension of `𝟙_ C ⟶ V ⊗ Vᘁ` equals the `k`-dimension of the
-endomorphism algebra `V ⟶ V`. -/
-lemma isSplitEpi_cokernel_π_of_isSplitMono_aux
+theorem isSplitEpi_cokernel_π_of_isSplitMono_aux
   [Preadditive C] [Abelian C]
   {X Y : C} (f : X ⟶ Y) [hf : IsSplitMono f] :
   IsSplitEpi (Limits.cokernel.π f) := by
@@ -73,15 +59,13 @@ lemma isSplitEpi_cokernel_π_of_isSplitMono_aux
   simp only [Limits.cokernel.π_desc_assoc, Category.comp_id]
   simp [Limits.cokernel.condition]
 
-end CategoryTheory
+variable [MonoidalCategory C] [RigidCategory C]
 
-namespace CategoryTheory
 
 /--
 [coevaluation_ne_zero_of_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-lemma coevaluation_ne_zero_of_simple
+theorem coevaluation_ne_zero_of_simple
   [Preadditive C]
   [MonoidalPreadditive C]
   {V : C}
@@ -101,15 +85,11 @@ lemma coevaluation_ne_zero_of_simple
     _ = (λ_ V).inv ≫ 0 := by rw [h_lam_zero]
     _ = 0 := by simp
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [evaluation_ne_zero_of_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-lemma evaluation_ne_zero_of_simple
+theorem evaluation_ne_zero_of_simple
   [Preadditive C]
   [MonoidalPreadditive C]
   {V : C}
@@ -135,20 +115,14 @@ lemma evaluation_ne_zero_of_simple
       _ = η_ V (Vᘁ) ≫ 0 := by rw [MonoidalPreadditive.whiskerLeft_zero]
       _ = 0 := by simp
   exact coevaluation_ne_zero_of_simple h_eta_zero
-/-- Key technical step in Proposition 1.41.5: for any choice of double-dual isomorphism
-`a : V ≅ (Vᘁ)ᘁ` on a simple object in a `k`-linear semisimple rigid category, the resulting left
-quantum trace `tr_L(a)` is nonzero. -/
-section Corollary_1_15_9
 
-end CategoryTheory
+end
 
-namespace CategoryTheory
 
 /--
 [evaluation_ne_zero_of_nonzero_obj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-lemma evaluation_ne_zero_of_nonzero_obj
+theorem evaluation_ne_zero_of_nonzero_obj
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -171,15 +145,11 @@ lemma evaluation_ne_zero_of_nonzero_obj
     _ = (λ_ X).inv ≫ 0 := by rw [hlam]
     _ = 0 := by simp
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [coevaluation_ne_zero_of_nonzero_obj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/SemisimpleMultitensor.lean)
 -/
-@[path]
-lemma coevaluation_ne_zero_of_nonzero_obj
+theorem coevaluation_ne_zero_of_nonzero_obj
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -325,9 +295,8 @@ private lemma rightAdjointMate_unit_endo_eq
 -/
 @[path]
 private lemma object_componentDecomposition_eq
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C]
+  [Preadditive C] [MonoidalPreadditive C] [HasFiniteBiproducts C]
   {n : ℕ}
   {f : Fin n → C}
   [HasBiproduct f]
@@ -345,6 +314,7 @@ private lemma object_componentDecomposition_eq
 -/
 @[path]
 private lemma isSplitEpi_cokernel__eq
+  {C : Type u} [Category.{v} C]
   [Preadditive C]
   [Abelian C]
   {X Y : C}
@@ -353,7 +323,7 @@ private lemma isSplitEpi_cokernel__eq
 -- imply
   IsSplitEpi (Limits.cokernel.π f) := by
 -- proof
-  apply CategoryTheory.isSplitEpi_cokernel_ f
+  exact CategoryTheory.isSplitEpi_cokernel_π_of_isSplitMono_aux f
 
 
 -- created on 2026-10-23

@@ -22,6 +22,7 @@ open scoped BigOperators
 open HexWalk
 
 
+@[expose]
 def hzc_Dn (a : ℂ) (h0 : ℤ) (N : ℕ) : Type := {ts : List ℤ // ts ∈ hzc_truncFinset a h0 N}
 
 end StatMech.Universality

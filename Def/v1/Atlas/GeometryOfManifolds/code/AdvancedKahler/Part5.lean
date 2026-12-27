@@ -14,7 +14,8 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ConnectionsCurvature
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part9
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part4
+public import Class.HasDonaldsonPDEData.FunctionNat.Type.DifferentialFormSpace.IsCompactSymplectic.WeightedDerivSupNorm.L2NormSpace.DolbeaultOps.HasWeitzenbockDecomp
 
 @[expose] public section
 

@@ -41,12 +41,12 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 
 /-- Post-composition by a fixed endomorphism `g : End P`, viewed as a `k`-linear
 endomorphism of the `k`-vector space `End P`. -/
-def postCompEndMap (g : End P) : Module.End k (End P) where
-  toFun h := h ≫ g
-  map_add' h₁ h₂ := Preadditive.add_comp P P P h₁ h₂ g
+def postCompEndMap {P : C} (g : End P) : Module.End k (End P) where
+  toFun h := End.of (h.asHom ≫ g.asHom)
+  map_add' h₁ h₂ := congrArg End.of (Preadditive.add_comp P P P h₁.asHom h₂.asHom g.asHom)
   map_smul' r h := by
     simp only [RingHom.id_apply]
-    exact Linear.smul_comp _ _ _ r h g
+    exact congrArg End.of (Linear.smul_comp P P P r h.asHom g.asHom)
 
 end EndRingStructure
 end CategoryTheory

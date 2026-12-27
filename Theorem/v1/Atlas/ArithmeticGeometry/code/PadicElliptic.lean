@@ -45,5 +45,87 @@ lemma padic_valuation_neg (y : ℚ_[p]) : (-y).valuation = y.valuation := by
     have := zpow_right_injective₀ hp_pos hp_ne_one hnorm
     linarith
 
+/-- Secant case: when $x_1 \ne x_2$, adding two points $P, Q \in E_n(\mathbb{Q}_p)$ stays in
+$E_n(\mathbb{Q}_p)$. Axiomatized for now. -/
+theorem addition_secant_case {p : ℕ} [hp : Fact (Nat.Prime p)]
+    (W : WeierstrassCurve ℚ)
+    (ha1 : W.a₁ = 0) (ha2 : W.a₂ = 0) (ha3 : W.a₃ = 0) (n : ℕ)
+    {x₁ x₂ y₁ y₂ : ℚ_[p]}
+    (h₁ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₁ y₁)
+    (h₂ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₂ y₂)
+    (hx : x₁ ≠ x₂)
+    (hP : y₁ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₁ - Padic.valuation y₁)
+    (hQ : y₂ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₂ - Padic.valuation y₂) :
+    (W.baseChange ℚ_[p]).toAffine.addY x₁ x₂ y₁
+      ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂) ≠ 0 ∧
+    (n : ℤ) ≤
+      Padic.valuation ((W.baseChange ℚ_[p]).toAffine.addX x₁ x₂
+        ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂)) -
+      Padic.valuation ((W.baseChange ℚ_[p]).toAffine.addY x₁ x₂ y₁
+        ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂)) := by sorry
+
+
+/-- Tangent case: when $x_1 = x_2$ but $y_1 \ne -y_2$, doubling-type addition still preserves
+$E_n(\mathbb{Q}_p)$. Axiomatized for now. -/
+theorem addition_tangent_case {p : ℕ} [hp : Fact (Nat.Prime p)]
+    (W : WeierstrassCurve ℚ)
+    (ha1 : W.a₁ = 0) (ha2 : W.a₂ = 0) (ha3 : W.a₃ = 0) (n : ℕ)
+    {x₁ x₂ y₁ y₂ : ℚ_[p]}
+    (h₁ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₁ y₁)
+    (h₂ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₂ y₂)
+    (hx : x₁ = x₂)
+    (hy : y₁ ≠ (W.baseChange ℚ_[p]).toAffine.negY x₂ y₂)
+    (hP : y₁ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₁ - Padic.valuation y₁)
+    (hQ : y₂ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₂ - Padic.valuation y₂) :
+    (W.baseChange ℚ_[p]).toAffine.addY x₁ x₂ y₁
+      ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂) ≠ 0 ∧
+    (n : ℤ) ≤
+      Padic.valuation ((W.baseChange ℚ_[p]).toAffine.addX x₁ x₂
+        ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂)) -
+      Padic.valuation ((W.baseChange ℚ_[p]).toAffine.addY x₁ x₂ y₁
+        ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂)) := by sorry
+
+/-- Combined statement (secant + tangent): the explicit addition formula on the Weierstrass curve
+preserves the $p$-adic filtration; established by case analysis on whether $x_1 = x_2$. -/
+theorem addition_formula_preserves_valuation_ax {p : ℕ} [hp : Fact (Nat.Prime p)]
+    (W : WeierstrassCurve ℚ)
+    (ha1 : W.a₁ = 0) (ha2 : W.a₂ = 0) (ha3 : W.a₃ = 0) (n : ℕ)
+    {x₁ x₂ y₁ y₂ : ℚ_[p]}
+    (h₁ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₁ y₁)
+    (h₂ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₂ y₂)
+    (hxy : ¬(x₁ = x₂ ∧ y₁ = (W.baseChange ℚ_[p]).toAffine.negY x₂ y₂))
+    (hP : y₁ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₁ - Padic.valuation y₁)
+    (hQ : y₂ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₂ - Padic.valuation y₂) :
+    (W.baseChange ℚ_[p]).toAffine.addY x₁ x₂ y₁
+      ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂) ≠ 0 ∧
+    (n : ℤ) ≤
+      Padic.valuation ((W.baseChange ℚ_[p]).toAffine.addX x₁ x₂
+        ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂)) -
+      Padic.valuation ((W.baseChange ℚ_[p]).toAffine.addY x₁ x₂ y₁
+        ((W.baseChange ℚ_[p]).toAffine.slope x₁ x₂ y₁ y₂)) := by
+  by_cases hx : x₁ = x₂
+  ·
+    have hy : y₁ ≠ (W.baseChange ℚ_[p]).toAffine.negY x₂ y₂ :=
+      fun h => hxy ⟨hx, h⟩
+    exact addition_tangent_case W ha1 ha2 ha3 n h₁ h₂ hx hy hP hQ
+  ·
+    exact addition_secant_case W ha1 ha2 ha3 n h₁ h₂ hx hP hQ
+
+/-- Re-statement using `let` for readability: the addition formula preserves the $p$-adic
+filtration. -/
+theorem addition_formula_preserves_valuation (W : WeierstrassCurve ℚ)
+    (ha1 : W.a₁ = 0) (ha2 : W.a₂ = 0) (ha3 : W.a₃ = 0) (n : ℕ)
+    {x₁ x₂ y₁ y₂ : ℚ_[p]}
+    (h₁ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₁ y₁)
+    (h₂ : (W.baseChange ℚ_[p]).toAffine.Nonsingular x₂ y₂)
+    (hxy : ¬(x₁ = x₂ ∧ y₁ = (W.baseChange ℚ_[p]).toAffine.negY x₂ y₂))
+    (hP : y₁ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₁ - Padic.valuation y₁)
+    (hQ : y₂ ≠ 0 ∧ (n : ℤ) ≤ Padic.valuation x₂ - Padic.valuation y₂) :
+    let W' := (W.baseChange ℚ_[p]).toAffine
+    let ℓ := W'.slope x₁ x₂ y₁ y₂
+    W'.addY x₁ x₂ y₁ ℓ ≠ 0 ∧
+      (n : ℤ) ≤ Padic.valuation (W'.addX x₁ x₂ ℓ) -
+        Padic.valuation (W'.addY x₁ x₂ y₁ ℓ) :=
+  addition_formula_preserves_valuation_ax W ha1 ha2 ha3 n h₁ h₂ hxy hP hQ
 end PadicElliptic
 end

@@ -23,7 +23,7 @@ namespace FrontierB
 noncomputable def independentSuperposedTraceLaw {E : Type*} [Countable E]
     (mu nu : ProbabilityMeasure (InfiniteCurrentConfig E)) :
     ProbabilityMeasure (ConfigSpace E) :=
-  (mu.prod nu).map continuous_superposedCurrentTrace.measurable.aemeasurable
+  (mu.prod nu).map superposedCurrentTrace
 
 
 end FrontierB

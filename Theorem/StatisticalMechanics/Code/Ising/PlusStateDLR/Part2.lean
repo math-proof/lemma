@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PlusStateDLR
+import all Def.StatisticalMechanics.Code.Ising.PlusStateDLR.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme
@@ -30,7 +32,7 @@ variable {d : ℕ}
 
 @[simp] theorem specApply_bcf_apply (n : ℕ) (B : Finset (Sym2 (Site d))) (β h : ℝ)
     (f : ConfigSpace (Site d) →ᵇ ℝ) (ω : ConfigSpace (Site d)) :
-    specApply_bcf n B β h f ω = specApply n B β h (f : ConfigSpace (Site d) → ℝ) ω := rfl
+    specApply_bcf n B β h f ω = specApply n B β h (f : ConfigSpace (Site d) → ℝ) ω := by unfold specApply_bcf; rfl
 
 
 end Ising

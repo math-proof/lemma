@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GibbsSimplex
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Ising.DLR
 public import Def.StatisticalMechanics.Code.Ising.GibbsSimplex

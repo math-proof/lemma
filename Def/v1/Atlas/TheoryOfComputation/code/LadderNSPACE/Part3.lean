@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.TheoryOfComputation.code.SpaceComplexity.Part7
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SpaceComplexity
-public import Structure.v1.Atlas.TheoryOfComputation.code.LadderNSPACE.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.LadderNSPACE.Part2
+public import Structure.SpaceComplexity.DFAEncoding.Type.FunctionBrace_Function_FunctionFintype_Function_Function_Function_List.FunctionList_Prop.All_IffIsValidEncoding_Any_Eq_Encode.FunctionBrace_Function_FunctionFintype_Function_Function_Function_LeAddLengthS_LengthEncode
 
 @[expose] public section
 

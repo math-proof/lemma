@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Poincare
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part5
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part7
+import all Def.StatisticalMechanics.Code.OSSS.Poincare.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.OSSS.Part6
 public import Def.StatisticalMechanics.Code.OSSS.Poincare.Part2
 open scoped BigOperators

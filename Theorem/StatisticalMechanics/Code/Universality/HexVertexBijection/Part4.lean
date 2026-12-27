@@ -1,4 +1,10 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Universality.HexVertexBijection
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertex.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part5
@@ -46,12 +52,12 @@ theorem hlabel_tripletOnly (E : HexVertexEnumeration region a h0 v du)
       | ⟨2, _⟩, ⟨2, _⟩ =>
         have hb : E.tripBase T1 = E.tripBase T2 := (List.append_left_inj _).mp hst
         have := htinj T1 T2 hb; subst this; rfl
-      | ⟨0, _⟩, ⟨1, _⟩ => simp [slotLabel] at hlab
-      | ⟨0, _⟩, ⟨2, _⟩ => simp [slotLabel] at hlab
-      | ⟨1, _⟩, ⟨0, _⟩ => simp [slotLabel] at hlab
-      | ⟨1, _⟩, ⟨2, _⟩ => simp [slotLabel] at hlab
-      | ⟨2, _⟩, ⟨0, _⟩ => simp [slotLabel] at hlab
-      | ⟨2, _⟩, ⟨1, _⟩ => simp [slotLabel] at hlab
+      | ⟨0, _⟩, ⟨1, _⟩ => exact absurd hlab (show (0 : Fin 3) ≠ 1 by decide)
+      | ⟨0, _⟩, ⟨2, _⟩ => exact absurd hlab (show (0 : Fin 3) ≠ 2 by decide)
+      | ⟨1, _⟩, ⟨0, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 0 by decide)
+      | ⟨1, _⟩, ⟨2, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 2 by decide)
+      | ⟨2, _⟩, ⟨0, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 0 by decide)
+      | ⟨2, _⟩, ⟨1, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 1 by decide)
 
 
 theorem hinj_tripletOnly (E : HexVertexEnumeration region a h0 v du) (hdu : du ≠ 0)
@@ -115,31 +121,31 @@ theorem hlabel_general (E : HexVertexEnumeration region a h0 v du)
   · cases b1
     · match i2 with
       | ⟨1, _⟩ => exact absurd hst (hqcross P1 T2)
-      | ⟨0, _⟩ => simp [slotLabel] at hlab
-      | ⟨2, _⟩ => simp [slotLabel] at hlab
+      | ⟨0, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 0 by decide)
+      | ⟨2, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 2 by decide)
     · match i2 with
       | ⟨2, _⟩ => exact absurd hst (hrcross P1 T2)
-      | ⟨0, _⟩ => simp [slotLabel] at hlab
-      | ⟨1, _⟩ => simp [slotLabel] at hlab
+      | ⟨0, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 0 by decide)
+      | ⟨1, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 1 by decide)
   · cases b2
     · match i1 with
       | ⟨1, _⟩ => exact absurd hst.symm (hqcross P2 T1)
-      | ⟨0, _⟩ => simp [slotLabel] at hlab
-      | ⟨2, _⟩ => simp [slotLabel] at hlab
+      | ⟨0, _⟩ => exact absurd hlab (show (0 : Fin 3) ≠ 1 by decide)
+      | ⟨2, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 1 by decide)
     · match i1 with
       | ⟨2, _⟩ => exact absurd hst.symm (hrcross P2 T1)
-      | ⟨0, _⟩ => simp [slotLabel] at hlab
-      | ⟨1, _⟩ => simp [slotLabel] at hlab
+      | ⟨0, _⟩ => exact absurd hlab (show (0 : Fin 3) ≠ 2 by decide)
+      | ⟨1, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 2 by decide)
   · match i1, i2 with
     | ⟨0, _⟩, ⟨0, _⟩ => have := htinj T1 T2 hst; subst this; rfl
     | ⟨1, _⟩, ⟨1, _⟩ => have := htinj T1 T2 ((List.append_left_inj _).mp hst); subst this; rfl
     | ⟨2, _⟩, ⟨2, _⟩ => have := htinj T1 T2 ((List.append_left_inj _).mp hst); subst this; rfl
-    | ⟨0, _⟩, ⟨1, _⟩ => simp [slotLabel] at hlab
-    | ⟨0, _⟩, ⟨2, _⟩ => simp [slotLabel] at hlab
-    | ⟨1, _⟩, ⟨0, _⟩ => simp [slotLabel] at hlab
-    | ⟨1, _⟩, ⟨2, _⟩ => simp [slotLabel] at hlab
-    | ⟨2, _⟩, ⟨0, _⟩ => simp [slotLabel] at hlab
-    | ⟨2, _⟩, ⟨1, _⟩ => simp [slotLabel] at hlab
+    | ⟨0, _⟩, ⟨1, _⟩ => exact absurd hlab (show (0 : Fin 3) ≠ 1 by decide)
+    | ⟨0, _⟩, ⟨2, _⟩ => exact absurd hlab (show (0 : Fin 3) ≠ 2 by decide)
+    | ⟨1, _⟩, ⟨0, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 0 by decide)
+    | ⟨1, _⟩, ⟨2, _⟩ => exact absurd hlab (show (1 : Fin 3) ≠ 2 by decide)
+    | ⟨2, _⟩, ⟨0, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 0 by decide)
+    | ⟨2, _⟩, ⟨1, _⟩ => exact absurd hlab (show (2 : Fin 3) ≠ 1 by decide)
 
 
 theorem hinj_general (E : HexVertexEnumeration region a h0 v du) (hdu : du ≠ 0)

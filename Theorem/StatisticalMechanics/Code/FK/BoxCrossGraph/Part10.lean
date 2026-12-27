@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part10
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part4
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

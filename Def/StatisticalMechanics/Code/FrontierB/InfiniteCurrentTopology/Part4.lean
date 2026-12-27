@@ -23,7 +23,7 @@ namespace FrontierB
 noncomputable def currentTraceLaw {E : Type*} [Countable E]
     (mu : ProbabilityMeasure (InfiniteCurrentConfig E)) :
     ProbabilityMeasure (ConfigSpace E) :=
-  mu.map continuous_currentTrace.measurable.aemeasurable
+  mu.map currentTrace
 
 
 end FrontierB

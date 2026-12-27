@@ -18,12 +18,6 @@ open scoped Convex
 
 open Set
 
-theorem parameter_eq_of_scaled_coordinate
-    {a x s t : ℝ} (hx : x ≠ 0) (h : a + s * x = a + t * x) :
-    s = t := by
-  apply mul_right_cancel₀ hx
-  linarith
-
 theorem exists_re_parameter_of_segment
     {A x lo hi p q : ℝ} {P Q z : ℂ}
     (hp : p ∈ Icc lo hi) (hq : q ∈ Icc lo hi)

@@ -29,18 +29,19 @@ noncomputable def biproduct_from_completeOrthogonalIdempotents {C : Type u} [Cat
     (hcoi : CompleteOrthogonalIdempotents e) :
     ∃ (f : Fin n → C) (ι_hom : ∀ i, f i ⟶ 𝟙_ C) (π_hom : ∀ i, 𝟙_ C ⟶ f i)
       (_ : ∀ i, ι_hom i ≫ π_hom i = 𝟙 (f i))
-      (_ : ∀ i, π_hom i ≫ ι_hom i = e i)
+      (_ : ∀ i, π_hom i ≫ ι_hom i = (e i).asHom)
       (hbp : HasBiproduct f),
       Nonempty (𝟙_ C ≅ @biproduct _ _ _ _ f hbp) := by
 
   choose Y ι_hom π_hom hretract hsplit using fun i =>
-    IsIdempotentComplete.idempotents_split (𝟙_ C) (e i) (hcoi.idem i).eq
+    IsIdempotentComplete.idempotents_split (𝟙_ C) (e i).asHom (congrArg End.asHom (hcoi.idem i).eq)
 
   have ortho : ∀ i j, i ≠ j → ι_hom i ≫ π_hom j = 0 := by
     intro i j hij
 
     have h : e j * e i = 0 := hcoi.ortho (Ne.symm hij)
-    change (e i) ≫ (e j) = 0 at h
+    replace h := congrArg End.asHom h
+    change (e i).asHom ≫ (e j).asHom = 0 at h
     rw [← hsplit i, ← hsplit j] at h
 
     rw [Category.assoc, ← Category.assoc (ι_hom i)] at h
@@ -54,9 +55,8 @@ noncomputable def biproduct_from_completeOrthogonalIdempotents {C : Type u} [Cat
     exact step2
 
   have total : ∑ i, π_hom i ≫ ι_hom i = 𝟙 (𝟙_ C) := by
-    have hc := hcoi.complete
-    simp only [← hsplit] at hc
-    exact hc
+    simp only [hsplit, ← End.sum_asHom, hcoi.complete]
+    rfl
 
   let bc : Limits.Bicone Y := {
     pt := 𝟙_ C

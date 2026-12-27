@@ -4,6 +4,10 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Policy.BoundaryPowerGeometry
 public import Def.CPythonListsort.Code.Policy.StackPowers
+public import Lemma.List.Atlas.CPythonListsort.Code.Policy.BoundaryPowerGeometry
+public import Theorem.List.Atlas.CPythonListsort.Code.Policy.MergeAtPreservation
+public import Def.CPythonListsort.Code.Policy.PendingLayout
+public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeAt
 
 public section
 
@@ -68,10 +72,7 @@ namespace CPythonListsort
 /--
 [pendingBoundaryPower_geometry](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma pendingBoundaryPower_geometry
-  {κ : Type u}
-  {ν : Type v}
   {basekeys : Nat}
   {listlen : PySSize}
   {left middle right : PendingRun}
@@ -122,7 +123,7 @@ lemma pendingBoundaryPower_geometry
     simp only [PendingRun.endIndex] at hrightFits
     dsimp [s, a, b, c, n]
     omega
-  have hgeometry := boundaryPowerGeometry s a b c n
+  have hgeometry := boundaryPowerGeometry (s := s) (a := a) (b := b) (c := c) (n := n)
     (by simpa [a] using hleftPositive)
     (by simpa [b] using hmiddlePositive)
     (by simpa [c] using hrightPositive)
@@ -189,10 +190,7 @@ namespace CPythonListsort
 /--
 [IncreasingPendingPowers.prefix](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma IncreasingPendingPowers.prefix
-  {κ : Type u}
-  {ν : Type v}
   {runs suffix : List PendingRun}
 -- given
   (h : IncreasingPendingPowers (runs ++ suffix)) :
@@ -215,7 +213,6 @@ namespace CPythonListsort
 /--
 [PoweredPrefix.increasing_of_eq_snoc](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma PoweredPrefix.increasing_of_eq_snoc
   {κ : Type u}
   {ν : Type v}
@@ -249,7 +246,6 @@ variable {κ : Type u} {ν : Type v}
 /--
 [increasingPowers_lt_last_aux](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 private lemma increasingPowers_lt_last_aux
   (runs : List PendingRun) (last : PendingRun) (powers : List Nat)
   (p : Nat)
@@ -271,8 +267,8 @@ private lemma increasingPowers_lt_last_aux
       simp only [List.mem_cons] at hrun
       obtain rfl | hrun := hrun
       · have hq : q = headPower := by
-        rw [hrunPower] at hhead
-        exact Option.some.inj hhead
+          rw [hrunPower] at hhead
+          exact Option.some.inj hhead
         subst q
         have hpMem : p ∈ tailPowers := by
           have hsomeMem : some p ∈ tailPowers.map some := by
@@ -289,10 +285,7 @@ namespace CPythonListsort
 /--
 [IncreasingPendingPowers.power_lt_last](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma IncreasingPendingPowers.power_lt_last
-  {κ : Type u}
-  {ν : Type v}
   {runs : List PendingRun}
   {last run : PendingRun}
   {p q : Nat}
@@ -315,10 +308,7 @@ namespace CPythonListsort
 /--
 [ExactBoundaryPowers.replace_last_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma ExactBoundaryPowers.replace_last_boundary
-  {κ : Type u}
-  {ν : Type v}
   {basekeys : Nat}
   {listlen : PySSize}
   {before : List PendingRun}
@@ -343,10 +333,7 @@ namespace CPythonListsort
 /--
 [PendingRunsCover.member_spec](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma PendingRunsCover.member_spec
-  {κ : Type u}
-  {ν : Type v}
   {cursor limit : Nat}
   {runs : List PendingRun}
   {run : PendingRun}
@@ -377,10 +364,7 @@ namespace CPythonListsort
 /--
 [PendingRunsCover.last_end_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma PendingRunsCover.last_end_eq
-  {κ : Type u}
-  {ν : Type v}
   {cursor limit : Nat}
   {before : List PendingRun}
   {last : PendingRun}
@@ -403,7 +387,6 @@ namespace CPythonListsort
 /--
 [mergeTop_preserves_poweredPrefix](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeTopPowerPreservation.lean)
 -/
-@[path]
 lemma mergeTop_preserves_poweredPrefix
   {κ : Type u}
   {ν : Type v}
@@ -446,8 +429,7 @@ lemma mergeTop_preserves_poweredPrefix
     simp only [Array.length_toList, List.length_append, List.length_cons,
       List.length_nil] at hsize
     omega
-  rcases mergeAt_pending_frame_of_eq_some state (state.pending.size - 2)
-    result hmerge with
+  rcases mergeAt_pending_frame_of_eq_some hmerge with
     ⟨actualLeft, actualRight, hactualLeft, hactualRight,
       hlistlen, hbasekeys, _hdataSize, hpending⟩
   have hleftLookup :
@@ -474,10 +456,9 @@ lemma mergeTop_preserves_poweredPrefix
             exact congrArg Array.toList hpending
       _ = before ++ [merged] := by
         simpa [merged] using
-          Array.toList_set_eraseIdx_adjacent hsplit hindex.symm
+          Array.toList_set_eraseIdx_adjacent (replacement := merged) hsplit hindex.symm
   have hresultLayout : PendingLayout result.state scanned := by
-    rcases mergeAt_preserves_pendingLayout state scanned
-      (state.pending.size - 2) result hlayout hmerge with
+    rcases mergeAt_preserves_pendingLayout hlayout hmerge with
       ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hresultLayout⟩
     exact hresultLayout
   have hcover : PendingRunsCover state.basekeys (state.basekeys + scanned)
@@ -503,7 +484,7 @@ lemma mergeTop_preserves_poweredPrefix
     simp only [PendingRun.endIndex, hnewBase]
     omega
   have hgeometryNew := pendingBoundaryPower_geometry
-    state.basekeys state.listlen left right newRun hlayout.1 hmax
+    (left := left) (middle := right) (right := newRun) hlayout.1 hmax
     hleftSpec.1 hleftRight hnewAdjacency hleftPositive hrightPositive
     hnewPositive hnewEndFits
   have hghostState :
@@ -529,7 +510,7 @@ lemma mergeTop_preserves_poweredPrefix
     obtain hbefore | ⟨older, previous, hbefore⟩ := List.eq_nil_or_concat' before
     · subst before
       rw [hresultPending, hbasekeys, hlistlen]
-      simp
+      simp [ExactBoundaryPowers]
     · subst before
       have hpreviousLabel : previous.power = some
         (pendingBoundaryPower state.basekeys state.listlen previous left) := by
@@ -562,7 +543,7 @@ lemma mergeTop_preserves_poweredPrefix
         exact hrightSpec.2.2.2.trans
           (Nat.add_le_add_left hlayout.2.2.1 state.basekeys)
       have hgeometryPrevious := pendingBoundaryPower_geometry
-        state.basekeys state.listlen previous left right hlayout.1 hmax
+        (left := previous) (middle := left) (right := right) hlayout.1 hmax
         hpreviousSpec.1 hpreviousLeft.2.2.2.2 hleftRight'.2.2.2.2
         hpreviousLeft.2.1 hleftRight'.2.1 hleftRight'.2.2.2.1
         hrightWithinList

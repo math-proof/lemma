@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFamilyAssign
+import all Def.StatisticalMechanics.Code.Universality.HexFamilyAssign.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexContourDecomp.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexFamilyAssign.Part2
@@ -40,8 +42,8 @@ theorem hexBoundary_identity_via_family {V : Type*} [DecidableEq V]
     (D : HexDomain V) (P : D.InteriorPairing) (hsub : P.interior ⊆ D.incidences)
     (F : HexFamilyData D P) (hFa : F.Fa = 1) :
     hexBdryCl * F.lam + hexBdryCt * (F.taup + F.taum) + F.ups = 1 := by
-  have h := hexBoundary_identity_via_decomp D P hsub F.toDecomp (by simpa using hFa)
-  simpa using h
+  have h := hexBoundary_identity_via_decomp D P hsub F.toDecomp (by simpa [HexFamilyData.toDecomp] using! hFa)
+  simpa [HexFamilyData.toDecomp] using! h
 
 
 theorem hexBoundary_identity_scales_via_family {V : Type*} [DecidableEq V]

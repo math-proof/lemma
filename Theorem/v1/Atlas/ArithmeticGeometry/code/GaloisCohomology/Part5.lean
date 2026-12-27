@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part4
+import all Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
@@ -25,7 +27,7 @@ variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 /-- Every principal (1-coboundary) crossed homomorphism is itself a crossed homomorphism
 (1-cocycle). -/
 theorem IsPrincipalCrossedHom.isCrossedHom {α : G → A} (h : IsPrincipalCrossedHom α) :
-    IsCrossedHom α := by
+    GaloisCohomology.IsCrossedHom α := by
   obtain ⟨P, hP⟩ := h
   intro τ σ
   simp_rw [← hP]

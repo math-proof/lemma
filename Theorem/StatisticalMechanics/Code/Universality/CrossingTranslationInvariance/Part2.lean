@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance
+import all Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWBxpAssembly
 public import Theorem.StatisticalMechanics.Code.Universality.RSWAspectInduction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWBxpAssembly.Part2
 public import Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part2

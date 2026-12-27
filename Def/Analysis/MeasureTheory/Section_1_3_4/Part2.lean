@@ -3,7 +3,7 @@ public import Theorem.Analysis.MeasureTheory.Section_1_3_3.Part2
 public import Theorem.Analysis.MeasureTheory.Section_1_3_4
 
 
-public section
+@[expose] public section
 
 noncomputable def UnsignedAbsolutelyIntegrable.integ {d:ℕ} (f: EuclideanSpace' d → EReal) (_: UnsignedAbsolutelyIntegrable f) : ℝ := (UnsignedLebesgueIntegral f).toReal
 

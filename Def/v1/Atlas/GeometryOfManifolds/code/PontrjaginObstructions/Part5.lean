@@ -13,7 +13,9 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part6
+public import Def.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part4
+public import Structure.HasFirstChernClassGeneral.FunctionFinRankH2ObsDataInt
+public import Structure.AlmostComplexObstructionData.Nat.EqRank_H2B₂QHtop.FunctionFunctionS_Int.All_EqPairingS
 
 @[expose] public section
 

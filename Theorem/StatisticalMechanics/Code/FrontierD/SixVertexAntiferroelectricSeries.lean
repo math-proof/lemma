@@ -22,7 +22,6 @@ namespace StatMech.FrontierD
 theorem sixVertexAntiferroelectricLambda_pos {c : ℝ} (hc : 2 < c) :
     0 < sixVertexAntiferroelectricLambda c := by
   apply Real.arcosh_pos
-  dsimp [sixVertexAntiferroelectricLambda]
   nlinarith
 
 theorem sixVertex_cosh_antiferroelectricLambda {c : ℝ} (hc : 2 < c) :

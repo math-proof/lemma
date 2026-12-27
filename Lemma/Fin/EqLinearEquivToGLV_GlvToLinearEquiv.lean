@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part3
+public import Class.GeometricAlgebra.FlagEquivalenceProperty.Type.Field.Type.AddCommGroup.Module
 open GeometricAlgebra GeometricAlgebra.Flag
 public section
 

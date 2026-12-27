@@ -6,7 +6,7 @@ public import Def.v1.Atlas.DifferentialGeometry.code.Intrinsic.Part4
 
 public section
 
-open Matrix Finset BigOperators ChristoffelSymbols ChristoffelFromMetric TensorDecomposition MovingFrame NormalCoordinates RiemannIntrinsic GaussEquation IntrinsicCurvatures RigidityRank3 GaussBonnetTorus AbstractGaussBonnet
+open Matrix Finset BigOperators ChristoffelSymbols ChristoffelFromMetric TensorDecomposition MovingFrame NormalCoordinates RiemannIntrinsic GaussEquation IntrinsicCurvatures GaussBonnetTorus AbstractGaussBonnet
 open ChristoffelSymbols
 open Matrix Matrix.Norms.Elementwise
 open scoped MatrixOrder
@@ -22,7 +22,6 @@ namespace ChristoffelSymbols
 /--
 [secondPartialDeriv_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma secondPartialDeriv_symmetric
   {n : ℕ}
   {patch : HypersurfacePatch n}
@@ -58,9 +57,7 @@ namespace ChristoffelFromMetric
 /--
 [firstFundamentalForm_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma firstFundamentalForm_symmetric
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -77,9 +74,7 @@ namespace ChristoffelFromMetric
 /--
 [firstFundamentalForm_isHermitian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma firstFundamentalForm_isHermitian
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
@@ -87,7 +82,7 @@ lemma firstFundamentalForm_isHermitian
   (firstFundamentalForm patch x).IsHermitian := by
 -- proof
   ext i j
-  simp [star_trivial, firstFundamentalForm_symmetric patch x j i]
+  simp [star_trivial, firstFundamentalForm_symmetric (patch := patch) (x := x) (i := j) (j := i)]
 
 end ChristoffelFromMetric
 
@@ -96,9 +91,7 @@ namespace ChristoffelFromMetric
 /--
 [firstFundamentalForm_inv_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma firstFundamentalForm_inv_symmetric
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -108,7 +101,7 @@ lemma firstFundamentalForm_inv_symmetric
 -- imply
   (firstFundamentalForm patch x)⁻¹ i j = (firstFundamentalForm patch x)⁻¹ j i := by
 -- proof
-  have hGinv := (firstFundamentalForm_isHermitian patch x).inv
+  have hGinv := (firstFundamentalForm_isHermitian (patch := patch) (x := x)).inv
   have h : ((firstFundamentalForm patch x)⁻¹)ᴴ = (firstFundamentalForm patch x)⁻¹ := hGinv.eq
   have := congr_fun (congr_fun h i) j
   simp [conjTranspose_apply, star_trivial] at this
@@ -121,9 +114,8 @@ namespace TensorDecomposition
 /--
 [tensorT_symm_13](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma tensorT_symm_13
-  {n : ℕ}
+  {ι F : Type*}
   [Field F]
   [CharZero F]
   {S : ι → ι → ι → F}
@@ -144,9 +136,8 @@ namespace TensorDecomposition
 /--
 [tensor_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma tensor_decomposition
-  {n : ℕ}
+  {ι F : Type*}
   [Field F]
   [CharZero F]
   {S : ι → ι → ι → F}
@@ -167,9 +158,8 @@ namespace TensorDecomposition
 /--
 [exists_symmetric_tensor_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma exists_symmetric_tensor_decomposition
-  {n : ℕ}
+  {ι F : Type*}
   [Field F]
   [CharZero F]
   {S : ι → ι → ι → F}
@@ -178,9 +168,13 @@ lemma exists_symmetric_tensor_decomposition
 -- imply
   ∃ T : ι → ι → ι → F, (∀ i j k, T i j k = T k j i) ∧ (∀ i j k, S i j k = T i j k + T j i k) :=
 -- proof
-  ⟨tensorT S, tensorT_symm_13 S hS, tensor_decomposition S hS⟩
+  by
+    refine ⟨tensorT S, ?_, ?_⟩
+    · intro i j k
+      exact tensorT_symm_13 (S := S) hS
+    · intro i j k
+      exact tensor_decomposition (S := S) hS
 end TensorDecomposition
-namespace MovingFrame
 open Matrix Matrix.Norms.Elementwise
 
 
@@ -189,9 +183,7 @@ namespace MovingFrame
 /--
 [skewSymm_commutator_01_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma skewSymm_commutator_01_eq_zero
-  {n : ℕ}
   {n : ℕ}
   {A B : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -228,7 +220,6 @@ lemma skewSymm_commutator_01_eq_zero
   rw [hA00, hA11, hB00, hB11]
   ring
 end MovingFrame
-namespace NormalCoordinates
 open scoped MatrixOrder
 
 
@@ -237,9 +228,7 @@ namespace NormalCoordinates
 /--
 [exists_linear_change_identity_metric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma exists_linear_change_identity_metric
-  {n : ℕ}
   {n : ℕ}
   {G : Matrix (Fin n) (Fin n) ℝ}
 -- given
@@ -259,7 +248,9 @@ lemma exists_linear_change_identity_metric
   ·
     rw [Matrix.transpose_nonsing_inv, hS_symm]
   ·
-    rwa [Matrix.det_nonsing_inv]
+    rw [Matrix.det_nonsing_inv]
+    rw [Ring.inverse_of_isUnit hS_det]
+    exact (hS_det.unit⁻¹).isUnit
   ·
     unfold transformedMetricLinear
     rw [Matrix.transpose_nonsing_inv, hS_symm, ← hS_sq]
@@ -274,9 +265,7 @@ namespace NormalCoordinates
 /--
 [exists_reparam_identity_metric_at_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma exists_reparam_identity_metric_at_point
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {p : Fin n → ℝ}
@@ -286,7 +275,7 @@ lemma exists_reparam_identity_metric_at_point
 -- imply
   ∃ B : Matrix (Fin n) (Fin n) ℝ, Bᵀ = B ∧ IsUnit B.det ∧ transformedMetricLinear (firstFundamentalForm patch p) B = 1 :=
 -- proof
-  exists_linear_change_identity_metric (firstFundamentalForm patch p) hG
+  exists_linear_change_identity_metric hG
 
 end NormalCoordinates
 
@@ -295,9 +284,7 @@ namespace NormalCoordinates
 /--
 [exists_normal_coordinates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma exists_normal_coordinates
-  {n : ℕ}
   {n : ℕ}
   {G : Matrix (Fin n) (Fin n) ℝ}
   {S : Fin n → Fin n → Fin n → ℝ}
@@ -307,7 +294,7 @@ lemma exists_normal_coordinates
 -- imply
   ∃ (B : Matrix (Fin n) (Fin n) ℝ) (T : Fin n → Fin n → Fin n → ℝ), (Bᵀ = B ∧ IsUnit B.det ∧ transformedMetricLinear G B = 1) ∧ (∀ i j k, T i j k = T k j i) ∧ (∀ i j k, S i j k = T i j k + T j i k) := by
 -- proof
-  obtain ⟨B, hBsymm, hBunit, hBmetric⟩ := exists_linear_change_identity_metric G hG
+  obtain ⟨B, hBsymm, hBunit, hBmetric⟩ := exists_linear_change_identity_metric hG
   let T : Fin n → Fin n → Fin n → ℝ := fun i j k =>
     (S i j k + S j k i - S k i j) / 2
   have hT_symm : ∀ i j k, T i j k = T k j i := by
@@ -329,9 +316,7 @@ namespace NormalCoordinates
 /--
 [metric_deriv_vanishes_of_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma metric_deriv_vanishes_of_decomposition
-  {n : ℕ}
   {n : ℕ}
   {S T : Fin n → Fin n → Fin n → ℝ}
 -- given
@@ -350,9 +335,7 @@ namespace NormalCoordinates
 /--
 [exists_normal_coordinates_vanishing_derivs_algebraic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma exists_normal_coordinates_vanishing_derivs_algebraic
-  {n : ℕ}
   {n : ℕ}
   {G : Matrix (Fin n) (Fin n) ℝ}
   {S : Fin n → Fin n → Fin n → ℝ}
@@ -362,8 +345,8 @@ lemma exists_normal_coordinates_vanishing_derivs_algebraic
 -- imply
   ∃ (B : Matrix (Fin n) (Fin n) ℝ) (T : Fin n → Fin n → Fin n → ℝ), (Bᵀ = B ∧ IsUnit B.det ∧ transformedMetricLinear G B = 1) ∧ (∀ i j k, T i j k = T k j i) ∧ (∀ i j k, metricDerivAfterQuadraticChange S T i j k = 0) := by
 -- proof
-  obtain ⟨B, T, hB, hT_symm, hT_decomp⟩ := exists_normal_coordinates G hG S hS_symm
-  exact ⟨B, T, hB, hT_symm, metric_deriv_vanishes_of_decomposition S T hT_decomp⟩
+  obtain ⟨B, T, hB, hT_symm, hT_decomp⟩ := exists_normal_coordinates hG hS_symm
+  exact ⟨B, T, hB, hT_symm, metric_deriv_vanishes_of_decomposition hT_decomp⟩
 
 end NormalCoordinates
 
@@ -372,9 +355,7 @@ namespace NormalCoordinates
 /--
 [exists_normal_coordinates_vanishing_derivs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma exists_normal_coordinates_vanishing_derivs
-  {n : ℕ}
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {p : Fin n → ℝ}
@@ -383,7 +364,8 @@ lemma exists_normal_coordinates_vanishing_derivs
   (hG : (firstFundamentalForm patch p).PosDef)
   (hDiff : DifferentiableAt ℝ (firstFundamentalForm patch) p) :
 -- imply
-  let S : Fin n → Fin n → Fin n → ℝ := fun i j k => (MovingFrame.metricPartialDeriv patch p k) i j ∃ (B : Matrix (Fin n) (Fin n) ℝ) (T : Fin n → Fin n → Fin n → ℝ), (Bᵀ = B ∧ IsUnit B.det ∧ transformedMetricLinear (firstFundamentalForm patch p) B = 1) ∧ (∀ i j k, T i j k = T k j i) ∧ (∀ i j k, metricDerivAfterQuadraticChange S T i j k = 0) := by
+  let S : Fin n → Fin n → Fin n → ℝ := fun i j k => (MovingFrame.metricPartialDeriv patch p k) i j
+  ∃ (B : Matrix (Fin n) (Fin n) ℝ) (T : Fin n → Fin n → Fin n → ℝ), (Bᵀ = B ∧ IsUnit B.det ∧ transformedMetricLinear (firstFundamentalForm patch p) B = 1) ∧ (∀ i j k, T i j k = T k j i) ∧ (∀ i j k, metricDerivAfterQuadraticChange S T i j k = 0) := by
 -- proof
   intro S
   have hS_symm : ∀ i j k, S i j k = S j i k := by
@@ -418,25 +400,20 @@ lemma exists_normal_coordinates_vanishing_derivs
     have heq : (fun y => firstFundamentalForm patch y i j) =
       (fun y => firstFundamentalForm patch y j i) := by
       funext y
-      exact ChristoffelFromMetric.firstFundamentalForm_symmetric patch y i j
+      exact ChristoffelFromMetric.firstFundamentalForm_symmetric
     rw [heq]
   exact exists_normal_coordinates_vanishing_derivs_algebraic
-    (firstFundamentalForm patch p) hG S hS_symm
+    hG hS_symm
 end NormalCoordinates
-namespace RiemannIntrinsic
 open MovingFrame ChristoffelSymbols ChristoffelFromMetric
 
-end NormalCoordinates
 
 namespace RiemannIntrinsic
 
 /--
 [fderiv_eq_of_eq_on_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma fderiv_eq_of_eq_on_open
-  {n : ℕ}
-  {n : ℕ}
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℝ}
   {s : Set (Fin n → ℝ)}
@@ -459,10 +436,7 @@ namespace RiemannIntrinsic
 /--
 [partialDeriv_metric_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma partialDeriv_metric_eq
-  {n : ℕ}
-  {n : ℕ}
   {n : ℕ}
   {patch₁ patch₂ : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -479,7 +453,6 @@ lemma partialDeriv_metric_eq
   exact fderiv_eq_of_eq_on_open patch₁.domain_open hx
     (fun y hy => congr_fun (congr_fun (hG y hy) i) j)
 end RiemannIntrinsic
-namespace GaussEquation
 open ChristoffelSymbols
 
 
@@ -488,7 +461,6 @@ namespace GaussEquation
 /--
 [thirdPartialDeriv_symm_jk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma thirdPartialDeriv_symm_jk
   {n : ℕ}
   {patch : HypersurfacePatch n}
@@ -505,7 +477,6 @@ lemma thirdPartialDeriv_symm_jk
   have hH_smooth : ContDiffAt ℝ ⊤ (fun y => fderiv ℝ patch.f y (Pi.single i 1)) x := by
     have h := (hfat.fderiv_right (m := ⊤) le_top).continuousLinearMap_comp
       (ContinuousLinearMap.apply ℝ _ (Pi.single i 1))
-    simp only [Function.comp, ContinuousLinearMap.apply_apply] at h
     exact h
   have hfderiv_diff : DifferentiableAt ℝ (fderiv ℝ patch.f) x :=
     (hfat.fderiv_right (m := ⊤) le_top).differentiableAt (by exact WithTop.top_ne_zero)
@@ -583,7 +554,6 @@ namespace GaussEquation
 /--
 [thirdDerivTangComp_symm_jk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma thirdDerivTangComp_symm_jk
   {n : ℕ}
   {patch : HypersurfacePatch n}
@@ -596,21 +566,17 @@ lemma thirdDerivTangComp_symm_jk
 -- proof
   simp only [thirdDerivTangComp]
   congr 1; funext l; congr 1
-  exact thirdPartialDeriv_symm_jk patch x hx i j k
+  exact thirdPartialDeriv_symm_jk (i := i) (j := j) (k := k) hx
 end GaussEquation
-namespace IntrinsicCurvatures
 open MovingFrame ChristoffelSymbols ChristoffelFromMetric RiemannIntrinsic GaussEquation
 
-end GaussEquation
 
 namespace IntrinsicCurvatures
 
 /--
 [compoundMatrix_diagonal_entries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma compoundMatrix_diagonal_entries
-  {n : ℕ}
   {n : ℕ}
   {D : Fin n → ℝ}
   {p q : AntisymIndex n} :
@@ -639,9 +605,7 @@ namespace IntrinsicCurvatures
 /--
 [compoundMatrix_diagonal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma compoundMatrix_diagonal_eq
-  {n : ℕ}
   {n : ℕ}
   {D : Fin n → ℝ} :
 -- imply
@@ -649,9 +613,8 @@ lemma compoundMatrix_diagonal_eq
 -- proof
   ext p q
   simp only [Matrix.of_apply, Matrix.diagonal_apply]
-  exact compoundMatrix_diagonal_entries D p q
+  exact compoundMatrix_diagonal_entries (D := D) (p := p) (q := q)
 end IntrinsicCurvatures
-namespace RigidityRank3
 open Matrix Finset BigOperators
 
 
@@ -660,10 +623,7 @@ namespace RigidityRank3
 /--
 [rank3_products_determine_sign](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma rank3_products_determine_sign
-  {n : ℕ}
-  {n : ℕ}
   {a b c a' b' c' : ℝ}
 -- given
   (ha : a ≠ 0)
@@ -693,19 +653,15 @@ lemma rank3_products_determine_sign
     · rw [hb'_eq]; field_simp
     · rw [hc'_eq]; field_simp
 end RigidityRank3
-namespace TheoremaEgregium
 open GaussEquation ChristoffelSymbols
 
-end RigidityRank3
 
 namespace GaussBonnetTorus
 
 /--
 [gauss_bonnet_torus_integration_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma gauss_bonnet_torus_integration_step
-  {n : ℕ}
   {patch : HypersurfacePatch 2}
   {T₁ T₂ : ℝ}
   {α₁ α₂ : ℝ → ℝ → ℝ}
@@ -743,7 +699,6 @@ lemma gauss_bonnet_torus_integration_step
   simp_rw [hftc₂]
   simp [intervalIntegral.integral_zero]
 end GaussBonnetTorus
-namespace AbstractRiemannianMetric
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 
 
@@ -752,15 +707,13 @@ namespace AbstractGaussBonnet
 /--
 [gEntry_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma gEntry_smooth
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {i j : Fin 2} :
 -- imply
   ContDiff ℝ ⊤ (fun x => g.G x i j) :=
 -- proof
-  (contDiff_apply ℝ ℝ j).comp ((contDiff_apply ℝ (Fin 2 → ℝ) i).comp g.smooth)
+  contDiff_pi.mp (contDiff_pi.mp (show ContDiff ℝ ⊤ (fun x a b => g.G x a b) from g.smooth) i) j
 
 end AbstractGaussBonnet
 
@@ -769,9 +722,7 @@ namespace AbstractGaussBonnet
 /--
 [scalarPartialDeriv_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma scalarPartialDeriv_smooth
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {i j : Fin 2}
   {k : Fin 2} :
@@ -779,7 +730,7 @@ lemma scalarPartialDeriv_smooth
   ContDiff ℝ ⊤ (fun x => scalarPartialDeriv k (fun y => g.G y i j) x) := by
 -- proof
   show ContDiff ℝ ⊤ (fun x => fderiv ℝ (fun y => g.G y i j) x (Pi.single k 1))
-  exact ((gEntry_smooth g i j).fderiv_right le_top).clm_apply contDiff_const
+  exact ((gEntry_smooth (g := g) (i := i) (j := j)).fderiv_right le_top).clm_apply contDiff_const
 
 end AbstractGaussBonnet
 
@@ -788,17 +739,15 @@ namespace AbstractGaussBonnet
 /--
 [sqrtDetG_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma sqrtDetG_smooth
-  {n : ℕ}
   {g : RiemannianMetric2D} :
 -- imply
   ContDiff ℝ ⊤ (fun x => Real.sqrt ((g.G x).det)) := by
 -- proof
   have hdet : ContDiff ℝ ⊤ (fun x => (g.G x).det) := by
     simp only [Matrix.det_fin_two]
-    exact ((gEntry_smooth g 0 0).mul (gEntry_smooth g 1 1)).sub
-      ((gEntry_smooth g 0 1).mul (gEntry_smooth g 1 0))
+    exact ((gEntry_smooth (g := g) (i := 0) (j := 0)).mul (gEntry_smooth (g := g) (i := 1) (j := 1))).sub
+      ((gEntry_smooth (g := g) (i := 0) (j := 1)).mul (gEntry_smooth (g := g) (i := 1) (j := 0)))
   exact hdet.sqrt (fun x => ne_of_gt (g.posDef x).det_pos)
 
 end AbstractGaussBonnet
@@ -808,9 +757,7 @@ namespace AbstractGaussBonnet
 /--
 [sqrtDetG_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma sqrtDetG_ne_zero
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {x : Fin 2 → ℝ} :
 -- imply
@@ -826,17 +773,16 @@ variable {n : ℕ}
 /--
 [connectionFormF₁_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₁_smooth (g : RiemannianMetric2D) :
   ContDiff ℝ ⊤ (connectionFormF₁ g) := by
   unfold connectionFormF₁ loweredChristoffel
   apply ContDiff.div
   · apply ContDiff.neg
     apply ContDiff.mul contDiff_const
-    exact ((scalarPartialDeriv_smooth g 0 1 1).add (scalarPartialDeriv_smooth g 1 1 0)).sub
-      (scalarPartialDeriv_smooth g 0 1 1)
-  · exact sqrtDetG_smooth g
-  · exact sqrtDetG_ne_zero g
+    exact ((scalarPartialDeriv_smooth (g := g) (i := 0) (j := 1) (k := 1)).add (scalarPartialDeriv_smooth (g := g) (i := 1) (j := 1) (k := 0))).sub
+      (scalarPartialDeriv_smooth (g := g) (i := 0) (j := 1) (k := 1))
+  · exact sqrtDetG_smooth (g := g)
+  · exact fun x => sqrtDetG_ne_zero (g := g) (x := x)
 
 end AbstractGaussBonnet
 
@@ -846,16 +792,15 @@ variable {n : ℕ}
 /--
 [connectionFormF₂_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₂_smooth (g : RiemannianMetric2D) :
   ContDiff ℝ ⊤ (connectionFormF₂ g) := by
   unfold connectionFormF₂ loweredChristoffel
   apply ContDiff.div
   · apply ContDiff.mul contDiff_const
-    exact ((scalarPartialDeriv_smooth g 0 1 0).add (scalarPartialDeriv_smooth g 0 1 0)).sub
-      (scalarPartialDeriv_smooth g 0 0 1)
-  · exact sqrtDetG_smooth g
-  · exact sqrtDetG_ne_zero g
+    exact ((scalarPartialDeriv_smooth (g := g) (i := 0) (j := 1) (k := 0)).add (scalarPartialDeriv_smooth (g := g) (i := 0) (j := 1) (k := 0))).sub
+      (scalarPartialDeriv_smooth (g := g) (i := 0) (j := 0) (k := 1))
+  · exact sqrtDetG_smooth (g := g)
+  · exact fun x => sqrtDetG_ne_zero (g := g) (x := x)
 
 end AbstractGaussBonnet
 
@@ -864,9 +809,7 @@ namespace AbstractGaussBonnet
 /--
 [fderiv_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma fderiv_periodic
-  {n : ℕ}
   {f : (Fin 2 → ℝ) → ℝ}
   {v : Fin 2 → ℝ}
   {x : Fin 2 → ℝ}
@@ -896,9 +839,7 @@ namespace AbstractGaussBonnet
 /--
 [connectionForm_periodic_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionForm_periodic_aux
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {v : Fin 2 → ℝ}
   {i j k : Fin 2}
@@ -917,7 +858,7 @@ lemma connectionForm_periodic_aux
   have hfderiv_per : ∀ a b : Fin 2, ∀ d,
     fderiv ℝ (fun y => g.G y a b) (x + v) d =
     fderiv ℝ (fun y => g.G y a b) x d := fun a b d => by
-    rw [fderiv_periodic (gEntry_smooth g a b) (hentry_per a b) x]
+    rw [fderiv_periodic (x := x) (gEntry_smooth (g := g) (i := a) (j := b)) (hentry_per a b)]
   simp only [hfderiv_per]
 
 end AbstractGaussBonnet
@@ -928,13 +869,12 @@ variable {n : ℕ}
 /--
 [connectionFormF₁_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₁_periodic (g : RiemannianMetric2D) (v : Fin 2 → ℝ)
   (hGper : ∀ z : Fin 2 → ℝ, g.G (z + v) = g.G z)
   (x : Fin 2 → ℝ) :
   connectionFormF₁ g (x + v) = connectionFormF₁ g x := by
   unfold connectionFormF₁
-  rw [connectionForm_periodic_aux g v hGper 0 1 1 x]
+  rw [connectionForm_periodic_aux (g := g) (v := v) (i := 0) (j := 1) (k := 1) (x := x) hGper]
   congr 1; exact congr_arg (fun M => Real.sqrt M.det) (hGper x)
 
 end AbstractGaussBonnet
@@ -945,13 +885,12 @@ variable {n : ℕ}
 /--
 [connectionFormF₂_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₂_periodic (g : RiemannianMetric2D) (v : Fin 2 → ℝ)
   (hGper : ∀ z : Fin 2 → ℝ, g.G (z + v) = g.G z)
   (x : Fin 2 → ℝ) :
   connectionFormF₂ g (x + v) = connectionFormF₂ g x := by
   unfold connectionFormF₂
-  rw [connectionForm_periodic_aux g v hGper 0 0 1 x]
+  rw [connectionForm_periodic_aux (g := g) (v := v) (i := 0) (j := 0) (k := 1) (x := x) hGper]
   congr 1; exact congr_arg (fun M => Real.sqrt M.det) (hGper x)
 
 end AbstractGaussBonnet
@@ -962,7 +901,6 @@ variable {n : ℕ}
 /--
 [connectionFormF₁_periodic_x0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₁_periodic_x0 (g : RiemannianMetric2D) (T₁ T₂ : ℝ)
   (hper : IsDoublyPeriodic g T₁ T₂) (x₁ x₂ : ℝ) :
   connectionFormF₁ g ![x₁ + T₁, x₂] = connectionFormF₁ g ![x₁, x₂] := by
@@ -982,7 +920,6 @@ variable {n : ℕ}
 /--
 [connectionFormF₁_periodic_x1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₁_periodic_x1 (g : RiemannianMetric2D) (T₁ T₂ : ℝ)
   (hper : IsDoublyPeriodic g T₁ T₂) (x₁ x₂ : ℝ) :
   connectionFormF₁ g ![x₁, x₂ + T₂] = connectionFormF₁ g ![x₁, x₂] := by
@@ -1002,7 +939,6 @@ variable {n : ℕ}
 /--
 [connectionFormF₂_periodic_x0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₂_periodic_x0 (g : RiemannianMetric2D) (T₁ T₂ : ℝ)
   (hper : IsDoublyPeriodic g T₁ T₂) (x₁ x₂ : ℝ) :
   connectionFormF₂ g ![x₁ + T₁, x₂] = connectionFormF₂ g ![x₁, x₂] := by
@@ -1022,7 +958,6 @@ variable {n : ℕ}
 /--
 [connectionFormF₂_periodic_x1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma connectionFormF₂_periodic_x1 (g : RiemannianMetric2D) (T₁ T₂ : ℝ)
   (hper : IsDoublyPeriodic g T₁ T₂) (x₁ x₂ : ℝ) :
   connectionFormF₂ g ![x₁, x₂ + T₂] = connectionFormF₂ g ![x₁, x₂] := by
@@ -1041,9 +976,7 @@ namespace AbstractGaussBonnet
 /--
 [integral_divergence_periodic_rectangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 lemma integral_divergence_periodic_rectangle
-  {n : ℕ}
   {F₁ F₂ : (Fin 2 → ℝ) → ℝ}
   {T₁ T₂ : ℝ}
 -- given
@@ -1162,39 +1095,32 @@ lemma integral_divergence_periodic_rectangle
     have := hF₁_per1 0 x₂; simp at this; exact this
   linarith
 end AbstractGaussBonnet
-end
 
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq
-  {n : ℕ}
   {g : RiemannianMetric2D} :
 -- imply
   ContDiff ℝ ⊤ (connectionFormF₁ g) := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g
+  apply AbstractGaussBonnet.connectionFormF₁_smooth g
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_2
-  {n : ℕ}
   {g : RiemannianMetric2D} :
 -- imply
   ContDiff ℝ ⊤ (connectionFormF₂ g) := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g
+  apply AbstractGaussBonnet.connectionFormF₂_smooth g
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_3
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {v : Fin 2 → ℝ}
   {x : Fin 2 → ℝ}
@@ -1203,14 +1129,12 @@ private lemma connectionFormF_eq_3
 -- imply
   connectionFormF₁ g (x + v) = connectionFormF₁ g x := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g v hGper x
+  apply AbstractGaussBonnet.connectionFormF₁_periodic g v hGper x
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_4
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {v : Fin 2 → ℝ}
   {x : Fin 2 → ℝ}
@@ -1219,14 +1143,12 @@ private lemma connectionFormF_eq_4
 -- imply
   connectionFormF₂ g (x + v) = connectionFormF₂ g x := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g v hGper x
+  apply AbstractGaussBonnet.connectionFormF₂_periodic g v hGper x
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_5
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {T₁ T₂ : ℝ}
   {x₁ x₂ : ℝ}
@@ -1235,14 +1157,12 @@ private lemma connectionFormF_eq_5
 -- imply
   connectionFormF₁ g ![x₁ + T₁, x₂] = connectionFormF₁ g ![x₁, x₂] := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g T₁ T₂ hper x₁ x₂
+  apply AbstractGaussBonnet.connectionFormF₁_periodic_x0 g T₁ T₂ hper x₁ x₂
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_6
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {T₁ T₂ : ℝ}
   {x₁ x₂ : ℝ}
@@ -1251,14 +1171,12 @@ private lemma connectionFormF_eq_6
 -- imply
   connectionFormF₁ g ![x₁, x₂ + T₂] = connectionFormF₁ g ![x₁, x₂] := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g T₁ T₂ hper x₁ x₂
+  apply AbstractGaussBonnet.connectionFormF₁_periodic_x1 g T₁ T₂ hper x₁ x₂
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_7
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {T₁ T₂ : ℝ}
   {x₁ x₂ : ℝ}
@@ -1267,14 +1185,12 @@ private lemma connectionFormF_eq_7
 -- imply
   connectionFormF₂ g ![x₁ + T₁, x₂] = connectionFormF₂ g ![x₁, x₂] := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g T₁ T₂ hper x₁ x₂
+  apply AbstractGaussBonnet.connectionFormF₂_periodic_x0 g T₁ T₂ hper x₁ x₂
 
 /--
 [connectionFormF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Intrinsic.lean)
 -/
-@[path]
 private lemma connectionFormF_eq_8
-  {n : ℕ}
   {g : RiemannianMetric2D}
   {T₁ T₂ : ℝ}
   {x₁ x₂ : ℝ}
@@ -1283,8 +1199,7 @@ private lemma connectionFormF_eq_8
 -- imply
   connectionFormF₂ g ![x₁, x₂ + T₂] = connectionFormF₂ g ![x₁, x₂] := by
 -- proof
-  apply AbstractGaussBonnet.connectionFormF g T₁ T₂ hper x₁ x₂
+  apply AbstractGaussBonnet.connectionFormF₂_periodic_x1 g T₁ T₂ hper x₁ x₂
 
 
 -- created on 2026-10-23
-end

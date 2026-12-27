@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 def inclFn (α : Fin n →₀ Int) :
     HomologicalComplex.Hom (compFn α)
@@ -19,5 +19,5 @@ def inclFn (α : Fin n →₀ Int) :
   f := fun _ => 0
   comm' := by simp
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

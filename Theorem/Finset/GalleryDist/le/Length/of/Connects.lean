@@ -12,7 +12,6 @@ public section
 /--
 [galleryDist_le_of_gallery](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/RetractionProperties.lean)
 -/
-@[path]
 theorem galleryDist_le_of_gallery
   [DecidableEq V]
   {K : SimplicialComplex V}
@@ -136,9 +135,9 @@ private theorem retraction_image_gallery_bound
   have hD : D = g.chambers.getLast hne := by
     have := hconn.2; simp [List.getLast?_eq_getLast hne] at this; exact this.symm
   rw [hC, hD]
-  obtain ⟨g', hg'_conn, hg'_len⟩ := exists_retraction_gallery ρ g.chambers hne
+  obtain ⟨g', hg'_conn, hg'_len⟩ := exists_retraction_gallery (ρ := ρ) (L := g.chambers) hne
     g.all_maximal g.adjacent_consecutive
-  calc galleryDist ρ.apt _ _ ≤ g'.length := galleryDist_le_of_gallery g' hg'_conn
+  calc galleryDist ρ.apt _ _ ≤ g'.length := galleryDist_le_of_gallery hg'_conn
     _ ≤ g.chambers.length - 1 := hg'_len
     _ = g.length := rfl
 
@@ -162,7 +161,7 @@ private theorem BuildingRetraction.isDistanceDiminishing
       · intro n hn
         obtain ⟨g, hconn, hlen⟩ := hn
         rw [← hlen]
-        exact retraction_image_gallery_bound ρ g hconn
+        exact retraction_image_gallery_bound (ρ := ρ) hconn
 
 
 -- created on 2026-10-24

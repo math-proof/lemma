@@ -74,14 +74,12 @@ public theorem negation_preserves_filtration
   match P with
   | .zero =>
     intro _
-    show InPadicFiltration W n (-(0 : PadicPointGroup W))
-    rw [neg_zero]
-    trivial
+    exact True.intro
   | .some x y h =>
     intro ⟨hy, hval⟩
     rw [WeierstrassCurve.Affine.Point.neg_some]
     have hNegY : (W.baseChange ℚ_[p]).toAffine.negY x y = -y :=
-      negY_short_weierstrass W ha1 ha3 x y
+      negY_short_weierstrass ha1 ha3
     show (W.baseChange ℚ_[p]).toAffine.negY x y ≠ 0 ∧
       (n : ℤ) ≤ Padic.valuation x -
         Padic.valuation ((W.baseChange ℚ_[p]).toAffine.negY x y)

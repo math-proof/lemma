@@ -16,7 +16,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Topology.Connected.Basic
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.AlgebraicEquivalence.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.AlgebraicEquivalence.Part3
+public import Structure.AlgebraicEquivalence.CartierDivisorGroup.IrredCompleteCurve.Scheme.ToScheme.IsIntegralToScheme.IsProperStructureMorphism
+public import Structure.AlgebraicEquivalence.CartierDivisorGroup.CurveMorphism.ToScheme.EqGgMorphism_StructureMorphism
 
 @[expose] public section
 

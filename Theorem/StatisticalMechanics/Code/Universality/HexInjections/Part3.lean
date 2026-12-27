@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridge.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexInjections
+import all Def.StatisticalMechanics.Code.Universality.HexInjections.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnEndgame
@@ -25,12 +28,12 @@ open scoped BigOperators
 
 theorem hexContourEmbOfPred_wtSAW (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x)
     (P : List ℤ → Prop) :
-    (hexContourEmbOfPred a h0 hx P).wtSAW = hexSAWwt a h0 x := rfl
+    (hexContourEmbOfPred a h0 hx P).wtSAW = hexSAWwt a h0 x := by unfold hexContourEmbOfPred; rfl
 
 
 theorem hexContourEmbOfPred_wtContour (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x)
     (P : List ℤ → Prop) (i : {ts : List ℤ // P ts}) :
-    (hexContourEmbOfPred a h0 hx P).wtContour i = hexSAWwt a h0 x i.1 := rfl
+    (hexContourEmbOfPred a h0 hx P).wtContour i = hexSAWwt a h0 x i.1 := by unfold hexContourEmbOfPred; rfl
 
 
 end StatMech.Universality

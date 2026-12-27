@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part22
 public import Mathlib
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section1
@@ -94,11 +95,7 @@ lemma continuous_suspRaw (n : ℕ) (f : sphereTopCat n ⟶ sphereTopCat n) :
               continuousAt_id).congr
               (Filter.eventually_of_mem (isOpen_ne.mem_nhds hw)
                 (fun x hx => (suspSafeNorm_val_of_ne_zero n x hx).symm))
-          rw [ContinuousAt] at hval ⊢
-          change Filter.Tendsto (suspSafeNorm n) (nhds w)
-            (@nhds (↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) _ _)
-          rw [nhds_subtype]
-          exact Filter.tendsto_comap_iff.mpr hval
+          exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hval
 
         exact (continuous_subtype_val.comp f.1.continuous).continuousAt.comp h_sNorm_at
     exact ((EuclideanSpace.proj (𝕜 := ℝ) j).continuous.comp (h_core.comp h_init_cont))

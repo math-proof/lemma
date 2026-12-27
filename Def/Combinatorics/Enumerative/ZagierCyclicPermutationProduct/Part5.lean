@@ -31,7 +31,13 @@ noncomputable def zagMarkedTripleEquivPowerset {n : ℕ}
   let toMarked : ZagMarkedTriple e π →
       {s : Finset (Fin n) // s ∈ (zagCycleMinima e π).powersetCard 3} := fun m =>
     ⟨m.toFinset, Finset.mem_powersetCard.mpr
-      ⟨m.toFinset_subset, m.toFinset_card⟩⟩
+      ⟨by
+        intro x hx
+        simp only [ZagMarkedTriple.toFinset, Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl
+        · exact m.first_mem
+        · exact m.middle_mem
+        · exact m.third_mem, m.toFinset_card⟩⟩
   refine Equiv.ofBijective toMarked ?_
   constructor
   · intro m m' hmm'

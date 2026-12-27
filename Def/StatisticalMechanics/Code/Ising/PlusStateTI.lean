@@ -30,12 +30,12 @@ variable {d : ℕ}
 
 noncomputable def pst_plusShiftedFinite (β h : ℝ) (g : Multiplicative (Site d)) (n : ℕ) :
     ProbabilityMeasure (ConfigSpace (Site d)) :=
-  (plusMeasure d n β h).map (continuous_shift g).measurable.aemeasurable
+  (plusMeasure d n β h).map (shift g)
 
 
 noncomputable def pst_minusShiftedFinite (β h : ℝ) (g : Multiplicative (Site d)) (n : ℕ) :
     ProbabilityMeasure (ConfigSpace (Site d)) :=
-  (minusMeasure d n β h).map (continuous_shift g).measurable.aemeasurable
+  (minusMeasure d n β h).map (shift g)
 
 
 end Ising

@@ -33,6 +33,6 @@ variable (x₀ : ℝ)
 theorem _root_.ContinuousOn.of_differentiableOn {X: Set ℝ} {f: ℝ → ℝ}
   (h: DifferentiableOn ℝ f X) :
   ContinuousOn f X := by
-  solve_by_elim [ContinuousWithinAt.of_differentiableWithinAt]
+  exact h.continuousOn
 
 end Chapter10

@@ -16,6 +16,7 @@ reviewed raw evaluator on its full modeled domain.
 
 
 namespace CPythonListsort
+open AccessTrace TempRangeInBounds
 
 universe u v
 

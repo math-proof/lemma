@@ -6,10 +6,11 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Algebra.Order.Module.Defs
 public import Structure.Analysis.Misc.UnitsSystem
 set_option doc.verso.suggestions false
+set_option allowUnsafeReducibility true
 
 public section
 
-attribute [implicit_reducible, instance] UnitsSystem.addCommGroup
+attribute [local implicit_reducible, instance] UnitsSystem.addCommGroup
 
 
 namespace UnitsSystem

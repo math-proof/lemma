@@ -5,8 +5,8 @@
       <span class="caret" :class="{ collapsed: !open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
       <span class="gt-label">Open Editors</span>
       <div class="group-actions" @click.stop>
-        <button class="icon-btn" title="New Untitled Text File" @click="$emit('new-untitled')"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
-        <button class="icon-btn" title="Save All" @click="$emit('save-all')"><span class="codicon codicon-save-all" aria-hidden="true"></span></button>
+        <button v-if="!readOnly" class="icon-btn" title="New Untitled Text File" @click="$emit('new-untitled')"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
+        <button v-if="!readOnly" class="icon-btn" title="Save All" @click="$emit('save-all')"><span class="codicon codicon-save-all" aria-hidden="true"></span></button>
         <button class="icon-btn" title="Close All Editors" @click="$emit('close-all')"><span class="codicon codicon-close-all" aria-hidden="true"></span></button>
       </div>
     </div>
@@ -35,6 +35,7 @@ import {
 } from "../js/editorTabs.js";
 
 const props = defineProps({
+  readOnly: Boolean,
   tabs: Array,            // editorTabs: [{ kind: 'preview'|'plain', path, staged? }]
   open: Boolean,         // section expanded; persisted by vscode.vue
   missingPaths: Object,

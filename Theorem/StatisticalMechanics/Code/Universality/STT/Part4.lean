@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.STT.Part3
+import all Def.StatisticalMechanics.Code.Universality.STT
+import all Def.StatisticalMechanics.Code.Universality.STT.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ProductMeasure.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
@@ -22,7 +25,7 @@ namespace StatMech
 namespace Universality
 
 theorem prob_def (p0 p1 p2 : ℝ) (pat : LocalConfig → Bool) :
-    triProb p0 p1 p2 pat = starProb p0 p1 p2 pat := rfl
+    triProb p0 p1 p2 pat = starProb p0 p1 p2 pat := by unfold triProb starProb; rfl
 
 
 theorem stt_AB (p0 p1 p2 : ℝ) :

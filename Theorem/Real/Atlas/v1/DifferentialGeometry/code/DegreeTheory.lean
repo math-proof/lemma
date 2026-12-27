@@ -46,7 +46,7 @@ public theorem smooth_angular_velocity
   ContDiff ℝ ⊤ (angularVelocity f) := by
 -- proof
   have hfi : ∀ i : Fin 2, ContDiff ℝ ⊤ (fun t => f t i) :=
-    fun i => (contDiff_apply ℝ ℝ i).comp hf
+    fun i => contDiff_pi.mp hf i
   have hfi' : ∀ i : Fin 2, ContDiff ℝ ⊤ (fun t => deriv (fun s => f s i) t) := by
     intro i; apply AnalyticOn.contDiff; intro x _
     exact ((hfi i).contDiffAt (x := x)).analyticAt.deriv.analyticWithinAt
@@ -80,8 +80,8 @@ public theorem ode_uniqueness
   ∀ t, f t 0 = cos (θ t) ∧ f t 1 = sin (θ t) := by
 -- proof
   set g : ℝ → ℝ := fun t => f t 0 * cos (θ t) + f t 1 * sin (θ t)
-  have hf0 : ContDiff ℝ ⊤ (fun t => f t 0) := (contDiff_apply ℝ ℝ 0).comp hf
-  have hf1 : ContDiff ℝ ⊤ (fun t => f t 1) := (contDiff_apply ℝ ℝ 1).comp hf
+  have hf0 : ContDiff ℝ ⊤ (fun t => f t 0) := contDiff_pi.mp hf 0
+  have hf1 : ContDiff ℝ ⊤ (fun t => f t 1) := contDiff_pi.mp hf 1
   have g_diff : Differentiable ℝ g :=
     (hf0.differentiable (by norm_num)).mul (hθ.cos.differentiable (by norm_num)) |>.add
       ((hf1.differentiable (by norm_num)).mul (hθ.sin.differentiable (by norm_num)))
@@ -108,7 +108,7 @@ public theorem ode_uniqueness
       convert ha.mul hθt.cos |>.add (hb.mul hθt.sin) using 1; ring
     rw [hg_deriv.deriv]
     have hd_eq : ∀ i : Fin 2, deriv f t i = deriv (fun s => f s i) t :=
-      fun i => congr_fun (deriv_pi (fun i => ((contDiff_apply ℝ ℝ i).comp hf |>.differentiable
+      fun i => congr_fun (deriv_pi (fun i => (contDiff_pi.mp hf i |>.differentiable
         (by norm_num)).differentiableAt (x := t))) i
     have hω : angularVelocity f t = f t 0 * deriv (fun s => f s 1) t -
       f t 1 * deriv (fun s => f s 0) t := by
@@ -160,8 +160,8 @@ public theorem angle_function_unique
 -- imply
   ∃ k : ℤ, ∀ t, θ₂ t - θ₁ t = 2 * π * k := by
 -- proof
-  obtain ⟨hθ1_smooth, hθ1_eq⟩ := h1
-  obtain ⟨hθ2_smooth, hθ2_eq⟩ := h2
+  obtain ⟨hθ1_smooth, hθ1_eq⟩ := h0
+  obtain ⟨hθ2_smooth, hθ2_eq⟩ := h1
   have hdiff_smooth : ContDiff ℝ ⊤ (fun t => θ₂ t - θ₁ t) := hθ2_smooth.sub hθ1_smooth
   have hcos_eq_one : ∀ t, cos (θ₂ t - θ₁ t) = 1 := by
     intro t

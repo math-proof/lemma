@@ -16,7 +16,10 @@ public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.Derivation.Lie
-public import Structure.v1.Atlas.LieGroups.code.DModules.Part2
+public import Def.v1.Atlas.LieGroups.code.DModules.Part2
+public import Structure.DModules.LeftDModuleSheaf.FunctionI_Type.All_AddCommGroupSections.All_Module_Sections_ToSemiring_ToAddCommMonoidInstAddCommGroup.All_Function_FunctionSectionsS.All_EqRestrict_Let.All_EqRestrict_Let.All_EqRestrictInclRefl.All_EqRestrictS.All_FunctionSemicolonAll_EqRestrict.All_Imp_Any_All_EqRestrict.All_Any_Eq_Let.All_Let
+public import Structure.DModules.RightDModuleSheaf.FunctionI_Type.All_AddCommGroupSections.All_Let.All_Function_FunctionSectionsS.All_EqRestrict_Let.All_EqRestrict_Let.All_EqRestrictInclRefl.All_EqRestrictS.All_FunctionSemicolonAll_EqRestrict.All_Imp_Any_All_EqRestrict.All_Any_Eq_Let
+public import Structure.DModules.Connection.Function_TensorProduct.All_EqNabla_AddSMul_Nabla_Mk
 
 @[expose] public section
 

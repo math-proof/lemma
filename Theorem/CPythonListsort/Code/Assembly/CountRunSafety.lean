@@ -1,6 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 module
 
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.CountRunErasure
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
 public import Def.CPythonListsort.Code.Assembly.CountRunSafety
@@ -25,6 +26,8 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
+attribute [local simp] TraceResult.erase_pure TraceResult.erase_markFuelExhausted
 
 universe u v
 
@@ -127,7 +130,7 @@ theorem erase_countRunTraced (state : MergeState κ ν)
                               simp [hreverseFuel,
                                 erase_finishDescendingTraced]
             · rw [if_neg hlong, if_neg hlong]
-              exact erase_finishDescendingTraced _ _ _ _ _
-  · simp [hguard]
+              exact erase_finishDescendingTraced
+  · simp [hguard, TraceResult.failure, TraceResult.erase]
 
 end CPythonListsort

@@ -3,6 +3,8 @@
 module
 
 public import Def.CPythonListsort.Code.Correctness.EntrySnapshotPermutation
+public import Structure.CPythonListsort.Code.Assembly.MergeLoSafety.Part3
+public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Structure.CPythonListsort.Code.Correctness.MergeLoInvariant
 public import Def.CPythonListsort.Code.Correctness.MergeLoRegressionKernel
 /-!
@@ -19,6 +21,8 @@ public section
 
 
 namespace CPythonListsort
+
+open MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant
 
 universe u v
 
@@ -47,7 +51,7 @@ structure MergeLoCorrectnessPost
       (call.na + call.nb)).toList.Perm
       (sortSliceRangeEntries call.state.data call.ssa.toNat
         (call.na + call.nb)).toList
-  frame : SortSlice.EqualOutsideRange call.state.data result.state.data
+  frame : EqualOutsideRange call.state.data result.state.data
     call.ssa.toNat (call.na + call.nb)
 
 /-- Functional certificate for the untraced transcription. -/
@@ -59,7 +63,7 @@ structure MergeLoRawCorrectnessPost
   exactRange :
     (sortSliceRangeEntries result.state.data call.ssa.toNat
       (call.na + call.nb)).toList = mergeLoTargetEntries lt call
-  frame : SortSlice.EqualOutsideRange call.state.data result.state.data
+  frame : EqualOutsideRange call.state.data result.state.data
     call.ssa.toNat (call.na + call.nb)
 
 structure MergeLoLoopCorrectPost

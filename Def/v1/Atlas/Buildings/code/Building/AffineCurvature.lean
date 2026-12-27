@@ -21,7 +21,9 @@ public import Structure.v1.Atlas.Buildings.code.Building.AffineCurvature
 
 open ChamberComplex
 
-variable {V : Type*} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type*}
 
 
 namespace AffineBuilding

@@ -23,6 +23,7 @@ open scoped ENNReal BigOperators
 open HexWalk
 
 
+@[expose]
 noncomputable def hexZSummand (a : ℂ) (h0 : ℤ) (x : ℝ) (ts : List ℤ) : ENNReal :=
   haveI := Classical.propDecidable ((ofTurns a h0 ts).IsLegalSAW)
   if (ofTurns a h0 ts).IsLegalSAW then ENNReal.ofReal (x ^ (ofTurns a h0 ts).numVertices) else 0

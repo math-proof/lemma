@@ -16,12 +16,15 @@ Authors: Adam Kiezun, Muse Spark 1.3, Codex
 -/
 namespace MetaMathlibExt
 
+@[expose]
 def r3legEpsI : Quaternion ℤ :=
   { re := 1, imI := -1, imJ := 0, imK := 0 }
 
+@[expose]
 def r3legEpsJ : Quaternion ℤ :=
   { re := 1, imI := 0, imJ := -1, imK := 0 }
 
+@[expose]
 def r3legEpsK : Quaternion ℤ :=
   { re := 1, imI := 0, imJ := 0, imK := -1 }
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexInjections
+import all Def.StatisticalMechanics.Code.Universality.HexInjections.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnEndgame
@@ -25,7 +27,7 @@ open scoped BigOperators
 
 theorem hexColumnEmbOfPred_wtSAW (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x)
     (P : List ℤ → Prop) (scale : {ts : List ℤ // P ts} → ℕ) :
-    (hexColumnEmbOfPred a h0 hx P scale).wtSAW = hexSAWwt a h0 x := rfl
+    (hexColumnEmbOfPred a h0 hx P scale).wtSAW = hexSAWwt a h0 x := by unfold hexColumnEmbOfPred; rfl
 
 
 end StatMech.Universality

@@ -12,7 +12,9 @@ module
 
 public import Def.v1.Atlas.AlgebraicGeometryI.code.PascalCurves.Part2
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalCurves
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.PascalTheorem.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.PascalTheorem
+public import Structure.PascalTheoremConics.ProjectiveConic.Polynomial.IrreduciblePoly.Monic.EqNatDegreePoly2
+public import Structure.PascalTheoremConics.InscribedHexagon.Polynomial.Polynomial.Polynomial.Polynomial.Polynomial.Polynomial.LeNatDegreeSideA1.LeNatDegreeSideB1.LeNatDegreeSideC1.LeNatDegreeOppA1.LeNatDegreeOppB1.LeNatDegreeOppC1.Type.NotIsCoprimePolyConicSubMulS
 
 @[expose] public section
 

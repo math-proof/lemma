@@ -24,30 +24,31 @@ public theorem simple_of_endoIsIso
   (hendo : ∀ (g : X ⟶ X), g ≠ 0 → IsIso g)
   (hlift : ∀ {Y : C} (f : Y ⟶ X) [Mono f], f ≠ 0 → ∃ (k : X ⟶ Y), k ≠ 0) :
 -- imply
-  Simple X where mono_isIso_iff_nonzero :=
+  Simple X := by
 -- proof
-  fun {Y} f => by
-    intro _hMono
-    constructor
-    ·
-      intro hiso hf0
-      subst hf0
-      apply hne
-      rw [IsZero.iff_id_eq_zero]
-      have := IsIso.inv_hom_id (f := (0 : Y ⟶ X))
-      simp at this
-      exact this.symm
-    ·
-      intro hf
-      obtain ⟨k, hk⟩ := hlift f hf
-      have hkf_ne : k ≫ f ≠ 0 := by
-        intro h; apply hk; rwa [← cancel_mono f, zero_comp]
-      haveI : IsIso (k ≫ f) := hendo (k ≫ f) hkf_ne
-      set s := inv (k ≫ f) ≫ k
-      have hsec : s ≫ f = 𝟙 X := by simp [s, assoc]
-      have : (f ≫ s) ≫ f = (𝟙 Y) ≫ f := by
-        rw [assoc]; simp [hsec]
-      exact ⟨⟨s, (cancel_mono f).mp this, hsec⟩⟩
+  constructor
+  intro Y f
+  intro _hMono
+  constructor
+  ·
+    intro hiso hf0
+    subst hf0
+    apply hne
+    rw [IsZero.iff_id_eq_zero]
+    have := IsIso.inv_hom_id (f := (0 : Y ⟶ X))
+    simp at this
+    exact this.symm
+  ·
+    intro hf
+    obtain ⟨k, hk⟩ := hlift f hf
+    have hkf_ne : k ≫ f ≠ 0 := by
+      intro h; apply hk; rwa [← cancel_mono f, zero_comp]
+    haveI : IsIso (k ≫ f) := hendo (k ≫ f) hkf_ne
+    set s := inv (k ≫ f) ≫ k
+    have hsec : s ≫ f = 𝟙 X := by simp [s, assoc]
+    have : (f ≫ s) ≫ f = (𝟙 Y) ≫ f := by
+      rw [assoc]; simp [hsec]
+    exact ⟨⟨s, (cancel_mono f).mp this, hsec⟩⟩
 
 end TensorCategories
 
@@ -89,8 +90,8 @@ public theorem pi_single_mul_pi_single
   ext j; by_cases hij : j = i
   · subst hij; simp [Pi.mul_apply, Pi.single_eq_same]
   · simp [Pi.mul_apply, Pi.single_eq_of_ne hij]
-set_option maxHeartbeats 800000 in
-set_option maxRecDepth 1000 in
+
+
 
 end TensorCategories
 
@@ -140,7 +141,7 @@ public theorem commSemisimpleRing_primitiveIdempotents
         = φ (e i) * φ h * φ (e i) := by rw [he_phi]
         _ = φ (e i * h * e i) := by rw [map_mul, map_mul]
         _ = φ h := by rw [hcorner]
-    exact key.symm.trans (pi_single_corner i (φ h))
+    exact key.symm.trans (pi_single_corner (i := i) (φ h))
   have hhi_ne : φ h i ≠ 0 := by
     intro heq; apply hh; apply φ.injective
     simp only [map_zero, hcorner_phi, heq, Pi.single_zero]
@@ -215,23 +216,24 @@ public theorem primitive_idempotent_endoIsIso
 -- given
   (hss : IsSemisimpleRing (End (𝟙_ C))) :
 -- imply
-  ∃ (n : ℕ) (e : Fin n → End (𝟙_ C)), CompleteOrthogonalIdempotents e ∧ (∀ i, e i ≠ 0) ∧ ∀ (f : Fin n → C) (ι_hom : ∀ i, f i ⟶ 𝟙_ C) (π_hom : ∀ i, 𝟙_ C ⟶ f i), (∀ i, ι_hom i ≫ π_hom i = 𝟙 (f i)) → (∀ i, π_hom i ≫ ι_hom i = e i) → ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g := by
+  ∃ (n : ℕ) (e : Fin n → End (𝟙_ C)), CompleteOrthogonalIdempotents e ∧ (∀ i, e i ≠ 0) ∧ ∀ (f : Fin n → C) (ι_hom : ∀ i, f i ⟶ 𝟙_ C) (π_hom : ∀ i, 𝟙_ C ⟶ f i), (∀ i, ι_hom i ≫ π_hom i = 𝟙 (f i)) → (∀ i, π_hom i ≫ ι_hom i = (e i).asHom) → ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g := by
 -- proof
   letI := hss
   obtain ⟨n, e, hcoi, hne, corner_inv⟩ :=
-    commSemisimpleRing_primitiveIdempotents (End (𝟙_ C)) (mul_comm)
+    commSemisimpleRing_primitiveIdempotents (R := End (𝟙_ C)) mul_comm
   refine ⟨n, e, hcoi, hne, fun f ι_hom π_hom hret hsplit i g hg => ?_⟩
-  let h : End (𝟙_ C) := π_hom i ≫ g ≫ ι_hom i
+  let h : End (𝟙_ C) := End.of (π_hom i ≫ g ≫ ι_hom i)
   have hh_ne : h ≠ 0 := by
     intro hh0
     apply hg
     calc g = 𝟙 (f i) ≫ g ≫ 𝟙 (f i) := by simp
       _ = (ι_hom i ≫ π_hom i) ≫ g ≫ (ι_hom i ≫ π_hom i) := by rw [hret i]
       _ = ι_hom i ≫ (π_hom i ≫ g ≫ ι_hom i) ≫ π_hom i := by simp only [assoc]
-      _ = ι_hom i ≫ (h : 𝟙_ C ⟶ 𝟙_ C) ≫ π_hom i := rfl
-      _ = 0 := by rw [show (h : 𝟙_ C ⟶ 𝟙_ C) = (0 : 𝟙_ C ⟶ 𝟙_ C) from hh0]; simp
+      _ = ι_hom i ≫ h.asHom ≫ π_hom i := rfl
+      _ = 0 := by rw [show h.asHom = (0 : 𝟙_ C ⟶ 𝟙_ C) from congrArg End.asHom hh0]; simp
   have hcorner : e i * h * e i = h := by
-    show e i ≫ (π_hom i ≫ g ≫ ι_hom i) ≫ e i = π_hom i ≫ g ≫ ι_hom i
+    apply End.ext
+    change (e i).asHom ≫ (π_hom i ≫ g ≫ ι_hom i) ≫ (e i).asHom = π_hom i ≫ g ≫ ι_hom i
     rw [← hsplit i]
     simp only [assoc]
     slice_lhs 2 3 => rw [hret i]
@@ -239,16 +241,16 @@ public theorem primitive_idempotent_endoIsIso
     slice_lhs 3 4 => rw [hret i]
     simp
   obtain ⟨sinv, hinv_l, hinv_r⟩ := corner_inv i h hh_ne hcorner
-  have hinv_l' : π_hom i ≫ g ≫ ι_hom i ≫ sinv = e i := by
-    have key : (h : 𝟙_ C ⟶ 𝟙_ C) ≫ sinv = (e i : 𝟙_ C ⟶ 𝟙_ C) := hinv_r
+  have hinv_l' : π_hom i ≫ g ≫ ι_hom i ≫ sinv.asHom = (e i).asHom := by
+    have key : h.asHom ≫ sinv.asHom = (e i).asHom := congrArg End.asHom hinv_r
     dsimp only [h] at key
     simp only [assoc] at key; exact key
-  have hinv_r' : sinv ≫ π_hom i ≫ g ≫ ι_hom i = e i := by
-    have key : sinv ≫ (h : 𝟙_ C ⟶ 𝟙_ C) = (e i : 𝟙_ C ⟶ 𝟙_ C) := hinv_l
+  have hinv_r' : sinv.asHom ≫ π_hom i ≫ g ≫ ι_hom i = (e i).asHom := by
+    have key : sinv.asHom ≫ h.asHom = (e i).asHom := congrArg End.asHom hinv_l
     dsimp only [h] at key
     exact key
-  exact isIso_of_corner_inv (ι_hom i) (π_hom i) (e i) g
-    (hret i) (hsplit i) sinv hinv_l' hinv_r'
+  exact isIso_of_corner_inv (hret i) (hsplit i) hinv_l' hinv_r'
+
 
 end TensorCategories
 
@@ -272,7 +274,7 @@ public theorem idempotent_summands_simple
   (ι_hom : ∀ i, f i ⟶ 𝟙_ C)
   (π_hom : ∀ i, 𝟙_ C ⟶ f i)
   (_hretract : ∀ i, ι_hom i ≫ π_hom i = 𝟙 (f i))
-  (hsplit : ∀ i, π_hom i ≫ ι_hom i = e i)
+  (hsplit : ∀ i, π_hom i ≫ ι_hom i = (e i).asHom)
   (hne : ∀ i, e i ≠ 0)
   (hendo : ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g)
   (hlift : ∀ i, ∀ {Y : C} (m : Y ⟶ f i) [Mono m], m ≠ 0 → ∃ (k : f i ⟶ Y), k ≠ 0) :
@@ -284,7 +286,8 @@ public theorem idempotent_summands_simple
     intro hZ
     apply hne i
     have h_id : 𝟙 (f i) = 0 := (IsZero.iff_id_eq_zero _).mp hZ
-    calc (e i : 𝟙_ C ⟶ 𝟙_ C) = π_hom i ≫ ι_hom i := (hsplit i).symm
+    apply End.ext
+    calc (e i).asHom = π_hom i ≫ ι_hom i := (hsplit i).symm
       _ = π_hom i ≫ (𝟙 (f i) ≫ ι_hom i) := by rw [id_comp]
       _ = π_hom i ≫ (0 ≫ ι_hom i) := by rw [h_id]
       _ = 0 := by simp
@@ -313,7 +316,7 @@ public theorem hom_eq_zero_of_orthogonal_idempotent_summands
   (ι_hom : ∀ i, f i ⟶ 𝟙_ C)
   (π_hom : ∀ i, 𝟙_ C ⟶ f i)
   (hretract : ∀ i, ι_hom i ≫ π_hom i = 𝟙 (f i))
-  (hsplit : ∀ i, π_hom i ≫ ι_hom i = e i)
+  (hsplit : ∀ i, π_hom i ≫ ι_hom i = (e i).asHom)
   (hij : i ≠ j) :
 -- imply
   g = 0 := by
@@ -323,18 +326,18 @@ public theorem hom_eq_zero_of_orthogonal_idempotent_summands
       _ = (ι_hom i ≫ π_hom i) ≫ g ≫ (ι_hom j ≫ π_hom j) := by rw [hretract i, hretract j]
       _ = ι_hom i ≫ (π_hom i ≫ g ≫ ι_hom j) ≫ π_hom j := by simp [assoc]
   set h : 𝟙_ C ⟶ 𝟙_ C := π_hom i ≫ g ≫ ι_hom j
-  have hortho : (e i : 𝟙_ C ⟶ 𝟙_ C) ≫ (e j : 𝟙_ C ⟶ 𝟙_ C) = 0 :=
-    hcoi.ortho (Ne.symm hij)
-  have hcomm : (e i : 𝟙_ C ⟶ 𝟙_ C) ≫ h = h ≫ (e i : 𝟙_ C ⟶ 𝟙_ C) :=
-    endUnit_comm (e i) h
-  have hfactor : h = (e i : 𝟙_ C ⟶ 𝟙_ C) ≫ h ≫ (e j : 𝟙_ C ⟶ 𝟙_ C) := by
+  have hortho : (e i).asHom ≫ (e j).asHom = 0 :=
+    congrArg End.asHom (hcoi.ortho (Ne.symm hij))
+  have hcomm : (e i).asHom ≫ h = h ≫ (e i).asHom :=
+    endUnit_comm (e i).asHom h
+  have hfactor : h = (e i).asHom ≫ h ≫ (e j).asHom := by
     symm
-    calc (e i : 𝟙_ C ⟶ 𝟙_ C) ≫ h ≫ (e j : 𝟙_ C ⟶ 𝟙_ C)
-      = (π_hom i ≫ ι_hom i) ≫ (π_hom i ≫ g ≫ ι_hom j) ≫ (π_hom j ≫ ι_hom j) := by
-        rw [hsplit i, hsplit j]
-      _ = π_hom i ≫ (ι_hom i ≫ π_hom i) ≫ g ≫ (ι_hom j ≫ π_hom j) ≫ ι_hom j := by
-        simp [assoc]
-      _ = π_hom i ≫ g ≫ ι_hom j := by rw [hretract i, hretract j]; simp
+    rw [← hsplit i, ← hsplit j]
+    simp only [h, assoc]
+    slice_lhs 2 3 => rw [hretract i]
+    simp only [id_comp]
+    slice_lhs 3 4 => rw [hretract j]
+    simp
   have hzero : h = 0 := by
     rw [hfactor, ← assoc, hcomm, assoc, hortho, comp_zero]
   rw [hg, hzero, zero_comp, comp_zero]
@@ -361,18 +364,18 @@ public theorem idempotent_summands_simple_and_noniso
   (ι_hom : ∀ i, f i ⟶ 𝟙_ C)
   (π_hom : ∀ i, 𝟙_ C ⟶ f i)
   (hretract : ∀ i, ι_hom i ≫ π_hom i = 𝟙 (f i))
-  (hsplit : ∀ i, π_hom i ≫ ι_hom i = e i)
+  (hsplit : ∀ i, π_hom i ≫ ι_hom i = (e i).asHom)
   (hne : ∀ i, e i ≠ 0)
   (hendo : ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g)
   (hlift : ∀ i, ∀ {Y : C} (m : Y ⟶ f i) [Mono m], m ≠ 0 → ∃ (k : f i ⟶ Y), k ≠ 0) :
 -- imply
   (∀ i, Simple (f i)) ∧ (∀ i j, i ≠ j → ¬Nonempty (f i ≅ f j)) := by
 -- proof
-  have hsimp := idempotent_summands_simple hss e hcoi f ι_hom π_hom hretract hsplit hne hendo hlift
+  have hsimp := idempotent_summands_simple hss hcoi ι_hom π_hom hretract hsplit hne hendo hlift
   refine ⟨hsimp, ?_⟩
   intro i j hij ⟨φ⟩
   have h1 : φ.hom = 0 :=
-    hom_eq_zero_of_orthogonal_idempotent_summands e hcoi f ι_hom π_hom hretract hsplit hij φ.hom
+    hom_eq_zero_of_orthogonal_idempotent_summands (g := φ.hom) hcoi ι_hom π_hom hretract hsplit hij
   have h2 : 𝟙 (f i) = 0 := by rw [← φ.hom_inv_id, h1, zero_comp]
   haveI : Simple (f i) := hsimp i
   exact Simple.not_isZero (f i) ((IsZero.iff_id_eq_zero (f i)).mpr h2)
@@ -402,8 +405,8 @@ public theorem idempotent_lifting_decomposition
     hendo_axiom f ι_hom π_hom hretract hsplit
   have hlift_i : ∀ i, ∀ {Y : C} (m : Y ⟶ f i) [Mono m], m ≠ 0 → ∃ (k : f i ⟶ Y), k ≠ 0 :=
     fun i => hlift (hendo i)
-  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso hss e hcoi
-    f ι_hom π_hom hretract hsplit hne hendo hlift_i
+  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso hss hcoi
+    ι_hom π_hom hretract hsplit hne hendo hlift_i
   exact ⟨n, f, hbp, hsimp, hnoniso, hiso⟩
 
 end TensorCategories
@@ -491,7 +494,8 @@ public theorem unit_indecomposable_decomposition
     intro i hZ
     apply hne i
     have h_id : 𝟙 (f i) = 0 := (IsZero.iff_id_eq_zero _).mp hZ
-    calc (e i : 𝟙_ C ⟶ 𝟙_ C) = π_hom i ≫ ι_hom i := (hsplit i).symm
+    apply End.ext
+    calc (e i).asHom = π_hom i ≫ ι_hom i := (hsplit i).symm
       _ = π_hom i ≫ (𝟙 (f i) ≫ ι_hom i) := by rw [id_comp]
       _ = π_hom i ≫ (0 ≫ ι_hom i) := by rw [h_id]
       _ = 0 := by simp
@@ -501,7 +505,7 @@ public theorem unit_indecomposable_decomposition
   have hnoniso : ∀ i j, i ≠ j → ¬Nonempty (f i ≅ f j) := by
     intro i j hij ⟨φ⟩
     have h1 : φ.hom = 0 :=
-      hom_eq_zero_of_orthogonal_idempotent_summands e hcoi f ι_hom π_hom hretract hsplit hij φ.hom
+      hom_eq_zero_of_orthogonal_idempotent_summands (g := φ.hom) hcoi ι_hom π_hom hretract hsplit hij
     have h2 : 𝟙 (f i) = 0 := by rw [← φ.hom_inv_id, h1, zero_comp]
     exact (hne_fi i) ((IsZero.iff_id_eq_zero (f i)).mpr h2)
   exact ⟨n, f, hbp, hindec, hnoniso, hiso⟩
@@ -597,8 +601,9 @@ public theorem unitIsSemisimple
   [IsArtinianRing (End (𝟙_ C))]
   [IsArtinianObject (𝟙_ C)] :
 -- imply
-  UnitIsSemisimple C where semisimple := by
+  UnitIsSemisimple C := by
 -- proof
+  constructor
   have hss := endUnit_isSemisimpleRing (C := C)
   obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso hss
   obtain ⟨f, ι_hom, π_hom, hretract, hsplit, hbp, hiso⟩ :=
@@ -606,14 +611,14 @@ public theorem unitIsSemisimple
   have hendo : ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g :=
     hendo_axiom f ι_hom π_hom hretract hsplit
   have hlift_i : ∀ i, ∀ {Y : C} (m : Y ⟶ f i) [Mono m], m ≠ 0 → ∃ (k : f i ⟶ Y), k ≠ 0 :=
-    fun i => hlift_for_retract_of_unit (ι_hom i) (π_hom i) (hretract i) (hendo i)
-  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso hss e hcoi
-    f ι_hom π_hom hretract hsplit hne hendo hlift_i
+    fun i {_} m _ => hlift_for_retract_of_unit (m := m) (hretract i) (hendo i)
+  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso hss hcoi
+    ι_hom π_hom hretract hsplit hne hendo hlift_i
   exact ⟨n, f, hbp, hsimp, hnoniso, hiso⟩
-end DualUnit
+
 end TensorCategories
-open CategoryTheory MonoidalCategory Category CategoryTheory.Limits
-universe u' v'
+
+
 
 
 

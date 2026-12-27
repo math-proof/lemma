@@ -43,7 +43,7 @@ theorem bernoulli_cylinder_factor (p : NNReal) (hp : p ≤ 1) {s t : Finset E}
   have hfin : IndepFun (fun (ω : ConfigSpace E) (i : s) => ω i)
       (fun (ω : ConfigSpace E) (i : t) => ω i) (bernoulliProductMeasure (E := E) p hp) :=
     (bernoulli_iIndepFun p hp).indepFun_finset s t hd (fun e => measurable_pi_apply e)
-  simpa only [cylinder] using hfin.measure_inter_preimage_eq_mul S T hS hT
+  exact hfin.measure_inter_preimage_eq_mul S T hS hT
 
 
 theorem exists_disjoint_translate [Infinite G]
@@ -128,7 +128,7 @@ theorem isSetRing_measurableCylinders :
     IsSetRing (measurableCylinders (fun _ : E => Bool)) :=
   { empty_mem := empty_mem_measurableCylinders _
     union_mem := fun _ _ hs ht => union_mem_measurableCylinders hs ht
-    diff_mem := fun _ _ hs ht => diff_mem_measurableCylinders hs ht }
+    sdiff_mem := fun _ _ hs ht => sdiff_mem_measurableCylinders hs ht }
 
 
 theorem generateFrom_cylinders_eq :

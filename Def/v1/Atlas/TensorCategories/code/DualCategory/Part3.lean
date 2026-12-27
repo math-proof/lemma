@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- The identity module endofunctor of `M`, which serves as the monoidal unit of the
 dual category. -/

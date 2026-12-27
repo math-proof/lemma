@@ -2,7 +2,9 @@
 
 module
 
+public import Def.CPythonListsort.Code.Transcription.MergeLo.Part4
 public import Def.CPythonListsort.Code.Transcription.MergeLo.Part6
+public import Def.CPythonListsort.Code.Transcription.MergeHi.Part3
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part6
 public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Def.CPythonListsort.Code.Correctness.MergeMovementCorrectness

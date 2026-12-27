@@ -8,7 +8,7 @@ public import Def.v1.Atlas.TensorCategories.code.InternalHom.Part4
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.CategoryTheory.Monoidal.Mod_
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Abbrev.v1.Atlas.TensorCategories.code.AlgebrasInCategoriesDefs.Part3
+public import Def.v1.Atlas.TensorCategories.code.AlgebrasInCategoriesDefs.Part2
 set_option maxHeartbeats 400000
 
 

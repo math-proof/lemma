@@ -13,8 +13,7 @@ open ChamberComplex
 /--
 [building_max_in_apt_is_apt_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ThicknessAptStructureProof.lean)
 -/
-@[path]
-public theorem building_max_in_apt_is_apt_max
+theorem building_max_in_apt_is_apt_max
   [DecidableEq V]
   {K : ChamberComplex V}
   {pre : AptIsCoxeterProof.PreApartmentData K}
@@ -30,7 +29,7 @@ public theorem building_max_in_apt_is_apt_max
   pre.building_maximal_in_apt_is_apt_maximal A hA C hC_A hC_K
 
 
-public theorem apt_max_is_building_max
+theorem apt_max_is_building_max
   [DecidableEq V]
   {K : ChamberComplex V}
   {pre : AptIsCoxeterProof.PreApartmentData K}

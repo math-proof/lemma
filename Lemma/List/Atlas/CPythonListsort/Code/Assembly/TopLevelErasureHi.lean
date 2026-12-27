@@ -1,7 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.CPythonListsort.Code.Assembly.TopLevelErasureHi
-open CPythonListsort
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.CPythonListsort.Code.Assembly.TopLevelErasureHi
+public section
+open CPythonListsort AccessTrace TempRangeInBounds
 
 
 namespace CPythonListsort
@@ -10,7 +12,6 @@ variable {κ : Type u} {ν : Type v}
 /--
 [mergeHiErase_bind_reachable](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureHi.lean)
 -/
-@[path]
 private lemma mergeHiErase_bind_reachable
   {α β : Type*}
   (traced : TraceResult α) (raw : Option α)
@@ -31,7 +32,6 @@ namespace CPythonListsort
 /--
 [erase_mergeHiLoopTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureHi.lean)
 -/
-@[path]
 lemma erase_mergeHiLoopTraced
   {κ : Type u}
   {ν : Type v}
@@ -63,13 +63,13 @@ lemma erase_mergeHiLoopTraced
           apply mergeHiErase_bind_reachable
             (TraceResult.tempPayloadRead? cursor.state.a cursor.ssb)
             (mergeHiTempRead? cursor.state.a cursor.ssb) _ _
-            ((TraceResult.erase_tempPayloadRead _ _).trans
-              (mergeTempRead_eq_mergeHiTempRead _ _))
+            ((TraceResult.erase_tempPayloadRead).trans
+              (mergeTempRead_eq_mergeHiTempRead))
           intro right _
           apply mergeHiErase_bind_reachable
             (TraceResult.sortSliceKeysRead? cursor.state.data cursor.ssa)
             (cursor.state.data.read? cursor.ssa) _ _
-            (TraceResult.erase_sortSliceKeysRead _ _)
+            (TraceResult.erase_sortSliceKeysRead)
           intro left _
           by_cases hCompare :
             iflt cursor.state.key_compare right.key left.key = true
@@ -78,20 +78,20 @@ lemma erase_mergeHiLoopTraced
               (mergeHiCopyDataDecrTraced? cursor.state cursor.dest
                 cursor.ssa)
               (mergeHiCopyDataDecr? cursor.state cursor.dest cursor.ssa)
-              _ _ (erase_mergeHiCopyDataDecrTraced _ _ _)
+              _ _ (erase_mergeHiCopyDataDecrTraced)
             intro copied _
-            exact ih _
+            exact ih
           · simp only [hCompare]
             apply mergeHiErase_bind_reachable
               (mergeHiCopyTempDecrTraced? cursor.state cursor.dest
                 cursor.ssb)
               (mergeHiCopyTempDecr? cursor.state cursor.dest cursor.ssb)
-              _ _ (erase_mergeHiCopyTempDecrTraced _ _ _)
+              _ _ (erase_mergeHiCopyTempDecrTraced)
             intro copied _
-            exact ih _
+            exact ih
         | galloping aCount bCount =>
           exact erase_mergeHiGallopRoundTraced cursor
-            (mergeHiLoopTraced? fuel) (mergeHiLoop? fuel) ih
+            (mergeHiLoopTraced? fuel) (mergeHiLoop? fuel) (fun c => ih (cursor := c))
 
 end CPythonListsort
 
@@ -101,7 +101,6 @@ variable {κ : Type u} {ν : Type v}
 /--
 [erase_mergeHiTracedAllocatedTail](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureHi.lean)
 -/
-@[path]
 private lemma erase_mergeHiTracedAllocatedTail (state : MergeState κ ν)
   (ssa ssb : Int) (na nb : Nat) :
   (mergeHiTracedAllocatedTail? state ssa ssb na nb).erase =
@@ -113,16 +112,16 @@ private lemma erase_mergeHiTracedAllocatedTail (state : MergeState κ ν)
     (mergeHiMemcpyDataToTemp? .initialDataToTemp rfl nb state 0 ssb)
     _ _
   · exact (erase_mainToTempMemcpyTraced _ _ _ _ _ _).trans
-    (mainToTempMemcpy_eq_mergeHiMemcpyDataToTemp _ _ _ _ _ _)
+      (mainToTempMemcpy_eq_mergeHiMemcpyDataToTemp _)
   · intro copiedTemp _
     apply mergeHiErase_bind_reachable
       (mergeHiCopyDataDecrTraced? copiedTemp
         (ssb + Int.ofNat (nb - 1)) (ssa + Int.ofNat (na - 1)))
       (mergeHiCopyDataDecr? copiedTemp
         (ssb + Int.ofNat (nb - 1)) (ssa + Int.ofNat (na - 1)))
-      _ _ (erase_mergeHiCopyDataDecrTraced _ _ _)
+      _ _ (erase_mergeHiCopyDataDecrTraced)
     intro copied _
-    exact erase_mergeHiLoopTraced (na + nb) _
+    exact erase_mergeHiLoopTraced
 
 end CPythonListsort
 
@@ -131,7 +130,6 @@ namespace CPythonListsort
 /--
 [erase_mergeHiTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureHi.lean)
 -/
-@[path]
 lemma erase_mergeHiTraced
   {κ : Type u}
   {ν : Type v}

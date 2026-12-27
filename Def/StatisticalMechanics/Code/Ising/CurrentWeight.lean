@@ -38,6 +38,7 @@ noncomputable def acwRestrict (p : Sym2 V → Prop) [DecidablePred p] (n : Curre
   fun e => if p e then n e else 0
 
 
+@[expose]
 def acwInternal (S : Finset V) (e : Sym2 V) : Prop := ∀ z ∈ e, z ∈ S
 
 end Ising

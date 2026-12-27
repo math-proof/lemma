@@ -90,10 +90,17 @@ def pullback3 (f : G₁ →* G₂) (ω : Cochain3' G₂ A) : Cochain3' G₁ A :=
 
 /-- The compatibility condition relating the 2-cochain data `μ` of a monoidal functor to
 the source and target 3-cocycles, expressing the hexagon-type axiom of EGNO §1.7. -/
+@[expose]
 def IsMonoidalFunctorData (ω₁ : Cochain3' G₁ A) (ω₂ : Cochain3' G₂ A)
     (f : G₁ →* G₂) (μ : Cochain2 G₁ A) : Prop :=
   ∀ g h l : G₁,
     ω₁ g h l * μ h l * μ g (h * l) = ω₂ (f g) (f h) (f l) * μ g h * μ (g * h) l
+
+end MonoidalFunctors
+
+section MonoidalNatTrans
+
+variable (G : Type u) [Group G] (A : Type v) [CommGroup A]
 
 /-- The compatibility condition `η(g) η(h) μ(g,h) = μ'(g,h) η(gh)` on a 1-cochain `η`
 relating two 2-cochains `μ` and `μ'`; this is the condition that `η` is a monoidal natural
@@ -107,6 +114,12 @@ def IsMonoidalNatIso (μ μ' : Cochain2 G A) (η : Cochain1 G A) : Prop :=
   IsMonoidalNatTransData G A μ μ' η ∧
   ∃ η_inv : Cochain1 G A, ∀ g : G, η g * η_inv g = 1 ∧ η_inv g * η g = 1
 
+end MonoidalNatTrans
+
+section GradedVecConnection
+
+variable {G : Type u} [Group G] {A : Type v} [CommGroup A]
+
 /-- Repackage a 3-cocycle as a `GroupCocycle3`, the structure consumed by the
 `GradedVec` machinery to produce a monoidal structure on graded vector spaces. -/
 def groupCocycle3_of_isCocycle3 (ω : Cochain3' G A) (h : IsCocycle3 G A ω) :
@@ -114,4 +127,4 @@ def groupCocycle3_of_isCocycle3 (ω : Cochain3' G A) (h : IsCocycle3 G A ω) :
   toFun := ω
   cocycle_cond := (isCocycle3_iff_cocycleCond G A ω).mp h
 
-end MonoidalFunctors
+end GradedVecConnection

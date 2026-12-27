@@ -24,8 +24,10 @@ theorem isVertexConnected_two_iff {V : Type*} [Fintype V] {G : SimpleGraph V} :
   classical
   constructor
   · intro hG
-    exact ⟨hG.card_gt, hG.connected (by omega),
-      hG.connected_compl_singleton (by omega)⟩
+    refine ⟨hG.1, ?_, fun v => hG.2 {v} (by simp)⟩
+    have h := hG.2 ∅ (by simp)
+    rw [show (↑(∅ : Finset V) : Set V)ᶜ = Set.univ by simp] at h
+    exact G.induceUnivIso.connected_iff.mp h
   · rintro ⟨hcard, hconn, hdelete⟩
     refine ⟨hcard, fun S hS ↦ ?_⟩
     have hcardS : S.card = 0 ∨ S.card = 1 := by omega

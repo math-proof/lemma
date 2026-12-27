@@ -12,7 +12,9 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Set.Piecewise
 public import Mathlib.Topology.Sequences
-public import Structure.Analysis.ODE.MaximalSolution.Part2
+public import Theorem.Analysis.ODE.MaximalSolution
+public import Structure.ODE.MaximalSolutionWanted.OdeMaximalSolutionOn.IsOpen.OrdConnected.All_In.All_HasDerivAt
+public import Structure.ODE.MaximalSolutionWanted.OdeMaximalCandidate.SetReal.FunctionReal.OdeMaximalSolutionOn.In.Eq
 open Filter Function Metric Set
 open scoped NNReal Topology
 

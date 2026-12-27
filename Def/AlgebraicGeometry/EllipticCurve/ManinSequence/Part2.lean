@@ -4,7 +4,8 @@ public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
-public import Structure.AlgebraicGeometry.EllipticCurve.ManinSequence.Part2
+public import Theorem.AlgebraicGeometry.EllipticCurve.ManinSequence
+public import Structure.AlgebraicGeometry.EllipticCurve.ManinDegreeData.FunctionIntNat.Eq.Eq.All_EqAddS.All_FunctionEq_0Function_False
 
 @[expose] public section
 

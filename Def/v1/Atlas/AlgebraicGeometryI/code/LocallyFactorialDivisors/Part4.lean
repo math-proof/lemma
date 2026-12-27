@@ -32,6 +32,8 @@ open IsDedekindDomain
 namespace LocallyFactorialDivisors
 
 attribute [instance] HeightOnePrime.isPrime
+variable {R : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- Construct a fractional ideal from a Weil divisor by taking the product of
 prime power factors. -/

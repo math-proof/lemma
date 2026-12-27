@@ -16,7 +16,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.Analysis.Complex.Basic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.BundleDFS.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.BundleDFS.Part3
+public import Structure.NormalBundleData.Function.Function.All_AddCommGroupNormalFiber.All_ModuleRealNormalFiber.Nat
+public import Structure.SpinCStructureDFS.Function.Function.All_AddCommGroupSpinorPlusFiber.All_ModuleComplexSpinorPlusFiber.All_AddCommGroupSpinorMinusFiber.All_ModuleComplexSpinorMinusFiber.All_Function_FunctionSpinorPlusFiber_SpinorMinusFiber.All_Function_FunctionSpinorMinusFiber_SpinorPlusFiber.Int
 public import Instance.AddCommGroup.SpinorPlusFiber
 public import Instance.Module.Complex.SpinorPlusFiber
 public import Instance.AddCommGroup.SpinorMinusFiber

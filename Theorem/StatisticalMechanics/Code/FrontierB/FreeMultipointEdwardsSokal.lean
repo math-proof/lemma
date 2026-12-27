@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part2
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part3
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations
+import all Def.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal
+import all Def.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal.Part2
 public import Theorem.StatisticalMechanics.Code.FK.EsCorrelations.Part4
 public import Theorem.StatisticalMechanics.Code.IsingFK.Q2.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5

@@ -32,7 +32,7 @@ lemma hasDerivAt_edgeFactor (ω : ConfigSpace (Sym2 V)) (e : Sym2 V) (p : ℝ) :
   by_cases h : ω e
   · simp only [h, if_true]; exact hasDerivAt_id p
   · simp only [h]
-    simpa using (hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)
+    simpa using! (hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)
 
 
 end FK

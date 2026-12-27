@@ -18,6 +18,7 @@ public section
 
 open Polynomial
 
+variable {k : Type*} [Field k]
 
 /-- A *short Weierstrass curve* $y^2 = x^3 + A x + B$, recorded by its
 coefficients $A, B \in k$. -/

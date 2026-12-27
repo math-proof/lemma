@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheAmplitudeExchange
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part6
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheAmplitudeExchange
 open Finset
@@ -463,7 +469,7 @@ theorem SixVertexSatisfiesMultiplicativeBetheEquations.amplitude_boundary_exchan
             (ρ * Equiv.swap (0 : Fin (n + 2)) (1 : Fin (n + 2)) * r) =
         sixVertexBetheAmplitude c p
           (ρ * Equiv.swap (0 : Fin (n + 2)) (1 : Fin (n + 2))) := by
-    simpa [ρ, hρ1, Equiv.Perm.mul_apply, mul_assoc] using hfront
+    simpa [hρ1, Equiv.Perm.mul_apply, mul_assoc] using hfront
   rw [show σ * (r.symm * Equiv.swap 0 1 * r) =
       ρ * Equiv.swap 0 1 * r by simp [ρ, mul_assoc]]
   rw [mul_assoc, hfront']

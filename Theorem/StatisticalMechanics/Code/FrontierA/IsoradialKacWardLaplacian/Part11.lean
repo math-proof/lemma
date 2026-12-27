@@ -147,7 +147,6 @@ theorem sign_ambientPerm_eq_atomicCycles {next : V -> V}
       rw [Equiv.Perm.sign_of_cycleType, Equiv.Perm.sum_cycleType,
         S.restrictedPerm_support]
       simp [atomicCycles, Equiv.Perm.cycleType_def]
-      rfl
 
 end finiteCRSFCycleSupport
 end StatMech.FrontierA

@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part8
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part9
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part9
 
@@ -21,7 +24,9 @@ open BigOperators Finset
     (L : ℕ) [Fact (2 < L)] (d : ons_Dart L)
     (atom : ons_DecRootedAtom L d) :
     (ons_decRootedAtomEquivRootedList L d atom).1 =
-      ons_decRootedAtomList atom := rfl
+      ons_decRootedAtomList atom := by
+  unfold ons_decRootedAtomEquivRootedList
+  rfl
 
 theorem ons_firstReturnFactors_eq_nil_iff_rooted_eq_singleton
     {E : Type*} [DecidableEq E] (e r : E)

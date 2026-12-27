@@ -13,7 +13,7 @@
 
     <div class="search-box">
       <div class="search-row">
-      <button class="search-details-toggle" title="Toggle Replace" @click="replaceOpen = !replaceOpen">
+      <button v-if="self.$parent?.readOnly === false" class="search-details-toggle" title="Toggle Replace" @click="replaceOpen = !replaceOpen">
         <span class="codicon" :class="replaceOpen ? 'codicon-chevron-down' : 'codicon-chevron-right'" aria-hidden="true"></span>
       </button>
       <div class="search-input-wrap">
@@ -29,7 +29,7 @@
       </div>
       </div>
 
-      <div v-if="replaceOpen" class="search-row">
+      <div v-if="replaceOpen && self.$parent?.readOnly === false" class="search-row">
         <span class="replace-spacer"></span>
         <div class="search-input-wrap">
           <input class="search-input replace-input" v-model="replaceQuery"
@@ -447,6 +447,7 @@ const self = new Vue({
     /* Replace All across the repo, using the current query + filters
        (VSCode "Replace All" in the Search view). */
     async replaceAll() {
+      if (this.$parent?.readOnly !== false) return;
       const q = this.query.trim();
       if (!q) { this.showNotice('Nothing to replace', 'err'); return; }
       // The server implements whole-word by wrapping the literal query in

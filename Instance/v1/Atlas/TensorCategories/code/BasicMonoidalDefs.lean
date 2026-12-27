@@ -27,7 +27,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Structure.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part3
+public import Def.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part4
+public import Structure.TensorCategories.def_1_4_5_MonoidalNatIso.U2245.IsMonoidalHomToNatIso
 
 @[expose] public section
 

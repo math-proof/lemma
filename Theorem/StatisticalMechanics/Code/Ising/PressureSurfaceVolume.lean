@@ -43,7 +43,7 @@ theorem psv_adj_unique_coord {x y : Site d}
   intro j hj
   have hzero : ∑ k ∈ Finset.univ \ {i}, f k = 0 := by
     have hsplit : ∑ k, f k = (∑ k ∈ Finset.univ \ {i}, f k) + f i :=
-      Finset.sum_eq_sum_diff_singleton_add (Finset.mem_univ i) f
+      by rw [Finset.sdiff_singleton_eq_erase, Finset.sum_erase_add _ _ (Finset.mem_univ i)]
     rw [hsum, hfi] at hsplit; omega
   have hjmem : j ∈ Finset.univ \ {i} := by
     rw [Finset.mem_sdiff]; exact ⟨Finset.mem_univ j, by simp [hj]⟩

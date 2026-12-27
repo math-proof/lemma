@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 open DifferentialFormSpace
 
 

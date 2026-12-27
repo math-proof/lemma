@@ -1,6 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/ListSortImpl.lean -/
 
 module
+public import Def.CPythonListsort.Code.Transcription.FoundNewRun
 
 public import Def.CPythonListsort.Code.Transcription.Binarysort.Part3
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4

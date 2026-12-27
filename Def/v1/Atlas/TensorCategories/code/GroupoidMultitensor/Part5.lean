@@ -20,7 +20,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Algebra.Algebra.Pi
-public import Structure.v1.Atlas.TensorCategories.code.GroupoidMultitensor.Part4
+public import Def.v1.Atlas.TensorCategories.code.GroupoidMultitensor.Part4
+public import Structure.GroupoidMultitensor.ProductMatrixGroupVecData.Function_FunctionFin_Function_Function_Type_InstAddCommMonoidInstModule
 
 @[expose] public section
 

@@ -69,6 +69,8 @@ noncomputable def bivariate_quotient_equiv (k : Type*) [Field k]
   have h : Ideal.map (Ideal.Quotient.mkₐ k (Ideal.span {g})) (Ideal.span {f}) =
       Ideal.span {AdjoinRoot.mk g f} := by
     rw [Ideal.map_span, Set.image_singleton]; rfl
+  have transport {I J : Ideal (AdjoinRoot g)} (he : I = J) :
+      (AdjoinRoot g ⧸ I) ≃ₐ[k] (AdjoinRoot g ⧸ J) := Ideal.quotientEquivAlgOfEq k he
   exact (DoubleQuot.quotQuotEquivQuotSupₐ k (Ideal.span {g}) (Ideal.span {f})).symm.trans
-    (Ideal.quotientEquivAlgOfEq k h)
+    (transport h)
 

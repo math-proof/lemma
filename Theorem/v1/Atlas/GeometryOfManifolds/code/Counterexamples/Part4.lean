@@ -2,8 +2,9 @@ module
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public import Def.v1.Atlas.GeometryOfManifolds.code.Counterexamples.Part3
+import all Def.v1.Atlas.GeometryOfManifolds.code.Counterexamples.Part3
 set_option autoImplicit false
 open DifferentialFormSpace
 
@@ -24,6 +25,7 @@ namespace KTGamma
 theorem liftedProj_sectionHom : liftedProj.comp sectionHom = MonoidHom.id _ := by
   apply MonoidHom.ext; intro ⟨x, y, z⟩
   simp [liftedProj, sectionHom, projHom]
+  rfl
 
 /-- The composite $\Gamma^{\mathrm{ab}} \xrightarrow{\mathrm{proj}} \mathbb{Z}^3 \xrightarrow{\mathrm{sec}} \Gamma^{\mathrm{ab}}$ is the identity. -/
 theorem sectionHom_liftedProj : sectionHom.comp liftedProj = MonoidHom.id _ := by

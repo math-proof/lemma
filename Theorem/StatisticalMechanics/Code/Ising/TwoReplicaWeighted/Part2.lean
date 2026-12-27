@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.TwoReplica.Part6
+import all Def.StatisticalMechanics.Code.Ising.TwoReplicaWeighted
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplica.Part7
 public import Theorem.StatisticalMechanics.Code.Sharpness.TwoReplica.Part3
@@ -51,7 +53,7 @@ theorem ising_switching_weighted (β : ℝ) (J : Sym2 V → ℝ) (m : Current V)
   by_cases hA : Sharpness.sources G K.1 = A
   · have hA' : Sharpness.sources G (reflect m P K.1) = A ∆ srcP P := by
       rw [hsrc, hA]
-    simp only [if_pos hA, if_pos hA']
+    erw [if_pos hA, if_pos hA']
     rw [hw]
   · have hne : Sharpness.sources G K.1 ∆ srcP P ≠ A ∆ srcP P := by
       intro h
@@ -61,7 +63,7 @@ theorem ising_switching_weighted (β : ℝ) (J : Sym2 V → ℝ) (m : Current V)
     have hne' : Sharpness.sources G (reflect m P K.1) ≠ A ∆ srcP P := by
       rw [hsrc]
       exact hne
-    rw [if_neg hne', if_neg hA]
+    erw [if_neg hne', if_neg hA]
 
 
 theorem ising_switching_weighted_vanishing (β : ℝ) (J : Sym2 V → ℝ) (m : Current V)

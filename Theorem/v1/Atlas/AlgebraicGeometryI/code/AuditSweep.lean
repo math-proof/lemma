@@ -1,5 +1,9 @@
 module
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
+public import Mathlib.Tactic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.ChevalleyImage
+public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyImage
+public import Def.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
+public import Structure.BertiniArithmetic.BertiniThm221.EqAdd_SubSubN_D_1Sub.LtSubN_1.Any_IsSmoothSection
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BertiniDimensionCount
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
 set_option linter.unusedVariables false in

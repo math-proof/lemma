@@ -3,7 +3,8 @@ public import Mathlib
 public import Def.GroupTheory.Perm.Inversions1
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution
-public import Abbrev.GroupTheory.Perm.Inversions2.Part3
+public import Def.GroupTheory.Perm.Inversions2.Part6
+public import Abbrev.PermFin.Nat.Fin
 
 
 public section

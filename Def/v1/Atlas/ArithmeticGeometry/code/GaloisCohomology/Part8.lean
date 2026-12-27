@@ -19,6 +19,7 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 section PrincipalCrossedHom
+open scoped Classical
 
 variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
@@ -36,7 +37,6 @@ noncomputable def galoisDistribMulAction (k : Type*) [Field k] (W : WeierstrassC
     show WeierstrassCurve.Affine.Point.map (σ * τ).toAlgHom P =
       WeierstrassCurve.Affine.Point.map σ.toAlgHom
         (WeierstrassCurve.Affine.Point.map τ.toAlgHom P)
-    rw [WeierstrassCurve.Affine.Point.map_map]
     cases P with
     | zero => rfl
     | some x y h => simp [WeierstrassCurve.Affine.Point.map_some]

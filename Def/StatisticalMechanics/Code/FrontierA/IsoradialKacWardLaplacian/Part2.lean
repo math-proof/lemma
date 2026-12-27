@@ -23,6 +23,7 @@ variable {V E D : Type*} [Fintype V] [DecidableEq V]
   [Fintype E] [DecidableEq E] [Fintype D] [DecidableEq D]
 
 
+@[expose]
 def finiteCRSFWitness (V : Type*) [Fintype V] [DecidableEq V] :=
   Σ sigma : Equiv.Perm V, laplacianPermutationFixedPoint sigma -> V
 

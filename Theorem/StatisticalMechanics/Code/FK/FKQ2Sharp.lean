@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative.Part4
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative.Part5
 public import Theorem.StatisticalMechanics.Code.FK.RussoDerivative.Part5
 public import Def.StatisticalMechanics.Code.FK.CriticalPoint.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.SharpnessFK

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.DualCutToPath.Part2
+import all Def.StatisticalMechanics.Code.Universality.DualCircuitToWalk.Part2
+import all Def.StatisticalMechanics.Code.Universality.DualCutToPath
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

@@ -13,6 +13,7 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Class.v1.Atlas.TensorCategories.code.HigherDerivation
+public import Theorem.v1.Atlas.TensorCategories.code.HigherDerivation
 
 @[expose] public section
 
@@ -28,6 +29,6 @@ vanishing theorem `higher_derivation_vanishes`. -/
 instance instHasHigherDerivationContradiction (k : Type w) [Field k] [CharZero k] :
     HasHigherDerivationContradiction k where
   higher_derivation_vanishes := fun _ _ _ _ _ hds =>
-    hds.higher_derivation_vanishes
+    higher_derivation_vanishes hds
 
 end TensorCategories

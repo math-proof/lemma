@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 theorem componentHomologyIsZero (alpha : Fin n →₀ Int) (i : ℕ)
     [HomologicalComplex.HasHomology (bc.comp alpha) i] :
@@ -30,5 +30,5 @@ theorem betti_at_zero_is_zero :
     ModuleCat.isZero_iff_subsingleton.mp (componentHomologyIsZero 0 0)
   exact Module.finrank_zero_of_subsingleton
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

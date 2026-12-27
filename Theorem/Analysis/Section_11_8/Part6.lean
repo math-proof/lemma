@@ -45,6 +45,18 @@ namespace Chapter11
 
 open BoundedInterval Chapter9
 
+/-- Theorem 11.8.8 (e) (Laws of RS integration) / Exercise 11.8.3 -/
+theorem PiecewiseConstantOn.RS_integ_mono {f g: ℝ → ℝ} {I: BoundedInterval}
+  {α:ℝ → ℝ} (hα: Monotone α)
+  (h: ∀ x ∈ I, f x ≤ g x) (hf: PiecewiseConstantOn f I) (hg: PiecewiseConstantOn g I) :
+  RS_integ f I α ≤ RS_integ g I α := by
+  sorry
+
+/-- Theorem 11.8.8 (f) (Laws of RS integration) / Exercise 11.8.3 -/
+theorem PiecewiseConstantOn.RS_integ_const (c: ℝ) (I: BoundedInterval) {α:ℝ → ℝ} (hα: Monotone α) :
+  RS_integ (fun _ ↦ c) I α = c * α[I]ₗ := by
+  sorry
+
 lemma RS_integral_bound_upper_of_bounded {f:ℝ → ℝ} {M:ℝ} {I: BoundedInterval}
   (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) {α:ℝ → ℝ} (hα:Monotone α)
   : M * α[I]ₗ ∈ (PiecewiseConstantOn.RS_integ · I α) '' {g | MajorizesOn g f I ∧ PiecewiseConstantOn g I} := by

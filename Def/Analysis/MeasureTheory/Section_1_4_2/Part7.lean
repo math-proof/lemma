@@ -4,7 +4,7 @@ public import Instance.Analysis.MeasureTheory.Section_1_4_1.Part4
 public import Theorem.Analysis.MeasureTheory.Section_1_4_2.Part5
 
 
-public section
+@[expose] public section
 
 def ConcreteSigmaAlgebra.measurableSpace {X: Type*} (B: ConcreteSigmaAlgebra X) : MeasurableSpace X := {
   MeasurableSet' := B.measurable

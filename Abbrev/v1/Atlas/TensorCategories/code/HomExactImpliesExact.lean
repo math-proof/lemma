@@ -12,7 +12,8 @@ module
 
 public import Class.v1.Atlas.TensorCategories.code.ModuleFunctorDefs
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ModuleFunctorDefs
-public import Structure.v1.Atlas.TensorCategories.code.HomExactImpliesExact.Part2
+public import Def.v1.Atlas.TensorCategories.code.HomExactImpliesExact
+public import Structure.CategoryTheory.ModuleInternalHomData.Function_Function.All_SimeqOTimes.All_Function_IHom.All_GgEqIHomEquivS
 @[expose] public section
 
 set_option maxHeartbeats 800000

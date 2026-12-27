@@ -24,7 +24,10 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec17AbelJacobi.Part3
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec17AbelJacobi.Part3
+public import Structure.Lec17AbelJacobi.AbelianGroupScheme.Scheme.ToScheme_SpecC.IsProperStructureMorphism.SmoothStructureMorphism.SpecC_ToScheme.EqGgIdentitySectionStructureMorphismIdSpecC
+public import Structure.Lec17AbelJacobi.IrreducibleCompleteCurve.TypeInstCommRingInstIsDomainInstIsDedekind
+public import Structure.Lec17AbelJacobi.CurveMorphism.FunctionCoordinateRingS
 
 @[expose] public section
 

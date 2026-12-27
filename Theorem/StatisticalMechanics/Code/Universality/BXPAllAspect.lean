@@ -101,7 +101,8 @@ theorem bxa_connectedWithin_restrict {ω : ConfigSpace (Sym2 (Site 2))}
   have hpsupp : ∀ z ∈ p.support, z ∈ S := by
     intro z hz
     have hz' : z ∈ (w.map (SimpleGraph.Embedding.induce S).toHom).support := hz
-    simp only [SimpleGraph.Walk.support_map, List.mem_map] at hz'
+    have hs := SimpleGraph.Walk.support_map (SimpleGraph.Embedding.induce S).toHom w
+    have hz' := List.mem_map.mp ((congrArg (fun l => z ∈ l) hs).mp hz')
     obtain ⟨a, _, rfl⟩ := hz'
     exact a.2
   

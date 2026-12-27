@@ -40,6 +40,8 @@ variable (k : Type*) [Field k]
          (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra k 𝔤]
          (D : Type*) [Ring D] [Algebra k D]
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 def rho_phi {M : Type*} [AddCommGroup M] [Module k M] [Module D M]
     (_W : WeaklyEquivDModule k G D M)
     (lieAction_phi : 𝔤 →ₗ[k] Module.End k M)

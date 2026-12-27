@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GibbsSimplexInfinite
+import all Def.StatisticalMechanics.Code.Ising.DLR
+import all Def.StatisticalMechanics.Code.Ising.GibbsSimplexInfinite.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme

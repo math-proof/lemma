@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.DctDifferential.Part2
+import all Def.StatisticalMechanics.Code.Percolation.DctDifferential.Part3
+import all Def.StatisticalMechanics.Code.Percolation.DctDifferential.Part4
+import all Def.StatisticalMechanics.Code.Percolation.DctItem2
+import all Def.StatisticalMechanics.Code.Percolation.Sharpness
 public import Theorem.StatisticalMechanics.Code.Percolation.DctSurfacePartition.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly
 public import Theorem.StatisticalMechanics.Code.Percolation.Sharpness.Part2

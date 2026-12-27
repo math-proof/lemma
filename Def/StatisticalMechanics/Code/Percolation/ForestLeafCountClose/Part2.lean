@@ -32,6 +32,7 @@ variable {d : ℕ}
 
 namespace Flc2Witness
 
+@[expose]
 def pathE (a b : Fin 2) : Prop := (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0)
 
 end Flc2Witness

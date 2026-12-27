@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Ising.KWGeometricDual
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFiniteDuality
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part3
 open Finset Set SimpleGraph

@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.TensorCategories.code.ExactModuleCatEquiv.Part3
-import Class.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part4
+import Class.CategoryTheory.ModuleSubcategory.Type.Category.MonoidalCategory.Type.Category.LeftModuleCategoryStruct.Function_Prop
 import Def.v1.Atlas.TensorCategories.code.InternalHomEssSurjInstance.Part2
 import Instance.InternalHomEssSurj.Type.Type
 open CategoryTheory CategoryTheory.InternalHomEssSurjInst

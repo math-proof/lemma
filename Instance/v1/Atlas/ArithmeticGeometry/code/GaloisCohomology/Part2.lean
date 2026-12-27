@@ -22,7 +22,7 @@ namespace GaloisCohomology
 
 namespace CrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
 /-- The zero element of `CrossedHom G A`. -/
 instance : Zero (CrossedHom G A) := ⟨zero⟩

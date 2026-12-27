@@ -29,6 +29,7 @@ open AlgebraicTopology
 noncomputable section
 
 /-- The pair short exact sequence `0 → C_*(A) → C_*(X) → C_*(X)/C_*(A) → 0`. -/
+@[expose]
 def pairSES (X : Type) [TopologicalSpace X] (A : Set X) :
     ShortComplex (ChainComplex AddCommGrpCat ℕ) :=
   ShortComplex.mk (inclChain X A) (cokernel.π (inclChain X A)) (cokernel.condition _)

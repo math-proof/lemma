@@ -16,18 +16,20 @@ public import Mathlib
 
 open Manifold
 
-open scoped ContDiff
+open scoped ContDiff MatrixGroups
 
-/-- Definition 18.4 (Complex structure): a `ComplexStructure` on a topological space
+/-
+Definition 18.4 (Complex structure): a `ComplexStructure` on a topological space
 `X` is a `ChartedSpace ℂ X` together with the property that `X` is a real-analytic
-manifold modelled on `ℂ` (i.e., the transition maps between charts are holomorphic). -/
+manifold modelled on `ℂ` (i.e., the transition maps between charts are holomorphic).
+-/
 
 
 namespace Def1811
 
 /-- The reduction-mod-`N` group homomorphism `SL₂(ℤ) → SL₂(ℤ/Nℤ)`. -/
 noncomputable def SL2_reductionMod (N : ℕ) : SL(2, ℤ) →* SL(2, ZMod N) :=
-  SpecialLinearGroup.map (Int.castRingHom (ZMod N))
+  Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N))
 
 /-- Definition 18.11: the principal congruence subgroup `Γ(N) ⊆ SL₂(ℤ)`, consisting of
 matrices congruent to the identity modulo `N`. -/

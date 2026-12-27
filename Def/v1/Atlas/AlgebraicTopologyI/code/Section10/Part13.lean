@@ -49,7 +49,7 @@ sphere of the appropriate dimension, as objects of `TopCat`. -/
 noncomputable def bdryToSphereIso (n : ℕ) :
     TopCat.of ↥(diskBoundarySubset (n + 2)) ≅ TopCat.of (Sphere (n + 1)) where
   hom := TopCat.ofHom ⟨fun ⟨⟨x, _⟩, hsp⟩ => ⟨x, hsp⟩,
-    Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _⟩
+    by fun_prop⟩
   inv := TopCat.ofHom ⟨fun ⟨x, hsp⟩ => ⟨⟨x, Metric.sphere_subset_closedBall hsp⟩, hsp⟩,
     Continuous.subtype_mk (Continuous.subtype_mk continuous_subtype_val _) _⟩
   hom_inv_id := by apply TopCat.hom_ext; apply ContinuousMap.ext; intro ⟨⟨_, _⟩, _⟩; rfl

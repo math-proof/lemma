@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry
+import all Def.StatisticalMechanics.Code.Universality.KestenHalf
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangClose.Part2
 public import Theorem.StatisticalMechanics.Code.TwoDim.SelfDualDichotomy
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry
@@ -24,16 +26,24 @@ open StatMech.Lattice StatMech.Universality
 
 
 @[simp] theorem zrs_sideFamily_zero (base : Set (ConfigSpace (Sym2 (Site 2)))) :
-    zrs_sideFamily base 0 = base := rfl
+    zrs_sideFamily base 0 = base := by
+  unfold zrs_sideFamily
+  rfl
 
 @[simp] theorem zrs_sideFamily_one (base : Set (ConfigSpace (Sym2 (Site 2)))) :
-    zrs_sideFamily base 1 = zrs_rot (zrs_rot base) := rfl
+    zrs_sideFamily base 1 = zrs_rot (zrs_rot base) := by
+  unfold zrs_sideFamily
+  rfl
 
 @[simp] theorem zrs_sideFamily_two (base : Set (ConfigSpace (Sym2 (Site 2)))) :
-    zrs_sideFamily base 2 = zrs_rot base := rfl
+    zrs_sideFamily base 2 = zrs_rot base := by
+  unfold zrs_sideFamily
+  rfl
 
 @[simp] theorem zrs_sideFamily_three (base : Set (ConfigSpace (Sym2 (Site 2)))) :
-    zrs_sideFamily base 3 = zrs_rot (zrs_rot (zrs_rot base)) := rfl
+    zrs_sideFamily base 3 = zrs_rot (zrs_rot (zrs_rot base)) := by
+  unfold zrs_sideFamily
+  rfl
 
 
 theorem zrs_sideFamily_isIncreasing {base : Set (ConfigSpace (Sym2 (Site 2)))}

@@ -95,6 +95,7 @@ def liftNatTrans {M : 𝒞} {G' : 𝒞 ⥤ AddCommGrpCat.{v}} (c : G'.obj M) :
     change (ConcreteCategory.hom (G'.map ((yoneda.map g).app (Opposite.op M) φ))) c =
       (ConcreteCategory.hom (G'.map g)) ((ConcreteCategory.hom (G'.map φ)) c)
     simp only [yoneda_map_app]; rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
+    rfl
 
 end AcyclicModels
 end

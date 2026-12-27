@@ -2,7 +2,7 @@
  * Relocate one `structure` declaration to its canonical path.
  *
  *   node scripts/structureMove.js --structure <name|@line> \
- *     [--to <Module.Path>] [--dry-run|--no-build|--build-all] <file.lean>
+ *     [--to <Module.Path>] [--no-prune] [--dry-run|--no-build|--build-all|--allow-existing-errors|--batch-baseline] <file.lean>
  *
  * A file may contain several structure declarations, so this moves one AST
  * declaration (plus its docstring/attributes) together with all of its fields
@@ -14,8 +14,11 @@
  * library folders and `open` commands do not supply one, so a top-level
  * declaration stays top-level. Destination imports are compile-verified and
  * minimized with `prune_import.js`; if the initial destination does not
- * elaborate, no import is removed.
+ * elaborate, no import is removed. --no-prune keeps the source imports
+ * and skips the minimizer. The selected build checks still run on a move.
  */
+import { baselineCheck, batchBaselineCheck, applyMoveEdits } from "./moveVerification.js";
+import { get_lake_path, get_lean_env } from "../server/lean/echo2vue.js";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -23,7 +26,7 @@ import { spawnSync } from "node:child_process";
 import { importEntries, minimizeImportsCompiled } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { cls } from "./lemmaSection.js";
-import { compileForDefPath, unwrappedCommand } from "./defPath.js";
+import { unwrappedCommand } from "./defPath.js";
 import {
   collapseBlankRun,
   ensureImport,
@@ -33,10 +36,9 @@ import {
   isImportOnly,
   moveContext,
   normalizeModuleHeader,
-  precedingDocLine,
   pruneEmptyParents,
 } from "./defMove.js";
-import { structureLayout, structurePaths } from "./structurePath.js";
+import { parseStructureSource, structureLayout, structurePaths } from "./structurePath.js";
 
 function selectorMatches(info, selector) {
   if (!selector) return false;
@@ -45,7 +47,8 @@ function selectorMatches(info, selector) {
 }
 
 function findStructure(abs, source, selector) {
-  const report = structurePaths(abs, { source });
+  const parsed = parseStructureSource(source);
+  const report = structurePaths(abs, { source, parsed });
   const matches = report.structures.filter((info) => selectorMatches(info, selector));
   if (!selector && report.structures.length === 1) matches.push(report.structures[0]);
   if (matches.length !== 1) {
@@ -56,7 +59,7 @@ function findStructure(abs, source, selector) {
       `--structure must match exactly one declaration (matched ${matches.length}); available: ${choices}`,
     );
   }
-  return { info: matches[0], report };
+  return { info: matches[0], report, parsed };
 }
 
 function toTargetRel(argument) {
@@ -81,12 +84,15 @@ function isPrivateStructure(block) {
 /**
  * @param {string} filePath source `.lean`
  * @param {string} selector structure name, short name, or `@<line>`
- * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean, to?: string }} [options]
+ * @param {{ dryRun?: boolean, noPrune?: boolean, build?: boolean, buildAll?: boolean, to?: string }} [options]
  */
 export function moveStructure(filePath, selector, options = {}) {
+  const baseline = options.batchBaseline ? batchBaselineCheck : options.allowExistingErrors ? baselineCheck : null;
+  if (baseline && (options.build === false || options.buildAll))
+    throw Error("Baseline verification requires targeted builds");
   const abs = path.resolve(filePath);
   const source = fs.readFileSync(abs, "utf8");
-  const { info } = findStructure(abs, source, selector);
+  const { info, parsed, report } = findStructure(abs, source, selector);
   if (!info.expected && !options.to) {
     return { moved: false, reason: "could not classify a canonical path", info };
   }
@@ -99,7 +105,7 @@ export function moveStructure(filePath, selector, options = {}) {
     throw new Error(`${targetRel} already exists; merge that file or choose --to <Module.Path>`);
   }
 
-  const ast = compileForDefPath(source);
+  const { ast, masked, docs } = parsed;
   const children = ast.args || [];
   const index = children.findIndex((command) => {
     const declaration = unwrappedCommand(command);
@@ -108,16 +114,23 @@ export function moveStructure(filePath, selector, options = {}) {
   if (index < 0) throw new Error(`structure ${selector} not found at line ${info.line}`);
 
   const lines = source.split("\n");
-  const docLine = precedingDocLine(children, index);
-  const nextLine = nextStructureLine(source, children[index]);
+  const offset = lines.slice(0, children[index].line - 1).reduce((n, l) => n + l.length + 1, 0);
+  const doc = docs.findLast(d => d.end + 2 <= offset);
+  const docLine = doc && source[doc.start - 1] === "-" && !masked.slice(doc.end + 2, offset).trim()
+    ? source.slice(0, doc.start - 3).split("\n").length : null;
+  const nextLine = nextStructureLine(masked, children[index]);
   const { startIdx, endIdx, block } = extractDefBlock(source, children[index].line, docLine, nextLine);
   const context = moveContext(children, index, source);
   const hoistOpens = context.topOpens.length > 0;
   const plainOpens = hoistOpens ? context.topOpens : [];
   const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;
+  const groups = context.variableScopes;
   const bodyBlock = [
-    ...bodyOpens.map((open) => `${open} in`),
+    ...context.universes,
+    ...bodyOpens,
+    ...groups.flatMap((group, i) => i ? ["section", ...group] : group),
     block.trimEnd(),
+    ...groups.slice(1).map(() => "end"),
   ].join("\n");
   const namespace = context.namespace || info.namespace;
   const trimmedBlock = namespace
@@ -148,17 +161,31 @@ export function moveStructure(filePath, selector, options = {}) {
     targetSource = targetLines.join("\n");
   }
   if (plainOpens.length) targetSource = insertPreambleOpens(targetSource, plainOpens);
-  const initialTargetText = normalizeModuleHeader(
+  // Keep upstream notices on either side of the module command. Use the
+  // original text so nested license blocks and links survive retirement.
+  const maskedLines = masked.split("\n");
+  const header = [];
+  for (let i = 0; i < startIdx; i++) {
+    const command = maskedLines[i].trim();
+    if (command === "module") continue;
+    if (command) break;
+    header.push(lines[i]);
+  }
+  const notices = header.join("\n").trimEnd();
+  const initialTargetText = (notices ? notices + "\n\n" : "") + normalizeModuleHeader(
     (targetSource.trimEnd() + "\n\n" + trimmedBlock).trimEnd() + "\n",
   );
-  const targetPrune = minimizeImportsCompiled(initialTargetText, {
-    module: targetModule,
-    probeName: path.basename(targetRel),
-  });
+  const targetPrune = options.noPrune
+    ? { source: initialTargetText, removed: [], verified: false }
+    : minimizeImportsCompiled(initialTargetText, {
+        module: targetModule,
+        probeName: path.basename(targetRel),
+      });
   const targetText = targetPrune.source;
   const targetImports = importEntries(targetText).map((entry) => entry.module);
 
-  const retire = !isPrivate && isImportOnly(newSource);
+  const retire = !isPrivate && report.structures.length === 1 &&
+    isImportOnly(newSource, text => parseStructureSource(text).ast);
   const callers = retire ? expandImportOnlyModule(sourceModule, sourceWithImport) : null;
   if (retire && !callers) {
     throw new Error(`Cannot retire ${sourceModule}: an importer uses an import form that cannot be rewritten`);
@@ -171,48 +198,41 @@ export function moveStructure(filePath, selector, options = {}) {
       ...(callers ?? []),
       { abs, original: source, updated: callers ? null : sourceWithImport },
     ];
-    const applied = [];
+    const direct = baseline
+      ? callers ?? expandImportOnlyModule(sourceModule, source)?.map(e => ({ ...e, updated: e.original }))
+      : [];
+    if (!direct) throw Error("Cannot safely enumerate direct importers");
+    const check = baseline?.(sourceModule, direct);
     try {
-      for (const edit of edits) {
-        if (edit.updated === null) {
-          fs.unlinkSync(edit.abs);
-        } else {
-          fs.mkdirSync(path.dirname(edit.abs), { recursive: true });
-          fs.writeFileSync(edit.abs, edit.updated, "utf8");
+      applyMoveEdits(edits, () => {
+        if (check) {
+          check(callers ? [targetModule] : [targetModule, sourceModule]);
+          buildResult = { ok: true, status: 0, output: "", baseline: true };
+          return;
         }
-        applied.push(edit);
-      }
-      if (options.build !== false) {
-        const modules = [
-          targetModule,
-          ...(callers ? callers.map((caller) => caller.module) : [sourceModule]),
-        ];
-        const result = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
-          cwd: REPO_ROOT,
-          env: { ...process.env, LEAN_NUM_THREADS: '2' },
-          encoding: "utf8",
-          maxBuffer: 200 * 1024 * 1024,
-        });
-        buildResult = {
-          ok: result.status === 0,
-          status: result.status,
-          output: [result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n"),
-        };
-        if (!buildResult.ok) {
-          throw new Error(`lake build failed; restoring the original files.\n${buildResult.output}`);
+        if (options.build !== false) {
+          const modules = [
+            targetModule,
+            ...(callers ? callers.map((caller) => caller.module) : [sourceModule]),
+          ];
+          const result = spawnSync(get_lake_path(), options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
+            cwd: REPO_ROOT,
+            env: { ...get_lean_env(REPO_ROOT), LEAN_NUM_THREADS: '2' },
+            encoding: "utf8",
+            maxBuffer: 200 * 1024 * 1024,
+          });
+          buildResult = {
+            ok: result.status === 0,
+            status: result.status,
+            output: [result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n"),
+          };
+          if (!buildResult.ok) {
+            throw new Error(`lake build failed; restoring the original files.\n${buildResult.output}`);
+          }
         }
-      }
+      });
     } catch (error) {
-      for (const edit of applied.reverse()) {
-        if (edit.original === null) {
-          if (fileExists(edit.abs)) fs.unlinkSync(edit.abs);
-        } else {
-          fs.writeFileSync(edit.abs, edit.original, "utf8");
-        }
-      }
-      if (applied.some((edit) => edit.abs === targetAbs && edit.original === null)) {
-        pruneEmptyParents(path.dirname(targetAbs));
-      }
+      if (!fileExists(targetAbs)) pruneEmptyParents(path.dirname(targetAbs));
       throw error;
     }
     if (callers) pruneEmptyParents(path.dirname(abs));
@@ -227,6 +247,7 @@ export function moveStructure(filePath, selector, options = {}) {
     block: trimmedBlock,
     imports: targetImports,
     removedImports: targetPrune.removed,
+    noPrune: !!options.noPrune,
     pruneVerified: targetPrune.verified,
     retired: callers !== null,
     callers: callers?.map((caller) => caller.file) ?? [],
@@ -246,6 +267,7 @@ function renderMove(report) {
       ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}`
       : "  build: skipped",
   ];
+  if (report.noPrune) out.push("  imports: kept (pruning skipped)");
   if (report.retired) {
     out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
     for (const caller of report.callers) {
@@ -262,7 +284,7 @@ function cli() {
   try {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
-      if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all") {
+      if (arg === "--no-prune" || arg === "--dry-run" || arg === "--no-build" || arg === "--build-all" || arg === "--allow-existing-errors" || arg === "--batch-baseline") {
         options.set(arg, true);
       } else if (arg === "--structure" || arg === "--to") {
         const value = argv[++i];
@@ -276,12 +298,15 @@ function cli() {
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/structureMove.js --structure <name|@line> [--to <Module.Path>] [--dry-run|--no-build|--build-all] <file.lean>",
+        "Usage: node scripts/structureMove.js --structure <name|@line> [--to <Module.Path>] [--no-prune] [--dry-run|--no-build|--build-all|--allow-existing-errors|--batch-baseline] <file.lean>",
       );
     }
     const report = moveStructure(file, options.get("--structure"), {
       dryRun: options.has("--dry-run"),
+      noPrune: options.has("--no-prune"),
       build: !options.has("--no-build"),
+      batchBaseline: options.has("--batch-baseline"),
+      allowExistingErrors: options.has("--allow-existing-errors"),
       buildAll: options.has("--build-all"),
       to: options.get("--to"),
     });

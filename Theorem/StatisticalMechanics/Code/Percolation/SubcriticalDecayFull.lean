@@ -47,7 +47,7 @@ theorem bernoulli_translationInvariant (p : NNReal) (hp : p ≤ 1) [Countable E]
   rw [shift_eq_piCongrLeft]
   have h := Measure.infinitePi_map_piCongrLeft (μ := fun _ : E => bernoulliMeasure p hp)
     (MulAction.toPerm (β := E) g)
-  simpa only [bernoulliProductMeasure] using h
+  exact h
 
 end TranslationInvariance
 end Percolation

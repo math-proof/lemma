@@ -266,7 +266,7 @@ public theorem schwarz_pick
     have hne : (1 : ℂ) + conj z * (0 : ℂ) ≠ 0 := by simp
     have hdiv := hnum.div hden hne
     simp only [zero_add, mul_zero, add_zero, one_pow, mul_one] at hdiv
-    convert hdiv using 1
+    convert hdiv using 1 <;> try rfl
     ring
   have hd_map : HasDerivAt (mobiusMap (h z)) (1 / (1 - conj (h z) * h z)) (h z) := by
     have hne : (1 : ℂ) - conj (h z) * h z ≠ 0 := one_sub_conj_mul_ne_zero hhz_norm hhz_norm
@@ -280,7 +280,7 @@ public theorem schwarz_pick
       exact h
     have hdiv := hnum.div hden hne
     simp only [sub_self, zero_mul, sub_zero, one_mul] at hdiv
-    convert hdiv using 1
+    convert hdiv using 1 <;> try rfl
     rw [one_div, sq]
     field_simp [hne]
   have hd_at_z : DifferentiableAt ℂ h z := hd.differentiableAt (isOpen_ball.mem_nhds hz)

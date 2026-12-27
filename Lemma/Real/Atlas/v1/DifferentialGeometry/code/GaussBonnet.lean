@@ -1,6 +1,19 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Structure.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part7
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Int.Cast.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part4
+public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
+public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
+public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
+public import Def.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part6
+public import Structure.GaussBonnetBoundary.GeodesicTriangleRegion.DiscRegion.EqNumCornersToDiscRegion3.Real.Real.Real.EqTotalGeodesicCurvatureToDiscRegion0.EqExteriorAnglesToDiscRegionCastSymmCorners_eq0SubPiAngle₁.EqExteriorAnglesToDiscRegionCastSymmCorners_eq1SubPiAngle₂.EqExteriorAnglesToDiscRegionCastSymmCorners_eq2SubPiAngle₃
 open Finset Real CombinatorialGaussBonnet GaussBonnetBoundary
 
 

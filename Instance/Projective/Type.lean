@@ -1,6 +1,22 @@
 module
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
-public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part2
+public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
+public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+public import Abbrev.v1.Atlas.TensorCategories.code.FiniteAbelianCategoryDef
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+public import Mathlib.CategoryTheory.Limits.Preserves.Finite
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.CategoryTheory.Simple
+public import Mathlib.CategoryTheory.Preadditive.Schur
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.CategoryTheory.Noetherian
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory
+public import Class.CategoryTheory.ExactModuleCategory.QuasiFrobeniusProperty.Type.Category
 @[expose] public section
 
 

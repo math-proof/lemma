@@ -1,4 +1,7 @@
 module
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part8
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part9
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part10
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -27,7 +30,7 @@ namespace MetaMathlibExt
 theorem zagBlockMiddle_val {n : ℕ} (a b c : Fin n)
     (hab : a < b) (hbc : b < c) :
     (zagBlockMiddle a b c hab hbc : ℕ) = a + (c - b) :=
-  rfl
+  by unfold zagBlockMiddle; rfl
 
 theorem zagBlockMiddle_bounds {n : ℕ} (a b c : Fin n)
     (hab : a < b) (hbc : b < c) :
@@ -155,7 +158,8 @@ theorem zagBlockSwap_mul_reverse {n : ℕ} (a b c : Fin n)
 theorem zagBlockSwap_inv_val {n : ℕ} (a b c p : Fin n)
     (hab : a < b) (hbc : b < c) :
     ((zagBlockSwap a b c hab hbc)⁻¹ p : ℕ) =
-      zagBlockUnswapNat a b c p :=
+      zagBlockUnswapNat a b c p := by
+  unfold zagBlockSwap
   rfl
 
 end MetaMathlibExt

@@ -19,7 +19,8 @@ public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Analysis.Convex.Birkhoff
-public import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part5
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part4
+public import Structure.Matchings.PartialMatching.TypeBPathData.FinsetProdFinS.FinsetProdFinS.SubsetRemovedEdges.DisjointAddedEdges.SubsetRemovedSDiffEdgesS.SubsetAddedSDiffEdgesS.ChainVertex.EqChainVertexEdgesEncodingVertexUnionSDiffEdges_RemovedAdded.FinsetProdFinS.EqRemovedCanonRemoved.FinsetProdFinS.EqAddedCanonAdded.EqCanonRemovedSDiffChainVertexEdgesS.EqCanonAddedSDiffChainVertexEdgesS.FinsetProdFinS.EqMatchingSymDiff.EqCanonSymDiffUnionSDiffS
 
 @[expose] public section
 

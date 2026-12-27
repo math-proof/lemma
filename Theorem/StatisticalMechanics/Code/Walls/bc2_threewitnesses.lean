@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeane.Part2
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc2_threewitnesses
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part3
 public import Def.StatisticalMechanics.Code.Walls.bc2_threewitnesses

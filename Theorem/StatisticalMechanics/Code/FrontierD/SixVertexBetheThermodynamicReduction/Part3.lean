@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part3
 open Finset Matrix Filter Topology
@@ -63,7 +67,7 @@ theorem sixVertexFixedChargeRatio_tendsto_iff_logRatio
   constructor
   · intro h
     have hlog := (Real.continuousAt_log (Real.exp_ne_zero L)).tendsto.comp h
-    simpa [sixVertexFixedChargeLogRatio] using hlog
+    simpa [sixVertexFixedChargeLogRatio] using! hlog
   · intro h
     have hexp := Real.continuous_exp.continuousAt.tendsto.comp h
     apply hexp.congr'

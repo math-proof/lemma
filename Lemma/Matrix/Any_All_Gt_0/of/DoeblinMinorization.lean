@@ -9,7 +9,10 @@ import Def.Probability.Process.StochasticProcessTypes
 import Instance.ClosedUnderAdd.Return_times
 import Instance.StochasticVec.VecMul
 import Instance.StochasticVec.Type.uniform_distribution
-import Class.Probability.Process.StochasticProcessTypes.Part4
+import Instance.Probability.Process.StochasticProcessTypes
+import Class.DoeblinMinorization.Type.Fintype.Matrix.RowStochastic
+import Class.Stationary.Type.Fintype.Function_Real.Matrix
+import Class.GeometricMixing.Type.Fintype.DecidableEq.Matrix.RowStochastic
 
 
 @[path]

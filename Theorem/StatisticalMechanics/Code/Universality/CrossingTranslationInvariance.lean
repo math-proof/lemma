@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance
 public import Theorem.StatisticalMechanics.Code.Universality.RSWAspectInduction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWBxpAssembly.Part2
 public import Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance
@@ -28,7 +29,9 @@ open StatMech.RSW.Strip
 
 
 @[simp] theorem sym2Congr_apply {α β : Type*} (e : α ≃ β) (x : Sym2 α) :
-    sym2Congr e x = Sym2.map e x := rfl
+    sym2Congr e x = Sym2.map e x := by
+  unfold sym2Congr
+  rfl
 
 
 end Universality

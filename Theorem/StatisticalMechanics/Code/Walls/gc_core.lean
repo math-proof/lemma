@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Walls.gc_core
+import all Def.StatisticalMechanics.Code.Walls.ghc_urselleqgap
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4

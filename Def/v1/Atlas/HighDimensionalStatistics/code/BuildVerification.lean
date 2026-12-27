@@ -10,7 +10,9 @@ public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Thm_3_3
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Thm_4_4
 public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Thm_5_9
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter10.Schwartz_Repr.Part2
-public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3
+public import Mathlib.Analysis.Distribution.TemperedDistribution
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter12.MicrolocalAnalysis.Part3
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter16.Props
 

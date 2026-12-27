@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section13.Part2
-open Finset BigOperators Set Metric
+open CategoryTheory Finset BigOperators Set Metric
 
 
 public section

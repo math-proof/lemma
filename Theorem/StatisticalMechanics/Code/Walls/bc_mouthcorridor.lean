@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc_mouthcorridor
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bkm_dccstepopen

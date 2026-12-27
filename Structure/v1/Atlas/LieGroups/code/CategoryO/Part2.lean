@@ -19,9 +19,12 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import Def.v1.Atlas.LieGroups.code.CategoryO.Part2
+public import Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part3
 
 
 public noncomputable section
+
+open TriangularDecomposition
 
 variable (R : Type*) [CommRing R]
 
@@ -76,7 +79,7 @@ structure RootSystemWithReflections
   generated_by_reflections : ∀ w : wg.W, ∃ (n : ℕ) (αs : Fin n → Δ.𝔥 →ₗ[R] R),
     (∀ i, αs i ∈ allRoots) ∧
     w = (List.ofFn (fun i => reflection (αs i))).prod
-  ρ_eq_half_sum : (2 : R) • wg.ρ = rd.sumPosRoots
+  ρ_eq_half_sum : (2 : R) • wg.ρ = PositiveRootData.sumPosRoots rd
 
 end CategoryOResults
 end

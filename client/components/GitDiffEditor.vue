@@ -26,7 +26,7 @@
               <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
               <td class="code old" :class="[displayKind(item), { empty: !item.row.left }]"><template v-if="intraSegments(item, 'left')"><span v-for="(s, si) in intraSegments(item, 'left')" :key="si" :class="{ 'intra-del': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.left ? item.row.left.text : '' }}</template></td>
               <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === shownBlockGIdx }">
-                <div v-if="isBlockStart(i) && item.gIdx === shownBlockGIdx" class="blk-actions"
+                <div v-if="canEditRight && isBlockStart(i) && item.gIdx === shownBlockGIdx" class="blk-actions"
                      :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
                   <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="revertBlock">
                     <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
@@ -201,6 +201,7 @@ const self = new Vue({
       this.$parent?.pickPathFile?.(path);
     },
     stageBlock() {
+      if (!this.canEditRight) return;
       const p = this.$parent;
       const f = p?.selectedEntry;
       if (f) p?.SourceControl?.stageFile?.(f);
@@ -254,6 +255,7 @@ const self = new Vue({
       return { start, end };
     },
     revertBlock() {
+      if (!this.canEditRight) return;
       const range = this.blockRangeFor(this.shownBlockGIdx);
       if (!range) return;
       const next = { ...this.revertedRows };
@@ -272,6 +274,7 @@ const self = new Vue({
       p.showNotice?.('Block reverted in editor — save to write it to disk.', 'ok');
     },
     onRightInput(item, event) {
+      if (!this.canEditRight) return;
       if (this.isReverted(item.gIdx)) {
         const next = { ...this.revertedRows };
         delete next[item.gIdx];

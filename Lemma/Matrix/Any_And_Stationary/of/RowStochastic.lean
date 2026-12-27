@@ -5,7 +5,15 @@ public import Lemma.Matrix.VecMul.Continuous
 public import Lemma.Matrix.NormOfL1Sub.le.Div2Add
 public import Lemma.Matrix.StochasticVecCesaroAverage
 public import Lemma.Matrix.IsCompactSimplex
-public import Class.Probability.Process.StochasticProcessTypes.Part4
+public import Mathlib.Analysis.Normed.Lp.WithLp
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Data.Matrix.Basic
+public import Class.Data.Set.Add
+public import Class.Data.Nat.GCD.Intfunc
+public import Instance.Probability.Process.StochasticProcessTypes
+public import Class.DoeblinMinorization.Type.Fintype.Matrix.RowStochastic
+public import Class.Stationary.Type.Fintype.Function_Real.Matrix
+public import Class.GeometricMixing.Type.Fintype.DecidableEq.Matrix.RowStochastic
 open WithLp Matrix Metric Topology Function PiLp
 open scoped Matrix BigOperators Topology NNReal
 set_option maxHeartbeats 800000

@@ -2,6 +2,7 @@
 module
 
 public import Def.CPythonListsort.Code.Equivalence.Minrun.Part2
+public import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.MinrunInitResults
 public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
 public import Mathlib
 public import Structure.CPythonListsort.Code.Equivalence.MinrunResults

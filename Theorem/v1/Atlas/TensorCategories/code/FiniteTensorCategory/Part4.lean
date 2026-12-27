@@ -41,7 +41,8 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part12
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part6
+public import Class.CategoryTheory.HasRegularObjectRegularity.Type.Category.MonoidalCategory.HasRegularObject
 public import Theorem.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part3
 
 @[expose] public section

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.IsingSharpnessFull
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Sharpness.ClaimIsing.Part2
@@ -48,7 +49,7 @@ theorem susceptibility_self_consistent_sl [DecidableEq V] (τ : V → V → ℝ)
     ∑ z ∈ Λ, τ o z ≤ (S.card : ℝ) + simonConst S simWeight boundaryTargets * χbar := by
   classical
   
-  rw [← Finset.sum_inter_add_sum_diff Λ S (τ o)]
+  rw [← Finset.sum_inter_add_sum_sdiff Λ S (τ o)]
   refine add_le_add hSbound ?_
   
   calc ∑ z ∈ Λ \ S, τ o z

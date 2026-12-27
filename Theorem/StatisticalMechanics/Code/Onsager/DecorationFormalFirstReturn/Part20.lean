@@ -1,4 +1,22 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part17
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part20
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part3
+import all Abbrev.Onsager.Type.Nat.Ons_Dart.Nat
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalSeries
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalExternal
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part2
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part4
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part10
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part11
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part12
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part15
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part16
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part18
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part19
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part21
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part21
 
@@ -342,25 +360,23 @@ theorem ons_decFormalRootedLog_eq_log_subst
   exact ons_decFormalRootedLogCoeff_eq_log_subst L a b d m
 
 theorem ons_powerSeries_deriv_deriv_log :
-    PowerSeries.derivative ℂ
-        (PowerSeries.derivative ℂ (PowerSeries.log ℂ)) =
-      -((PowerSeries.derivative ℂ (PowerSeries.log ℂ)) ^ 2) := by
+    PowerSeries.derivative
+        (PowerSeries.derivative (PowerSeries.log ℂ)) =
+      -((PowerSeries.derivative (PowerSeries.log ℂ)) ^ 2) := by
   open PowerSeries in
     rw [deriv_log]
   ext n
   rw [PowerSeries.coeff_derivative, PowerSeries.coeff_mk, map_neg,
     pow_two, PowerSeries.coeff_mul]
   simp only [PowerSeries.coeff_mk]
-  have hsum : (∑ p ∈ Finset.antidiagonal n,
-      (algebraMap ℚ ℂ) ((-1 : ℚ) ^ p.1) *
-        (algebraMap ℚ ℂ) ((-1 : ℚ) ^ p.2)) =
+  have hsum : (∑ p ∈ Finset.HasAntidiagonal.antidiagonal n,
+      (-1 : ℂ) ^ p.1 * (-1 : ℂ) ^ p.2) =
       (n + 1 : ℂ) * ((-1 : ℂ) ^ n) := by
     calc
-      _ = ∑ p ∈ Finset.antidiagonal n, ((-1 : ℂ) ^ n) := by
+      _ = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, ((-1 : ℂ) ^ n) := by
         apply Finset.sum_congr rfl
         intro p hp
-        rw [← map_mul, ← pow_add, Finset.mem_antidiagonal.mp hp]
-        simp
+        rw [← pow_add, Finset.HasAntidiagonal.mem_antidiagonal.mp hp]
       _ = _ := by simp
   rw [hsum]
   push_cast
@@ -371,22 +387,22 @@ theorem ons_powerSeries_exp_log :
     PowerSeries.subst (PowerSeries.log ℂ) (PowerSeries.exp ℂ) =
       1 + PowerSeries.X := by
   let F := PowerSeries.subst (PowerSeries.log ℂ) (PowerSeries.exp ℂ)
-  let G := PowerSeries.derivative ℂ (PowerSeries.log ℂ)
-  have hchain : PowerSeries.derivative ℂ F = F * G := by
+  let G := PowerSeries.derivative (PowerSeries.log ℂ)
+  have hchain : PowerSeries.derivative F = F * G := by
     dsimp only [F, G]
-    rw [PowerSeries.derivative_subst ℂ PowerSeries.HasSubst.log,
+    rw [PowerSeries.derivative_subst PowerSeries.HasSubst.log,
       PowerSeries.derivative_exp]
-  have hG : PowerSeries.derivative ℂ G = -(G ^ 2) :=
+  have hG : PowerSeries.derivative G = -(G ^ 2) :=
     ons_powerSeries_deriv_deriv_log
   have hsecond :
-      PowerSeries.derivative ℂ (PowerSeries.derivative ℂ F) = 0 := by
+      PowerSeries.derivative (PowerSeries.derivative F) = 0 := by
     calc
-      PowerSeries.derivative ℂ (PowerSeries.derivative ℂ F) =
-          PowerSeries.derivative ℂ (F * G) := by rw [hchain]
-      _ = PowerSeries.derivative ℂ F * G +
-          F * PowerSeries.derivative ℂ G := by
+      PowerSeries.derivative (PowerSeries.derivative F) =
+          PowerSeries.derivative (F * G) := by rw [hchain]
+      _ = PowerSeries.derivative F * G +
+          F * PowerSeries.derivative G := by
             simpa [smul_eq_mul, add_comm, mul_comm] using
-              Derivation.leibniz (PowerSeries.derivative ℂ) F G
+              Derivation.leibniz (PowerSeries.derivative) F G
       _ = (F * G) * G + F * (-(G ^ 2)) := by rw [hchain, hG]
       _ = 0 := by ring
   have hcF : PowerSeries.constantCoeff F = 1 := by
@@ -404,9 +420,9 @@ theorem ons_powerSeries_exp_log :
     rw [PowerSeries.deriv_log]
     simp
   have hcDF :
-      PowerSeries.constantCoeff (PowerSeries.derivative ℂ F) = 1 := by
+      PowerSeries.constantCoeff (PowerSeries.derivative F) = 1 := by
     rw [hchain, map_mul, hcF, hcG, mul_one]
-  have hDF : PowerSeries.derivative ℂ F = 1 := by
+  have hDF : PowerSeries.derivative F = 1 := by
     apply PowerSeries.derivative.ext
     · rw [hsecond]
       simp
@@ -504,7 +520,7 @@ lemma prod_coeff (e : Fin 2 →₀ ℕ) :
     · by_cases hq : q 0 = 0
       · exfalso
         apply hne
-        have hadd := Finset.mem_antidiagonal.mp hpq
+        have hadd := Finset.HasAntidiagonal.mem_antidiagonal.mp hpq
         dsimp only [target]
         apply Prod.ext
         · ext i
@@ -524,7 +540,7 @@ lemma prod_coeff (e : Fin 2 →₀ ℕ) :
   · intro hnot
     exfalso
     apply hnot
-    rw [Finset.mem_antidiagonal]
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
     exact fin2_exp e
 
 lemma add_coeff (e : Fin 2 →₀ ℕ) :
@@ -563,7 +579,7 @@ lemma add_coeff (e : Fin 2 →₀ ℕ) :
         exact_mod_cast Nat.factorial_ne_zero (e 0 + e 1)
       field_simp [h0, h1, hs]
       exact heq
-    · rw [Finset.mem_antidiagonal]
+    · rw [Finset.HasAntidiagonal.mem_antidiagonal]
   · intro n hn
     have hcoe :
         (MvPowerSeries.X (0 : Fin 2) + MvPowerSeries.X (1 : Fin 2)) ^ n =
@@ -573,7 +589,7 @@ lemma add_coeff (e : Fin 2 →₀ ℕ) :
     rw [hcoe, MvPolynomial.coeff_coe, MvPolynomial.coeff_add_pow]
     rw [if_neg]
     simp
-    rw [Finset.mem_antidiagonal]
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
     exact fun h ↦ hn h.symm
 
 lemma biv_exp :
@@ -622,18 +638,18 @@ theorem ons_powerSeries_subst_exp_add_of_constantCoeff_zero
   have hv0 : MvPowerSeries.HasSubst
       (fun _ : Unit ↦
         (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) ℂ)) := by
-    simpa only using
+    exact
       (PowerSeries.hasSubst_iff.mp (PowerSeries.HasSubst.X (0 : Fin 2)))
   have hv1 : MvPowerSeries.HasSubst
       (fun _ : Unit ↦
         (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) ℂ)) := by
-    simpa only using
+    exact
       (PowerSeries.hasSubst_iff.mp (PowerSeries.HasSubst.X (1 : Fin 2)))
   have hvadd : MvPowerSeries.HasSubst
       (fun _ : Unit ↦
         ((MvPowerSeries.X (0 : Fin 2) + MvPowerSeries.X (1 : Fin 2)) :
           MvPowerSeries (Fin 2) ℂ)) := by
-    simpa only using PowerSeries.hasSubst_iff.mp
+    exact PowerSeries.hasSubst_iff.mp
       ((PowerSeries.HasSubst.X (0 : Fin 2)).add
         (PowerSeries.HasSubst.X (1 : Fin 2)))
   rw [MvPowerSeries.subst_comp_subst_apply hv0 hv,
@@ -696,7 +712,7 @@ theorem ons_decFormalRoot_coeff_eq_zero_of_external_ge_two
   apply Finset.sum_eq_zero
   rintro ⟨p, q⟩ hpq
   have hadd := congrArg (fun x : ons_DecEdge L →₀ ℕ ↦
-    x s(d, ons_dartRev L d)) (Finset.mem_antidiagonal.mp hpq)
+    x s(d, ons_dartRev L d)) (Finset.HasAntidiagonal.mem_antidiagonal.mp hpq)
   simp only [Finsupp.add_apply] at hadd
   by_cases hp : p s(d, ons_dartRev L d) = 0
   · have hq : 1 < q s(d, ons_dartRev L d) := by omega

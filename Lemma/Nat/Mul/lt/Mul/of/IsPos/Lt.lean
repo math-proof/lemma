@@ -4,9 +4,8 @@ public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2_api
 public import Abbrev.Analysis.Section_2_3.Part2
 public import Instance.HomogeneousPow.Nat
-public import Lemma.Nat.EqAddMulAddMulS
+public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
 open Chapter2.Nat Nat
-public section
 
 
 /--
@@ -16,19 +15,14 @@ public section
 private lemma main
   {a b c: Chapter2.Nat}
 -- given
-  (h: a < b)
-  (hc: c.IsPos) :
+  (h₀ : a < b)
+  (h₁ : c.IsPos) :
 -- imply
   a * c < b * c := by
 -- proof
-    rw [lt_iff_add_pos] at h
-    choose d hdpos hd using h
-    replace hd := congr($hd * c)
-    rw [EqAddMulAddMulS] at hd
-    have hdcpos : (d * c).IsPos := pos_mul_pos hdpos hc
-    rw [lt_iff_add_pos]
-    use d * c
+  rw [← GtIffLt] at h₀ ⊢
+  exact Mul.gt.Mul.of.IsPos.Gt h₀ h₁
 
 
 -- created on 2026-10-22
--- updated on 2026-11-30
+-- updated on 2026-12-27

@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part4
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
@@ -18,6 +19,8 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
+namespace GaloisCohomology
+
 section PrincipalCrossedHom
 
 variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
@@ -46,6 +49,8 @@ def principalCrossedHomSubgroup (G A : Type*) [Group G] [AddCommGroup A]
       simp only [CrossedHom.neg_apply, smul_neg]
       rw [← hP]
       abel⟩
+
+variable [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A] [ContinuousSMul G A]
 
 /-- The principal continuous crossed hom $\sigma \mapsto \sigma \cdot P - P$ associated to
 $P \in A$, viewed as a `ContCrossedHom`. -/
@@ -77,3 +82,4 @@ def contPrincipalCrossedHomSubgroup (G A : Type*) [Group G] [AddCommGroup A]
       abel⟩
 
 end PrincipalCrossedHom
+end GaloisCohomology

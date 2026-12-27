@@ -59,6 +59,7 @@ homogeneous basis index type is finite (`finiteBasis`), and those types
 are empty above `bound` (`emptyAbove`). Edge 6 turns exactly these two
 hypotheses into finite support; the polynomial adds no further
 mathematics. -/
+@[expose]
 noncomputable def multigradedPoincarePolynomial {K : Type u} [Field K] {n : ℕ}
     {M : Type u} [AddCommGroup M]
     [Module (MvPolynomial (Fin n) K) M] [Module K M]
@@ -76,5 +77,7 @@ noncomputable def multigradedPoincarePolynomial {K : Type u} [Field K] {n : ℕ}
     have h : Function.HasFiniteSupport (multigradedPoincareCoefficients data) :=
       multigradedPoincareCoefficients_hasFiniteSupport_of_finiteResolution data
         bound finiteBasis emptyAbove
+    unfold Function.HasFiniteSupport at h
+    exact h))
 
 end MetaMathlibExt

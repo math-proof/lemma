@@ -8,7 +8,7 @@
     </div>
 
     <!-- Open Editors (own SFC; order comes from vscode.vue's editorTabs) -->
-    <OpenEditors :tabs="editorTabs"
+    <OpenEditors :read-only="self.$parent?.readOnly !== false" :tabs="editorTabs"
                  :open="openEditorsOpen"
                  :missing-paths="missingPaths"
                  :search-editor-active="searchEditorActive"
@@ -25,7 +25,7 @@
         <span class="caret" :class="{ collapsed: !explorerRootOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
         <span class="gt-label ex-root-name">{{ explorerRootName || 'lean' }}</span>
         <div class="group-actions" @click.stop>
-          <button class="icon-btn" title="New File..." @click="startNewFile"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
+          <button v-if="self.$parent?.readOnly === false" class="icon-btn" title="New File..." @click="startNewFile"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
           <button class="icon-btn" title="Refresh Explorer" @click="refresh"><span class="codicon codicon-refresh" aria-hidden="true"></span></button>
           <button class="icon-btn" title="Collapse Folders in Explorer" @click="collapseExplorerFolders"><span class="codicon codicon-collapse-all" aria-hidden="true"></span></button>
         </div>
@@ -388,6 +388,7 @@ const self = new Vue({
     /* Delete key on the focused Explorer row. Mirrors VSCode's permanent
        delete confirmation; the actual removal is a server operation. */
     async deleteFocusedRow() {
+      if (this.$parent?.readOnly !== false) return;
       const path = this.explorerFocusPath;
       if (!path) return;
       const row = this.explorerRows.find((r) => r.path === path);
@@ -464,6 +465,7 @@ const self = new Vue({
       if (this.$parent) this.$parent.openEditorsOpen = open;
     },
     startNewFile() {
+      if (this.$parent?.readOnly !== false) return;
       this.newFileActive = true;
       this.newFileDraft = '';
       this.$nextTick(() => {
@@ -476,6 +478,7 @@ const self = new Vue({
       this.newFileDraft = '';
     },
     async createNewFile() {
+      if (this.$parent?.readOnly !== false) return;
       const p = this.newFileDraft.trim().replace(/^\.?\//, '');
       if (!p) { this.cancelNewFile(); return; }
       this.newFileActive = false;

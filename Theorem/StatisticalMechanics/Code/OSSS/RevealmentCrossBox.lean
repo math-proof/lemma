@@ -92,7 +92,7 @@ theorem reachOpen_crosses {d k : ℕ} (hk : 1 ≤ k) {endU endV : E → Site d}
       have hadje : (hypercubicLattice d).Adj x y := by
         rcases hxy with ⟨hU, hV⟩ | ⟨hU, hV⟩
         · rw [← hU, ← hV]; exact hadj e
-        · rw [← hU, ← hV]; exact ((hypercubicLattice d).symm (hadj e))
+        · rw [← hU, ← hV]; exact (hadj e).symm
       by_cases hyin : y ∈ box d (k - 1)
       · obtain ⟨w, hw, hreach⟩ := ih hyin hb
         exact ⟨w, hw, ReachOpen.step e hopen hxy hreach⟩

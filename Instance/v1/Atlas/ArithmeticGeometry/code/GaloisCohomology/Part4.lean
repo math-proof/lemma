@@ -22,7 +22,7 @@ public import Structure.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part2
 open groupCohomology
 
 
-namespace ContCrossedHom
+namespace GaloisCohomology.ContCrossedHom
 
 variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
     [TopologicalSpace G] [TopologicalSpace A]
@@ -34,4 +34,4 @@ instance : FunLike (ContCrossedHom G A) G A where
     cases f; cases g; simp only [mk.injEq]
     exact CrossedHom.ext (fun x => congrFun h x)
 
-end ContCrossedHom
+end GaloisCohomology.ContCrossedHom

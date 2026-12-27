@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKErgodicFull
 public import Theorem.StatisticalMechanics.Code.Foundations.WeakConvergence
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7

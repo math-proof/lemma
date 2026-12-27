@@ -32,6 +32,7 @@ set_option maxRecDepth 4000
 set_option maxHeartbeats 800000
 
 
+@[expose]
 def bcor_reflEquiv : Site 2 ≃ Site 2 where
   toFun := bcor_reflFun
   invFun := bcor_reflFun

@@ -97,7 +97,7 @@ public theorem mergeGetmem_growth_intermediate_free
 -- proof
   refine
     { exactState := rfl
-      invariant := mergeFreemem_tempStorageInv state hInv
+      invariant := mergeFreemem_tempStorageInv hInv
       allocedPreserved := ?_
       valuesModePreserved := ?_
       backingTransition := ?_ }
@@ -318,7 +318,7 @@ public theorem mergeGetmem_reused_storage_valid
 -- imply
   let result := mergeGetmem state need; result.state = state ∧ result.outcome = .reused ∧ MergeGetmemStoragePost state need result := by
 -- proof
-  rw [mergeGetmem_reused state need hReuse]
+  rw [mergeGetmem_reused hReuse]
   refine ⟨rfl, rfl, ?_⟩
   refine
     { outcome := Or.inl rfl
@@ -357,8 +357,8 @@ public theorem mergeGetmem_grown_storage_valid
   let result := mergeGetmem state need; result.outcome = .grown ∧ result.state.alloced = need ∧ result.state.a.backing = .heap ∧ result.state.a.cells.size = need.toNat ∧ result.state.a.physicalSlots = state.a.multiplier * need.toNat ∧ result.state.a.physicalSlots ≤ PY_SSIZE_T_MAX / PY_OBJECT_PTR_BYTES ∧ result.state.alloced.Nonnegative ∧ MergeGetmemIntermediateFree state (mergeFreemem state) ∧ MergeGetmemStoragePost state need result := by
 -- proof
   have hIntermediate := mergeGetmem_growth_intermediate_free state hInv hLive
-  have hGrown := mergeGetmem_grown state need hGrowth hLimit
-  have hPhysical := mergeGetmem_grown_physicalSlots state need hGrowth hLimit
+  have hGrown := mergeGetmem_grown hGrowth hLimit
+  have hPhysical := mergeGetmem_grown_physicalSlots hGrowth hLimit
   have hPhysicalBound := physicalSlots_le_of_allocationLimit state.a need hLimit
   rcases hGrown with
     ⟨hOutcome, hAlloced, hBacking, hValues, hCells⟩

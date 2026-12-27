@@ -1,17 +1,24 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
-import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety.Part2
-import Def.CPythonListsort.Code.Assembly.TopLevelErasureHi
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
+public import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety.Part2
+public import Def.CPythonListsort.Code.Assembly.TopLevelErasureHi
+public import Def.CPythonListsort.Code.Assembly.MergeAtSafety.Part3
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasureHi
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasureHelpers
+public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeAt
+public section
+open CPythonListsort
 
 
 namespace CPythonListsort
+open AccessTrace TempRangeInBounds MergeAtStableFrame
 
 variable {κ : Type u} {ν : Type v}
 /--
 [topLevelErase_bind_reachable](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasure.lean)
 -/
-@[path]
 private lemma topLevelErase_bind_reachable
   {α β : Type*}
   (traced : TraceResult α) (raw : Option α)
@@ -28,11 +35,11 @@ private lemma topLevelErase_bind_reachable
 end CPythonListsort
 
 namespace CPythonListsort
+open AccessTrace TempRangeInBounds MergeAtStableFrame
 
 /--
 [erase_mergeLoLoopTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasure.lean)
 -/
-@[path]
 lemma erase_mergeLoLoopTraced
   {κ : Type u}
   {ν : Type v}
@@ -51,16 +58,16 @@ lemma erase_mergeLoLoopTraced
       split
       · rfl
       · apply topLevelErase_bind_reachable
-        (TraceResult.tempPayloadRead? machine.state.a
-          (Int.ofNat machine.aPos))
-        (mergeLoTempRead? machine.state.a machine.aPos)
-        _ _ ((TraceResult.erase_tempPayloadRead _ _).trans
-          (mergeTempRead_ofNat _ _))
+          (TraceResult.tempPayloadRead? machine.state.a
+            (Int.ofNat machine.aPos))
+          (mergeLoTempRead? machine.state.a machine.aPos)
+          _ _ ((TraceResult.erase_tempPayloadRead).trans
+            (mergeTempRead_ofNat))
         intro firstA _
         apply topLevelErase_bind_reachable
           (TraceResult.sortSliceKeysRead? machine.state.data machine.bPos)
           (machine.state.data.read? machine.bPos)
-          _ _ (TraceResult.erase_sortSliceKeysRead _ _)
+          _ _ (TraceResult.erase_sortSliceKeysRead)
         intro firstB _
         by_cases hcompare :
           iflt machine.state.key_compare firstB.key firstA.key = true
@@ -68,50 +75,50 @@ lemma erase_mergeLoLoopTraced
           apply topLevelErase_bind_reachable
             (mergeLoCopyBIncrTraced? machine)
             (mergeLoCopyBIncr? machine)
-            _ _ (erase_mergeLoCopyBIncrTraced machine)
+            _ _ (erase_mergeLoCopyBIncrTraced)
           intro nextMachine _
           by_cases hfinished : nextMachine.nb = 0
           · simp only [hfinished, if_true]
-            exact erase_mergeLoSucceedTraced _
+            exact erase_mergeLoSucceedTraced
           · simp only [hfinished, if_false]
             by_cases hthreshold :
               mergeLoCountAtLeastWord (bCount + 1)
                 nextMachine.minGallop = true
             · simp only [hthreshold, if_true]
-              exact ih _ _
+              exact ih
             · simp only [hthreshold]
-              exact ih _ _
+              exact ih
         · simp only [hcompare]
           apply topLevelErase_bind_reachable
             (mergeLoCopyAIncrTraced? machine)
             (mergeLoCopyAIncr? machine)
-            _ _ (erase_mergeLoCopyAIncrTraced machine)
+            _ _ (erase_mergeLoCopyAIncrTraced)
           intro nextMachine _
           by_cases hfinished : nextMachine.na = 1
           · simp only [hfinished, if_true]
-            exact erase_mergeLoCopyBTraced _
+            exact erase_mergeLoCopyBTraced
           · simp only [hfinished, if_false]
             by_cases hthreshold :
               mergeLoCountAtLeastWord (aCount + 1)
                 nextMachine.minGallop = true
             · simp only [hthreshold, if_true]
-              exact ih _ _
+              exact ih
             · simp only [hthreshold]
-              exact ih _ _
+              exact ih
     | galloping =>
       simp only [mergeLoLoopTraced?, mergeLoLoop?]
       apply erase_mergeLoGallopRoundTraced
       intro nextMachine aCount bCount
-      split <;> exact ih _ _
+      split <;> exact ih
 
 end CPythonListsort
 
 namespace CPythonListsort
+open AccessTrace TempRangeInBounds MergeAtStableFrame
 
 /--
 [erase_mergeLoTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasure.lean)
 -/
-@[path]
 lemma erase_mergeLoTraced
   {κ : Type u}
   {ν : Type v}
@@ -134,8 +141,7 @@ lemma erase_mergeLoTraced
           (mergeGetmem state (BitVec.ofNat 64 na)).state 0 ssa)
         (mergeLoMemcpyDataToTemp? .initialDataToTemp rfl na
           (mergeGetmem state (BitVec.ofNat 64 na)).state 0 ssa)
-        _ _ (erase_mergeLoInitialDataToTempTraced na
-          (mergeGetmem state (BitVec.ofNat 64 na)).state 0 ssa)
+        _ _ (erase_mergeLoInitialDataToTempTraced)
       intro copied _
       let machine : MergeLoMachine κ ν :=
         { state := copied
@@ -148,27 +154,27 @@ lemma erase_mergeLoTraced
       apply topLevelErase_bind_reachable
         (mergeLoCopyBIncrTraced? machine)
         (mergeLoCopyBIncr? machine)
-        _ _ (erase_mergeLoCopyBIncrTraced machine)
+        _ _ (erase_mergeLoCopyBIncrTraced)
       intro nextMachine _
       by_cases hfinishedB : nextMachine.nb = 0
       · simp only [hfinishedB, if_true]
-        exact erase_mergeLoSucceedTraced _
+        exact erase_mergeLoSucceedTraced
       · simp only [hfinishedB, if_false]
         by_cases hfinishedA : nextMachine.na = 1
         · simp only [hfinishedA, if_true]
-          exact erase_mergeLoCopyBTraced _
+          exact erase_mergeLoCopyBTraced
         · simp only [hfinishedA, if_false]
-          exact erase_mergeLoLoopTraced _ _ _
+          exact erase_mergeLoLoopTraced
   · rfl
 
 end CPythonListsort
 
 namespace CPythonListsort
+open AccessTrace TempRangeInBounds MergeAtStableFrame
 
 /--
 [erase_finishMergeAtPreparationTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasure.lean)
 -/
-@[path]
 lemma erase_finishMergeAtPreparationTraced
   {κ : Type u}
   {ν : Type v}
@@ -192,11 +198,11 @@ lemma erase_finishMergeAtPreparationTraced
 end CPythonListsort
 
 namespace CPythonListsort
+open AccessTrace TempRangeInBounds MergeAtStableFrame
 
 /--
 [erase_mergeAtTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasure.lean)
 -/
-@[path]
 lemma erase_mergeAtTraced
   {κ : Type u}
   {ν : Type v}
@@ -208,11 +214,11 @@ lemma erase_mergeAtTraced
   unfold mergeAtTraced? mergeAt?
   rw [TraceResult.erase_bind, erase_prepareMergeAtTraced]
   cases hprepared : prepareMergeAt? state i with
-  | none => simp
+  | none => rfl
   | some prepared =>
     simp only [Option.bind_some,
       mergeAt_bindOptionAcross_some]
-    exact erase_finishMergeAtPreparationTraced prepared
+    exact erase_finishMergeAtPreparationTraced
 
 end CPythonListsort
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.vbgtriangle
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part5

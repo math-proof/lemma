@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part11
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part11

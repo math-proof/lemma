@@ -20,7 +20,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Data.Finsupp.Interval
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part4
+public import Structure.HodgeMathlib.IsDifferentialOperator.Nat.All_FunctionMultiIndex_FunctionDiffFormS_Add_1.All_ImpGtMultiIndexDegree_OrderAll_EqCoeff.All_FunctionMultiIndex_FunctionDiffFormS_Add_1.All_Eq_Sum_Coeff_PartialDeriv.All_Eq_Add.All_Eq_SMul
 
 @[expose] public section
 

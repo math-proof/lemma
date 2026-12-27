@@ -27,7 +27,8 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.NoncommRing
 public import Def.Algebra.Lie.LeviDecomposition.Part15
 public import Lemma.Fin.EqSum_SMul.of.Basis
-public import Abbrev.Algebra.Lie.Ado.Part2
+public import Def.Algebra.Lie.Ado.Part6
+public import Abbrev.LandmarkWanted.LieIdeal.LieIdeal
 
 
 public section

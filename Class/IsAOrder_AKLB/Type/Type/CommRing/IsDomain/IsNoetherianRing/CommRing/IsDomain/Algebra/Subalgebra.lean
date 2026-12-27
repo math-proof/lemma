@@ -1,0 +1,30 @@
+module
+public import Mathlib.RingTheory.Conductor
+public import Mathlib.NumberTheory.KummerDedekind
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.FractionalIdeal.Extended
+public import Mathlib.RingTheory.FractionalIdeal.Inverse
+public import Mathlib.RingTheory.Localization.LocalizationLocalization
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.Algebra.Module.Lattice
+public import Mathlib.Tactic.LinearCombination
+public import Def.v1.Atlas.NumberTheoryI.code.ConductorOrders.Part2
+@[expose] public section
+open Ideal Polynomial Algebra IsDedekindDomain nonZeroDivisors
+
+
+class IsAOrder_AKLB (A : Type*) (L : Type*)
+    [CommRing A] [IsDomain A] [IsNoetherianRing A]
+    [CommRing L] [IsDomain L] [Algebra A L]
+    (O : Subalgebra A L) : Prop where
+  fg : (O.toSubmodule).FG
+  spans : ∀ (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+    [Algebra K L] [IsScalarTower A K L],
+    Submodule.span K (Set.range (Subtype.val : O → L)) = ⊤

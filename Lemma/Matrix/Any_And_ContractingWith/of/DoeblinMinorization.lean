@@ -1,5 +1,13 @@
 import Lemma.Matrix.VecMul_SMul.eq.SMul_VecMul
-import Class.Probability.Process.StochasticProcessTypes.Part4
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Data.Matrix.Basic
+import Class.Data.Set.Add
+import Class.Data.Nat.GCD.Intfunc
+import Instance.Probability.Process.StochasticProcessTypes
+import Class.DoeblinMinorization.Type.Fintype.Matrix.RowStochastic
+import Class.Stationary.Type.Fintype.Function_Real.Matrix
+import Class.GeometricMixing.Type.Fintype.DecidableEq.Matrix.RowStochastic
 import Lemma.Matrix.VecMul_Broadcast.eq.FunMulSum
 import Lemma.Matrix.LeNormOfL1SubVecMulS.of.RowStochastic
 import Lemma.Matrix.OfL1.eq.SMul

@@ -13,7 +13,7 @@ open SimpleGraph
 set_option linter.unusedVariables false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/BoxCrossGraph.lean -/
 /-

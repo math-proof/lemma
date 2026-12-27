@@ -12,7 +12,7 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part6
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section10.lean -/
 /-
@@ -29,6 +29,11 @@ open AlgebraicTopology Set
 noncomputable section
 
 attribute [instance] subspaceChainInclusion_mono
+section SecondIsoAbstract
+
+variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞]
+  {𝒜 ℬ 𝒳 : 𝒞} (φ : 𝒜 ⟶ 𝒳) (ψ : ℬ ⟶ 𝒳)
+
 
 /-- **Abstract second isomorphism theorem.** *For morphisms `φ : 𝒜 → 𝒳` and `ψ : ℬ → 𝒳` in
 an abelian category, there is a canonical isomorphism*
@@ -44,20 +49,8 @@ def secondIsoOfMorphisms :
   inv_hom_id := secondIso_fwd_inv_id φ ψ
 
 end SecondIsoAbstract
-
-
-/-- The concrete forward map for the second isomorphism applied to chain complexes:
-`C^{\{A, B\}}_*(X) → C_*(B, A ∩ B)`. -/
-
 end
-
-/-- **Theorem 10.2 (Excision).** *Let `(X, A, U)` be an excisive triple, meaning
-`closure U ⊆ interior A`. Then for every `n`, the pair inclusion*
-$$(X \setminus U,\; A \setminus U) \hookrightarrow (X, A)$$
-*induces an isomorphism on relative singular homology*
-$$H_n(X \setminus U,\; A \setminus U;\, \mathbb{Z}) \;\xrightarrow{\sim}\; H_n(X, A;\, \mathbb{Z}).$$
-
-Proved by passing to small chains via the locality principle and the second isomorphism. -/
+end Excision
 
 namespace SphereHomology
 

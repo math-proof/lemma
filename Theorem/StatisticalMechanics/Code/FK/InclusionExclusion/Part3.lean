@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.InclusionExclusion.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Inequalities.IncreasingEvent.Part2
 public import Def.StatisticalMechanics.Code.FK.InclusionExclusion.Part3

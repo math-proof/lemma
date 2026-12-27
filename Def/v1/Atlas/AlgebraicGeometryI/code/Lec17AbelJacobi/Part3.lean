@@ -24,7 +24,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec17AbelJacobi.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec17AbelJacobi.Part2
+public import Structure.Lec17AbelJacobi.PeriodLatticeData.Nat.SubmoduleIntFunctionFinGenusComplex
 
 @[expose] public section
 

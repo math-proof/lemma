@@ -1,4 +1,6 @@
 module
+import Mathlib.Topology.Algebra.OpenSubgroup
+import all Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part8
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
@@ -6,6 +8,7 @@ public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.SeparableClosure
 public import Instance.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
 open groupCohomology
+open scoped Classical
 
 
 public section
@@ -44,7 +47,6 @@ noncomputable def galoisContinuousSMul (k : Type*) [Field k] (W : WeierstrassCur
   match P with
   | .zero =>
     exact ⟨⊥, IntermediateField.instFiniteSubtypeMemBot k, fun σ _ => by
-      simp only [MulAction.mem_stabilizer_iff]
       show WeierstrassCurve.Affine.Point.map σ.toAlgHom .zero = .zero
       exact WeierstrassCurve.Affine.Point.map_zero σ.toAlgHom⟩
   | .some x y h =>
@@ -52,14 +54,13 @@ noncomputable def galoisContinuousSMul (k : Type*) [Field k] (W : WeierstrassCur
       IntermediateField.finiteDimensional_adjoin (fun z _ =>
         isAlgebraic_iff_isIntegral.mp ((AlgebraicClosure.isAlgebraic k).isAlgebraic z)),
       fun σ hσ => ?_⟩
-    simp only [MulAction.mem_stabilizer_iff]
     show WeierstrassCurve.Affine.Point.map σ.toAlgHom (.some x y h) = .some x y h
     have hσ' := (IntermediateField.mem_fixingSubgroup_iff _ σ).mp hσ
     have hx : σ x = x :=
       hσ' x (IntermediateField.subset_adjoin k _ (Set.mem_insert x {y}))
     have hy : σ y = y :=
       hσ' y (IntermediateField.subset_adjoin k _ (Set.mem_insert_iff.mpr (Or.inr rfl)))
-    simp only [WeierstrassCurve.Affine.Point.map_some, AlgEquiv.toAlgHom_eq_coe,
-      AlgHom.coe_coe, hx, hy]
+    rw [WeierstrassCurve.Affine.Point.map_some]
+    congr 1 <;> assumption
 
 end PrincipalCrossedHom

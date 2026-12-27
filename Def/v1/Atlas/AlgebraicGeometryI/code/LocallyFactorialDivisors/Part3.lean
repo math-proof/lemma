@@ -32,6 +32,8 @@ open IsDedekindDomain
 namespace LocallyFactorialDivisors
 
 attribute [instance] HeightOnePrime.isPrime
+variable {R : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- The Cartier-to-Weil map: send a Cartier divisor (a unit fractional ideal) to
 its associated Weil divisor. -/

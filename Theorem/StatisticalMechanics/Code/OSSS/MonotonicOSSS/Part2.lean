@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative.Part4
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.Coding.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.CovLowerBound
 public import Theorem.StatisticalMechanics.Code.FK.FKG

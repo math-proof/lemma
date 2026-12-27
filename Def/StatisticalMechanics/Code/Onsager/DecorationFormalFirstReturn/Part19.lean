@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
-public import Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part4
+public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part18
+public import Abbrev.Onsager.Type.Nat.Ons_Dart.Nat
 
 
 public section

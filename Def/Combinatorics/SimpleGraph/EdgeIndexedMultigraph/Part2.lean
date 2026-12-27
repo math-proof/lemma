@@ -42,7 +42,12 @@ namespace IndexedWalk
 /-- Forget edge identities in an indexed walk. -/
 def toWalk {u v : V} : M.IndexedWalk u v → M.underlying.Walk u v
   | .nil w => .nil
-  | .cons e he p => .cons (M.underlying_adj.mpr ⟨e, he⟩) p.toWalk
+  | .cons e he p => .cons (by
+      rw [underlying, fromEdgeSet_adj]
+      refine ⟨⟨e, he⟩, ?_⟩
+      intro huv
+      subst_vars
+      exact M.loopless e _ he) p.toWalk
 
 end IndexedWalk
 

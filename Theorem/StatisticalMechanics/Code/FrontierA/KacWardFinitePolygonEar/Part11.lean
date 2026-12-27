@@ -156,8 +156,13 @@ theorem KWFiniteSimplePolygon.earDecomposition_three
       h01, h12] using hzero
   have htriangle : KWVectorEarDecomposition [x, y, z] :=
     .triangle x y z hx hy hz hsum hcross
-  simpa only [KWFiniteSimplePolygon.edgeList, List.ofFn_succ,
-    List.ofFn_zero, Fin.isValue, x, y, z] using htriangle
+  have hlist : polygon.edgeList =
+      [polygon.edgeVector 0, polygon.edgeVector 1,
+        polygon.edgeVector 2] := by
+    unfold KWFiniteSimplePolygon.edgeList
+    simp [List.ofFn_succ, List.ofFn_zero]
+  rw [hlist]
+  simpa [x, y, z] using htriangle
 
 
 theorem KWFiniteSimplePolygon.earDecomposition_of_exists_removable

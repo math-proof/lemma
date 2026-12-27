@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part7
@@ -21,7 +26,7 @@ open List
 
 @[simp]
 theorem hexHW_bridge_decomp_apply (bs : {bs : List HexBridge // StrictDecreasingWidths bs}) :
-    (hexHW_bridge_decomp bs : List (ℕ × ℤ)) = bridgeRecompose bs.1 := rfl
+    (hexHW_bridge_decomp bs : List (ℕ × ℤ)) = bridgeRecompose bs.1 := by unfold hexHW_bridge_decomp; rfl
 
 
 theorem hexHW_bridge_decomp_symm_apply (γ : {γ : List (ℕ × ℤ) // hexHW_IsValidWalk γ}) :

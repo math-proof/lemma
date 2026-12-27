@@ -25,8 +25,8 @@ theorem erg_map_eq_of_translated_converges {E : Type*} [Countable E]
     (μ : ℕ → ProbabilityMeasure (ConfigSpace E)) (ν : ProbabilityMeasure (ConfigSpace E))
     {T : ConfigSpace E → ConfigSpace E} (hT : Continuous T)
     (hconv : WeakConvergesTo μ ν)
-    (hshift : WeakConvergesTo (fun n => (μ n).map hT.measurable.aemeasurable) ν) :
-    ν.map hT.measurable.aemeasurable = ν :=
+    (hshift : WeakConvergesTo (fun n => (μ n).map T) ν) :
+    ν.map T = ν :=
   tendsto_nhds_unique
     (ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous μ ν hconv hT) hshift
 
@@ -35,10 +35,10 @@ theorem erg_measure_map_eq_of_translated_converges {E : Type*} [Countable E]
     (μ : ℕ → ProbabilityMeasure (ConfigSpace E)) (ν : ProbabilityMeasure (ConfigSpace E))
     {T : ConfigSpace E → ConfigSpace E} (hT : Continuous T)
     (hconv : WeakConvergesTo μ ν)
-    (hshift : WeakConvergesTo (fun n => (μ n).map hT.measurable.aemeasurable) ν) :
+    (hshift : WeakConvergesTo (fun n => (μ n).map T) ν) :
     Measure.map T (ν : Measure (ConfigSpace E)) = (ν : Measure (ConfigSpace E)) := by
   have h := erg_map_eq_of_translated_converges μ ν hT hconv hshift
-  have h2 : ((ν.map hT.measurable.aemeasurable : ProbabilityMeasure (ConfigSpace E))
+  have h2 : ((ν.map T : ProbabilityMeasure (ConfigSpace E))
       : Measure (ConfigSpace E)) = (ν : Measure (ConfigSpace E)) := by rw [h]
   rwa [ProbabilityMeasure.toMeasure_map] at h2
 

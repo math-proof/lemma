@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareBoxClusterUnion
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareHoleFill.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareHoleFill.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoxGraphPath.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareBoxClusterUnion
@@ -80,11 +82,12 @@ theorem box_walk_reachable_in_squareBoxClusterUnion
   let wl := w.map incl
   have hsupport : ∀ z ∈ wl.support, z ∈ squareBoxClusterUnion omega n := by
     intro z hz
-    rw [Walk.support_map] at hz
+    unfold wl at hz
+    erw [Walk.support_map] at hz
     obtain ⟨u, hu, huz⟩ := List.mem_map.mp hz
     subst z
-    simpa [incl] using box_subset_squareBoxClusterUnion omega n u.2
-  simpa [wl, incl] using walk_induce_reachable (hypercubicLattice 2)
+    simpa [incl] using! box_subset_squareBoxClusterUnion omega n u.2
+  simpa [wl, incl] using! walk_induce_reachable (hypercubicLattice 2)
     (squareBoxClusterUnion omega n) wl hsupport
     (box_subset_squareBoxClusterUnion omega n hx)
     (box_subset_squareBoxClusterUnion omega n hy)

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardArf.Part5
 public import Mathlib
 public import Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardArf.Part5
 open scoped BigOperators
@@ -20,6 +21,6 @@ namespace StatMech.FrontierA
 @[simp] theorem surfaceTwistedSectorSquare_eq_sq {g : Nat}
     (weight : SurfaceHomology g → Real) (lambda : SurfaceSpinStructure g) :
     surfaceTwistedSectorSquare weight lambda =
-      surfaceTwistedSectorRoot weight lambda ^ 2 := rfl
+      surfaceTwistedSectorRoot weight lambda ^ 2 := by unfold surfaceTwistedSectorSquare; rfl
 
 end StatMech.FrontierA

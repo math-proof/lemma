@@ -25,7 +25,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
 public import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
 public import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
 public import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
-public import Class.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part3
+public import Class.CategoryTheory.HasDistinguishedInvertible.IsQuasiHopfAlgebra.Type.Type.Field.Ring.Algebra
 
 @[expose] public section
 

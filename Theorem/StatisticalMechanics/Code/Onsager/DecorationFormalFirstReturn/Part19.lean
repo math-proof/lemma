@@ -1,4 +1,9 @@
 module
+import all Abbrev.Onsager.Type.Nat.Ons_Dart.Nat
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalSeries
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part11
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part19
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part20
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part20
 

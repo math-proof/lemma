@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.Enumerative.Partition.PentagonalJacobi
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.Basics.Part8
 public import Def.Combinatorics.Enumerative.Partition.PentagonalJacobi

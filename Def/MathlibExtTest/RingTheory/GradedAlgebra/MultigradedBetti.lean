@@ -3,7 +3,8 @@
 module
 
 public import Def.RingTheory.GradedAlgebra.MultigradedBetti.Part2
-public import Abbrev.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedBetti.Part2
+public import Abbrev.MetaMathlibExtTest.ProjectiveResolution
+public import Abbrev.MetaMathlibExtTest.FunctionNatType
 
 @[expose] public section
 

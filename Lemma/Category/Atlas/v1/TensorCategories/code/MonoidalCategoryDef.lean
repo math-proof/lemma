@@ -1,6 +1,14 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.MonoidalCategoryDef.Part3
+import Mathlib.CategoryTheory.Monoidal.Category
+import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+import Mathlib.CategoryTheory.Monoidal.Functor
+import Mathlib.CategoryTheory.Monoidal.Opposite
+import Mathlib.CategoryTheory.Endomorphism
+import Mathlib.CategoryTheory.Equivalence
+import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+import Def.v1.Atlas.TensorCategories.code.MonoidalCategoryDef.Part4
+import Abbrev.TensorCategories.TypeMax.Type
 open CategoryTheory MonoidalCategory Category TensorCategories
 open CategoryTheory MonoidalCategory MonoidalOpposite
 
@@ -8,7 +16,6 @@ open CategoryTheory MonoidalCategory MonoidalOpposite
 /--
 [Definition_1_1_1.pentagon](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_1_1.pentagon
   {C : Type u}
   [Category.{v} C]
@@ -24,7 +31,6 @@ namespace TensorCategories
 /--
 [Definition_1_2_6_pentagon](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_2_6_pentagon
   {C : Type u}
   [Category.{v} C]
@@ -42,7 +48,6 @@ namespace TensorCategories
 /--
 [Definition_1_2_6_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_2_6_triangle
   {C : Type u}
   [Category.{v} C]
@@ -60,7 +65,6 @@ namespace TensorCategories
 /--
 [Proposition_1_2_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Proposition_1_2_1
   {C : Type u}
   [Category.{v} C]
@@ -77,7 +81,6 @@ namespace TensorCategories
 /--
 [Definition_1_1_1_unitMorphism_eq_leftUnitor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_1_1_unitMorphism_eq_leftUnitor
   {C : Type u}
   [Category.{v} C]
@@ -95,7 +98,6 @@ namespace TensorCategories
 /--
 [Definition_1_2_6_implies_1_1_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_2_6_implies_1_1_1
   {C : Type u}
   [Category.{v} C]
@@ -113,7 +115,6 @@ end TensorCategories
 /--
 [Definition_1_1_3.tensor_reversed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_1_3.tensor_reversed
   {C : Type u'}
   [Category.{v'} C]
@@ -127,7 +128,6 @@ lemma Definition_1_1_3.tensor_reversed
 /--
 [Definition_1_1_3.unit_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_1_3.unit_eq
   {C : Type u'}
   [Category.{v'} C]
@@ -140,7 +140,6 @@ lemma Definition_1_1_3.unit_eq
 /--
 [Definition_1_1_3.associator_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalCategoryDef.lean)
 -/
-@[path]
 lemma Definition_1_1_3.associator_eq
   {C : Type u'}
   [Category.{v'} C]
@@ -153,3 +152,4 @@ lemma Definition_1_1_3.associator_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-27

@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeDualCoupling
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeElitzur
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeIsingAdapter
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonRatio
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeDualCoupling
 public import Theorem.StatisticalMechanics.Code.Ising.KramersWannierDuality.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.Simon.Part3

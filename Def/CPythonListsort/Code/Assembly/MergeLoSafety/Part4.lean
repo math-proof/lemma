@@ -23,6 +23,7 @@ reviewed evaluator.
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v w
 

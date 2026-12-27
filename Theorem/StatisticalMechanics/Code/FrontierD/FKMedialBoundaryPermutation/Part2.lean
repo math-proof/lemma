@@ -1,4 +1,9 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
 public import Theorem.StatisticalMechanics.Code.FrontierA.PermCycleQuotientCount.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
@@ -23,13 +28,13 @@ variable {T : EvenTorus}
 @[simp] theorem fkMedialBlackBoundaryPerm_val
     (pairing : FKMedialLoopPairing T) (d : FKMedialBlackDart T) :
     (fkMedialBlackBoundaryPerm pairing d).1 =
-      fkMedialBondMate T (fkMedialLocalMate pairing d.1) := rfl
+      fkMedialBondMate T (fkMedialLocalMate pairing d.1) := by unfold fkMedialBlackBoundaryPerm; rfl
 
 
 theorem fkMedialBlackBoundaryPerm_val_step
     (pairing : FKMedialLoopPairing T) (d : FKMedialBlackDart T) :
     (fkMedialBlackBoundaryPerm pairing d).1 =
-      fkMedialBoundaryStep pairing d.1 := rfl
+      fkMedialBoundaryStep pairing d.1 := by unfold fkMedialBlackBoundaryPerm; rfl
 
 
 theorem fkMedialBoundaryStep_reachable

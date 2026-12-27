@@ -33,7 +33,7 @@ lemma addCommGrpCat_endZ_apply
     (f : AddCommGrpCat.of ℤ ⟶ AddCommGrpCat.of ℤ) (x : ℤ) :
     f x = f 1 * x := by
   change (ConcreteCategory.hom f) x = (ConcreteCategory.hom f) 1 * x
-  have h := (ConcreteCategory.hom f).map_zsmul 1 x
+  have h := (ConcreteCategory.hom f).map_zsmul x 1
   simp only [smul_eq_mul, mul_one] at h
   rw [h, mul_comm]
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
 public import Theorem.StatisticalMechanics.Code.Lattice.StraightWalk.Part4
@@ -8,6 +9,7 @@ open StatMech StatMech.Lattice
 
 
 public section
+set_option backward.isDefEq.respectTransparency false
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Walls/bcorcorridors.lean -/
 /-

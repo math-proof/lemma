@@ -12,6 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Theorem.v1.Atlas.LieGroups.code.KFiniteProps
+import all Def.v1.Atlas.LieGroups.code.KFinite.Part3
 
 
 public section
@@ -38,6 +39,7 @@ section Unitary
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
+@[expose]
 def orthogonalProjection_intertwines_subrep
     (π : ContinuousRep G E) (hU : π.IsUnitary) (K : Subgroup G)
     (W₁ W₂ : Submodule ℂ E)

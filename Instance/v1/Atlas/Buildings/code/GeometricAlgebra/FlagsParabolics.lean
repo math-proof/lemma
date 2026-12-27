@@ -14,7 +14,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.Order.RelClasses
 public import Mathlib.Tactic.Group
-public import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part2
+public import Theorem.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part5
+public import Class.GeometricAlgebra.SemidirectDecompositionProperty.Type.Field.Type.AddCommGroup.Module
 
 @[expose] public section
 

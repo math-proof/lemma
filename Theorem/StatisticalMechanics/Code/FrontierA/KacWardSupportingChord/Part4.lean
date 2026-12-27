@@ -67,7 +67,8 @@ theorem KWFiniteSimplePolygon.vertexOneDiagonalIsClean_of_strictlySeparated
             (polygon.vertex k - A) ≠ 0 := hrest_ne k hk0 hk1 hk2
         exact Set.disjoint_left.mp
           (kw_openSegments_disjoint_of_common_left_cross_ne hcross)
-          hzAC ((sbtw_comm).mpr (by simpa only [hsucc0] using hzKA))
+          hzAC ((sbtw_comm).mpr (by
+            simpa only [Set.mem_ofPred_eq, hsucc0, A] using hzKA))
       · have hsucc1 : k + 1 ≠ 1 := by
           intro h
           apply hk0

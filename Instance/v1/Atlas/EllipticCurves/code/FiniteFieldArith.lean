@@ -31,7 +31,7 @@ public import Def.v1.Atlas.EllipticCurves.code.FiniteFieldArith
 
 namespace FiniteFieldArith
 
-variable (intMulCost : ℕ → ℕ)
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 /-- Decidability of `AreDifferentType`: each of the three conditions
 (`a ≠ 0`, `b ≠ 0`, distinct `(q−1)/2`-th powers) is decidable in a finite field. -/

@@ -26,7 +26,9 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Abbrev.v1.Atlas.DifferentialGeometry.code.GaussMap
-public import Structure.v1.Atlas.DifferentialGeometry.code.Geodesics.Part3
+public import Def.v1.Atlas.DifferentialGeometry.code.Geodesics.Part3
+public import Structure.Geodesics.ConnectedHypersurface.SetEuclideanSpaceRealFinAdd_1.IsHypersurfaceCarrier.All_ImpAll_ContDiffAtReal
+public import Structure.Geodesics.ConnectedHypersurfaceWithPaths.ConnectedHypersurface.All_FunctionIn_CarrierFunction_NonemptySmoothPathIn
 
 @[expose] public section
 
@@ -36,7 +38,7 @@ open scoped InnerProductSpace BigOperators
 
 noncomputable section
 
-section GeodesicDistance
+namespace Geodesics
 
 variable {n : ℕ}
 
@@ -71,5 +73,5 @@ def IsMetricGeodesic {X : Type*} [MetricSpace X] (γ : ℝ → X) (a b : ℝ) : 
 def IsGlobalMetricGeodesic {X : Type*} [MetricSpace X] (γ : ℝ → X) : Prop :=
   ∀ s t : ℝ, dist (γ s) (γ t) = |s - t|
 
-end GeodesicDistance
+end Geodesics
 end

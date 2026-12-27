@@ -4,6 +4,7 @@ module
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Correctness.ReverseSliceCorrectness
+public import Structure.CPythonListsort.ReverseSlicePhase.ReverseSliceSafetyPost.EqResultSortsliceReverseTracedOptionValuesPresentBeforeBase_SomeResult.EqFuelExhaustedResultFalse.EqFuelExhaustedTraceSortsliceReverseTracedOptionValuesPresentBeforeBase_False.AllAccessesInBoundsTraceSortsliceReverseTracedOptionValuesPresentBeforeBase.TempPayloadAccessesLiveTraceSortsliceReverseTracedOptionValuesPresentBeforeBase.EqPushDepthsTraceSortsliceReverseTracedOptionValuesPresentBeforeBase.EqEraseSortsliceReverseTracedOptionValuesPresent_Base_SortsliceReverseOptionBefore.ValuesModeInvariantValuesPresentSliceResult.EqSizeSEntries
 /-!
 # Exact correctness of slice reversal
 
@@ -30,7 +31,7 @@ the remaining fields identify its result with the mathematical reversal. -/
 structure SortsliceReverseCorrectnessPost
     (before : SortSlice κ ν) (valuesPresent : Bool) (base : Int) (n : Nat)
     (result : ReverseSliceResult κ ν) : Prop where
-  safety : ReverseSliceSafetyPost before valuesPresent base n result
+  safety : ReverseSlicePhase.ReverseSliceSafetyPost before valuesPresent base n result
   entriesEq :
     result.slice.entries =
       ReverseRangeSpec.reverseRangeEntries before.entries base.toNat

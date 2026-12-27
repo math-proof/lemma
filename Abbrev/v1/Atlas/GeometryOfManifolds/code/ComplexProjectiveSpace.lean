@@ -1,5 +1,5 @@
 module
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ManifoldDFS
 public import Def.v1.Atlas.GeometryOfManifolds.code.ManifoldDFS.Part2
@@ -22,10 +22,11 @@ noncomputable section
 
 /-- The smooth atlas on $\mathbb{CP}^n$ making it a $(2n)$-dimensional real charted space (via affine charts $U_i = \{[z_0 : \cdots : z_n] : z_i \ne 0\}$). -/
 abbrev CPn_Ω (n : ℕ) : ℕ → Type :=
-  ManifoldΩ (𝓡 (2 * n)) (ComplexProjectiveSpace n)
+  fun p => ComplexProjectiveSpace n →
+    (EuclideanSpace ℝ (Fin (2 * n)) [⋀^Fin p]→L[ℝ] ℝ)
 
 /-- Vector fields $\mathfrak{X}(\mathbb{CP}^n)$ in the DFS framework. -/
 abbrev CPn_VF (n : ℕ) : Type :=
-  ManifoldVF (𝓡 (2 * n)) (ComplexProjectiveSpace n)
+  ComplexProjectiveSpace n → EuclideanSpace ℝ (Fin (2 * n))
 
 end

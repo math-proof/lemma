@@ -137,7 +137,7 @@ public theorem principal_divisor_degree_one
     have : (X - C c : Polynomial k) ≠ 0 := by
       intro heq; have := congr_arg natDegree heq; simp at this
     contradiction
-  rw [finrank_quotient_algebraMap k b _ hp, natDegree_X_sub_C, mul_one]
+  rw [finrank_quotient_algebraMap (b := b) hp, natDegree_X_sub_C, mul_one]
 
 /--
 [quotient_polynomial_module_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutTheorem.lean)
@@ -209,7 +209,7 @@ public theorem bezout_bivariate_base
 -- proof
   have hmk : AdjoinRoot.mk g (Polynomial.C p) = algebraMap (Polynomial k) (AdjoinRoot g) p := rfl
   have hf : AdjoinRoot.mk g (Polynomial.C p) ≠ 0 := hmk ▸ hp
-  rw [bezout_bivariate_norm k g hg (Polynomial.C p) hf, hmk]
+  rw [bezout_bivariate_norm hg hf, hmk]
   have b := (AdjoinRoot.powerBasis' hg).basis
   rw [Algebra.norm_algebraMap_of_basis b, Polynomial.natDegree_pow,
     Fintype.card_fin, AdjoinRoot.powerBasis'_dim]
@@ -230,7 +230,7 @@ public theorem bezout_algebraic_irreducible
   Module.finrank k (AdjoinRoot g ⧸ Ideal.span {algebraMap (Polynomial k) (AdjoinRoot g) f}) = g.natDegree * f.natDegree := by
 -- proof
   haveI : IsDomain (AdjoinRoot g) := AdjoinRoot.isDomain_of_prime hirr.prime
-  exact bezout_algebraic k g hg f hf
+  exact bezout_algebraic hg hf
 
 /--
 [ideal_span_pair_eq_sup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutTheorem.lean)
@@ -260,7 +260,7 @@ public theorem bezout_bivariate_product
 -- proof
   haveI : IsDomain (AdjoinRoot g) := AdjoinRoot.isDomain_of_prime hirr.prime
   rw [ideal_span_pair_eq_sup]
-  exact bezout_bivariate_base k g hg p hp
+  exact bezout_bivariate_base hg hp
 
 /--
 [bezout_bivariate_norm_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutTheorem.lean)
@@ -279,7 +279,7 @@ public theorem bezout_bivariate_norm_irreducible
 -- proof
   haveI : IsDomain (AdjoinRoot g) := AdjoinRoot.isDomain_of_prime hirr.prime
   rw [ideal_span_pair_eq_sup]
-  exact bezout_bivariate_norm k g hg f hf
+  exact bezout_bivariate_norm hg hf
 
 /--
 [bezout_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutTheorem.lean)
@@ -302,7 +302,7 @@ public theorem bezout_full
   calc Module.finrank k (Polynomial (Polynomial k) ⧸ Ideal.span {g, f})
     = Module.finrank k (Polynomial (Polynomial k) ⧸
       (Ideal.span {g} ⊔ Ideal.span {f})) :=
-      LinearEquiv.finrank_eq (Ideal.quotientEquivAlgOfEq k (ideal_span_pair_eq_sup g f)).toLinearEquiv
+      LinearEquiv.finrank_eq (Ideal.quotientEquivAlgOfEq k (ideal_span_pair_eq_sup (a := g) (b := f))).toLinearEquiv
     _ = Module.finrank k (AdjoinRoot g ⧸ Ideal.span {AdjoinRoot.mk g f}) :=
       LinearEquiv.finrank_eq (bivariate_quotient_equiv k f g).toLinearEquiv
     _ = (Algebra.norm (Polynomial k) (AdjoinRoot.mk g f)).natDegree :=
@@ -341,7 +341,7 @@ public theorem conic_conic_intersection_dim
   rw [ideal_span_pair_eq_sup]
   have hg : ((X : Polynomial (Polynomial k))^2 + C (1 : Polynomial k)).Monic :=
     monic_X_pow_add_C _ (by norm_num)
-  rw [bezout_bivariate_base k _ hg _ hne]
+  rw [bezout_bivariate_base hg hne]
   have h1 : natDegree ((X : Polynomial (Polynomial k))^2 + C (1 : Polynomial k)) = 2 := by
     compute_degree!
   have h2 : natDegree ((X : Polynomial k)^2 + 1) = 2 := by compute_degree!

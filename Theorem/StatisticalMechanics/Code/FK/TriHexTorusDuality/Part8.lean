@@ -1,4 +1,9 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.TriHexTorusDuality
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part4
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part6
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part7
 public import Theorem.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part7
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.Duality
 public import Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part7

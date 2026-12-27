@@ -3,7 +3,8 @@
 module
 
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-public import Structure.Combinatorics.Matroid.Algebraic.Part2
+public import Def.Combinatorics.Matroid.Algebraic
+public import Structure.Matroid.AlgebraicRepresentationSomeField.Type.Field.Type.Field.Algebra.FaithfulSMul.Function.EqAdjoin_Realize_E.Eq_ComapOn_E_Realize
 
 @[expose] public section
 

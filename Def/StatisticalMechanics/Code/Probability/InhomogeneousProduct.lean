@@ -20,6 +20,7 @@ namespace StatMech
 variable {E : Type*}
 
 
+@[expose]
 noncomputable def inhomBernoulliProductMeasure (p : E → NNReal)
     (hp : ∀ e, p e ≤ 1) : Measure (ConfigSpace E) :=
   Measure.infinitePi (fun e => bernoulliMeasure (p e) (hp e))

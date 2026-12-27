@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 -/
 
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part4
-public import Class.v1.Atlas.GeometryOfManifolds.code.ArnoldConjecture.Part4
+public import Class.HasH1Injectivity.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold.CompactLagrangian
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Structure.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2

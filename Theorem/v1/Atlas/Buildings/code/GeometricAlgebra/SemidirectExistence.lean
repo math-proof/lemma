@@ -9,7 +9,7 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part3
+public import Class.GeometricAlgebra.FlagEquivalenceProperty.Type.Field.Type.AddCommGroup.Module
 public import Lemma.Fin.EqLinearEquivToGLV_GlvToLinearEquiv
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 

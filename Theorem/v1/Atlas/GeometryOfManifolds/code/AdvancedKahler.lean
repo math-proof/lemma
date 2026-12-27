@@ -13,7 +13,8 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ConnectionsCurvature
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part6
+public import Structure.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part4
+public import Class.HasGreenOperator.FunctionNat.Type.DifferentialFormSpace.IsCompactSymplectic.L2NormSpace.DolbeaultOps
 set_option autoImplicit false
 
 open DifferentialFormSpace

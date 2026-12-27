@@ -1,48 +1,43 @@
 module
 
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.GallopSafety
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.MergeLo
 public import Def.CPythonListsort.Code.Assembly.GallopSafety
 public import Def.CPythonListsort.Code.Transcription.MergeLo.Part6
 
 public section
+open CPythonListsort.GallopKeySource CPythonListsort.AccessTrace
 
 namespace CPythonListsort
 
 /--
 [tempRun_agreesWithSlice_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/GallopRightSafety.lean)
 -/
-@[path]
 lemma tempRun_agreesWithSlice_of_eq_some
   {κ : Type u}
   {ν : Type v}
-  {storage : TempStorage κ ν}
-  {start count : Nat}
-  {slice : SortSlice κ ν}
+  (storage : TempStorage κ ν)
+  (start count : Nat)
+  (slice : SortSlice κ ν)
 -- given
-  (hresult : tempRun? storage start count = some slice) :
+  (hresult : mergeLoTempRun? storage start count = some slice) :
 -- imply
   (GallopKeySource.temporary storage (Int.ofNat start)).AgreesWithSlice slice 0 count :=
 -- proof
-  GallopKeySource.temporary_agreesWithSlice_of_entries storage start count
-    slice (tempRun_cells_of_eq_some storage start count slice hresult).2
-
-end CPythonListsort
-
-namespace CPythonListsort
+  GallopKeySource.temporary_agreesWithSlice_of_entries (List.Atlas.CPythonListsort.Code.Transcription.MergeLo.mergeLoTempRun_cells_of_eq_some storage start count slice hresult).2
 
 /--
 [gallopRight_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/GallopRightSafety.lean)
 -/
-@[path]
 lemma gallopRight_safe
   {κ : Type u}
   {ν : Type v}
-  {state : MergeState κ ν}
-  {source : GallopKeySource κ ν}
-  {slice : SortSlice κ ν}
-  {sliceBase : Int}
-  {key : κ}
+  (state : MergeState κ ν)
+  (source : GallopKeySource κ ν)
+  (slice : SortSlice κ ν)
+  (sliceBase : Int)
+  (key : κ)
 -- given
   (n hint : Nat)
   (hvalid : source.ValidRange n)
@@ -62,21 +57,16 @@ lemma gallopRight_safe
     htraceBounds, htraceLive, erase_gallopRightTraced_eq_slice state source slice
       sliceBase key n hint hvalid hagrees hn hhint hnmax⟩
 
-end CPythonListsort
-
-namespace CPythonListsort
-
 /--
 [gallopRight_main_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/GallopRightSafety.lean)
 -/
-@[path]
 lemma gallopRight_main_safe
   {κ : Type u}
   {ν : Type v}
-  {state : MergeState κ ν}
-  {slice : SortSlice κ ν}
-  {base : Int}
-  {key : κ}
+  (state : MergeState κ ν)
+  (slice : SortSlice κ ν)
+  (base : Int)
+  (key : κ)
 -- given
   (n hint : Nat)
   (hvalid : (GallopKeySource.main slice base).ValidRange n)
@@ -87,25 +77,20 @@ lemma gallopRight_main_safe
   ∃ result, (gallopRightTraced? state (.main slice base) key n hint).result = some result ∧ result.fuelExhausted = false ∧ result.index ≤ n ∧ (gallopRightTraced? state (.main slice base) key n hint).trace.fuelExhausted = false ∧ (gallopRightTraced? state (.main slice base) key n hint).trace.pushDepths = [] ∧ (gallopRightTraced? state (.main slice base) key n hint).trace.allAccessesInBounds ∧ (gallopRightTraced? state (.main slice base) key n hint).trace.tempPayloadAccessesLive ∧ (gallopRightTraced? state (.main slice base) key n hint).erase = gallopRight? state slice base key n hint := by
 -- proof
   exact gallopRight_safe state (.main slice base) slice base key n hint hvalid
-    trivial (GallopKeySource.main_agreesWithSlice slice base n) hn hhint hnmax
-
-end CPythonListsort
-
-namespace CPythonListsort
+    trivial GallopKeySource.main_agreesWithSlice hn hhint hnmax
 
 /--
 [gallopRight_temporary_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/GallopRightSafety.lean)
 -/
-@[path]
 lemma gallopRight_temporary_safe
   {κ : Type u}
   {ν : Type v}
-  {state : MergeState κ ν}
-  {storage : TempStorage κ ν}
-  {sourceBase : Int}
-  {slice : SortSlice κ ν}
-  {sliceBase : Int}
-  {key : κ}
+  (state : MergeState κ ν)
+  (storage : TempStorage κ ν)
+  (sourceBase : Int)
+  (slice : SortSlice κ ν)
+  (sliceBase : Int)
+  (key : κ)
 -- given
   (n hint : Nat)
   (hvalid : (GallopKeySource.temporary storage sourceBase).ValidRange n)
@@ -115,13 +100,10 @@ lemma gallopRight_temporary_safe
   (hhint : hint < n)
   (hnmax : n ≤ PY_LIST_MAX) :
 -- imply
-  let execution := gallopRightTraced? state (.temporary storage sourceBase) key n hint ∃ result, execution.result = some result ∧ result.fuelExhausted = false ∧ result.index ≤ n ∧ execution.trace.fuelExhausted = false ∧ execution.trace.pushDepths = [] ∧ execution.trace.allAccessesInBounds ∧ execution.trace.tempPayloadAccessesLive ∧ execution.erase = gallopRight? state slice sliceBase key n hint := by
+  let execution := gallopRightTraced? state (.temporary storage sourceBase) key n hint
+  ∃ result, execution.result = some result ∧ result.fuelExhausted = false ∧ result.index ≤ n ∧ execution.trace.fuelExhausted = false ∧ execution.trace.pushDepths = [] ∧ execution.trace.allAccessesInBounds ∧ execution.trace.tempPayloadAccessesLive ∧ execution.erase = gallopRight? state slice sliceBase key n hint := by
 -- proof
   exact gallopRight_safe state (.temporary storage sourceBase) slice sliceBase
     key n hint hvalid hlive hagrees hn hhint hnmax
 
 end CPythonListsort
-
-
--- created on 2026-10-23
-end

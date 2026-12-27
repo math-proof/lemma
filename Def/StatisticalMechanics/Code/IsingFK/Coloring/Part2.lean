@@ -25,6 +25,7 @@ open StatMech.FK StatMech.Potts
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def monoBool {q : ℕ} (σ : V → Fin q) : Sym2 V → Bool :=
   Sym2.lift ⟨fun x y => decide (σ x = σ y), by
     intro a b

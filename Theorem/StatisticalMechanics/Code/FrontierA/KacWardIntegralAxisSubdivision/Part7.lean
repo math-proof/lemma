@@ -40,7 +40,7 @@ theorem kwVectorPhasePath_replicate (z : ℂ) (N : ℕ) :
       | succ N =>
           rw [List.replicate_succ, List.replicate_succ,
             kwVectorPhasePath_cons_cons, kwVectorTurnPhase_self]
-          simpa using ih
+          simpa [List.replicate_succ] using ih
 
 theorem getLastD_eq_getLast_of_ne_nil
     {A : Type*} (l : List A) (default : A) (h : l ≠ []) :

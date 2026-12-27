@@ -32,6 +32,10 @@ graph-pair description `d` for which `d.G ≃g d.H`. -/
 def ISO {Γ : Type} (enc : GraphPairEncoding Γ) : Set (List Γ) :=
   {s | ∃ d : GraphPairDesc, enc.encode d = s ∧ d.isIsomorphic}
 
+end Probabilistic
+
+namespace TuringMachine
+
 /-- A language `A ⊆ Σ*` is *in BPP with error `ε`* if some polynomial-time
 probabilistic Turing machine `M` decides `A` with two-sided error `ε`: there
 exist `Q`, `M`, an exponent `k`, and a runtime bound `t'` such that `M` runs in
@@ -51,4 +55,4 @@ noncomputable def iterError (ε₁ : ℚ) : ℕ → ℚ
   | 0 => ε₁
   | n + 1 => let e := iterError ε₁ n; e ^ 2 * (3 - 2 * e)
 
-end Probabilistic
+end TuringMachine

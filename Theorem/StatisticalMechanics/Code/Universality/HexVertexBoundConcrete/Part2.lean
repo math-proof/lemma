@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete
 public import Theorem.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete
 

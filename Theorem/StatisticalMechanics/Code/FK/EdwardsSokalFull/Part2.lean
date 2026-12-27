@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalFull
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

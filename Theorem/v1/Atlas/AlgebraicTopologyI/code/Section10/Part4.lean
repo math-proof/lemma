@@ -35,6 +35,9 @@ lemma bottomSES_shortExact (X : Type) [TopologicalSpace X] (A : Set X) :
     (bottomSES X A).ShortExact :=
   { exact := ShortComplex.exact_cokernel _ }
 
+variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞]
+  {𝒜 ℬ 𝒳 : 𝒞} (φ : 𝒜 ⟶ 𝒳) (ψ : ℬ ⟶ 𝒳)
+
 set_option maxHeartbeats 800000 in
 /-- Compatibility condition exhibiting the kernel of `[φ, ψ] : 𝒜 ⊕ ℬ → 𝒳` as a span over `𝒳`
 via the negated first projection and the second projection. Auxiliary lemma for the

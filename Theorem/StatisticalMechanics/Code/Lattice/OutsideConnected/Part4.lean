@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.FloodFillConnected
+import all Def.StatisticalMechanics.Code.Lattice.OutsideConnected
+import all Def.StatisticalMechanics.Code.Lattice.OutsideConnected.Part3
+import all Def.StatisticalMechanics.Code.Lattice.OutsideConnected.Part4
+import all Def.StatisticalMechanics.Code.Lattice.StraightWalk.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.UniqueInfiniteComponent.Part3

@@ -1,7 +1,11 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+public import Structure.LLL.IsReducedBasis.IsSizeReduced.SatisfiesLovászOriginal
 
 public section
 

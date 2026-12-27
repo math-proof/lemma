@@ -3,6 +3,7 @@ public import Def.Analysis.MeasureTheory.Section_1_2_0.Part2
 public import Theorem.Analysis.Misc.RealERealENNReal
 public import Theorem.Analysis.Misc.Combinatorics
 public import Def.Analysis.MeasureTheory.Section_1_2_1.Part4
+public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part8
 open BoundedInterval
 
 
@@ -15,6 +16,9 @@ A companion to (the introduction to) Section 1.2.1 of the book "An introduction 
 
 -/
 namespace Box
+
+private theorem endpoints_le (I : BoundedInterval) (h : I.toSet.Nonempty) : I.a ≤ I.b :=
+  Set.nonempty_Icc.mp (h.mono I.subset_Icc)
 
 lemma subdivide_iter_zero {d:ℕ} (B: Box d) : subdivide_iter B 0 = {B} := rfl
 
@@ -143,7 +147,7 @@ lemma subdivide_iter_side_grid {d:ℕ} (B : Box d) (hB : B.toSet.Nonempty) (k : 
             Box.side_nonempty_of_nonempty B'' hB''_nonempty i
           -- Nonempty intervals have a ≤ b
           have h_order : (B''.side i).a ≤ (B''.side i).b :=
-            BoundedInterval.nonempty_implies_le _ h_side_nonempty
+            endpoints_le _ h_side_nonempty
           -- Contradiction with ¬h_nondeg
           exact absurd h_order h_nondeg
     · -- fst case: start at B''.a (left endpoint preserved)
@@ -232,14 +236,14 @@ lemma volume_subdivide_iter {d:ℕ} (B: Box d) (hB : B.toSet.Nonempty) (k: ℕ) 
           have hB2_nonempty : B₂.toSet.Nonempty := subdivide_iter_nonempty B hB (k'+1) B₂ hB₂
           have h1b : (B₁.side i).b = (B₁.side i).a := by
             have h_side_nonempty := Box.side_nonempty_of_nonempty B₁ hB1_nonempty i
-            have h_order := BoundedInterval.nonempty_implies_le _ h_side_nonempty
+            have h_order := endpoints_le _ h_side_nonempty
             -- For Icc a b, length 0 with a ≤ b means a = b
             unfold BoundedInterval.length at h1len
             simp only [max_eq_right_iff] at h1len
             linarith
           have h2b : (B₂.side i).b = (B₂.side i).a := by
             have h_side_nonempty := Box.side_nonempty_of_nonempty B₂ hB2_nonempty i
-            have h_order := BoundedInterval.nonempty_implies_le _ h_side_nonempty
+            have h_order := endpoints_le _ h_side_nonempty
             unfold BoundedInterval.length at h2len
             simp only [max_eq_right_iff] at h2len
             linarith
@@ -253,7 +257,7 @@ lemma volume_subdivide_iter {d:ℕ} (B: Box d) (hB : B.toSet.Nonempty) (k: ℕ) 
           have h_snd_a := BoundedInterval.bisect_snd_a (B₂.side i)
           have hB2_nonempty : B₂.toSet.Nonempty := subdivide_iter_nonempty B hB (k'+1) B₂ hB₂
           have h_side2_nonempty := Box.side_nonempty_of_nonempty B₂ hB2_nonempty i
-          have h_order2 := BoundedInterval.nonempty_implies_le _ h_side2_nonempty
+          have h_order2 := endpoints_le _ h_side2_nonempty
           have h_mid := BoundedInterval.midpoint_eq_a_add_half_length (B₂.side i) h_order2
           -- From h_side_eq, left endpoints are equal
           have h_a_eq : (B₁.side i).bisect.fst.a = (B₂.side i).bisect.snd.a := congrArg (·.a) h_side_eq
@@ -300,13 +304,13 @@ lemma volume_subdivide_iter {d:ℕ} (B: Box d) (hB : B.toSet.Nonempty) (k: ℕ) 
           have hB2_nonempty : B₂.toSet.Nonempty := subdivide_iter_nonempty B hB (k'+1) B₂ hB₂
           have h1b : (B₁.side i).b = (B₁.side i).a := by
             have h_side_nonempty := Box.side_nonempty_of_nonempty B₁ hB1_nonempty i
-            have h_order := BoundedInterval.nonempty_implies_le _ h_side_nonempty
+            have h_order := endpoints_le _ h_side_nonempty
             unfold BoundedInterval.length at h1len
             simp only [max_eq_right_iff] at h1len
             linarith
           have h2b : (B₂.side i).b = (B₂.side i).a := by
             have h_side_nonempty := Box.side_nonempty_of_nonempty B₂ hB2_nonempty i
-            have h_order := BoundedInterval.nonempty_implies_le _ h_side_nonempty
+            have h_order := endpoints_le _ h_side_nonempty
             unfold BoundedInterval.length at h2len
             simp only [max_eq_right_iff] at h2len
             linarith
@@ -319,7 +323,7 @@ lemma volume_subdivide_iter {d:ℕ} (B: Box d) (hB : B.toSet.Nonempty) (k: ℕ) 
           have h_fst_a := BoundedInterval.bisect_fst_a (B₂.side i)
           have hB1_nonempty : B₁.toSet.Nonempty := subdivide_iter_nonempty B hB (k'+1) B₁ hB₁
           have h_side1_nonempty := Box.side_nonempty_of_nonempty B₁ hB1_nonempty i
-          have h_order1 := BoundedInterval.nonempty_implies_le _ h_side1_nonempty
+          have h_order1 := endpoints_le _ h_side1_nonempty
           have h_mid := BoundedInterval.midpoint_eq_a_add_half_length (B₁.side i) h_order1
           -- From h_side_eq, left endpoints are equal
           have h_a_eq : (B₁.side i).bisect.snd.a = (B₂.side i).bisect.fst.a := congrArg (·.a) h_side_eq

@@ -11,7 +11,7 @@ open PrimeSpectrum Topology
 /--
 [dense_constructible_contains_basicOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem dense_constructible_contains_basicOpen
+theorem dense_constructible_contains_basicOpen
   [CommRing R]
   [IsDomain R]
   {s : Set (PrimeSpectrum R)}
@@ -28,7 +28,7 @@ public theorem dense_constructible_contains_basicOpen
   simp only [Set.mem_iUnion] at hη
   obtain ⟨C, hC, hηC⟩ := hη
   have hclosed : closure C.toSet ⊆ zeroLocus (Set.range C.g) :=
-    closure_minimal Set.diff_subset (isClosed_zeroLocus _)
+    closure_minimal Set.sdiff_subset (isClosed_zeroLocus _)
   have hη_in_V : Set.range C.g ⊆ ↑η.asIdeal := hclosed hηC
   have hg_zero : ∀ j, C.g j = 0 := by
     intro j; have := hη_in_V (Set.mem_range_self j); simp [η] at this; exact this
@@ -36,7 +36,9 @@ public theorem dense_constructible_contains_basicOpen
     rw [zeroLocus_eq_univ_iff]; rintro _ ⟨j, rfl⟩; rw [hg_zero j]; exact zero_mem _
   have hC_eq : C.toSet = ↑(basicOpen C.f) := by
     show zeroLocus (Set.range C.g) \ zeroLocus {C.f} = _
-    rw [hV_univ]; ext x; simp [basicOpen, zeroLocus, Set.mem_diff]
+    rw [hV_univ]
+    ext x
+    simp
   have hne : C.toSet.Nonempty := by
     by_contra h; rw [Set.not_nonempty_iff_eq_empty] at h; simp [h] at hηC
   rw [hC_eq] at hne
@@ -47,7 +49,7 @@ public theorem dense_constructible_contains_basicOpen
 /--
 [denseRange_comap_of_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem denseRange_comap_of_injective
+theorem denseRange_comap_of_injective
   [CommRing B]
   [CommRing A]
   [IsDomain B]
@@ -64,7 +66,7 @@ public theorem denseRange_comap_of_injective
 /--
 [chevalley_algebraic_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem chevalley_algebraic_core
+theorem chevalley_algebraic_core
   {B A : Type*}
   [CommRing B]
   [CommRing A]
@@ -87,7 +89,7 @@ public theorem chevalley_algebraic_core
 /--
 [chevalley_algebraic_core_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem chevalley_algebraic_core_primes
+theorem chevalley_algebraic_core_primes
   {B A : Type*}
   [CommRing B]
   [CommRing A]
@@ -101,17 +103,16 @@ public theorem chevalley_algebraic_core_primes
 -- imply
   ∃ b : B, b ≠ 0 ∧ ∀ (𝔮 : Ideal B) [𝔮.IsPrime], b ∉ 𝔮 → ∃ (𝔭 : Ideal A), 𝔭.IsPrime ∧ 𝔭.comap (algebraMap B A) = 𝔮 := by
 -- proof
-  obtain ⟨b, hb, hD⟩ := chevalley_algebraic_core B A hf
+  obtain ⟨b, hb, hD⟩ := chevalley_algebraic_core hf
   refine ⟨b, hb, fun 𝔮 h𝔮 hb𝔮 => ?_⟩
-  have hq : (⟨𝔮, h𝔮⟩ : PrimeSpectrum B) ∈ (↑(basicOpen b) : Set (PrimeSpectrum B)) := by
-    simp [basicOpen]; exact hb𝔮
+  have hq : (⟨𝔮, h𝔮⟩ : PrimeSpectrum B) ∈ (↑(basicOpen b) : Set (PrimeSpectrum B)) := hb𝔮
   obtain ⟨p, hp⟩ := hD hq
   exact ⟨p.asIdeal, p.isPrime, congr_arg PrimeSpectrum.asIdeal hp⟩
 
 /--
 [chevalley_image_contains_dense_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem chevalley_image_contains_dense_open
+theorem chevalley_image_contains_dense_open
   {B A : Type*}
   [CommRing B]
   [CommRing A]
@@ -125,16 +126,15 @@ public theorem chevalley_image_contains_dense_open
 -- imply
   ∃ (U : TopologicalSpace.Opens (PrimeSpectrum B)), (U : Set (PrimeSpectrum B)).Nonempty ∧ Dense (U : Set (PrimeSpectrum B)) ∧ (U : Set (PrimeSpectrum B)) ⊆ Set.range (PrimeSpectrum.comap (algebraMap B A)) := by
 -- proof
-  obtain ⟨b, hb, hD⟩ := chevalley_algebraic_core B A hf
-  haveI : IrreducibleSpace (PrimeSpectrum B) := irreducibleSpace
-  refine ⟨basicOpen b, ?_, ?_, hD⟩
-  · exact ⟨⟨⊥, Ideal.isPrime_bot⟩, by simp [hb]⟩
-  · exact IsOpen.dense isOpen_basicOpen ⟨⟨⊥, Ideal.isPrime_bot⟩, by simp [hb]⟩
+  obtain ⟨b, hb, hD⟩ := chevalley_algebraic_core hf
+  have hn : (basicOpen b : Set (PrimeSpectrum B)).Nonempty :=
+    ⟨⟨⊥, Ideal.isPrime_bot⟩, by simpa [mem_basicOpen] using hb⟩
+  exact ⟨basicOpen b, hn, (basicOpen b).isOpen.dense hn, hD⟩
 
 /--
 [chevalley_constructible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem chevalley_constructible
+theorem chevalley_constructible
   {B A : Type*}
   [CommRing B]
   [CommRing A]
@@ -151,7 +151,7 @@ public theorem chevalley_constructible
 /--
 [chevalley_open_map_of_flat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyImage.lean)
 -/
-public theorem chevalley_open_map_of_flat
+theorem chevalley_open_map_of_flat
   {B A : Type*}
   [CommRing B]
   [CommRing A]

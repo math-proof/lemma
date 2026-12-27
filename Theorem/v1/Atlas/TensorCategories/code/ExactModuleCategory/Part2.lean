@@ -15,7 +15,8 @@ public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Noetherian
 public import Mathlib.RingTheory.Finiteness.Defs
-public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part5
+public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part2
+public import Class.CategoryTheory.ExactModuleCategory.BiexactAction.Type.Category.MonoidalCategory.Type.Category.ExactModuleCategory.Abelian
 public section
 set_option maxHeartbeats 400000
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part7
 open scoped BigOperators
 open Finset

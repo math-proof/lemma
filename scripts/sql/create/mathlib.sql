@@ -8,5 +8,5 @@ CREATE TABLE `mathlib` (
   `given` json,
   `default` text,
   `imply` json NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
 PARTITION BY KEY() PARTITIONS 8

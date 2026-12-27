@@ -20,7 +20,7 @@ public import Def.v1.Atlas.TheoryOfComputation.code.SpaceComplexity.Part7
 
 namespace HierarchyTheorems
 
-open TuringMachine
+open TuringMachine SpaceComplexity
 
 /--
 A function `f : ℕ → ℕ` is **time constructible** if there exists a Turing machine `M`

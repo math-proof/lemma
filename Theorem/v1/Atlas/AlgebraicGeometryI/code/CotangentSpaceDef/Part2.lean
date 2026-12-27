@@ -12,7 +12,8 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CotangentSpaceDef.Part2
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.CotangentSpaceDef
+public import Abbrev.ZariskiCotangentSpace.Type.Type.Type
 
 public section
 

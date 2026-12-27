@@ -32,6 +32,7 @@ attribute [local instance] Classical.propDecidable
 variable {d : ℕ}
 
 
+@[expose]
 def InteriorAssignment : Type :=
   (u : Site 2) → (hypercubicLattice 2).Walk u u → Finset (Site 2)
 

@@ -12,7 +12,11 @@ LICENSE file in the root directory of this source tree.
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
-public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part2
+public import Structure.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
+public import Structure.Symplectomorphism.DFSMorphism_VF₁_VF₂.DFSMorphism_VF₂_VF₁.All_EqPullbackInvMorphismPullbackToMorphism.All_EqPullbackToMorphismPullbackInvMorphism.EqPullbackToMorphism_Ω
+public import Structure.IsSymplecticSubmanifold.InjectiveFun_ΙInst_W_Pullback_Ω
+public import Structure.IsLagrangianSubmanifold.EqPullback_Ω_0.EqMul2DimLDimM
 public section
 set_option autoImplicit false
 

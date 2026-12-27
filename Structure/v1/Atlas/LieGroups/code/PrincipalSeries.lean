@@ -15,6 +15,7 @@ public import Lemma.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
 public import Theorem.Int.IsInQPlus0
 public import Def.v1.Atlas.LieGroups.code.CategoryO.Part3
 public import Mathlib.Algebra.Lie.TensorProduct
+public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Lie.Submodule
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Algebra.Lie.Semisimple.Defs
@@ -24,6 +25,8 @@ public import Mathlib.RingTheory.Finiteness.Basic
 public noncomputable section
 
 universe u_mod
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R : Type*) [CommRing R]
 

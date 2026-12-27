@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.atcattachstep
+import all Def.StatisticalMechanics.Code.Walls.fbcconnected
+import all Def.StatisticalMechanics.Code.Walls.jc_leafremoval
+import all Def.StatisticalMechanics.Code.Walls.nbcnoncut.Part2
+import all Def.StatisticalMechanics.Code.Walls.pc2boundaryconn.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.EarExistence.Part4

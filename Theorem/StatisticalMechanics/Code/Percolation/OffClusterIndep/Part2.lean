@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.OffClusterIndep
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.SubcriticalDecay.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.SubcriticalDecayFull.Part2

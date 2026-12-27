@@ -1,0 +1,41 @@
+module
+public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
+public import Structure.v1.Atlas.GeometryOfManifolds.code.MoserDarboux.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.BlockMatrixLp
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.MoserDarboux
+public import Def.v1.Atlas.GeometryOfManifolds.code.WeinsteinNeighborhood.Part5
+public import Class.CotangentBundleDFS.FunctionNat.Type.FunctionNat.Type.DifferentialFormSpace.DifferentialFormSpace
+public import Structure.IsClosedSubmanifold.All_Any_EqPullback
+public import Structure.TubularNeighborhoodGeometricData.FunctionNat.Type.DifferentialFormSpace_VF_U.DFSMorphism_VF_X_VF_UInst_XInst_U.Nat2.Nat2.EqDInst_U_0.EqDInst_U_0.InjectiveFun_ΙInst_U.InjectiveFun_ΙInst_U.FunctionNat.Type.DifferentialFormSpace_VF_V.DFSMorphism_VF_U_VF_VInst_UInst_V.DFSMorphism_VF_V_VF_UInst_VInst_U.SymplecticManifold_VF_VInst_V.DFSMorphism_VF_X_VF_VInst_XInst_V.All_EqPullback_Pullback.All_EqPullback_Pullback.EqPullback_Ω.All_EqPullbackS.DFSMorphism_VF_U_VF_TXInst_UInst_TX.DFSMorphism_VF_V_VF_MInst_VInst_M.All_EqPullbackS.All_EqPullbackS
+@[expose] public section
+open Module FiniteDimensional
+open SymplecticLinearAlgebra
+open DifferentialFormSpace
+
+
+universe u_Ω u_VF
+/-- Axiomatic existence of `TubularNeighborhoodGeometricData` for any closed
+Lagrangian submanifold $X$ of a symplectic manifold $(M, \omega)$. -/
+class HasMoserInfrastructure
+    {Ω : ℕ → Type u_Ω} {VF : Type u_VF}
+    [inst : DifferentialFormSpace Ω VF]
+    {Ω_X : ℕ → Type*} {VF_X : Type*}
+    [inst_X : DifferentialFormSpace Ω_X VF_X]
+    (i : DFSMorphism Ω_X VF_X Ω VF) where
+  homotopyPrimitives : HasTubularHomotopyPrimitives Ω VF Ω_X VF_X i
+  moserTransportData :
+    (ω₀ ω₁ : Ω 2) →
+    (hclosed₀ : inst.d ω₀ = 0) → (hclosed₁ : inst.d ω₁ = 0) →
+    (hnd₀ : Function.Injective (fun X => inst.ι X ω₀)) →
+    (hagree : ∀ (V : VF), i.pullback (inst.ι V ω₀) = i.pullback (inst.ι V ω₁)) →
+    (hH : HasRelativeHomotopyOperator Ω VF Ω_X VF_X i) →
+    ∃ (φ : DFSMorphism Ω VF Ω VF) (φ_inv : DFSMorphism Ω VF Ω VF),
+      φ.pullback ω₁ = ω₀ ∧
+      (∀ {p : ℕ} (α : Ω p), φ_inv.pullback (φ.pullback α) = α) ∧
+      (∀ {p : ℕ} (α : Ω p), φ.pullback (φ_inv.pullback α) = α) ∧
+      (∀ {p : ℕ} (α : Ω p), i.pullback (φ.pullback α) = i.pullback α)

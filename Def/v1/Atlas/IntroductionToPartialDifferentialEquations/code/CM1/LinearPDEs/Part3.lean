@@ -11,7 +11,9 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM1.LinearPDEs.Part2
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM1.LinearPDEs.Part2
+public import Structure.PDE.FunctionPDEJet
+public import Structure.LinearDifferentialOperator.FunctionBrace_FunctionFunctionFin_Real
 
 @[expose] public section
 

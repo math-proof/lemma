@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part3
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.SubdivisionSmall.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.SubdivisionSmall
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6

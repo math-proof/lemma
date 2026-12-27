@@ -7,9 +7,9 @@ public import Theorem.Analysis.Misc.UnitsSystem.Part22
 set_option doc.verso.suggestions false
 
 
-public section
+@[expose] public section
 
-attribute [implicit_reducible, instance] UnitsSystem.addCommGroup
+attribute [local implicit_reducible, instance] UnitsSystem.addCommGroup
 
 
 namespace UnitsSystem

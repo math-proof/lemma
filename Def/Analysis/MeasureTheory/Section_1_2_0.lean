@@ -7,7 +7,7 @@ public import Theorem.Analysis.MeasureTheory.Section_1_2_0
 open BoundedInterval
 
 
-public section
+@[expose] public section
 
 /-!
 # Introduction to Measure Theory, Section 1.2: Lebesgue measure

@@ -41,12 +41,12 @@ structure PrincipalSeriesBimodule
   [M_source_mod : Module R M_source]
   [M_source_lrm : LieRingModule 𝔤 M_source]
   [M_source_lm : LieModule R 𝔤 M_source]
-  verma_source : IsVermaModule Δ M_source wt_lambda
+  verma_source : TriangularDecomposition.IsVermaModule Δ M_source wt_lambda
   M_target : Type u_mod
   [M_target_acg : AddCommGroup M_target]
   [M_target_mod : Module R M_target]
   [M_target_lrm : LieRingModule 𝔤 M_target]
   [M_target_lm : LieModule R 𝔤 M_target]
-  verma_target : IsVermaModule Δ M_target wt_mu
+  verma_target : TriangularDecomposition.IsVermaModule Δ M_target wt_mu
 
 end

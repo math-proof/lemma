@@ -17,15 +17,15 @@ namespace SingularCohomology
 
 /--
 [face₁_oneSimplexOfPath](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
--/
-@[path]
 the starting point `x`. -/
 lemma face₁_oneSimplexOfPath (X : TopCat.{0}) {x y : X} (γ : Path x y) :
   sing0EquivX X (face₁ X (oneSimplexOfPath X γ)) = x := by
   simp only [face₁, oneSimplexOfPath]
   rw [sing0EquivX_face_eq]
   simp only [Equiv.apply_symm_apply, ContinuousMap.coe_mk, Function.comp]
-  rwa [stdSimplex_map_δ1_default, stdSimplexHomeomorphUnitInterval_zero]
+  rw [Subsingleton.elim default (Convexity.StdSimplex.single 0), Convexity.StdSimplex.map_single]
+  change γ (Convexity.StdSimplex.homeomorphI (Convexity.StdSimplex.single 0)) = x
+  simp
 
 end SingularCohomology
 
@@ -33,15 +33,15 @@ namespace SingularCohomology
 
 /--
 [face₀_oneSimplexOfPath](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
--/
-@[path]
 the endpoint `y`. -/
 lemma face₀_oneSimplexOfPath (X : TopCat.{0}) {x y : X} (γ : Path x y) :
   sing0EquivX X (face₀ X (oneSimplexOfPath X γ)) = y := by
   simp only [face₀, oneSimplexOfPath]
   rw [sing0EquivX_face_eq]
   simp only [Equiv.apply_symm_apply, ContinuousMap.coe_mk, Function.comp]
-  rwa [stdSimplex_map_δ0_default, stdSimplexHomeomorphUnitInterval_one]
+  rw [Subsingleton.elim default (Convexity.StdSimplex.single 0), Convexity.StdSimplex.map_single]
+  change γ (Convexity.StdSimplex.homeomorphI (Convexity.StdSimplex.single 1)) = y
+  simp
 
 end SingularCohomology
 
@@ -67,7 +67,7 @@ private lemma sing0EquivX_face_eq_eq
   {i : Fin 2}
   {σ : Sing 1 X} :
 -- imply
-  sing0EquivX X ((TopCat.toSSet.obj X).map (SimplexCategory.δ i).op σ) = (TopCat.toSSetObjEquiv X (op ⦋1⦌) σ).1 (_root_.stdSimplex.map (SimplexCategory.δ i).toOrderHom default) := by
+  sing0EquivX X ((TopCat.toSSet.obj X).map (SimplexCategory.δ i).op σ) = (TopCat.toSSetObjEquiv X (op ⦋1⦌) σ).1 (Convexity.StdSimplex.map (SimplexCategory.δ i).toOrderHom default) := by
 -- proof
   apply SingularCohomology.sing0EquivX_face_eq X i σ
 
@@ -79,7 +79,7 @@ private lemma stdSimplex_map__eq :
 -- imply
   (_root_.stdSimplex.map (SimplexCategory.δ (1 : Fin 2)).toOrderHom (default : stdSimplex ℝ (Fin 1))) = ⟨Pi.single 0 (1 : ℝ), single_mem_stdSimplex _ _⟩ := by
 -- proof
-  apply SingularCohomology.stdSimplex_map_
+  apply SingularCohomology.stdSimplex_map_δ1_default
 
 /--
 [stdSimplex_map_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
@@ -89,7 +89,7 @@ private lemma stdSimplex_map__eq_2 :
 -- imply
   (_root_.stdSimplex.map (SimplexCategory.δ (0 : Fin 2)).toOrderHom (default : stdSimplex ℝ (Fin 1))) = ⟨Pi.single 1 (1 : ℝ), single_mem_stdSimplex _ _⟩ := by
 -- proof
-  apply SingularCohomology.stdSimplex_map_
+  apply SingularCohomology.stdSimplex_map_δ0_default
 
 /--
 [face](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
@@ -102,7 +102,7 @@ private lemma face_eq
 -- imply
   sing0EquivX X (face₁ X (oneSimplexOfPath X γ)) = x := by
 -- proof
-  apply SingularCohomology.face X γ
+  apply SingularCohomology.face₁_oneSimplexOfPath X γ
 
 /--
 [face](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
@@ -115,7 +115,7 @@ private lemma face_eq_2
 -- imply
   sing0EquivX X (face₀ X (oneSimplexOfPath X γ)) = y := by
 -- proof
-  apply SingularCohomology.face X γ
+  apply SingularCohomology.face₀_oneSimplexOfPath X γ
 
 /--
 [joined_of_one_simplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)
@@ -139,7 +139,7 @@ private lemma singularChainZ__eq
 -- imply
   Sigma.ι (fun (_ : Sing 1 X) => ModuleCat.of ℤ ℤ) σ ≫ (singularChainZ X).d 1 0 = Sigma.ι (fun (_ : Sing 0 X) => ModuleCat.of ℤ ℤ) (face₀ X σ) - Sigma.ι (fun (_ : Sing 0 X) => ModuleCat.of ℤ ℤ) (face₁ X σ) := by
 -- proof
-  apply SingularCohomology.singularChainZ_ X σ
+  apply SingularCohomology.singularChainZ_ι_comp_d X σ
 
 /--
 [coboundary_zero_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section26.lean)

@@ -18,6 +18,7 @@ namespace StatMech.FrontierD
 variable {T : EvenTorus}
 
 
+@[expose]
 def fkMedialBlackDart0 (v : T.Vertex) : FKMedialBlackDart T := by
   let side := if fkMedialVertexParity v then FKMedialSide.south else .west
   refine ⟨(v, side), ?_⟩
@@ -26,6 +27,7 @@ def fkMedialBlackDart0 (v : T.Vertex) : FKMedialBlackDart T := by
     simp [h, fkMedialSideVertical]
 
 
+@[expose]
 def fkMedialBlackDart1 (v : T.Vertex) : FKMedialBlackDart T := by
   let side := if fkMedialVertexParity v then FKMedialSide.north else .east
   refine ⟨(v, side), ?_⟩

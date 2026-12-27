@@ -5,7 +5,7 @@ public import Structure.Analysis.MeasureTheory.Section_1_3_2
 set_option doc.verso.suggestions false
 
 
-public section
+@[expose] public section
 
 namespace Remark_1_3_10
 

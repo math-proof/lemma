@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.fbcconnected
+import all Def.StatisticalMechanics.Code.Walls.fbcconnected.Part2
+import all Def.StatisticalMechanics.Code.Walls.fbcconnected.Part3
+import all Def.StatisticalMechanics.Code.Walls.pc2boundaryconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsSingleCircuit.Part4

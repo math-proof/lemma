@@ -86,6 +86,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_direction
   rcases d with ⟨e, side⟩
   cases side with
   | west =>
+      simp only [fkIsingSquareWiredPortNext]
       let hadj : (fkIsingSquareWiredExpandedGraph n hn omega).Adj
           (.inl (fkIsingSquareWiredDartSlot n (e, .west)))
           (.inl (fkIsingSquareWiredDartSlot n
@@ -144,6 +145,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_direction
             n omega (e, .west)
       exact add_left_cancel (hspec.symm.trans hlocal)
   | east =>
+      simp only [fkIsingSquareWiredPortNext]
       let hadj : (fkIsingSquareWiredExpandedGraph n hn omega).Adj
           (.inl (fkIsingSquareWiredDartSlot n (e, .east)))
           (.inl (fkIsingSquareWiredDartSlot n
@@ -300,10 +302,16 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_direction
               omega
             exact add_left_cancel (hspec.symm.trans hlocal)
           have hp : p.IsPath := by
-            simp [p, SimpleGraph.Walk.isPath_def,
-              fkIsingSquareWiredExpandedStart,
+            rw [SimpleGraph.Walk.isPath_def]
+            have hsupp : p.support =
+                [fkIsingSquareWiredExpandedEnd n hn k,
+                  fkIsingSquareWiredExpandedMiddle n hn k, .inr k,
+                  fkIsingSquareWiredExpandedStart n hn k] := by
+              simp [p]
+            rw [hsupp]
+            simp [fkIsingSquareWiredExpandedStart,
               fkIsingSquareWiredExpandedMiddle,
-              fkIsingSquareWiredExpandedEnd]
+              fkIsingSquareWiredExpandedEnd, List.nodup_cons]
           let bd := fkIsingSquareWiredBoundaryDart n hn (.north k)
           have hsideNorth : bd.2 = .north := by
             simp [bd, fkIsingSquareWiredBoundaryDart,
@@ -357,29 +365,39 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_direction
               (.inl (fkIsingSquareWiredDartSlot n
                 (fkIsingSquareWiredPortNext n hn omega
                   (fkIsingSquareWiredBoundaryDart n hn (.north k))))) :=
-            p.copy (by simp [fkIsingSquareWiredExpandedEnd,
-              fkIsingSquareWiredDartSlot,
-              fkIsingSquareWiredBoundaryDart,
-              fkIsingSquareWiredPortSlot])
+            p.copy (by
+              simp [fkIsingSquareWiredExpandedEnd,
+                fkIsingSquareWiredDartSlot,
+                fkIsingSquareWiredBoundaryDart,
+                fkIsingSquareWiredPortSlot,
+                fkIsingSquareDirectionDart_endpoint,
+                fkIsingSquareDirectionDart_direction,
+                fkIsingSquareDirectionDart_turn])
             (by
               rw [hportNext']
-              simp [
-              fkIsingSquareWiredExpandedStart,
-              fkIsingSquareWiredDartSlot,
-              fkIsingSquareWiredBoundaryDart,
-              fkIsingSquareWiredPortSlot])
+              simp [fkIsingSquareWiredExpandedStart,
+                fkIsingSquareWiredDartSlot,
+                fkIsingSquareWiredBoundaryDart,
+                fkIsingSquareWiredPortSlot,
+                fkIsingSquareDirectionDart_endpoint,
+                fkIsingSquareDirectionDart_direction,
+                fkIsingSquareWiredPortSlot_direction_turn])
           refine ⟨p', ?_, ?_, ?_⟩
-          · rw [SimpleGraph.Walk.isPath_def] at hp ⊢
-            simpa [p'] using hp
-          · change p'.support =
+          · rw [SimpleGraph.Walk.isPath_def]
+            have hsupp : p'.support = p.support :=
+              SimpleGraph.Walk.support_copy _ _ _
+            rw [hsupp]
+            rwa [SimpleGraph.Walk.isPath_def] at hp
+          · have hsupp : p'.support = p.support :=
+              SimpleGraph.Walk.support_copy _ _ _
+            change p'.support =
               fkIsingSquareWiredPortMacroVertexWord n hn omega bd ++
                 [.inl (fkIsingSquareWiredDartSlot n
                   (fkIsingSquareWiredPortNext n hn omega bd))]
-            rw [hmacro]
+            rw [hmacro, hsupp]
             calc
-              p'.support = p.support := by
-                simp only [p', SimpleGraph.Walk.support_copy]
-              _ = [fkIsingSquareWiredExpandedEnd n hn k,
+              p.support
+                  = [fkIsingSquareWiredExpandedEnd n hn k,
                   fkIsingSquareWiredExpandedMiddle n hn k, .inr k,
                   fkIsingSquareWiredExpandedStart n hn k] := by simp [p]
               _ = [fkIsingSquareWiredExpandedEnd n hn k,
@@ -389,16 +407,17 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_direction
                 exact congrArg (fun z => [fkIsingSquareWiredExpandedEnd n hn k,
                   fkIsingSquareWiredExpandedMiddle n hn k, (.inr k), z])
                   hterminalSlot.symm
-          · change p'.darts.map
+          · have hdarts : p'.darts = p.darts :=
+              SimpleGraph.Walk.darts_copy _ _ _
+            change p'.darts.map
                 (fkIsingSquareWiredExpandedDartStepIndex n hn omega) =
               fkIsingSquareWiredPortMacroStepWord n hn omega bd
-            rw [hsteps]
-            simp only [p', SimpleGraph.Walk.darts_copy, p,
-              SimpleGraph.Walk.darts_cons, SimpleGraph.Walk.darts_nil,
-              List.map_cons, List.map_nil,
-              fkIsingSquareWiredExpandedEnd,
+            rw [hsteps, hdarts]
+            simp [p]
+            simp [fkIsingSquareWiredExpandedEnd,
               fkIsingSquareWiredExpandedMiddle,
-              fkIsingSquareWiredExpandedStart, hd2, hd1, hd0]
+              fkIsingSquareWiredExpandedStart]
+            exact ⟨hd2, hd1, hd0⟩
       · have hindex : fkIsingSquareWiredBoundaryNorthIndex n hn
             (e, .north) = none := by
           have hnot : ¬ ∃ k : Fin (2 * n),
@@ -996,10 +1015,14 @@ theorem fkIsingSquareWired_not_source_terminal_of_not_boundary
   constructor
   · intro h
     apply hboundary
-    exact ⟨.bottom, by simpa [fkIsingSquareWiredSourceDart] using h.symm⟩
+    exact ⟨.bottom, by
+      simpa [fkIsingSquareWiredSourceDart,
+        fkIsingSquareWiredBoundaryEmbedding] using h.symm⟩
   · intro h
     apply hboundary
-    exact ⟨.top, by simpa [fkIsingSquareWiredTerminalDart] using h.symm⟩
+    exact ⟨.top, by
+      simpa [fkIsingSquareWiredTerminalDart,
+        fkIsingSquareWiredBoundaryEmbedding] using h.symm⟩
 
 theorem fkIsingSquareWiredBondArcBase_injective_black
     (n : Nat) (hn : 0 < n)
@@ -1551,9 +1574,11 @@ theorem fkIsingSquareWired_carrierAdjacentSum_add_reverse_mod_sixteen
       | @cons z w y hzw rest =>
           simp only [SimpleGraph.Walk.support_cons,
             carrierAdjacentSum_cons_cons]
-          simpa only [zero_add, add_zero, add_assoc, add_left_comm, add_comm]
-            using (fkIsingSquareWiredTransitionTurn_add_reverse_mod_sixteen
-              n hn omega hxz).add ih
+          convert (fkIsingSquareWiredTransitionTurn_add_reverse_mod_sixteen
+              n hn omega hxz).add ih using 1
+          simp only [SimpleGraph.Walk.support_cons]
+          ac_rfl
+          simp
 
 theorem fkIsingSquareWiredPortMacroCodeWord_ne_nil
     (n : Nat) (hn : 0 < n)

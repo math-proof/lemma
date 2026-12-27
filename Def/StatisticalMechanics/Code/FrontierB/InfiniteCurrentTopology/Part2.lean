@@ -23,7 +23,7 @@ namespace FrontierB
 noncomputable def currentMarginal {E : Type*} [Countable E]
     (mu : ProbabilityMeasure (InfiniteCurrentConfig E)) (S : Finset E) :
     ProbabilityMeasure (↑S → ℕ) :=
-  mu.map (continuous_restrictCurrent S).measurable.aemeasurable
+  mu.map (restrictCurrent S)
 
 
 end FrontierB

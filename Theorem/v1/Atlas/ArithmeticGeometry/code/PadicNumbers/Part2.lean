@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.PadicNumbers.Part4
 public import Mathlib.Order.DirectedInverseSystem
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.Padics.RingHoms
@@ -18,11 +19,10 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace DiscreteValuation
+namespace PadicIntegers
 
-variable {R : Type*} [CommRing R] (v : DiscreteValuation R)
+variable (p : ℕ)
 
-omit hp in
 /-- Compatibility of the projections: the reduction $\mathbb{Z}/p^n\mathbb{Z} \to
 \mathbb{Z}/p^m\mathbb{Z}$ composed with `invLimProj p n` equals `invLimProj p m` for $m \le n$. -/
 theorem invLimProj_compat (m n : ℕ) (h : m ≤ n) :
@@ -32,4 +32,4 @@ theorem invLimProj_compat (m n : ℕ) (h : m ≤ n) :
   simp only [invLimProj, RingHom.comp_apply, Pi.evalRingHom_apply, Subring.coe_subtype]
   exact ha m n h
 
-end DiscreteValuation
+end PadicIntegers

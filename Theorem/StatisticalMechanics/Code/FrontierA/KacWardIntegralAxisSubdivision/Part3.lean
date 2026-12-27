@@ -45,7 +45,8 @@ theorem kwListDirection_pos_eq_prefixPosition
     change List.ofFn (stepOf ∘ kwListDirection word) = word.map stepOf
     rw [← List.map_ofFn, kwListDirection_ofFn]
   rw [hofn] at hsum
-  simpa only [Fin.mk_lt_mk, List.map_take] using hsum.symm
+  convert hsum.symm
+  all_goals simp [Fin.mk_lt_mk, List.map_take, Fin.ext_iff]
 
 theorem kwListDirection_pos_injective_of_prefixPositions_nodup
     (word : List (Fin 4)) [NeZero word.length]

@@ -31,10 +31,12 @@ open Filter MeasureTheory
 
 open scoped Pointwise
 
+@[expose]
 noncomputable def pickFundamentalLatticePoints (u v : Fin 2 → ℤ)
     (h : pickDet u v ≠ 0) : Set (Fin 2 → ℤ) :=
   {z | pickCast z ∈ ZSpan.fundamentalDomain (pickBasis u v h)}
 
+@[expose]
 noncomputable def pickQuotientToFundamental (u v : Fin 2 → ℤ)
     (h : pickDet u v ≠ 0) :
     ((Fin 2 → ℤ) ⧸ pickSublattice u v) → pickFundamentalLatticePoints u v h := fun q ↦

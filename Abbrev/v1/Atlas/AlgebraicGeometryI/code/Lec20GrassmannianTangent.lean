@@ -26,16 +26,13 @@ open KaehlerDifferential Module
 
 @[expose] public noncomputable section
 
-universe u v w
 
 section Proposition35
 
-variable (R : Type u) [CommRing R]
 
-variable (A : Type v) [CommRing A] [Algebra R A]
 
 /-- Shorthand for the polynomial ring `k[x_0, …, x_n]` used in the Euler sequence section. -/
-abbrev PolyRingLec20 := MvPolynomial (Fin (n + 1)) k
+abbrev PolyRingLec20 (k : Type u) [Field k] (n : ℕ) : Type u := MvPolynomial (Fin (n + 1)) k
 
 end Proposition35
 end

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc3_barrierblocks
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.MengerRouting.Part3

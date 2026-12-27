@@ -2,6 +2,8 @@
 
 module
 
+public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part4
+public import Structure.CPythonListsort.Code.Assembly.MergeLoSafety
 public import Structure.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part5
 public import Structure.CPythonListsort.Code.Assembly.MergeGetmemRequestBound
 public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
@@ -38,7 +40,7 @@ namespace MergeLoMachineInvariant
 `merge_lo` continuation. -/
 structure MergeLoSafetyPost
     (pre : MergeState κ ν) (scanned i : Nat) (call : MergeAtCall κ ν)
-    (execution : TraceResult (MergeLoResult κ ν))
+    (execution : AccessTrace.TraceResult (MergeLoResult κ ν))
     (result : MergeLoResult κ ν) : Prop where
   resultEq : execution.result = some result
   returnCode : result.returnCode = 0

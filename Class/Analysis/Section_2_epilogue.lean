@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Instance.Analysis.Section_2_3_api
-public import Abbrev.Analysis.Section_2_epilogue.Part2
+public import Abbrev.PeanoAxioms.FunctionNatS
 public section
 
 

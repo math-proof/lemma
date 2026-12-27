@@ -4,7 +4,8 @@ public import Def.RingTheory.LaurentSeries.Part11
 public import Lemma.PowerSeries.InfiniteProducts2
 public import Lemma.PowerSeries.LaurentSeries.LaurentSeries
 public import Lemma.Nat.NPartition
-public import Abbrev.RingTheory.HahnSeries.LaurentSeries.Part2
+public import Def.RingTheory.HahnSeries.LaurentSeries.Part3
+public import Abbrev.Laurent.Type
 open scoped LaurentPolynomial Polynomial
 open LaurentPolynomial HahnSeries
 

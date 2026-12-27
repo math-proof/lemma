@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part3
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationCount.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

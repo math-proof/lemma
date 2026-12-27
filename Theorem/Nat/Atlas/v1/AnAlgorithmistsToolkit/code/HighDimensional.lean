@@ -19,7 +19,6 @@ namespace HighDimensional
 /--
 [projFirstK_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
-@[path]
 public theorem projFirstK_lipschitz
   {n k : ℕ}
   {x y : EuclideanSpace ℝ (Fin n)}
@@ -53,7 +52,6 @@ namespace HighDimensional
 /--
 [sphereProjNorm_lipschitzWith](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
-@[path]
 public theorem sphereProjNorm_lipschitzWith
   {n k : ℕ}
 -- given
@@ -67,7 +65,7 @@ public theorem sphereProjNorm_lipschitzWith
   rw [Real.dist_eq]
   calc |‖projFirstK n k hk ↑x‖ - ‖projFirstK n k hk ↑y‖|
     ≤ ‖projFirstK n k hk ↑x - projFirstK n k hk ↑y‖ := abs_norm_sub_norm_le _ _
-    _ ≤ ‖(↑x : EuclideanSpace ℝ (Fin n)) - ↑y‖ := projFirstK_lipschitz n k hk ↑x ↑y
+    _ ≤ ‖(↑x : EuclideanSpace ℝ (Fin n)) - ↑y‖ := projFirstK_lipschitz hk
     _ = dist x y := by rw [Subtype.dist_eq, dist_eq_norm]
 
 end HighDimensional
@@ -77,7 +75,6 @@ namespace HighDimensional
 /--
 [cthickening_sublevel_of_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
-@[path]
 public theorem cthickening_sublevel_of_lipschitz
   [PseudoMetricSpace α]
   {f : α → ℝ}
@@ -120,7 +117,6 @@ namespace HighDimensional
 /--
 [cthickening_superlevel_of_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
-@[path]
 public theorem cthickening_superlevel_of_lipschitz
   [PseudoMetricSpace α]
   {f : α → ℝ}

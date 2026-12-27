@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Structure.Probability.Process.MarkovChain
-public import Class.Probability.Process.StochasticProcessTypes.Part2
+public import Abbrev.Probability.Process.StochasticProcessTypes.Part2
+public import Class.RowStochastic.Type.Fintype.Matrix
+public import Class.StochasticIrreducible.Type.Fintype.DecidableEq.Matrix.RowStochastic
 public import Class.Aperiodic.Type.Fintype.DecidableEq.Matrix.RowStochastic
 public import Def.Probability.Process.MarkovChain.Part2
 public import Mathlib.Probability.Kernel.Composition.Comp

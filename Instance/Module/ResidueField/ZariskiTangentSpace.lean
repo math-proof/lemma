@@ -1,5 +1,8 @@
 module
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace.Part2
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace
+public import Abbrev.Type.Type
 @[expose] public section
 
 

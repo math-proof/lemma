@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.CrossingReflection
+import all Def.StatisticalMechanics.Code.Universality.CrossingReflection.Part3
+import all Def.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWBxpAssembly
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part3
 public import Def.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
 open Set MeasureTheory SimpleGraph

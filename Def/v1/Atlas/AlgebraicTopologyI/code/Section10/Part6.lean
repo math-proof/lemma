@@ -30,6 +30,9 @@ noncomputable section
 
 attribute [instance] subspaceChainInclusion_mono
 
+variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞]
+  {𝒜 ℬ 𝒳 : 𝒞} (φ : 𝒜 ⟶ 𝒳) (ψ : ℬ ⟶ 𝒳)
+
 /-- The induced map `coim([φ, ψ]) → coker(pullback.snd)` from the coimage of the biproduct
 map to the cokernel of the pullback projection. -/
 def secondIso_coimToCokerPS :

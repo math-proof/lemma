@@ -3,7 +3,9 @@ module
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.ReverseSlice
-public import Structure.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
+public import Theorem.CPythonListsort.Code.Assembly.ReverseSliceSafety
+public import Structure.CPythonListsort.ReverseSlicePhase.ReversePhaseLoopSafetyPost.EqResultReverseSlicePhaseLoopTracedOptionFuelPhaseBeforeLoHiSomeResult.EqFuelExhaustedResultFalse.ReverseTraceSafeReverseSlicePhaseLoopTracedOptionFuelPhaseBeforeLoHi.EqEraseReverseSlicePhaseLoopTracedOptionFuelPhase_Lo_ReverseSliceLoopOption_Before_Hi.ValuesModeInvariantValuesPresentSliceResult.EqSizeSEntries
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
 
 /-!
 # Slice-reversal safety
@@ -26,6 +28,54 @@ universe u v
 variable {κ : Type u} {ν : Type v}
 
 namespace ReverseSlicePhase
+
+open AccessTrace
+
+lemma erase_reverseSlicePhaseLoopTraced
+  {κ : Type u}
+  {ν : Type v}
+  (fuel : Nat) (phase : ReverseSlicePhase) (slice : SortSlice κ ν)
+-- given
+  (lo hi : Int) :
+-- imply
+  (reverseSlicePhaseLoopTraced? fuel phase slice lo hi).erase = reverseSliceLoop? fuel slice lo hi := by
+-- proof
+  induction fuel generalizing slice lo hi with
+  | zero =>
+    by_cases h : lo < hi <;>
+      simp [reverseSlicePhaseLoopTraced?, reverseSliceLoop?, h,
+        reverseSliceResult] <;> rfl
+  | succ fuel ih =>
+    by_cases h : lo < hi
+    · cases phase <;>
+      simp [reverseSlicePhaseLoopTraced?, reverseSliceLoop?, h,
+        TraceResult.erase_bind, readTraced?, writeTraced?, ih] <;> rfl
+    · simp [reverseSlicePhaseLoopTraced?, reverseSliceLoop?, h,
+      reverseSliceResult] <;> rfl
+
+private lemma reversePhaseRead_safe (phase : ReverseSlicePhase)
+  (slice : SortSlice κ ν) (index : Int)
+  (hindex : SortSlice.IndexInBounds slice index) :
+  ReverseTraceSafe (phase.readTraced? slice index) := by
+  cases phase <;> constructor
+  all_goals
+    simp [ReverseSlicePhase.readTraced?, TraceResult.trace_sortSliceKeysRead, TraceResult.trace_sortSliceValuesRead, AccessTrace.singletonAccess,
+      AccessTrace.allAccessesInBounds, AccessTrace.tempPayloadAccessesLive,
+      AccessEvent.InBounds, AccessEvent.TempPayloadLive,
+      SortSlice.IndexInBounds] at hindex ⊢
+  all_goals aesop
+
+private lemma reversePhaseWrite_safe (phase : ReverseSlicePhase)
+  (slice : SortSlice κ ν) (index : Int) (entry : SortSliceEntry κ ν)
+  (hindex : SortSlice.IndexInBounds slice index) :
+  ReverseTraceSafe (phase.writeTraced? slice index entry) := by
+  cases phase <;> constructor
+  all_goals
+    simp [ReverseSlicePhase.writeTraced?, TraceResult.trace_sortSliceKeysWrite, TraceResult.trace_sortSliceValuesWrite, AccessTrace.singletonAccess,
+      AccessTrace.allAccessesInBounds, AccessTrace.tempPayloadAccessesLive,
+      AccessEvent.InBounds, AccessEvent.TempPayloadLive,
+      SortSlice.IndexInBounds] at hindex ⊢
+  all_goals aesop
 
 theorem reverseSlicePhaseLoopTraced_safe
     (fuel : Nat) (phase : ReverseSlicePhase) (slice : SortSlice κ ν)
@@ -67,16 +117,16 @@ theorem reverseSlicePhaseLoopTraced_safe
           ⟨right, hrightRaw⟩
         have hleft : (phase.readTraced? slice lo).result = some left := by
           change (phase.readTraced? slice lo).erase = some left
-          simpa using hleftRaw
+          cases phase <;> exact hleftRaw
         have hright : (phase.readTraced? slice hi).result = some right := by
           change (phase.readTraced? slice hi).erase = some right
-          simpa using hrightRaw
+          cases phase <;> exact hrightRaw
         rcases SortSlice.write_eq_some_of_indexInBounds slice lo right hloIndex with
           ⟨afterLeft, hafterLeftRaw⟩
         have hafterLeft :
             (phase.writeTraced? slice lo right).result = some afterLeft := by
           change (phase.writeTraced? slice lo right).erase = some afterLeft
-          simpa using hafterLeftRaw
+          cases phase <;> exact hafterLeftRaw
         have hafterLeftSize :
             afterLeft.entries.size = slice.entries.size :=
           SortSlice.write_entries_size_of_eq_some _ _ _ _ hafterLeftRaw
@@ -87,7 +137,7 @@ theorem reverseSlicePhaseLoopTraced_safe
         have hafterRight :
             (phase.writeTraced? afterLeft hi left).result = some afterRight := by
           change (phase.writeTraced? afterLeft hi left).erase = some afterRight
-          simpa using hafterRightRaw
+          cases phase <;> exact hafterRightRaw
         have hafterRightSize :
             afterRight.entries.size = afterLeft.entries.size :=
           SortSlice.write_entries_size_of_eq_some _ _ _ _ hafterRightRaw

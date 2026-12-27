@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Class.Analysis.Misc.Probability.Part2
+public import Theorem.Analysis.Misc.Probability.Part2
+public import Class.ProbabilityTheory.FinitelyAdditive.ExampleProb.Type.BooleanAlgebra.FinitelyAdditive
 
 @[expose] public section
 

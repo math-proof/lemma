@@ -4,7 +4,7 @@ public import Theorem.Analysis.Misc.NatBitwise
 public import Theorem.Analysis.MeasureTheory.Section_1_3_1.Part8
 
 
-public section
+@[expose] public section
 
 /-- Definition 1.3.5 (almost always) -/
 def AlmostAlways {d:ℕ} (P: EuclideanSpace' d → Prop) : Prop :=

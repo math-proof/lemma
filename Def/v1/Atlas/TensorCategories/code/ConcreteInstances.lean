@@ -2,7 +2,7 @@ module
 public import Theorem.v1.Atlas.TensorCategories.code.NicholsZoeller
 public import Theorem.Category.Atlas.v1.TensorCategories.code.NicholsZoeller
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctorProjective
-public import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part3
+public import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
 set_option maxHeartbeats 400000
 
 

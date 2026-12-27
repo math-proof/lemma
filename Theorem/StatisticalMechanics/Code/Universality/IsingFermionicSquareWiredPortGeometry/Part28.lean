@@ -72,7 +72,7 @@ theorem carrierAdjacentSum_flatMap
 
 theorem carrierAdjacentSum_chain_congr
     {A : Type*} (left right : A → A → Int) (l : List A)
-    (hchain : l.Chain' fun a b => left a b = right a b) :
+    (hchain : l.IsChain fun a b => left a b = right a b) :
     carrierAdjacentSum left l = carrierAdjacentSum right l := by
   induction l with
   | nil => rfl
@@ -142,7 +142,7 @@ theorem List.sum_map_add_sub
 
 theorem List.chain'_iterate
     {A : Type*} (f : A → A) (d : A) (k : Nat) :
-    (List.iterate f d k).Chain' fun q r => r = f q := by
+    (List.iterate f d k).IsChain fun q r => r = f q := by
   induction k generalizing d with
   | zero => exact List.IsChain.nil
   | succ k ih =>

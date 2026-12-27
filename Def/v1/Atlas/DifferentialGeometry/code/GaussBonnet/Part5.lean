@@ -22,7 +22,8 @@ public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part4
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
-public import Structure.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part5
+public import Def.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part4
+public import Structure.CombinatorialGaussBonnet.TotalAbsoluteCurvature.CompactSurface.SetFunctionFin3Real.IsCompact.IsConnected.Nonempty.FunctionFunctionSFin3Real.ContDiffOnReal_GaussMap.All_EqNormGaussMap_1.FunctionFunctionFin3_Real.FunctionFunctionSFin_Real.FunctionFunctionSFin_Real.All_EqGaussianCurvature_JacobianDetAtPointGaussMapLocalParamLocalParamInv_GaussMap.Int.Le1AbsGaussMapDegree
 
 @[expose] public section
 
@@ -65,8 +66,9 @@ attribute [instance] Triangulation.decFace
 
 variable {M : Set (Fin 3 → ℝ)} (τ : Triangulation M)
 
-noncomputable def CompactSurface.totalAbsCurvature (S : CompactSurface) : ℝ :=
-  ∫ p in S.M, |S.gaussianCurvature p| ∂(Measure.hausdorffMeasure (2 : ℝ))
+noncomputable def TotalAbsoluteCurvature.CompactSurface.totalAbsCurvature
+    (S : TotalAbsoluteCurvature.CompactSurface) : ℝ :=
+  ∫ p in S.M, |S.gaussianCurvature p| ∂(MeasureTheory.Measure.hausdorffMeasure (2 : ℝ))
 
 
 end CombinatorialGaussBonnet

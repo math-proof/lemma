@@ -22,7 +22,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Def.v1.Atlas.AlgebraicGeometryI.code.BezoutMultiplicitySum.Part2
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BezoutMultiplicitySum
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec5BezoutPascal.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec5BezoutPascal.Part4
+public import Structure.Lec5BezoutPascal.PascalInscribedHexagon.PlaneCurve.IsConic_Conic.FunctionFin6P2.All_LiesOn_Vertex_PolyConic.InjectiveVertex
 
 @[expose] public section
 

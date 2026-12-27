@@ -25,6 +25,7 @@ variable {V E D : Type*} [Fintype V] [DecidableEq V]
 
 namespace finiteCRSFCycleSupport
 
+@[expose]
 noncomputable def ofAtomicCycles {next : V -> V}
     (selected : Finset (finiteCRSFAtomicCycle next)) :
     finiteCRSFCycleSupport next where
@@ -69,6 +70,7 @@ noncomputable def ofAtomicCycles {next : V -> V}
       ((cycle.2.2 v hv).trans hnext)
 
 
+@[expose]
 noncomputable def restrictedPerm {next : V -> V}
     (S : finiteCRSFCycleSupport next) : Equiv.Perm (↑S.carrier) := by
   let f : ↑S.carrier -> ↑S.carrier :=
@@ -81,6 +83,7 @@ noncomputable def restrictedPerm {next : V -> V}
     ⟨hinj, (Finite.injective_iff_surjective.mp hinj)⟩
 
 
+@[expose]
 noncomputable def ambientPerm {next : V -> V}
     (S : finiteCRSFCycleSupport next) : Equiv.Perm V :=
   Equiv.Perm.ofSubtype S.restrictedPerm.symm

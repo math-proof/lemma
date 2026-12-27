@@ -2,7 +2,9 @@ module
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part3
 public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeFiniteParabolic.Part4
-public import Class.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion.Part2
+public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
+public import Class.ChamberChasingProperty.Type.DecidableEq.Fintype.CoxeterMatrix
+import all Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
 set_option maxHeartbeats 800000
 set_option linter.unusedSectionVars false
 open Finset BigOperators CoxeterGroup TitsCone
@@ -33,13 +35,13 @@ theorem chamberChasingProperty_instance
   have hx_ne : x ≠ 0 := by
     intro hx_eq
     subst hx_eq
-    simp only [affineHyperplane, Set.mem_setOf_eq, Pi.zero_apply, mul_zero,
+    simp only [affineHyperplane, Set.mem_ofPred_eq, Pi.zero_apply, mul_zero,
       Finset.sum_const_zero] at hx
     norm_num at hx
 
 
   have hx_sum : ∑ s, v₀ s * x s = 1 := by
-    simp only [affineHyperplane, Set.mem_setOf_eq] at hx; exact hx
+    simp only [affineHyperplane, Set.mem_ofPred_eq] at hx; exact hx
   have hnu : nuFiniteAt (RootSystemData.Φpos (M := M)) x :=
     RootSystemData.nonposRoots_finite_on_hyperplane v₀ hv₀_pos hv₀_rad x hx_sum
 

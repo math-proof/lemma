@@ -28,7 +28,7 @@ universe u v w
 
 section CartanMatrix
 
-variable {k : Type w} [Field k] {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
 
 /-- Pivotal (categorical) dimension of `V`: the left quantum trace of the pivotal
 isomorphism `V ≅ V**`. -/

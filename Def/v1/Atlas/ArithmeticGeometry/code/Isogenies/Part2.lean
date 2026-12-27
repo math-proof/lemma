@@ -29,8 +29,6 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-/-- The function-field extension data associated to an isogeny $\varphi$: a pair of
-fields $k(E_1) \supseteq \varphi^* k(E_2)$ with the inclusion as an algebra map. -/
 namespace EllipticCurveIsogeny
 
 variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
@@ -55,6 +53,7 @@ end EllipticCurveIsogeny
 /-- Membership in the $n$-th piece of the $p$-adic filtration on $E(\mathbb{Q}_p)$:
 the point $O$ is always in, and an affine point $(x, y)$ lies in $E_n$ when $n = 0$
 or when $y \neq 0$ and $v_p(x) - v_p(y) \geq n$. -/
+@[expose]
 def PadicFiltrationMem (W : WeierstrassCurve ℚ) [W.IsElliptic]
     (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
     (P : (W.baseChange ℚ_[p]).toAffine.Point) : Prop :=

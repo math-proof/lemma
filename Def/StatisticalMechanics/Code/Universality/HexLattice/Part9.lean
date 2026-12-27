@@ -22,6 +22,7 @@ open scoped ENNReal BigOperators
 
 namespace HexWalk
 
+@[expose]
 def ofTurns (a : ℂ) (h0 : ℤ) (ts : List ℤ) : HexWalk := ⟨a, h0, ts⟩
 
 end HexWalk

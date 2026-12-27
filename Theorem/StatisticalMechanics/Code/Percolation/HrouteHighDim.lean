@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2

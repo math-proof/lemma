@@ -26,19 +26,18 @@ namespace Chapter7
 
 open Real
 
+theorem Series.partial_of_nonneg {s : Series} (h : s.nonneg) : Monotone s.partial := by
+  intro i j hij
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.Icc_subset_Icc_right hij)
+    (fun n _ _ => h n)
+
 /-- Proposition 7.3.1 -/
 theorem Series.converges_of_nonneg_iff {s: Series} (h: s.nonneg) : s.converges ↔ ∃ M, ∀ N, s.partial N ≤ M := by
   -- This broadly follows the argument in the text, though for one direction I choose to use Mathlib routines rather than Chapter6 results.
   constructor
   . intro hconv
-    set S : Chapter6.Sequence := ⟨ s.m, s.partial, by intro n hn; simp [Series.partial, hn] ⟩
-    have : S.IsBounded := by
-      apply S.bounded_of_convergent
-      rw [Chapter6.Sequence.converges_iff_Tendsto']
-      grind
-    choose M hpos hM using this
-    use M; peel hM with N hM
-    exact (le_abs_self _).trans hM
+    obtain ⟨L, hL⟩ := hconv
+    exact ⟨L, fun N => (partial_of_nonneg h).ge_of_tendsto hL N⟩
   intro hbound
   obtain hinfin | hfin := tendsto_atTop_of_monotone (partial_of_nonneg h)
   . choose M hM using hbound
@@ -134,21 +133,64 @@ theorem Series.converges_qseries (q: ℝ) (hq: q > 0) : (mk' (m := 1) fun n ↦ 
   -- This proof is written to follow the structure of the original text.
   set s := (mk' (m := 1) fun n ↦ 1 / (n:ℝ) ^ q : Series)
   have hs : s.nonneg := by intro n; simp [s]; by_cases h : 1 ≤ n <;> simp [h]; positivity
-  have hmono : ∀ n ≥ 1, s.seq (n+1) ≤ s.seq n := by
-    intro n hn
-    have hn1 : n ≥ 0 := by positivity
-    have hn3 : n.toNat > 0 := by omega
-    simp [s, hn, hn1]
-    apply_rules [inv_anti₀, rpow_le_rpow] <;> try positivity
-    simp
-  rw [cauchy_criterion (by simp [s]) hs hmono]
-  have (n:ℕ) : 2^n * s.seq (2^n) = (2^(1-q))^n := by
-    have : 1 ≤ (2:ℤ)^n := by norm_cast; exact Nat.one_le_two_pow
-    simp [s, this]
-    rw [←rpow_neg, mul_comm, ←rpow_add_one, rpow_pow_comm] <;> (try positivity); grind
-  simp [this, converges_geom_iff]
-  rw [abs_of_nonneg, rpow_lt_one_iff_of_pos] <;> try positivity
-  simp
+  let f : ℕ → ℝ := fun n => 1 / (n + 1 : ℝ) ^ q
+  have hf : ∀ n, 0 ≤ f n := fun n => by unfold f; positivity
+  have heq (n : ℕ) : s.partial n = ∑ m ∈ Finset.range n, f m := by
+    simp [Series.partial, s, f]
+    set e : ℕ ↪ ℤ := {
+      toFun n := n+1
+      inj' := by
+        intro a b h
+        apply_fun (fun z : ℤ => z - 1) at h
+        simpa using h
+    }
+    have he : Finset.Icc (1 : ℤ) (n : ℤ) = (Finset.range n).map e := by
+      ext x; simp only [Finset.mem_Icc, Finset.mem_map, Finset.mem_range, e]
+      constructor
+      . intro ⟨h1, h2⟩
+        refine ⟨(x - 1).toNat, ?_, ?_⟩
+        . omega
+        . change ((x - 1).toNat : ℤ) + 1 = x
+          rw [Int.toNat_of_nonneg (by omega)]
+          ring
+      · rintro ⟨k, hk, rfl⟩
+        change 1 ≤ (k : ℤ) + 1 ∧ (k : ℤ) + 1 ≤ n
+        omega
+    rw [he, Finset.sum_map]
+    apply Finset.sum_congr rfl
+    intro m hm
+    have hem : e m = (m : ℤ) + 1 := rfl
+    rw [hem]
+    simp [show (1 : ℤ) ≤ (m : ℤ) + 1 by omega]
+
+  have tail (a: ℤ → ℝ) (L:ℝ) : Filter.atTop.Tendsto a (nhds L) ↔ Filter.atTop.Tendsto (fun n:ℕ ↦ a n) (nhds L) := by
+    simp_rw [Metric.tendsto_atTop]
+    constructor
+    · intro h ε hε
+      obtain ⟨N, hN⟩ := h ε hε
+      refine ⟨N.toNat, ?_⟩
+      intro n hn
+      have hNn : N ≤ n := le_trans (Int.self_le_toNat N) (by exact_mod_cast hn)
+      simpa using hN n hNn
+    · intro h ε hε
+      obtain ⟨N, hN⟩ := h ε hε
+      refine ⟨N, ?_⟩
+      intro n hn
+      have hn0 : 0 ≤ n := le_trans (Nat.cast_nonneg N) hn
+      have : N ≤ n.toNat := (Int.le_toNat hn0).mpr hn
+      simpa [Int.toNat_of_nonneg hn0] using hN _ this
+  have hiff : Summable f ↔ q > 1 := by
+    convert summable_one_div_nat_add_rpow 1 q using 4 with n
+    rw [abs_of_nonneg]; positivity
+  rw [← hiff]
+  constructor
+  · intro h
+    obtain ⟨M, hM⟩ := (converges_of_nonneg_iff hs).mp h
+    exact summable_of_sum_range_le hf (fun n => (heq n).symm.le.trans (hM n))
+  · intro h
+    refine ⟨∑' n, f n, (tail _ _).mpr ?_⟩
+    simp_rw [heq]
+    exact h.tendsto_sum_tsum_nat
 
 /-- Remark 7.3.8 -/
 theorem Series.zeta_eq {q:ℝ} (hq: q > 1) : (mk' (m := 1) fun n ↦ 1 / (n:ℝ) ^ q : Series).sum = riemannZeta q := by

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part5
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct.Part2

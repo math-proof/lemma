@@ -3,7 +3,7 @@ public import Theorem.Analysis.MeasureTheory.Section_1_2_3.Part2
 public import Theorem.Analysis.Misc.NatBitwise
 
 
-public section
+@[expose] public section
 
 /-!
 # Introduction to Measure Theory, Section 1.3.1: Integration of simple functions

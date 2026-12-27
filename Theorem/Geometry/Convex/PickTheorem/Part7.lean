@@ -36,6 +36,26 @@ theorem pick_reflect_cast (u v z : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
   ext i
   simp [pickReflect, pick_basis_apply, pickVecs, pickCast]
 
+theorem pick_repr_reflect (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0)
+  (x : Fin 2 → ℝ) (i : Fin 2) :
+  (pickBasis u v h).repr (pickReflect u v h x) i =
+    1 - (pickBasis u v h).repr x i := by
+  rw [pickReflect, map_sub, map_add, Module.Basis.repr_self, Module.Basis.repr_self]
+  fin_cases i <;> simp
+
+theorem pick_reflect_reflect (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0)
+  (x : Fin 2 → ℝ) : pickReflect u v h (pickReflect u v h x) = x := by
+  simp [pickReflect]
+
+theorem pick_mem_reflect_image_iff (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0)
+  (x : Fin 2 → ℝ) :
+  x ∈ pickReflect u v h '' pickTriangle u v h ↔ pickReflect u v h x ∈ pickTriangle u v h := by
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    rwa [pick_reflect_reflect]
+  · intro hx
+    exact ⟨pickReflect u v h x, hx, pick_reflect_reflect u v h x⟩
+
 theorem pick_mem_reflected_triangle_iff (u v : Fin 2 → ℤ)
     (h : pickDet u v ≠ 0) (x : Fin 2 → ℝ) :
     x ∈ pickReflect u v h '' pickTriangle u v h ↔

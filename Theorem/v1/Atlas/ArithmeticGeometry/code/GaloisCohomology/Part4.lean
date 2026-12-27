@@ -18,10 +18,10 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace ContCrossedHom
+namespace GaloisCohomology.ContCrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
-    [TopologicalSpace G] [TopologicalSpace A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
+    [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
 
 omit [ContinuousAdd A] [ContinuousNeg A] in
 /-- The zero continuous crossed hom evaluates to $0$ everywhere. -/
@@ -36,4 +36,4 @@ omit [ContinuousAdd A] in
 /-- Negation of a continuous crossed hom evaluates pointwise. -/
 @[simp] theorem neg_apply (α : ContCrossedHom G A) (g : G) : (-α) g = -(α g) := rfl
 
-end ContCrossedHom
+end GaloisCohomology.ContCrossedHom

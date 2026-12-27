@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridge.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexBridge.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnEndgame
@@ -101,7 +103,7 @@ theorem tsum_finset_prod_eq_tprod (f : ℕ → ℝ) (hnn : ∀ i, 0 ≤ f i)
   have ht1 : Tendsto (fun N => ∑ t ∈ (Finset.range N).powerset, ∏ i ∈ t, f i) atTop
       (𝓝 (∑' t : Finset ℕ, ∏ i ∈ t, f i)) := by
     have := hHS.comp hexSeams_powerset_range_tendsto
-    convert this using 1
+    exact this
   have heq : (fun N => ∑ t ∈ (Finset.range N).powerset, ∏ i ∈ t, f i)
       = (fun N => ∏ i ∈ Finset.range N, (1 + f i)) := by
     funext N; exact (Finset.prod_one_add _).symm

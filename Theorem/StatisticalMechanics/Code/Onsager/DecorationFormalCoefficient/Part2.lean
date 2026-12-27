@@ -528,8 +528,7 @@ theorem ons_decoratedSpinPolynomial_coeff_finsetExponent_of_not_even
     (L : ℕ) [Fact (2 < L)] (a b : Fin 2)
     (S : Finset (ons_DecEdge L))
     (hS : S ∉ evenSubgraphs (ons_decGraph L)) :
-    MvPolynomial.coeff (ons_finsetExponent S)
-        (ons_decoratedSpinPolynomial L a b) = 0 := by
+    (ons_decoratedSpinPolynomial L a b).coeff (ons_finsetExponent S) = 0 := by
   classical
   unfold ons_decoratedSpinPolynomial
   rw [MvPolynomial.coeff_sum]

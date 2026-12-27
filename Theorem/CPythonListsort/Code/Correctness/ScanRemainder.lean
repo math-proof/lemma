@@ -29,7 +29,7 @@ theorem tagSortSliceOccurrences_valuesMode
     (h : SortSlice.ValuesModeInvariant hasKeyfunc slice) :
     SortSlice.ValuesModeInvariant hasKeyfunc (tagSortSliceOccurrences slice) := by
   intro index hindex
-  have hsource : index < slice.entries.size := by simpa using hindex
+  have hsource : index < slice.entries.size := by simpa [tagSortSliceOccurrences] using hindex
   have hmode := h index hsource
   unfold SortSlice.EntryMatchesValuesMode at hmode ⊢
   split <;> simpa [tagSortSliceOccurrences] using hmode

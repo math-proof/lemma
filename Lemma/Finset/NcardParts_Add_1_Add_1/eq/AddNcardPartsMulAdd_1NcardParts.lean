@@ -2,7 +2,7 @@ import Lemma.Finset.NcardImageConditionset.eq.NcardImageImageConditionset
 import Lemma.Finset.SetOfIn_ImageConditionset_Add_1Add_1AndFinset.eq.J
 import Lemma.Finset.SetOfIn_ImageConditionsetAndInFinset.eq.ImageImageConditionset
 import Lemma.Finset.FiniteParts
-import Lemma.Finset.EqCard.of.In_Parts
+import Lemma.Finset.EqCard.In_Parts
 open Finset Stirling.conditionset
 
 
@@ -106,7 +106,7 @@ private lemma main
         obtain ⟨rfl, rfl⟩ := Prod.mk.inj h
         exact ⟨hQ, hc⟩
     have hc : ∀ P ∈ hf.toFinset, (P.image (fun b => (P, b))).card = k + 1 := fun P hP => by
-      rw [Finset.card_image_of_injective _ (fun a b h => (Prod.mk.inj h).2), EqCard.of.In_Parts (hf.mem_toFinset.mp hP)]
+      rw [Finset.card_image_of_injective _ (fun a b h => (Prod.mk.inj h).2), EqCard.In_Parts (hf.mem_toFinset.mp hP)]
     rw [hTF, Set.ncard_coe_finset, Finset.card_biUnion, Finset.sum_congr rfl hc, Finset.sum_const, smul_eq_mul,
       Set.ncard_eq_toFinset_card _ hf, mul_comm]
     intro P _ Q _ hPQ

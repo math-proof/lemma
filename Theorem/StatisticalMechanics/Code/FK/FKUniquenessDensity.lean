@@ -118,7 +118,7 @@ theorem fud_norm_leftDeriv_zero : pressureLeftDeriv (fun x : ℝ => ‖x‖) 0 =
     intro x hx; rw [mem_Iio] at hx; simp [Real.norm_eq_abs, abs_of_neg hx]
   rw [derivWithin_congr heq (by simp)]
   have h1 : HasDerivWithinAt (fun x : ℝ => -x) (-1) (Iio 0) 0 := by
-    simpa using (hasDerivWithinAt_id (0:ℝ) (Iio 0)).neg
+    exact (hasDerivWithinAt_id (0:ℝ) (Iio 0)).neg
   rw [h1.derivWithin (uniqueDiffWithinAt_Iio 0)]
 
 

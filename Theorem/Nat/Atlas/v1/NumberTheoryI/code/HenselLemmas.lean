@@ -13,7 +13,7 @@ open Polynomial IsLocalRing Ring
 [hensel_simple_root_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem hensel_simple_root_lift
+private theorem hensel_simple_root_lift
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -26,7 +26,7 @@ public theorem hensel_simple_root_lift
 -- imply
   ∃ a : A, f.IsRoot a ∧ residue A a = a_bar := by
 -- proof
-  have := (HenselianLocalRing.TFAE A).out 0 1
+  have := (HenselianLocalRing.TFAE A).out 1 2
   exact this.mp inferInstance f hf a_bar hroot hsimple
 section NewtonIteration
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -36,7 +36,7 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 [hensel_newton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem hensel_newton
+private theorem hensel_newton
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -141,7 +141,7 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 [hensel_newton_valuation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem hensel_newton_valuation
+private theorem hensel_newton_valuation
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -213,7 +213,7 @@ public theorem hensel_newton_valuation
 [isUnit_one_add_mul_of_mem_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem isUnit_one_add_mul_of_mem_maximalIdeal
+private theorem isUnit_one_add_mul_of_mem_maximalIdeal
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -236,7 +236,7 @@ public theorem isUnit_one_add_mul_of_mem_maximalIdeal
 [addVal_add_eq_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem addVal_add_eq_of_lt
+private theorem addVal_add_eq_of_lt
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -253,7 +253,7 @@ public theorem addVal_add_eq_of_lt
 [addVal_eval_sub_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem addVal_eval_sub_ge
+private theorem addVal_eval_sub_ge
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -275,7 +275,7 @@ public theorem addVal_eval_sub_ge
 [hensel_newton_derivative_stability](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem hensel_newton_derivative_stability
+private theorem hensel_newton_derivative_stability
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -295,7 +295,7 @@ public theorem hensel_newton_derivative_stability
 [hensel_newton_root_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem hensel_newton_root_unique
+private theorem hensel_newton_root_unique
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -365,7 +365,7 @@ public theorem hensel_newton_root_unique
 [addVal_lt_addVal_mul_of_mem_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem addVal_lt_addVal_mul_of_mem_maximalIdeal
+private theorem addVal_lt_addVal_mul_of_mem_maximalIdeal
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -392,7 +392,7 @@ public theorem addVal_lt_addVal_mul_of_mem_maximalIdeal
 [hensel_newton_valuation_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-public theorem hensel_newton_valuation_full
+private theorem hensel_newton_valuation_full
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]

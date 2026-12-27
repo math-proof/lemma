@@ -1,0 +1,76 @@
+module
+public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
+public import Theorem.v1.Atlas.TensorCategories.code.HopfAlgebra.Part3
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Schur
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import Mathlib.Algebra.Category.FGModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Module.Projective
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
+public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
+public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
+public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
+public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Instance.RigidCategory.Vec
+public import Instance.Projective.Type
+public import Instance.EnoughProjectives.FGModuleCat
+public import Instance.FiniteTensorCategory.Type.FGModuleCat
+public import Mathlib.Algebra.Algebra.Operations
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
+public import Mathlib.CategoryTheory.Simple
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Coalgebra.GroupLike
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+public import Mathlib.RingTheory.Coalgebra.Hom
+public import Def.v1.Atlas.TensorCategories.code.CoradicalFiltration.Part3
+@[expose] public section
+open scoped TensorProduct
+open Coalgebra
+
+
+namespace Submodule
+
+universe u v
+open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
+open scoped CategoryTheory.MonoidalCategory
+variable {R : Type u} {C : Type v}
+variable [CommRing R] [AddCommGroup C] [Module R C] [Coalgebra R C]
+section
+variable {𝒞 : Type*} [CategoryTheory.Category 𝒞] [CategoryTheory.Abelian 𝒞]
+    [CategoryTheory.HasExt 𝒞]
+/-- A tensor category is pointed if every simple object has a tensor inverse, i.e.
+the simples form a group under `⊗`. -/
+class IsPointedTensorCategory (C : Type*) [Category C] [MonoidalCategory C]
+    [HasZeroMorphisms C] : Prop where
+  simple_has_inverse : ∀ (X : C) [Simple X],
+    ∃ (Y : C), Nonempty (X ⊗ Y ≅ 𝟙_ C) ∧ Nonempty (Y ⊗ X ≅ 𝟙_ C)
+end
+
+end Submodule

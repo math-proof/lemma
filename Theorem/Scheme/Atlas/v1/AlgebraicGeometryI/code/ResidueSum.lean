@@ -114,7 +114,7 @@ public theorem poleProd_derivative_eval
   rw [Finset.sum_eq_single j]
   · simp [eval_prod, eval_sub, eval_X, eval_C]
   · intro i _ hij
-    have := prod_erase_eval_zero a i j hij
+    have := prod_erase_eval_zero (a := a) hij
     simp [this]
   · intro hj; exact absurd (Finset.mem_univ j) hj
 
@@ -134,7 +134,7 @@ public theorem partialFracNumer_coeff_top
 -- proof
   unfold partialFracNumer
   simp only [Polynomial.finset_sum_coeff]
-  exact Finset.sum_congr rfl (fun i _ => coeff_summand c a i)
+  exact Finset.sum_congr rfl (fun i _ => coeff_summand (c := c) (a := a) (i := i))
 
 end ResidueSum
 
@@ -229,7 +229,7 @@ public theorem residue_sum_partial_frac
   (∑ i, residuePartialFrac c a i) + residueAtInfPartialFrac c a = 0 := by
 -- proof
   have h1 : ∀ i, residuePartialFrac c a i = c i :=
-    fun i => residue_partial_frac_eq_coeff c a i hdist
+    fun i => residue_partial_frac_eq_coeff (c := c) (j := i) hdist
   simp_rw [h1, residueAtInf_eq_neg_sum, add_neg_cancel]
 
 end ResidueSum

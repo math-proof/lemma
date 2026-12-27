@@ -10,7 +10,16 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part3
+public import Mathlib.RingTheory.Smooth.Basic
+public import Mathlib.RingTheory.Kaehler.Polynomial
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.Trace
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+public import Abbrev.Type.Grassmannian.Nat.Type.Type
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec20GrassmannianTangent
 
 @[expose] public section

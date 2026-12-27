@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareHoleFill
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareHoleFill.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsHoleFreeBoundary.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanContour.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareHoleFill.Part2
@@ -158,10 +160,10 @@ theorem squareHoleFill_inside_connected
     intro z hz
     rw [Walk.support_map] at hz
     obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hz
-    simpa [incl] using subset_squareHoleFill S hS u.2
+    simpa [incl] using! subset_squareHoleFill S hS u.2
   have hmid : (latticeMinusBarrier (squareHoleFill S hS)).Reachable sa sb :=
     by
-      simpa [incl] using latticeWalk_reachable_barrier_of_support_subset
+      simpa [incl] using! latticeWalk_reachable_barrier_of_support_subset
         (squareHoleFill S hS) (w.map incl) hsfill
   exact hasa.trans (hmid.trans hbsb.symm)
 

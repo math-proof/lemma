@@ -3,6 +3,7 @@
 module
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
 public import Def.CPythonListsort.Code.Transcription.Binarysort.Part3
 public import Mathlib
 public import Def.CPythonListsort.Code.Assembly.BinarysortSafety
@@ -36,7 +37,7 @@ variable {κ : Type u} {ν : Type v}
 /-! ## Compositional trace safety -/
 
 /-- The four trace obligations carried through binarysort's nested loops. -/
-structure BinarysortTraceSafe (execution : TraceResult α) : Prop where
+structure BinarysortTraceSafe (execution : AccessTrace.TraceResult α) : Prop where
   fuel : execution.trace.fuelExhausted = false
   noPushes : execution.trace.pushDepths = []
   bounds : execution.trace.allAccessesInBounds
@@ -44,7 +45,7 @@ structure BinarysortTraceSafe (execution : TraceResult α) : Prop where
 
 namespace BinarysortTraceSafe
 
-structure BinarysortTraceMetadata (execution : TraceResult α) : Prop where
+structure BinarysortTraceMetadata (execution : AccessTrace.TraceResult α) : Prop where
   fuel : execution.trace.fuelExhausted = false
   noPushes : execution.trace.pushDepths = []
   tempLive : execution.trace.tempPayloadAccessesLive

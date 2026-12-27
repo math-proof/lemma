@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Coding
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part5
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS
 public import Theorem.StatisticalMechanics.Code.OSSS.Coding.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.CovLowerBound
 public import Theorem.StatisticalMechanics.Code.FK.FKG

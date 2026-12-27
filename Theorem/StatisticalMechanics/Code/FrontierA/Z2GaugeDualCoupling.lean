@@ -1,7 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeDualCoupling
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeElitzur
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonRatio
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonRatio
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeDualCoupling
 open scoped BigOperators
+open scoped Classical
 open Finset
 
 

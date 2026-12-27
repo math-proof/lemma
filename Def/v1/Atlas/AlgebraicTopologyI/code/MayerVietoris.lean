@@ -26,16 +26,16 @@ namespace MayerVietoris
 attribute [instance] MayerVietorisCover.instTop
 
 /-- The trivial pair `(X, ∅)` associated to the ambient space of a Mayer-Vietoris cover. -/
-def MayerVietorisCover.pairX (c : MayerVietorisCover) : TopPair := TopPair.ofSpace c.X
+def MayerVietorisCover.pairX (c : MayerVietorisCover) : EilenbergSteenrod.TopPair := TopPair.ofSpace c.X
 
 /-- The trivial pair `(A, ∅)` associated to the first cover element. -/
-def MayerVietorisCover.pairA (c : MayerVietorisCover) : TopPair := TopPair.ofSpace c.A
+def MayerVietorisCover.pairA (c : MayerVietorisCover) : EilenbergSteenrod.TopPair := TopPair.ofSpace c.A
 
 /-- The trivial pair `(B, ∅)` associated to the second cover element. -/
-def MayerVietorisCover.pairB (c : MayerVietorisCover) : TopPair := TopPair.ofSpace c.B
+def MayerVietorisCover.pairB (c : MayerVietorisCover) : EilenbergSteenrod.TopPair := TopPair.ofSpace c.B
 
 /-- The trivial pair `(A ∩ B, ∅)` associated to the intersection of the cover elements. -/
-def MayerVietorisCover.pairAB (c : MayerVietorisCover) : TopPair :=
+def MayerVietorisCover.pairAB (c : MayerVietorisCover) : EilenbergSteenrod.TopPair :=
   TopPair.ofSpace (c.A ∩ c.B : Set c.X)
 
 /-- The inclusion of pairs `(A ∩ B, ∅) ↪ (A, ∅)`, which underlies the map

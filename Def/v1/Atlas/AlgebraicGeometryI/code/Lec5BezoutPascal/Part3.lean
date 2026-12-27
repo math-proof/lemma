@@ -11,7 +11,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Def.v1.Atlas.AlgebraicGeometryI.code.BezoutMultiplicitySum.Part2
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BezoutMultiplicitySum
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec5BezoutPascal.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec5BezoutPascal.Part2
+public import Abbrev.Lec5BezoutPascal.Type.MvPolynomialFin2.MvPolynomialFin2.Type
 open MvPolynomial Classical
 
 

@@ -23,6 +23,7 @@ permutations having a prescribed number of cycles, counting fixed points as cycl
 -/
 namespace MetaMathlibExt
 
+@[expose]
 def zagVertical {n : ℕ} (D e : Equiv.Perm (Fin n)) :
     Equiv.Perm (Fin n) :=
   D⁻¹ * zagHorizontal e

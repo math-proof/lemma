@@ -23,6 +23,7 @@ variable {V E D : Type*} [Fintype V] [DecidableEq V]
   [Fintype E] [DecidableEq E] [Fintype D] [DecidableEq D]
 
 
+@[expose]
 def finiteCRSFAtomicCycle (next : V -> V) :=
   {cycle : Equiv.Perm V // cycle.IsCycle ∧
     ∀ v ∈ cycle.support, cycle v = next v}

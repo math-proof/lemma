@@ -36,6 +36,7 @@ namespace ChristoffelSymbols
 namespace GaussBonnetTorus
 
 open MeasureTheory MovingFrame
+open scoped Matrix.Norms.Elementwise
 
 structure RiemannianMetric (n : ℕ) where
   domain : Set (Fin n → ℝ)
@@ -46,7 +47,7 @@ structure RiemannianMetric (n : ℕ) where
   symmetric : ∀ x ∈ domain, (G x)ᵀ = G x
   posDef : ∀ x ∈ domain, (G x).PosDef
 
-end AbstractRiemannianMetric
+end GaussBonnetTorus
 
 namespace AbstractGaussBonnet
 

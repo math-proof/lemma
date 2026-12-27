@@ -11,6 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.LieGroups.code.VermaModules.Part7
+public import Structure.v1.Atlas.LieGroups.code.VermaModules.Part2
+public import Structure.v1.Atlas.LieGroups.code.VermaModules.Part3
 public import Lemma.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
 public import Structure.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part2
 
@@ -35,7 +37,7 @@ structure VermaJantzenFiltration
     (M : Type u_mod) [AddCommGroup M] [Module R M]
     [LieRingModule 𝔤 M] [LieModule R 𝔤 M]
     (wt : Δ.𝔥 →ₗ[R] R)
-    (hVM : IsVermaModule Δ M wt) where
+    (hVM : TriangularDecomposition.IsVermaModule Δ M wt) where
   level : ℕ → LieSubmodule R 𝔤 M
   level_zero : level 0 = ⊤
   antitone : Antitone level
@@ -53,7 +55,7 @@ variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
 variable {Δ : TriangularDecomposition R 𝔤}
 
-structure RootCorootData (rd : PositiveRootData Δ) where
+structure RootCorootData (rd : TriangularDecomposition.PositiveRootData Δ) where
   corootPairing : (Δ.𝔥 →ₗ[R] R) → (Δ.𝔥 →ₗ[R] R) → R
 
 end JantzenFiltrationProps

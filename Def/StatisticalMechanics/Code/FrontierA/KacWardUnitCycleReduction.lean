@@ -38,13 +38,12 @@ noncomputable def kwGraphLoopWalk
     simpa [darts] using this
   let walk := SimpleGraph.Walk.ofDarts darts hdarts hchain
   refine walk.copy ?_ ?_
-  · change (darts.head hdarts).fst = (loop 0).fst
-    simp only [darts, List.head_ofFn]
+  · simp only [darts, List.head_ofFn]
     congr 2
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
-    have hlast := hvalid (Fin.last m)
+    have hlast : (loop (Fin.last m)).snd = (loop 0).fst := by
+      simpa [SimpleGraph.DartAdj, Fin.last_add_one] using hvalid (Fin.last m)
     change (darts.getLast hdarts).snd = (loop 0).fst
-    simpa only [darts, List.getLast_ofFn, Nat.succ_sub_one,
-      Fin.last_add_one] using hlast
+    simpa only [darts, List.getLast_ofFn, Nat.succ_sub_one, Fin.last] using hlast
 
 end StatMech.FrontierA

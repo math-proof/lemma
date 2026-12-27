@@ -29,8 +29,7 @@ open AlgebraicTopology
 /-- Auxiliary form of `sphere_homology_top`: the top homology of `S^n` is `ℤ`, expressed in
 terms of the `singularChainZF` complex. -/
 noncomputable instance suspSingularChainZ_preserves_mono :
-    ((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ) :
-      TopCat.{0} ⥤ ChainComplex AddCommGrpCat ℕ).PreservesMonomorphisms :=
+    singularChainZF.PreservesMonomorphisms :=
   singularChainZ_preserves_mono
 
 end SphereHomology

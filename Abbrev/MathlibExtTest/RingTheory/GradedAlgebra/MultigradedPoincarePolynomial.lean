@@ -10,7 +10,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 
 abbrev K : Type := Rat
 
@@ -22,5 +22,5 @@ abbrev M : Type := PUnit
 
 abbrev Z : ModuleCat R := ModuleCat.of R M
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 end

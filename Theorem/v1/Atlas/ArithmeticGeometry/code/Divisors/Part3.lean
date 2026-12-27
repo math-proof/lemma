@@ -14,7 +14,8 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
-public import Class.v1.Atlas.ArithmeticGeometry.code.Divisors.Part2
+public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part8
+public import Class.ClosedPoint.CurveWithOrd.CurveWithConstants.Type.Type.Type.Field.Field.Algebra
 
 public section
 

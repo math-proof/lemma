@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.FaceComponentBijection
+import all Def.StatisticalMechanics.Code.Lattice.InsideConnected.Part2
+import all Def.StatisticalMechanics.Code.Lattice.RotationSystemFaces.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.DartDef.Part4
@@ -28,7 +31,7 @@ namespace Lattice
 @[simp] theorem rsf_componentDarts_mk {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a)
     (v : {z : Site 2 // z ∉ Vc.support}) :
     rsf_componentDarts Vc ((fcb_offComplGraph Vc).connectedComponentMk v)
-      = {e : Dart | IsBoundaryDart (offSupportComponent Vc (v : Site 2)) e} := rfl
+      = {e : Dart | IsBoundaryDart (offSupportComponent Vc (v : Site 2)) e} := by unfold rsf_componentDarts; rfl
 
 
 theorem rsf_componentDarts_injective {a : Site 2} (Vc : (hypercubicLattice 2).Walk a a) :

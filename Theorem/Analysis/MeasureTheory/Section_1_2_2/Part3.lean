@@ -1,26 +1,11 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part15
 public import Abbrev.Analysis.MeasureTheory.Section_1_2_2.Part2
-  IsOpen.measurable isOpen_empty
-
-
 public section
-
-  intro ε hε
-  use ∅
-  constructor
-  · exact isOpen_empty
-  constructor
-  · exact Set.empty_subset ∅
-  · have h_empty : ∅ \ ∅ = (∅ : Set (EuclideanSpace' d)) := Set.diff_self
-    rw [h_empty]
-    rw [Lebesgue_outer_measure.of_empty d]
-    exact le_of_lt hε
-
 open BoundedInterval
 
 
-/-- Lemma 1.2.15(a) (Empty set has zero Lebesgue measure). The proof is missing. -/
+/-- Lemma 1.2.15(a) (Empty set has zero Lebesgue measure). -/
 @[simp]
 theorem Lebesgue_measure.empty {d:ℕ} : Lebesgue_measure (∅: Set (EuclideanSpace' d)) = 0 :=
   -- Direct application of Lebesgue_outer_measure.of_empty since Lebesgue_measure = Lebesgue_outer_measure
@@ -164,22 +149,16 @@ private lemma Lebesgue_measure.countable_union_bounded {d:ℕ} (hd : 0 < d)
     -- Use ε-characterization: prove ∑' m(E_n) ≤ m(⋃ E_n) + ε for all ε > 0
     apply EReal.le_of_forall_pos_le_add'
     intro ε hε
-    -- Extract TFAE condition (4): inner approximation by closed sets
-    have h_TFAE := fun n => LebesgueMeasurable.TFAE (E n)
-    -- Condition (1) → Condition (4): For measurable E, closed F ⊆ E with m(E \ F) ≤ δ
+    -- An open cover of the complement gives a closed inner approximation.
     have h_inner : ∀ n, ∀ δ > (0 : EReal), ∃ F : Set (EuclideanSpace' d),
         IsClosed F ∧ F ⊆ E n ∧ Lebesgue_outer_measure (E n \ F) ≤ δ := by
       intro n δ hδ
-      have h_tfae := h_TFAE n
-      -- TFAE gives us: (1) ↔ (4)
-      -- Condition (1) is hmes n : LebesgueMeasurable (E n)
-      -- Condition (4) is ∀ ε > 0, ∃ F closed, F ⊆ E, m(E \ F) ≤ ε
-      have h_14 : LebesgueMeasurable (E n) →
-          (∀ ε > 0, ∃ F : Set (EuclideanSpace' d), IsClosed F ∧ F ⊆ E n ∧
-            Lebesgue_outer_measure (E n \ F) ≤ ε) := by
-        have := List.TFAE.out h_tfae 1 4
-        exact this.mp
-      exact h_14 (hmes n) δ hδ
+      obtain ⟨U, ho, hs, hm⟩ := (hmes n).complement δ hδ
+      refine ⟨Uᶜ, ho.isClosed_compl, ?_, ?_⟩
+      · simpa using Set.compl_subset_compl.mpr hs
+      · apply le_trans (Lebesgue_outer_measure.mono ?_) hm
+        intro x hx
+        exact ⟨not_not.mp hx.2, fun h => h hx.1⟩
     -- Choose ε_n = ε / 2^{n+1} for each n
     -- For each n, get compact K_n ⊆ E_n with m(E_n) ≤ m(K_n) + ε/2^{n+1}
     have h_eps_pos : ∀ n, (0 : EReal) < ε / 2^(n+1) := by

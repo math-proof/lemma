@@ -19,16 +19,14 @@ LICENSE file in the root directory of this source tree.
 noncomputable section
 
 open Classical
+variable {R' : Type*} [CommRing R']
+  {L' : Type*} [LieRing L'] [LieAlgebra R' L']
+  {M₁ M₂ : Type*} [AddCommGroup M₁] [Module R' M₁]
+    [LieRingModule L' M₁] [LieModule R' L' M₁]
+    [AddCommGroup M₂] [Module R' M₂]
+    [LieRingModule L' M₂] [LieModule R' L' M₂]
 
-universe uCatO
 
-universe u_V u_M u_P
-
-variable (R : Type*) [CommRing R]
-
-variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
-
-variable {R 𝔤}
 
 variable {N' : Type*} [AddCommGroup N'] [Module R' N']
     [LieRingModule L' N'] [LieModule R' L' N']

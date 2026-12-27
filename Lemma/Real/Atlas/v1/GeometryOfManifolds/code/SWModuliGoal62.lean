@@ -50,8 +50,8 @@ private lemma sw_moduli_dimension_formula
     s.c₁_L - (2 * htop.euler + 3 * htop.Q.signature) :=
     hgeneric.fredholmIndex_eq x
   linarith
-/-- Theorem 1: for generic \(g, \mu\), the SW moduli space \(\mathcal{M}\) is a smooth, compact, orientable manifold of dimension \(d(S) = \tfrac{1}{4}(c_1(L)^2 \cdot [X] - (2\chi + 3\sigma))\). -/
+/- Theorem 1: for generic \(g, \mu\), the SW moduli space \(\mathcal{M}\) is a smooth, compact, orientable manifold of dimension \(d(S) = \tfrac{1}{4}(c_1(L)^2 \cdot [X] - (2\chi + 3\sigma))\). -/
 
 
 -- created on 2026-10-23
--- updated on 2026-12-12
+-- updated on 2026-12-27

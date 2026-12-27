@@ -20,7 +20,12 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.CategoryTheory.Subobject.Lattice
-public import Class.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part2
+public import Def.v1.Atlas.TensorCategories.code.TensorExact.Part3
+public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef
+public import Class.TensorCategories.MultitensorCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory
+public import Class.TensorCategories.TensorCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory
+public import Class.TensorCategories.MultiringCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear
+public import Class.TensorCategories.RingCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear
 @[expose] public section
 set_option maxHeartbeats 400000
 

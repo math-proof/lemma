@@ -6,7 +6,7 @@ public import Instance.Analysis.MeasureTheory.Section_1_2_1
 open BoundedInterval
 
 
-public section
+@[expose] public section
 
 /-!
 # Introduction to Measure Theory, Section 1.2.1: Properties of Lebesgue outer measure

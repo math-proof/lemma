@@ -33,6 +33,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 variable (bdry : V → Prop) [DecidablePred bdry]
 
 
+@[expose]
 def ConnToBdry (ω : ConfigSpace (Sym2 V)) (x : V) : Prop :=
   ∃ y, bdry y ∧ Connected G ω x y
 

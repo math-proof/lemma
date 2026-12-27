@@ -50,7 +50,9 @@ theorem kwGraphLoopWalk_snd
     exact NeZero.pos n
   have hfirst := SimpleGraph.Walk.firstDart_eq hne hpos
   have hfirst' : (kwGraphLoopWalk G loop hvalid).firstDart hne = loop 0 := by
-    simpa only [kwGraphLoopWalk_darts, List.getElem_ofFn] using hfirst
+    convert hfirst
+    simp only [kwGraphLoopWalk_darts, List.getElem_ofFn]
+    rfl
   simpa using congrArg (fun dart : G.Dart ↦ dart.snd) hfirst'
 
 

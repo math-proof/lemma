@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
@@ -37,7 +41,7 @@ theorem hasFDerivAt_sixVertexNormalizedTheta {c : ℝ} (hc : 2 < c)
   have hinv := (hasFDerivAt_inv
     (sixVertexBetheIntegratingFactor_pos hc x).ne').comp
       (x, y) hden.hasFDerivAt
-  simpa only [div_eq_mul_inv] using
+  simpa only [div_eq_mul_inv] using!
     (hasFDerivAt_sixVertexTheta hc x y).differentiableAt.mul
       hinv.differentiableAt
 

@@ -1,4 +1,9 @@
 module
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part20
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part21
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part24
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part6
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -30,7 +35,8 @@ theorem zagSliceResidualTriple_third {n : ℕ}
       (zagSliceOrder e π ε hε) (zagSliceVertical e π ε hε) ε) :
     zagCycleMinPos (zagSliceOrder e π ε hε)
       (zagSliceVertical e π ε hε) ε =
-        (zagSliceResidualTriple e π ε hε hres).third :=
+        (zagSliceResidualTriple e π ε hε hres).third := by
+  unfold zagSliceResidualTriple
   rfl
 
 theorem zagSliceTerminalTriple_toFinset {n : ℕ}

@@ -20,9 +20,12 @@ public section
 
 open groupCohomology
 
+namespace GaloisCohomology
 
 /-- A *continuous* crossed homomorphism: a crossed hom whose underlying function is continuous. -/
 structure ContCrossedHom (G A : Type*) [Mul G] [AddCommGroup A] [SMul G A]
     [TopologicalSpace G] [TopologicalSpace A] extends CrossedHom G A where
   continuous_toFun : Continuous toFun
+
+end GaloisCohomology
 

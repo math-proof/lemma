@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum
 public import Theorem.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum

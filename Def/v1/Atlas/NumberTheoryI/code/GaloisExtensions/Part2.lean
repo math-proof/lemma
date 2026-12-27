@@ -20,7 +20,7 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.FieldTheory.SeparableClosure
 public import Mathlib.FieldTheory.Galois.Basic
-public import Abbrev.v1.Atlas.NumberTheoryI.code.GaloisExtensions.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.GaloisExtensions
 
 @[expose] public section
 
@@ -29,8 +29,11 @@ open scoped Pointwise
 
 
 noncomputable def residueField_surjection
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {p : Ideal A}
+    (G : Type*) [Group G] [Finite G] [MulSemiringAction G B]
+    [SMulCommClass G A B] [Algebra.IsInvariant A B G]
     (Q : Ideal B) [Q.IsPrime] [Q.LiesOver p] :
-    MulAction.stabilizer G Q ⧸ (Q.inertia G).subgroupOf (MulAction.stabilizer G Q) ≃*
+    MulAction.stabilizer G Q ⧸ Q.inertia (MulAction.stabilizer G Q) ≃*
       ((B ⧸ Q) ≃ₐ[A ⧸ p] (B ⧸ Q)) :=
   Ideal.Quotient.stabilizerQuotientInertiaEquiv G p Q
 

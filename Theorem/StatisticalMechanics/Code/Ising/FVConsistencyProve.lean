@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.FVConsistencyProve
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.PlusStateDLR.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.ContourCountInjection.Part2

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Floor.Semifield
 set_option doc.verso.suggestions false
 
 
-public section
+@[expose] public section
 
 /-!
 # Introduction to Measure Theory, Section 1.3.2: Measurable functions

@@ -24,7 +24,8 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Topology.Irreducible
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
-public import Structure.v1.Atlas.LieGroups.code.DModulesII.Part3
+public import Def.v1.Atlas.LieGroups.code.DModulesII.Part5
+public import Structure.DModulesII.BBLocalizationData.Type.Group.Type.Group.Function.Type.LieRing.LieAlgebra.Type.LieRing.LieAlgebra.Function_U2045k'.Type.LieRing.LieAlgebra.Function_U2045k'.Type.Ring.Algebra.Let.Type.AddCommGroup𝔥star.Module_𝔥star.Function_Function𝔥star.Set𝔥star.Set𝔥star.𝔥star.Type.IsNoetherian.IsAffineAlgebraicGroup.Function_Simeq
 
 @[expose] public section
 

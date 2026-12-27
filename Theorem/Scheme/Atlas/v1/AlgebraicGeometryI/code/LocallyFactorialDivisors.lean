@@ -13,7 +13,6 @@ namespace LocallyFactorialDivisors
 /--
 [dedekind_isLocallyFactorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocallyFactorialDivisors.lean)
 -/
-@[path]
 theorem dedekind_isLocallyFactorial
   {R : Type*}
   [CommRing R]
@@ -33,8 +32,6 @@ theorem dedekind_isLocallyFactorial
     haveI : IsDiscreteValuationRing (Localization.AtPrime P) :=
       IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain R hbot _
     exact inferInstance
-/-- If every localization at a prime is a regular local ring, then `R` is
-locally factorial (Auslander–Buchsbaum). -/
 
 end LocallyFactorialDivisors
 
@@ -43,7 +40,6 @@ namespace LocallyFactorialDivisors
 /--
 [cartierToWeil_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocallyFactorialDivisors.lean)
 -/
-@[path]
 theorem cartierToWeil_inv
   [CommRing R]
   [IsDomain R]
@@ -67,7 +63,6 @@ namespace LocallyFactorialDivisors
 /--
 [weil_eq_cartier_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocallyFactorialDivisors.lean)
 -/
-@[path]
 theorem weil_eq_cartier_dedekind
   [CommRing R]
   [IsDomain R]
@@ -88,7 +83,6 @@ namespace LocallyFactorialDivisors
 /--
 [weil_iso_cartier_of_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocallyFactorialDivisors.lean)
 -/
-@[path]
 theorem weil_iso_cartier_of_dedekind
   [CommRing R]
   [IsDomain R]

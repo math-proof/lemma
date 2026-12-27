@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Foundations.CondDistribution.Part3
+import all Def.StatisticalMechanics.Code.Ising.TIChoquetClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme
@@ -83,6 +85,7 @@ theorem tic_smul_compProd_trim_eq (β h : ℝ) (c : ENNReal) (hc : c ≠ ⊤)
       _ ((outsideSigma (box d n)).prod inferInstance) f :=
     (measurable_id'' hm).prodMk measurable_id
   rw [trim_smul μ hm c, Measure.compProd_smul_left, hμ n, Measure.map_smul]
+  exact ⟨f, hf, Filter.EventuallyEq.rfl⟩
 
 
 theorem tic_isDLRState_cond_of_tail (β h : ℝ)

@@ -1,8 +1,16 @@
 module
 
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part3
+public import Mathlib.RingTheory.Smooth.Basic
+public import Mathlib.RingTheory.Kaehler.Polynomial
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.Trace
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+public import Abbrev.Type.Grassmannian.Nat.Type.Type
 
 public section
 
@@ -12,7 +20,6 @@ open KaehlerDifferential Module
 /--
 [prop35a_smooth_kahler_projective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop35a_smooth_kahler_projective
   {R : Type u}
   [CommRing R]
@@ -28,7 +35,6 @@ public theorem prop35a_smooth_kahler_projective
 /--
 [prop35b_conormal_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop35b_conormal_exact
   {R : Type u}
   [CommRing R]
@@ -50,7 +56,6 @@ public theorem prop35b_conormal_exact
 /--
 [prop35b_conormal_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop35b_conormal_surjective
   {R : Type u}
   [CommRing R]
@@ -70,7 +75,6 @@ public theorem prop35b_conormal_surjective
 /--
 [prop35b_jacobi_zariski_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop35b_jacobi_zariski_exact
   {R : Type u}
   [CommRing R]
@@ -90,7 +94,6 @@ public theorem prop35b_jacobi_zariski_exact
 /--
 [prop35c_smooth_conormal_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop35c_smooth_conormal_injective
   {R : Type u}
   [CommRing R]
@@ -103,7 +106,8 @@ public theorem prop35c_smooth_conormal_injective
 -- imply
   Function.Injective P.cotangentComplex := by
 -- proof
-  rwa [P.cotangentComplex_injective_iff]
+  rw [P.cotangentComplex_injective_iff]
+  infer_instance
 section Corollary25
 variable (R : Type u) [CommRing R]
 variable (A : Type v) [CommRing A] [Algebra R A]
@@ -111,7 +115,6 @@ variable (A : Type v) [CommRing A] [Algebra R A]
 /--
 [cor25_smooth_criterion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem cor25_smooth_criterion
   {R : Type u}
   [CommRing R]
@@ -129,7 +132,6 @@ public theorem cor25_smooth_criterion
 /--
 [cor25_conormal_injective_iff_h1_vanishes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem cor25_conormal_injective_iff_h1_vanishes
   {R : Type u}
   [CommRing R]
@@ -155,7 +157,6 @@ variable (k : Type u) [Field k] (n : ℕ)
 /--
 [euler_seq_kahler_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem euler_seq_kahler_rank
   {k : Type u}
   [Field k]
@@ -168,7 +169,6 @@ public theorem euler_seq_kahler_rank
 /--
 [euler_seq_canonical_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem euler_seq_canonical_rank
   {k : Type u}
   [Field k]
@@ -187,7 +187,6 @@ variable (W : Type v) [AddCommGroup W] [Module F W]
 /--
 [tautologicalSubspace_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem tautologicalSubspace_eq
   {F : Type u}
   [Field F]
@@ -204,7 +203,6 @@ public theorem tautologicalSubspace_eq
 /--
 [tautological_rank_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem tautological_rank_constant
   {F : Type u}
   [Field F]
@@ -221,7 +219,6 @@ public theorem tautological_rank_constant
 /--
 [grassmannian_quotient_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem grassmannian_quotient_finrank
   {F : Type u}
   [Field F]
@@ -242,7 +239,6 @@ public theorem grassmannian_quotient_finrank
 /--
 [grassmannian_submodule_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem grassmannian_submodule_finrank
   {F : Type u}
   [Field F]
@@ -255,7 +251,7 @@ public theorem grassmannian_submodule_finrank
 -- imply
   Module.finrank F (↥V.toSubmodule) = Module.finrank F W - kk := by
 -- proof
-  have hQ := grassmannian_quotient_finrank F W kk V
+  have hQ := grassmannian_quotient_finrank (V := V)
   have := Submodule.finrank_quotient_add_finrank V.toSubmodule
   omega
 end TautologicalBundle
@@ -266,7 +262,6 @@ variable (W : Type v) [AddCommGroup W] [Module F W]
 /--
 [prop37_grassmannian_tangent_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop37_grassmannian_tangent_dim
   {F : Type u}
   [Field F]
@@ -289,7 +284,6 @@ public theorem prop37_grassmannian_tangent_dim
 /--
 [prop37_grassmannian_cotangent_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop37_grassmannian_cotangent_dim
   {F : Type u}
   [Field F]
@@ -312,7 +306,6 @@ public theorem prop37_grassmannian_cotangent_dim
 /--
 [prop37_tangent_eq_cotangent_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop37_tangent_eq_cotangent_dim
   {F : Type u}
   [Field F]
@@ -333,7 +326,6 @@ public theorem prop37_tangent_eq_cotangent_dim
 /--
 [prop37_euler_specialization_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop37_euler_specialization_dim
   {F : Type u}
   [Field F]
@@ -347,12 +339,11 @@ public theorem prop37_euler_specialization_dim
 -- imply
   Module.finrank F (grassmannianTangentSpace F W 1 V) = Module.finrank F (↥V.toSubmodule) * Module.finrank F (W ⧸ V.toSubmodule) :=
 -- proof
-  prop37_grassmannian_tangent_dim F W 1 V
+  prop37_grassmannian_tangent_dim (V := V)
 
 /--
 [prop37_projective_space_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20GrassmannianTangent.lean)
 -/
-@[path]
 public theorem prop37_projective_space_dim
   {F : Type u}
   [Field F]
@@ -372,9 +363,9 @@ public theorem prop37_projective_space_dim
     Submodule.finiteDimensional_of_le le_top
   rw [prop37_grassmannian_tangent_dim]
   have hQ : Module.finrank F (W ⧸ V.toSubmodule) = 1 :=
-    grassmannian_quotient_finrank F W 1 V
+    grassmannian_quotient_finrank (V := V)
   have hV : Module.finrank F (↥V.toSubmodule) = n := by
-    have := grassmannian_submodule_finrank F W 1 V
+    have := grassmannian_submodule_finrank (V := V)
     omega
   rw [hV, hQ]
   ring

@@ -16,23 +16,21 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
+universe u
+
 /-- Abstract predicate: the type `C_pts` represents the points of a smooth curve of arithmetic
 genus 1 over $k$. The concrete content is deferred via `sorry`. -/
-/-- An $E$-torsor over $k$ is nonempty (since `AddTorsor` requires nonemptiness). -/
-/-- Two $E$-torsors $T_1, T_2$ are *equivalent* if there is a $k$-isomorphism $C_{T_1} \simeq C_{T_2}$
-that intertwines the $E$-actions: $e(p +_v q) = p +_v e(q)$. -/
-/-- The *Weil-Châtelet set* of $E/k$: the set of $E$-torsors over $k$ up to $k$-isomorphism,
-realised as the quotient of `ETorsor` by the equivalence relation. -/
-namespace ETorsor
+noncomputable def IsArithGenus1 (k : Type u) [Field k] (C_pts : Type u) : Prop := by sorry
 
-variable {k : Type u} [Field k] {W : WeierstrassCurve k} [W.IsElliptic]
-  {E_pts : Type u} [AddCommGroup E_pts]
-
-end ETorsor
+/-- Abstract predicate: the action of $E$ on $C$ defining a torsor is realised by a $k$-rational
+morphism of varieties. -/
+noncomputable def IsKActionMorphism (k : Type u) [Field k]
+    (W : WeierstrassCurve k) [W.IsElliptic]
+    (E_pts : Type u) [AddGroup E_pts]
+    (C_pts : Type u) [AddTorsor E_pts C_pts] : Prop := by sorry
 
 noncomputable section
 
-universe u
 
 variable {k : Type u} [Field k] {W : WeierstrassCurve k} [W.IsElliptic]
   {E_pts : Type u} [AddCommGroup E_pts] {C_pts : Type u}

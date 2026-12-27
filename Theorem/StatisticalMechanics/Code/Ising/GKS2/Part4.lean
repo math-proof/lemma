@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS2.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Def.StatisticalMechanics.Code.Ising.GKS2.Part3

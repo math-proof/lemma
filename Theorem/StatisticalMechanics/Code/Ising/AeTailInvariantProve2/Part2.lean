@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AeTailInvariantProve2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.AeTailInvariantClose.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtremeClose

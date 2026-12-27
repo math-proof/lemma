@@ -16,7 +16,10 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Structure.v1.Atlas.LieGroups.code.SL2CRepresentations.Part2
+public import Def.v1.Atlas.LieGroups.code.SL2CRepresentations
+public import Structure.PSActionBundle.FunctionIntFunctionRealFunctionSL2CSimeqLpSFun_Complex2.All_EqActionS
+public import Structure.CSActionBundle.Function_FunctionLtNeg1_Function_FunctionSL2CSimeqLpSFun_Complex2.All_EqActionS
+public import Structure.HCBimoduleParam.Complex.Complex.Any_EqSubLamMu
 
 @[expose] public section
 

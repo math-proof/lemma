@@ -13,7 +13,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Geometry.Manifold.Instances.Real
-public import Structure.v1.Atlas.GeometryOfManifolds.code.EllipticParametrix.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.EllipticParametrix.Part3
+public import Structure.IsEllipticOperatorOnManifold.Nat.Function_FunctionMultiIndex_Function.All_ImpGtMultiIndexDegree_OrderEqCoeff.FunctionMultiIndex_FunctionFunctionS.All_Eq_Sum_Coeff.All_FunctionNe_0BijectivePrincipalSymbolAtCoeff
 
 @[expose] public section
 

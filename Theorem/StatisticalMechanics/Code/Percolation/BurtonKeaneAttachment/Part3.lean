@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneAttachment.Part2
+import all Def.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.CorridorConfinement.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part3

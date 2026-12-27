@@ -41,7 +41,8 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part8
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part3
+public import Class.CategoryTheory.HasCategoricalFPdim.Type.Category.MonoidalCategory
 @[expose] public section
 set_option maxHeartbeats 800000
 

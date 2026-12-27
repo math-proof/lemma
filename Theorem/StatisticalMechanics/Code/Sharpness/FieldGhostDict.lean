@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5

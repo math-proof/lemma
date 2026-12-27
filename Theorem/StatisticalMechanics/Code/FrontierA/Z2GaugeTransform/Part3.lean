@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeTransform.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeHighTemp
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeTransform.Part3
 open scoped BigOperators

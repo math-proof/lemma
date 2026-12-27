@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
-public import Class.v1.Atlas.TensorCategories.code.ModuleCategory.Part4
+public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+public import Class.CategoryTheory.IsModuleSubcategory.Type.Category.MonoidalCategory.Type.Category.LeftModuleCategoryStruct.Function_Prop
 @[expose] public section
 
 set_option maxHeartbeats 800000

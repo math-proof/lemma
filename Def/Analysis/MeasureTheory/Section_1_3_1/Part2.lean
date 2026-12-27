@@ -4,7 +4,7 @@ public import Theorem.Analysis.Misc.NatBitwise
 public import Theorem.Analysis.MeasureTheory.Section_1_3_1
 
 
-public section
+@[expose] public section
 
 noncomputable def Complex.indicator {X:Type*} (A: Set X) : X → ℂ := Real.complex_fun A.indicator'
 

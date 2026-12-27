@@ -4,6 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquar
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveClosure
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPolygonBridge.Part2
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry.Part9
+public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part21
 
 
 public section
@@ -30,7 +31,24 @@ noncomputable section
     fkIsingSquareWiredDartSlot n
         (fkIsingSquareWiredDartOfSlot n x h) = x := by
   rcases x with ⟨u, i⟩
-  simp [fkIsingSquareWiredDartOfSlot, fkIsingSquareWiredDartSlot]
+  let hd : fkIsingSquareDirectionAvailable n u
+      (fkIsingSquareWiredPortSlotDirection i) := h
+  simp only [fkIsingSquareWiredDartOfSlot, fkIsingSquareWiredDartSlot]
+  apply Prod.ext
+  · exact fkIsingSquareDirectionDart_endpoint n u
+      (fkIsingSquareWiredPortSlotDirection i) hd
+      (fkIsingSquareWiredPortSlotTurn i)
+  · change fkIsingSquareWiredPortSlot
+        (fkIsingSquareDartDirection n
+          (fkIsingSquareDirectionDart n u
+            (fkIsingSquareWiredPortSlotDirection i) hd
+            (fkIsingSquareWiredPortSlotTurn i)))
+        (fkIsingSquareSideCorner
+          (fkIsingSquareDirectionDart n u
+            (fkIsingSquareWiredPortSlotDirection i) hd
+            (fkIsingSquareWiredPortSlotTurn i)).2).2 = i
+    rw [fkIsingSquareDirectionDart_direction, fkIsingSquareDirectionDart_turn]
+    exact fkIsingSquareWiredPortSlot_direction_turn i
 
 @[simp] theorem fkIsingSquareWiredDartOfSlot_dartSlot
     (n : Nat) (d : FKIsingMedialDart (fkSquareBoxPlanar n)) :

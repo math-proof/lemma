@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part14
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part4
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part5
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarDuality
 public import Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part5
 open Finset Set SimpleGraph

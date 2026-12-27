@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.nbcnoncut
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.EarExistence.Part4

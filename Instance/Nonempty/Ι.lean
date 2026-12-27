@@ -30,7 +30,13 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part11
+public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part4
+public import Class.CategoryTheory.HasK0BimoduleStructure.Type.Category.MonoidalCategory.HasZeroMorphisms
+public import Instance.HasK0BimoduleStructure.Type
+public import Class.CategoryTheory.HasRegularObject.Type.Category.MonoidalCategory
+public import Class.CategoryTheory.HasSimpleSocleProperty.Type.Category.HasZeroMorphisms.HasBinaryBiproducts
 public import Abbrev.HasRegularObject.Type
 @[expose] public section
 

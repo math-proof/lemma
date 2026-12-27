@@ -4,7 +4,9 @@ public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.PredictableTreeQuery
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Inductive.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part2
+public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part4
+public import Inductive.StatMech.OSSS.AdaptiveCausalKernel.TripleMode.before.flip.after
+public import Inductive.StatMech.OSSS.AdaptiveCausalKernel.TripleOrder.done.node
 open scoped BigOperators
 open MeasureTheory
 set_option linter.style.longLine false

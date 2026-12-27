@@ -14,6 +14,94 @@ public section
 A companion to (the introduction to) Section 1.2 of the book "An introduction to Measure Theory".
 
 -/
+private theorem finite_boundary_1D {A : Set (EuclideanSpace' 1)} (h : IsElementary A) :
+  (frontier A).Finite := by
+  obtain ⟨T, rfl⟩ := h
+  apply Set.Finite.subset _ (T.frontier_biUnion_subset Box.toSet)
+  apply T.finite_toSet.biUnion
+  intro B _
+  let f : EuclideanSpace' 1 → ℝ := fun x => x 0
+  have hf : Continuous f := PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0
+  have hi : Function.Injective f := by
+    intro x y hxy
+    apply PiLp.ext
+    intro i
+    rw [Subsingleton.elim i 0]
+    exact hxy
+  have he : B.toSet = f ⁻¹' (B.side 0).toSet := by
+    ext x
+    rw [Box.mem_toSet]
+    exact ⟨fun hx => hx 0, fun hx i => by rw [Subsingleton.elim i 0]; exact hx⟩
+  rw [he]
+  apply Set.Finite.subset _ (hf.frontier_preimage_subset _)
+  apply Set.Finite.preimage hi.injOn
+  cases B.side 0 with
+  | Icc a b =>
+    by_cases hab : a ≤ b
+    · simp [BoundedInterval.toSet, frontier_Icc hab]
+    · simp [BoundedInterval.toSet, Set.Icc_eq_empty_of_lt (not_le.mp hab)]
+  | Ioo a b | Ico a b | Ioc a b =>
+    by_cases hab : a < b
+    · simp [BoundedInterval.toSet, frontier_Ioo hab, frontier_Ico hab, frontier_Ioc hab]
+    · simp [BoundedInterval.toSet, Set.Ioo_eq_empty hab,
+        Set.Ico_eq_empty_of_le (not_lt.mp hab), Set.Ioc_eq_empty_of_le (not_lt.mp hab)]
+
+private theorem finite_null_1D {A : Set (EuclideanSpace' 1)} (h : A.Finite) :
+  ∃ hA : IsElementary A, hA.measure = 0 := by
+  induction A, h using Set.Finite.induction_on with
+  | empty => exact ⟨IsElementary.empty 1, IsElementary.measure_of_empty 1⟩
+  | @insert x s _ _ ih =>
+    obtain ⟨hs, hz⟩ := ih
+    let B : Box 1 := ⟨fun i => Icc (x i) (x i)⟩
+    have he : ({x} : Set (EuclideanSpace' 1)) = B.toSet := by
+      ext y
+      rw [Box.mem_toSet, Set.mem_singleton_iff]
+      simp only [B, BoundedInterval.set_Icc, Set.Icc_self, Set.mem_singleton_iff]
+      exact ⟨fun h i => by rw [h], fun h => PiLp.ext h⟩
+    rw [← Set.singleton_union, he]
+    have hb := IsElementary.box B
+    refine ⟨hb.union hs, le_antisymm ?_ (hb.union hs).measure_nonneg⟩
+    exact (hb.measure_of_union hs).trans (by rw [hz, IsElementary.measure_of_box,
+      show B.volume = 0 from Box.volume_singleton (by decide) x, add_zero])
+
+theorem JordanMeasurable.outer_measure_of_closure {E : Set (EuclideanSpace' 1)}
+  (h : Bornology.IsBounded E) :
+  Jordan_outer_measure (closure E) = Jordan_outer_measure E := by
+  apply le_antisymm
+  · by_contra! hlt
+    obtain ⟨A, hA, hs, hm⟩ := le_Jordan_outer hlt h
+    obtain ⟨hb, hz⟩ := finite_null_1D (finite_boundary_1D hA)
+    apply hm.not_ge
+    refine (Jordan_outer_le (hA.union hb) ?_).trans ((hA.measure_of_union hb).trans ?_)
+    · intro x hx
+      by_cases ha : x ∈ A
+      · exact Or.inl ha
+      · exact Or.inr ⟨closure_mono hs hx, fun hi => ha (interior_subset hi)⟩
+    · simp [hz]
+  · by_contra! hlt
+    obtain ⟨A, hA, hs, hm⟩ := le_Jordan_outer hlt h.closure
+    exact hm.not_ge (Jordan_outer_le hA (subset_closure.trans hs))
+
+theorem JordanMeasurable.inner_measure_of_interior {E : Set (EuclideanSpace' 1)}
+  (h : Bornology.IsBounded E) :
+  Jordan_inner_measure (interior E) = Jordan_inner_measure E := by
+  apply le_antisymm
+  · by_contra! hlt
+    obtain ⟨A, hA, hs, hm⟩ := Jordan_inner_le hlt
+    exact hm.not_ge (le_Jordan_inner hA (hs.trans interior_subset) h)
+  · by_contra! hlt
+    obtain ⟨A, hA, hs, hm⟩ := Jordan_inner_le hlt
+    obtain ⟨hb, hz⟩ := finite_null_1D (finite_boundary_1D hA)
+    have hi : A \ frontier A ⊆ interior E := by
+      intro x hx
+      exact interior_mono hs (by by_contra hn; exact hx.2 ⟨subset_closure hx.1, hn⟩)
+    have hd := hA.sdiff hb
+    have hl := hA.measure_mono (hd.union hb) (by intro x hx; by_cases hx' : x ∈ frontier A <;> grind)
+    apply hm.not_ge
+    exact hl.trans ((hd.measure_of_union hb).trans (by
+      rw [hz, add_zero]
+      exact le_Jordan_inner hd hi (h.subset interior_subset)))
+
 /-- Exercise 1.2.1 (countable union) -/
 lemma exercise_1_2_1_union :
     ∃ E: ℕ → Set ℝ, (∀ n, Bornology.IsBounded (E n)) ∧

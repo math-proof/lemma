@@ -70,7 +70,7 @@ y_t =\frac{\sum_{j=1}^{T} e^{ \frac{q_{t}k_j^T}{\sqrt{d}}} v_j }
 \tag{5}
 \]
 
-若为causal attention
+若为[causal attention](/lean/?lemma=Matrix.GetMul_Vstack.eq.Mul)
 
 \[
 m_{ij} = \begin{cases} 0 & j\leq i \\ -\infty & \text{else} \end{cases} \tag{6}
@@ -83,8 +83,6 @@ y_t =\frac{\sum_{j=1}^{t} e^{ \frac{q_{t}k_j^T}{\sqrt{d}} } v_j }
 {\sum_{j=1}^{t}e^{ \frac{q_{t}k_j^T}{\sqrt{d}}}}
 \tag{7}
 \]
-
-> Lean 注：[追加 token 保持已有 causal attention 输出不变](/lean/?lemma=Matrix.GetMul_Vstack.eq.Mul)。
 
 在generation阶段，时刻\(t\)下，可以[复用过去时间步计算的key，value](/lean/?lemma=Matrix.VecMulSoftmaxVecMul_T_Vstack.eq.DivAddS)
 
@@ -103,7 +101,7 @@ v_1\\v_2\\\vdots\\v_{t-1}
 
 \(K_{<t},V_{<t}\)也就是常说的KV-cache
 
-从上面的式子可见，随着生成序列的增加，需要存储的[KV-cache线性增加](/lean/?lemma=Nat.Sum.eq.Square.et.Sum_Add.eq.MulMul2.et.AddSum.eq.AddSquare)，既有显存存储瓶颈，也有带宽瓶颈。
+从上面的式子可见，随着生成序列的增加，需要存储的KV-cache线性增加，既有显存存储瓶颈，也有带宽瓶颈。
 
 为了降低原生CausalTransformer的KV-cache，业内设计了很多优秀的算法，如GQA，MQA，MLA等
 
@@ -151,9 +149,7 @@ y_t =\frac{ \phi(q_t)\sum_{j=1}^{t}  \phi(k_j)^T  v_j }
 \phi(x) = \mathrm{elu}(x)+1 \tag{13}
 \]
 
-以保证[相似度权重为正](/lean/?lemma=Matrix.RowStochastic.et.All_IffGt_0Le)。
-
-> Lean 注： [ELU+1 严格为正](/lean/?lemma=Real.GtAddElu_10)。
+以保证[相似度权重](/lean/?lemma=Matrix.RowStochastic.et.All_IffGt_0Le)[为正](/lean/?lemma=Real.GtAddElu_10)。
 
 从上式可见，在generation阶段，时刻\(t\)下，可以[复用过去时间步的状态](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0)
 
@@ -177,9 +173,7 @@ y_t &= \frac{ \phi(q_t)S_t}
 \tag{15}
 \]
 
-从上可见，LinearAttention的“KV-cache”是[恒定的](/lean/?lemma=Nat.Sum.eq.Square.et.Sum_Add.eq.MulMul2.et.AddSum.eq.AddSquare)，不会随着序列的增加而增加。
-
-> Lean 注：固定宽度 \(d\) 时，状态恰含 \(d^2+d\) 个实数坐标。
+从上可见，LinearAttention的“KV-cache”是恒定的，不会随着序列的增加而增加。
 
 > 注意，论文中的公式与本文差一个转置，这是因为本文将\(q_t\)定义成行向量。  
 > 通常为了数值稳定性，分母会加一个\(\epsilon\)
@@ -254,7 +248,7 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 \tag{19}
 \]
 
-如果考虑[整个transformer block](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0) (忽略layernorm，multi-head)
+如果考虑[整个transformer block](/lean/?lemma=Matrix.Eq_Get_Slice) (忽略layernorm，multi-head)
 
 \[
 \begin{aligned}
@@ -270,8 +264,6 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 \tag{20}
 \]
 
-> Lean 注：[追加输入行保持已有 transformer block 输出不变](/lean/?lemma=Matrix.All_EqGetS.All_EqGetS.Le)。
-
 > 这里需要注意softmax attention利用online softmax的技巧，也能写成[递推形式](/lean/?lemma=Vector.DivAddS.eq.DotSoftmax_Append)。二者attention的核心区别点是如何定义“相似”，这个定义方法决定了“kv-cache”的形式。linear attention是固定维度的前缀和，softmax attention会随序列增长而不断拼接  
 > online softmax相关的内容可见：  
 > [http://myhz0606.com/article/flash_attn](http://myhz0606.com/article/flash_attn)  
@@ -279,15 +271,11 @@ m_{ij} = \begin{cases} 1 & j\leq i \\ 0 & \text{else} \end{cases} \tag{18}
 
 算法流程20用RNN的形式，重写了transformer block的计算流程。也映射了论文的标题《Transformers Are RNNs》，即带 causal mask 的 Linear Attention 可以[等价写成一个拥有矩阵状态的 RNN](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0)。
 
-注意⚠️，虽然写成了上述递归形式，但并不意味着训练时需要串行计算（也无需用式16的矩阵形式）。显然\(S_t, Z_t\)从计算上本质都是求前缀和，因此可以用并行扫描来实现并行化。前缀扫描相关的知识可以参考我之前的blog：[http://myhz0606.com/article/mini_rnn](http://myhz0606.com/article/mini_rnn)
-
-> Lean 注：[分块并行线性注意力](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.VstackMulDiv_TSum₁_Get_Slice_Stack_DivVecMulGet_Add)与完整的因果线性注意力给出相同的输出。分块前的历史状态与块内各位置的局部前缀状态可以独立计算，再相加并归一化。
+注意⚠️，虽然写成了上述递归形式，但并不意味着训练时需要串行计算（也无需用式16的矩阵形式）。显然\(S_t, Z_t\)从计算上本质都是求前缀和，因此可以用[并行扫描](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.VstackMulDiv_TSum₁_Get_Slice_Stack_DivVecMulGet_Add)来实现并行化。前缀扫描相关的知识可以参考我之前的blog：[http://myhz0606.com/article/mini_rnn](http://myhz0606.com/article/mini_rnn)
 
 ## Classic Linear Attention的局限性
 
 **1 短序列场景下，缓存和计算未必占优**
-
-> Lean 注：这里的计算量比较仅统计递推计算与两个稠密矩阵乘法的标量乘法次数，未计入特征映射、投影、加法、取倒数或实际运行耗时。
 
 下表为linear attention与softmax attention在时刻\(t\)下的cache
 
@@ -308,13 +296,9 @@ t<\frac{d+3}{2}
 
 **2 长序列表达能力受限**
 
-随生成序列长度的增加，经典的linear attention会持续将外积\(\phi{(k_t)}^Tv_t\)用累加的方式更新到state。这至少有2个问题：
-
-> Lean 注：[外积之和等于矩阵乘积](/lean/?lemma=Matrix.Sum_VecMulVecGetS.eq.MulT)。公式 (15) 的状态读取等式见[单行输出](/lean/?lemma=Matrix.MulDiv_TSum₁.eq.Stack_DivVecMul_MulTGet_SliceAdd_1_Dot_Sum)。
+随生成序列长度的增加，经典的linear attention会持续将外积\(\phi{(k_t)}^Tv_t\)用[累加的方式](/lean/?lemma=Matrix.Sum_VecMulVecGetS.eq.MulT)更新到state。这至少有2个问题：
 
 1. Linear attention的memory是有限的，随着序列的增长，这个[有限的memory](/lean/?lemma=Matrix.NotInjectiveFun_Sum_VecMulVecGetS.Lt)会成为瓶颈。
-
-   Lean 注：固定键矩阵，若 token 数 \(n\) 大于键特征维度 \(r\)，且值维度 \(p>0\)，不同值序列可能产生相同状态。该定理刻画映射的非单射性。
 
 2. linear attention的memory更新机制太过“粗暴”。直接用累加的方式对整个memory进行更新，新旧信息很难无损叠加，易产生[memory collision](/lean/?lemma=Matrix.NotInjectiveFun_Sum_VecMulVecGetS.Lt).
 

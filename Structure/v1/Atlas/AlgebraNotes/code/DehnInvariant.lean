@@ -18,7 +18,8 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.NumberTheory.Real.Irrational
-public import Abbrev.v1.Atlas.AlgebraNotes.code.DehnInvariant.Part2
+public import Def.v1.Atlas.AlgebraNotes.code.DehnInvariant
+public import Abbrev.DehnInvariant.Type
 public section
 
 open Real TensorProduct Module

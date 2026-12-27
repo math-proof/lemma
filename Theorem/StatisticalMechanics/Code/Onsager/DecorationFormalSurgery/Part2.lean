@@ -1,4 +1,6 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalSeries
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalSurgery.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationEdgeClassification
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalSurgery.Part2
 

@@ -40,16 +40,6 @@ attribute [instance] IsAlgebraicGroup.toIsTopologicalGroup
 open WeierstrassCurve
 
 
-namespace WeierstrassCurve
-
-variable {R : Type*} [CommRing R] (A B : R)
-
-section Theorem_23_16
-
-namespace WeierstrassCurve.Affine.Point
-
-variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F} [DecidableEq F]
-
 def MazurCyclicOrders : Finset ℕ := {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12}
 
 def MazurProductOrders : Finset ℕ := {1, 2, 3, 4}
@@ -68,6 +58,3 @@ def lineThirdIntersection : W.Point → W.Point → W.Point
       else some _ _ (nonsingular_negAdd h₁ h₂ hxy)
 
 end WeierstrassCurve.Affine.Point
-end WeierstrassCurve.Affine.Point
-end Theorem_23_16
-end WeierstrassCurve

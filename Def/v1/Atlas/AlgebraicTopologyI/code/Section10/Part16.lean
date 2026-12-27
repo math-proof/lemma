@@ -50,7 +50,7 @@ noncomputable def suspPairδIso (X : Type) [TopologicalSpace X] (A : Set X)
 noncomputable def suspBdryToSphereIso (n : ℕ) :
     TopCat.of ↥(diskBoundarySubset (n + 1)) ≅ TopCat.of (Sphere n) where
   hom := TopCat.ofHom ⟨fun ⟨⟨x, _⟩, hsp⟩ => ⟨x, hsp⟩,
-    Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _⟩
+    by fun_prop⟩
   inv := TopCat.ofHom ⟨fun ⟨x, hsp⟩ => ⟨⟨x, Metric.sphere_subset_closedBall hsp⟩, hsp⟩,
     Continuous.subtype_mk (Continuous.subtype_mk continuous_subtype_val _) _⟩
   hom_inv_id := by apply TopCat.hom_ext; apply ContinuousMap.ext; intro ⟨⟨_, _⟩, _⟩; rfl

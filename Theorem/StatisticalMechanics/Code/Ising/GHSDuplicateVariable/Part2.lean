@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part2
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -34,7 +38,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 @[simp] lemma dvar_apply (a b c : ConfigSpace V) (w : V) :
-    dvar a b c w = spin b w + spin c w - 2 * spin a w := rfl
+    dvar a b c w = spin b w + spin c w - 2 * spin a w := by
+  unfold dvar
+  rfl
 
 
 theorem isingExp3_eq_iterated (β h : ℝ)

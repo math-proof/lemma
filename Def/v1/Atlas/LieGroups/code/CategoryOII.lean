@@ -17,7 +17,7 @@ LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
 
-open Classical
+open Classical TriangularDecomposition
 
 universe uCatO
 

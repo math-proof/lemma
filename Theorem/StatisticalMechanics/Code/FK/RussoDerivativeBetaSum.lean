@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBeta.Part3
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBeta.Part4
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
 public import Theorem.StatisticalMechanics.Code.FK.RussoDerivativeBeta.Part4
 public import Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
 open scoped BigOperators
@@ -49,7 +52,7 @@ lemma hasDerivAt_betaFactor (J : Sym2 V → ℝ) (ω : ConfigSpace (Sym2 V))
     simpa [betaParams] using hp
   · simp only [hω, if_false]
     convert (hasDerivAt_const β (1 : ℝ)).sub hp using 1 <;>
-      simp [betaParams] <;> ring
+      simp [betaParams] <;> first | ring1 | ext b; simp [betaParams]
 
 lemma betaFactor_deriv_eq_mul_score {J : Sym2 V → ℝ} (hJ : ∀ e, 0 < J e)
     {β : ℝ} (hβ : 0 < β) (ω : ConfigSpace (Sym2 V)) (e : Sym2 V) :

@@ -32,11 +32,14 @@ namespace LocallyFactorialDivisors
 
 attribute [instance] HeightOnePrime.isPrime
 
+variable {R : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
+
 /-- The value of `fractionalIdealToWeil` at a prime `v` is the valuation count. -/
 @[simp]
 lemma fractionalIdealToWeil_apply (I : FractionalIdeal R⁰ K) (v : HeightOneSpectrum R) :
     (fractionalIdealToWeil K I) v = FractionalIdeal.count K v I := by
-  simp [fractionalIdealToWeil, Finsupp.ofSupportFinite]
+  rfl
 
 end LocallyFactorialDivisors
 end

@@ -73,38 +73,6 @@ def unitComponent_selfDual {n : ℕ} (f : Fin n → C) [HasBiproduct f]
     rw [Category.assoc, ← Category.assoc r s _, h_rs_mate_eq.symm, Category.assoc,
         ← Category.assoc (rightAdjointMate r) (rightAdjointMate s) _, h_rs_mate_id, Category.id_comp]
 
-/-- The right dual of a tensor product is canonically isomorphic to the reversed tensor product of
-right duals, `(A ⊗ B)ᘁ ≅ Bᘁ ⊗ Aᘁ`, constructed via uniqueness of right adjoints. -/
-def rightDualTensorIso (A B : C) : (A ⊗ B)ᘁ ≅ (Bᘁ : C) ⊗ (Aᘁ : C) := by
-  have adj1 := tensorRightAdjunction (A ⊗ B) ((A ⊗ B)ᘁ)
-  have comp_adj := (tensorRightAdjunction A (Aᘁ : C)).comp (tensorRightAdjunction B (Bᘁ : C))
-  have assoc1 : tensorRight A ⋙ tensorRight B ≅ tensorRight (A ⊗ B) :=
-    NatIso.ofComponents (fun X => (α_ X A B)) (by intros; simp [tensorRight])
-  have assoc2 : tensorRight (Bᘁ : C) ⋙ tensorRight (Aᘁ : C) ≅
-      tensorRight ((Bᘁ : C) ⊗ (Aᘁ : C)) :=
-    NatIso.ofComponents (fun X => (α_ X Bᘁ Aᘁ)) (by intros; simp [tensorRight])
-  have adj2 := (comp_adj.ofNatIsoLeft assoc1).ofNatIsoRight assoc2
-  exact (λ_ ((A ⊗ B)ᘁ)).symm ≪≫
-    (Adjunction.rightAdjointUniq adj1 adj2).app (𝟙_ C) ≪≫
-    (λ_ ((Bᘁ : C) ⊗ (Aᘁ : C)))
-
-/-- The left dual of a tensor product is canonically isomorphic to the reversed tensor product of
-left duals, `ᘁ(A ⊗ B) ≅ ᘁB ⊗ ᘁA`, constructed via uniqueness of right adjoints. -/
-def leftDualTensorIso (A B : C) : (ᘁ(A ⊗ B) : C) ≅ (ᘁB : C) ⊗ (ᘁA : C) := by
-  have adj1 := tensorLeftAdjunction (ᘁ(A ⊗ B) : C) (A ⊗ B)
-  have comp_adj := (tensorLeftAdjunction (ᘁB : C) B).comp
-    (tensorLeftAdjunction (ᘁA : C) A)
-  have assoc1 : tensorLeft B ⋙ tensorLeft A ≅ tensorLeft (A ⊗ B) :=
-    NatIso.ofComponents (fun Z => (α_ A B Z).symm) (by intros; simp [tensorLeft])
-  have assoc2 : tensorLeft (ᘁA : C) ⋙ tensorLeft (ᘁB : C) ≅
-      tensorLeft ((ᘁB : C) ⊗ (ᘁA : C)) :=
-    NatIso.ofComponents (fun Z => (α_ (ᘁB : C) (ᘁA : C) Z).symm)
-      (by intros; simp [tensorLeft])
-  have adj2 := (comp_adj.ofNatIsoLeft assoc1).ofNatIsoRight assoc2
-  exact (ρ_ (ᘁ(A ⊗ B) : C)).symm ≪≫
-    (Adjunction.rightAdjointUniq adj1 adj2).app (𝟙_ C) ≪≫
-    (ρ_ ((ᘁB : C) ⊗ (ᘁA : C)))
-
 /-- Given a self-duality isomorphism `V ≅ Vᘁ`, transport it through left adjoint mates to
 produce an isomorphism `ᘁV ≅ V`. -/
 def leftDualSelfDual {V : C} (selfDual : V ≅ Vᘁ) : (ᘁV : C) ≅ V where

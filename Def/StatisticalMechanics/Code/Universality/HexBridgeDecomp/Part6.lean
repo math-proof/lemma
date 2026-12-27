@@ -19,6 +19,7 @@ namespace StatMech.Universality
 open List
 
 
+@[expose]
 def bridgeDecomp : (γ : List (ℕ × ℤ)) → hexHW_WF γ → List HexBridge
   | [], _ => []
   | p :: rest, h =>

@@ -15,7 +15,7 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ConnectionsCurvature
 public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler
-public import Class.IsKahlerForm.FunctionNat.Type.DifferentialFormSpace._2
+public import Class.IsKahlerForm.FunctionNat.Type.DifferentialFormSpace.Nat2
 public import Class.IsVeryAmple.FunctionNat.Type.DifferentialFormSpace.LineBundleData
 public import Class.IsAmple.FunctionNat.Type.DifferentialFormSpace.LineBundleData
 public section

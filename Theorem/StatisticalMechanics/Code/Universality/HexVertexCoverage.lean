@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part5
+import all Abbrev.StatisticalMechanics.Code.Universality.HexVertexBijection
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertex.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part5

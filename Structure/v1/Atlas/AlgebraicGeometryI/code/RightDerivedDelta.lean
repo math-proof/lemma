@@ -18,12 +18,6 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.EffaceableUniversal
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CechDerivedInstantiate.Part2
 
 
-section PerDegreeEffaceability
-
-variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughInjectives C]
-         {D : Type*} [Category D] [Abelian D]
-
-end PerDegreeEffaceability
 
 
 public noncomputable section

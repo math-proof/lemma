@@ -28,6 +28,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def HasOddBoundary (F : Finset (Sym2 V)) (A : Finset V) : Prop :=
   ∀ v : V, Odd (incCount F v) ↔ v ∈ A
 

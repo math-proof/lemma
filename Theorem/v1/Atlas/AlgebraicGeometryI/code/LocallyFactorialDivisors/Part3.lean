@@ -30,6 +30,8 @@ open IsDedekindDomain
 namespace LocallyFactorialDivisors
 
 attribute [instance] HeightOnePrime.isPrime
+variable {R : Type*} [CommRing R] [IsDedekindDomain R]
+variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- A nonzero height-one prime ideal gives a nonzero fractional ideal. -/
 lemma height_one_coe_ne_zero (v : HeightOneSpectrum R) :

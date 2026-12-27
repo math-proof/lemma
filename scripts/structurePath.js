@@ -249,13 +249,15 @@ function findTopLevelColon(text) {
 }
 
 function startsFieldLine(trimmed) {
+  if (trimmed.startsWith("[") && findTopLevelColon(trimmed.slice(1)) >= 0) return true;
   const match = /^(?:@\[[^\]]*\]\s*)*(«[^»]*»|[\p{L}_][\p{L}\p{Nd}_'!?]*)/u.exec(trimmed);
   if (!match) return false;
   return findTopLevelColon(trimmed.slice(match[0].length)) >= 0;
 }
 
 function parseFieldSegment(lines) {
-  const text = lines.map((line) => line.trim()).filter(Boolean).join(" ");
+  let text = lines.map((line) => line.trim()).filter(Boolean).join(" ");
+  if (text.startsWith("[") && text.endsWith("]")) text = text.slice(1, -1).trim();
   const match = /^(?:(?:private|protected)\s+)*(«[^»]*»|[\p{L}_][\p{L}\p{Nd}_'!?]*)/u.exec(text);
   if (!match) return null;
   const name = match[1];
@@ -426,7 +428,9 @@ function fieldsOf(layout, headerBound) {
     const node = nodes[index];
     const token = node ? classNameOfType(node, [...bound]) : fallbackTypeToken(entry.text);
     bound.add(entry.name);
-    return token;
+    // Anonymous constructors such as .mergeCall belong to one field
+    // component. A literal dot would split its module and filesystem paths.
+    return token.replace(/\.([a-z])/g, (_, c) => c.toUpperCase()).replaceAll(".", "_");
   });
 }
 
@@ -468,6 +472,22 @@ function walkModule(ast, visit) {
   }
 }
 
+// Lean 4.35 Init/Meta/Defs.lean: isIdFirst and additional isIdRest characters.
+const idFirst = /^[A-Za-z_α-κμ-ωΑ-ΟΡ\u03a2Τ-Ω\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\u{1d49c}-\u{1d59f}À-ÖØ-öø-ſ]$/u;
+const idExtra = /^[0-9'!\u2080-\u2089\u2090-\u209c\u1d62-\u1d6a\u2c7c]$/u;
+
+function moduleSegment(raw) {
+  const part = raw.replaceAll("?", "Option").replaceAll("@", "").replaceAll("⥤", "Functor")
+    .replace(/(Type|Sort)\*/g, "$1").replaceAll("*", "Star").replace(/^(?=\d)/, "Nat");
+  if (!part) throw Error("Empty structure module segment in " + JSON.stringify(raw));
+  let result = "";
+  for (const ch of part) {
+    result += idFirst.test(ch) || (result && idExtra.test(ch))
+      ? ch : "U" + ch.codePointAt(0).toString(16).toUpperCase();
+  }
+  return result === "_" ? "Underscore" : result;
+}
+
 /** `Structure.UnaryPrefix.Name` for one signature. */
 export function suggestedStructurePath(namespace, signature) {
   if (!signature?.typeName) return null;
@@ -477,7 +497,11 @@ export function suggestedStructurePath(namespace, signature) {
     fields: [...(signature.parents || []), ...(signature.fields || [])],
   }];
   const components = constructorSignatures.flatMap((entry) => entry.fields);
-  const parts = [ROOT, ...ns, signature.typeName, ...components];
+  // Explicit application (@) is syntax, including inside a composite type.
+  const parts = [ROOT, ...ns, signature.typeName, ...components]
+    .flatMap(part => part.split(".")).map(moduleSegment);
+  // A qualified declaration can contribute several Lake module segments.
+  const moduleName = parts.join(".");
   return {
     namespace: ns.join("."),
     typeName: signature.typeName,
@@ -486,9 +510,37 @@ export function suggestedStructurePath(namespace, signature) {
     fieldNames: signature.fieldNames || [],
     constructors: constructorSignatures.map((entry) => entry.name),
     constructorSignatures,
-    path: parts.join("."),
-    expected: parts.join("/") + ".lean",
+    path: moduleName,
+    expected: moduleName.replaceAll(".", "/") + ".lean",
   };
+}
+
+// Preserve offsets for slicing the original source, including nested field docs.
+export function parseStructureSource(source) {
+  const docs = [];
+  const masked = blankLeanComments(source, docs);
+  let ast;
+  try {
+    ast = compileForDefPath(masked);
+  } catch (error) {
+    if (!String(error.message ?? error).includes("LeanArgsIndented.insert_newline")) throw error;
+    // Only the header AST is needed here. Field types are parsed separately
+    // from the full masked layout, so nested field indentation can be omitted
+    // in this retry without changing the field text or sibling line numbers.
+    const lines = masked.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      if (!/^\s*(?:(?:public|private|protected|noncomputable)\s+)*structure\s+/.test(lines[i])) continue;
+      const indent = leadingIndent(lines[i]);
+      const end = declarationEndLine(lines, i, indent);
+      while (i < end && !/\bwhere\s*$/.test(lines[i])) i++;
+      if (i < end) {
+        lines[++i] = " ".repeat(indent + 2) + "placeholder : Unit";
+        while (i < end) lines[++i] = "";
+      }
+    }
+    ast = compileForDefPath(lines.join("\n"));
+  }
+  return { masked, docs, ast };
 }
 
 /**
@@ -503,11 +555,11 @@ export function structurePaths(filePath, options = {}) {
   const source = options.source != null
     ? String(options.source)
     : fs.readFileSync(abs, "utf8");
-  const ast = compileForDefPath(blankLeanComments(source));
+  const { ast, masked } = options.parsed ?? parseStructureSource(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const structures = [];
   walkModule(ast, (node, enclosing) => {
-    const signature = structureSignature(node, source);
+    const signature = structureSignature(node, masked);
     if (!signature) return;
     const namespace = options.namespace || enclosing.join(".");
     const name = namespace ? `${namespace}.${signature.typeName}` : signature.typeName;

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FreeTailErgodicityPrereq
 public import Theorem.StatisticalMechanics.Code.Foundations.AeTailInvariant.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeane.Part5

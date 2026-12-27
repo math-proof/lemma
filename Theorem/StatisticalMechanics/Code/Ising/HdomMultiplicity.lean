@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.HdomMultiplicity
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight
+import all Def.StatisticalMechanics.Code.Ising.TwoReplicaWeighted
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplica.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplicaWeighted.Part2
@@ -34,7 +37,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 @[simp] theorem hmu_addBackbone_apply (P : Finset (Sym2 V)) (m : Current V) (e : Sym2 V) :
-    hmu_addBackbone P m e = m e + (if e ∈ P then 1 else 0) := rfl
+    hmu_addBackbone P m e = m e + (if e ∈ P then 1 else 0) := by
+  unfold hmu_addBackbone
+  rfl
 
 
 theorem hmu_addBackbone_injective (P : Finset (Sym2 V)) :

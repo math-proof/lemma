@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.OSSS.Part6
 public import Def.StatisticalMechanics.Code.OSSS.Coding.Part6
@@ -32,7 +34,9 @@ omit [Fintype E] in
 
 
 lemma stoppingTime_eq_card (T : DecisionTree E) (ω : ConfigSpace E) :
-    stoppingTime T ω = (T.queried ω).card := rfl
+    stoppingTime T ω = (T.queried ω).card := by
+  unfold stoppingTime
+  rfl
 
 omit [Fintype E] in
 

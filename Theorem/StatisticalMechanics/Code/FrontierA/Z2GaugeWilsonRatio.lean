@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeElitzur
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonRatio
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeElitzur.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonRatio
 open scoped BigOperators

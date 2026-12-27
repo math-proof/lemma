@@ -33,7 +33,7 @@ variable {R 𝔤}
 
 structure LieModule.CompositionSeriesOf
     {Δ : TriangularDecomposition R 𝔤}
-    (_rd : PositiveRootData Δ)
+    (_rd : TriangularDecomposition.PositiveRootData Δ)
     (M : Type*) [AddCommGroup M] [Module R M]
     [LieRingModule 𝔤 M] [LieModule R 𝔤 M] where
   length : ℕ

@@ -6,7 +6,7 @@ open Finset Set SimpleGraph
 open StatMech.Lattice
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Walls/kwd_crosscountparity.lean -/
 /-

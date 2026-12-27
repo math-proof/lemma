@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.CorridorConfinement
+import all Def.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part3

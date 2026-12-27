@@ -19,7 +19,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.Trace
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+public import Abbrev.Type.Grassmannian.Nat.Type.Type
 @[expose] public section
 
 set_option maxHeartbeats 400000
@@ -33,9 +34,7 @@ universe u v w
 
 section Proposition35
 
-variable (R : Type u) [CommRing R]
-
-variable (A : Type v) [CommRing A] [Algebra R A]
+variable (F : Type u) [Field F] (W : Type v) [AddCommGroup W] [Module F W]
 
 /-- The tautological quotient `W/V` is a finite `F`-module. -/
 instance tautologicalQuotient_finite (kk : ℕ) (V : Module.Grassmannian F W kk) :

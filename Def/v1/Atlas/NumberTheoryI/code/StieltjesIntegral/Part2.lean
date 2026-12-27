@@ -16,7 +16,8 @@ public import Mathlib.Order.Fin.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Structure.v1.Atlas.NumberTheoryI.code.StieltjesIntegral.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.StieltjesIntegral
+public import Structure.RiemannStieltjes.TaggedPartition.IntervalPartition.FunctionFin_Real.All_AndLeS
 
 @[expose] public section
 

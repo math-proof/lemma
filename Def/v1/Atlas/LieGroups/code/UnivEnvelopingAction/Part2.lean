@@ -28,7 +28,8 @@ noncomputable section
 
 namespace UnivEnvelopingAction
 
-def ActsByScalar {V : Type*} [AddCommGroup V] [Module R V]
+def ActsByScalar (R : Type*) [CommRing R] (L : Type*) [LieRing L] [LieAlgebra R L]
+    {V : Type*} [AddCommGroup V] [Module R V]
     (φ : UniversalEnvelopingAlgebra R L →ₐ[R] Module.End R V)
     (z : UniversalEnvelopingAlgebra R L) (c : R) : Prop :=
   φ z = c • LinearMap.id

@@ -20,7 +20,10 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Data.Finsupp.Interval
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part4
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part5
+public import Structure.HodgeMathlib.IsElliptic.IsDifferentialOperator.All_ImpNe_0All_BijectivePrincipalSymbolDiffFormOrderCoeff
+public import Structure.HodgeMathlib.IsSmoothingOp.All_Any_AndGt_0All_LeSobolevNormAdd_1_Mul_SobolevNorm
+public import Structure.HodgeMathlib.HasParametrix.All_FunctionDiffFormS_Add_1.All_FunctionDiffFormS_Add_1.All_FunctionDiffFormS_Add_1.All_FunctionNatFunctionDiffForm_Add_1Real.All_Eq_Add.All_Eq_Add.All_IsSmoothingOpSobolevNorm.All_IsSmoothingOpSobolevNorm
 public section
 
 set_option autoImplicit false

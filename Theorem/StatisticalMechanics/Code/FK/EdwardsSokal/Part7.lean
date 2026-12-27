@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.Potts.Part6
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

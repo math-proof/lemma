@@ -15,7 +15,9 @@ public import Mathlib.Algebra.Homology.HomologySequence
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section11.Part2
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section9.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section9.Part2
+public import Structure.FiveLemma.HomologyLadder.FunctionInt.FunctionInt.FunctionInt.FunctionInt.FunctionInt.FunctionInt.All_AddCommGroupHA.All_AddCommGroupHB.All_AddCommGroupHC.All_AddCommGroupHA'.All_AddCommGroupHB'.All_AddCommGroupHC'.All_FunctionHA_HB.All_FunctionHB_HC.All_FunctionHCAdd_1HA.All_FunctionHA'_HB'.All_FunctionHB'_HC'.All_FunctionHC'Add_1HA'.All_FunctionHA_HA'.All_FunctionHB_HB'.All_FunctionHC_HC'.All_ExactIMap_PMap.All_ExactPMapAdd_1.All_Exact_IMap.All_ExactIMap'_PMap'.All_ExactPMap'Add_1.All_Exact_IMap'.All_EqCompS.All_EqCompS.All_EqCompS
+public import Structure.FiveLemma.LongExactLadder.FunctionInt.FunctionInt.FunctionInt.FunctionInt.FunctionInt.FunctionInt.All_AddCommGroup.All_AddCommGroup.All_AddCommGroup.All_AddCommGroup.All_AddCommGroup.All_AddCommGroup.All_Function.All_Function.All_Function.All_Function.All_Function.All_Function.All_Function.All_Function.All_Function.All_Exact.All_Exact.All_Exact.All_Exact.All_Exact.All_Exact.All_EqCompS.All_EqCompS.All_EqCompS
 
 @[expose] public section
 

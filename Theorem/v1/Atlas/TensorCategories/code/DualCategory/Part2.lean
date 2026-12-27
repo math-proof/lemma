@@ -39,8 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- The underlying natural transformation of the identity morphism in `DualCatObj C M`
 is the identity natural transformation. -/
 @[simp]

@@ -30,6 +30,7 @@ section
 
 namespace MetaMathlibExt
 
+@[expose]
 def wmiPack {m x : ℕ} (k : Fin m → ℕ)
     (S : ∀ i, Sym (Fin x) (k i)) : Multiset (Fin x ×ₗ Fin m) :=
   ∑ i, (S i).val.map (fun v => toLex (v, i))

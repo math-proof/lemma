@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain
-public import Inductive.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part2
+public import Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part2
+public import Inductive.StatMech.Sharpness.shbK4Path03.p0123p0123
 open Finset
 
 

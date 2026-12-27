@@ -28,6 +28,7 @@ public import Def.v1.Atlas.DifferentialGeometry.code.Intrinsic
 public noncomputable section
 
 open Matrix Finset BigOperators
+open scoped Matrix.Norms.Elementwise
 
 variable {n : ℕ}
 

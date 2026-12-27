@@ -12,7 +12,7 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import Mathlib.Analysis.Distribution.FourierMultiplier
-public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3
 public import Abbrev.v1.Atlas.HighDimensionalStatistics.code.Chapter11.AdvancedResults
 
 @[expose] public section

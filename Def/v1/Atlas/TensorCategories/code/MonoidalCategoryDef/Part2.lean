@@ -18,7 +18,7 @@ public import Mathlib.CategoryTheory.Monoidal.Opposite
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
-public import Abbrev.v1.Atlas.TensorCategories.code.MonoidalCategoryDef.Part2
+public import Def.v1.Atlas.TensorCategories.code.MonoidalCategoryDef
 
 @[expose] public section
 

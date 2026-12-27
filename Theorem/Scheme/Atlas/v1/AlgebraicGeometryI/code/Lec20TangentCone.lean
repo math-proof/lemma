@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part9
+import all Def.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part8
 open Polynomial Lec20TangentCone
 
 
@@ -12,7 +13,6 @@ namespace Lec20TangentCone
 /--
 [scaleAlgHom_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean)
 -/
-@[path]
 theorem scaleAlgHom_one
   {R : Type u}
   [CommRing R] :
@@ -28,7 +28,6 @@ namespace Lec20TangentCone
 /--
 [scaleAlgHom_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean)
 -/
-@[path]
 theorem scaleAlgHom_comp
   {R : Type u}
   [CommRing R]
@@ -49,7 +48,6 @@ namespace Lec20TangentCone
 /--
 [tangentCone_isCone_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean)
 -/
-@[path]
 theorem tangentCone_isCone_identity
   {R : Type u}
   [CommRing R]
@@ -74,7 +72,6 @@ namespace Lec20TangentCone
 /--
 [tangentCone_isCone_compose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean)
 -/
-@[path]
 theorem tangentCone_isCone_compose
   {R : Type u}
   [CommRing R]
@@ -100,7 +97,6 @@ namespace Lec20TangentCone
 /--
 [tangentCone_over_closedPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean)
 -/
-@[path]
 theorem tangentCone_over_closedPoint
   {R : Type u}
   [CommRing R]
@@ -121,7 +117,6 @@ namespace Lec20TangentCone
 /--
 [reesToAssocGraded_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20TangentCone.lean)
 -/
-@[path]
 theorem reesToAssocGraded_surjective
   {R : Type u}
   [CommRing R]
@@ -130,10 +125,6 @@ theorem reesToAssocGraded_surjective
   Function.Surjective (reesToAssocGraded 𝔪) :=
 -- proof
   Ideal.Quotient.mk_surjective
-/-- Proposition 38 (smooth case): At a smooth (regular) point, the associated graded ring
-is isomorphic to the symmetric algebra on the cotangent space, so the tangent cone is the
-linear tangent space `Sym(T*_x X)`. -/
-section TangentSpace
 
 end Lec20TangentCone
 

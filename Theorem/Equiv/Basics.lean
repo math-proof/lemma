@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Def.GroupTheory.Perm.Basics.Part4
+public meta import Instance.GroupTheory.Perm.Basics
 public import Instance.Decidable.IsInvolution
 
 public section

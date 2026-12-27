@@ -58,9 +58,6 @@ commutative monoid. -/
 def BilinFormClass.mk : NondegenSymmBilinFormF2 → BilinFormClass := Quot.mk _
 
 
-/-- The intersection form on `H¹(S; F₂)` of a compact surface is symmetric
-(over characteristic 2 the cup product is graded-commutative without sign). -/
-
 end SurfacesAndBilinearForms
 
 section
@@ -73,6 +70,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensiona
 
 /-- When `B|_W` is nondegenerate, `V` decomposes as the internal direct
 sum `W ⊕ W^⊥`, giving a linear equivalence `W × W^⊥ ≃ₗ V`. -/
+@[expose]
 noncomputable def orthogonalProdEquiv
     (B : LinearMap.BilinForm K V) (hB_refl : B.IsRefl)
     {W : Submodule K V} (hW : (B.restrict W).Nondegenerate) :

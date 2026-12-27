@@ -1,21 +1,7 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part15
 public import Theorem.Analysis.MeasureTheory.Section_1_2_2.Part3
-  IsOpen.measurable isOpen_empty
-
-
-public section
-
-  intro ε hε
-  use ∅
-  constructor
-  · exact isOpen_empty
-  constructor
-  · exact Set.empty_subset ∅
-  · have h_empty : ∅ \ ∅ = (∅ : Set (EuclideanSpace' d)) := Set.diff_self
-    rw [h_empty]
-    rw [Lebesgue_outer_measure.of_empty d]
-    exact le_of_lt hε
+@[expose] public section
 
 open BoundedInterval
 
@@ -26,6 +12,29 @@ def IsFσ  {X:Type*} [TopologicalSpace X] (s : Set X) : Prop :=
   ∃ T : Set (Set X), (∀ t ∈ T, IsClosed t) ∧ T.Countable ∧ s = ⋃₀ T
 
 open Pointwise
+
+/-- Exercise 1.2.24(i) (Lebesgue measure as the completion of elementary measure). -/
+def IsElementary.ae_equiv {d:ℕ} {A: Set (EuclideanSpace' d)} (_hA: IsElementary A):
+Setoid (Set A) := {
+   r E F := IsNull (Subtype.val '' (_root_.symmDiff E F))
+   iseqv := by
+     constructor
+     · intro E
+       simp [IsNull, Lebesgue_outer_measure.of_empty]
+     · intro E F h
+       rwa [symmDiff_comm]
+     · intro E F G hEF hFG
+       let S : Fin 2 → Set (EuclideanSpace' d) :=
+         ![Subtype.val '' (_root_.symmDiff E F), Subtype.val '' (_root_.symmDiff F G)]
+       have h := Lebesgue_outer_measure.finite_union_le S
+       simp [S, Fin.sum_univ_two, show Lebesgue_outer_measure _ = 0 from hEF,
+         show Lebesgue_outer_measure _ = 0 from hFG] at h
+       exact le_antisymm ((Lebesgue_outer_measure.mono
+         ((Set.image_mono (symmDiff_triangle E F G)).trans
+           ((Set.image_union ..).subset.trans (Set.union_subset
+             (Set.subset_iUnion S (0 : Fin 2)) (Set.subset_iUnion S (1 : Fin 2)))))).trans h)
+         (Lebesgue_outer_measure.nonneg _)
+}
 
 def IsElementary.ae_subsets {d:ℕ} {A: Set (EuclideanSpace' d)} (hA: IsElementary A) := Quotient hA.ae_equiv
 

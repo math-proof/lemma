@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part3
+import all Def.StatisticalMechanics.Code.Percolation.BKSpanningTreeClose
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part2
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part4
+import all Def.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part5
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationCount
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -65,7 +73,7 @@ theorem bst_deg_ge_three_of_boxOpenForest {ω : ConfigSpace (Sym2 (Site d))} {n 
     have := slh_connected_removeSite_of_G_induce (fun u : (↑Vset : Type) => (u : Site d))
       hπ hπinj hup hvp hreach2
     
-    rw [show (fun u : (↑Vset : Type) => (u : Site d)) p = x from hvx] at this
+    rw [show (p : Site d) = x from hvx] at this
     exact this
   exact slh_deg_ge_three_of_cut hr0 hr1 hr2 hb0.symm hb1.symm hb2.symm
     (hcutG _ _ hb0 hb1 hcut01)

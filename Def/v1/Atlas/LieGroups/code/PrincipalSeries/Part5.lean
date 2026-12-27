@@ -8,7 +8,8 @@ public import Mathlib.Algebra.Lie.Submodule
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Structure.v1.Atlas.LieGroups.code.PrincipalSeries.Part5
+public import Def.v1.Atlas.LieGroups.code.PrincipalSeries.Part4
+public import Structure.PhiMap.Function_Function_CarrierType
 
 
 public section

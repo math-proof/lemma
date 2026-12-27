@@ -39,7 +39,11 @@ theorem wmi_lhs_eq_word_sum (m : ℕ) (k : Fin m → ℕ) (x : ℕ) :
             ((Finset.univ.filter (fun j : Fin (∑ i, k i) =>
               ∃ h : j.val + 1 < ∑ i, k i,
                 w.1 j > w.1 ⟨j.val + 1, h⟩)).card + 1)) (∑ i, k i) := by
-  rw [worpitzky_lhs_card]
+  rw [show (∏ i, Nat.choose (x + k i - 1) (k i)) = Fintype.card (∀ i, Sym (Fin x) (k i)) by
+    rw [Fintype.card_pi]
+    apply Finset.prod_congr rfl
+    intro i _
+    rw [Sym.card_sym_eq_choose, Fintype.card_fin]]
   rw [Fintype.card_congr (wmiTupleWordEquiv m x k)]
   rw [Fintype.card_sigma]
   apply Finset.sum_congr rfl

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Foundations.AeTailInvariant.Part2
+import all Def.StatisticalMechanics.Code.Foundations.AeTailInvariant
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.CondDistribution.Part4
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2

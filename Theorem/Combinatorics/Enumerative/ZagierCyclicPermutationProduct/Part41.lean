@@ -1,4 +1,6 @@
 module
+import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part41
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor

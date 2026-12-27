@@ -22,7 +22,7 @@ open Height MvPolynomial
 
 namespace AbsoluteHeight
 
-variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Empty.Finite ι]
+variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Finite ι]
 
 def absoluteHeight (P : Projectivization K (ι → K)) : ℝ :=
   Projectivization.mulHeight P

@@ -20,9 +20,9 @@ public import Theorem.v1.Atlas.ArithmeticGeometry.code.PadicNumbers
 
 @[expose] public section
 
-namespace DiscreteValuation
+namespace PadicIntegers
 
-variable {R : Type*} [CommRing R] (v : DiscreteValuation R)
+variable (p : ℕ) [hp : Fact p.Prime]
 
 /-- The subring of $\prod_n \mathbb{Z}/p^n\mathbb{Z}$ consisting of compatible sequences with
 respect to all reduction maps $\mathbb{Z}/p^n\mathbb{Z} \to \mathbb{Z}/p^m\mathbb{Z}$ for
@@ -46,4 +46,4 @@ def zmodInvLimSubring : Subring (∀ n, ZMod (p ^ n)) where
 def invLimProj (n : ℕ) : (zmodInvLimSubring p) →+* ZMod (p ^ n) :=
   (Pi.evalRingHom (fun n => ZMod (p ^ n)) n).comp (zmodInvLimSubring p).subtype
 
-end DiscreteValuation
+end PadicIntegers

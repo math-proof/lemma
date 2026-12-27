@@ -1,7 +1,12 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.Buildings.code.Building.CompactSubgroups.Part2
+public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
+public import Def.v1.Atlas.Buildings.code.BNPair.ParabolicDefs.Part2
+public import Theorem.Nat.NonemptyBruhatCell
+public import Def.v1.Atlas.Buildings.code.Building.CompactSubgroups
+public import Structure.CompactSubgroups.IsSpecialVertex.All_ImpIn_RangeLinearPartAny_AndIn_ClosurePropertyToCoxeterSystem_Simple_SDiffUnivBrace_EqLinearPart
+public import Structure.CompactSubgroups.GoodMaximalBounded.Subgroup.IsMaximalBoundedBorn.LeBBp.Type.Eq_StandardParabolicBpSDiffUnivBraceVertex.IsSpecialVertex_LinearPartVertex
 
 public section
 

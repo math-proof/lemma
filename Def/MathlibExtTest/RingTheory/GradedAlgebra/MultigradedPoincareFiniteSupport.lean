@@ -1,7 +1,8 @@
 module
 public import Theorem.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 public import Lemma.Int.GradedAlgebra.MultigradedPoincareFiniteSupport
-public import Abbrev.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport.Part2
+public import Abbrev.MultigradedPoincareFiniteSupport.ProjectiveResolution
+public import Abbrev.MultigradedPoincareFiniteSupport.FunctionNatType
 open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits
 
@@ -11,7 +12,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 def trivialGrading {X : Type} [AddCommGroup X] [Module R X] [Module K X]
     [Subsingleton X] : MetaMathlibExt.MultigradedPolynomialModule K 0 X where
@@ -29,5 +30,5 @@ def trivialGrading {X : Type} [AddCommGroup X] [Module R X] [Module K X]
 def targetGraded : MetaMathlibExt.MultigradedPolynomialModule K n M :=
   trivialGrading
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

@@ -29,7 +29,7 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterio
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveComplete
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveComplete
-public import Class.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part3
+public import Class.IsAbelianVariety.OutParamType.Field.Type.TopologicalSpace.Group
 @[expose] public section
 
 universe u

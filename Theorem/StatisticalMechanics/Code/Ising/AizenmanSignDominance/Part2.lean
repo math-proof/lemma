@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanSignDominance
+import all Def.StatisticalMechanics.Code.Ising.TwoReplicaWeighted
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Switching.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2

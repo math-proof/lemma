@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PlusStateDLR.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplex.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme
@@ -30,7 +31,9 @@ variable {d : ℕ}
 
 @[simp] theorem isingSpecFull_apply (n : ℕ) (B : Finset (Sym2 (Site d))) (β h : ℝ)
     (η : ConfigSpace (Site d)) :
-    (isingSpecFull n B β h) η = fvMeasure η n B β h := rfl
+    (isingSpecFull n B β h) η = fvMeasure η n B β h := by
+  unfold isingSpecFull
+  rfl
 
 end Ising
 end StatMech

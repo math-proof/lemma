@@ -33,6 +33,7 @@ open AlgebraicTopology
 noncomputable section
 
 /-- Local copy of `inclChain` for the suspension-isomorphism proof. -/
+@[expose]
 noncomputable def suspInclChain (X : Type) [TopologicalSpace X] (A : Set X) :
     suspSingularChainZF.obj (TopCat.of A) ⟶ suspSingularChainZF.obj (TopCat.of X) :=
   suspSingularChainZF.map (TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)

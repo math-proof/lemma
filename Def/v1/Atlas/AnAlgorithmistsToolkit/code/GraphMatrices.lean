@@ -32,7 +32,7 @@ open Finset Matrix
 
 variable {G} [Fintype G.edgeSet]
 
-noncomputable def signedIncidenceMatrix : Matrix G.edgeSet V ℝ :=
+noncomputable def signedIncidenceMatrix (σ : EdgeOrientation G) : Matrix G.edgeSet V ℝ :=
   fun e v =>
     if v = (σ.orient e).1 then 1
     else if v = (σ.orient e).2 then -1

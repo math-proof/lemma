@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.TensorCategories.code.Ext1UnitVanishing.Part2
+import Class.TensorCategories.HasDerivationFromExtension.Type.Field.Type.Category.FiniteRingCategory.SimpleTensorUnit
 open CategoryTheory MonoidalCategory Category Limits TensorCategories
 
 

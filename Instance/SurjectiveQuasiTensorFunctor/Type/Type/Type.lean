@@ -1,5 +1,5 @@
 module
-public import Class.v1.Atlas.TensorCategories.code.QuasiTensorFunctorProjective.Part3
+public import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
 public import Instance.QuasiTensorFunctor.Type.Type.Type
 public import Instance.IsSurjective.One
 @[expose] public section

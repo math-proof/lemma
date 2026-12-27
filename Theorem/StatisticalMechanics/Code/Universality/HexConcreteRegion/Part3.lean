@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexPairingMaps.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part2
 

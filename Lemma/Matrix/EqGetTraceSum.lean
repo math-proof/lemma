@@ -10,7 +10,6 @@ public section
 /--
 [trace_eq_sum_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SchurOrthogonality.lean)
 -/
-@[path]
 lemma trace_eq_sum_inner
   [Group K]
   [TopologicalSpace K]
@@ -32,3 +31,4 @@ lemma trace_eq_sum_inner
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-27

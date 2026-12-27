@@ -35,11 +35,13 @@ namespace Hist
 variable {S : Type u} {A : Type v}
 
 -- number of actions taken (MDPLib: `Hist.length`)
+@[expose]
 def length : Hist S A → ℕ
   | init _ => 0
   | foll h _ _ => h.length + 1
 
 -- the last state (MDPLib: `Hist.last`, `MDP.histToState`)
+@[expose]
 def last : Hist S A → S
   | init s => s
   | foll _ _ s => s
@@ -66,11 +68,11 @@ def isPrefix [DecidableEq S] [DecidableEq A] : Hist S A → Hist S A → Bool
     else a₁ = a₂ ∧ s₁ = s₂ ∧ isPrefix h₁ h₂
 
 -- a state as a history of length 0 (MDPLib: `stateToHistEmbedding`)
-@[simps]
+@[expose, simps]
 def initEmbedding : S ↪ Hist S A := ⟨init, fun _ _ h => init.inj h⟩
 
 -- extending a history by an action and a state (MDPLib: `tupleToHistEmbedding`)
-@[simps]
+@[expose, simps]
 def follEmbedding : Hist S A × A × S ↪ Hist S A :=
   ⟨fun x => foll x.1 x.2.1 x.2.2, fun ⟨_, _, _⟩ ⟨_, _, _⟩ h => by
     obtain ⟨rfl, rfl, rfl⟩ := foll.inj h

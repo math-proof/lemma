@@ -391,15 +391,16 @@ theorem KWStraightLineEmbedding.triangle_not_collinear
       exact ⟨hmid, embedding.vertex_injective.ne hBC.symm,
         embedding.vertex_injective.ne hCA⟩
     exact embedding.vertex_not_strictly_between d₀.symm d₁.snd
-      (by simpa only using hBC.symm)
-      (by simpa only using hCA) hs
+      (by simpa [SimpleGraph.Dart.symm] using hBC.symm)
+      (by simpa [SimpleGraph.Dart.symm] using hCA) hs
   · have hs : Sbtw ℝ (embedding.vertex d₁.snd)
         (embedding.vertex d₀.fst) (embedding.vertex d₀.snd) := by
       exact ⟨hmid, embedding.vertex_injective.ne hCA.symm,
         embedding.vertex_injective.ne hAB⟩
     exact embedding.vertex_not_strictly_between d₁.symm d₀.fst
-      (by simpa only [h₀₁] using hCA.symm)
-      (by simpa only [h₀₁] using hAB) (by simpa [h₀₁] using hs)
+      (by simpa [SimpleGraph.Dart.symm, h₀₁] using hCA.symm)
+      (by simpa [SimpleGraph.Dart.symm, h₀₁] using hAB)
+      (by simpa [h₀₁] using hs)
 
 
 theorem KWStraightLineEmbedding.turnPhase_triangle

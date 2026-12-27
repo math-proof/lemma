@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Universality.STT
+import all Def.StatisticalMechanics.Code.Universality.STT.Part4
+import all Def.StatisticalMechanics.Code.Universality.STTTransport
+import all Def.StatisticalMechanics.Code.Universality.STTTransport.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.STT.Part4
 public import Def.StatisticalMechanics.Code.Universality.STTTransport.Part2

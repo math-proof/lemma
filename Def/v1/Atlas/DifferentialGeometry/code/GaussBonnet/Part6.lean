@@ -22,7 +22,8 @@ public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part4
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
-public import Structure.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part6
+public import Def.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part5
+public import Structure.GaussBonnetBoundary.DiscRegion.SetFunctionFin3Real.SetFunctionFin3Real.SubsetRegionSurface.IsPathConnectedRegion.Nat.FunctionFunctionFin3_Real.HypersurfacePatch2.SetFunctionFin2Real.SubsetParamDomainDomainPatch.EqRegionPropertyPatch.All_EqGaussianCurvatureFPatch_GaussCurvature.Real.EqTotalGaussianCurvatureIntegral_MulGaussCurvaturePatch_SqrtDetFirstFundamentalForm.Real.FunctionFinNumCornersReal
 
 @[expose] public section
 

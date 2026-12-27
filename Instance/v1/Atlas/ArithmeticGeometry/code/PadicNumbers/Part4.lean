@@ -18,10 +18,10 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace DiscreteValuation
+namespace PadicIntegers
 
-variable {R : Type*} [CommRing R] (v : DiscreteValuation R)
+variable (p : ℕ) [Fact p.Prime]
 
-instance : CommRing (zmodInvLimSubring p) := inferInstance
+noncomputable instance : CommRing (zmodInvLimSubring p) := inferInstance
 
-end DiscreteValuation
+end PadicIntegers

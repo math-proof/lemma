@@ -31,7 +31,7 @@ variable {X : Type u} [TopologicalSpace X]
 /-- The *degree homomorphism* `deg : [S, S] → ℤ` for a space `S` with `H_n(S) ≅ ℤ`: assigns
 to each homotopy class of self-maps `[f]` the degree of the induced endomorphism of
 `H_n(S)`. Multiplicative under composition. -/
-def degreeHom (n : ℕ) (S : TopCat.{0})
+noncomputable def degreeHom (n : ℕ) (S : TopCat.{0})
     (φ : (homologyFunctorZ n).obj S ≅ AddCommGrpCat.of ℤ) :
     SelfMapHomotopyClass S →* ℤ where
   toFun := Quotient.lift (fun f => degreeOfEndo φ ((homologyFunctorZ n).map f))

@@ -1,5 +1,5 @@
 module
-public import Def.v1.Atlas.Buildings.code.CoxeterGroup.DeletionInjectivityHelpers
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.DeletionWordRelation
 public import Mathlib.GroupTheory.Coxeter.Basic
 open CoxeterSystemFromDeletion Function Set
 

@@ -80,7 +80,6 @@ variable [IsScalarTower A SA K] [IsScalarTower B SB L]
 /--
 [extensionDiscriminant_localization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/ExtensionDiscriminantLocalization.lean)
 -/
-@[path]
 theorem extensionDiscriminant_localization
   {S : Submonoid A} [IsLocalization S SA] [IsLocalization (Algebra.algebraMapSubmonoid B S) SB] :
 -- imply

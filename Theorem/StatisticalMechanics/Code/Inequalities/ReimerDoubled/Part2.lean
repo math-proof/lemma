@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerStep
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerStep.Part3
 public import Mathlib.Combinatorics.SetFamily.Compression.UV
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part2

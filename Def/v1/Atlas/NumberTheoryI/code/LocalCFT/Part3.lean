@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.NumberTheoryI.code.LocalCFT.Part2
+public import Class.v1.Atlas.NumberTheoryI.code.LocalCFT
+public import Structure.LocalArtinReciprocity.LocalArtinMap.LocalArtinReciprocity.Type.CommGroupGalAb.TopologicalSpaceGalAb.IsTopologicalGroupGalAb.CompactSpaceGalAb.All_TopologicalSpaceGalLK.All_DiscreteTopologyGalLK.FunctionKxGalAb.ContinuousArtinHom.All_FunctionGalAbGalLK.All_ContinuousProj.All_Eq_Proj_ArtinHom.All_ImpAll_EqProj.All_EqRestrictMap_Proj.All_ImpIn_Nhds_Any_SubsetBrace
 
 @[expose] public section
 

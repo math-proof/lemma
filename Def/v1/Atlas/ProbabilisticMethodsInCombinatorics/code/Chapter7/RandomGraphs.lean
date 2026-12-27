@@ -14,7 +14,8 @@ public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter7.RandomGraphs.Part2
+public import Abbrev.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter7.RandomGraphs
+public import Structure.RandomGraphs.Triple.Fin.Fin.Fin.Lt.Lt
 
 @[expose] public section
 

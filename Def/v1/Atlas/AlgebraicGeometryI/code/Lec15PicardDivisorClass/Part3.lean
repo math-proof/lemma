@@ -15,7 +15,8 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.LinearEquivDivisors.Part3
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.PowerSeriesUFD
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.PicardGroup
 public import Def.v1.Atlas.AlgebraicGeometryI.code.SmoothCurveDivisors.Part2
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec15PicardDivisorClass.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec15PicardDivisorClass.Part2
+public import Abbrev.Lec15PicardDivisorClass.Int.WeilDivisorGroup
 set_option maxHeartbeats 1600000
 
 

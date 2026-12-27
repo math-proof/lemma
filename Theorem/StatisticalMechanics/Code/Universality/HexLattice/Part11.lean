@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
 

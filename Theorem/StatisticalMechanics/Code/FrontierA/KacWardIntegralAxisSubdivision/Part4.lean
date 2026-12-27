@@ -62,7 +62,8 @@ theorem kwIntegralPolygonEdgePoints_complex_mem_halfOpen
       kwIntComplex (p (i + 1)) := by
     rw [← kwIntComplex_add, hend]
   rw [hendC] at hmem
-  simpa only [kwRawHalfOpenEdge, kwIntComplex_add] using hmem
+  simpa only [kwRawHalfOpenEdge, kwIntComplex_add, Set.mem_ofPred_eq] using
+    hmem
 
 
 end StatMech.FrontierA

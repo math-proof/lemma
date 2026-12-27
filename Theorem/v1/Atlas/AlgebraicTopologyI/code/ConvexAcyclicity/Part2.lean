@@ -42,6 +42,7 @@ theorem coneSimplex_face_zero (p q n : ℕ)
     simp [faceInclusion]
   simp only [h0, zero_mul, zero_add, sub_zero, one_mul, h_rescale]
   simp
+  rfl
 
 /-- Inserting a value at position `i.succ` in a tuple leaves the first coordinate unchanged,
 since the insertion position is strictly positive. -/
@@ -116,6 +117,7 @@ theorem coneSimplex_face_succ (p q n : ℕ) (i : Fin (n + 2))
     apply Prod.ext <;> apply Subtype.ext <;> funext j <;>
       simp only [coneRawSimplex, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
         ht0_eq, h_rescale]
+    all_goals rfl
 
 
 /-- The chain-level cone formula $d \circ h + h \circ d = \mathrm{id}$ on chains in
@@ -159,7 +161,7 @@ theorem coneSimplex_boundary (p q n : ℕ)
     rw [Finset.sum_neg_distrib]
 
 
-    rw [sub_eq_add_neg]
+    erw [sub_eq_add_neg]
     congr 1
 
     congr 1
@@ -182,8 +184,7 @@ theorem coneSimplex_boundary (p q n : ℕ)
     have h3 : (coneChain p q n) (-(boundaryMap n _ (FreeAbelianGroup.of σ))) =
       -((coneChain p q n) ((boundaryMap n _) (FreeAbelianGroup.of σ))) := map_neg _ _
     rw [h1, map_neg, ih, h2, h3]
-    simp only [sub_eq_add_neg, neg_neg, neg_add_rev]
-    abel
+    exact (neg_sub _ _).trans (neg_sub_neg _ _).symm
   | add a b iha ihb =>
     have h1 : (coneChain p q (n + 1)) (a + b) =
       (coneChain p q (n + 1)) a + (coneChain p q (n + 1)) b := map_add _ _ _
@@ -193,8 +194,7 @@ theorem coneSimplex_boundary (p q n : ℕ)
       (coneChain p q n) ((boundaryMap n _) a) +
       (coneChain p q n) ((boundaryMap n _) b) := map_add _ _ _
     rw [h1, map_add, iha, ihb, h2, h3]
-    simp only [sub_eq_add_neg, neg_add_rev]
-    abel
+    exact sub_add_sub_comm a _ b _
 
 /-- Acyclicity of the singular chain complex on a product of standard simplices in positive
 degrees: every $(n+1)$-cycle in $\Delta^p \times \Delta^q$ is a boundary. This is the technical

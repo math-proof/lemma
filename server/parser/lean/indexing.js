@@ -113,9 +113,12 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
     // A quoted TeX symbol can carry both scripts on the same nucleus.
     // Leave compound bases and identifiers with an existing subscript grouped.
     static quotedSuperscript(base) {
+        if (base instanceof L.LeanParenthesis && base.isLatexArgAscription())
+            base = L.LeanParenthesis.peelNestedTermAscription(base.latexContentArg().lhs);
         if (!(base instanceof L.LeanDoubleAngleQuotation && base.arg instanceof L.LeanToken))
             return null;
-        return /^(\p{L}|\\[A-Za-z]+)\^(?:\{([^{}]+)\}|([\p{L}\d]))$/u.exec(base.arg.text);
+        const { text } = base.arg;
+        return /^(?:\p{L}|\\[A-Za-z]+)\^(?:\{[^{}]+\}|[\p{L}\d])$/u.test(text) ? text : null;
     }
 
     static chainLatexArgs(root, syntax) {
@@ -138,7 +141,10 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         if (condExp) return [base.toLatex(syntax), ...condExp];
         const indexParts = indices.map((ix) => ix.toLatex(syntax));
         const symbol = LeanGet.quotedSuperscript(base);
-        if (symbol) return [symbol[1], ...indexParts, symbol[2] ?? symbol[3]];
+        if (symbol) {
+            const index = indexParts.join(', ');
+            return [symbol, /^[A-Za-z0-9]$/.test(index) ? index : '{' + index + '}'];
+        }
 
         if (base instanceof L.LeanProperty && base.rhs instanceof L.LeanToken) {
             const fmt = base.latexFormat();
@@ -213,8 +219,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
                 return `\\mathop{{%s}}\\limits_{${indices.map(() => '%s').join(', ')}}`;
             return '\\mathop{{%s}}\\limits_{%s}';
         }
-        if (LeanGet.quotedSuperscript(base))
-            return `%s_{${indices.map(() => '%s').join(', ')}}^{%s}`;
+        if (LeanGet.quotedSuperscript(base)) return '%s_%s';
         if (indices.length >= 2) {
             return `{%s}_{${indices.map(() => '%s').join(', ')}}`;
         }

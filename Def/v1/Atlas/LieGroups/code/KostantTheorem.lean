@@ -45,18 +45,18 @@ def qInteger (d : ℕ) : PowerSeries ℤ :=
 
 variable {P' : Type*} [DecidableEq P'] [AddCommGroup P']
 
-def groupRingExp (α : P') : AddMonoidAlgebra ℤ P' := Finsupp.single α 1
+def groupRingExp (α : P') : AddMonoidAlgebra ℤ P' := AddMonoidAlgebra.single α 1
 
 def groupRingOneMinusExp (α : P') : AddMonoidAlgebra ℤ P' :=
-  Finsupp.single (0 : P') 1 - Finsupp.single α 1
+  AddMonoidAlgebra.single (0 : P') 1 - AddMonoidAlgebra.single α 1
 
 def numeratorProd (S : Finset P') : AddMonoidAlgebra ℤ P' :=
   S.prod (fun α => groupRingOneMinusExp α)
 
-def groupRingCT (f : AddMonoidAlgebra ℤ P') : ℤ := f 0
+def groupRingCT (f : AddMonoidAlgebra ℤ P') : ℤ := f.coeff 0
 
 def singleFactorCoeff (α : P') (n : ℕ) : AddMonoidAlgebra ℤ P' :=
-  Finsupp.single (n • α) (1 : ℤ) - Finsupp.single ((n + 1) • α) 1
+  AddMonoidAlgebra.single (n • α) (1 : ℤ) - AddMonoidAlgebra.single ((n + 1) • α) 1
 
 def singleFactorPS (α : P') : PowerSeries (AddMonoidAlgebra ℤ P') :=
   PowerSeries.mk (singleFactorCoeff α)
@@ -65,7 +65,7 @@ def fullProductPS (S : Finset P') : PowerSeries (AddMonoidAlgebra ℤ P') :=
   S.prod (fun α => singleFactorPS α)
 
 def geomFactorCoeff (α : P') (n : ℕ) : AddMonoidAlgebra ℤ P' :=
-  Finsupp.single (n • α) (1 : ℤ)
+  AddMonoidAlgebra.single (n • α) (1 : ℤ)
 
 def geomFactorPS (α : P') : PowerSeries (AddMonoidAlgebra ℤ P') :=
   PowerSeries.mk (geomFactorCoeff α)

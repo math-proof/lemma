@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.MeasureTheory.Section_1_4_2.Part8
-public import Class.Analysis.MeasureTheory.Section_1_4_3.Part2
+public import Class.CountablyAdditiveMeasure.Type.ConcreteSigmaAlgebra
 
 
 public section

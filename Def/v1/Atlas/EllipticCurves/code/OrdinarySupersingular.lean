@@ -65,6 +65,8 @@ def IsOrdinary (E : WeierstrassCurve.Affine F)
     (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] : Prop :=
   ∃ P : E.Point, (p : ℤ) • P = 0 ∧ P ≠ 0
 
+variable [Fintype F]
+
 /-- The Frobenius discriminant of `E/F_q`: `t² - 4q`, where `t = tr π_E`. -/
 noncomputable def frobDiscriminant (E : WeierstrassCurve.Affine F) : ℤ :=
   (Hasse.traceFrobenius E) ^ 2 - 4 * (Fintype.card F : ℤ)

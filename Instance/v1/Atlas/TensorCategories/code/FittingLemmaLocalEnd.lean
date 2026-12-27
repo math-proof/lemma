@@ -41,9 +41,7 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 /-- The `k`-action on `End P` commutes with right-composition by an endomorphism, so
 `End P` carries a scalar tower over `k` with itself as the inner ring. -/
 instance endScalarTower (P : C) : IsScalarTower k (End P) (End P) where
-  smul_assoc r a b := by
-    show b ≫ (r • a) = r • (b ≫ a)
-    exact Linear.comp_smul P P P b r a
+  smul_assoc r a b := congrArg End.of (Linear.comp_smul P P P b.asHom r a.asHom)
 
 end EndRingStructure
 end CategoryTheory

@@ -32,6 +32,7 @@ noncomputable def specAlgClosureToSpec :
 
 /-- Base change of a $k$-scheme $X$ along the algebraic closure, producing the
 $\overline{k}$-scheme $X_{\overline{k}} := X \times_{\mathrm{Spec}\, k} \mathrm{Spec}\, \overline{k}$. -/
+@[expose]
 noncomputable def baseChangeToAlgClosure (X : Scheme.{u}) [X.Over (specOf k)] : Scheme.{u} :=
   pullback (X ↘ specOf k) (specAlgClosureToSpec k)
 

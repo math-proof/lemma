@@ -1,12 +1,7 @@
 module
-public import Theorem.StatisticalMechanics.Code.Onsager.DecorationMiddleAffine
-public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalEval.Part2
-public import Mathlib.Analysis.Analytic.Uniqueness
-public import Mathlib.Analysis.Analytic.OfScalars
 public import Def.StatisticalMechanics.Code.Onsager.MvSeriesAnalyticUniqueness
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Onsager/MvSeriesAnalyticUniqueness.lean -/
 /-
@@ -18,19 +13,14 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Onsager
 
-open BigOperators
-
-open Filter
+open BigOperators Filter
 
 theorem ons_summable_degreeFiberNorm
     {E : Type*}
     (series : MvPowerSeries E ℂ) (weight : E → ℂ)
     (hsum : ons_MvSeriesEvalSummable series weight) :
-    Summable (ons_degreeFiberNorm series weight) := by
-  let term : (E →₀ ℕ) → ℝ := fun m ↦
-    ‖MvPowerSeries.coeff m series * ons_mvMonomialValue weight m‖
-  have hfiber := hsum.hasSum.tsum_fiberwise Finsupp.degree
-  simpa only [ons_degreeFiberNorm, term] using hfiber.summable
+    Summable (ons_degreeFiberNorm series weight) :=
+  (hsum.hasSum.tsum_fiberwise Finsupp.degree).summable
 
 theorem ons_norm_degreeFiberCoeff_le
     {E : Type*}
@@ -46,9 +36,9 @@ theorem ons_summable_norm_degreeFiberCoeff
     {E : Type*}
     (series : MvPowerSeries E ℂ) (weight : E → ℂ)
     (hsum : ons_MvSeriesEvalSummable series weight) :
-    Summable fun n ↦ ‖ons_degreeFiberCoeff series weight n‖ := by
-  exact Summable.of_nonneg_of_le
-    (fun n ↦ norm_nonneg _)
+    Summable fun n ↦ ‖ons_degreeFiberCoeff series weight n‖ :=
+  Summable.of_nonneg_of_le
+    (fun _ ↦ norm_nonneg _)
     (ons_norm_degreeFiberCoeff_le series weight hsum)
     (ons_summable_degreeFiberNorm series weight hsum)
 
@@ -113,8 +103,8 @@ theorem ons_degreeFiberCoeff_eq_zero_of_eval_smul_eventually_zero
       ons_summable_norm_degreeFiberCoeff series weight hsum
   have hradius : (1 : ENNReal) ≤ p.radius := by
     apply p.le_radius_of_summable_norm
-    convert hcsum using 1 <;>
-      simp [p, FormalMultilinearSeries.ofScalars_norm]
+    convert hcsum using 1
+    simp [p]
   have hradiusPos : 0 < p.radius :=
     lt_of_lt_of_le (by norm_num : (0 : ENNReal) < 1) hradius
   have hp : HasFPowerSeriesAt p.sum p 0 :=
@@ -129,7 +119,7 @@ theorem ons_degreeFiberCoeff_eq_zero_of_eval_smul_eventually_zero
       exact this.le
     change FormalMultilinearSeries.ofScalarsSum c s = _
     rw [FormalMultilinearSeries.ofScalars_sum_eq]
-    simp only [smul_eq_mul, p, c]
+    simp only [smul_eq_mul, c]
     exact (ons_mvSeriesEval_smul_eq_degreeFiber
       series weight hsum s hs').symm
   have hpzero : HasFPowerSeriesAt (0 : ℂ → ℂ) p 0 := by
@@ -138,9 +128,8 @@ theorem ons_degreeFiberCoeff_eq_zero_of_eval_smul_eventually_zero
     rw [heq, hz]
     rfl
   have hpSeries : p = 0 := hpzero.eq_zero
-  have hc : c = 0 := by
-    change FormalMultilinearSeries.ofScalars ℂ c = 0 at hpSeries
-    rwa [FormalMultilinearSeries.ofScalars_series_eq_zero] at hpSeries
-  exact congrFun hc n
+  apply congrFun
+  change FormalMultilinearSeries.ofScalars ℂ c = 0 at hpSeries
+  rwa [FormalMultilinearSeries.ofScalars_series_eq_zero] at hpSeries
 
 end StatMech.Onsager

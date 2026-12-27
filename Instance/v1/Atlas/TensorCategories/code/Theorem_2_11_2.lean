@@ -14,7 +14,8 @@ public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Functor.Category
 public import Mathlib.CategoryTheory.Equivalence
-public import Structure.v1.Atlas.TensorCategories.code.Theorem_2_11_2.Part2
+public import Def.v1.Atlas.TensorCategories.code.Theorem_2_11_2
+public import Structure.CategoryTheory.RModHom₂.Obj.GgEqGgHom_Carrier_Act
 
 @[expose] public section
 

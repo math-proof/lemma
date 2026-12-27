@@ -13,7 +13,9 @@ module
 public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part10
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CurveTheory
-public import Structure.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv.Part3
+public import Instance.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv.Part2
+public import Structure.ArithmeticGeometry.Thm19_2.SmProjCurve.Scheme.ToScheme_SpecOf.IsIntegralToScheme.IsProperStructureMorphism.SmoothOfRelativeDimension1StructureMorphism
+public import Structure.ArithmeticGeometry.Thm19_2.SmProjCurve.Hom.ToScheme.EqGgToSchemeHom_StructureMorphism
 public import Instance.Category.SmProjCurve
 @[expose] public section
 

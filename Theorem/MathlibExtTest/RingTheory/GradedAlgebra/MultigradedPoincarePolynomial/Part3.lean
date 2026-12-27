@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 
 theorem baseZero (i : ℕ) :
     IsZero ((MetaMathlibExt.baseChangedComplex resolution).X i) := by
@@ -49,5 +49,5 @@ theorem pieceIsBot (i : ℕ) (α : Fin n →₀ Int) :
     exact Submodule.zero_mem _
   · exact bot_le
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 end

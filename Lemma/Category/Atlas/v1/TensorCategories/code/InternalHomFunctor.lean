@@ -2,7 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.TensorCategories.code.InternalHom.Part4
 import Lemma.Category.Atlas.v1.TensorCategories.code.InternalHom
-import Class.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part4
+import Class.CategoryTheory.ModuleSubcategory.Type.Category.MonoidalCategory.Type.Category.LeftModuleCategoryStruct.Function_Prop
 open Category MonoidalCategory LeftModCat
 
 

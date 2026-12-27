@@ -24,7 +24,8 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Topology.Irreducible
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
-public import Abbrev.v1.Atlas.LieGroups.code.DModulesII.Part2
+public import Def.v1.Atlas.LieGroups.code.DModulesII.Part3
+public import Abbrev.DModulesII.TypeMax.Type.Type.Type.Type
 
 @[expose] public section
 
@@ -34,6 +35,8 @@ open CategoryTheory
 namespace DModulesII
 
 section Equivariant
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (k : Type*) [Field k]
          (G : Type*) [Group G]

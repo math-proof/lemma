@@ -2,9 +2,60 @@ module
 public import Theorem.Analysis.MeasureTheory.Section_1_3_4.Part7
 public import Mathlib.Topology.UrysohnsLemma
 public import Def.Analysis.MeasureTheory.Section_1_3_5
+import all Def.Analysis.MeasureTheory.Section_1_3_5
+import all Theorem.Analysis.MeasureTheory.Section_1_3_1.Part2
 
 
 public section
+
+theorem LebesgueMeasurable.finite_TFAE {d:ℕ} (E: Set (EuclideanSpace' d)) :
+    [
+      LebesgueMeasurable E ∧ Lebesgue_measure E < ⊤,
+      (∀ ε > 0, ∃ U : Set (EuclideanSpace' d), IsOpen U ∧ E ⊆ U ∧ Lebesgue_measure U < ⊤ ∧ Lebesgue_outer_measure (U \ E) ≤ ε),
+      (∀ ε > 0, ∃ U : Set (EuclideanSpace' d), IsOpen U ∧ Bornology.IsBounded U ∧ Lebesgue_outer_measure (symmDiff U E) ≤ ε),
+      (∀ ε > 0, ∃ F: Set (EuclideanSpace' d), IsCompact F ∧ F ⊆ E ∧ Lebesgue_outer_measure (E \ F) ≤ ε),
+      (∀ ε > 0, ∃ F: Set (EuclideanSpace' d), IsCompact F ∧ Lebesgue_outer_measure (symmDiff F E) ≤ ε),
+      (∀ ε > 0, ∃ E': Set (EuclideanSpace' d), LebesgueMeasurable E' ∧ Lebesgue_measure E' < ⊤ ∧ Lebesgue_outer_measure (symmDiff E' E) ≤ ε),
+      (∀ ε > 0, ∃ E': Set (EuclideanSpace' d), LebesgueMeasurable E' ∧ Bornology.IsBounded E' ∧ Lebesgue_outer_measure (symmDiff E' E) ≤ ε),
+      (∀ ε > 0, ∃ E': Set (EuclideanSpace' d), IsElementary E' ∧ Lebesgue_outer_measure (symmDiff E' E) ≤ ε),
+      (∀ ε > 0, ∃ (n:ℤ) (F: Finset (Box d)), (∀ B ∈ F, B.IsDyadicAtScale n) ∧ Lebesgue_outer_measure (symmDiff (⋃ B ∈ F, B.toSet) E) ≤ ε)
+    ].TFAE
+  := by sorry
+
+theorem Jordan_measurable.lebesgue {d:ℕ} {E: Set (EuclideanSpace' d)} (hE: JordanMeasurable E) : LebesgueMeasurable E := by
+  suffices LebesgueMeasurable E ∧ Lebesgue_measure E < ⊤ from this.1
+  apply ((LebesgueMeasurable.finite_TFAE E).out 1 8).mpr
+  intro ε hε
+  obtain ⟨r, hr, hrε⟩ := EReal.exists_between_coe_real hε
+  have ha : ∀ δ > 0, ∃ A, ∃ _ : IsElementary A, Jordan_outer_measure (symmDiff E A) ≤ δ :=
+    ((JordanMeasurable.equiv hE.1).out 1 3).mp hE
+  obtain ⟨A, hA, hbound⟩ := ha r (EReal.coe_pos.mp hr)
+  refine ⟨A, hA, ?_⟩
+  rw [symmDiff_comm]
+  have hb : Bornology.IsBounded (symmDiff E A) :=
+    (hE.1.union hA.isBounded).subset (by intro x hx; simp [symmDiff_def] at hx; grind)
+  exact (Lebesgue_outer_measure_le_Jordan hb).trans ((EReal.coe_le_coe hbound).trans hrε.le)
+
+lemma RealSimpleFunction.absolutelyIntegrable_iff {d:ℕ} {f: EuclideanSpace' d → ℝ} (hf: RealSimpleFunction f) : hf.AbsolutelyIntegrable ↔ Lebesgue_measure (Support f) < ⊤ := by
+  sorry
+
+lemma UnsignedSimpleFunction.integral_smul {d:ℕ} {f: EuclideanSpace' d → EReal} (hf: UnsignedSimpleFunction f) {c:EReal} (hc: c ≥ 0) :
+  (hf.smul hc).integ = c * hf.integ := by
+  obtain ⟨k, a, E, hE, heq⟩ := hf
+  have hf : UnsignedSimpleFunction f := ⟨k, a, E, hE, heq⟩
+  have hrep : c • f = ∑ i, (c * a i) • EReal.indicator (E i) := by
+    rw [heq]
+    funext x
+    simp only [Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+    rw [EReal.mul_finset_sum_of_nonneg k c (fun i => a i * EReal.indicator (E i) x)
+      (fun i => mul_nonneg (hE i).2 (EReal.indicator_nonneg' (E i) x))]
+    simp only [mul_assoc]
+  have hm := fun i => (hE i).1
+  rw [(hf.smul hc).integral_eq hm (fun i => mul_nonneg hc (hE i).2) hrep,
+    hf.integral_eq hm (fun i => (hE i).2) heq,
+    EReal.mul_finset_sum_of_nonneg k c (fun i => a i * Lebesgue_measure (E i))
+      (fun i => mul_nonneg (hE i).2 (Lebesgue_outer_measure.nonneg _))]
+  simp only [mul_assoc]
 
 /-- Theorem 1.3.20(ii) Approximation of $L^1$ functions by step functions -/
 -- Helper: indicator of an elementary set gives a step function

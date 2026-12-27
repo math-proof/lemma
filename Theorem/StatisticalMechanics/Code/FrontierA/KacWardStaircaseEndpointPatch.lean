@@ -104,7 +104,9 @@ theorem kwEndpointParameter_middle_step_le_inv
     intro h
     apply hklast
     apply Fin.ext
-    simpa only [Fin.val_last] using congrArg (fun q ↦ q - 1) h
+    have hval : k.val + 1 = M + 2 := h
+    simp [Fin.val_last]
+    omega
   have hkNotLast : k.val ≠ M + 2 := by omega
   have hsucc0 : k.val + 1 ≠ 0 := by omega
   simp only [kwEndpointParameter, Fin.val_castSucc, Fin.val_succ,
@@ -269,7 +271,11 @@ theorem kwEndpointParameterData_parameter_one
     (kwEndpointParameterData polygon M beta alpha hM hbeta halpha hsum).parameter
         i (0 : Fin (M + 2)).succ = beta := by
   dsimp only [kwEndpointParameterData]
-  convert kwEndpointParameter_one M beta (alpha (i + 1)) hM using 1
+  have hsucc : (0 : Fin (M + 2)).succ = 1 := by
+    apply Fin.ext
+    simp
+  rw [hsucc]
+  exact kwEndpointParameter_one M beta (alpha (i + 1)) hM
 
 theorem kwEndpointParameterData_parameter_penultimate
     {n M : ℕ} [NeZero n]

@@ -3,7 +3,11 @@ module
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.ReverseSlice
-public import Structure.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part3
+public import Inductive.CPythonListsort.Code.Assembly.ReverseSliceSafety
+public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
+public import Structure.CPythonListsort.ReverseSlicePhase.ReverseSlicePhaseSafetyPost.EqResultReverseSlicePhaseTracedOptionPhaseBeforeLoHiSomeResult.EqFuelExhaustedResultFalse.EqFuelExhaustedTraceReverseSlicePhaseTracedOptionPhaseBeforeLoHiFalse.AllAccessesInBoundsTraceReverseSlicePhaseTracedOptionPhaseBeforeLoHi.TempPayloadAccessesLiveTraceReverseSlicePhaseTracedOptionPhaseBeforeLoHi.EqPushDepthsTraceReverseSlicePhaseTracedOptionPhaseBeforeLoHi.EqEraseReverseSlicePhaseTracedOptionPhase_Lo_ReverseSliceOptionBefore_Hi.ValuesModeInvariantValuesPresentSliceResult.EqSizeSEntries
+public import Theorem.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 
 /-!
 # Slice-reversal safety
@@ -26,6 +30,26 @@ universe u v
 variable {κ : Type u} {ν : Type v}
 
 namespace ReverseSlicePhase
+
+lemma erase_reverseSlicePhaseTraced
+  {κ : Type u}
+  {ν : Type v}
+  (phase : ReverseSlicePhase) (slice : SortSlice κ ν)
+-- given
+  (lo hi : Int) :
+-- imply
+  (reverseSlicePhaseTraced? phase slice lo hi).erase = reverseSlice? slice lo hi := by
+-- proof
+  unfold reverseSlicePhaseTraced? reverseSlice?
+  by_cases hordered : lo ≤ hi
+  · rw [if_pos hordered, if_pos hordered]
+    by_cases hactive : lo < hi
+    · rw [if_pos hactive, if_pos hactive]
+      exact erase_reverseSlicePhaseLoopTraced _ _ _ _ _
+    · rw [if_neg hactive, if_neg hactive]
+      rfl
+  · rw [if_neg hordered, if_neg hordered]
+    rfl
 
 /-- Every source-valid physical `reverse_slice` terminates without exhausting
 its distance fuel, preserves extent and values mode, and records only in-bounds

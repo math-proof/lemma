@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal
+import all Def.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal.Part2
 public import Mathlib.Algebra.BigOperators.Ring.Nat
 public import Def.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction

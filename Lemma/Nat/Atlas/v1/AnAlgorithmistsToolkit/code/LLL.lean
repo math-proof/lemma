@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+import Structure.LLL.IsReducedBasis.IsSizeReduced.SatisfiesLovászOriginal
 open InnerProductSpace Finset LLL
 
 

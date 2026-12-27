@@ -29,6 +29,8 @@ variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
 
 variable {R 𝔤}
 
+open TriangularDecomposition
+
 section CategoryOResults
 
 variable {Δ : TriangularDecomposition R 𝔤}

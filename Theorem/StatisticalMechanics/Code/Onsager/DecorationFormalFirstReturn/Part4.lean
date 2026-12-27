@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part3
+import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part4
 
@@ -21,7 +25,7 @@ open BigOperators Finset
     (L : ℕ) [Fact (2 < L)] (d : ons_Dart L)
     (atom : ons_DecFirstReturnAtom L d) :
     (ons_decFirstReturnAtomEquivSegment L d atom).1 =
-      ons_decFirstReturnAtomSegment atom := rfl
+      ons_decFirstReturnAtomSegment atom := by unfold ons_decFirstReturnAtomEquivSegment; rfl
 
 theorem ons_decFirstReturnAtom_exponent_segment
     (L : ℕ) [Fact (2 < L)] (d : ons_Dart L)

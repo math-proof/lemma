@@ -188,7 +188,7 @@ theorem endUnit_isIso_of_ne_zero {C : Type u} [Category.{v} C]
     [MonoidalCategory C] [Preadditive C]
     (hEnd : ∀ (g : End (𝟙_ C)), g ≠ 0 → IsUnit g)
     (f : 𝟙_ C ⟶ 𝟙_ C) (hf : f ≠ 0) : IsIso f :=
-  (isUnit_iff_isIso f).mp (hEnd f hf)
+  (isUnit_iff_isIso (End.of f)).mp (hEnd (End.of f) fun h => hf (congrArg End.asHom h))
 
 set_option maxHeartbeats 800000 in
 /-- A commutative semisimple ring with no nontrivial idempotents is a field, so every
@@ -255,8 +255,9 @@ theorem endUnit_trivialIdempotents {C : Type u} [Category.{v} C]
     (hIndecomp : Indecomposable (𝟙_ C))
     (e : End (𝟙_ C)) (he : IsIdempotentElem e) :
     e = 0 ∨ e = 1 := by
-  have hee : e ≫ e = e := he
-  exact idem_trivial_of_indecomposable hIndecomp e hee
+  have hee : e.asHom ≫ e.asHom = e.asHom := congrArg End.asHom he
+  exact (idem_trivial_of_indecomposable hIndecomp e.asHom hee).imp
+    (congrArg End.of) (congrArg End.of)
 
 /-- Combining semisimplicity of `End(𝟙_ C)` with indecomposability of the unit,
 every nonzero endomorphism of the unit object is a unit. -/

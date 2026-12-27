@@ -81,6 +81,7 @@ def IsSubspaceDeformationRetract {X : Type u} [TopologicalSpace X] (A B : Set X)
 
 /-- The equivalence relation on `X` that collapses the subset `A` to a single point: two points
 are related iff they are equal, or both lie in `A`. Used to form the quotient `X / A`. -/
+@[expose]
 def collapseSetoid {X : Type u} [TopologicalSpace X] (A : Set X) : Setoid X where
   r x y := x = y ∨ (x ∈ A ∧ y ∈ A)
   iseqv := {
@@ -94,6 +95,7 @@ def collapseSetoid {X : Type u} [TopologicalSpace X] (A : Set X) : Setoid X wher
 
 /-- The quotient space `X / A`: the set of equivalence classes of `collapseSetoid A`, with the
 quotient topology. -/
+@[expose]
 def QuotientSpace (X : Type u) [TopologicalSpace X] (A : Set X) :=
   Quotient (collapseSetoid A)
 

@@ -11,17 +11,17 @@ open TensorCategories
 open FusionRing
 open CategoricalFusionData FusionRing
 
-
-namespace CategoricalFusionData
-
 /--
 [basisClass_mul_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRingCategorical.lean)
 -/
 @[path]
-lemma basisClass_mul_coeff
+private lemma basisClass_mul_coeff
   [Field κ]
   {C : Type u}
   [Category.{v} C]
+  [Preadditive C] [Linear κ C] [Abelian C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear κ C]
+  [RigidCategory C]
   [cfd : CategoricalFusionData κ C]
   {i j l : cfd.ι} :
 -- imply
@@ -32,21 +32,18 @@ lemma basisClass_mul_coeff
   simp only [FusionRing.grMul, FusionRing.basisVec, toFusionRing]
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     mul_ite, mul_one, mul_zero, Finset.sum_ite_eq']
-end CategoricalFusionData
-namespace RepZ2Categorical
-open FusionRing
-
-
-namespace FusionCategoryBridge
 
 /--
 [simpleClass_mul_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRingCategorical.lean)
 -/
 @[path]
-lemma simpleClass_mul_coeff
+private lemma simpleClass_mul_coeff
   [Field κ]
   {C : Type u}
   [Category.{v} C]
+  [Preadditive C] [Linear κ C] [Abelian C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear κ C]
+  [RigidCategory C]
   [cfd : CategoricalFusionData κ C]
   {i j l : cfd.ι} :
 -- imply
@@ -57,8 +54,4 @@ lemma simpleClass_mul_coeff
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     mul_ite, mul_one, mul_zero, Finset.sum_ite_eq']
 
-end FusionCategoryBridge
-
-
 -- created on 2026-10-23
-end

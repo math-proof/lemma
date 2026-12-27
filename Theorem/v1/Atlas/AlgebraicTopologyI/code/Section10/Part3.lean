@@ -33,13 +33,13 @@ injective functions to monomorphisms. (Split mono when `J` is nonempty; zero obj
 empty.) -/
 lemma sigmaConst_map_mono_of_injective
     (J K : Type) (f : J → K) (hf : Function.Injective f)
-    (R : AddCommGrpCat) :
-    Mono ((sigmaConst.obj R).map (show J ⟶ K from f)) := by
+    (R : AddCommGrpCat.{0}) :
+    Mono ((sigmaConst.{0} (C := AddCommGrpCat.{0}) |>.obj R).map (↾f)) := by
   by_cases hJ : Nonempty J
-  · exact (⟨Function.invFun f, Function.invFun_comp hf⟩ :
-      SplitMono (show J ⟶ K from f)).map (sigmaConst.obj R) |>.mono
+  · exact (⟨↾(Function.invFun f), by ext j; exact Function.leftInverse_invFun hf j⟩ :
+      SplitMono (↾f)).map (sigmaConst.{0} (C := AddCommGrpCat.{0}) |>.obj R) |>.mono
   · rw [not_nonempty_iff] at hJ
-    exact (show IsZero ((sigmaConst.obj R).obj J) by
+    exact (show IsZero ((sigmaConst.{0} (C := AddCommGrpCat.{0}) |>.obj R).obj J) by
       rw [IsZero.iff_id_eq_zero]
       apply Sigma.hom_ext
       intro j; exact (hJ.false j).elim).mono _

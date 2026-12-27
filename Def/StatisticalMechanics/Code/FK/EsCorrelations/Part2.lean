@@ -24,6 +24,7 @@ namespace FK
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def Connected (ω : ConfigSpace (Sym2 V)) (x y : V) : Prop :=
   (openSub G ω).Reachable x y
 

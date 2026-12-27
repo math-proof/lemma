@@ -47,8 +47,8 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part13
+public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
+public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
 public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
@@ -56,7 +56,10 @@ public import Instance.EnoughProjectives.FGModuleCat
 public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Opposite
-public import Class.v1.Atlas.TensorCategories.code.ConcreteModuleCategories.Part3
+public import Structure.v1.Atlas.TensorCategories.code.ConcreteModuleCategories
+public import Abbrev.CategoryTheory.TypeMax
+public import Class.CategoryTheory.BimoduleCategory.Type.Category.MonoidalCategory.Type.Category.MonoidalCategory.Type.Category
+public import Class.CategoryTheory.BimoduleCategoryViaDeligne.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory.MultitensorCategory.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory.MultitensorCategory.AbelianMonoidalOpposite.Linear_MonoidalOpposite.Type.Category
 
 @[expose] public section
 

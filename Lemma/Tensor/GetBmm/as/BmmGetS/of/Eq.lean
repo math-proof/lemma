@@ -70,6 +70,8 @@ private lemma ndarray
     change SEq _ _
     exact ⟨h_Y, (cast_heq _ _).symm⟩
 
+#ndarray_fin_providers ndarray
+
 
 -- created on 2026-07-03
--- updated on 2026-12-24
+-- updated on 2026-12-27

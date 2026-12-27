@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PressureSurfaceVolume
+import all Def.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.InfiniteVolume.Part9
 public import Theorem.StatisticalMechanics.Code.Ising.PressureBCIndep
@@ -102,7 +104,7 @@ theorem psv_ordered_diff_le (n : ℕ) :
       refine ⟨⟨?_, ?_⟩, ?_⟩
       · rw [psv_mem_Bdry]; exact ⟨h2box, h2nn⟩
       · rw [mem_boxFinset]; exact box_subset_succ d n h1n
-      · exact (hypercubicLattice d).symm hadj
+      · exact hadj.symm
     · simp only [if_neg h1nn]
       refine ⟨⟨?_, ?_⟩, ?_⟩
       · rw [psv_mem_Bdry]; exact ⟨h1box, h1nn⟩

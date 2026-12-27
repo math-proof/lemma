@@ -30,33 +30,44 @@ namespace Chapter6
 
 open Sequence Real
 
+private lemma ratPow_limit {x α : ℝ} (hx : x > 0) {q : ℕ → ℚ}
+    (hq : ((fun n ↦ (q n : ℝ)) : Sequence).TendsTo α) :
+    ((fun n ↦ x ^ (q n : ℝ)) : Sequence).TendsTo (x ^ α) := by
+  rw [Sequence.tendsTo_iff] at hq ⊢
+  intro ε hε
+  have hc : ContinuousAt (fun t : ℝ => x ^ t) α :=
+    (Real.continuous_const_rpow hx.ne').continuousAt
+  obtain ⟨δ, hδ, hd⟩ := Metric.continuousAt_iff.mp hc ε hε
+  obtain ⟨N, hn⟩ := hq (δ / 2) (half_pos hδ)
+  refine ⟨max N 0, fun n h => ?_⟩
+  have h0 := (max_le_iff.mp h).2
+  have he := hn n (max_le_iff.mp h).1
+  change |(if n ≥ 0 then (q n.toNat : ℝ) else 0) - α| ≤ δ / 2 at he
+  change |(if n ≥ 0 then x ^ (q n.toNat : ℝ) else 0) - x ^ α| ≤ ε
+  simp only [h0, ↓reduceIte] at he ⊢
+  simpa only [Real.dist_eq] using (hd (x := (q n.toNat : ℝ))
+    (by rw [Real.dist_eq]; exact he.trans_lt (half_lt_self hδ))).le
+
+private lemma rpow_eq_pow {x : ℝ} (hx : x > 0) (α : ℝ) : Real.rpow x α = x ^ α :=
+  (Sequence.lim_eq.mp (ratPow_limit hx (Real.eq_lim_of_rat α).choose_spec)).2
+
 lemma Real.rpow_eq_lim_ratPow {x α:ℝ} (hx: x > 0) {q: ℕ → ℚ}
  (hq: ((fun n ↦ (q n:ℝ)):Sequence).TendsTo α) :
  rpow x α = lim ((fun n ↦ x^(q n:ℝ)):Sequence) :=
-   ratPow_lim_uniq hx (eq_lim_of_rat α).choose_spec hq
+   (rpow_eq_pow hx α).trans (Sequence.lim_eq.mp (ratPow_limit hx hq)).2.symm
 
 lemma Real.ratPow_tendsto_rpow {x α:ℝ} (hx: x > 0) {q: ℕ → ℚ}
  (hq: ((fun n ↦ (q n:ℝ)):Sequence).TendsTo α) :
  ((fun n ↦ x^(q n:ℝ)):Sequence).TendsTo (rpow x α) := by
-  rw [lim_eq]
-  exact ⟨ ratPow_continuous hx hq, (rpow_eq_lim_ratPow hx hq).symm ⟩
+  rw [rpow_eq_pow hx]
+  exact ratPow_limit hx hq
 
 lemma Real.rpow_of_rat_eq_ratPow {x:ℝ} (hx: x > 0) {q: ℚ} :
   rpow x (q:ℝ) = x^(q:ℝ) := by
-  convert rpow_eq_lim_ratPow hx (α := q) (lim_of_const _)
-  exact (lim_eq.mp (lim_of_const _)).2.symm
+  exact rpow_eq_pow hx _
 
 /-- Proposition 6.7.3(b) -/
 theorem Real.ratPow_add {x:ℝ} (hx: x > 0) (q r:ℝ) : rpow x (q+r) = rpow x q * rpow x r := by
-  choose q' hq' using eq_lim_of_rat q
-  choose r' hr' using eq_lim_of_rat r
-  have hq'r' := tendsTo_add hq' hr'
-  rw [add_coe] at hq'r'
-  convert_to ((fun n ↦ ((q' n + r' n:ℚ):ℝ)):Sequence).TendsTo (q + r) at hq'r'
-  . aesop
-  have h1 := ratPow_continuous hx hq'
-  have h2 := ratPow_continuous hx hr'
-  rw [rpow_eq_lim_ratPow hx hq', rpow_eq_lim_ratPow hx hr', rpow_eq_lim_ratPow hx hq'r', ←(lim_mul h1 h2).2, mul_coe]
-  rcongr n; rw [←rpow_add]; simp; linarith
+  simp only [rpow_eq_pow hx, Real.rpow_add hx]
 
 end Chapter6

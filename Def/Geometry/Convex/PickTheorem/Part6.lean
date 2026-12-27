@@ -31,6 +31,7 @@ open Filter MeasureTheory
 
 open scoped Pointwise
 
+@[expose]
 noncomputable def pickReflect (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0)
     (x : Fin 2 → ℝ) : Fin 2 → ℝ :=
   pickBasis u v h 0 + pickBasis u v h 1 - x

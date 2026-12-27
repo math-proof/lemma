@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicGeometryI.code.LocallyFactorialDivisors.Part6
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.DedekindDomain.PID
 public import Mathlib.RingTheory.DedekindDomain.Dvr
@@ -8,7 +9,7 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.LocallyFactorialDivisors.Part3
+public import Abbrev.LocallyFactorialDivisors.Type.Simeq_MultiplicativeWeilDivisorGroup.Type.Type
 
 
 public section

@@ -5,7 +5,9 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Data.Matrix.Basic
 public import Class.Data.Set.Add
 public import Class.Data.Nat.GCD.Intfunc
-public import Class.Probability.Process.StochasticProcessTypes.Part2
+public import Abbrev.Probability.Process.StochasticProcessTypes.Part2
+public import Class.RowStochastic.Type.Fintype.Matrix
+public import Class.StochasticIrreducible.Type.Fintype.DecidableEq.Matrix.RowStochastic
 
 @[expose] public section
 

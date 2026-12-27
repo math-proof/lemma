@@ -1,7 +1,14 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.DifferentialGeometry.code.Minkowski.Part2
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Def.v1.Atlas.DifferentialGeometry.code.Minkowski.Part2
+public import Structure.Minkowski.IsGaussNormal.EqMinkowskiInner.All_EqMinkowskiInner.GtDetOrientationMatrixF
 
 public section
 
@@ -111,16 +118,7 @@ public theorem minkowski_orthogonal_complement_positive_definite
     have hY_zero : Y = 0 := by
       ext j
       simp only [Pi.zero_apply]
-      by_cases hj : j = Fin.last n
-      · rw [hj]; exact hYn_zero
-      · have : ∃ i : Fin n, Fin.castSucc i = j := by
-        have hlt : j.val < n := by
-          obtain ⟨val, hval⟩ := j
-          simp only [Fin.last, Fin.ext_iff] at hj
-          exact Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp hval) hj
-        exact ⟨⟨j.val, hlt⟩, by simp [Fin.castSucc]⟩
-        obtain ⟨i, rfl⟩ := this
-        exact hYi_zero i
+      exact Fin.lastCases (motive := fun k => Y k = 0) hYn_zero hYi_zero j
     exact absurd hY_zero hY
   have hCS : sXY ^ 2 ≤ sXX * sYY := by
     have := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ

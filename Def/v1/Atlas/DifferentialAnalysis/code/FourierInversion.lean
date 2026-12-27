@@ -49,11 +49,19 @@ Schwartz space `𝓢(V, E)`. -/
 def fourierSchwartzCLE : 𝓢(V, E) ≃L[ℂ] 𝓢(V, E) :=
   FourierTransform.fourierCLE ℂ 𝓢(V, E)
 
-/-- The Fourier transform on tempered distributions packaged as a `ℂ`-linear
-equivalence `𝓢'(E, F) ≃ₗ[ℂ] 𝓢'(E, F)`. -/
-def fourierTemperedDistributionEquiv : 𝓢'(E, F) ≃ₗ[ℂ] 𝓢'(E, F) :=
-  fourierEquiv ℂ 𝓢'(E, F)
-
 end Isomorphism
+
+/-- The Fourier transform on tempered distributions packaged as a `ℂ`-linear
+equivalence `𝓢'(V, E) ≃ₗ[ℂ] 𝓢'(V, E)`. -/
+def fourierTemperedDistributionEquiv
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] :
+    𝓢'(V, E) ≃ₗ[ℂ] 𝓢'(V, E) where
+  toFun := 𝓕
+  invFun := 𝓕⁻
+  map_add' := FourierTransform.fourier_add
+  map_smul' := FourierTransform.fourier_smul
+  left_inv := FourierTransform.fourierInv_fourier_eq
+  right_inv := FourierTransform.fourier_fourierInv_eq
+
 end FourierInversion
 end

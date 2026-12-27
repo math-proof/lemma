@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part22
 public import Mathlib
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section1
@@ -33,10 +34,10 @@ obtained by restricting `suspRaw n f` to the unit sphere. -/
 noncomputable def suspensionOfSphereMap (n : ℕ) (_hn : n ≥ 1)
     (f : sphereTopCat n ⟶ sphereTopCat n) :
     sphereTopCat (n + 1) ⟶ sphereTopCat (n + 1) :=
-  ⟨⟨fun v => ⟨suspRaw n f v.val, by
+  TopCat.ofHom ⟨fun v => ⟨suspRaw n f v.val, by
       rw [Metric.mem_sphere, dist_zero_right]
       exact suspRaw_norm n f v.val
         (by have := v.property; rwa [Metric.mem_sphere, dist_zero_right] at this)⟩,
-    Continuous.subtype_mk ((continuous_suspRaw n f).comp continuous_subtype_val) _⟩⟩
+    Continuous.subtype_mk ((continuous_suspRaw n f).comp continuous_subtype_val) _⟩
 
 end BrouwerFixedPoint

@@ -26,7 +26,9 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
-public import Structure.v1.Atlas.LieGroups.code.NilpotentCone.Part4
+public import Def.v1.Atlas.LieGroups.code.NilpotentCone.Part5
+public import Structure.LieAlgebra.SubMulFiltrationDomain.Function_WithBotInt.Eq.Ne.All_ImpNeS.All_ImpNe_0Imp_LeAdd.All_ImpNe_0Imp_NotLtAdd
+public import Structure.LieAlgebra.SubMulFiltration.Function_WithBotInt.Eq.Ne.All_ImpNeS.All_ImpNe_0Imp_LeAdd
 
 @[expose] public section
 

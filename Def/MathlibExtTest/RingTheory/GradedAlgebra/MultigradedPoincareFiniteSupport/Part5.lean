@@ -11,8 +11,9 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
+@[expose]
 def bc : MetaMathlibExt.MultigradedBaseChange
     targetGraded resolution ι resFree where
   decomposition := fun i => decompAux i
@@ -40,5 +41,5 @@ def bc : MetaMathlibExt.MultigradedBaseChange
     have _hFin := hSub
     exact Module.Finite.of_basis (Module.Basis.empty (ι := Empty) _)
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

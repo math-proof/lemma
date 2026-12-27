@@ -13,7 +13,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-public import Abbrev.Analysis.CStarAlgebra.Stinespring.Part2
+public import Def.Analysis.CStarAlgebra.Stinespring.Part5
+public import Abbrev.Stinespring.Type.Function_CPFunction.Type.Type
 
 @[expose] public section
 

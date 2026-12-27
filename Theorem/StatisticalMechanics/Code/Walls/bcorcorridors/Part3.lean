@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
 public import Theorem.StatisticalMechanics.Code.Lattice.StraightWalk.Part4

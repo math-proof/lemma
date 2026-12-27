@@ -1,6 +1,34 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.IntegralsCartanMatrix.Part2
+import Abbrev.v1.Atlas.TensorCategories.code.IntegralsDefs
+import Theorem.Category.Atlas.v1.TensorCategories.code.IntegralsDefs
+import Lemma.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Mathlib.CategoryTheory.Simple
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.Adjunction.Unique
+import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+import Mathlib.CategoryTheory.Limits.Preserves.Finite
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
+import Mathlib.CategoryTheory.Yoneda
+import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
+import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
+import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
+import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
+import Def.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part5
+import Instance.HasDistinguishedInvertibleData.Type
+import Mathlib.RingTheory.SimpleModule.Basic
+import Def.v1.Atlas.TensorCategories.code.IntegralsCartanMatrix.Part3
+import Structure.IsLeftCointegral.EqLTensor_ComulCirc_CoalgebraCircLinearMap
 open Coalgebra
 open scoped TensorProduct
 open CategoryTheory CategoryTheory.Limits MonoidalCategory

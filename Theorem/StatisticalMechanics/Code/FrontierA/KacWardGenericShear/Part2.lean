@@ -101,7 +101,8 @@ theorem KWFiniteSimplePolygon.exists_generic_coordinate_polygon
   dsimp only
   intro i
   rw [polygon.mapLinearEquiv_edgeVector]
-  simpa only [LinearEquiv.trans_apply, kwShearXLinearEquiv,
-    kwShearYLinearEquiv] using hgeneric i
+  convert hgeneric i
+  all_goals simp [LinearEquiv.trans_apply, kwShearXLinearEquiv,
+    kwShearYLinearEquiv]
 
 end StatMech.FrontierA

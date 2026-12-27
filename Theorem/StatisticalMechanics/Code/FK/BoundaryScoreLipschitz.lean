@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoundaryScoreLipschitz
+import all Def.StatisticalMechanics.Code.FK.ComparisonHolley
+import all Def.StatisticalMechanics.Code.FK.ComparisonHolley.Part2
 public import Theorem.StatisticalMechanics.Code.FK.ComparisonHolley.Part3
 public import Theorem.StatisticalMechanics.Code.FK.EdgeMarginal.Part2
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3

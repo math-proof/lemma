@@ -2,11 +2,12 @@ module
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.Building.AffineMetric
 public import Def.v1.Atlas.Buildings.code.Building.AffineMetric.Part5
 
 public section
 
-open Classical ChamberComplex AffineCoxeter AffineCoxeterComplex AffineBuilding
+open Classical ChamberComplex AffineCoxeter AffineCoxeterComplex
 open ChamberComplex
 open AffineCoxeter
 
@@ -14,7 +15,6 @@ open AffineCoxeter
 /--
 [IsSimilitude.image_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma IsSimilitude.image_bounded
   [PseudoMetricSpace X]
   [PseudoMetricSpace Y]
@@ -35,7 +35,6 @@ lemma IsSimilitude.image_bounded
 /--
 [IsSimilitude.diam_image](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma IsSimilitude.diam_image
   [PseudoMetricSpace X]
   [PseudoMetricSpace Y]
@@ -55,7 +54,7 @@ lemma IsSimilitude.diam_image
     rw [hf.2 a b]
     exact mul_le_mul_of_nonneg_left (Metric.dist_le_diam_of_mem hS ha hb) (le_of_lt hf.1)
   ·
-    have hfS_bdd := hf.image_bounded S hS
+    have hfS_bdd := hf.image_bounded hS
     rw [mul_comm, ← le_div_iff₀ hf.1]
     apply Metric.diam_le_of_forall_dist_le (div_nonneg Metric.diam_nonneg (le_of_lt hf.1))
     intro a ha b hb
@@ -65,7 +64,6 @@ lemma IsSimilitude.diam_image
 /--
 [IsSimilitude.const_eq_one_of_diam_preserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma IsSimilitude.const_eq_one_of_diam_preserved
   [PseudoMetricSpace X]
   [PseudoMetricSpace Y]
@@ -80,10 +78,9 @@ lemma IsSimilitude.const_eq_one_of_diam_preserved
 -- imply
   c = 1 := by
 -- proof
-  have h := hf.diam_image S hS_bdd
+  have h := hf.diam_image hS_bdd
   rw [hfS_diam, hS_diam] at h
   linarith
-namespace AffineCoxeterComplex
 variable {B : Type*} [DecidableEq B]
 
 namespace AffineCoxeterComplex
@@ -91,9 +88,7 @@ namespace AffineCoxeterComplex
 /--
 [sc_iso_is_similitude](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma sc_iso_is_similitude
-  [DecidableEq B]
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [NormedAddCommGroup E']
@@ -104,17 +99,25 @@ lemma sc_iso_is_similitude
 -- imply
   ∃ (g : E →ᵃ[ℝ] E'), IsSimilitude (↑g) (A'.chamberDiameter / A.chamberDiameter) := by
 -- proof
-  obtain ⟨g, hg_sim, _hg_compat⟩ :=
-    AffineCoxeter.coxeter_iso_induces_vertex_compatible_similitude A A' φ
-  refine ⟨g, ?_, ?_⟩
-  ·
-    exact div_pos A'.chamberDiameter_pos A.chamberDiameter_pos
-  ·
-    intro x y
-    simp only [dist_eq_norm]
-    have h := hg_sim x y
-    unfold AffineCoxeter.euclideanDist at h
-    exact h
+  obtain ⟨C, hC⟩ := A.exists_chamber
+  have hC' := Real.IsWInvariantEuclideanDist.maps_maximal (E := E) (φ := φ) hC
+  have hinj : Function.Injective φ.toMorphism.toFun := Function.LeftInverse.injective φ.left_inv
+  have hcard := A'.chamber_card _ hC'
+  rw [Finset.card_image_of_injective _ hinj, A.chamber_card _ hC] at hcard
+  letI := Module.Finite.of_basis A.normalBasis
+  letI := Module.Finite.of_basis A'.normalBasis
+  have hdim : Module.finrank ℝ E = Module.finrank ℝ E' := by
+    rw [Module.finrank_eq_card_basis A.normalBasis, Module.finrank_eq_card_basis A'.normalBasis,
+      Fintype.card_fin, Fintype.card_fin]
+    omega
+  let e := (stdOrthonormalBasis ℝ E).equiv (stdOrthonormalBasis ℝ E') (finCongr hdim)
+  let r := A'.chamberDiameter / A.chamberDiameter
+  have hr : 0 < r := div_pos A'.chamberDiameter_pos A.chamberDiameter_pos
+  refine ⟨(r • e.toLinearEquiv.toLinearMap).toAffineMap, hr, ?_⟩
+  intro x y
+  change dist (r • e x) (r • e y) = r * dist x y
+  rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hr,
+    ← dist_eq_norm, e.isometry.dist_eq]
 
 end AffineCoxeterComplex
 
@@ -123,9 +126,7 @@ namespace AffineCoxeterComplex
 /--
 [sc_iso_canonical_isometry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma sc_iso_canonical_isometry
-  [DecidableEq B]
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [NormedAddCommGroup E']
@@ -138,7 +139,7 @@ lemma sc_iso_canonical_isometry
 -- imply
   ∃ (g : E →ᵃ[ℝ] E'), ∀ x y : E, dist (g x) (g y) = dist x y := by
 -- proof
-  obtain ⟨g, hg_sim⟩ := sc_iso_is_similitude A A' φ
+  obtain ⟨g, hg_sim⟩ := sc_iso_is_similitude (φ := φ)
   have hμ_one : A'.chamberDiameter / A.chamberDiameter = 1 := by
     rw [← hD_eq]; exact div_self (ne_of_gt A.chamberDiameter_pos)
   exact ⟨g, fun x y => by rw [hg_sim.2 x y, hμ_one, one_mul]⟩
@@ -150,9 +151,7 @@ namespace AffineCoxeterComplex
 /--
 [sc_iso_canonical_isometry'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma sc_iso_canonical_isometry'
-  [DecidableEq B]
   [DecidableEq B]
   [DecidableEq B']
   {M : CoxeterMatrix B}
@@ -186,9 +185,7 @@ namespace AffineCoxeterComplex
 /--
 [canonical_metric_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma canonical_metric_unique
-  [DecidableEq B]
   [PseudoMetricSpace X]
   [PseudoMetricSpace Y]
   {chambersX : Set (Set X)}
@@ -218,7 +215,6 @@ namespace AffineCoxeterComplex
 /--
 [canonical_metric_unique'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma canonical_metric_unique'
   [DecidableEq B]
   [DecidableEq B]
@@ -238,23 +234,20 @@ lemma canonical_metric_unique'
 -- imply
   ∀ x y : X, dist (φ x) (φ y) = dist x y :=
 -- proof
-  canonical_metric_unique cm.chambers cm'.chambers
+  canonical_metric_unique
     cm.chamber_bounded cm.chamber_diam_one cm'.chamber_diam_one
-    φ hφ hφ_chambers hne
+    hφ hφ_chambers hne
 end AffineCoxeterComplex
 variable {V : Type*} [DecidableEq V]
-namespace AffineBuilding
 
-end AffineCoxeterComplex
 
 namespace AffineBuilding
 
 /--
 [iso_fix_from_shared_face_and_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma iso_fix_from_shared_face_and_chamber
-  [DecidableEq V]
+  {V : Type*}
   {b : Building V}
   {σ : Finset V}
   {C : Finset V}
@@ -282,9 +275,8 @@ namespace AffineBuilding
 /--
 [buildingDist_wellDefined_from_face_and_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma buildingDist_wellDefined_from_face_and_chamber
-  [DecidableEq V]
+  {V : Type*}
   {b : Building V}
   {md : ApartmentMetricData b}
   {σ : Finset V}
@@ -301,8 +293,8 @@ lemma buildingDist_wellDefined_from_face_and_chamber
 -- imply
   md.dist_fn A₁ x y = md.dist_fn A₂ x y := by
 -- proof
-  obtain ⟨φ, hφx, hφy⟩ := iso_fix_from_shared_face_and_chamber b A₁ A₂
-    σ C x y hσ_A₁ hσ_A₂ hx_σ hy_σ hC_max hC_A₂
+  obtain ⟨φ, hφx, hφy⟩ := iso_fix_from_shared_face_and_chamber A₁ A₂
+    hσ_A₁ hσ_A₂ hx_σ hy_σ hC_max hC_A₂
   have h_iso := md.iso_isometry A₁ A₂ φ φ.map_face x y
   rw [h_iso, hφx, hφy]
 
@@ -313,9 +305,8 @@ namespace AffineBuilding
 /--
 [buildingDist_wellDefined](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma buildingDist_wellDefined
-  [DecidableEq V]
+  {V : Type*}
   {b : Building V}
   {md : ApartmentMetricData b}
   {v w : V}
@@ -342,10 +333,10 @@ lemma buildingDist_wellDefined
   have hσ_nonempty : σ.Nonempty := ⟨v, hv_σ⟩
   have hσ_A₃ : σ ∈ A₃.val.faces :=
     A₃_val.down_closed hC₁_A₃ hσ_sub_C₁ hσ_nonempty
-  have h₁ := buildingDist_wellDefined_from_face_and_chamber b md A₁ A₃
-    σ C₁ hσ_A₁ hσ_A₃ hC₁_max hC₁_A₃ v w hv_σ hw_σ
-  have h₂ := buildingDist_wellDefined_from_face_and_chamber b md A₂ A₃
-    σ D₂ hσ_A₂ hσ_A₃ hD₂_max hD₂_A₃ v w hv_σ hw_σ
+  have h₁ := buildingDist_wellDefined_from_face_and_chamber (md := md) A₁ A₃
+    hσ_A₁ hσ_A₃ hC₁_max hC₁_A₃ hv_σ hw_σ
+  have h₂ := buildingDist_wellDefined_from_face_and_chamber (md := md) A₂ A₃
+    hσ_A₂ hσ_A₃ hD₂_max hD₂_A₃ hv_σ hw_σ
   rw [h₁, ← h₂]
 
 end AffineBuilding
@@ -355,9 +346,8 @@ namespace AffineBuilding
 /--
 [buildingDist_well_defined_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma buildingDist_well_defined_general
-  [DecidableEq V]
+  {V : Type*}
   {b : Building V}
   {md : ApartmentMetricData b}
   {x y : V}
@@ -391,9 +381,8 @@ namespace AffineBuilding
 /--
 [telescoping_triangle_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
-@[path]
 lemma telescoping_triangle_ineq
-  [DecidableEq V]
+  {V : Type*}
   {d : α → α → ℝ}
 -- given
   (htri : ∀ x y z, d x z ≤ d x y + d y z)
@@ -432,7 +421,7 @@ end AffineBuilding
 -/
 @[path]
 private lemma buildingDist_wellDefined_from_face_and_chamber_cross_eq
-  [DecidableEq V]
+  {V : Type*}
   {b : Building V}
   {md : ApartmentMetricData b}
   {σ : Finset V}
@@ -449,14 +438,14 @@ private lemma buildingDist_wellDefined_from_face_and_chamber_cross_eq
 -- imply
   md.dist_fn A₁ x y = md.dist_fn A₂ x y := by
 -- proof
-  apply AffineBuilding.buildingDist_wellDefined_from_face_and_chamber_cross b md A₁ A₂ σ C hσ_A₁ hσ_A₂ hC_max hC_A₂ x y hx_σ hy_C
+  apply _root_.buildingDist_wellDefined_from_face_and_chamber_cross b md A₁ A₂ σ C hσ_A₁ hσ_A₂ hC_max hC_A₂ x y hx_σ hy_C
 
 /--
 [buildingDist_well_defined_clean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineMetric.lean)
 -/
 @[path]
 private lemma buildingDist_well_defined_clean_eq
-  [DecidableEq V]
+  {V : Type*}
   {b : Building V}
   {md : ApartmentMetricData b}
   {v w : V}
@@ -469,7 +458,7 @@ private lemma buildingDist_well_defined_clean_eq
 -- imply
   md.dist_fn A₁ v w = md.dist_fn A₂ v w := by
 -- proof
-  apply AffineBuilding.buildingDist_well_defined_clean b md v w A₁ A₂ hv₁ hw₁ hv₂ hw₂
+  apply _root_.buildingDist_well_defined_clean b md v w A₁ A₂ hv₁ hw₁ hv₂ hw₂
 
 
 -- created on 2026-10-23

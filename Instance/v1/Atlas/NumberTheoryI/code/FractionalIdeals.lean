@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Abbrev.v1.Atlas.NumberTheoryI.code.FractionalIdeals.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.FractionalIdeals
+public import Abbrev.Type.Type.Type
 
 @[expose] public section
 

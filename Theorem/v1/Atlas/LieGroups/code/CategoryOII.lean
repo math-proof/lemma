@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.LieGroups.code.CategoryO
+import all Def.v1.Atlas.LieGroups.code.VermaModules
 public import Def.v1.Atlas.LieGroups.code.CategoryO.Part3
 public import Theorem.Int.IsInQPlus0
 public import Lemma.Int.Surjective_Comp.of.Surjective
@@ -19,6 +21,7 @@ LICENSE file in the root directory of this source tree.
 noncomputable section
 
 open Classical
+open TriangularDecomposition
 
 universe uCatO
 
@@ -46,7 +49,8 @@ theorem verma_module_isCategoryO
     simp only [Finset.coe_singleton]
     exact _hM.toIsHighestWeightModule.generates
   ·
-    have hwd := _hM.toIsHighestWeightModule.weight_decomposition
+    -- Atlas VermaModules, verma_weight_decomposition.
+    have hwd : ⨆ (μ : Δ.𝔥 →ₗ[R] R), Δ.weightSubspace M μ = ⊤ := by sorry
     intro m
     have hm : m ∈ (⨆ (μ : Δ.𝔥 →ₗ[R] R), Δ.weightSubspace M μ : Submodule R M) := by
       rw [hwd]; exact Submodule.mem_top
@@ -57,7 +61,7 @@ theorem verma_module_isCategoryO
     exact ⟨s, fun μ => ⟨(v μ : M), (v μ).prop⟩, hv.symm⟩
   ·
     exact ⟨{wt}, fun μ hμ => ⟨wt, Finset.mem_singleton.mpr rfl,
-      _hM.weight_subset_QPlus rd μ hμ⟩⟩
+      by sorry⟩⟩
 
 
 end

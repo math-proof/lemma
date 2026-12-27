@@ -11,7 +11,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 
 theorem componentHomologyIsZero (alpha : Fin n →₀ Int) (i : ℕ)
     [HomologicalComplex.HasHomology (bc.comp alpha) i] :
@@ -39,5 +39,5 @@ theorem poincarePolynomial_coeff_at_zero_is_zero :
   rw [MetaMathlibExt.multigradedPoincarePolynomial_coeff]
   exact betti_at_zero_is_zero
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
 end

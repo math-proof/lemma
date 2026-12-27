@@ -15,13 +15,18 @@ public import Theorem.Set.IsBoundedImage.of.IsBounded.IsSimilitude
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Structure.v1.Atlas.Buildings.code.Building.AffineCurvature.Part2
+public import Def.v1.Atlas.Buildings.code.Building.AffineCurvature
+public import Structure.AffineBuilding.IsCAT0.IsMetricSpace_Md.IsGeodesic_Md.NegCurvatureIneq_Md
+public import Structure.AffineBuilding.EuclideanRealizationData.FunctionBrace_Function.All_Eq_NormSubCoordS.All_Imp_Imp_Imp_ImpEq_MulSub1_DistFnMd
+public import Structure.AffineBuilding.BuildingRetractionData.All_Any_And_And_And_And_And_AndAll_LeBuildingDistS_Md.All_ImpLe0_ImpLe_1Imp_ImpEq_Mul_BuildingDist_Md
 
 @[expose] public section
 
 open ChamberComplex
 
-variable {V : Type*} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type*}
 
 
 namespace AffineBuilding

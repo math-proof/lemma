@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.BackboneResummation
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplica.Part7

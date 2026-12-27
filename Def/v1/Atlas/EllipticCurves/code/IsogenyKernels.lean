@@ -20,6 +20,7 @@ public import Structure.v1.Atlas.EllipticCurves.code.IsogenyKernels
 
 open Polynomial
 
+variable {k : Type*} [Field k]
 variable {E : ShortWeierstrassCurve k}
 
 

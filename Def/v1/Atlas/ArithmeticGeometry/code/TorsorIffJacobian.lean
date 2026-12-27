@@ -40,12 +40,13 @@ def IsGaloisCompatible {G : Type u} [Group G] {E_pts : Type u} [AddCommGroup E_p
 
 /-- $W$ is a Jacobian of $C$ over $k$ if $C$ is a genus-one curve and there exists a Galois action
 together with a Galois-compatible bijection $\varphi \colon C \to E(W)$. -/
+@[expose]
 def IsJacobianOf (k : Type u) [Field k]
     (W : WeierstrassCurve k) [W.IsElliptic]
     (E_pts : Type u) [AddCommGroup E_pts]
     (C_pts : Type u) : Prop :=
   IsGenusOneCurvePoints k C_pts ∧
-  ∃ (ga : GaloisAction (AbsGaloisGroup k) E_pts C_pts)
+  ∃ (ga : GaloisAction (TorsorIffJacobian.AbsGaloisGroup k) E_pts C_pts)
     (φ : C_pts ≃ E_pts), IsGaloisCompatible ga φ
 
 end

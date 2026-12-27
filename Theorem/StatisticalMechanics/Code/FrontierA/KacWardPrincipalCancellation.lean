@@ -701,9 +701,16 @@ theorem kwGraphLoopScalar_eq_nonbacktracking_mul_phase
     kwGraphTransition G (fun _ ↦ 1) phase (loop k) (loop (k + 1)) =
       kwGraphNonbacktrackingFactor G (loop k) (loop (k + 1)) *
         phase (loop k) (loop (k + 1)) by
-      simp only [kwGraphTransition, kwGraphNonbacktrackingFactor,
-        SimpleGraph.DartAdj]
-      split <;> simp_all)]
+      if hadj : (loop k).snd = (loop (k + 1)).fst then
+        if hedge : (loop k).edge = (loop (k + 1)).edge then
+          simp [kwGraphTransition, kwGraphNonbacktrackingFactor,
+            SimpleGraph.DartAdj, hadj, hedge]
+        else
+          simp [kwGraphTransition, kwGraphNonbacktrackingFactor,
+            SimpleGraph.DartAdj, hadj, hedge]
+      else
+        simp [kwGraphTransition, kwGraphNonbacktrackingFactor,
+          SimpleGraph.DartAdj, hadj])]
   exact Finset.prod_mul_distrib
 
 

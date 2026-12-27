@@ -30,6 +30,8 @@ public import Structure.v1.Atlas.EllipticCurves.code.FiniteFieldArith
 
 @[expose] public section
 
+open Polynomial
+
 namespace FiniteFieldArith
 
 variable (intMulCost : ℕ → ℕ)
@@ -85,7 +87,7 @@ noncomputable def xPowCardPowSubX (k : Type*) [Field k] [Fintype k] (j : ℕ) : 
 /-- One step of distinct-degree factorization: from `f`, compute
 `g = gcd(f, X^{q^j} − X)` (the product of degree-`j` irreducible factors of `f`)
 and the new remaining polynomial `f / g`. -/
-noncomputable def distinctDegreeStep (f : k[X]) (j : ℕ) : k[X] × k[X] :=
+noncomputable def distinctDegreeStep [Fintype k] (f : k[X]) (j : ℕ) : k[X] × k[X] :=
   let g := EuclideanDomain.gcd f (xPowCardPowSubX k j)
   (g, f / g)
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.ContourEncodingClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.ClusterContourBijection.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.CanonicalContour.Part6
@@ -28,7 +29,7 @@ variable {d : ℕ}
 
 
 @[simp] theorem indicatorConfig_mk (K : Finset (Site d)) (x y : Site d) :
-    indicatorConfig K s(x, y) = decide (x ∈ K ∧ y ∈ K) := rfl
+    indicatorConfig K s(x, y) = decide (x ∈ K ∧ y ∈ K) := by unfold indicatorConfig; rfl
 
 
 theorem openSubgraph_indicatorConfig (K : Finset (Site d)) :

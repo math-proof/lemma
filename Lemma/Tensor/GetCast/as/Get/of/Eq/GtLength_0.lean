@@ -79,6 +79,8 @@ private lemma ndarray_right
 -- proof
   aesop
 
+#ndarray_fin_providers ndarray_right
+
 
 -- created on 2025-07-04
--- updated on 2026-12-26
+-- updated on 2026-12-27

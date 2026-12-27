@@ -15,6 +15,7 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.PadicElliptic
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeierstrassValBound
+public import Structure.v1.Atlas.ArithmeticGeometry.code.Isogenies.Basic
 open WeierstrassCurve
 
 
@@ -28,29 +29,6 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-/-- The function-field extension data associated to an isogeny $\varphi$: a pair of
-fields $k(E_1) \supseteq \varphi^* k(E_2)$ with the inclusion as an algebra map. -/
-namespace EllipticCurveIsogeny
-
-variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
-    [W₁.IsElliptic] [W₂.IsElliptic]
-
-end EllipticCurveIsogeny
-
-namespace EllipticCurveIsogeny
-
-variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
-    [W₁.IsElliptic] [W₂.IsElliptic]
-
-end EllipticCurveIsogeny
-
-namespace EllipticCurveIsogeny
-
-variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F}
-    [W₁.IsElliptic] [W₂.IsElliptic]
-
-end EllipticCurveIsogeny
-
 namespace EllipticCurveIsogeny
 
 variable {k : Type*} [Field k] [DecidableEq k]

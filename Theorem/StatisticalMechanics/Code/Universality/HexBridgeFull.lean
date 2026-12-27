@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeFull
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part9
@@ -23,7 +25,7 @@ open HexWalk
 
 
 @[simp]
-theorem hxb_rungTurns_nil : hxb_rungTurns [] = [] := rfl
+theorem hxb_rungTurns_nil : hxb_rungTurns [] = [] := by simp [hxb_rungTurns]
 
 
 @[simp]

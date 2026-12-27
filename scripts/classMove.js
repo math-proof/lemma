@@ -2,8 +2,10 @@
  * Relocate one `class` declaration to its canonical path.
  *
  *   node scripts/classMove.js --class <name|@line> \
- *     [--to <Module.Path>] [--dry-run|--no-build|--build-all] <file.lean>
+ *     [--to <Module.Path>] [--dry-run|--no-build|--build-all|--allow-existing-errors|--batch-baseline] [--compact-imports] <file.lean>
  *
+ * --allow-existing-errors builds the original first and permits only
+ * matching pre-existing direct caller failures. Targets must build cleanly.
  * A file may contain several class declarations, so this moves one AST
  * declaration (plus its docstring/attributes), not the whole module. The
  * canonical dotted path `Class.Vector.Dot.Type.Type.OutParamType` maps to the
@@ -14,6 +16,7 @@
  * moved block; a top-level declaration stays top-level with no namespace
  * prefix on its target path.
  */
+import { baselineCheck, batchBaselineCheck, applyMoveEdits } from "./moveVerification.js";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -36,6 +39,12 @@ import {
   pruneEmptyParents,
 } from "./defMove.js";
 import { classPaths, compileForClassPath } from "./classPath.js";
+
+// Compact only a public bridge whose entire surface is explicitly re-exported.
+export function reexportsImports(source, target) {
+  const exported = new Set(importEntries(target).filter(e => e.prefix === "public import").map(e => e.module));
+  return importEntries(source).every(e => e.prefix === "public import" && exported.has(e.module));
+}
 
 function selectorMatches(info, selector) {
   if (!selector) return false;
@@ -96,6 +105,9 @@ function isPrivateClass(block) {
  * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean, to?: string }} [options]
  */
 export function moveClass(filePath, selector, options = {}) {
+  const baseline = options.batchBaseline ? batchBaselineCheck : options.allowExistingErrors ? baselineCheck : null;
+  if (baseline && (options.build === false || options.buildAll))
+    throw Error("--allow-existing-errors requires targeted builds");
   const abs = path.resolve(filePath);
   const source = fs.readFileSync(abs, "utf8");
   const { info } = findClass(abs, source, selector);
@@ -208,8 +220,11 @@ export function moveClass(filePath, selector, options = {}) {
     targetImports = importEntries(targetText).map((entry) => entry.module);
   }
 
-  const retire = !isPrivate && isImportOnly(newSource);
-  const callers = retire ? expandImportOnlyModule(sourceModule, sourceWithImport) : null;
+  const retire = !isPrivate && isImportOnly(newSource, compileForClassPath);
+  const compact = !!(options.compactImports && retire && publicBridge && !duplicate &&
+    reexportsImports(source, targetText));
+  const bridge = compact ? `module\npublic import ${targetModule}\n` : sourceWithImport;
+  const callers = retire ? expandImportOnlyModule(sourceModule, bridge) : null;
   if (retire && !callers) {
     throw new Error(`Cannot retire ${sourceModule}: an importer uses an import form that cannot be rewritten`);
   }
@@ -221,48 +236,41 @@ export function moveClass(filePath, selector, options = {}) {
       ...(callers ?? []),
       { abs, original: source, updated: callers ? null : sourceWithImport },
     ];
-    const applied = [];
+    const direct = baseline
+      ? callers ?? expandImportOnlyModule(sourceModule, source)?.map(e => ({ ...e, updated: e.original }))
+      : [];
+    if (!direct) throw Error("Cannot safely enumerate direct importers");
+    const check = baseline?.(sourceModule, direct);
     try {
-      for (const edit of edits) {
-        if (edit.updated === null) {
-          fs.unlinkSync(edit.abs);
-        } else {
-          fs.mkdirSync(path.dirname(edit.abs), { recursive: true });
-          fs.writeFileSync(edit.abs, edit.updated, "utf8");
+      applyMoveEdits(edits, () => {
+        if (check) {
+          check(callers ? [targetModule] : [targetModule, sourceModule]);
+          buildResult = { ok: true, status: 0, output: "", baseline: true };
+          return;
         }
-        applied.push(edit);
-      }
-      if (options.build !== false) {
-        const modules = [
-          targetModule,
-          ...(callers ? callers.map((caller) => caller.module) : [sourceModule]),
-        ];
-        const result = spawnSync(get_lake_path(), options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
-          cwd: REPO_ROOT,
-          env: { ...get_lean_env(REPO_ROOT), LEAN_NUM_THREADS: '2' },
-          encoding: "utf8",
-          maxBuffer: 200 * 1024 * 1024,
-        });
-        buildResult = {
-          ok: result.status === 0,
-          status: result.status,
-          output: [result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n"),
-        };
-        if (!buildResult.ok) {
-          throw new Error(`lake build failed; restoring the original files.\n${buildResult.output}`);
+        if (options.build !== false) {
+          const modules = [
+            targetModule,
+            ...(callers ? callers.map((caller) => caller.module) : [sourceModule]),
+          ];
+          const result = spawnSync(get_lake_path(), options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
+            cwd: REPO_ROOT,
+            env: { ...get_lean_env(REPO_ROOT), LEAN_NUM_THREADS: '2' },
+            encoding: "utf8",
+            maxBuffer: 200 * 1024 * 1024,
+          });
+          buildResult = {
+            ok: result.status === 0,
+            status: result.status,
+            output: [result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n"),
+          };
+          if (!buildResult.ok) {
+            throw new Error(`lake build failed; restoring the original files.\n${buildResult.output}`);
+          }
         }
-      }
+      });
     } catch (error) {
-      for (const edit of applied.reverse()) {
-        if (edit.original === null) {
-          if (fileExists(edit.abs)) fs.unlinkSync(edit.abs);
-        } else {
-          fs.writeFileSync(edit.abs, edit.original, "utf8");
-        }
-      }
-      if (applied.some((edit) => edit.abs === targetAbs && edit.original === null)) {
-        pruneEmptyParents(path.dirname(targetAbs));
-      }
+      if (!duplicate && !fileExists(targetAbs)) pruneEmptyParents(path.dirname(targetAbs));
       throw error;
     }
     if (callers) pruneEmptyParents(path.dirname(abs));
@@ -277,6 +285,7 @@ export function moveClass(filePath, selector, options = {}) {
     to: targetRel,
     block: trimmedBlock,
     imports: targetImports,
+    compact,
     retired: callers !== null,
     callers: callers?.map((caller) => caller.file) ?? [],
     ...(options.dryRun ? { source: sourceWithImport, ...(duplicate ? {} : { target: targetText }) } : {}),
@@ -292,9 +301,10 @@ function renderMove(report) {
     `  to:   ${report.to}`,
     `  path: ${report.info.path}`,
     report.build
-      ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}`
+      ? report.build.baseline ? "  build: baseline check passed" : `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}`
       : "  build: skipped",
   ];
+  if (report.compact) out.push("  compact imports via " + report.to.replace(/\.lean$/, "").replaceAll("/", "."));
   if (report.retired) {
     out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
     for (const caller of report.callers) {
@@ -311,7 +321,7 @@ function cli() {
   try {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
-      if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all") {
+      if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all" || arg === "--allow-existing-errors" || arg === "--batch-baseline" || arg === "--compact-imports") {
         options.set(arg, true);
       } else if (arg === "--class" || arg === "--to") {
         const value = argv[++i];
@@ -325,12 +335,15 @@ function cli() {
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/classMove.js --class <name|@line> [--to <Module.Path>] [--dry-run|--no-build|--build-all] <file.lean>",
+        "Usage: node scripts/classMove.js --class <name|@line> [--to <Module.Path>] [--dry-run|--no-build|--build-all|--allow-existing-errors|--batch-baseline] [--compact-imports] <file.lean>",
       );
     }
     const report = moveClass(file, options.get("--class"), {
       dryRun: options.has("--dry-run"),
       build: !options.has("--no-build"),
+      allowExistingErrors: options.has("--allow-existing-errors"),
+      compactImports: options.has("--compact-imports"),
+      batchBaseline: options.has("--batch-baseline"),
       buildAll: options.has("--build-all"),
       to: options.get("--to"),
     });

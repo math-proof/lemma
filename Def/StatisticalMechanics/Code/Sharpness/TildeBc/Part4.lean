@@ -33,6 +33,7 @@ noncomputable def tildeBetaCPerco (d : ℕ) : ℝ :=
   sSup (tildeBetaCPercoSet d)
 
 
+@[expose]
 noncomputable def graphS (d : ℕ) (S : Finset (Site d)) : SimpleGraph {v // v ∈ S} :=
   (hypercubicLattice d).comap (fun v : {v // v ∈ S} => (v : Site d))
 

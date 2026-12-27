@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight.Part2
+import all Def.StatisticalMechanics.Code.Ising.TwoReplicaWeighted
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplica.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplicaWeighted.Part2

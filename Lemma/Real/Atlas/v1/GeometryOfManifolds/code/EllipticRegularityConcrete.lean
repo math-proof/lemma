@@ -1,6 +1,14 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.EllipticRegularityConcrete.Part2
+import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Def.v1.Atlas.GeometryOfManifolds.code.EllipticRegularityConcrete.Part3
+import Structure.EllipticRegularityConcrete.IsSmoothingOperator.All_Any_AndGt_0All_LeNorm_Add_1_Mul_NormSnorms.All_FunctionHasSobolevRegularitySnorms
+import Structure.EllipticRegularityConcrete.ConcreteParametrix.FunctionDiffFormS_Add_1.FunctionDiffFormS_Add_1.SobolevNorms.All_Eq_Add.IsSmoothingOperatorSobolevNorms
 open EllipticRegularityConcrete
 
 

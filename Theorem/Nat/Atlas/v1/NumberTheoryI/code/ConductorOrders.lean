@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Class.v1.Atlas.NumberTheoryI.code.ConductorOrders.Part2
+public import Class.IsAOrder_AKLB.Type.Type.CommRing.IsDomain.IsNoetherianRing.CommRing.IsDomain.Algebra.Subalgebra
 
 public section
 

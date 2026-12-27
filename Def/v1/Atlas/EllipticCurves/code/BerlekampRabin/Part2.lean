@@ -48,6 +48,12 @@ noncomputable def phi (α β δ : F) : F := (α + δ) / (β + δ)
 and `γ ≠ 1`). -/
 noncomputable def psi (α β γ : F) : F := (γ * β - α) / (1 - γ)
 
+end Bijection
+
+section Algorithm
+
+variable (F : Type*) [Field F] [Fintype F] [DecidableEq F]
+
 /-- Step 4b of Algorithm 3.45: compute `gcd(g, (X + δ)^((q-1)/2) - 1)`, a candidate
 nontrivial factor of `g`. -/
 noncomputable def berlekampRabinStep (g : F[X]) (δ : F) : F[X] :=
@@ -103,6 +109,12 @@ noncomputable def berlekampRabinAlgorithm (f : F[X]) (deltas : List F) : Option 
 
       some (extractRoot F g')
 
+end Algorithm
+
+section YunAlgorithm
+
+variable (F : Type*) [Field F] [Fintype F] [DecidableEq F]
+
 set_option linter.unusedSectionVars false in
 
 /-- Inner loop of Yun's squarefree factorization (Algorithm 3.46): given `v, w` and a
@@ -132,5 +144,5 @@ noncomputable def yunSquarefreeFactor (f : F[X]) : List (F[X]) :=
 noncomputable def sqfreeProduct (factors : List (F[X])) : F[X] :=
   (factors.zipIdx 1 |>.map (fun ⟨g, i⟩ => g ^ i)).prod
 
-end Bijection
+end YunAlgorithm
 end BerlekampRabin

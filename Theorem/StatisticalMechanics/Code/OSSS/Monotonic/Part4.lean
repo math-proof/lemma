@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.FKG
 public import Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 open Finset

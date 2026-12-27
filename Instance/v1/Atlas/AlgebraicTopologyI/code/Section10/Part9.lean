@@ -40,8 +40,7 @@ instance suspInclTopMono {X : Type} [TopologicalSpace X] (A : Set X) :
 /-- Local copy of `inclChainMono` for the suspension-isomorphism proof. -/
 instance suspInclChainMono (X : Type) [TopologicalSpace X] (A : Set X) :
     Mono (suspInclChain X A) := by
-  haveI := suspSingularChainZ_preserves_mono
-  exact Functor.PreservesMonomorphisms.preserves _
+  exact Functor.map_mono suspSingularChainZF (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
 
 end
 end SuspensionIsoProof

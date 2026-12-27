@@ -49,7 +49,7 @@ public theorem mergeHi_safe
     (hMode : SortSlice.ValuesModeInvariant pre.a.hasValues pre.data) :
     ∃ result, MergeHiSafetyPost pre scanned i call
       (mergeHiTraced? call.state call.ssa call.ssb call.na call.nb) result := by
-  rcases mergeHi_prepare pre scanned i call hlayout hmax hprepare hInv hLive
+  rcases mergeHi_prepare hlayout hmax hprepare hInv hLive
       hMode with ⟨copied, forced, hprepared⟩
   rcases mergeHi_lockstep pre scanned i call copied forced hprepared with
     ⟨result, hlockstep⟩
@@ -77,15 +77,13 @@ public theorem mergeHi_safe
       tempAccessesLive := hcore.traceSafe.tempLive
       noPushes := hcore.traceSafe.noPushes
       noMemoryEvents := mergeHiTraced_memoryEvents_empty
-        call.state call.ssa call.ssb call.na call.nb
       exactErasure := hcore.exactErasure
       tempInvariant := hcore.tempInvariant
       tempLive := hcore.tempLive
       logicalCapacity := hlogical
       requestFits := hcore.requestFits
       valuesMode := hcore.valuesMode
-      stableFrame := (MergeHiStableFrame.of_getmem call.state
-        (BitVec.ofNat 64 call.nb) hprepared.allocation).trans hcore.stableFrame
+      stableFrame := (MergeHiStableFrame.of_getmem (post := hprepared.allocation)).trans hcore.stableFrame
       geometry := hprepared.geometry
       requestFacts := hprepared.requestFacts
       inputTempInvariant := hprepared.inputTempInvariant

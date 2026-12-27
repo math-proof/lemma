@@ -60,7 +60,8 @@ theorem continuousOn_kwDoubleShear_edge_arg
   have hc := (Complex.continuousAt_arg_coe_angle hedgeNe).comp
     (f := fun s : ℝ ↦ kwDoubleShearLinearEquiv tx ty s
       (polygon.edgeVector k)) hedge
-  simpa only [Function.comp_apply] using hc.continuousWithinAt
+  convert hc.continuousWithinAt
+  rfl
 
 
 theorem KWFiniteSimplePolygon.phaseCycle_mapDoubleShear

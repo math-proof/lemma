@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexFamilyAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 
@@ -29,15 +30,15 @@ variable {D : HexDomain V} {P : D.InteriorPairing} {R : HexRegion}
   (A : HexRegionAssign D P R)
 
 
-@[simp] theorem toFamilyData_lam : A.toFamilyData.lam = A.lam := rfl
+@[simp] theorem toFamilyData_lam : A.toFamilyData.lam = A.lam := by unfold toFamilyData; rfl
 
-@[simp] theorem toFamilyData_taup : A.toFamilyData.taup = A.taup := rfl
+@[simp] theorem toFamilyData_taup : A.toFamilyData.taup = A.taup := by unfold toFamilyData; rfl
 
-@[simp] theorem toFamilyData_taum : A.toFamilyData.taum = A.taum := rfl
+@[simp] theorem toFamilyData_taum : A.toFamilyData.taum = A.taum := by unfold toFamilyData; rfl
 
-@[simp] theorem toFamilyData_ups : A.toFamilyData.ups = A.ups := rfl
+@[simp] theorem toFamilyData_ups : A.toFamilyData.ups = A.ups := by unfold toFamilyData; rfl
 
-@[simp] theorem toFamilyData_Fa : A.toFamilyData.Fa = A.Fa := rfl
+@[simp] theorem toFamilyData_Fa : A.toFamilyData.Fa = A.Fa := by unfold toFamilyData; rfl
 
 end HexRegionAssign
 end StatMech.Universality

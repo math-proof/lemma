@@ -19,6 +19,7 @@ namespace StatMech.Universality
 open List
 
 
+@[expose]
 def hexHW_WF (γ : List (ℕ × ℤ)) : Prop := ∀ p ∈ γ, 0 < p.1
 
 end StatMech.Universality

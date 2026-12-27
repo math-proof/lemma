@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4ParameterBridge
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part9
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4ParameterBridge
 

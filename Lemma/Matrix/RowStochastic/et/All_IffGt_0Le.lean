@@ -1,6 +1,13 @@
 import Def.Matrix_Fin.Matrix_Fin.Int
 import Lemma.Matrix.Lt0Sum_DotProductCircS
-import Class.Probability.Process.StochasticProcessTypes.Part2
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Data.Matrix.Basic
+import Class.Data.Set.Add
+import Class.Data.Nat.GCD.Intfunc
+import Abbrev.Probability.Process.StochasticProcessTypes.Part2
+import Class.RowStochastic.Type.Fintype.Matrix
+import Class.StochasticIrreducible.Type.Fintype.DecidableEq.Matrix.RowStochastic
 import Syntax.LinearAlgebra.Matrix.Notation
 import Theorem.Matrix.EqGet.Type
 import Def.Matrix.Function

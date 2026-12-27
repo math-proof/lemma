@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Class.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part4
+public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part10
+public import Class.HasLaplacianGreenDecomp.FunctionNat.Type.DifferentialFormSpace.Codifferential
 
 @[expose] public section
 
@@ -45,6 +46,14 @@ noncomputable def HasBigrading.star_pq
     (bg : HasBigrading J n)
     {p q : ℕ} (hp : p ≤ n) (hq : q ≤ n)
     (β : bg.Ω_pq p q) : bg.Ω_pq (n - q) (n - p) :=
-  (bg.star_bigraded hp hq β).choose
+  by
+    have h : ∃ γ : bg.Ω_pq (n - q) (n - p),
+        bg.incl (n - q) (n - p) γ = cast (congrArg Ω (by omega))
+          (bg.star_total (by omega : p + q ≤ 2 * n) (bg.incl p q β)) := by
+      obtain ⟨a, b, c, ha, hb, habc, γ, hγ⟩ := bg.star_abc_decomp hp hq β
+      have hx : a + (n - a - b - c) = n - q := by omega
+      have hy : b + (n - a - b - c) = n - p := by omega
+      exact ⟨cast (by rw [hx, hy]) γ, by rw [bg.incl_cast hx hy γ, hγ, cast_cast]⟩
+    exact h.choose
 
 

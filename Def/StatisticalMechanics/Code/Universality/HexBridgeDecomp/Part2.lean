@@ -19,6 +19,7 @@ namespace StatMech.Universality
 open List
 
 
+@[expose]
 def StrictDecreasingWidths (bs : List HexBridge) : Prop :=
   List.Pairwise (fun b c => b.width > c.width) bs
 

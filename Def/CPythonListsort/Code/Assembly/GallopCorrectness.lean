@@ -1,6 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/GallopCorrectness.lean -/
 
 module
+public import Def.CPythonListsort.Code.Assembly.GallopSafety
 
 public import Def.CPythonListsort.Code.Assembly.Order.Part4
 

@@ -19,10 +19,14 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.TwoDimDFS.Part3
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part4
 public import Structure.v1.Atlas.GeometryOfManifolds.code.MoserDarboux.Part2
 public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part8
-public import Class.v1.Atlas.GeometryOfManifolds.code.ArnoldConjecture.Part4
-public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
+public import Class.HasH1Injectivity.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold.CompactLagrangian
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
 public import Class.v1.Atlas.GeometryOfManifolds.code.HardLefschetz
-public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part7
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Tactic
+public import Def.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part5
+public import Structure.HasFirstChernClass.FunctionFinRankH2ObsDataInt
 public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part12
 public import Def.v1.Atlas.GeometryOfManifolds.code.ChernClassProperties.Part2
 public import Instance.v1.Atlas.GeometryOfManifolds.code.ClassInstances

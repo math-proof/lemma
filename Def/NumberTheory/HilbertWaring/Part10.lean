@@ -13,7 +13,7 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Tactic
-public import Abbrev.NumberTheory.HilbertWaring.Part4
+public import Abbrev.HilbertWaringWanted.Type.Nat.Nat
 
 
 public section

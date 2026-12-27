@@ -41,13 +41,11 @@ namespace NumberField
 
 open InfinitePlace AbsoluteValue.Completion InfinitePlace.Completion IsDedekindDomain
 
-variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K]
-  [Algebra R K] [IsFractionRing R K]
-
 /-- The topological idele class group, namely the quotient of the topological idele
 group by principal ideles. Upstream `NumberField.IdeleClassGroup` (the quotient of
 `𝔸[R, K]ˣ`) is a distinct type. -/
-abbrev TopologicalIdeleClassGroup :=
+abbrev TopologicalIdeleClassGroup (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K]
+  [Algebra R K] [IsFractionRing R K] :=
   (TopologicalIdeleGroup R K) ⧸ (TopologicalIdeleGroup.principalIdeles R K)
 
 end NumberField

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

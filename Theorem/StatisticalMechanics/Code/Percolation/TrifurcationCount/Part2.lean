@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationCount
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -32,7 +34,7 @@ variable {d : ℕ}
 
 
 theorem tfc_trifFinset_card (ω : ConfigSpace (Sym2 (Site d))) (n : ℕ) :
-    (tfc_trifFinset ω n).card = Tcount d ω n := rfl
+    (tfc_trifFinset ω n).card = Tcount d ω n := by unfold tfc_trifFinset; rfl
 
 
 end Percolation

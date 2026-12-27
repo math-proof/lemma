@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part4
+import all Def.StatisticalMechanics.Code.OSSS.TreeComplete.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part7
 public import Def.StatisticalMechanics.Code.OSSS.TreeComplete.Part3
 open scoped BigOperators

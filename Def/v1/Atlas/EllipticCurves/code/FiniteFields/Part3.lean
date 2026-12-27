@@ -25,9 +25,9 @@ public import Instance.v1.Atlas.EllipticCurves.code.FiniteFields
 
 @[expose] public section
 
-section Theorem_3_6
+namespace Polynomial
 
-variable (p : ℕ) [Fact p.Prime] (n : ℕ)
+variable {k : Type*} [Field k]
 
 /-- Definition 3.17: `f` is separable iff it has `deg f` distinct roots in
 any algebraic closure — encoded here via Mathlib's `Polynomial.Separable`. -/
@@ -36,4 +36,4 @@ def IsSeparablePoly (f : k[X]) : Prop := f.Separable
 /-- A polynomial is inseparable iff it is not separable. -/
 def IsInseparablePoly (f : k[X]) : Prop := ¬f.Separable
 
-end Theorem_3_6
+end Polynomial

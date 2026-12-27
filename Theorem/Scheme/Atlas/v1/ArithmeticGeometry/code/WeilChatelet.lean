@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.WeilChatelet
+import all Def.v1.Atlas.ArithmeticGeometry.code.WeilChatelet.Part2
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -6,368 +8,124 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.WeilChatelet.Part2
 
 public section
 
-open ETorsorPic
-
-
+universe u
 namespace ETorsorPic
 
-/--
-[piMap_sub_eq_deg_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma piMap_sub_eq_deg_smul
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {Q₀ Q₁ : C_pts}
-  {D : C_pts →₀ ℤ} :
--- imply
-  piMap Q₀ D - piMap Q₁ D = piDegreeMap D • (Q₁ -ᵥ Q₀ : E_pts) := by
--- proof
+section PiConstruction
+
+variable {E_pts : Type u} [AddCommGroup E_pts]
+  {C_pts : Type u} [AddTorsor E_pts C_pts]
+
+/-- Comparison of two base points: $\mathrm{piMap}\,Q_0(D) - \mathrm{piMap}\,Q_1(D) =
+\deg(D) \cdot (Q_1 -_v Q_0)$. -/
+theorem piMap_sub_eq_deg_smul (Q₀ Q₁ : C_pts) (D : C_pts →₀ ℤ) :
+    piMap Q₀ D - piMap Q₁ D = piDegreeMap D • (Q₁ -ᵥ Q₀ : E_pts) := by
   induction D using Finsupp.induction_linear with
   | zero => simp [piMap, piDegreeMap]
   | add D₁ D₂ ih₁ ih₂ =>
     simp only [map_add]
     have : piMap Q₀ D₁ + piMap Q₀ D₂ - (piMap Q₁ D₁ + piMap Q₁ D₂) =
-      (piMap Q₀ D₁ - piMap Q₁ D₁) + (piMap Q₀ D₂ - piMap Q₁ D₂) := by abel
+        (piMap Q₀ D₁ - piMap Q₁ D₁) + (piMap Q₀ D₂ - piMap Q₁ D₂) := by abel
     rw [this, ih₁, ih₂, ← add_smul]
   | single P n =>
     simp only [piMap_single, piDegreeMap_single]
     rw [← smul_sub, vsub_sub_vsub_cancel_left]
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[piMap_independent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma piMap_independent
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {Q₀ Q₁ : C_pts}
-  {D : C_pts →₀ ℤ}
--- given
-  (hD : piDegreeMap D = 0) :
--- imply
-  piMap Q₀ D = piMap Q₁ D := by
--- proof
+/-- On divisors of degree zero, the Abel-Jacobi map is independent of the chosen base point. -/
+theorem piMap_independent (Q₀ Q₁ : C_pts) (D : C_pts →₀ ℤ)
+    (hD : piDegreeMap D = 0) : piMap Q₀ D = piMap Q₁ D := by
   have h := piMap_sub_eq_deg_smul Q₀ Q₁ D
   rw [hD, zero_smul] at h
   exact sub_eq_zero.mp h
 
-end ETorsorPic
 
-namespace ETorsorPic
+end PiConstruction
 
-/--
-[pic0_addEquiv_E_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma pic0_addEquiv_E_mk
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π}
-  {D : DivZero}
--- given
-  (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
-  (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E)
-  (hπ_surj : Function.Surjective π) :
--- imply
-  pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj (QuotientAddGroup.mk' PrincDiv D) = π D := by
--- proof
+section Pic0IsoE
+
+variable {E_pts : Type u} [AddCommGroup E_pts]
+  {C_pts : Type u} [AddTorsor E_pts C_pts]
+  {DivZero : Type u} [AddCommGroup DivZero]
+  (PrincDiv : AddSubgroup DivZero)
+  (π : DivZero →+ E_pts)
+
+/-- Compatibility: the Abel-Jacobi isomorphism sends the class $[D]$ of a divisor $D$ to its image
+$\pi(D)$ in $E$. -/
+theorem pic0_addEquiv_E_mk
+    {DivZero_E : Type u} [AddCommGroup DivZero_E]
+    (data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π)
+    (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
+    (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E)
+    (hπ_surj : Function.Surjective π) (D : DivZero) :
+    pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj
+      (QuotientAddGroup.mk' PrincDiv D) = π D := by
   unfold pic0_addEquiv_E
   generalize piMap_ker_eq_princDiv PrincDiv π
     (abel_jacobi_ker_le_princDiv PrincDiv π data)
     (princDiv_le_ker_pi PrincDiv π data habel_converse hfunc_field_converse) = hk
   subst hk
   simp [QuotientAddGroup.quotientKerEquivOfSurjective,
-    QuotientAddGroup.quotientKerEquivOfRightInverse]
+        QuotientAddGroup.quotientKerEquivOfRightInverse]
+  rfl
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[pic0_addEquiv_E_map_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma pic0_addEquiv_E_map_add
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π}
-  {x y : DivZero ⧸ PrincDiv}
--- given
-  (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
-  (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E)
-  (hπ_surj : Function.Surjective π) :
--- imply
-  pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj (x + y) = pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj x + pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj y :=
--- proof
+/-- The Abel-Jacobi isomorphism is additive: $\Phi(x + y) = \Phi(x) + \Phi(y)$. -/
+theorem pic0_addEquiv_E_map_add
+    {DivZero_E : Type u} [AddCommGroup DivZero_E]
+    (data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π)
+    (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
+    (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E)
+    (hπ_surj : Function.Surjective π) (x y : DivZero ⧸ PrincDiv) :
+    pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj (x + y) =
+    pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj x +
+    pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj y :=
   map_add _ x y
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[pic0_addEquiv_E_map_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma pic0_addEquiv_E_map_zero
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π}
--- given
-  (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
-  (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E)
-  (hπ_surj : Function.Surjective π) :
--- imply
-  pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj 0 = 0 :=
--- proof
+/-- The Abel-Jacobi isomorphism sends $0$ to $0$. -/
+theorem pic0_addEquiv_E_map_zero
+    {DivZero_E : Type u} [AddCommGroup DivZero_E]
+    (data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π)
+    (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
+    (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E)
+    (hπ_surj : Function.Surjective π) :
+    pic0_addEquiv_E PrincDiv π data habel_converse hfunc_field_converse hπ_surj 0 = 0 :=
   map_zero _
-/-- Inverse formula: $\Phi^{-1}(P)$ is the class of any preimage of $P$ under $\pi$, chosen via
-the surjectivity hypothesis. -/
+
+end Pic0IsoE
+
 section ConcretePic0Iso
+
 variable {E_pts : Type u} [AddCommGroup E_pts]
   {C_pts : Type u} [AddTorsor E_pts C_pts]
   (PrincDiv : AddSubgroup (C_pts →₀ ℤ))
   (Q₀ : C_pts)
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[theorem_26_17_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma theorem_26_17_surjective
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts] :
--- imply
-  Function.Surjective (piMap Q₀ : (C_pts →₀ ℤ) →+ E_pts) :=
--- proof
+/-- Surjectivity statement from Theorem 26.17: `piMap Q₀` is surjective. -/
+theorem theorem_26_17_surjective :
+    Function.Surjective (piMap Q₀ : (C_pts →₀ ℤ) →+ E_pts) :=
   piMap_surjective Q₀
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[theorem_26_17_ker_le_princDiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma theorem_26_17_ker_le_princDiv
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts (C_pts →₀ ℤ) DivZero_E PrincDiv (piMap Q₀)} :
--- imply
-  (piMap Q₀).ker ≤ PrincDiv :=
--- proof
+/-- Kernel-containment statement from Theorem 26.17: $\ker(\mathrm{piMap}\,Q_0) \subseteq \mathrm{Princ}$. -/
+theorem theorem_26_17_ker_le_princDiv
+    {DivZero_E : Type u} [AddCommGroup DivZero_E]
+    (data : EllipticCurveDivisorData E_pts (C_pts →₀ ℤ) DivZero_E PrincDiv (piMap Q₀)) :
+    (piMap Q₀).ker ≤ PrincDiv :=
   abel_jacobi_ker_le_princDiv PrincDiv (piMap Q₀) data
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[theorem_26_17_princDiv_le_ker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma theorem_26_17_princDiv_le_ker
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts (C_pts →₀ ℤ) DivZero_E PrincDiv (piMap Q₀)}
--- given
-  (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
-  (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E) :
--- imply
-  PrincDiv ≤ (piMap Q₀).ker :=
--- proof
+/-- Reverse containment from Theorem 26.17: $\mathrm{Princ} \subseteq \ker(\mathrm{piMap}\,Q_0)$. -/
+theorem theorem_26_17_princDiv_le_ker
+    {DivZero_E : Type u} [AddCommGroup DivZero_E]
+    (data : EllipticCurveDivisorData E_pts (C_pts →₀ ℤ) DivZero_E PrincDiv (piMap Q₀))
+    (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
+    (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E) :
+    PrincDiv ≤ (piMap Q₀).ker :=
   princDiv_le_ker_pi PrincDiv (piMap Q₀) data habel_converse hfunc_field_converse
 
-end ETorsorPic
-
-namespace ETorsorPic
-
-/--
-[theorem_26_17_independent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-lemma theorem_26_17_independent
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {Q₁ : C_pts}
-  {D : C_pts →₀ ℤ}
--- given
-  (hD : piDegreeMap D = 0) :
--- imply
-  piMap Q₀ D = piMap Q₁ D :=
--- proof
+/-- Base-point independence from Theorem 26.17: for divisors of degree zero, `piMap` does not
+depend on the chosen base point. -/
+theorem theorem_26_17_independent (Q₁ : C_pts) (D : C_pts →₀ ℤ)
+    (hD : piDegreeMap D = 0) : piMap Q₀ D = piMap Q₁ D :=
   piMap_independent Q₀ Q₁ D hD
+
+end ConcretePic0Iso
+
 end ETorsorPic
-
-
-/--
-[piMap_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-private lemma piMap_single_eq
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {Q₀ P : C_pts}
-  {n : ℤ} :
--- imply
-  piMap Q₀ (Finsupp.single P n) = n • (P -ᵥ Q₀ : E_pts) := by
--- proof
-  apply ETorsorPic.piMap_single Q₀ P n
-
-/--
-[piDegreeMap_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-private lemma piDegreeMap_single_eq
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {P : C_pts}
-  {n : ℤ} :
--- imply
-  piDegreeMap (Finsupp.single P n) = n := by
--- proof
-  apply ETorsorPic.piDegreeMap_single P n
-
-/--
-[piMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-private lemma piMap_surjective_eq
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {Q₀ : C_pts} :
--- imply
-  Function.Surjective (piMap Q₀) := by
--- proof
-  apply ETorsorPic.piMap_surjective Q₀
-
-/--
-[abel_jacobi_ker_le_princDiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-private lemma abel_jacobi_ker_le_princDiv_eq
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π} :
--- imply
-  π.ker ≤ PrincDiv := by
--- proof
-  apply ETorsorPic.abel_jacobi_ker_le_princDiv data
-
-/--
-[princDiv_le_ker_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-private lemma princDiv_le_ker_pi_eq
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
-  {DivZero_E : Type u}
-  [AddCommGroup DivZero_E]
-  {data : EllipticCurveDivisorData E_pts DivZero DivZero_E PrincDiv π}
--- given
-  (habel_converse : data.PrincDiv_E ≤ data.σ_E.ker)
-  (hfunc_field_converse : ∀ D, D ∈ PrincDiv → data.τ D ∈ data.PrincDiv_E) :
--- imply
-  PrincDiv ≤ π.ker := by
--- proof
-  apply ETorsorPic.princDiv_le_ker_pi data habel_converse hfunc_field_converse
-
-/--
-[piMap_ker_eq_princDiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/WeilChatelet.lean)
--/
-@[path]
-private lemma piMap_ker_eq_princDiv_eq
-  {k : Type u}
-  [Field k]
-  {W : WeierstrassCurve k}
-  [W.IsElliptic]
-  {E_pts : Type u}
-  [AddCommGroup E_pts]
--- given
-  (hπ_ker_le : π.ker ≤ PrincDiv)
-  (hπ_principal_in_ker : PrincDiv ≤ π.ker) :
--- imply
-  π.ker = PrincDiv := by
--- proof
-  apply ETorsorPic.piMap_ker_eq_princDiv hπ_ker_le hπ_principal_in_ker
-
-
--- created on 2026-10-23
-end

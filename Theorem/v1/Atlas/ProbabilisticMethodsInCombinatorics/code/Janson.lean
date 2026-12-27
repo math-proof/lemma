@@ -21,7 +21,8 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
-public import Structure.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Janson.Part2
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Janson.Part2
+public import Structure.JansonInequalities.TriangleFreeGnpData.FunctionNatReal.FunctionNatReal.FunctionNatReal.All_Lt0Prob_tf.All_LeProb_tf_1.Eq.Eq.All_Lt0
 set_option maxHeartbeats 800000
 
 open Filter Real

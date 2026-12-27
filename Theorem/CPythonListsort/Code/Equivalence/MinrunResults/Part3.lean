@@ -49,7 +49,11 @@ theorem minrunNextSpec_balanced (listlen exponent current : Nat)
       by_contra hzero
       have : residual = 0 := by omega
       omega
-    rw [minrunCeilDiv_eq_succ listlen modulus hmodulus hremainder]
+    have htail : (residual + modulus - 1) / modulus = 1 :=
+      Nat.div_eq_of_lt_le (by omega) (by omega)
+    have hsplit : listlen + modulus - 1 = modulus * quotient + (residual + modulus - 1) := by omega
+    unfold minrunCeilDiv
+    rw [hsplit, Nat.mul_add_div hmodulus, htail]
 
 /-- Every exact-arithmetic output is either the floor or ceiling target, provided a divisible
 list length starts with zero residual. -/

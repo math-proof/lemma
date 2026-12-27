@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.SubcriticalDecayFull
 public import Theorem.StatisticalMechanics.Code.Percolation.SubcriticalDecay.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeane.Part5

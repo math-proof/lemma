@@ -1,6 +1,11 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.DolbeaultHodgeMathlib.Part2
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Def.v1.Atlas.GeometryOfManifolds.code.DolbeaultHodgeMathlib.Part2
+public import Structure.DolbeaultHodgeMathlib.DolbeaultData.All_FunctionDiffFormS.All_FunctionDiffFormS.All_FunctionDiffFormS_Add_1.All_EqDelbarDelbar_0.All_EqDelbar_AddDelbarS.All_EqDelbar_SMul_Delbar.All_EqBox_bar_AddDelbarDelbar_star_Delbar_starDelbar.All_EqDelbar_star_AddDelbar_starS.All_EqDelbar_star_SMul_Delbar_star
+public import Structure.DolbeaultHodgeMathlib.HasDelbarAdjoint.All_EqInnerSIp
 open ContinuousAlternatingMap DolbeaultHodgeMathlib
 
 

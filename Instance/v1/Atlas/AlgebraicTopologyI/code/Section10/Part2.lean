@@ -39,8 +39,8 @@ instance toSSet_preservesMono : TopCat.toSSet.{0}.PreservesMonomorphisms where
       Functor.whiskeringLeft, uliftYoneda] at h
     dsimp [Functor.whiskerLeft, yoneda, uliftFunctor] at h
     have h' : σ₁.down ≫ f = σ₂.down ≫ f := by
-      have := congr_arg ULift.down h; simp at this; exact this
-    exact ULift.ext _ _ ((cancel_mono f).mp h')
+      exact congrArg ULift.down h
+    exact ULift.ext ((cancel_mono f).mp h')
 
 /-- The singular chain functor `C_*(-; ℤ) : TopCat ⥤ ChainComplex AddCommGrp` preserves
 monomorphisms. -/

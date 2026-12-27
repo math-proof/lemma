@@ -30,7 +30,7 @@ variable {V : Type*} [DecidableEq V]
 
 def triangularGraph : SimpleGraph (Site 2) where
   Adj := triangularAdj
-  symm := triangularAdj_symm
+  symm := ⟨fun _ _ h => triangularAdj_symm h⟩
   loopless := triangularAdj_irrefl
 
 end PeriodicPlanar

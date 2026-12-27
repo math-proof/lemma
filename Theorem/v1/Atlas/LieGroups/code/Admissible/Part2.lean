@@ -10,6 +10,7 @@ public import Def.v1.Atlas.LieGroups.code.SmoothVectors
 public import Theorem.v1.Atlas.LieGroups.code.SmoothVectorsProps
 public import Def.v1.Atlas.LieGroups.code.SchurLemma
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part2
+import all Def.v1.Atlas.LieGroups.code.Admissible.Part2
 
 
 public section

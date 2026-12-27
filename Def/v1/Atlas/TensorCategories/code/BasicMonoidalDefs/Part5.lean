@@ -27,7 +27,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part4
+public import Instance.v1.Atlas.TensorCategories.code.BasicMonoidalDefs
+public import Abbrev.TensorCategories.Type.Type.Type
+public import Abbrev.TensorCategories.Monoidal.Functor
 
 @[expose] public section
 

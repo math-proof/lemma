@@ -29,6 +29,7 @@ def DiskBoundary (n : ℕ) : Type :=
   ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
 
 /-- The boundary `∂D^n ⊆ D^n` as a subset of the `n`-disk. -/
+@[expose]
 def diskBoundarySubset (n : ℕ) : Set (Disk n) :=
   {x | x.val ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1}
 

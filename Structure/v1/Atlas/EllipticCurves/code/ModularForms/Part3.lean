@@ -39,9 +39,6 @@ public noncomputable section
 
 namespace NewformQExpansion
 
-open EllipticCurveLFunction EllipticCurveReduction
-
-open EllipticCurveReduction in
 /-- An integral, normalized weight-2 newform: a level `N` together with integer
 Fourier coefficients `a_n` with `a_0 = 0` and `a_1 = 1`. -/
 structure IntegralWeight2Newform where

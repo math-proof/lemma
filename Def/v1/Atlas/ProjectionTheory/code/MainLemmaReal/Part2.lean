@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.ProjectionTheory.code.MainLemmaReal.Part2
+public import Def.v1.Atlas.ProjectionTheory.code.MainLemmaReal
+public import Structure.FrequencyDecomposition.FrequencyDecompositionData.FunctionTubeFunctionℝ2Complex.FunctionRealFunctionℝ2Complex.Functionℝ2Complex.All_Eq_Sum.All_SubsetFourierSupport_ClosedBall0Div1.Real.Lt0.All_LeL2NormSq_MulMulMulMul_TubeCoveringNumber
 
 @[expose] public section
 

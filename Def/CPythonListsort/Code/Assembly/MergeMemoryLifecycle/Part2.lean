@@ -26,7 +26,7 @@ namespace CPythonListsort
 
 universe u v
 
-namespace MergeMemorySnapshot
+namespace MergeMemoryCallEvent
 
 /-- The stronger per-call projection used once the initializer's physical
 bound has been threaded to this call site. -/
@@ -35,11 +35,15 @@ def Bounded (call : MergeMemoryCallEvent) : Prop :=
     call.afterMerge.PhysicalBound ∧
     ∀ freed ∈ call.intermediateFree, freed.PhysicalBound
 
+end MergeMemoryCallEvent
+
+namespace MergeMemoryEvent
+
 /-- Exact snapshot-level cleanup contract, including the intentional stale
 metadata exception for released heap storage. -/
 def CleanupValid (mode : Bool) (before after : MergeMemorySnapshot) : Prop :=
   before.ActiveCore mode ∧ after.StorageInv ∧ after.ValuesMode mode ∧
-    MergeMemoryCallEvent.IsFreedFrom before after
+    MergeMemorySnapshot.IsFreedFrom before after
 
 /-- Semantic validity of a raw event. -/
 def Valid (mode : Bool) : MergeMemoryEvent → Prop
@@ -72,8 +76,6 @@ def MergeMemoryCallChain :
   | start, [], final => start = final
   | start, call :: calls, final =>
       call.before = start ∧ MergeMemoryCallChain call.afterMerge calls final
-
-namespace MergeMemoryCallChain
 
 /-- Every event in the literal trace is semantically valid in the initialized
 values mode. -/
@@ -130,6 +132,5 @@ def MergeMemoryLifecycle (mode : Bool)
     (∀ call ∈ calls, call.Bounded) ∧
     MergeMemoryEvent.CleanupValid mode cleanupBefore final
 
-end MergeMemoryCallChain
 end AccessTrace
 end CPythonListsort

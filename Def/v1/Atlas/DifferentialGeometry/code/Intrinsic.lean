@@ -48,13 +48,14 @@ noncomputable def partialDeriv {n : ℕ} (i : Fin n) (g : (Fin n → ℝ) → �
     (x : Fin n → ℝ) : ℝ :=
   fderiv ℝ g x (Pi.single i 1)
 
-namespace ChristoffelFromMetric
+end ChristoffelSymbols
 
-open ChristoffelSymbols
+namespace TensorDecomposition
+
+variable {ι F : Type*} [Field F]
 
 noncomputable def tensorT (S : ι → ι → ι → F) (i j k : ι) : F :=
   (S i j k + S j k i - S k i j) / 2
 
-end ChristoffelFromMetric
-end ChristoffelSymbols
+end TensorDecomposition
 end

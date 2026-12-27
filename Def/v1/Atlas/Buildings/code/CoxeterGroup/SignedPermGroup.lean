@@ -36,7 +36,7 @@ noncomputable def signGroupPermAction (n : ℕ) :
     right_inv := by intro ε; ext i; simp
     map_mul' := by intros; ext; simp [Pi.mul_apply]
   }
-  map_one' := by ext; simp
+  map_one' := by ext; rfl
   map_mul' := by
     intros σ₁ σ₂; ext ε i
     simp [MulAut.mul_apply, Function.comp, Equiv.Perm.mul_def, Equiv.symm_trans_apply]

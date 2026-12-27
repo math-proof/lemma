@@ -1,4 +1,5 @@
 module
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section26.CrossProducts
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section26.Part8
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section26
 public import Mathlib.LinearAlgebra.Dual.Defs
@@ -79,7 +80,7 @@ def SingularCohomology.kroneckerPairing
           ((β₂.val : chainCx.X p ⟶ ModuleCat.of R R).hom) ξ
         change ((β₁.val : chainCx.X p ⟶ ModuleCat.of R R).hom +
           (β₂.val : chainCx.X p ⟶ ModuleCat.of R R).hom) ξ = _
-        simp [LinearMap.add_apply]
+        rfl
       map_smul' := fun r β => by
         ext ⟨ξ, hξ⟩
         show evalOnH (r • β) (Submodule.Quotient.mk ⟨ξ, hξ⟩) =
@@ -89,7 +90,7 @@ def SingularCohomology.kroneckerPairing
         change ((r • (β.val : chainCx.X p ⟶ ModuleCat.of R R)).hom) ξ =
           r * ((β.val : chainCx.X p ⟶ ModuleCat.of R R).hom) ξ
         change (r • (β.val : chainCx.X p ⟶ ModuleCat.of R R).hom) ξ = _
-        simp [LinearMap.smul_apply, smul_eq_mul] }
+        rfl }
 
   have h_cobdy : LinearMap.range Scc.moduleCatToCycles ≤ LinearMap.ker outerMap := by
     intro x ⟨α, hα⟩; rw [LinearMap.mem_ker]; subst hα
@@ -101,12 +102,12 @@ def SingularCohomology.kroneckerPairing
     have step1 : (show chainCx.X p ⟶ ModuleCat.of R R from (Scc.f.hom α)) =
         chainCx.d p ((ComplexShape.up ℕ).prev p) ≫
         (show chainCx.X ((ComplexShape.up ℕ).prev p) ⟶ ModuleCat.of R R from α) := rfl
-    rw [step1, ModuleCat.comp_apply,
+    erw [step1, ModuleCat.hom_comp, LinearMap.comp_apply,
       show chainCx.d p ((ComplexShape.up ℕ).prev p) =
         chainCx.d p ((ComplexShape.down ℕ).next p) ≫
         (HomologicalComplex.XIsoOfEq chainCx h2).hom from
       (HomologicalComplex.d_comp_XIsoOfEq_hom chainCx h2 p).symm,
-      ModuleCat.comp_apply,
+      ModuleCat.hom_comp, LinearMap.comp_apply,
       show (chainCx.d p ((ComplexShape.down ℕ).next p)).hom ξ = Sc.g.hom ξ from rfl]
     rw [LinearMap.mem_ker] at hξ
     erw [hξ, map_zero]

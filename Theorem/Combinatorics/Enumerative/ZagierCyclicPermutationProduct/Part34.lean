@@ -1,4 +1,10 @@
 module
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part28
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part13
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part20
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part6
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part30
+import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part31
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -32,46 +38,86 @@ theorem zagSliceOrder_basePoint {n : ℕ}
 theorem zagFullSlice_diagonal {n : ℕ} (p : ZagPointedPlane n) :
     zagDiagonal (zagFullSlice p).out.order (zagFullSlice p).out.vertical =
       zagDiagonal p.order p.vertical := by
-  fun_induction zagFullSlice p with
-  | case1 p e' π' hres m p' next hmfirst hmmiddle hmiddle_root ih _ =>
-      exact ih.trans (zagSlice_diagonal p.order p.vertical p.point
-        p.point_property)
-  | case2 p e' π' hterm m =>
-      exact zagSlice_diagonal p.order p.vertical p.point p.point_property
+  classical
+  let e' := zagSliceOrder p.order p.vertical p.point p.point_property
+  let π' := zagSliceVertical p.order p.vertical p.point p.point_property
+  rw [zagFullSlice]
+  by_cases hres : zagNontrivialAntiExceedance e' π' p.point
+  · rw [dite_eq_left hres]
+    let p' : ZagPointedPlane n := ⟨e', π', p.point, hres⟩
+    have ih := zagFullSlice_diagonal p'
+    exact ih.trans (zagSlice_diagonal p.order p.vertical p.point
+      p.point_property)
+  · rw [dite_eq_right hres]
+    exact zagSlice_diagonal p.order p.vertical p.point p.point_property
+termination_by n - (zagCycleMinPos p.order p.vertical p.point).val
+decreasing_by
+  let m := zagSliceResidualTriple p.order p.vertical p.point p.point_property hres
+  have hlt : zagCycleMinPos p.order p.vertical p.point < zagCycleMinPos e' π' p.point :=
+    m.first_lt_middle.trans m.middle_lt_third
+  change n - (zagCycleMinPos e' π' p.point).val < n - (zagCycleMinPos p.order p.vertical p.point).val
+  omega
 
 theorem zagFullSlice_basePoint {n : ℕ} (p : ZagPointedPlane n) :
     (zagFullSlice p).out.order (zagBasePoint p.point) =
       p.order (zagBasePoint p.point) := by
-  fun_induction zagFullSlice p with
-  | case1 p e' π' hres m p' next hmfirst hmmiddle hmiddle_root ih _ =>
-      exact ih.trans (zagSliceOrder_basePoint p.order p.vertical p.point
-        p.point_property)
-  | case2 p e' π' hterm m =>
-      exact zagSliceOrder_basePoint p.order p.vertical p.point p.point_property
+  classical
+  let e' := zagSliceOrder p.order p.vertical p.point p.point_property
+  let π' := zagSliceVertical p.order p.vertical p.point p.point_property
+  rw [zagFullSlice]
+  by_cases hres : zagNontrivialAntiExceedance e' π' p.point
+  · rw [dite_eq_left hres]
+    let p' : ZagPointedPlane n := ⟨e', π', p.point, hres⟩
+    have ih := zagFullSlice_basePoint p'
+    exact ih.trans (zagSliceOrder_basePoint p.order p.vertical p.point
+      p.point_property)
+  · rw [dite_eq_right hres]
+    exact zagSliceOrder_basePoint p.order p.vertical p.point p.point_property
+termination_by n - (zagCycleMinPos p.order p.vertical p.point).val
+decreasing_by
+  let m := zagSliceResidualTriple p.order p.vertical p.point p.point_property hres
+  have hlt : zagCycleMinPos p.order p.vertical p.point < zagCycleMinPos e' π' p.point :=
+    m.first_lt_middle.trans m.middle_lt_third
+  change n - (zagCycleMinPos e' π' p.point).val < n - (zagCycleMinPos p.order p.vertical p.point).val
+  omega
 
 theorem zagFullSlice_cycleCount {n : ℕ} (p : ZagPointedPlane n) :
     cycleQuotientCount (zagFullSlice p).out.vertical =
       cycleQuotientCount p.vertical +
         2 * ((zagFullSlice p).out.marks.depth + 1) := by
-  fun_induction zagFullSlice p with
-  | case1 p e' π' hres m p' next hmfirst hmmiddle hmiddle_root ih _ =>
-      change cycleQuotientCount next.out.vertical =
-        cycleQuotientCount p.vertical +
-          2 * (next.out.marks.depth + 1 + 1)
-      calc
-        cycleQuotientCount next.out.vertical =
-            cycleQuotientCount p'.vertical +
-              2 * (next.out.marks.depth + 1) := ih
-        _ = (cycleQuotientCount p.vertical + 2) +
-              2 * (next.out.marks.depth + 1) := by
-            rw [zagSliceVertical_count]
-        _ = cycleQuotientCount p.vertical +
-              2 * (next.out.marks.depth + 1 + 1) := by omega
-  | case2 p e' π' hterm m =>
-      change cycleQuotientCount
-          (zagSliceVertical p.order p.vertical p.point p.point_property) =
-        cycleQuotientCount p.vertical + 2 * (0 + 1)
-      rw [zagSliceVertical_count]
+  classical
+  let e' := zagSliceOrder p.order p.vertical p.point p.point_property
+  let π' := zagSliceVertical p.order p.vertical p.point p.point_property
+  rw [zagFullSlice]
+  by_cases hres : zagNontrivialAntiExceedance e' π' p.point
+  · rw [dite_eq_left hres]
+    let p' : ZagPointedPlane n := ⟨e', π', p.point, hres⟩
+    have ih := zagFullSlice_cycleCount p'
+    let next := zagFullSlice p'
+    change cycleQuotientCount next.out.vertical =
+      cycleQuotientCount p.vertical +
+        2 * (next.out.marks.depth + 1 + 1)
+    calc
+      cycleQuotientCount next.out.vertical =
+          cycleQuotientCount p'.vertical +
+            2 * (next.out.marks.depth + 1) := ih
+      _ = (cycleQuotientCount p.vertical + 2) +
+            2 * (next.out.marks.depth + 1) := by
+          rw [zagSliceVertical_count]
+      _ = cycleQuotientCount p.vertical +
+            2 * (next.out.marks.depth + 1 + 1) := by omega
+  · rw [dite_eq_right hres]
+    change cycleQuotientCount
+        (zagSliceVertical p.order p.vertical p.point p.point_property) =
+      cycleQuotientCount p.vertical + 2 * (0 + 1)
+    rw [zagSliceVertical_count]
+termination_by n - (zagCycleMinPos p.order p.vertical p.point).val
+decreasing_by
+  let m := zagSliceResidualTriple p.order p.vertical p.point p.point_property hres
+  have hlt : zagCycleMinPos p.order p.vertical p.point < zagCycleMinPos e' π' p.point :=
+    m.first_lt_middle.trans m.middle_lt_third
+  change n - (zagCycleMinPos e' π' p.point).val < n - (zagCycleMinPos p.order p.vertical p.point).val
+  omega
 
 theorem zagFinRotate_cycleCount (n : ℕ) (hn : 0 < n) :
     cycleQuotientCount (finRotate n) = 1 := by

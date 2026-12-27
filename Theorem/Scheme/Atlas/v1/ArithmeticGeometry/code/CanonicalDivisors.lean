@@ -6,6 +6,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.CanonicalDivisors.Part2
 public section
 
 open PicardGroup CanonicalDivisors
+variable {Div : Type*}
 
 
 namespace PicardGroup
@@ -210,9 +211,9 @@ public theorem canonical_divisors_form_single_class
 -- proof
   constructor
   · intro h₂
-    exact canonical_linearlyEquivalent divF divΩ smulΩ omega_one_dim div_smul_eq h₁ h₂
+    exact canonical_linearlyEquivalent (ordP := ordP) omegaD omega_one_dim div_smul_eq h₁ h₂
   · intro h₂
-    exact isCanonical_of_linearlyEquivalent divF divΩ smulΩ div_smul_eq smul_ne_zero h₁ h₂
+    exact isCanonical_of_linearlyEquivalent (ordP := ordP) omegaD div_smul_eq smul_ne_zero h₁ h₂
 
 end CanonicalDivisors
 

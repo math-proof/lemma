@@ -1,0 +1,33 @@
+/- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareBox.lean -/
+
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
+
+
+module
+
+public import Def.StatisticalMechanics.Code.Universality.IsingFermionicMedialComplex.Part7
+public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFiniteDuality
+public import Theorem.StatisticalMechanics.Code.Lattice.EarContraction.Part9
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareBox.Part10
+
+
+namespace StatMech.Universality
+
+
+
+noncomputable section
+
+public inductive FKIsingSquareEdgeAxis
+  | horizontal | vertical
+deriving DecidableEq
+
+
+end
+end StatMech.Universality

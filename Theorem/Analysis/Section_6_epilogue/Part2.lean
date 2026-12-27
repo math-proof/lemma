@@ -47,6 +47,13 @@ theorem Chapter6.Sequence.isBounded_iff_isBounded_range (a:ℕ → ℝ):
       _ ≤ C + |a 0| := by gcongr; rw [←Real.dist_eq]; convert h n.toNat 0
   positivity
 
+theorem Chapter6.Sequence.limit_point_def (a : Sequence) (x : ℝ) :
+    a.LimitPoint x ↔ ∀ ε > 0, ∀ N ≥ a.m, ∃ n ≥ N, |a n - x| ≤ ε := by
+  unfold LimitPoint Real.ContinuallyAdherent Real.Adherent
+  refine forall_congr' fun ε => forall_congr' fun _ => forall_congr' fun N => forall_congr' fun hN => ?_
+  simp [Sequence.from, Sequence.mk', max_eq_right hN, Real.close_def, Real.dist_eq]
+  exact exists_congr fun n => and_congr_right fun hn => by rw [if_pos hn]
+
 /-- Identification with {name}`MapClusterPt` -/
 theorem Chapter6.Sequence.limit_point_iff (a:ℕ → ℝ) (L:ℝ) :
     (a:Sequence).LimitPoint L ↔ MapClusterPt L .atTop a := by

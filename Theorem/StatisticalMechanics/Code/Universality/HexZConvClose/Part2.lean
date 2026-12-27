@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexZConvClose
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexZConvClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexInjections.Part7
 public import Theorem.StatisticalMechanics.Code.Universality.HexBridgeRecon.Part3

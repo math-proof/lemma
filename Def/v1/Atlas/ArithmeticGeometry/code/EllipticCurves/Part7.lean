@@ -96,16 +96,19 @@ noncomputable def autGroupEquivRootsOfUnity6
       refine ⟨⟨⟨ζ, 0, 0, 0⟩, sixth_root_mem_autGroup ((mem_rootsOfUnity 6 ζ).mp hζ) ha4⟩, ?_⟩
       exact Subtype.ext rfl⟩
 
-def ArithmeticGeometry.SmoothProjectiveCurve.genus {k : Type*} [Field k]
-    (C : SmoothProjectiveCurve k) : ℕ := C.genusVal
-
-def ArithmeticGeometry.SmoothProjectiveCurve.HasRationalPoint {k : Type*} [Field k]
-    (C : SmoothProjectiveCurve k) : Prop :=
-  Nonempty C.RatPoint
-
-
 end Theorem26_11
 end WeierstrassCurve
 end WeierstrassCurve.Affine.Point
 end Theorem_23_16
 end WeierstrassCurve
+
+namespace ArithmeticGeometry
+
+def SmoothProjectiveCurve.genus {k : Type*} [Field k]
+    (C : SmoothProjectiveCurve k) : ℕ := C.genusVal
+
+def SmoothProjectiveCurve.HasRationalPoint {k : Type*} [Field k]
+    (C : SmoothProjectiveCurve k) : Prop :=
+  Nonempty C.RatPoint
+
+end ArithmeticGeometry

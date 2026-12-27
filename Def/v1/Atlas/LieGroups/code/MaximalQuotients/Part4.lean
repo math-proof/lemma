@@ -37,8 +37,8 @@ attribute [instance] LieBimodule.instAddCommGroup LieBimodule.instModule
 
 noncomputable def MaximalQuotient.proj
     (χ : ↥(Subalgebra.center R (UniversalEnvelopingAlgebra R 𝔤)) →ₐ[R] R) :
-    UniversalEnvelopingAlgebra R 𝔤 →ₐ[R] MaximalQuotient χ := by
-  sorry
+    UniversalEnvelopingAlgebra R 𝔤 →ₐ[R] MaximalQuotient χ :=
+  (maximalQuotientIdeal χ).ringCon.mkₐ R
 
 def negOpLieHom : 𝔤 →ₗ⁅R⁆ (UniversalEnvelopingAlgebra R 𝔤)ᵐᵒᵖ where
   toFun x := MulOpposite.op (-(UniversalEnvelopingAlgebra.ι R x))

@@ -12,7 +12,6 @@ namespace TensorCategories
 /--
 [Theorem_1_15_1_endUnit_semisimple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/MonoidalBiexact.lean)
 -/
-@[path]
 theorem Theorem_1_15_1_endUnit_semisimple
   {C : Type u}
   [Category.{v} C]
@@ -67,6 +66,9 @@ private theorem isZero_of_tensorSelf_isZero_eq
   [Category.{v} C]
   [MonoidalCategory C]
   [Abelian C]
+  [MonoidalPreadditive C]
+  [RigidCategory C]
+  [BraidedCategory C]
   {X : C}
 -- given
   (h : IsZero (X ⊗ X)) :

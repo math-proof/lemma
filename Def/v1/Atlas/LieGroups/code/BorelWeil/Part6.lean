@@ -27,7 +27,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.Algebra.Lie.Weights.RootSystem
-public import Structure.v1.Atlas.LieGroups.code.BorelWeil.Part6
+public import Def.v1.Atlas.LieGroups.code.BorelWeil.Part5
+public import Structure.ResolutionData.Type.CommRingOY.IsDomainOY.Algebra_OY.IsIntegrallyClosedOY.IsNoetherianRingOY.Type.CommRingOX.IsDomainOX.Algebra_OX.FunctionOYOX.Let.Any_All_Eq_AlgebraMapOXFractionRing_PStar
 
 @[expose] public section
 

@@ -22,7 +22,9 @@ open Set
 theorem denseRange_kwRatVertex {n : ℕ} :
     DenseRange (@kwRatVertex n) := by
   have h := DenseRange.piMap (fun _ : Fin n ↦ denseRange_kwRatComplex)
-  simpa only [kwRatVertex, Pi.map_apply] using h
+  convert h
+  funext q i
+  simp [kwRatVertex, Pi.map_apply]
 
 
 theorem exists_cross_stability_radius
@@ -43,7 +45,7 @@ theorem exists_cross_stability_radius
       fun_prop
     exact hf.isOpen_preimage {x : ℝ | x ≠ 0} isOpen_ne
   have hvertex : vertex ∈ U := by
-    simp only [U, Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [U, Set.mem_iInter, Set.mem_ofPred_eq]
     exact hcross
   obtain ⟨eps, heps, hball⟩ := (Metric.isOpen_iff.mp hopen) vertex hvertex
   refine ⟨eps, heps, ?_⟩

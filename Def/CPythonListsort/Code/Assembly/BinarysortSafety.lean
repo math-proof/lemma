@@ -27,6 +27,7 @@ explicitly narrower comparator model.
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 

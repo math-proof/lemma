@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
@@ -46,7 +50,7 @@ theorem abs_freeCorr_le_one (d : ℕ) (β : ℝ) (S : Finset (Site d))
     intro s
     unfold spinProd
     rw [Finset.abs_prod]
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro x _; positivity
     · intro x _; exact abs_spin_le_one s x
   calc |∑ s : ConfigSpace {v // v ∈ S},

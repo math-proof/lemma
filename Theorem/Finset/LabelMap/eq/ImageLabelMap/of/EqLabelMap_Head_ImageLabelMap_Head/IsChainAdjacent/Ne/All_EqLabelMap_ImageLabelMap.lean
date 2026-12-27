@@ -84,7 +84,7 @@ public theorem label_agree_all_chambers
     rw [List.head?_eq_some_head hne] at hgal_head
     exact Option.some_injective _ hgal_head
   have hD_mem : D ∈ gal.chambers := mem_of_getLast?_eq hgal_last
-  exact label_agree_along_chain lab₁ lab₂ f hadj_prop gal.chambers hne
+  exact label_agree_along_chain (lab₁ := lab₁) (lab₂ := lab₂) (f := f) hadj_prop hne
     gal.adjacent_consecutive (hhead_eq ▸ hagree₀) D hD_mem
 
 public theorem label_agree_all_faces
@@ -107,7 +107,7 @@ public theorem label_agree_all_faces
   intro s hs
   obtain ⟨C, hC_max, hsC⟩ := K.exists_maximal s hs
   have hagree_C : lab₂.labelMap C = (lab₁.labelMap C).image f :=
-    label_agree_all_chambers lab₁ lab₂ f hadj_prop C₀ hC₀ hagree₀ C hC_max
+    label_agree_all_chambers (K := K) (lab₁ := lab₁) (lab₂ := lab₂) (f := f) hadj_prop hC₀ hagree₀ C hC_max
   exact hsub_prop C hC_max hagree_C s hs hsC
 
 public theorem building_has_chamber
@@ -123,6 +123,26 @@ public theorem building_has_chamber
     b.apartmentSystem.sub A hA hs
   obtain ⟨C, hC_max, _⟩ := b.toChamberComplex.exists_maximal s hs_bldg
   exact ⟨C, hC_max⟩
+
+private theorem ApartmentSystem.apt_unique_labelling
+    {V : Type*} [DecidableEq V] {K : ChamberComplex V}
+    (𝒜 : ApartmentSystem K)
+    (A : SimplicialComplex V) (hA : A ∈ 𝒜.apartments)
+    (L₁ L₂ : Type) [DecidableEq L₁] [DecidableEq L₂]
+    (lab₁ : Finset V → Finset L₁) (lab₂ : Finset V → Finset L₂)
+    (hlab₁ : ∀ s t, s ∈ A.faces → t ∈ A.faces → s ⊂ t → lab₁ s ⊂ lab₁ t)
+    (hlab₂ : ∀ s t, s ∈ A.faces → t ∈ A.faces → s ⊂ t → lab₂ s ⊂ lab₂ t)
+    (C₀ : Finset V) (hC₀ : A.IsMaximal C₀) :
+
+    (∃ (f : L₁ → L₂), Function.Bijective f ∧
+      lab₂ C₀ = (lab₁ C₀).image f) ∧
+
+    (∀ (f : L₁ → L₂), Function.Bijective f →
+      lab₂ C₀ = (lab₁ C₀).image f →
+      ∀ s, s ∈ A.faces → lab₂ s = (lab₁ s).image f) := by
+  -- Atlas 8b1ad964098, Building/Basic.lean, line 88 leaves this unproved.
+  -- Strict monotonicity alone does not rule out unused labels.
+  sorry
 
 public theorem building_label_translation
   [DecidableEq V]
@@ -235,17 +255,6 @@ public theorem building_subface_label_propagation
   obtain ⟨_, hprop⟩ := b.apartmentSystem.apt_unique_labelling A hA
     L₁ L₂ lab₁.labelMap lab₂.labelMap hmono₁ hmono₂ C hC_apt_max
   exact hprop f hf_bij hagree s hsA
-
-public theorem mem_of_getLast_eq
-  [DecidableEq V]
-  {l : List α}
-  {a : α}
--- given
-  (h : l.getLast? = some a) :
--- imply
-  a ∈ l := by
--- proof
-  apply mem_of_getLast h
 
 
 -- created on 2026-10-24

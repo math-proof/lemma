@@ -32,6 +32,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def shb_IsBackboneOf (n : Current V) (x y : V) (ω : G.Path x y) : Prop :=
   ∀ e ∈ ω.1.edges, Odd (n e)
 

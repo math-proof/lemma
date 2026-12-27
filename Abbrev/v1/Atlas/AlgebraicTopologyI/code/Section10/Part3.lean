@@ -34,7 +34,7 @@ noncomputable section
 
 /-- Local copy of `singularChainZF` in the suspension-isomorphism proof. -/
 abbrev suspSingularChainZF : TopCat.{0} ⥤ ChainComplex AddCommGrpCat ℕ :=
-  (singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ)
+  singularChainZF
 
 end
 end SuspensionIsoProof

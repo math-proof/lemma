@@ -8,7 +8,7 @@ public import Lemma.Nat.EqMin_SubMulS
 public import Lemma.Nat.EqAddMulDiv
 public import Lemma.List.Prod.eq.MulProdS
 public import Theorem.Algebra.Power.Part2
-public import Class.Data.Vector.Basic.Part2
+public import Class.OuterProd.Type.Type.OutParamType
 public import Notation.Infixl.Outer
 public import Macro.Term.IsConstant
 public import Instance.Data.List.List

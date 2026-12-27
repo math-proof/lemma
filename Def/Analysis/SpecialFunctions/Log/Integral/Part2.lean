@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Abbrev.Analysis.SpecialFunctions.Log.Integral.Part2
+public import Abbrev.Real.Type
 
 @[expose] public section
 

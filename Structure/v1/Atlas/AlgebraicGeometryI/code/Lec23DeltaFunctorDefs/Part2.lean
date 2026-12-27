@@ -23,8 +23,6 @@ universe v u
 
 namespace Lec23DeltaFunctorDefs
 
-attribute [instance] DeltaFunctorDef43.additive
-
 /-- Axiomatic data of a (truncated) sheaf cohomology theory: a class of "sheaves" with
 finite cohomological dimensions and an additivity axiom for the Euler characteristic
 along short exact sequences. -/

@@ -4,6 +4,8 @@ module
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.ReverseSlice
 public import Structure.CPythonListsort.Code.Assembly.ReverseSliceSafety
+public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
 
 /-!
 # Slice-reversal safety
@@ -28,6 +30,10 @@ variable {κ : Type u} {ν : Type v}
 namespace ReverseSlicePhase
 
 namespace ReverseTraceSafe
+open AccessTrace
+
+theorem pure (value : α) : ReverseTraceSafe (TraceResult.pure value) := by
+  exact ⟨rfl, rfl, AccessTrace.allAccessesInBounds_empty, AccessTrace.tempPayloadAccessesLive_empty⟩
 
 theorem bind (current : TraceResult α) (next : α → TraceResult β)
     (value : α) (hresult : current.result = some value)
@@ -35,7 +41,7 @@ theorem bind (current : TraceResult α) (next : α → TraceResult β)
     (hnext : ReverseTraceSafe (next value)) :
     ReverseTraceSafe (current.bind next) := by
   constructor
-  · simp [TraceResult.trace_bind, hresult, hcurrent.fuel, hnext.fuel]
+  · simp [TraceResult.trace_bind, hresult, AccessTrace.compose, hcurrent.fuel, hnext.fuel]
   · simp [TraceResult.trace_bind, hresult, AccessTrace.compose,
       hcurrent.noPushes, hnext.noPushes]
   · rw [TraceResult.trace_bind, hresult,

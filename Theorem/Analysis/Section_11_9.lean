@@ -28,6 +28,20 @@ namespace Chapter11
 
 open Chapter9 Chapter10 BoundedInterval
 
+theorem IntegrableOn.mono {I : BoundedInterval} {f g : ℝ → ℝ}
+    (hf : IntegrableOn f I) (hg : IntegrableOn g I) (h : MajorizesOn g f I) :
+    integ f I ≤ integ g I := by
+  by_contra! hlt
+  obtain ⟨p, hp, hpc, hpi⟩ := lt_of_gt_upper_integral hg.1 hlt
+  exact hpi.not_ge (upper_integral_le_integ hf.1 (g := p)
+    (fun x hx => (h x hx).trans (hp x hx)) hpc)
+
+/-- Theorem 11.4.1 (h) (Laws of integration) / Exercise 11.4.1 -/
+theorem IntegrableOn.join {I J K: BoundedInterval} (hIJK: K.joins I J)
+  {f: ℝ → ℝ} (h: IntegrableOn f K) :
+  IntegrableOn f I ∧ IntegrableOn f J ∧ integ f K = integ f I + integ f J := by
+  sorry
+
 /-- Theorem 11.9.1 (First Fundamental Theorem of Calculus). -/
 theorem cts_of_integ {a b:ℝ} {f:ℝ → ℝ} (hf: IntegrableOn f (Icc a b)) :
   ContinuousOn (fun x => integ f (Icc a x)) (.Icc a b) := by
@@ -69,10 +83,20 @@ theorem cts_of_integ {a b:ℝ} {f:ℝ → ℝ} (hf: IntegrableOn f (Icc a b)) :
       _ ≤ (max M 1) * |x-y| := by gcongr; apply le_max_left
       _ < (max M 1) * (ε / (max M 1)) := by gcongr
       _ = _ := by field_simp
-  exact ContinuousOn.ofUniformContinuousOn F this
+  exact this.continuousOn
 
 /-- Example 11.9.2 -/
-theorem IntegrableOn.of_f_9_8_5 : IntegrableOn f_9_8_5 (Icc 0 1) :=
-  integ_of_monotone (StrictMonoOn.of_f_9_8_5.mono (by simp)).monotoneOn
+theorem IntegrableOn.of_f_9_8_5 : IntegrableOn f_9_8_5 (Icc 0 1) := by
+  apply integ_of_monotone
+  intro x _ y _ hxy
+  have hs : Summable g_9_8_5 := by
+    rw [← q_9_8_5.summable_iff]
+    simpa [Function.comp_def, g_9_8_5, zpow_neg, inv_pow] using
+      (summable_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹) (by norm_num))
+  let i : {r : ℚ // (r : ℝ) < x} → {r : ℚ // (r : ℝ) < y} :=
+    fun r => ⟨r.1, r.2.trans_le hxy⟩
+  exact (hs.subtype _).tsum_le_tsum_of_inj i
+    (fun _ _ h => Subtype.ext (congrArg (fun r : {r : ℚ // (r : ℝ) < y} => r.val) h))
+    (fun _ _ => by unfold g_9_8_5; positivity) (fun _ => le_rfl) (hs.subtype _)
 
 end Chapter11

@@ -58,6 +58,16 @@ const PATH_SYMBOLS = [
   ["Π", "Pi"],
 ];
 
+/**
+ * Notation glyphs that are Unicode letters (so they pass VALID_PATH_COMPONENT)
+ * but are not Lean identifier characters. `ᘁP` denotes the left dual of `P`
+ * (see `Instance/HasDualProjectiveProperty/Type.lean`), yet Lake rejects
+ * `Instance/Projective/ᘁP` as a module name.
+ */
+const PATH_GLYPHS = [
+  ["ᘁ", "LeftDual"],
+];
+
 const VALID_PATH_COMPONENT = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;
 
 /**
@@ -74,6 +84,7 @@ const MATH_DIGIT_WORDS = [
 /** A Lake/Lean module component: transliterate notation and strip anything else. */
 export function pathComponent(value) {
   let text = String(value ?? "");
+  for (const [glyph, word] of PATH_GLYPHS) text = text.split(glyph).join(word);
   text = text.replace(MATH_DIGIT, (ch) =>
     MATH_DIGIT_WORDS[(ch.codePointAt(0) - 0x1D7CE) % 10]);
   if (VALID_PATH_COMPONENT.test(text)) return text;

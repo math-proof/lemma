@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.Idele.Part4
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.NumberTheory.NumberField.Idele.Part2
@@ -16,15 +17,15 @@ namespace NumberField.TopologicalIdeleGroup
 /--
 [infinitePrincipalEmbedding_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean)
 -/
-@[path]
 theorem infinitePrincipalEmbedding_apply
   [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   {x : Kˣ}
   {v : InfinitePlace K} :
 -- imply
   infinitePrincipalEmbedding K x v =
-    Units.map (algebraMap K v.Completion).toMonoidHom x :=
+    Units.map (algebraMap K v.Completion).toMonoidHom x := by
 -- proof
+  unfold infinitePrincipalEmbedding
   rfl
 
 end NumberField.TopologicalIdeleGroup
@@ -34,15 +35,15 @@ namespace NumberField.TopologicalIdeleGroup
 /--
 [finitePrincipalEmbedding_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean)
 -/
-@[path]
 theorem finitePrincipalEmbedding_apply
   [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   {x : Kˣ}
   {v : HeightOneSpectrum R} :
 -- imply
   finitePrincipalEmbedding R K x v =
-    Units.map (algebraMap K (v.adicCompletion K)).toMonoidHom x :=
+    Units.map (algebraMap K (v.adicCompletion K)).toMonoidHom x := by
 -- proof
+  unfold finitePrincipalEmbedding
   rfl
 
 end NumberField.TopologicalIdeleGroup
@@ -52,13 +53,13 @@ namespace NumberField.TopologicalIdeleGroup
 /--
 [principalEmbedding_fst](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean)
 -/
-@[path]
 theorem principalEmbedding_fst
   [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   {x : Kˣ} :
 -- imply
-  (principalEmbedding R K x).1 = infinitePrincipalEmbedding K x :=
+  (principalEmbedding R K x).1 = infinitePrincipalEmbedding K x := by
 -- proof
+  unfold principalEmbedding
   rfl
 
 end NumberField.TopologicalIdeleGroup
@@ -68,13 +69,13 @@ namespace NumberField.TopologicalIdeleGroup
 /--
 [principalEmbedding_snd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean)
 -/
-@[path]
 theorem principalEmbedding_snd
   [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   {x : Kˣ} :
 -- imply
-  (principalEmbedding R K x).2 = finitePrincipalEmbedding R K x :=
+  (principalEmbedding R K x).2 = finitePrincipalEmbedding R K x := by
 -- proof
+  unfold principalEmbedding
   rfl
 
 end NumberField.TopologicalIdeleGroup
@@ -84,14 +85,14 @@ namespace NumberField.TopologicalIdeleGroup
 /--
 [unitsEquiv_globalUnit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean)
 -/
-@[path]
 theorem unitsEquiv_globalUnit
   [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   {x : Kˣ} :
 -- imply
   unitsEquiv R K (Units.map (algebraMap K (AdeleRing R K)).toMonoidHom x) =
-    principalEmbedding R K x :=
+    principalEmbedding R K x := by
 -- proof
+  unfold unitsEquiv
   rfl
 
 end NumberField.TopologicalIdeleGroup
@@ -101,7 +102,6 @@ namespace NumberField.TopologicalIdeleGroup
 /--
 [principalEmbedding_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Idele.lean)
 -/
-@[path]
 theorem principalEmbedding_injective
   [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K] [NumberField K] :
 -- imply

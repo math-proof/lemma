@@ -13,7 +13,8 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Functor
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
-public import Abbrev.v1.Atlas.TensorCategories.code.RigidMonoidalDuality.Part2
+public import Instance.v1.Atlas.TensorCategories.code.RigidMonoidalDuality
+public import Abbrev.TensorCategories.TypeMax
 set_option maxHeartbeats 800000
 
 open CategoryTheory MonoidalCategory Limits MonoidalOpposite Opposite

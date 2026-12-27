@@ -13,7 +13,6 @@ namespace MetaMathlibExt
 /--
 [multigradedPoincarePolynomial_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/GradedAlgebra/MultigradedPoincarePolynomial.lean)
 -/
-@[path]
 theorem multigradedPoincarePolynomial_coeff
   {K : Type u} [Field K]
   {n : ℕ}
@@ -34,7 +33,7 @@ theorem multigradedPoincarePolynomial_coeff
 -- proof
   unfold multigradedPoincarePolynomial
   rw [AddMonoidAlgebra.coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
-  exact Int.GradedAlgebra.MultigradedPoincareCoefficients.main (data := data) (i := i) (α := α)
+  exact Int.GradedAlgebra.MultigradedPoincareCoefficients (data := data) (i := i) (α := α)
 
 end MetaMathlibExt
 

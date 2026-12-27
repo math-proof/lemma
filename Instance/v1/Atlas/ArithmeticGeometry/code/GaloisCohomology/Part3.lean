@@ -22,7 +22,7 @@ namespace GaloisCohomology
 
 namespace CrossedHom
 
-variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A]
+variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
 
 /-- Crossed homomorphisms form an additive commutative group under pointwise operations. -/
 instance : AddCommGroup (CrossedHom G A) where

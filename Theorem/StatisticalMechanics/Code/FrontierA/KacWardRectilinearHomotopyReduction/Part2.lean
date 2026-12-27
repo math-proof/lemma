@@ -40,9 +40,9 @@ theorem KWRectilinearPhaseHomotopy.angle_continuous
     rw [sub_ne_zero]
     exact (h.polygon t).vertex_injective.ne
       ((h.polygon t).add_one_ne_self k)
-  simpa only [Function.comp_apply] using
-    (Complex.continuousAt_arg_coe_angle hne).comp_continuousWithinAt
+  convert (Complex.continuousAt_arg_coe_angle hne).comp_continuousWithinAt
       (f := fun s ↦ (h.polygon s).edgeVector k) hedge
+  rfl
 
 
 theorem KWRectilinearPhaseHomotopy.phaseProduct_zero_eq_one
@@ -66,7 +66,7 @@ theorem KWRectilinearPhaseHomotopy.phaseProduct_zero_eq_one
   have hinvariant := kwLoopPhaseProduct_principal_homotopy
     angle (fun k : Fin m ↦ k) hcontinuous
   simpa only [kwLoopPhaseProduct, kwPrincipalHalfAnglePhase,
-    kwVectorTurnPhase, angle] using hinvariant
+    kwVectorTurnPhase, kwAngleTurnPhase, angle] using hinvariant
 
 
 theorem KWRectilinearPhaseHomotopy.source_phaseCycle_eq_neg_one

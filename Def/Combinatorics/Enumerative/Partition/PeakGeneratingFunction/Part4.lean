@@ -15,7 +15,8 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
-public import Abbrev.Combinatorics.Enumerative.Partition.PeakGeneratingFunction.Part2
+public import Def.Combinatorics.Enumerative.Partition.PeakGeneratingFunction.Part3
+public import Abbrev.MetaMathlibExt.Type.Nat.Nat
 
 @[expose] public section
 

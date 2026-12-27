@@ -1,4 +1,5 @@
 module
+import all Def.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 public import Theorem.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 public import Lemma.Int.GradedAlgebra.MultigradedPoincareFiniteSupport
 public import Theorem.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport.Part2
@@ -11,7 +12,7 @@ public section
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedPoincareFiniteSupport.lean -/
 noncomputable section
 
-namespace MetaMathlibExtTest
+namespace MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 def termFreeModule (i : ℕ) :
     letI : Module K ↥(resolution.complex.X i) :=
@@ -42,5 +43,5 @@ def resFree :
     change _ = 0
     exact Subsingleton.elim _ _
 
-end MetaMathlibExtTest
+end MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 end

@@ -4,6 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquar
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveClosure
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPolygonBridge.Part2
 public import Macro.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry
+public import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
 
 
 public section
@@ -18,7 +19,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Universality
 
-open StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
+open Nat StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
 
 open scoped Affine
 

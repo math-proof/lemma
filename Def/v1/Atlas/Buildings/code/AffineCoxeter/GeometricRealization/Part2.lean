@@ -15,7 +15,9 @@ public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.Basic
-public import Structure.v1.Atlas.Buildings.code.AffineCoxeter.GeometricRealization.Part2
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.GeometricRealization
+public import Structure.CoxeterComplexGeometricRealization.Type.TopologicalSpaceCarrier.Function_SetCarrier.SetCarrier
+public import Structure.AffineGeometricRealization.Function_FunctionEuclideanSpaceSReal.All_EqActionS.All_EqAction1.SetEuclideanSpaceReal.SetEuclideanSpaceReal.SetSetEuclideanSpaceReal
 
 @[expose] public section
 

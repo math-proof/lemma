@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheAmplitudeExchange
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
 

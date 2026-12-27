@@ -1,6 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.ZPlusModules.Part6
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Def.v1.Atlas.TensorCategories.code.ZPlusModules.Part4
+import Structure.ZPlusModule.IsZPlusDecomposition.All_Any_In.All_Function_Disjoint.All_Nonempty.All_IsActionClosed
 import Lemma.Category.Atlas.v1.TensorCategories.code.ZPlusModules
 
 

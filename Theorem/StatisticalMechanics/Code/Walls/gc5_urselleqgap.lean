@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part5
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Walls.gc5_urselleqgap
+import all Def.StatisticalMechanics.Code.Walls.ghc_urselleqgap
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -54,7 +59,9 @@ theorem gc5_ursell4_ghost_eq (β h : ℝ) (o x y : V) :
           - isingExpectation G β h (fun s => spin s o * spin s y)
               * isingExpectation G β h (fun s => spin s x)
           - isingExpectation G β h (fun s => spin s o)
-              * isingExpectation G β h (fun s => spin s x * spin s y) := rfl
+              * isingExpectation G β h (fun s => spin s x * spin s y) := by
+  unfold eg_ursell4_ghost
+  rfl
 
 
 theorem gc5_ursell3_eq_ursell4_ghost_sub (β h : ℝ) (o x y : V) :

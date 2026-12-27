@@ -86,7 +86,7 @@ public theorem PendingLayout.adjacentPair_geometry
   rcases hcover.pair_geometry with
     ⟨hleftBase, hleftNonnegative, hleftPositive, hadjacent,
       hrightNonnegative, hrightPositive, hrightEnd⟩
-  have htotal := hcover.totalLength
+  have htotal := List.Atlas.CPythonListsort.Code.Policy.PendingLayout hcover
   simp only [List.map_append, List.map_cons, List.sum_append, List.sum_cons] at htotal
   have hpairSpan : left.len.toNat + right.len.toNat ≤ scanned := by
     omega

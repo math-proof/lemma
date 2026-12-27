@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAntiferroelectricSeries.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexWidthFreeEnergy.Part4
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.Complex.AbelLimit

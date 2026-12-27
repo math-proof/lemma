@@ -32,7 +32,8 @@ public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
-public import Class.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part10
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part4
+public import Class.CategoryTheory.HasK0BimoduleStructure.Type.Category.MonoidalCategory.HasZeroMorphisms
 public import Instance.HasK0BimoduleStructure.Type
 @[expose] public section
 open scoped TensorProduct

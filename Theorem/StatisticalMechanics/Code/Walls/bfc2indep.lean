@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.Ergodicity
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
@@ -47,7 +48,7 @@ theorem bfc2_dependsOn_measurableSet_iSup {T : Set E}
         (inferInstance : MeasurableSpace Bool)) (i : E) i.2
   
   have hιM : @Measurable (↥T → Bool) (ConfigSpace E) inferInstance inferInstance ιf :=
-    measurable_pi_lambda ιf (fun e => by
+    measurable_pi_lambda (fun e => by
       by_cases h : e ∈ T
       · simp only [ιf, dif_pos h]; exact measurable_pi_apply _
       · simp only [ιf, dif_neg h]; exact measurable_const)

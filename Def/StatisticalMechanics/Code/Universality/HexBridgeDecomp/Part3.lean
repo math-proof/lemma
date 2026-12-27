@@ -19,6 +19,7 @@ namespace StatMech.Universality
 open List
 
 
+@[expose]
 def bridgeRecompose (bs : List HexBridge) : List (ℕ × ℤ) :=
   (bs.map HexBridge.rungs).flatten
 

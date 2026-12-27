@@ -1,7 +1,8 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
 public import Mathlib.Algebra.MvPolynomial.Monad
-public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveMorphisms.Part5
+public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveMorphisms.Part4
+public import Structure.ProjectiveRegularFunction.ProjectiveMorphism.ProjectiveRationalMap.IsMorphismToRatMap
 
 
 public section

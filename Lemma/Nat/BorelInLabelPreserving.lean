@@ -1,6 +1,11 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.Generalized.Part3
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.Generalized.Part2
+public import Structure.GeneralizedHecke.HeckeConvolutionIdentities.Type_RingHAlgH.Function.Function.Function_Function.Function_Function.All_EqMulCh_omega_Ch_weyl_Ch_full.All_EqMulCh_weyl_Ch_omega_Ch_full_OmegaConj
 open GeneralizedHecke GeneralizedHecke.OmegaConvolutionData GeneralizedHecke.HeckeConvolutionIdentities
 
 

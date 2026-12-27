@@ -25,7 +25,11 @@ public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Noetherian
 public import Mathlib.RingTheory.Finiteness.Defs
-public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part3
+public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory
+public import Class.CategoryTheory.ExactModuleCategory.QuasiFrobeniusProperty.Type.Category
+public import Instance.Injective.Type
+public import Instance.Projective.Type
+public import Class.CategoryTheory.ExactModuleCategory.ModuleRigidityCompat.Type.Category.MonoidalCategory.LeftRigidCategory.Type.Category.ExactModuleCategory
 
 @[expose] public section
 

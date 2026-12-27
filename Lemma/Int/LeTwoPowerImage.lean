@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.GroupTheory.TwoPowerRank.Part2
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Abbrev.AbelianGroup.Nat.Type
 open AbelianGroup
 public section
 

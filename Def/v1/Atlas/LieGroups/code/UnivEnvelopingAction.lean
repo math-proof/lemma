@@ -26,6 +26,7 @@ noncomputable section
 namespace UnivEnvelopingAction
 
 section ExtendToUEA
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {R : Type*} [CommRing R]
 

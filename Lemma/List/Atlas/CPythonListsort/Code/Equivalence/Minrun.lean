@@ -1,6 +1,8 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.CPythonListsort.Code.Equivalence.Minrun.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.CPythonListsort.Code.Equivalence.Minrun.Part2
+public section
 open CPythonListsort
 
 
@@ -9,7 +11,6 @@ namespace CPythonListsort
 /--
 [maxMinrun_msb](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 private lemma maxMinrun_msb : MAX_MINRUN.msb = false := by
   decide
 
@@ -20,7 +21,6 @@ namespace CPythonListsort
 /--
 [maxMinrun_toNat](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 private lemma maxMinrun_toNat : MAX_MINRUN.toNat = 64 := by
   decide
 
@@ -31,7 +31,6 @@ namespace CPythonListsort
 /--
 [shifted_slt_maxMinrun](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 private lemma shifted_slt_maxMinrun (x : PySSize) (exponent : Nat)
   (hx : x.Nonnegative) :
   (x.sshiftRight exponent).slt MAX_MINRUN = decide (x.toNat >>> exponent < 64) := by
@@ -51,7 +50,6 @@ namespace CPythonListsort
 /--
 [minrunExponentLoop_eq_spec](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 lemma minrunExponentLoop_eq_spec
   {fuel : Nat}
   {listSize : PySSize}
@@ -75,7 +73,6 @@ namespace CPythonListsort
 /--
 [minrunExponentSpecLoop_le](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 private lemma minrunExponentSpecLoop_le (fuel listSize exponent : Nat) :
   (minrunExponentSpecLoop fuel listSize exponent).1 ≤ exponent + fuel := by
   induction fuel generalizing exponent with
@@ -95,7 +92,6 @@ namespace CPythonListsort
 [one_shift32_toNat](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 has its mathematical power-of-two value.
 -/
-@[path]
 private lemma one_shift32_toNat {exponent : Nat} (hexponent : exponent < 32) :
   (((1 : BitVec 32) <<< exponent).toNat) = 2 ^ exponent := by
   have hpow : 2 ^ exponent < 2 ^ 32 :=
@@ -111,7 +107,6 @@ namespace CPythonListsort
 /--
 [one_shift_toNat](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 private lemma one_shift_toNat {exponent : Nat} (hexponent : exponent < 64) :
   (((1 : PySSize) <<< exponent).toNat) = 2 ^ exponent := by
   have hpow : 2 ^ exponent < 2 ^ 64 :=
@@ -128,7 +123,6 @@ namespace CPythonListsort
 [cIntMask_eq_fullMask](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 the mathematical `Py_ssize_t` mask used by the quotient/remainder specification.
 -/
-@[path]
 private lemma cIntMask_eq_fullMask {exponent : Nat}
   (hexponent : exponent < 32) :
   ((((1 : BitVec 32) <<< exponent) - 1).zeroExtend 64) =
@@ -155,7 +149,6 @@ namespace CPythonListsort
 /--
 [minrunInit_exponent_eq_spec](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 lemma minrunInit_exponent_eq_spec
   {listSize : PySSize}
 -- given
@@ -180,7 +173,6 @@ namespace CPythonListsort
 /--
 [minrunInit_eq_spec](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 lemma minrunInit_eq_spec
   {listSize : PySSize}
 -- given
@@ -208,7 +200,6 @@ namespace CPythonListsort
 /--
 [mask_toNat](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 private lemma mask_toNat {exponent : Nat} (hexponent : exponent < 32) :
   ((((1 : PySSize) <<< exponent) - 1).toNat) = 2 ^ exponent - 1 := by
   have honeToNat : (1 : PySSize).toNat = 1 := by decide
@@ -225,7 +216,6 @@ namespace CPythonListsort
 /--
 [cIntMinrunMask_toNat_lt_pow](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 lemma cIntMinrunMask_toNat_lt_pow
   {exponent : Nat} :
 -- imply
@@ -248,7 +238,6 @@ namespace CPythonListsort
 /--
 [minrunNext_eq_spec](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Equivalence/Minrun.lean)
 -/
-@[path]
 lemma minrunNext_eq_spec
   {state : MinrunState}
 -- given

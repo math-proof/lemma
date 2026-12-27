@@ -18,9 +18,9 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-section PrincipalCrossedHom
+section WeilChateletGroupReal
 
-variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
+open scoped Classical
 
 /-- The group structure on $E(\bar k)$ coming from the Weierstrass curve's affine point group law. -/
 noncomputable instance instAddCommGroupECurvePointsAlgClosure (k : Type*) [Field k]
@@ -28,4 +28,4 @@ noncomputable instance instAddCommGroupECurvePointsAlgClosure (k : Type*) [Field
     AddCommGroup (ECurvePointsAlgClosure k W) :=
   WeierstrassCurve.Affine.Point.instAddCommGroup (F := AlgebraicClosure k)
 
-end PrincipalCrossedHom
+end WeilChateletGroupReal

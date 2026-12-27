@@ -1,4 +1,7 @@
 module
+import all Def.Geometry.Convex.PickTheorem.Part10
+import all Def.Geometry.Convex.PickTheorem.Part9
+import all Def.Geometry.Convex.PickTheorem.Part8
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.Convex.Between
@@ -30,6 +33,18 @@ namespace MetaMathlibExt
 open Filter MeasureTheory
 
 open scoped Pointwise
+
+theorem pick_intMap_basisFun (u v : Fin 2 → ℤ) (i : Fin 2) :
+  pickIntMap u v ((Pi.basisFun ℤ (Fin 2)) i) = ![u, v] i := by
+  ext j
+  fin_cases i <;> fin_cases j <;>
+    simp [pickIntMap, pickIntMatrix, Matrix.toLin'_apply, Pi.basisFun_apply]
+
+theorem pick_sublatticeBasis_apply (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0)
+  (i : Fin 2) : (pickSublatticeBasis u v h i : Fin 2 → ℤ) = ![u, v] i := by
+  rw [pickSublatticeBasis, Module.Basis.map_apply]
+  change pickIntMap u v ((Pi.basisFun ℤ (Fin 2)) i) = ![u, v] i
+  rw [pick_intMap_basisFun]
 
 theorem pick_sublattice_index (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
     (pickSublattice u v).index = (pickDet u v).natAbs := by

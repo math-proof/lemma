@@ -24,14 +24,10 @@ setting $a_1 = a_2 = a_3 = 0$. -/
 def shortWeierstrassCurve {R : Type*} [CommRing R] (a₄ a₆ : R) : WeierstrassCurve R :=
   ⟨0, 0, 0, a₄, a₆⟩
 
-namespace shortWeierstrassCurve
-
-variable {R : Type*} [CommRing R] (a₄ a₆ : R)
-
 /-- **Definition 26.1.** The $j$-invariant of an elliptic curve $E$ over a field
 $k$, extracted from its underlying Weierstrass curve. -/
+@[expose]
 def EllipticCurveOver.jInvariant {k : Type*} [Field k] (E : EllipticCurveOver k) : k :=
   @WeierstrassCurve.j _ _ E.curve E.isElliptic
 
-end shortWeierstrassCurve
 end

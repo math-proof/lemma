@@ -18,11 +18,12 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace DiscreteValuation
+namespace PadicIntegers
 
-variable {R : Type*} [CommRing R] (v : DiscreteValuation R)
+variable (p : ℕ) [Fact p.Prime]
 
 /-- Reducible alias for the commutative ring structure on $\mathbb{Z}_p$. -/
-@[reducible] def padicInt_commRing : CommRing ℤ_[p] := inferInstance
+@[reducible]
+noncomputable def padicInt_commRing : CommRing ℤ_[p] := inferInstance
 
-end DiscreteValuation
+end PadicIntegers

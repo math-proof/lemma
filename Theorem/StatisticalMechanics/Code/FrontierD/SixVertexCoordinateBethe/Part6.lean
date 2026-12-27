@@ -1,4 +1,9 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPerron.Part9

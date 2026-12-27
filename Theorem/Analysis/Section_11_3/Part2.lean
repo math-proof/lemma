@@ -1,4 +1,8 @@
 module
+import all Theorem.Analysis.Section_11_2.Part5
+public import Theorem.Analysis.Section_11_1.Part10
+public import Theorem.Analysis.Section_11_1.Part8
+public import Theorem.Analysis.Section_11_2.Part2
 public import Mathlib
 public import Theorem.Analysis.Section_9_6
 public import Theorem.Analysis.Section_11_2.Part6
@@ -33,13 +37,56 @@ theorem lower_integral_congr {f g:ℝ → ℝ} {I: BoundedInterval} (h: Set.EqOn
   lower_integral f I = lower_integral g I := by
   simp [lower_integral]; congr! 2; ext; simp; grind
 
-lemma integral_bound_upper_of_bounded {f:ℝ → ℝ} {M:ℝ} {I: BoundedInterval} (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) : M * |I|ₗ ∈ (PiecewiseConstantOn.integ · I) '' {g | MajorizesOn g f I ∧ PiecewiseConstantOn g I} := by
+theorem ConstantOn.piecewiseConstantOn {f : ℝ → ℝ} {I : BoundedInterval}
+    (h : ConstantOn f I) : PiecewiseConstantOn f I := by
+  refine ⟨⊥, ?_⟩
+  intro J hJ
+  change J ∈ (⊥ : Partition I).intervals at hJ
+  rw [Partition.intervals_of_bot, Finset.mem_singleton] at hJ
+  exact hJ.symm ▸ h
+
+theorem PiecewiseConstantOn.integ_const (c : ℝ) (I : BoundedInterval) :
+    integ (fun _ => c) I = c * I.length := by
+  have h : PiecewiseConstantWith (fun _ => c) (⊥ : Partition I) :=
+    fun _ _ => ConstantOn.of_const' c _
+  rw [integ_def h, PiecewiseConstantWith.integ, Partition.intervals_of_bot, Finset.sum_singleton]
+  by_cases hn : (I : Set ℝ).Nonempty
+  · rw [ConstantOn.const_eq hn (c := c) (fun _ _ => rfl)]
+  · simp [length_of_empty_set (Set.not_nonempty_iff_eq_empty.mp hn)]
+
+theorem PiecewiseConstantOn.integ_mono {f g : ℝ → ℝ} {I : BoundedInterval}
+    (h : ∀ x ∈ (I : Set ℝ), f x ≤ g x)
+    (hf : PiecewiseConstantOn f I) (hg : PiecewiseConstantOn g I) :
+    integ f I ≤ integ g I := by
+  obtain ⟨P, hp⟩ := hf
+  obtain ⟨Q, hq⟩ := hg
+  have both : ∀ J ∈ (max P Q).intervals, ConstantOn f (J : Set ℝ) ∧ ConstantOn g (J : Set ℝ) := by
+    intro J hJ
+    change J ∈ P.intervals.image₂ (fun A B => A ∩ B) Q.intervals at hJ
+    obtain ⟨A, hA, B, hB, rfl⟩ := Finset.mem_image₂.mp hJ
+    obtain ⟨c, hc⟩ := hp A hA
+    obtain ⟨d, hd⟩ := hq B hB
+    exact ⟨⟨c, fun x => hc ⟨x.1, ((mem_inter A B x.1).mp x.2).1⟩⟩,
+      ⟨d, fun x => hd ⟨x.1, ((mem_inter A B x.1).mp x.2).2⟩⟩⟩
+  have hf' : PiecewiseConstantWith f (max P Q) := fun J hJ => (both J hJ).1
+  have hg' : PiecewiseConstantWith g (max P Q) := fun J hJ => (both J hJ).2
+  rw [integ_def hf', integ_def hg']
+  apply Finset.sum_le_sum
+  intro J hJ
+  by_cases hn : (J : Set ℝ).Nonempty
+  · obtain ⟨x, hx⟩ := hn
+    rw [← (hf' J hJ).eq hx, ← (hg' J hJ).eq hx]
+    exact mul_le_mul_of_nonneg_right
+      (h x ((subset_iff _ _).mp ((max P Q).contains J hJ) hx)) J.length_nonneg
+  · simp [length_of_empty_set (Set.not_nonempty_iff_eq_empty.mp hn)]
+
+lemma integral_bound_upper_of_bounded {f:ℝ → ℝ} {M:ℝ} {I: BoundedInterval} (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) : M * I.length ∈ (PiecewiseConstantOn.integ · I) '' {g | MajorizesOn g f I ∧ PiecewiseConstantOn g I} := by
   simp
   refine' ⟨ fun _ ↦ M , ⟨ ⟨ _, _ ⟩, PiecewiseConstantOn.integ_const _ _ ⟩ ⟩
   . grind [abs_le']
   apply (ConstantOn.of_const (c := M) _).piecewiseConstantOn; simp
 
-lemma integral_bound_lower_of_bounded {f:ℝ → ℝ} {M:ℝ} {I: BoundedInterval} (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) : -M * |I|ₗ ∈ (PiecewiseConstantOn.integ · I) '' {g | MinorizesOn g f I ∧ PiecewiseConstantOn g I} := by
+lemma integral_bound_lower_of_bounded {f:ℝ → ℝ} {M:ℝ} {I: BoundedInterval} (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) : -M * I.length ∈ (PiecewiseConstantOn.integ · I) '' {g | MinorizesOn g f I ∧ PiecewiseConstantOn g I} := by
   simp
   refine' ⟨ fun _ ↦ -M , ⟨ ⟨ _, _ ⟩, by convert PiecewiseConstantOn.integ_const _ _ using 1; simp ⟩ ⟩
   . grind [abs_le']
@@ -71,7 +118,7 @@ lemma integral_bound_above {f:ℝ → ℝ} {I: BoundedInterval} (h: BddOn f I) :
 
 /-- Lemma 11.3.3.  The proof has been reorganized somewhat from the textbook. -/
 lemma le_lower_integral {f:ℝ → ℝ} {I: BoundedInterval} {M:ℝ} (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) :
-  -M * |I|ₗ ≤ lower_integral f I :=
+  -M * I.length ≤ lower_integral f I :=
   le_csSup (integral_bound_above (BddOn.of_bounded h)) (integral_bound_lower_of_bounded h)
 
 lemma lower_integral_le_upper {f:ℝ → ℝ} {I: BoundedInterval} (h: BddOn f I) :
@@ -83,7 +130,7 @@ lemma lower_integral_le_upper {f:ℝ → ℝ} {I: BoundedInterval} (h: BddOn f I
   solve_by_elim [integral_bound_lower_le_upper]
 
 lemma upper_integral_le {f:ℝ → ℝ} {I: BoundedInterval} {M:ℝ} (h: ∀ x ∈ (I:Set ℝ), |f x| ≤ M) :
-  upper_integral f I ≤ M * |I|ₗ :=
+  upper_integral f I ≤ M * I.length :=
   csInf_le (integral_bound_below (BddOn.of_bounded h)) (integral_bound_upper_of_bounded h)
 
 lemma upper_integral_le_integ {f g:ℝ → ℝ} {I: BoundedInterval} (hf: BddOn f I)
