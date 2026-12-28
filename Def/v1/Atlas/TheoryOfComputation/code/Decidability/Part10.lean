@@ -18,7 +18,8 @@ public import Mathlib.Data.Fintype.Prod
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Notation.v1.Atlas.TheoryOfComputation.code.Reductions
-public import Instance.v1.Atlas.TheoryOfComputation.code.Decidability.Part3
+public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part9
+public import Instance.Fintype.BoundedConfig
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ variable {Γ : Type}
 
 namespace LBADecidability
 
-open TuringMachine
+open _root_.TuringMachine
 
 variable {Γ : Type}
 

@@ -16,6 +16,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Sharpness
 
+@[expose]
 def shbK4SelectsDirect03 (A : Finset shbK4Edge) : Prop :=
   shbK4Boundary A = {0, 3} ∧
     shbK4Edge.e03 ∈ A ∧

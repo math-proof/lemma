@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.Magnetization.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.BetacPc
+import all Def.StatisticalMechanics.Code.IsingFK.BetacPc.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.EsInfinite
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.Q2.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsInfinite.Part2
 public import Theorem.StatisticalMechanics.Code.IsingFK.MagPercoIdBox.Part3

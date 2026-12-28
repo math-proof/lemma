@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.CoxeterProperties
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Lemma.List.All.of.All.IsChain.Ne
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
@@ -26,6 +27,34 @@ variable {V : Type*} [DecidableEq V]
 
 
 namespace ChamberComplex
+
+/-- *Tits forward construction*: from a thin chamber complex with sufficient foldings, build a
+generator set and labelling $\varphi : \text{chambers} \to W$ satisfying the involution, no-product,
+surjectivity, deletion, bijectivity, adjacency-correspondence and facet-sharing properties — the
+data needed to recognize $K$ as a Coxeter complex. -/
+theorem tits_forward_construction
+    (K : ChamberComplex V)
+    (hThin : K.IsThin)
+    (hSF : AptIsCoxeterProof.HasSufficientFoldings K) :
+    ∃ (B : Type) (W : Type) (_ : Group W)
+      (gen : B → W)
+      (φ : Finset V → W),
+      (∀ s, gen s * gen s = 1) ∧
+      (∀ s t, s ≠ t → gen s * gen t ≠ 1) ∧
+      (Subgroup.closure (Set.range gen) = ⊤) ∧
+      (CoxeterSystemFromDeletion.SatisfiesDeletionConditionGen gen) ∧
+      (∀ C, K.toSimplicialComplex.IsMaximal C →
+        ∀ D, K.toSimplicialComplex.IsMaximal D → φ C = φ D → C = D) ∧
+      (∀ w : W, ∃ C, K.toSimplicialComplex.IsMaximal C ∧ φ C = w) ∧
+      (∀ C C', K.toSimplicialComplex.Adjacent C C' →
+        ∃ s, φ C' = φ C * gen s) ∧
+      (∀ C C' s, K.toSimplicialComplex.IsMaximal C →
+        K.toSimplicialComplex.IsMaximal C' →
+        φ C' = φ C * gen s → K.toSimplicialComplex.Adjacent C C') ∧
+      (∀ F C, K.toSimplicialComplex.IsFacet F C →
+        K.toSimplicialComplex.IsMaximal C →
+        ∃ D, D ≠ C ∧ K.toSimplicialComplex.IsMaximal D ∧
+          K.toSimplicialComplex.IsFacet F D) := by sorry
 
 /-- Converse of the characterization: a thin chamber complex with sufficient foldings is a
 Coxeter complex. -/

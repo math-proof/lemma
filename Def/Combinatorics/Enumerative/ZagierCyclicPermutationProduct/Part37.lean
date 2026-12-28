@@ -26,7 +26,10 @@ namespace MetaMathlibExt
 noncomputable def zagOddMarkedDepthFiberEquiv
     (n : ℕ) (hn : 0 < n) (k l : ℕ) (d : Fin n) :
     {q : ZagOddMarkedConfigBy n hn k l //
-        (⟨q.1.marks.depth, q.1.marks.depth_lt⟩ : Fin n) = d} ≃
+        (⟨q.1.marks.depth, by
+          have hlen := q.1.marks.nodup_toList.length_le_card
+          rw [q.1.marks.length_toList, Fintype.card_fin] at hlen
+          omega⟩ : Fin n) = d} ≃
       Σ c : ZagPlaneConfigBy n hn (k + 2 * (d.val + 1)) l,
         {m : Σ root, ZagOddMarks c.1.1.1 c.1.2 root //
           m.2.depth = d.val} where
@@ -60,7 +63,10 @@ noncomputable def zagOddMarkedConfigByEquivDepthDecomposition
     ZagOddMarkedConfigBy n hn k l ≃
       ZagMarkedDepthDecomposition n hn k l := by
   let depthIndex : ZagOddMarkedConfigBy n hn k l → Fin n := fun q =>
-    ⟨q.1.marks.depth, q.1.marks.depth_lt⟩
+    ⟨q.1.marks.depth, by
+      have hlen := q.1.marks.nodup_toList.length_le_card
+      rw [q.1.marks.length_toList, Fintype.card_fin] at hlen
+      omega⟩
   exact (Equiv.sigmaFiberEquiv depthIndex).symm.trans
     (Equiv.sigmaCongrRight fun d => zagOddMarkedDepthFiberEquiv n hn k l d)
 

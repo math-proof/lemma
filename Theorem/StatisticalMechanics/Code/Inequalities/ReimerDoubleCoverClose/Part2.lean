@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompressionClose.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerIterationClose.Part4
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose.Part2
@@ -25,11 +26,11 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma bfly_fst (wit : ConfigSpace α → (α → Bool)) (p : ConfigSpace α × ConfigSpace α) :
-    (bfly wit p).1 = bglue (wit p.1) p.1 p.2 := rfl
+    (bfly wit p).1 = bglue (wit p.1) p.1 p.2 := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma bfly_snd (wit : ConfigSpace α → (α → Bool)) (p : ConfigSpace α × ConfigSpace α) :
-    (bfly wit p).2 = bglue (wit p.1) p.2 p.1 := rfl
+    (bfly wit p).2 = bglue (wit p.1) p.2 p.1 := by rfl
 
 
 end StatMech

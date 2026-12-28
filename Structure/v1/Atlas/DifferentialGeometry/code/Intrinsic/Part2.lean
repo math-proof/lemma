@@ -23,6 +23,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Def.v1.Atlas.DifferentialGeometry.code.Intrinsic.Part3
+public import Structure.ChristoffelSymbols.GaussBonnetTorus.RiemannianMetric.SetFunctionFin_Real.IsOpenDomain.Nonempty.FunctionFunction_RealMatrix_Fin.ContDiffOnReal.All_EqT.All_PosDef
 
 
 public noncomputable section
@@ -37,15 +38,6 @@ namespace GaussBonnetTorus
 
 open MeasureTheory MovingFrame
 open scoped Matrix.Norms.Elementwise
-
-structure RiemannianMetric (n : ℕ) where
-  domain : Set (Fin n → ℝ)
-  domain_open : IsOpen domain
-  domain_nonempty : domain.Nonempty
-  G : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ
-  smooth : ContDiffOn ℝ ⊤ G domain
-  symmetric : ∀ x ∈ domain, (G x)ᵀ = G x
-  posDef : ∀ x ∈ domain, (G x).PosDef
 
 end GaussBonnetTorus
 

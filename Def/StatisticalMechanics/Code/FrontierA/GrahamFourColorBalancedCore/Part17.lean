@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 noncomputable def leftFiberToRowData (ends : ι → Sym2 W) (m : Finset ι)
     (j k l zero : W) : leftFiber ends m {j, k} {k, l} k zero →
       leftRowData ends m j k l zero := fun c => by
@@ -75,6 +76,7 @@ noncomputable def leftFiberToRowData (ends : ι → Sym2 W) (m : Finset ι)
     ⟨⟨colorClass m c.1 0, hC0, c.2.1⟩,
       ⟨colorClass m c.1 2, hC2, c.2.2.2.1⟩⟩⟩
 
+@[expose]
 noncomputable def rowDataToLeftFiber (ends : ι → Sym2 W) (m : Finset ι)
     (j k l zero : W) : leftRowData ends m j k l zero →
       leftFiber ends m {j, k} {k, l} k zero := fun d => by

@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation.Part2
 open Finset Filter Topology
 
@@ -85,7 +92,7 @@ theorem sixVertexBetheL_phase_mul_one_sub_pow_tendsto
   have hne : ∀ᶠ eps in nhdsWithin (0 : Real)
       (Set.singleton (0 : Real))ᶜ, eps ≠ 0 := by
     filter_upwards [self_mem_nhdsWithin] with eps heps
-    simpa using heps
+    exact heps
   filter_upwards [hne, mem_inf_of_left (Ioo_mem_nhds
       (neg_lt_zero.mpr Real.pi_pos) Real.pi_pos)] with eps hneps heps
   rw [sixVertexBetheL_mul_one_sub_pow
@@ -117,7 +124,7 @@ theorem sixVertexBetheM_phase_mul_one_sub_pow_tendsto
   have hne : ∀ᶠ eps in nhdsWithin (0 : Real)
       (Set.singleton (0 : Real))ᶜ, eps ≠ 0 := by
     filter_upwards [self_mem_nhdsWithin] with eps heps
-    simpa using heps
+    exact heps
   filter_upwards [hne, mem_inf_of_left (Ioo_mem_nhds
       (neg_lt_zero.mpr Real.pi_pos) Real.pi_pos)] with eps hneps heps
   rw [sixVertexBetheM_mul_one_sub_pow

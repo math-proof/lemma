@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BKArmSelectorClose
+import all Def.StatisticalMechanics.Code.Percolation.RootedForestPeelClose.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

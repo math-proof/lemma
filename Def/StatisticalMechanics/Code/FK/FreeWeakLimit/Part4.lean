@@ -34,6 +34,7 @@ open StatMech.Lattice StatMech.IsingFK
 variable {d : ℕ}
 
 
+@[expose]
 def OutsideOnlyCompFree (d n : ℕ) (ψ : ConfigSpace (Sym2 (boxVerts d (n+1)))) : Type :=
   {c : (outsideOpenGraph d n ψ).ConnectedComponent // IsOutsideOnlyFree d n ψ c}
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IntegralDecayClose.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 open MeasureTheory Filter Topology BoundedContinuousFunction SimpleGraph Set

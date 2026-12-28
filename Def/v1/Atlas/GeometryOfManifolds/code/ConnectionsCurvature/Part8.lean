@@ -21,7 +21,9 @@ public import Mathlib.Tactic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
-public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part6
+public import Def.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
+public import Structure.HolomorphicVectorBundle.All_FunctionBundleValuedFormsS.All_EqDbar_E_AddDbar_ES.All_EqDbar_EDbar_E_0
+public import Structure.DolbeaultCohomologyWithCoefficients.BundleValuedForms.EqDbarE_Representative0
 
 @[expose] public section
 

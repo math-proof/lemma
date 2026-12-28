@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part4
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -40,6 +41,8 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+
+variable {V : Type*} {G : SimpleGraph V}
 
 attribute [instance] ComponentTrailCover.edge_finite
 

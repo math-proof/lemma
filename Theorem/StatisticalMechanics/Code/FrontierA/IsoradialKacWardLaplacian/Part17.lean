@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part17
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part18
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialCellularRibbonDuality.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part18
 

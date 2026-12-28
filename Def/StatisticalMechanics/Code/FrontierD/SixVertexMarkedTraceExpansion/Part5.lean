@@ -23,7 +23,7 @@ open Polynomial
 
 
 noncomputable def sixVertexMarkedFugacityPolynomial
-    (N M k : Nat) : Real[X] :=
+    (N M k : Nat) : Polynomial Real :=
   ∑ n ∈ Finset.range (N + 1),
     Polynomial.monomial n (sixVertexMarkedSectorTraceCoefficient N M n k)
 

@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentCompactness
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7

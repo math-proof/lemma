@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Walls.gc15core
+import all Def.StatisticalMechanics.Code.Walls.gc16core.Part4
+import all Def.StatisticalMechanics.Code.Walls.gc19switching
+import all Def.StatisticalMechanics.Code.Walls.gc19switching.Part2
+import all Def.StatisticalMechanics.Code.Walls.ghc_urselleqgap
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc16core.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7core
@@ -124,11 +132,12 @@ theorem gc19_tpsum_secondSlot_directSwitch (β : ℝ) (J : Sym2 V → ℝ) (m : 
       = sources S (ofEdgeFun S K.1.2) ∆ srcP P :=
     gc19_ref2_sources S m P K hPE (hPodd K)
   have hw := gc19_ref2_weight S β J m P K
-  rw [hsrc]
+  simp only [hsrc]
   by_cases hB : sources S (ofEdgeFun S K.1.2) = B
   · rw [if_pos hB,
       if_pos (show sources S (ofEdgeFun S K.1.2) ∆ srcP P = B ∆ srcP P from by rw [hB]),
       mul_assoc, mul_assoc, hw]
+    by_cases hA : sources S (ofEdgeFun S K.1.1) = A <;> simp only [hA, ↓reduceIte]
   · have hBne : sources S (ofEdgeFun S K.1.2) ∆ srcP P ≠ B ∆ srcP P := by
       intro hh; exact hB (symmDiff_left_injective (srcP P) hh)
     rw [if_neg hB, if_neg hBne]; ring

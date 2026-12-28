@@ -11,7 +11,8 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
-public import Structure.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part2
+public import Theorem.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part3
+public import Structure.ShortWeierstrassCurve.VeluDeg2Data.Type.EqAddAddPow_3MulA
 open Polynomial
 open scoped Polynomial.Bivariate
 
@@ -28,15 +29,9 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
-
 namespace VeluDeg2Data
 
-variable {E : ShortWeierstrassCurve k} (d : VeluDeg2Data E)
+variable {k : Type*} [CommRing k] {E : ShortWeierstrassCurve k} (d : VeluDeg2Data E)
 
 /-- Vélu parameter $t = 3 x_0^2 + A$. -/
 def t : k := 3 * d.x₀ ^ 2 + E.A
@@ -66,5 +61,4 @@ def phi_y_numer_factor (x : k) : k := (x - d.x₀) ^ 2 - d.t
 def phi_y_denom (x : k) : k := (x - d.x₀) ^ 2
 
 end VeluDeg2Data
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

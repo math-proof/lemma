@@ -50,7 +50,11 @@ public import Structure.Geodesics.ComparisonTriangle.EuclideanSpaceRealFin2.Eucl
 public import Class.v1.Atlas.DifferentialGeometry.code.Geodesics
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
 public import Def.v1.Atlas.DifferentialGeometry.code.Intrinsic.Part4
-public import Structure.v1.Atlas.DifferentialGeometry.code.Manifolds.Part6
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds.Part5
+public import Structure.Hypersurface.IsTangentCurve.Eq.HasDerivAt.All_In
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic

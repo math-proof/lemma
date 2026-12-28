@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelector.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2CutResummation.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain
@@ -39,7 +46,7 @@ theorem toPath_mapLe
     (s.toPath K hK).1.support
   rw [Walk.support_mapLe_eq_support]
   change (s.2.2.1.transfer H hH).support = (s.2.2.1.transfer K hK).support
-  rw [Walk.support_transfer, Walk.support_transfer]
+  erw [Walk.support_transfer, Walk.support_transfer]
 
 theorem amplitude_antitone_of_domainResummation
     (β : ℝ) (J : Sym2 V → ℝ) (hresum : LocalDomainResummation β J)

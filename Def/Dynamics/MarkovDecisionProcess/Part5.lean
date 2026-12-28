@@ -1,7 +1,8 @@
 module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Def.Dynamics.MarkovRewardProcess.Part4
-public import Structure.Dynamics.MarkovDecisionProcess.Part2
+public import Def.Dynamics.MarkovDecisionProcess.Part4
+public import Structure.FiniteMDP.MDPSpec.Function_ProbabilityMeasure.AndStochasticIrreducible_AperiodicKernelMatInducedChain_Pi.AndLe0_Lt_1
 open MeasureTheory ProbabilityTheory
 
 

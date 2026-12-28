@@ -50,8 +50,14 @@ noncomputable def IsCycle.finLengthEquivSupport {c : G.Walk x x}
     rw [List.length_dropLast, c.length_support]
     omega
   let eSupport : {v // v ∈ c.support.dropLast} ≃ {v // v ∈ c.support} := {
-    toFun := fun v ↦ ⟨v, (hc.mem_dropLast_support_iff v).mp v.property⟩
-    invFun := fun v ↦ ⟨v, (hc.mem_dropLast_support_iff v).mpr v.property⟩
+    toFun := fun v ↦ ⟨v, List.mem_of_mem_dropLast v.property⟩
+    invFun := fun v ↦ ⟨v, by
+      apply c.tail_support_perm_dropLast_support.mem_iff.mp
+      obtain ⟨v, hv⟩ := v
+      change v ∈ c.support.tail
+      obtain rfl | hv := List.mem_cons.mp (c.cons_tail_support ▸ hv)
+      · exact c.end_mem_tail_support hc.not_nil
+      · exact hv⟩
     left_inv := fun _ ↦ Subtype.ext rfl
     right_inv := fun _ ↦ Subtype.ext rfl }
   exact (finCongr hlength.symm).trans

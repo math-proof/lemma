@@ -9,7 +9,10 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.Trace
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+public import Mathlib.RingTheory.Grassmannian
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+public import Instance.Finite.Type.TautologicalQuotient
+public import Instance.Projective.Type.TautologicalQuotient
 public import Abbrev.Type.Grassmannian.Nat.Type.Type
 
 public section

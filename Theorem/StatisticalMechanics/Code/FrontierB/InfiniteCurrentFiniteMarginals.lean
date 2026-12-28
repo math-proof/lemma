@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentFiniteMarginals
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part8
 public import Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentFiniteMarginals
 open Filter MeasureTheory Topology
@@ -62,7 +65,8 @@ theorem WeakCurrentConverges.marginal_apply {E : Type*} [Countable E]
   have heq (rho : ProbabilityMeasure (InfiniteCurrentConfig E)) :
       currentMarginal rho S A = rho (currentCylinder S A) := by
     unfold currentMarginal currentCylinder
-    exact ProbabilityMeasure.map_apply rho _ MeasurableSet.of_discrete
+    exact ProbabilityMeasure.map_apply rho (continuous_restrictCurrent S).measurable.aemeasurable
+      MeasurableSet.of_discrete
   simpa only [heq] using h.cylinder S A
 
 
@@ -77,7 +81,7 @@ theorem currentMarginal_map_restrict₂ {E : Type*} [Countable E]
     (mu : ProbabilityMeasure (InfiniteCurrentConfig E)) {S T : Finset E}
     (hTS : T ⊆ S) :
     (currentMarginal mu S).map
-        (Finset.measurable_restrict₂ (X := fun _ : E => ℕ) hTS).aemeasurable =
+        (Finset.restrict₂ (π := fun _ : E => ℕ) hTS) =
       currentMarginal mu T := by
   apply ProbabilityMeasure.toMeasure_injective
   simp only [currentMarginal, ProbabilityMeasure.toMeasure_map]
@@ -99,8 +103,8 @@ theorem ProbabilityMeasure.ext_of_currentMarginal_eq {E : Type*} [Countable E]
     obtain ⟨S, A, hA, rfl⟩ := hC
     have hmarg := congrArg
       (fun rho : ProbabilityMeasure (↑S → ℕ) => (rho : Measure (↑S → ℕ)) A) (h S)
-    simpa only [currentMarginal_apply, currentCylinder, cylinder,
-      Finset.restrict] using hmarg
+    rw [currentMarginal_apply, currentMarginal_apply] at hmarg
+    exact hmarg
   · rw [measure_univ, measure_univ]
 
 theorem ProbabilityMeasure.ext_iff_currentMarginal_eq {E : Type*} [Countable E]

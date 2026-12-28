@@ -15,10 +15,11 @@ public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
 public import Structure.Symplectomorphism.DFSMorphism_VF₁_VF₂.DFSMorphism_VF₂_VF₁.All_EqPullbackInvMorphismPullbackToMorphism.All_EqPullbackToMorphismPullbackInvMorphism.EqPullbackToMorphism_Ω
 public import Structure.IsSymplecticSubmanifold.InjectiveFun_ΙInst_W_Pullback_Ω
 public import Structure.IsLagrangianSubmanifold.EqPullback_Ω_0.EqMul2DimLDimM
-public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
+public import Structure.GraphSetup.DFSMorphism_VF_P_VF₁.DFSMorphism_VF_P_VF₂.DFSMorphism_VF₁_VF₂.DFSMorphism_VF₁_VF_P.Nat.Nat.EqDimM₁DimM₂.All_EqPullback_Pullback.All_EqPullbackS
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part2
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields
+public import Structure.HamiltonianFlow.FunctionRealDFSMorphism_VF.All_EqPullback.All_Function.All_Eq_Pullback_LInstXHv.All_ImpAllS_Eq.All_EqPullback_Pullback.All_EqPullback_Pullback
 
 @[expose] public section
 

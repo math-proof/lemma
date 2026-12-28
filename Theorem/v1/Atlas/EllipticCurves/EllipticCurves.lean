@@ -62,7 +62,12 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.WeierstrassP
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.WeierstrassPOrder
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.WeilPairing
 public import Def.v1.Atlas.EllipticCurves.code.AlgebraicNumbers
-public import Structure.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part2
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.Finite.Polynomial
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.Algebra.Polynomial.Div
+public import Def.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part3
+public import Structure.BerlekampRabin.IsIrreducibleFactorization.All_IrreducibleFactors.Eq_Prod_PowFactors_Multiplicities.All_Lt0Multiplicities.All_Imp_NotAssociatedFactorsS
 public import Def.v1.Atlas.EllipticCurves.code.CMDefinition
 public import Abbrev.v1.Atlas.EllipticCurves.code.CMFieldOfDefinition
 public import Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part7
@@ -81,7 +86,10 @@ public import Def.v1.Atlas.EllipticCurves.code.ECM.Part3
 public import Def.v1.Atlas.EllipticCurves.code.EisensteinSeries
 public import Def.v1.Atlas.EllipticCurves.code.EllipticFunction.Part3
 public import Inductive.v1.Atlas.EllipticCurves.code.EndAlgClassification
-public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.RingInvo
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgebra.Part4
+public import Instance.AddCommGroup.EndomorphismAlgebra
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Span.Defs

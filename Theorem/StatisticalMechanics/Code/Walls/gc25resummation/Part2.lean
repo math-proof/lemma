@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc25resummation
+import all Def.StatisticalMechanics.Code.Walls.gc25resummation.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc24deltabridge.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc15core.Part5

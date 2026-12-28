@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part4
 public import Theorem.v1.Atlas.Buildings.code.Reflection.WallSeparationCorollary
-public import Structure.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part2
+public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part2
+public import Structure.AffineWeylGroupData.Set.All_Ne_0.All_ImpIn_RootsOrEqS.SubgroupSimeq.AddSubgroup.All_In_CorootLattice
 
 @[expose] public section
 

@@ -20,6 +20,7 @@ public import Theorem.v1.Atlas.EllipticCurves.code.IsogenyKernels
 
 open Polynomial
 
+variable {k : Type*} [Field k]
 variable {E : ShortWeierstrassCurve k}
 
 
@@ -39,7 +40,7 @@ noncomputable def φ_y_coeff (x : k) : k := ((x - d.x₀) ^ 2 - d.t) / (x - d.x�
 /-- The (generator of the) Vélu degree-2 kernel: the $2$-torsion point $(x_0, 0)$
 on $E$. -/
 def kernelPoint : AffinePoint E :=
-  ⟨d.x₀, 0, d.kernel_point_on_curve⟩
+  ⟨d.x₀, 0, by simpa using d.is_root.symm⟩
 
 end VeluDeg2Data
 

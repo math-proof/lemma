@@ -6,14 +6,13 @@ public import Theorem.v1.Atlas.Buildings.code.Building.AptFoldingFromRetraction
 
 public section
 
-open AptFoldingFromRetraction
+namespace AptFoldingFromRetraction
 open scoped Classical
 
 
 /--
 [exists_canonical_retraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AptFoldingFromRetraction.lean)
 -/
-@[path]
 lemma exists_canonical_retraction
   {V : Type}
   [DecidableEq V]
@@ -28,7 +27,7 @@ lemma exists_canonical_retraction
 -- proof
   have hC_K := b.apartmentSystem.maximal_in_apt_is_maximal A hA C hC
   obtain ⟨ρ, hρ_simp, hρ_fix, _, hρ_iso, _⟩ :=
-    _root_.exists_canonical_retraction b A hA C hC.1 hC_K
+    _root_.exists_canonical_retraction hA hC.1 hC_K
   have img_eq : ∀ s ∈ A.faces, s.image ρ = s := by
     intro s hs; ext v; simp only [Finset.mem_image]
     exact ⟨fun ⟨w, hw, he⟩ => he ▸ (hρ_fix w ⟨s, hs, hw⟩).symm ▸ hw,
@@ -180,7 +179,7 @@ private lemma thin_unique_other_chamber
 -- imply
   D₁ = D₂ :=
 -- proof
-  ExistsUnique.unique (apt_is_thin b A hA F C hF_C hC_max)
+  ExistsUnique.unique (apt_is_thin hA F C hF_C hC_max)
     ⟨hD₁_ne, hF_D₁, hD₁_max⟩ ⟨hD₂_ne, hF_D₂, hD₂_max⟩
 
 
@@ -205,7 +204,7 @@ private lemma apt_chamber_with_facet_is_C_or_C'
   by_cases hD_eq_C : D = C
   · left; exact hD_eq_C
   · right
-    have hF₀_D := apt_facet_of_maximal_containing b A hA hC_max hD_max hF₀_C hF₀_sub_D
+    have hF₀_D := apt_facet_of_maximal_containing hA hC_max hD_max hF₀_C hF₀_sub_D
     exact (thin_unique_other_chamber hA hC_max hF₀_C hC'_max hne.symm hF₀_C'
       hD_max hD_eq_C hF₀_D).symm
 
@@ -276,4 +275,4 @@ private lemma third_chamber_from_thickness_eq
 
 
 -- created on 2026-10-24
-end
+end AptFoldingFromRetraction

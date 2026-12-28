@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Def.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel
@@ -25,12 +27,12 @@ variable {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
 omit [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W] in
 @[simp]
 theorem isingCfgEquiv_apply (σ : V ≃ W) (ω : ConfigSpace W) (x : V) :
-    isingCfgEquiv σ ω x = ω (σ x) := rfl
+    isingCfgEquiv σ ω x = ω (σ x) := by rfl
 
 omit [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W] in
 @[simp]
 theorem spin_isingCfgEquiv (σ : V ≃ W) (ω : ConfigSpace W) (x : V) :
-    spin (isingCfgEquiv σ ω) x = spin ω (σ x) := rfl
+    spin (isingCfgEquiv σ ω) x = spin ω (σ x) := by rfl
 
 omit [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W] in
 @[simp]

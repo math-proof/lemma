@@ -23,7 +23,7 @@ open Polynomial
 
 
 noncomputable def sixVertexShiftedSectorTracePolynomial
-    (N M n : Nat) : Real[X] :=
+    (N M n : Nat) : Polynomial Real :=
   Matrix.trace (sixVertexShiftedSectorTransferPolynomial N n ^ M)
 
 end

@@ -2,7 +2,11 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.Faces
-public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion.Part2
+public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part3
+public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeFiniteParabolic.Part4
+public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
+public import Instance.ChamberChasingProperty.Type
 open Finset BigOperators CoxeterGroup TitsCone AffineCoxeterFaces
 
 

@@ -8,7 +8,10 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section32.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section32
+public import Structure.OrientationTheorem.RelativeMVSequenceData.All_FunctionHrel_Union.All_Function_Hrel_Inter.All_FunctionHrelS.All_ExactMvδ_q_Mvα_q.All_ExactMvα_q_Mvβ_q.FunctionΓsec_ProdΓsecS.FunctionProdΓsecS_ΓsecInter.All_ImpEqS_0.ExactSecαSecβ.EqCompS.EqCompS
+public import Structure.OrientationTheorem.RelativeHomologyColimitData.All_Function.All_Function_Function.All_EqComp.All_Any_Eq.All_Imp_Any_Eq_0
+public import Structure.OrientationTheorem.ColimitDataForDecreasingCompact.All_RelativeHomologyColimitData_Hrel.RelativeHomologyColimitData_Γsec.All_EqCompS.All_EqCompS
 open Set Function
 
 

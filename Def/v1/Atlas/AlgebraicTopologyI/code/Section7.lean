@@ -15,7 +15,7 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.CrossProductExistence
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section8
 public import Def.v1.Atlas.AlgebraicTopologyI.code.CrossProductExistence.Part3
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
+public import Instance.AddCommGroup.HomologyGroup
 public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section7
 
 @[expose] public section
@@ -30,7 +30,12 @@ that its codomain is the subgroup of cycles in `C_{p+q}`. -/
 def GradedBilinearMap.cross_on_cycles
     {A B C : IntChainComplex} (μ : GradedBilinearMap A B C)
     (p q : ℤ) (a : A.cycles p) (b : B.cycles q) : C.cycles (p + q) :=
-  ⟨(μ.cross p q) a.1 b.1, μ.cross_mem_cycles a.2 b.2⟩
+  ⟨(μ.cross p q) a.1 b.1, by
+    have ha := a.2
+    have hb := b.2
+    simp only [IntChainComplex.cycles, AddMonoidHom.mem_ker] at ha hb ⊢
+    rw [μ.leibniz_d p q a.1 b.1, ha, hb]
+    simp⟩
 
 /-- **Lemma 7.1.** Given chain complexes `A_*, B_*, C_*` and a bilinear
 pairing `A_p × B_q → C_{p+q}` satisfying the Leibniz formula, the induced map

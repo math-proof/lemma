@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- Composing on the right with the identity module endofunctor does not change the
 structure isomorphism. -/

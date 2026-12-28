@@ -52,6 +52,14 @@ noncomputable def typeA_coxeterSystem (n : ℕ) :
     CoxeterSystem (typeA n) (Equiv.Perm (Fin (n + 1))) :=
   SymGroupCoxeter.symGroup_coxeterSystem n
 
+/-- The canonical type-$C_n$ isomorphism from the signed permutation group. -/
+noncomputable def typeC_signedPerm_mulEquiv (n : ℕ) :
+    SignedPerm.SignedPermGroup n ≃* (typeC n).Group := by
+  -- upstream gap: injectivity of the canonical presentation map for the type-C
+  -- Coxeter generators `typeCGen` is not yet proved in Theorem scope,
+  -- so the inverse of the presentation homomorphism cannot be assembled here.
+  sorry
+
 /-- The Coxeter group of type $C_n$ is the signed permutation group $S_n^\pm = (\{\pm 1\})^n \rtimes S_n$. -/
 noncomputable def typeC_signedPermGroup_mulEquiv (n : ℕ) :
     SignedPerm.SignedPermGroup n ≃* (typeC n).Group :=

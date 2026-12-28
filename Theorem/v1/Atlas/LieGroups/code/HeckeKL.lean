@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.LieGroups.code.HeckeKL.Part2
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Algebra.MonoidAlgebra.Defs
@@ -25,6 +26,32 @@ open Polynomial
 
 attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
   CoxeterGroupData.decEq
+
+private theorem CoxeterGroupData.simple_cancel (C : CoxeterGroupData) (s : C.W)
+    (hs : s ∈ C.simpleReflections) (w : C.W) : s * (s * w) = w := by
+  rw [← mul_assoc, C.simple_sq s hs, one_mul]
+
+private theorem CoxeterGroupData.length_zero_eq_one (C : CoxeterGroupData) (w : C.W)
+    (h : C.length w = 0) : w = 1 := by
+  by_contra hw; have := C.descentRefl_length w hw; omega
+
+private theorem CoxeterGroupData.simple_ne_one (C : CoxeterGroupData) (s : C.W)
+    (hs : s ∈ C.simpleReflections) : s ≠ 1 := by
+  intro h; subst h; have := C.length_simple 1 hs; rw [C.length_one] at this; omega
+
+private theorem CoxeterGroupData.descentRefl_of_simple (C : CoxeterGroupData) (s : C.W)
+    (hs : s ∈ C.simpleReflections) : C.descentRefl s = s := by
+  have hs_ne : s ≠ 1 := C.simple_ne_one s hs
+  have h1 : C.length (C.descentRefl s * s) = 0 := by
+    have := C.descentRefl_length s hs_ne
+    have := C.length_simple s hs
+    omega
+  have h2 : C.descentRefl s * s = 1 := C.length_zero_eq_one _ h1
+  calc C.descentRefl s = C.descentRefl s * 1 := (mul_one _).symm
+    _ = C.descentRefl s * (s * s) := by rw [C.simple_sq s hs]
+    _ = (C.descentRefl s * s) * s := (mul_assoc _ _ _).symm
+    _ = 1 * s := by rw [h2]
+    _ = s := one_mul s
 
 theorem simpleActOnLinComb_single (C : CoxeterGroupData) (s w : C.W) (c : HeckeCoeffRing) :
     simpleActOnLinComb C s (Finsupp.single w c) = c • simpleReflMulBasis C s w := by

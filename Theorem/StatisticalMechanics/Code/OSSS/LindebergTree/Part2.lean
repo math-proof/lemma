@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.OSSS.LindebergTree
+import all Def.StatisticalMechanics.Code.OSSS.LindebergTree.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.Lindeberg.Part4
 public import Def.StatisticalMechanics.Code.OSSS.LindebergTree.Part2
 open scoped BigOperators

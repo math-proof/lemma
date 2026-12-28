@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityDiagonal
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityApproximation
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityNoEscape.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.CurrentConnectivityDiagonal.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneErgodic
 public import Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityNoEscape.Part2

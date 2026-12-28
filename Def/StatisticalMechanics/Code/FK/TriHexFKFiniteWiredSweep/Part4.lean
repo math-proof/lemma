@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10
@@ -29,7 +30,7 @@ noncomputable def triHexPlanarFiniteTerminalMap (n : Nat)
   apply Finset.mem_image.mpr
   refine ⟨(z.1, i), ?_, rfl⟩
   apply Finset.mem_product.mpr
-  exact ⟨by simpa using z.2, Finset.mem_univ i⟩
+  exact ⟨by simp, Finset.mem_univ i⟩
 
 
 def triHexPlanarFiniteBoundary (n : Nat)

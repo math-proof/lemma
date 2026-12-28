@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Inequalities.FKG
 public import Theorem.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4

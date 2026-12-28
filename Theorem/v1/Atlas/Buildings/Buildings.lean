@@ -1,6 +1,7 @@
 module
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCoxeterHypProof
-public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion.Part2
+public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
+public import Instance.ChamberChasingProperty.Type
 public import Theorem.Real.Ge_0.of.In_pos
 public import Lemma.Real.Any_All_GeNormGetE0.of.All_All_EqGetEAdd_GetE0.All_Disjoint.NonemptySet.IsOpenSet
 public import Lemma.Real.IsWInvariantEuclideanDist
@@ -219,7 +220,6 @@ public import Theorem.Nat.Mul.in.BruhatCell.of.In_B.In_BruhatCell
 public import Theorem.Set.B.sub.StandardParabolic
 public import Lemma.Set.Any_EqToFunAndAll_EqLabelSMap.All_EqLabelSMap.of.In_Faces.IsMaximal.In_Apartments.In_Apartments
 public import Lemma.Set.Any_And_IsThinAndHasSufficientFoldings.of.In_Apartments.IsThick
-public import Lemma.Group.Atlas.v1.Buildings.code.Building.CombinatorialGeometry.PropStrongIsoCombinatorial
 public import Theorem.Finset.Any_All_In_FacesAndIsMaximalAndAll_EqAndAll_EqDeltaSAndAll_EqDeltaSAndAll_EqOrAdjacent.of.IsMaximal.In_Apartments
 public import Theorem.Finset.IsMaximalToSimplicialComplexToChamberComplexUnion.of.IsMaximalLinkComplexToSimplicialComplexToChamberComplex.In_FacesToSimplicialComplexToChamberComplex
 public import Theorem.Set.Functional.Gt_0OrFunctional.Lt_0.of.Apartment
@@ -271,7 +271,9 @@ public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeFiniteParabo
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeInterior
 public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeProperties
 public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TransitiveAlcovesHelper
-public import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Def.v1.Atlas.Buildings.code.BNPair.Basic
+public import Structure.BNPairAxioms.All_Imp_SubsetSetMulBruhatCellSBp_BruhatCell_Mul_SimpleToCoxeterSystem.All_Imp_SubsetSetMulBruhatCellSBp_UnionBruhatCellS.All_ImpEqU3A0Bp_SimpleToCoxeterSystem
 public import Def.v1.Atlas.Buildings.code.BNPair.BruhatPropertiesInstance
 public import Def.v1.Atlas.Buildings.code.BNPair.BuildingsFromBNPairs.Part6
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
@@ -322,9 +324,10 @@ public import Def.v1.Atlas.Buildings.code.Building.BornologyProposition
 public import Def.v1.Atlas.Buildings.code.Building.BruhatTitsFixedPoint.Part2
 public import Def.v1.Atlas.Buildings.code.Building.ChamberCompactClosure
 public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.GateConvex
-public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.PrescribedGallery.Part2
+public import Def.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.PrescribedGallery.Part2
+public import Structure.CombinatorialGeometry.PrescribedGalleryHypotheses.All_Function_Function_All_Any_AndEqHeadOption_Some_AndEqLength_Add_1AndAll_In_Faces_IsChainAdjacent.All_FunctionIn_Faces_Function_FunctionAdjacentS
 public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.RetractionHalfApartments
-public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.ThreeChamber.Part2
+public import Structure.CombinatorialGeometry.ThreeChamberHypotheses.All_Function_Function_Any_And_AndEqLength_AddLengthS_In_Chambers.All_Function_Function_Any_And_EqLength_GalleryDistToSimplicialComplex
 public import Theorem.v1.Atlas.Buildings.code.Building.CombinatorialGeometry
 public import Theorem.v1.Atlas.Buildings.code.Building.CompactOpenPointwiseFixer
 public import Def.v1.Atlas.Buildings.code.Building.CompactSubgroups
@@ -478,7 +481,8 @@ public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.OperatorCommutativity.Par
 public import Theorem.v1.Atlas.Buildings.code.IsometryAffine
 public import Theorem.v1.Atlas.Buildings.code.Reflection.AffineReflectionProposition
 public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroupConstruction
-public import Structure.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
+public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
+public import Structure.AffineWeylGroup.AffineWeylGroupData.AffineReflectionGroup.EqArrangementReflGroupAffineArrangementData.EqLinearPartGroupReflGroupWeylGroupData
 public import Theorem.v1.Atlas.Buildings.code.Reflection.AffineWeylProposition12_5
 public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylSemidirectMulEquiv.Part3
 public import Theorem.v1.Atlas.Buildings.code.Reflection.AlcoveWallHyperplanes

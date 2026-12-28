@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Walls.gc_core.Part2
+import all Def.StatisticalMechanics.Code.Walls.ghc_urselleqgap
 public import Theorem.StatisticalMechanics.Code.Ising.GHSLebowitz.Part11
 public import Theorem.StatisticalMechanics.Code.Walls.gc4_concavitysharpness
 open scoped BigOperators

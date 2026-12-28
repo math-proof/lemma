@@ -16,7 +16,14 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Structure.v1.Atlas.DifferentialGeometry.code.Manifolds.Part6
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
+public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
+public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds.Part5
+public import Structure.Hypersurface.IsTangentCurve.Eq.HasDerivAt.All_In
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.Manifolds
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Intrinsic
 public import Mathlib.Analysis.Convex.StrictConvexSpace
@@ -26,7 +33,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Abbrev.v1.Atlas.DifferentialGeometry.code.GaussMap
-public import Structure.v1.Atlas.DifferentialGeometry.code.Geodesics.Part2
+public import Def.v1.Atlas.DifferentialGeometry.code.Geodesics.Part2
+public import Structure.Geodesics.SmoothPathIn.FunctionRealEuclideanSpace_FinAdd_1.All_ContDiffReal_ToFun.EqToFun0.EqToFun1.All_InToFun
 
 @[expose] public section
 

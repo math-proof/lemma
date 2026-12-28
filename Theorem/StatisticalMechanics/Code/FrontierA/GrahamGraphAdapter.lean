@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamGraphAdapter
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.CurrentRep.Part5
 public import Instance.StatisticalMechanics.Code.FrontierA.GrahamGraphAdapter

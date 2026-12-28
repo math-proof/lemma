@@ -41,9 +41,11 @@ noncomputable def omegaPolyNumer (n : ℤ) : R[X][Y] :=
   E.divisionPoly (n + 2) * E.divisionPoly (n - 1) ^ 2 -
   E.divisionPoly (n - 2) * E.divisionPoly (n + 1) ^ 2
 
+end ShortWeierstrassCurve
+
 /-- Evaluate a bivariate polynomial $p \in S[X][Y]$ at a point $(x_0, y_0) \in S \times S$
 by first specialising $Y \mapsto y_0$ then $X \mapsto x_0$. -/
-def Polynomial.evalBivariate {S : Type*} [CommRing S]
+noncomputable def Polynomial.evalBivariate {S : Type*} [CommRing S]
     (p : Polynomial (Polynomial S)) (x₀ y₀ : S) : S :=
   (p.eval (Polynomial.C y₀)).eval x₀
 
@@ -52,29 +54,28 @@ namespace ShortWeierstrassCurve
 variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
 
 /-- Numeric evaluation of $\psi_n$ at the affine point $(x_0, y_0)$. -/
-def evalDivisionPoly (n : ℤ) (x₀ y₀ : F) : F :=
+noncomputable def evalDivisionPoly (n : ℤ) (x₀ y₀ : F) : F :=
   (E.divisionPoly n).evalBivariate x₀ y₀
 
 /-- Numeric evaluation of $\phi_n$ at the affine point $(x_0, y_0)$. -/
-def evalPhiPoly (n : ℤ) (x₀ y₀ : F) : F :=
+noncomputable def evalPhiPoly (n : ℤ) (x₀ y₀ : F) : F :=
   (E.phiPoly n).evalBivariate x₀ y₀
 
 /-- Numeric evaluation of the $\omega_n$-numerator polynomial at $(x_0, y_0)$. -/
-def evalOmegaNumer (n : ℤ) (x₀ y₀ : F) : F :=
+noncomputable def evalOmegaNumer (n : ℤ) (x₀ y₀ : F) : F :=
   (E.omegaPolyNumer n).evalBivariate x₀ y₀
 
 /-- The $x$-coordinate of $[n] P$ for $P = (x_0, y_0)$, given by $\phi_n / \psi_n^2$. -/
-def mulByN_x (n : ℤ) (x₀ y₀ : F) : F :=
+noncomputable def mulByN_x (n : ℤ) (x₀ y₀ : F) : F :=
   E.evalPhiPoly n x₀ y₀ / (E.evalDivisionPoly n x₀ y₀) ^ 2
 
 /-- Numeric value of $\omega_n(P) = \omega_n^{\mathrm{num}}/(4y_0)$ at the affine point
 $P = (x_0, y_0)$. -/
-def evalOmega (n : ℤ) (x₀ y₀ : F) : F :=
+noncomputable def evalOmega (n : ℤ) (x₀ y₀ : F) : F :=
   E.evalOmegaNumer n x₀ y₀ / (4 * y₀)
 
 /-- The $y$-coordinate of $[n] P$ for $P = (x_0, y_0)$, given by $\omega_n / \psi_n^3$. -/
-def mulByN_y (n : ℤ) (x₀ y₀ : F) : F :=
+noncomputable def mulByN_y (n : ℤ) (x₀ y₀ : F) : F :=
   E.evalOmega n x₀ y₀ / (E.evalDivisionPoly n x₀ y₀) ^ 3
 
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

@@ -14,7 +14,8 @@ public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Topology.Sequences
-public import Structure.v1.Atlas.LieGroups.code.ContinuousRep.Part2
+public import Def.v1.Atlas.LieGroups.code.ContinuousRep
+public import Structure.ContinuousRep.IsInvariantSubspace.IsClosed.All_ImpInS
 
 @[expose] public section
 

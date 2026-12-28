@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentFiniteMarginals
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentFiniteMarginals
 open Filter MeasureTheory

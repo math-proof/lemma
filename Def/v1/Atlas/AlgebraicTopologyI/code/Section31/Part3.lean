@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section31.Part2
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section26.Part8
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section26
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section32
@@ -45,11 +46,11 @@ variable {π : Type*} {X : Type*} [Group π] [TopologicalSpace X] [MulAction π 
 /-- The "take the fiber at `b`" functor `Cov_B → π₁(B, b)-Set` sending a covering space
 to its fiber equipped with the monodromy action, and a morphism to its restriction
 between fibers. -/
-def fiberFunctor {B : Type u} [TopologicalSpace B] (b : B) :
+noncomputable def fiberFunctor {B : Type u} [TopologicalSpace B] (b : B) :
     CoveringSpaceOver B ⥤ Action (Type u) (FundamentalGroup B b) where
   obj := fiberActionObj b
   map {E₁ E₂} f :=
-    { hom := fun e =>
+    { hom := TypeCat.ofHom fun e =>
         ⟨f.toFun e.val, by
           have := e.prop
           simp only [Set.mem_preimage, Set.mem_singleton_iff] at this ⊢
@@ -57,19 +58,22 @@ def fiberFunctor {B : Type u} [TopologicalSpace B] (b : B) :
           simp only [Function.comp] at h
           rw [h, this]⟩
       comm := fun g => by
-        ext ⟨e, he⟩
+        apply ConcreteCategory.hom_ext
+        intro e
         apply Subtype.ext
-        simp only [types_comp_apply, fiberActionObj, fiberAction]
+        simp only [fiberActionObj, fiberAction]
         exact fiberMap_monodromy_comm E₁.isCoveringMap E₂.isCoveringMap
-          f.toFun f.continuous_toFun f.proj_comm g ⟨e, he⟩ }
+          f.toFun f.continuous_toFun f.proj_comm g.toPath e }
   map_id X := by
     apply Action.Hom.ext
-    funext ⟨e, he⟩
+    apply ConcreteCategory.hom_ext
+    intro e
     apply Subtype.ext
     rfl
   map_comp {X Y Z} f g := by
     apply Action.Hom.ext
-    funext ⟨e, he⟩
+    apply ConcreteCategory.hom_ext
+    intro e
     apply Subtype.ext
     rfl
 

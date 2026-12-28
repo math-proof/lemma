@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.wndwinding
+import all Def.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part6
+import all Def.StatisticalMechanics.Code.Lattice.GaussBonnet.Part2
+import all Def.StatisticalMechanics.Code.Lattice.GaussBonnet.Part4
+import all Def.StatisticalMechanics.Code.Walls.wndwinding.Part2
+import all Def.StatisticalMechanics.Code.Walls.wndwinding.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8
@@ -69,6 +75,7 @@ theorem wnd_unitSquareLoop_signedCross :
   simp only [SimpleGraph.Walk.darts_append, SimpleGraph.Walk.darts_copy,
     SimpleGraph.Walk.darts_reverse, List.map_append, List.map_reverse, List.map_map,
     List.sum_append, List.sum_reverse]
+  simp only [jec_vsegUp, jec_hsegRight, SimpleGraph.Walk.darts_copy, SimpleGraph.Walk.darts_cons, SimpleGraph.Walk.darts_nil]
   decide
 
 

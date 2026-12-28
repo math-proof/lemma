@@ -27,6 +27,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.Projection
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section30.Part3
+public import Structure.SurfacesAndBilinearForms.NondegenSymmBilinFormF2.Type.AddCommGroup.ModuleZMod2.FiniteDimensionalZMod2.BilinForm_ZMod2.IsSymm.Nondegenerate
 open Matrix
 
 
@@ -38,17 +39,6 @@ open CategoryTheory AlgebraicTopology SingularCohomology
 
 attribute [instance] CompactSurface.compact CompactSurface.connected
   CompactSurface.t2 CompactSurface.charted
-
-/-- The connected sum endows the set of homeomorphism classes of compact
-surfaces with the structure of a commutative monoid. -/
-structure NondegenSymmBilinFormF2 where
-  V : Type
-  [instAddCommGroup : AddCommGroup V]
-  [instModule : Module (ZMod 2) V]
-  [instFiniteDimensional : FiniteDimensional (ZMod 2) V]
-  form : @LinearMap.BilinForm (ZMod 2) _ V instAddCommGroup.toAddCommMonoid instModule
-  isSymm : form.IsSymm
-  isNondeg : form.Nondegenerate
 
 end SurfacesAndBilinearForms
 end

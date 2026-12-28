@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityApproximation
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityApproximation.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part5
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteLocalSwitching.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.DctItem2.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.DctDifferentialFull.Part2

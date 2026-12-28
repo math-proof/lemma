@@ -99,6 +99,7 @@ satisfying the SSYT conditions.
 
 /-- The type of all fillings of a skew diagram with entries in Fin N.
     This is finite since the diagram is finite and Fin N is finite. -/
+@[expose]
 def SkewFilling {N : ℕ} [NeZero N] (lam mu : NPartition N) : Type :=
   { c // c ∈ skewYoungDiagram lam mu } → Fin N
 

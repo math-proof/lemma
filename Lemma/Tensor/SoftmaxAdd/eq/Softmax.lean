@@ -16,6 +16,19 @@ private lemma main
   rw [Add.eq.Add_KeepdimTensorReplicateProdEraseIdx X δ d]
   apply SoftmaxAdd_Keepdim.eq.Softmax
 
+@[path]
+private lemma ndarray
+  [ExpRing α]
+-- given
+  (X : NDArray α s)
+  (δ : α)
+  (d : ℕ) :
+-- imply
+  (X + δ).softmax d = X.softmax d := by
+-- proof
+  rw [Add.eq.Add_KeepdimTensorReplicateProdEraseIdx.ndarray X δ d]
+  apply SoftmaxAdd_Keepdim.eq.Softmax.ndarray
+
 
 -- created on 2021-01-05
--- updated on 2025-12-04
+-- updated on 2026-12-28

@@ -17,6 +17,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
+@[expose]
 def sixVertexSectorIntCoordinates {N n : Nat} (x : SixVertexSector N n) :
     Fin n -> Int :=
   fun i => (sixVertexSectorPosition x i).val

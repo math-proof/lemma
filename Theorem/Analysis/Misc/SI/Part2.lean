@@ -2,7 +2,9 @@ module
 public import Mathlib
 public import Theorem.Analysis.Misc.UnitsSystem.Part23
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Instance.Analysis.Misc.SI.Part2
+public import Theorem.Analysis.Misc.SI
+public import Instance.Add.SI_dimensions
+public import Instance.Neg.SI_dimensions
 
 
 public section

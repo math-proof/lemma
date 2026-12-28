@@ -1,8 +1,9 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section8.Part4
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
+public import Instance.AddCommGroup.HomologyGroup
 
 public section
 
@@ -15,7 +16,6 @@ namespace ExactSequence
 /--
 [IntChainComplex.Subcomplex.quotientD_comp_quotientD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 lemma IntChainComplex.Subcomplex.quotientD_comp_quotientD
   [AddCommGroup A]
   [AddCommGroup B]
@@ -41,7 +41,6 @@ namespace ExactSequence
 /--
 [IntChainComplex.Subcomplex.quotientComplex_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 lemma IntChainComplex.Subcomplex.quotientComplex_unique
   [AddCommGroup A]
   [AddCommGroup B]
@@ -75,7 +74,6 @@ namespace ExactSequence
 /--
 [IntChainComplex.d_castHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 lemma IntChainComplex.d_castHom
   [AddCommGroup A]
   [AddCommGroup B]
@@ -97,7 +95,6 @@ namespace AlgebraicTopologyI
 /--
 [NatChainComplex.Subcomplex.quotientD_comp_quotientD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 lemma NatChainComplex.Subcomplex.quotientD_comp_quotientD
   {B : NatChainComplex}
   {A : B.Subcomplex}
@@ -123,7 +120,6 @@ namespace AlgebraicTopologyI
 /--
 [relativeBoundaryMap_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 lemma relativeBoundaryMap_mk
   {n : ℕ}
   {X : Type*}
@@ -133,8 +129,6 @@ lemma relativeBoundaryMap_mk
 -- imply
   relativeBoundaryMap n X A (QuotientAddGroup.mk c) = QuotientAddGroup.mk (boundaryMap n X c) := by
 -- proof
-  show QuotientAddGroup.lift _ _ _ (QuotientAddGroup.mk c) = _
-  rw [QuotientAddGroup.lift_mk]
   rfl
 
 end AlgebraicTopologyI
@@ -142,7 +136,6 @@ end AlgebraicTopologyI
 /--
 [SingularSimplex.map_face](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 private lemma map_face_eq
   {n : ℕ}
   [TopologicalSpace X]
@@ -158,7 +151,6 @@ private lemma map_face_eq
 /--
 [SingularChains.map_comp_boundaryMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 private lemma map_comp_boundaryMap_eq
   {n : ℕ}
   [TopologicalSpace X]
@@ -172,7 +164,6 @@ private lemma map_comp_boundaryMap_eq
 /--
 [singularChainsInclusion_comm_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section8.lean)
 -/
-@[path]
 private lemma singularChainsInclusion_comm_boundary_eq
   {n : ℕ}
   {X : Type*}

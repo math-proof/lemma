@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part3
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part4
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FinitePatternEnergy.Part3
 public import Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
@@ -178,7 +186,7 @@ theorem activeBC_prod_closed_param_le {pf : Sym2 V -> Real}
     fun omega => (activeBCProb_pos G C hpf hpf1 hq0 omega).le
   have hmu1 := activeBCProb_sum_eq_one G C hpf hpf1 hq0
   have hFKG := activeBCProb_FKGLatticeCondition G C hpf hpf1 hq
-  refine (Finset.prod_le_prod (fun e he => by linarith [hpf1 e.1]) ?_).trans
+  refine (Finset.prod_le_prod₀ (fun e he => by linarith [hpf1 e.1]) ?_).trans
     (prod_one_sub_openMarginal_le_closedProd _ hmu0 hmu1 hFKG S)
   intro e he
   linarith [activeBC_openMarginal_le_param G C hpf hpf1 hq e]

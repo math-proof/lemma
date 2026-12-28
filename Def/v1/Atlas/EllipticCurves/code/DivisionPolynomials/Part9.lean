@@ -28,12 +28,6 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
-
 section VeluOdd
 
 variable {k : Type*} [Field k]
@@ -54,9 +48,6 @@ used in the $y$-coordinate component. -/
 noncomputable def r' (x : k) : k :=
   1 + d.pts.sum (fun Q => -(Q.tQ / (x - Q.x) ^ 2) - 2 * Q.uQ / (x - Q.x) ^ 3)
 
-/-- The Vélu odd-degree map sends an on-curve point not in the kernel to a point on the
-image curve. -/
-
 end VeluOddData
 
 end VeluOdd
@@ -75,7 +66,9 @@ def IsogenyStandardForm.HasFrobeniusFactorization {F : Type*} [Field F]
     α.v = Polynomial.expand F (p ^ n) α_sep.v ∧
     α.degree = p ^ n * α_sep.degree
 
-namespace IsogenyStandardForm
+namespace ShortWeierstrassCurve
+
+variable {k : Type*} [Field k] (E : ShortWeierstrassCurve k)
 
 /-- The multiplication-by-$n$ map packaged as an `IsogenyStandardForm`: numerator $\Phi_n$,
 denominator $\Psi_n^2$, on the elliptic short Weierstrass curve. -/
@@ -89,6 +82,12 @@ noncomputable def mulByNStandardForm [E.toWeierstrassCurve.IsElliptic] {n : ℤ}
   t_ne_zero := one_ne_zero
   coprime_uv := E.Phi_ΨSq_isCoprime n
   coprime_st := isCoprime_one_right
+
+end ShortWeierstrassCurve
+
+namespace IsogenyStandardForm
+
+variable {F : Type*} [Field F]
 
 /-- An isogeny $\alpha$ has separable degree $d$ if it factors as
 $\mathrm{Frob}^n \circ \alpha_{\mathrm{sep}}$ with $\deg \alpha_{\mathrm{sep}} = d$. -/
@@ -134,11 +133,6 @@ def IsPurelyInseparable (α : IsogenyStandardForm F) : Prop :=
 noncomputable def kernelSize {F : Type*} [Field F]
     (α : IsogenyStandardForm F) : ℕ := max α.u.natSepDegree α.v.natSepDegree
 
-/-- The size of the kernel of $\alpha$ as an abstract group; this agrees with
-`kernelSize` (cf. `groupKernelSize_eq_separableDegree`). -/
-
-end IsogenyStandardForm
-
 /-- The rational function $u/v \in K(F[X])$ representing the $x$-coordinate of a standard-form
 isogeny in the fraction field. -/
 noncomputable def xCoordRatFun (α : IsogenyStandardForm F) : FractionRing (Polynomial F) :=
@@ -159,4 +153,4 @@ function of $\alpha$ equals the composition of those of $\beta$ and $\gamma$. -/
 def IsCompOf (α β γ : IsogenyStandardForm F) : Prop :=
   α.xCoordRatFun = compXCoord β γ
 
-end ShortWeierstrassCurve
+end IsogenyStandardForm

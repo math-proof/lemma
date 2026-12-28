@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.TensorCategories.code.DualCategory.Part2
 public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
@@ -39,10 +40,10 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- Associator isomorphism for the monoidal structure on `DualCatObj C M` induced by
 composition of module endofunctors. -/
+@[expose]
 def dualAssociator (F₁ F₂ F₃ : DualCatObj C M) :
     compModuleFunctor (compModuleFunctor F₁ F₂) F₃ ≅
     compModuleFunctor F₁ (compModuleFunctor F₂ F₃) where
@@ -62,8 +63,12 @@ def dualAssociator (F₁ F₂ F₃ : DualCatObj C M) :
       rw [← compModuleFunctor_assoc_strIso]
       dsimp [compModuleFunctor]
       simp [LeftModuleCategory.actWhiskerLeft_id])
-  hom_inv_id := Hom.ext' (by ext; dsimp [Hom.comp, Hom.id, compModuleFunctor]; simp)
-  inv_hom_id := Hom.ext' (by ext; dsimp [Hom.comp, Hom.id, compModuleFunctor]; simp)
+  hom_inv_id := Hom.ext' (by
+    ext N
+    exact Category.id_comp (𝟙 (F₃.toFunctor.obj (F₂.toFunctor.obj (F₁.toFunctor.obj N)))))
+  inv_hom_id := Hom.ext' (by
+    ext N
+    exact Category.id_comp (𝟙 (F₃.toFunctor.obj (F₂.toFunctor.obj (F₁.toFunctor.obj N)))))
 
 end DualCatObj
 end CategoryTheory

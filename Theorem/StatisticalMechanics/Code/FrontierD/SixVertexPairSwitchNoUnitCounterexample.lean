@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertex
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertex.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexPairSwitchNoUnitCounterexample
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexRectangleBoundary
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part6
 public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexPairSwitchNoUnitCounterexample
 open Finset

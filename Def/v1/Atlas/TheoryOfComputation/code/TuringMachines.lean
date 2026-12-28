@@ -13,7 +13,8 @@ module
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Order.RelClasses
-public import Structure.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part2
+public import Abbrev.v1.Atlas.TheoryOfComputation.code.TuringMachines
+public import Structure.TuringMachine.Config.Type.Int.Tape
 
 @[expose] public section
 

@@ -1,5 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part12
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part5
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part8
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 open Set SimpleGraph
 open StatMech.Lattice

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IntegralDecayClose
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.EdgeMarginal
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessClose
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull.Part2
+import all Def.StatisticalMechanics.Code.FK.IntegralDecayClose.Part2
+import all Def.StatisticalMechanics.Code.FK.IntegralShiftDecay
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IntegralShiftDecay.Part2
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessClose
@@ -27,7 +36,7 @@ variable {d : ℕ}
 
 
 @[simp] theorem idc_coordBcf_apply (e : Sym2 (Site d)) (ω : ConfigSpace (Sym2 (Site d))) :
-    idc_coordBcf e ω = if ω e then (1 : ℝ) else 0 := rfl
+    idc_coordBcf e ω = if ω e then (1 : ℝ) else 0 := by rfl
 
 
 theorem idc_openEdgeEvent_measurable (e : Sym2 (Site d)) :
@@ -79,7 +88,7 @@ theorem idc_integral_coordBcf_free (N m : ℕ) (hNm : N ≤ m) (eb : Sym2 (boxVe
 
 theorem idc_coordBcf_comp_shift (e : Sym2 (Site d)) (g : Multiplicative (Site d))
     (ω : ConfigSpace (Sym2 (Site d))) :
-    idc_coordBcf e (shift g ω) = idc_coordBcf (g⁻¹ • e) ω := rfl
+    idc_coordBcf e (shift g ω) = idc_coordBcf (g⁻¹ • e) ω := by rfl
 
 
 theorem idc_decayFun_coord (μ : ℕ → ProbabilityMeasure (ConfigSpace (Sym2 (Site d))))

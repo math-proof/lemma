@@ -1,5 +1,4 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.EllipticCurves.code.TateModuleTrace
 public import Syntax.Term.Pow_List
 set_option backward.privateInPublic true

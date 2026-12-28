@@ -96,6 +96,7 @@ variable {N : ℕ}
       `[NeZero N]` and uses integer coefficients.
 
     **Equivalence:** See `SSYTEquiv.lean` for the bridge between these definitions. -/
+@[expose]
 noncomputable def skewSchurPoly (lam mu : Fin N → ℕ) : MvPolynomial (Fin N) R :=
   -- Sum over all semistandard tableaux T of shape lam/mu
   -- Each term is x^(cont(T))
@@ -123,6 +124,7 @@ noncomputable def skewSchurPoly (lam mu : Fin N → ℕ) : MvPolynomial (Fin N) 
     **Equivalence:** The two definitions agree when the partition is valid. See:
     - `SSYTEquiv.schurPoly_eq_schur`: relates `SchurBasics.schurPoly` to `SymmetricFunctions.schur`
     - `schurPoly_eq_AC_schurPoly`: relates `SchurBasics.schurPoly` to this definition -/
+@[expose]
 noncomputable def schurPoly (lam : Fin N → ℕ) : MvPolynomial (Fin N) R :=
   skewSchurPoly lam 0
 

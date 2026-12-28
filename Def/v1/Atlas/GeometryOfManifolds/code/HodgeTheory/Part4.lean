@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part3
+public import Structure.DolbeaultLaplacian.All_Function.All_Function.All_EqDstarCod_AddDel_star_Delbar_star.All_EqDelbar_star_AddDelbar_starS.All_EqDelbar_star_SMul_Delbar_star
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.PcUpperViaFK
 public import Theorem.StatisticalMechanics.Code.IsingFK.PcUpperPeierls
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull

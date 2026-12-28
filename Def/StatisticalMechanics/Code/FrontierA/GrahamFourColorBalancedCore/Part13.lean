@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def RowsDisconnect (ends : ι → Sym2 W) (m : Finset ι) (c : ↑m → Fin 4)
     (u v : W) : Prop :=
   ¬ Sharpness.RandomCurrent.connK ends (rowClass m c 0) u v ∧

@@ -28,6 +28,8 @@ public import Mathlib.Topology.Category.TopCat.Sphere
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.LinearAlgebra.DirectSum.Basis
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section29
+public import Structure.CupProduct.GradedRAlgebra.IsGradedCommutative.All_Eq_SMulNegOnePow_CastCongrArgAAdd_comm
+public import Structure.SingularCohomology.CupProductAlgebra.DirectSumNatFun_SingularCohomology
 open DirectSum GradedMonoid
 
 
@@ -40,16 +42,6 @@ namespace GradedRAlgebra
 
 variable {R : Type*} [CommRing R] (GA : GradedRAlgebra R)
 
-/-- A graded $R$-algebra $A$ is *(graded) commutative* if the twist isomorphism
-satisfies $\tau(x \otimes y) = (-1)^{pq} y \otimes x$, i.e.
-$$x \cdot y = (-1)^{pq} y \cdot x$$
-for $x \in A_p$ and $y \in A_q$. This is the Koszul sign rule, as used for
-example in singular cohomology under cup product. -/
-structure IsGradedCommutative : Prop where
-  mul_comm : ∀ (p q : ℤ) (x : GA.A p) (y : GA.A q),
-    GMul.mul x y =
-      ((p * q).negOnePow : ℤ) • cast (congrArg GA.A (add_comm q p)) (GMul.mul y x)
-
 end GradedRAlgebra
 
 end CupProduct
@@ -61,14 +53,6 @@ public noncomputable section
 namespace SingularCohomology
 
 variable (R : Type) [CommRing R]
-
-/-- The total cohomology ring $H^*(X; R) = \bigoplus_{n \ge 0} H^n(X; R)$ of a
-space $X$ with coefficients in $R$, as a wrapper around the direct sum of
-singular cohomology groups. It will be given the structure of a graded
-$R$-algebra via the cup product. -/
-structure CupProductAlgebra (X : TopCat.{0}) : Type where
-  toDirectSum : DirectSum ℕ (fun n ↦
-    (singularCohomology R X (ModuleCat.of R R) n : Type))
 
 end SingularCohomology
 end

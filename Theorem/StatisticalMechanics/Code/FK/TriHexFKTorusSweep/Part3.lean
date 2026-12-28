@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.TriHexTorusDuality
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Theorem.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part10
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4

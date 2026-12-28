@@ -18,6 +18,7 @@ public import Mathlib.Algebra.Exact
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.Algebra.Module.Prod
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section11
+public import Structure.EilenbergSteenrod.MapOfPairs.FunctionSpaceS.ContinuousToFun.MapsToToFun_Sub
 public section
 
 open Set Topology
@@ -28,12 +29,5 @@ universe u
 namespace EilenbergSteenrod
 
 attribute [instance] TopPair.instTop
-
-/-- A morphism of pairs `(X, A) → (Y, B)`: a continuous map `f : X → Y` such that
-`f(A) ⊆ B`. These are the morphisms in the category of pairs. -/
-structure MapOfPairs (P Q : TopPair) where
-  toFun : P.space → Q.space
-  continuous_toFun : Continuous toFun
-  mapsTo : MapsTo toFun P.sub Q.sub
 
 end EilenbergSteenrod

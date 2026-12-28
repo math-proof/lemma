@@ -43,9 +43,11 @@ def sub : V → Fin 3 := fun v =>
   | _ => 0
 
 
+@[expose]
 def edges : List (V × V) := [(0,1),(0,2),(0,3),(1,4),(1,5),(2,6),(2,7),(3,8),(3,9)]
 
 
+@[expose]
 def E (a b : V) : Prop := (a, b) ∈ edges ∨ (b, a) ∈ edges
 
 end OafTree

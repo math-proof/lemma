@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part4
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKExternalWeight
 public import Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part4
 open Finset

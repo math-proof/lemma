@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.LindebergTree.Part6
 public import Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part3

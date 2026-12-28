@@ -43,7 +43,5 @@ structure RamificationData where
   e₀_pos : 0 < e₀
   e_inf_pos : 0 < e_inf
 
-def RamificationData.e (rd : RamificationData) : Nat := rd.e₀ * rd.e_inf
-
 end ArtinUnramified
 end

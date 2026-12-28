@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2Quantitative
 public import Theorem.StatisticalMechanics.Code.Ising.CorrelationRatio
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part2

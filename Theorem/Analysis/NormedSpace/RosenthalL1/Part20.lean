@@ -2,11 +2,14 @@
 Authors: Adam Kiezun, Muse Spark 1.3, @toskua, Avocado, Codex
 -/
 module
+import all Def.Analysis.NormedSpace.RosenthalL1.Part14
+import all Def.Analysis.NormedSpace.RosenthalL1.Part17
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.List.Sublists
 public import Mathlib.Data.Nat.Nth
-public import Structure.Analysis.NormedSpace.RosenthalL1.Part2
+public import Theorem.Analysis.NormedSpace.RosenthalL1.Part19
+public import Structure.FunctionalAnalysis.RosenthalL1Wanted.RosenthalSequenceState.FunctionNatS.StrictMonoSeq
 
 /-!
 # Rosenthal's `ℓ¹` theorem
@@ -153,9 +156,7 @@ public theorem rosenthal_l1
       epsilon hepsilon u v hcenters
     intro P Q hPQ
     obtain ⟨g, hgu, hgv⟩ := hassign P Q hPQ
-    exact ⟨g, by
-      simpa [eval, rosenthalDualEval, Function.comp_def] using hgu, by
-      simpa [eval, rosenthalDualEval, Function.comp_def] using hgv⟩
+    exact ⟨g, hgu, hgv⟩
   · obtain ⟨φ, hφ, hcauchy⟩ := hcauchy
     refine ⟨φ, hφ, Or.inl ?_⟩
     apply rosenthal_weakCauchy_of_dualBall x φ

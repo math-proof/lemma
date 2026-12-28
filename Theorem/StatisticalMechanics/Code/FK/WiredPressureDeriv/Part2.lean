@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKDensityDeriv.Part2
 public import Theorem.StatisticalMechanics.Code.FK.BoxSecantData

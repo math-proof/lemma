@@ -14,7 +14,6 @@ namespace HallTheorem
 /--
 [hall_marriage_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem hall_marriage_theorem
   [Finite L]
   [DecidableEq R]
@@ -31,7 +30,6 @@ namespace HallTheorem
 /--
 [bipartite_expander_matching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem bipartite_expander_matching
   [DecidableEq L]
   [DecidableEq R]
@@ -87,7 +85,6 @@ namespace HallTheorem
 /--
 [multibutterfly_can_route](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem multibutterfly_can_route
   {N numLayers : ℕ}
   {net : MultibutterflyNetwork N numLayers}
@@ -98,12 +95,12 @@ public theorem multibutterfly_can_route
   intro i
   refine ⟨?_, ?_⟩
   ·
-    exact bipartite_expander_matching (net.upNeighbors i) net.α net.β
-      (net.upIsExpander i) net.hβ (assignments i).up
+    exact bipartite_expander_matching
+      (net.upIsExpander i) net.hβ
       (by simp only [Fintype.card_fin]; exact (assignments i).up_small)
   ·
-    exact bipartite_expander_matching (net.downNeighbors i) net.α net.β
-      (net.downIsExpander i) net.hβ (assignments i).down
+    exact bipartite_expander_matching
+      (net.downIsExpander i) net.hβ
       (by simp only [Fintype.card_fin]; exact (assignments i).down_small)
 
 end HallTheorem
@@ -113,7 +110,6 @@ namespace HallTheorem
 /--
 [unique_neighbors_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem unique_neighbors_lower_bound
   [DecidableEq R]
   {neighbors : L → Finset R}
@@ -141,12 +137,10 @@ section HallMatchingLemma
 open Finset
 
 
-namespace SimpleGraph
 
 /--
 [bipartiteNeighborFinset_eq_filter_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem bipartiteNeighborFinset_eq_filter_pos
   [Fintype L]
   [Fintype R]
@@ -159,24 +153,13 @@ public theorem bipartiteNeighborFinset_eq_filter_pos
   G.bipartiteNeighborFinset S = Finset.univ.filter fun r => 0 < G.rightDegreeInS S r := by
 -- proof
   ext r
-  simp only [bipartiteNeighborFinset, Finset.mem_filter, Finset.mem_univ, true_and,
-    rightDegreeInS]
-  constructor
-  · rintro ⟨l, hl, hadj⟩
-    exact Finset.card_pos.mpr ⟨l, Finset.mem_filter.mpr ⟨hl, hadj⟩⟩
-  · intro h
-    obtain ⟨l, hl⟩ := Finset.card_pos.mp h
-    rw [Finset.mem_filter] at hl
-    exact ⟨l, hl.1, hl.2⟩
+  simp [bipartiteNeighborFinset, rightDegreeInS, Finset.card_pos, Finset.Nonempty]
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [bipartiteNeighborFinset_eq_unique_union_multi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem bipartiteNeighborFinset_eq_unique_union_multi
   [Fintype L]
   [Fintype R]
@@ -188,20 +171,17 @@ public theorem bipartiteNeighborFinset_eq_unique_union_multi
 -- imply
   G.bipartiteNeighborFinset S = G.uniqueNeighbors S ∪ G.multiNeighbors S := by
 -- proof
-  rw [G.bipartiteNeighborFinset_eq_filter_pos S]
+  rw [G.bipartiteNeighborFinset_eq_filter_pos (S := S)]
   ext r
   simp only [uniqueNeighbors, multiNeighbors, Finset.mem_filter, Finset.mem_univ, true_and,
     Finset.mem_union]
   omega
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [uniqueNeighbors_disjoint_multiNeighbors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem uniqueNeighbors_disjoint_multiNeighbors
   [Fintype L]
   [Fintype R]
@@ -217,14 +197,11 @@ public theorem uniqueNeighbors_disjoint_multiNeighbors
   rw [Finset.disjoint_filter]
   intro _ _ h1 h2; omega
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [card_filter_adj_right_eq_of_regular_bipartite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem card_filter_adj_right_eq_of_regular_bipartite
   [Fintype L]
   [Fintype R]
@@ -256,14 +233,11 @@ public theorem card_filter_adj_right_eq_of_regular_bipartite
   · rintro ⟨r, hadj, rfl⟩
     exact hadj
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [sum_leftRightDegree_eq_d_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem sum_leftRightDegree_eq_d_mul_card
   [Fintype L]
   [Fintype R]
@@ -282,14 +256,11 @@ public theorem sum_leftRightDegree_eq_d_mul_card
   simp only [G.card_filter_adj_right_eq_of_regular_bipartite hbip hreg]
   simp [Finset.sum_const, mul_comm]
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [double_count_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem double_count_edges
   [Fintype L]
   [Fintype R]
@@ -304,14 +275,11 @@ public theorem double_count_edges
   simp only [rightDegreeInS, Finset.card_filter]
   rw [Finset.sum_comm]
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [sum_rightDegreeInS_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem sum_rightDegreeInS_ge
   [Fintype L]
   [Fintype R]
@@ -323,7 +291,7 @@ public theorem sum_rightDegreeInS_ge
 -- imply
   (Finset.univ.sum fun r => G.rightDegreeInS S r) ≥ (G.uniqueNeighbors S).card + 2 * (G.multiNeighbors S).card := by
 -- proof
-  have hd := G.uniqueNeighbors_disjoint_multiNeighbors S
+  have hd := G.uniqueNeighbors_disjoint_multiNeighbors (S := S)
   have hunion : Finset.univ.sum (fun r => G.rightDegreeInS S r) ≥
     (G.uniqueNeighbors S ∪ G.multiNeighbors S).sum (fun r => G.rightDegreeInS S r) :=
     Finset.sum_le_sum_of_subset (Finset.subset_univ _)
@@ -347,14 +315,11 @@ public theorem sum_rightDegreeInS_ge
     linarith [hr.2]
   linarith
 
-end SimpleGraph
 
-namespace SimpleGraph
 
 /--
 [unique_neighbors_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HallTheorem.lean)
 -/
-@[path]
 public theorem unique_neighbors_lower_bound
   [Fintype L]
   [Fintype R]
@@ -377,18 +342,18 @@ public theorem unique_neighbors_lower_bound
   set B := G.multiNeighbors S with hB_def
   have hexp_ineq : (A.card : ℝ) + (B.card : ℝ) ≥ β * (S.card : ℝ) := by
     have hNS := hexp S hS
-    rw [G.bipartiteNeighborFinset_eq_unique_union_multi S,
-      Finset.card_union_of_disjoint (G.uniqueNeighbors_disjoint_multiNeighbors S)] at hNS
+    rw [G.bipartiteNeighborFinset_eq_unique_union_multi (S := S),
+      Finset.card_union_of_disjoint (G.uniqueNeighbors_disjoint_multiNeighbors (S := S))] at hNS
     push_cast at hNS ⊢
     linarith
   have hedge : (d : ℝ) * (S.card : ℝ) ≥ (A.card : ℝ) + 2 * (B.card : ℝ) := by
-    have h1 := G.sum_rightDegreeInS_ge S
-    rw [← G.double_count_edges S,
-      G.sum_leftRightDegree_eq_d_mul_card hbip hreg S] at h1
+    have h1 := G.sum_rightDegreeInS_ge (S := S)
+    rw [← G.double_count_edges (S := S),
+      G.sum_leftRightDegree_eq_d_mul_card (S := S) hbip hreg] at h1
     exact_mod_cast h1
   nlinarith
-end HallMatchingLemma
 
+end HallMatchingLemma
 end SimpleGraph
 
 

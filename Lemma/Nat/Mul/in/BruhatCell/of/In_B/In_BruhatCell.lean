@@ -1,6 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
+import Mathlib.GroupTheory.Coxeter.Basic
+import Mathlib.GroupTheory.Coxeter.Length
+import Def.v1.Atlas.Buildings.code.BNPair.Basic
+import Structure.BNPairAxioms.All_Imp_SubsetSetMulBruhatCellSBp_BruhatCell_Mul_SimpleToCoxeterSystem.All_Imp_SubsetSetMulBruhatCellSBp_UnionBruhatCellS.All_ImpEqU3A0Bp_SimpleToCoxeterSystem
 import Theorem.v1.Atlas.Buildings.code.BNPair.CellInvProof
 import Lemma.Nat.In_BruhatCell.of.In_BruhatCell
 import Lemma.Nat.In_BruhatCell1.of.In_B

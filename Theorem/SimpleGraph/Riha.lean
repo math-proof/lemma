@@ -10,51 +10,38 @@ open SimpleGraph
 
 
 namespace SimpleGraph
-
-/--
-[exists_split_first](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma List.exists_split_first {α : Type*} (P : α → Prop) {l : List α}
-  (h : ∃ a ∈ l, P a) :
-  ∃ pre a post, l = pre ++ a :: post ∧ P a ∧ ∀ z ∈ pre, ¬P z := by
+private theorem List.exists_split_first {α : Type*} (P : α → Prop) {l : List α}
+    (h : ∃ a ∈ l, P a) :
+    ∃ pre a post, l = pre ++ a :: post ∧ P a ∧ ∀ z ∈ pre, ¬P z := by
   classical
   induction l with
   | nil => simp at h
   | cons a l ih =>
-    by_cases ha : P a
-    · exact ⟨[], a, l, rfl, ha, by simp⟩
-    · have htail : ∃ b ∈ l, P b := by
-      obtain ⟨b, hb, hPb⟩ := h
-      exact ⟨b, (List.mem_cons.mp hb).resolve_left fun hba ↦ ha (hba ▸ hPb), hPb⟩
-      obtain ⟨pre, b, post, hsplit, hPb, hpre⟩ := ih htail
-      refine ⟨a :: pre, b, post, by simp [hsplit], hPb, ?_⟩
-      intro z hz
-      obtain rfl | hz := List.mem_cons.mp hz
-      · exact ha
-      · exact hpre z hz
+      by_cases ha : P a
+      · exact ⟨[], a, l, rfl, ha, by simp⟩
+      · have htail : ∃ b ∈ l, P b := by
+          obtain ⟨b, hb, hPb⟩ := h
+          exact ⟨b, (List.mem_cons.mp hb).resolve_left fun hba ↦ ha (hba ▸ hPb), hPb⟩
+        obtain ⟨pre, b, post, hsplit, hPb, hpre⟩ := ih htail
+        refine ⟨a :: pre, b, post, by simp [hsplit], hPb, ?_⟩
+        intro z hz
+        rcases List.mem_cons.mp hz with rfl | hz
+        · exact ha
+        · exact hpre z hz
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_split_consecutive](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma List.exists_split_consecutive {α : Type*} (P : α → Prop) {l : List α}
-  (h : ∃ a ∈ l, ∃ b ∈ l, a ≠ b ∧ P a ∧ P b) :
-  ∃ pre a mid b post,
-    l = pre ++ a :: mid ++ b :: post ∧ P a ∧ P b ∧ ∀ z ∈ mid, ¬P z := by
+private theorem List.exists_split_consecutive {α : Type*} (P : α → Prop) {l : List α}
+    (h : ∃ a ∈ l, ∃ b ∈ l, a ≠ b ∧ P a ∧ P b) :
+    ∃ pre a mid b post,
+      l = pre ++ a :: mid ++ b :: post ∧ P a ∧ P b ∧ ∀ z ∈ mid, ¬P z := by
   classical
   obtain ⟨a₀, ha₀, b₀, hb₀, hab₀, hPa₀, hPb₀⟩ := h
   obtain ⟨pre, a, rest, hsplit, hPa, hpre⟩ :=
     List.exists_split_first P ⟨a₀, ha₀, hPa₀⟩
   have hrest : ∃ b ∈ rest, P b := by
     have mem_rest_of_mem_ne {z : α} (hz : z ∈ l) (hPz : P z) (hza : z ≠ a) :
-      z ∈ rest := by
+        z ∈ rest := by
       rw [hsplit, List.mem_append, List.mem_cons] at hz
-      obtain hz | hza' | hz := hz
+      rcases hz with hz | hza' | hz
       · exact False.elim (hpre z hz hPz)
       · exact False.elim (hza hza')
       · exact hz
@@ -67,113 +54,57 @@ private lemma List.exists_split_consecutive {α : Type*} (P : α → Prop) {l : 
   rw [hsplit, hsplit']
   simp
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[take_idxOf_add_one_of_eq_append_cons](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma List.take_idxOf_add_one_of_eq_append_cons {α : Type*} [DecidableEq α]
-  {l pre post : List α} {a : α} (hl : l = pre ++ a :: post) (ha : a ∉ pre) :
-  l.take (l.idxOf a + 1) = pre ++ [a] := by
+private theorem List.take_idxOf_add_one_of_eq_append_cons {α : Type*} [DecidableEq α]
+    {l pre post : List α} {a : α} (hl : l = pre ++ a :: post) (ha : a ∉ pre) :
+    l.take (l.idxOf a + 1) = pre ++ [a] := by
   subst l
   rw [List.idxOf_append_of_notMem ha]
   rw [List.take_append]
   simp
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[drop_idxOf_of_eq_append_cons](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma List.drop_idxOf_of_eq_append_cons {α : Type*} [DecidableEq α]
-  {l pre post : List α} {a : α} (hl : l = pre ++ a :: post) (ha : a ∉ pre) :
-  l.drop (l.idxOf a) = a :: post := by
+private theorem List.drop_idxOf_of_eq_append_cons {α : Type*} [DecidableEq α]
+    {l pre post : List α} {a : α} (hl : l = pre ++ a :: post) (ha : a ∉ pre) :
+    l.drop (l.idxOf a) = a :: post := by
   subst l
   rw [List.idxOf_append_of_notMem ha]
   rw [List.drop_append]
   simp
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[not_mem_suffix_of_nodup_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma List.not_mem_suffix_of_nodup_split {α : Type*}
-  {pre mid post : List α} {a b : α} (h : (pre ++ a :: mid ++ b :: post).Nodup) :
-  a ∉ mid ++ b :: post := by
+private theorem List.not_mem_suffix_of_nodup_split {α : Type*}
+    {pre mid post : List α} {a b : α} (h : (pre ++ a :: mid ++ b :: post).Nodup) :
+    a ∉ mid ++ b :: post := by
   have heq : pre ++ a :: mid ++ b :: post =
-    (pre ++ [a]) ++ (mid ++ b :: post) := by
+      (pre ++ [a]) ++ (mid ++ b :: post) := by
     simp [List.append_assoc]
   rw [heq] at h
   exact List.disjoint_left.mp h.disjoint (by simp)
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[first_ne_getLast_of_nodup_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma List.first_ne_getLast_of_nodup_split {α : Type*}
-  {pre mid post : List α} {a b : α} (h : (pre ++ a :: mid ++ b :: post).Nodup) :
-  a ≠ (pre ++ a :: mid ++ b :: post).getLast (by simp) := by
+private theorem List.first_ne_getLast_of_nodup_split {α : Type*}
+    {pre mid post : List α} {a b : α} (h : (pre ++ a :: mid ++ b :: post).Nodup) :
+    a ≠ (pre ++ a :: mid ++ b :: post).getLast (by simp) := by
   intro ha
   apply List.not_mem_suffix_of_nodup_split h
   rw [ha]
   have hlast := List.getLast_mem (l := mid ++ b :: post) (by simp)
   simp at hlast ⊢
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[componentVerts_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.componentVerts_nonempty {V : Type*} {G : SimpleGraph V} {x : V}
-  (c : G.Walk x x) (K : (G.induce c.outside).ConnectedComponent) :
-  (c.componentVerts K).Nonempty := by
+private theorem Walk.componentVerts_nonempty {V : Type*} {G : SimpleGraph V} {x : V}
+    (c : G.Walk x x) (K : (G.induce c.outside).ConnectedComponent) :
+    (c.componentVerts K).Nonempty := by
   obtain ⟨v, hv⟩ := K.nonempty_supp
   exact ⟨v, v, hv, rfl⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[componentVerts_subset_outside](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.componentVerts_subset_outside {V : Type*} {G : SimpleGraph V} {x : V}
-  (c : G.Walk x x) (K : (G.induce c.outside).ConnectedComponent) :
-  c.componentVerts K ⊆ c.outside := by
+private theorem Walk.componentVerts_subset_outside {V : Type*} {G : SimpleGraph V} {x : V}
+    (c : G.Walk x x) (K : (G.induce c.outside).ConnectedComponent) :
+    c.componentVerts K ⊆ c.outside := by
   rintro _ ⟨v, _, rfl⟩
   exact v.property
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_isPath_componentVerts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.exists_isPath_componentVerts
-  {V : Type*} {G : SimpleGraph V} {x d e : V} (c : G.Walk x x)
-  (K : (G.induce c.outside).ConnectedComponent) (hd : d ∈ c.componentVerts K)
-  (he : e ∈ c.componentVerts K) :
-  ∃ p : G.Walk d e, p.IsPath ∧ ∀ z ∈ p.support, z ∈ c.componentVerts K := by
+private theorem Walk.exists_isPath_componentVerts
+    {V : Type*} {G : SimpleGraph V} {x d e : V} (c : G.Walk x x)
+    (K : (G.induce c.outside).ConnectedComponent) (hd : d ∈ c.componentVerts K)
+    (he : e ∈ c.componentVerts K) :
+    ∃ p : G.Walk d e, p.IsPath ∧ ∀ z ∈ p.support, z ∈ c.componentVerts K := by
   obtain ⟨d', hdK, rfl⟩ := hd
   obtain ⟨e', heK, rfl⟩ := he
   obtain ⟨p, hp⟩ := K.connected_toSimpleGraph.exists_isPath
@@ -189,183 +120,102 @@ private lemma Walk.exists_isPath_componentVerts
     obtain ⟨z', hz', rfl⟩ := List.mem_map.mp hz
     exact ⟨z'.val, z'.property, rfl⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[mem_componentVerts_of_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.mem_componentVerts_of_adj {V : Type*} {G : SimpleGraph V} {x : V}
-  (c : G.Walk x x) (K : (G.induce c.outside).ConnectedComponent) {v w : V}
-  (hv : v ∈ c.componentVerts K) (hvw : G.Adj v w) (hw : w ∈ c.outside) :
-  w ∈ c.componentVerts K := by
+private theorem Walk.mem_componentVerts_of_adj {V : Type*} {G : SimpleGraph V} {x : V}
+    (c : G.Walk x x) (K : (G.induce c.outside).ConnectedComponent) {v w : V}
+    (hv : v ∈ c.componentVerts K) (hvw : G.Adj v w) (hw : w ∈ c.outside) :
+    w ∈ c.componentVerts K := by
   obtain ⟨v', hv', rfl⟩ := hv
   let w' : c.outside := ⟨w, hw⟩
   have hadj : (G.induce c.outside).Adj v' w' := hvw
   exact ⟨w', K.mem_supp_of_adj_mem_supp hv' hadj, rfl⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[Walk.isBoundVertex_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-lemma Walk.isBoundVertex_iff
-  {G : SimpleGraph V}
-  {x : V}
-  {c : G.Walk x x}
-  {y : V} :
--- imply
-  c.IsBoundVertex y ↔ y ∈ c.support ∧ ∀ ⦃z⦄, G.Adj y z → z ∈ c.support :=
--- proof
+/-- **Characterization of bound vertices.** Let $c$ be a closed walk in a simple graph $G$. A
+vertex $y$ is bound to $c$ if and only if $y$ lies on $c$ and every neighbor of $y$ in $G$ lies
+on $c$. -/
+public theorem Walk.isBoundVertex_iff {V : Type*} {G : SimpleGraph V} {x : V}
+    (c : G.Walk x x) (y : V) :
+    c.IsBoundVertex y ↔ y ∈ c.support ∧ ∀ ⦃z⦄, G.Adj y z → z ∈ c.support :=
   Iff.rfl
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_boundVertex_of_outside_eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.IsCycle.exists_boundVertex_of_outside_eq_empty
-  {V : Type*} {G : SimpleGraph V} {x : V} {c : G.Walk x x} (hc : c.IsCycle)
-  (hout : c.outside = ∅) : ∃ y, y ≠ x ∧ c.IsBoundVertex y := by
+private theorem Walk.IsCycle.exists_boundVertex_of_outside_eq_empty
+    {V : Type*} {G : SimpleGraph V} {x : V} {c : G.Walk x x} (hc : c.IsCycle)
+    (hout : c.outside = ∅) : ∃ y, y ≠ x ∧ c.IsBoundVertex y := by
   have hall : ∀ z, z ∈ c.support := by
     intro z
     by_contra hz
     have : z ∈ c.outside := hz
-    rwa [hout] at this
+    rw [hout] at this
+    exact this
   refine ⟨c.snd, (c.adj_snd hc.not_nil).ne.symm, ?_, ?_⟩
   · exact List.mem_of_mem_tail (c.snd_mem_tail_support hc.not_nil)
   · intro z _
     exact hall z
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[mem_componentVerts_of_adj_of_unique_attachment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.mem_componentVerts_of_adj_of_unique_attachment
-  {V : Type*} {G : SimpleGraph V} {x a v w : V} (c : G.Walk x x)
-  (K : (G.induce c.outside).ConnectedComponent)
-  (hunique : ∀ b, c.IsAttachment K b → b = a) (hv : v ∈ c.componentVerts K)
-  (hvw : G.Adj v w) (hwa : w ≠ a) : w ∈ c.componentVerts K := by
+private theorem Walk.mem_componentVerts_of_adj_of_unique_attachment
+    {V : Type*} {G : SimpleGraph V} {x a v w : V} (c : G.Walk x x)
+    (K : (G.induce c.outside).ConnectedComponent)
+    (hunique : ∀ b, c.IsAttachment K b → b = a) (hv : v ∈ c.componentVerts K)
+    (hvw : G.Adj v w) (hwa : w ≠ a) : w ∈ c.componentVerts K := by
   by_cases hw : w ∈ c.support
   · have hatt : c.IsAttachment K w := ⟨hw, v, hv, hvw.symm⟩
     exact False.elim (hwa (hunique w hatt))
   · exact c.mem_componentVerts_of_adj K hv hvw hw
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[end_mem_componentVerts_of_unique_attachment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.end_mem_componentVerts_of_unique_attachment
-  {V : Type*} {G : SimpleGraph V} {x a : V} (c : G.Walk x x)
-  (K : (G.induce c.outside).ConnectedComponent)
-  (hunique : ∀ b, c.IsAttachment K b → b = a)
-  {d t : {v : V // v ∈ (↑({a} : Finset V) : Set V)ᶜ}}
-  (p : (G.induce (↑({a} : Finset V) : Set V)ᶜ).Walk d t)
-  (hd : (d : V) ∈ c.componentVerts K) : (t : V) ∈ c.componentVerts K := by
+private theorem Walk.end_mem_componentVerts_of_unique_attachment
+    {V : Type*} {G : SimpleGraph V} {x a : V} (c : G.Walk x x)
+    (K : (G.induce c.outside).ConnectedComponent)
+    (hunique : ∀ b, c.IsAttachment K b → b = a)
+    {d t : {v : V // v ∈ (↑({a} : Finset V) : Set V)ᶜ}}
+    (p : (G.induce (↑({a} : Finset V) : Set V)ᶜ).Walk d t)
+    (hd : (d : V) ∈ c.componentVerts K) : (t : V) ∈ c.componentVerts K := by
   induction p with
   | nil => exact hd
   | @cons _ z _ h p ih =>
-    have hza : (z : V) ≠ a := by simpa using z.property
-    exact ih (c.mem_componentVerts_of_adj_of_unique_attachment K hunique hd
-      (induce_adj.mp h) hza)
+      have hza : (z : V) ≠ a := by simpa using z.property
+      exact ih (c.mem_componentVerts_of_adj_of_unique_attachment K hunique hd
+        (induce_adj.mp h) hza)
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[mem_componentVerts_of_adj_of_no_attachment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.mem_componentVerts_of_adj_of_no_attachment
-  {V : Type*} {G : SimpleGraph V} {x v w : V} (c : G.Walk x x)
-  (K : (G.induce c.outside).ConnectedComponent)
-  (hno : ∀ b, ¬c.IsAttachment K b) (hv : v ∈ c.componentVerts K)
-  (hvw : G.Adj v w) : w ∈ c.componentVerts K := by
+private theorem Walk.mem_componentVerts_of_adj_of_no_attachment
+    {V : Type*} {G : SimpleGraph V} {x v w : V} (c : G.Walk x x)
+    (K : (G.induce c.outside).ConnectedComponent)
+    (hno : ∀ b, ¬c.IsAttachment K b) (hv : v ∈ c.componentVerts K)
+    (hvw : G.Adj v w) : w ∈ c.componentVerts K := by
   by_cases hw : w ∈ c.support
   · exact False.elim (hno w ⟨hw, v, hv, hvw.symm⟩)
   · exact c.mem_componentVerts_of_adj K hv hvw hw
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[end_mem_componentVerts_of_no_attachment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.end_mem_componentVerts_of_no_attachment
-  {V : Type*} {G : SimpleGraph V} {x d t : V} (c : G.Walk x x)
-  (K : (G.induce c.outside).ConnectedComponent)
-  (hno : ∀ b, ¬c.IsAttachment K b) (p : G.Walk d t)
-  (hd : d ∈ c.componentVerts K) : t ∈ c.componentVerts K := by
+private theorem Walk.end_mem_componentVerts_of_no_attachment
+    {V : Type*} {G : SimpleGraph V} {x d t : V} (c : G.Walk x x)
+    (K : (G.induce c.outside).ConnectedComponent)
+    (hno : ∀ b, ¬c.IsAttachment K b) (p : G.Walk d t)
+    (hd : d ∈ c.componentVerts K) : t ∈ c.componentVerts K := by
   induction p with
   | nil => exact hd
   | @cons _ z _ h p ih =>
-    exact ih (c.mem_componentVerts_of_adj_of_no_attachment K hno hd h)
+      exact ih (c.mem_componentVerts_of_adj_of_no_attachment K hno hd h)
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_cycle_attachment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Connected.exists_cycle_attachment
-  {V : Type*} {G : SimpleGraph V} {x : V} (hG : G.Connected) (c : G.Walk x x)
-  (K : (G.induce c.outside).ConnectedComponent) : ∃ a, c.IsAttachment K a := by
+private theorem Connected.exists_cycle_attachment
+    {V : Type*} {G : SimpleGraph V} {x : V} (hG : G.Connected) (c : G.Walk x x)
+    (K : (G.induce c.outside).ConnectedComponent) : ∃ a, c.IsAttachment K a := by
   obtain ⟨d, hd⟩ := c.componentVerts_nonempty K
   by_contra! hno
   obtain ⟨p⟩ := hG d x
   have hx := c.end_mem_componentVerts_of_no_attachment K hno p hd
   exact (c.componentVerts_subset_outside K hx) c.start_mem_support
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_mem_support_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.IsCycle.exists_mem_support_ne
-  {V : Type*} {G : SimpleGraph V} {x : V} {c : G.Walk x x} (hc : c.IsCycle)
-  (a : V) : ∃ t ∈ c.support, t ≠ a := by
+private theorem Walk.IsCycle.exists_mem_support_ne
+    {V : Type*} {G : SimpleGraph V} {x : V} {c : G.Walk x x} (hc : c.IsCycle)
+    (a : V) : ∃ t ∈ c.support, t ≠ a := by
   by_cases hax : a = x
   · refine ⟨c.snd, List.mem_of_mem_tail (c.snd_mem_tail_support hc.not_nil), ?_⟩
     exact hax ▸ (c.adj_snd hc.not_nil).ne.symm
   · exact ⟨x, c.start_mem_support, Ne.symm hax⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_two_cycle_attachments](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma IsVertexConnected.exists_two_cycle_attachments
-  {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G.IsVertexConnected 2)
-  {x : V} {c : G.Walk x x} (hc : c.IsCycle)
-  (K : (G.induce c.outside).ConnectedComponent) :
-  ∃ a, c.IsAttachment K a ∧ ∃ b, c.IsAttachment K b ∧ b ≠ a := by
+private theorem IsVertexConnected.exists_two_cycle_attachments
+    {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G.IsVertexConnected 2)
+    {x : V} {c : G.Walk x x} (hc : c.IsCycle)
+    (K : (G.induce c.outside).ConnectedComponent) :
+    ∃ a, c.IsAttachment K a ∧ ∃ b, c.IsAttachment K b ∧ b ≠ a := by
   classical
   obtain ⟨a, ha⟩ := (hG.connected (by omega)).exists_cycle_attachment c K
   refine ⟨a, ha, ?_⟩
@@ -377,32 +227,24 @@ private lemma IsVertexConnected.exists_two_cycle_attachments
     exact (c.componentVerts_subset_outside K hd) (h ▸ ha.1)
   let d' : {v : V // v ∈ (↑({a} : Finset V) : Set V)ᶜ} := ⟨d, by simpa⟩
   let t' : {v : V // v ∈ (↑({a} : Finset V) : Set V)ᶜ} := ⟨t, by simpa⟩
-  obtain ⟨p⟩ := (hG.connected_compl_singleton (by omega) a) d' t'
+  obtain ⟨p⟩ := (hG.connected_compl_singleton (v := a) (by omega)) d' t'
   have htD := c.end_mem_componentVerts_of_unique_attachment K hunique p hd
   exact (c.componentVerts_subset_outside K htD) ht
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_consecutive_arc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma Walk.IsCycle.exists_consecutive_arc
-  {V : Type*} {G : SimpleGraph V} {x : V} {c : G.Walk x x} (hc : c.IsCycle)
-  (P : V → Prop)
-  (htwo : ∃ a ∈ c.support, ∃ b ∈ c.support, a ≠ b ∧ P a ∧ P b) :
-  ∃ (a b : V) (p : G.Walk a b) (q : G.Walk b a),
-    a ≠ b ∧ P a ∧ P b ∧ p.IsPath ∧ q.IsPath ∧
-      (p.append q).IsCycle ∧ x ∈ q.support ∧
-      (∀ z ∈ p.support, z ≠ a → z ≠ b → ¬P z) ∧
-      (∀ z ∈ q.support, z ∈ c.support) ∧
-      ∀ z ∈ c.support, z ∈ p.support ∨ z ∈ q.support := by
+private theorem Walk.IsCycle.exists_consecutive_arc
+    {V : Type*} {G : SimpleGraph V} {x : V} {c : G.Walk x x} (hc : c.IsCycle)
+    (P : V → Prop)
+    (htwo : ∃ a ∈ c.support, ∃ b ∈ c.support, a ≠ b ∧ P a ∧ P b) :
+    ∃ (a b : V) (p : G.Walk a b) (q : G.Walk b a),
+      a ≠ b ∧ P a ∧ P b ∧ p.IsPath ∧ q.IsPath ∧
+        (p.append q).IsCycle ∧ x ∈ q.support ∧
+        (∀ z ∈ p.support, z ≠ a → z ≠ b → ¬P z) ∧
+        (∀ z ∈ q.support, z ∈ c.support) ∧
+        ∀ z ∈ c.support, z ∈ p.support ∨ z ∈ q.support := by
   classical
   have htail_of_support {z : V} (hz : z ∈ c.support) : z ∈ c.tail.support := by
     rw [← c.cons_support_tail hc.not_nil] at hz
-    obtain rfl | hz := List.mem_cons.mp hz
+    rcases List.mem_cons.mp hz with rfl | hz
     · exact c.tail.end_mem_support
     · exact hz
   obtain ⟨a₀, ha₀, b₀, hb₀, hab₀, hPa₀, hPb₀⟩ := htwo
@@ -411,7 +253,8 @@ private lemma Walk.IsCycle.exists_consecutive_arc
       ⟨a₀, htail_of_support ha₀, b₀, htail_of_support hb₀, hab₀, hPa₀, hPb₀⟩
   have htpath := hc.isPath_tail
   have hnodup : (pre ++ a :: mid ++ b :: post).Nodup := by
-    rwa [← hsplit]
+    rw [← hsplit]
+    exact htpath.support_nodup
   have hab : a ≠ b := by
     intro hab
     exact List.not_mem_suffix_of_nodup_split hnodup (by simp [hab])
@@ -434,7 +277,7 @@ private lemma Walk.IsCycle.exists_consecutive_arc
   have hapre : a ∉ pre := by
     intro ha'
     have heq : pre ++ a :: mid ++ b :: post =
-      pre ++ (a :: (mid ++ b :: post)) := by simp [List.append_assoc]
+        pre ++ (a :: (mid ++ b :: post)) := by simp [List.append_assoc]
     have hn := hnodup
     rw [heq, List.nodup_append] at hn
     have hd := hn.2.2 a ha' a (by simp)
@@ -461,7 +304,7 @@ private lemma Walk.IsCycle.exists_consecutive_arc
   let v := r.dropUntil b hb
   have hbprefix : b ∉ a :: mid := by
     intro hb'
-    obtain hba | hbmid := List.mem_cons.mp hb'
+    rcases List.mem_cons.mp hb' with hba | hbmid
     · exact hab hba.symm
     · exact hmid b hbmid hPb
   have hbidx : r.support.idxOf b ≤ r.length := by
@@ -495,7 +338,7 @@ private lemma Walk.IsCycle.exists_consecutive_arc
       rw [hvsupport] at hzv
       rw [husupport] at hzs
       have heq : pre ++ a :: mid ++ b :: post =
-        (pre ++ [a]) ++ (mid ++ b :: post) := by
+          (pre ++ [a]) ++ (mid ++ b :: post) := by
         simp [List.append_assoc]
       have hn := hnodup
       rw [heq] at hn
@@ -510,8 +353,8 @@ private lemma Walk.IsCycle.exists_consecutive_arc
     simpa only [c.cons_tail_eq hc.not_nil, u, s] using ht
   have hdrop : c.dropUntil a hac = r := by
     have hd :
-      (Walk.cons (c.adj_snd hc.not_nil) c.tail).dropUntil a
-        (List.mem_of_mem_tail ha) = c.tail.dropUntil a ha := by
+        (Walk.cons (c.adj_snd hc.not_nil) c.tail).dropUntil a
+            (List.mem_of_mem_tail ha) = c.tail.dropUntil a ha := by
       simp [Walk.dropUntil, Ne.symm hax]
     simpa only [c.cons_tail_eq hc.not_nil, r] using hd
   have hpv : p.append v = r := r.take_spec hb
@@ -527,7 +370,7 @@ private lemma Walk.IsCycle.exists_consecutive_arc
   refine ⟨a, b, p, q, hab, hPa, hPb, hppath, hqpath, hpqcycle, hxq, ?_, ?_, ?_⟩
   · intro z hz hza hzb
     rw [hpsupport, List.mem_append, List.mem_singleton] at hz
-    obtain hz | hzb' := hz
+    rcases hz with hz | hzb'
     · rcases List.mem_cons.mp hz with hza' | hz
       · exact False.elim (hza hza')
       · exact hmid z hz
@@ -535,7 +378,7 @@ private lemma Walk.IsCycle.exists_consecutive_arc
   · intro z hz
     change z ∈ (v.append s).support at hz
     rw [Walk.mem_support_append_iff] at hz
-    obtain hzv | hzs := hz
+    rcases hz with hzv | hzs
     · rw [hvsupport] at hzv
       rw [← c.cons_support_tail hc.not_nil]
       apply List.mem_cons_of_mem
@@ -543,7 +386,7 @@ private lemma Walk.IsCycle.exists_consecutive_arc
       simp only [List.mem_append, List.mem_cons] at hzv ⊢
       aesop
     · simp only [s, Walk.support_cons, List.mem_cons] at hzs
-      obtain rfl | hzu := hzs
+      rcases hzs with rfl | hzu
       · exact c.start_mem_support
       · rw [husupport] at hzu
         rw [← c.cons_support_tail hc.not_nil]
@@ -554,29 +397,22 @@ private lemma Walk.IsCycle.exists_consecutive_arc
   · intro z hzc
     have hzrotate : z ∈ (c.rotate a hac).support :=
       (Walk.mem_support_rotate_iff c a hac).mpr hzc
-    rwa [← hpqrotate, Walk.mem_support_append_iff] at hzrotate
+    rw [← hpqrotate, Walk.mem_support_append_iff] at hzrotate
+    exact hzrotate
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[exists_bound_or_smaller_component](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
--/
-@[path]
-private lemma IsVertexConnected.exists_bound_or_smaller_component
-  {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G.IsVertexConnected 2)
-  {x : V} {c : G.Walk x x} (hc : c.IsCycle)
-  (K : (G.induce c.outside).ConnectedComponent) :
-  ∃ (c' : G.Walk x x) (_hc' : c'.IsCycle) (y : V), y ∈ c'.support ∧ y ≠ x ∧
-    (c'.IsBoundVertex y ∨
-      ∃ L : (G.induce c'.outside).ConnectedComponent,
-        c'.componentVerts L ⊂ c.componentVerts K) := by
+private theorem IsVertexConnected.exists_bound_or_smaller_component
+    {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G.IsVertexConnected 2)
+    {x : V} {c : G.Walk x x} (hc : c.IsCycle)
+    (K : (G.induce c.outside).ConnectedComponent) :
+    ∃ (c' : G.Walk x x) (_hc' : c'.IsCycle) (y : V), y ∈ c'.support ∧ y ≠ x ∧
+        (c'.IsBoundVertex y ∨
+          ∃ L : (G.induce c'.outside).ConnectedComponent,
+            c'.componentVerts L ⊂ c.componentVerts K) := by
   classical
   have htwo := hG.exists_two_cycle_attachments hc K
   have htwo' :
-    ∃ a ∈ c.support, ∃ b ∈ c.support,
-      a ≠ b ∧ c.IsAttachment K a ∧ c.IsAttachment K b := by
+      ∃ a ∈ c.support, ∃ b ∈ c.support,
+        a ≠ b ∧ c.IsAttachment K a ∧ c.IsAttachment K b := by
     obtain ⟨a, ha, b, hb, hba⟩ := htwo
     exact ⟨a, ha.1, b, hb.1, Ne.symm hba, ha, hb⟩
   obtain ⟨a, b, p, q, hab, ha, hb, hp, hq, hpq, hxq, hno, hqsub, hcover⟩ :=
@@ -595,7 +431,7 @@ private lemma IsVertexConnected.exists_bound_or_smaller_component
   have hbnot : b ∉ s.support := by
     intro hbs
     simp only [s, Walk.support_cons, List.mem_cons] at hbs
-    obtain hba | hbr := hbs
+    rcases hbs with hba | hbr
     · exact hab hba.symm
     · exact hbenot hbr
   let dpath : G.Walk a b := s.concat hbe.symm
@@ -613,8 +449,9 @@ private lemma IsVertexConnected.exists_bound_or_smaller_component
     have hzd' : z ∈ r.support ∨ z = b := by
       have hsupp : dpath.support.tail = r.support ++ [b] := by
         simp [dpath, s]
-      rwa [hsupp, List.mem_append, List.mem_singleton] at hzd
-    obtain hzr | rfl := hzd'
+      rw [hsupp, List.mem_append, List.mem_singleton] at hzd
+      exact hzd
+    rcases hzd' with hzr | rfl
     · have hzK := hrK z hzr
       have hzc := hqsub z (List.mem_of_mem_tail hzq)
       exact (c.componentVerts_subset_outside K hzK) hzc
@@ -663,27 +500,27 @@ private lemma IsVertexConnected.exists_bound_or_smaller_component
       rw [Walk.mem_support_append_iff]
       exact Or.inl dpath.end_mem_support
     have hclosed {v w : V} (hv : v ∈ c.componentVerts K) (hvw : G.Adj v w)
-      (hw : w ∈ c'.outside) : w ∈ c.componentVerts K := by
+        (hw : w ∈ c'.outside) : w ∈ c.componentVerts K := by
       by_cases hwc : w ∈ c.support
       · rcases hcover w hwc with hwp | hwq
         · have hwa : w ≠ a := fun hwa ↦ hw (hwa ▸ hac')
           have hwb : w ≠ b := fun hwb ↦ hw (hwb ▸ hbc')
           exact False.elim (hno w hwp hwa hwb ⟨hwc, v, hv, hvw.symm⟩)
         · exact False.elim (hw (by
-          apply (Walk.mem_support_rotate_iff c₁ x hxc₁).mpr
-          change w ∈ (dpath.append q).support
-          rw [Walk.mem_support_append_iff]
-          exact Or.inr hwq))
+            apply (Walk.mem_support_rotate_iff c₁ x hxc₁).mpr
+            change w ∈ (dpath.append q).support
+            rw [Walk.mem_support_append_iff]
+            exact Or.inr hwq))
       · exact c.mem_componentVerts_of_adj K hv hvw hwc
     have hzK : z ∈ c.componentVerts K := hclosed hdK hdz hzout
     let z' : c'.outside := ⟨z, hzout⟩
     let L := (G.induce c'.outside).connectedComponentMk z'
     have hwalk {u v : c'.outside} (walk : (G.induce c'.outside).Walk u v)
-      (hu : (u : V) ∈ c.componentVerts K) : (v : V) ∈ c.componentVerts K := by
+        (hu : (u : V) ∈ c.componentVerts K) : (v : V) ∈ c.componentVerts K := by
       induction walk with
       | nil => exact hu
       | @cons _ t _ hadj walk ih =>
-        exact ih (hclosed hu (induce_adj.mp hadj) t.property)
+          exact ih (hclosed hu (induce_adj.mp hadj) t.property)
     have hsubset : c'.componentVerts L ⊆ c.componentVerts K := by
       rintro w ⟨w', hwL, rfl⟩
       have hzL : z' ∈ L.supp := ConnectedComponent.connectedComponentMk_mem
@@ -693,14 +530,9 @@ private lemma IsVertexConnected.exists_bound_or_smaller_component
     intro hdL
     exact (c'.componentVerts_subset_outside L hdL) hdc'
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsVertexConnected.exists_cycle_bound_vertex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Riha.lean)
 -/
-@[path]
 lemma IsVertexConnected.exists_cycle_bound_vertex
   [Fintype V]
   {G : SimpleGraph V}
@@ -711,7 +543,7 @@ lemma IsVertexConnected.exists_cycle_bound_vertex
   ∃ c : G.Walk x x, c.IsCycle ∧ ∃ y, y ≠ x ∧ c.IsBoundVertex y := by
 -- proof
   classical
-  obtain ⟨c₀, hc₀⟩ := hG.exists_cycle_through x
+  obtain ⟨c₀, hc₀⟩ := hG.exists_cycle_through (x := x)
   by_cases hout : c₀.outside = ∅
   · obtain ⟨y, hyx, hy⟩ := hc₀.exists_boundVertex_of_outside_eq_empty hout
     exact ⟨c₀, hc₀, y, hyx, hy⟩

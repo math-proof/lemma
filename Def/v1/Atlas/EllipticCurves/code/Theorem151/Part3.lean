@@ -4,7 +4,9 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.WeierstrassP
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Uniformization
 public import Def.v1.Atlas.EllipticCurves.code.Uniformization
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-public import Instance.v1.Atlas.EllipticCurves.code.Theorem151.Part2
+public import Def.v1.Atlas.EllipticCurves.code.Theorem151.Part2
+public import Abbrev.ComplexLattice.Type
+public import Instance.AddCommGroup.ComplexTorus
 open Complex
 
 

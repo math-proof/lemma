@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.CombinatorialOptimization.code.Flow.FlowCutBound.Part2
+public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.FlowCutBound
+public import Structure.NetworkFlow.STCut.Finset.InS.NotInT
 
 @[expose] public section
 

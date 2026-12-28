@@ -22,11 +22,11 @@ LICENSE file in the root directory of this source tree.
 universe u
 
 
-section GaugeEquiv
+namespace BialgebraTwist
 
-variable {R : Type u} [CommSemiring R]
+variable (R : Type u) [CommSemiring R]
 
-variable {H : Type u} [Semiring H] [Bialgebra R H]
+variable (H : Type u) [Semiring H] [HopfAlgebra R H]
 
 /-- Auxiliary element `Q_J = m ∘ (S ⊗ id)(J)` used in defining the twisted antipode. -/
 noncomputable def twistQ (J : H ⊗[R] H) : H :=

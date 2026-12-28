@@ -21,7 +21,8 @@ public import Mathlib.Tactic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
-public import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part3
+public import Structure.VectorBundleChernData.CovariantDerivative.All_Function_FunctionTangentSpace.Matrix_Fin.All_Eq_NegCurvature
 
 @[expose] public section
 

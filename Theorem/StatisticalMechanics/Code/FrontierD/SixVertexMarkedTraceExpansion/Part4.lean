@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity.Part3
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part4
@@ -19,7 +22,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 
 
 theorem sixVertexMarkedSectorTraceCoefficient_nonneg

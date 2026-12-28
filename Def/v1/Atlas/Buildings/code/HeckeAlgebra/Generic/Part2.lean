@@ -12,7 +12,9 @@ module
 
 public import Mathlib.GroupTheory.Coxeter.Basic
 public import Mathlib.GroupTheory.Coxeter.Length
-public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.Generic.Part2
+public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.Generic
+public import Structure.HeckeAlgebra.GenericAlgebra.Type.FunctionGroup_Carrier.Function_FunctionCarrierS.FunctionCarrierFunctionCarrierS.FunctionCarrierFunctionCarrierS.StructureConstants.Let.Let.All_EqMulBasis1.All_EqMul_Basis1.All_Eq_AddMulS.All_Eq_AddMulS.All_Eq_Smul_Mul.All_Eq_Smul_Mul.Let.Let.All_Imp_ImpAll_Function_Function
+public import Structure.HeckeAlgebra.IwahoriHeckeData.Function
 
 @[expose] public section
 

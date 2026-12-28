@@ -1,4 +1,31 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalReduction
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseConstant
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseConstant.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
 open Finset Filter Topology
@@ -392,7 +419,7 @@ theorem sixVertexBethePerturbedWordSum_adjacent_tendsto
     apply hlim'.congr'
     have hne : ∀ᶠ eps in F, eps ≠ 0 := by
       filter_upwards [self_mem_nhdsWithin] with eps heps
-      simpa [F] using heps
+      exact heps
     have hinter : ∀ᶠ eps in F, eps ∈ Set.Ioo (-Real.pi) Real.pi :=
       mem_inf_of_left (Ioo_mem_nhds
         (neg_lt_zero.mpr Real.pi_pos) Real.pi_pos)

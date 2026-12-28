@@ -10,7 +10,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.StatisticalMechanics.Code.SLE.Defs.Part4
+public import Theorem.StatisticalMechanics.Code.SLE.Defs.Part8
+public import Structure.StatMech.SLE.IsChordalSLE.Le0.IsStandardBrownianMotion.All_SatisfiesMaximalLoewnerEquationSleDriving
 open scoped UpperHalfPlane NNReal
 open MeasureTheory ProbabilityTheory Complex Filter Topology
 

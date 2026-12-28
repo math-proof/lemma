@@ -14,7 +14,7 @@ public import Mathlib.Tactic.Ring
 public import Theorem.Combinatorics.Enumerative.SpiveyPQBell.Part7
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SpiveyPQBell.lean -/
 /-

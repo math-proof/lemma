@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.ClusterReachesRay.Part2
+import all Def.StatisticalMechanics.Code.Percolation.LatticeMengerAttach.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.LatticeMengerAttach.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeane.Part5

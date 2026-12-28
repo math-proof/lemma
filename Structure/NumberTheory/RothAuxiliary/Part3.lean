@@ -27,6 +27,7 @@ public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Theorem.NumberTheory.RothAuxiliary.Part6
+public import Structure.MathlibExt.NumberTheory.RothAuxiliary.RothLemmaInput.MvPolynomialFinAdd_1Int.FunctionFinAdd_1Nat.FunctionFinAdd_1Rat.Ne_0.RothDegreeBound.All_Le.Le_Den.MonotoneFun_Den.Antitone.All_Le_Mul.All_LePowSDen.LeRothMvL1_RpowDen_Mul
 public section
 
 set_option maxHeartbeats 999999
@@ -45,19 +46,5 @@ namespace MathlibExt.NumberTheory.RothAuxiliary
 open scoped BigOperators nonZeroDivisors Polynomial
 
 attribute [local instance] Matrix.seminormedAddCommGroup
-
-structure RothLemmaInput (n : ℕ) (δ : ℝ) (Q R : ℕ) where
-  P : MvPolynomial (Fin (n + 1)) ℤ
-  r : Fin (n + 1) → ℕ
-  q : Fin (n + 1) → ℚ
-  P_ne : P ≠ 0
-  P_degree : rothDegreeBound P r
-  r_large : ∀ h, R ≤ r h
-  den_large : Q ≤ (q 0).den
-  den_monotone : Monotone fun h ↦ (q h).den
-  r_antitone : Antitone r
-  separated : ∀ i : Fin n, (r i.succ : ℝ) ≤ δ * r i.castSucc
-  den_power : ∀ h, (q 0).den ^ r 0 ≤ (q h).den ^ r h
-  height : (rothMvL1 P : ℝ) ≤ Real.rpow (q 0).den (δ * r 0)
 
 end MathlibExt.NumberTheory.RothAuxiliary

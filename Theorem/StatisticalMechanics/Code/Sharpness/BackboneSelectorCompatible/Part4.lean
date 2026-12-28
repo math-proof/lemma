@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2Quantitative
 public import Theorem.StatisticalMechanics.Code.Ising.CorrelationRatio
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part4

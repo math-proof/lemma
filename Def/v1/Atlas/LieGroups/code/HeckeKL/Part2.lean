@@ -38,6 +38,7 @@ def simpleReflMulBasis (C : CoxeterGroupData) (s w : C.W) : HeckeAlgebra C :=
 def simpleActOnLinComb (C : CoxeterGroupData) (s : C.W) (f : HeckeAlgebra C) : HeckeAlgebra C :=
   f.sum fun w c => c • simpleReflMulBasis C s w
 
+@[expose]
 def heckeMulBasis (C : CoxeterGroupData) (w₁ w₂ : C.W) : HeckeAlgebra C :=
   if hw₁ : w₁ = 1 then Finsupp.single w₂ 1
   else
@@ -47,6 +48,7 @@ def heckeMulBasis (C : CoxeterGroupData) (w₁ w₂ : C.W) : HeckeAlgebra C :=
 termination_by C.length w₁
 decreasing_by exact C.descentRefl_length w₁ hw₁
 
+@[expose]
 def heckeMul (C : CoxeterGroupData) (f g : HeckeAlgebra C) : HeckeAlgebra C :=
   f.sum fun w₁ a₁ => g.sum fun w₂ a₂ =>
     (a₁ * a₂) • heckeMulBasis C w₁ w₂

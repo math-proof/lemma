@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative.Part4
+import all Def.StatisticalMechanics.Code.OSSS.HBridgeClose
+import all Def.StatisticalMechanics.Code.OSSS.HBridgeClose.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.OSSS.OSFKAssemblyClose
 public import Theorem.StatisticalMechanics.Code.FK.TwoPoint.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FiniteEnergy.Part4
@@ -33,7 +38,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 
 @[simp] theorem flipEquiv_apply (e : Sym2 V) (ω : ConfigSpace (Sym2 V)) :
-    flipEquiv e ω = flipE e ω := rfl
+    flipEquiv e ω = flipE e ω := by simp [flipEquiv]
 
 
 theorem coord_add_flip (e : Sym2 V) (ω : ConfigSpace (Sym2 V)) :

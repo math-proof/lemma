@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc20mengerroute
 public import Theorem.StatisticalMechanics.Code.Walls.bc19menger.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.MengerRouting.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part3
@@ -22,7 +23,7 @@ namespace StatMech.Walls
 variable {d : ℕ}
 
 
-@[simp] theorem bc20_originBox_coe (d m : ℕ) : (bc20_originBox d m : Site d) = 0 := rfl
+@[simp] theorem bc20_originBox_coe (d m : ℕ) : (bc20_originBox d m : Site d) = 0 := by simp [bc20_originBox]
 
 
 theorem bc20_hardDir_boxGraph (d m : ℕ) (ω : ConfigSpace (Sym2 (Site d)))

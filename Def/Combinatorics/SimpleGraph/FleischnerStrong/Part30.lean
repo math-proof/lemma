@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 noncomputable def splitCompressedCoverHom (c : G.Walk x x) (hc : c.IsCycle)
     (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)

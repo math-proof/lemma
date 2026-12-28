@@ -19,6 +19,8 @@ universe v
 
 public noncomputable section
 
+open TriangularDecomposition
+
 structure HasVermaFiltration
     {R : Type*} [CommRing R]
     {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.MultiReplica
+import all Def.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc15core
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc10ghostfourpoint

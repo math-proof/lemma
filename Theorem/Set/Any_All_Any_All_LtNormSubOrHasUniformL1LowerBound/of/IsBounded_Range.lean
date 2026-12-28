@@ -1,4 +1,11 @@
 module
+import all Def.Analysis.NormedSpace.RosenthalL1.Part12
+import all Def.Analysis.NormedSpace.RosenthalL1.Part13
+import all Def.Analysis.NormedSpace.RosenthalL1.Part14
+import all Def.Analysis.NormedSpace.RosenthalL1.Part15
+import all Def.Analysis.NormedSpace.RosenthalL1.Part16
+import all Def.Analysis.NormedSpace.RosenthalL1.Part17
+import all Def.Analysis.NormedSpace.RosenthalL1.Part18
 
 public import Mathlib
 public import Theorem.Analysis.NormedSpace.RosenthalL1.Part20
@@ -38,7 +45,7 @@ public theorem rosenthal_fusionStates_succ
 
 end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 /--
 [rosenthal_fusionStates_chosen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -57,9 +64,9 @@ public theorem rosenthal_fusionStates_chosen
     rw [ih]
     simp [rosenthalInitialSegment, List.range_succ]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 /--
 [rosenthal_fusionPoints_strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -81,9 +88,9 @@ public theorem rosenthal_fusionPoints_strictMono
   rw [hstate, ← hj]
   exact step.above j
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 /--
 [rosenthal_range_fusionState_tail_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -98,9 +105,9 @@ public theorem rosenthal_range_fusionState_tail_subset
     rw [rosenthal_fusionStates_succ]
     exact (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st n)).tail_subset.trans ih
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 /--
 [rosenthal_range_fusionPoints_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -112,9 +119,9 @@ public theorem rosenthal_range_fusionPoints_subset
   apply rosenthal_range_fusionState_tail_subset 𝒜 st n
   exact (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st n)).point_mem
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 /--
 [rosenthal_initialSegment_comp_sublist](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -142,9 +149,9 @@ public theorem rosenthal_initialSegment_comp_sublist
       exact (List.range_sublist.mpr hbound).map φ
     exact h₁.trans h₂
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 /--
 [rosenthal_exists_finite_pair_obstruction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -177,7 +184,7 @@ public theorem rosenthal_exists_finite_pair_obstruction
     Nat.lt_succ_of_le (Finset.le_sup (f := id) hnmem)
   exact hnU (hk n hnlt)
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.NormedSpaceProof
 
 namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
@@ -516,7 +523,7 @@ public theorem rosenthal_dual_sum_error
     intro i hi
     by_cases hiP : i ∈ P
     · have hFv : ‖F (y i) - v‖ ≤ delta := by
-      simpa [F, dist_eq_norm, rosenthal_dualEval_eq_strong] using hgv i hiP
+        simpa [F, dist_eq_norm, rosenthal_dualEval_eq_strong] using hgv i hiP
       have hGu : ‖G (y i) - u‖ ≤ delta := by
         simpa [G, dist_eq_norm, rosenthal_dualEval_eq_strong] using hhu i hi
       rw [show target i = v - u by simp [target, hiP]]

@@ -18,7 +18,8 @@ public import Mathlib.Data.Fintype.Prod
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Notation.v1.Atlas.TheoryOfComputation.code.Reductions
-public import Structure.v1.Atlas.TheoryOfComputation.code.Decidability.Part8
+public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part11
+public import Structure.Decidability.TuringMachine.ELBA.LBAMachineEncoding.FunctionLBAMachineDesc_List.FunctionList_OptionLBAMachineDesc.InjectiveEncode.All_EqDecodeEncode_Some
 
 @[expose] public section
 

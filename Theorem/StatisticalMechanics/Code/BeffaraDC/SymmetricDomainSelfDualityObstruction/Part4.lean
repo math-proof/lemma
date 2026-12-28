@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part5
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part4
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part12
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part4

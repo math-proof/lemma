@@ -1,4 +1,20 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsing
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsing.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Claim1IsingFull.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part4

@@ -43,9 +43,11 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def leftFiber (ends : ι → Sym2 W) (m : Finset ι) (A B : Finset W) (u v : W) :=
   {c : ↑m → Fin 4 // LeftPattern ends m A B u v c}
 
+@[expose]
 def rightFiber (ends : ι → Sym2 W) (m : Finset ι) (A B : Finset W) (u v : W) :=
   {c : ↑m → Fin 4 // RightPattern ends m A B u v c}
 

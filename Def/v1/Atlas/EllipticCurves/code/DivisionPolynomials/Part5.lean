@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part4
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.RingDivision
@@ -11,7 +12,8 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
-public import Structure.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part3
+public import Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part4
+public import Structure.ShortWeierstrassCurve.VeluDeg2Data.VeluDeg2Kernel.EqPow02AddAddPow_3MulA_X₀_B.EqPhiXDenom_X₀_0.All_ImpNeS.EqAddCardBrace_12
 open Polynomial
 open scoped Polynomial.Bivariate
 
@@ -28,15 +30,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
-
 namespace VeluDeg2Data
-
-variable {E : ShortWeierstrassCurve k} (d : VeluDeg2Data E)
 
 section FieldTheorems
 
@@ -44,12 +38,11 @@ variable {F : Type*} [Field F] {E : ShortWeierstrassCurve F} (d : VeluDeg2Data E
 
 /-- The Vélu degree-$2$ kernel data associated to a Vélu degree-$2$ datum. -/
 def velu_deg2_kernel : VeluDeg2Kernel E d where
-  kernel_point_on_E := d.velu_deg2_kernel_on_curve
-  kernel_point_maps_to_zero := (d.velu_deg2_kernel_denom_vanish).1
-  nonkernel_welldefined := fun x hx => d.velu_deg2_kernel_unique hx
+  kernel_point_on_E := by rw [d.root_eq]; simp
+  kernel_point_maps_to_zero := by simp [phi_x_denom]
+  nonkernel_welldefined := fun x hx => sub_ne_zero.mpr hx
   kernel_order := by simp [Finset.card_singleton]
 
 end FieldTheorems
 end VeluDeg2Data
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

@@ -1,6 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part2
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.FieldTheory.Finite.Polynomial
+import Mathlib.FieldTheory.Perfect
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Div
+import Def.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part3
+import Structure.BerlekampRabin.IsIrreducibleFactorization.All_IrreducibleFactors.Eq_Prod_PowFactors_Multiplicities.All_Lt0Multiplicities.All_Imp_NotAssociatedFactorsS
 open Polynomial Finset BerlekampRabin
 
 

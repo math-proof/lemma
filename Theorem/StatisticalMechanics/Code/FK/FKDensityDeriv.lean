@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKPressureDeriv
+import all Def.StatisticalMechanics.Code.FK.FKPressureDeriv.Part2
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.SecantClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKPressureDeriv.Part4
 public import Theorem.StatisticalMechanics.Code.FK.AvgDensityCollapse

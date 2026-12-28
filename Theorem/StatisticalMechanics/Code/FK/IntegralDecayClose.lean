@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IntegralDecayClose
 public import Theorem.StatisticalMechanics.Code.FK.IntegralShiftDecay.Part2
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessClose
@@ -27,7 +28,7 @@ variable {d : ℕ}
 
 
 @[simp] theorem idc_coordCM_apply (e : Sym2 (Site d)) (ω : ConfigSpace (Sym2 (Site d))) :
-    idc_coordCM e ω = if ω e then (1 : ℝ) else 0 := rfl
+    idc_coordCM e ω = if ω e then (1 : ℝ) else 0 := by rfl
 
 
 end FK

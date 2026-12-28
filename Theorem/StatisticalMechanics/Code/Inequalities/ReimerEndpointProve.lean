@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part6
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompressLib.Part2

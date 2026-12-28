@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseConstant
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseConstant
 open Finset Filter Topology
@@ -261,8 +268,7 @@ theorem sixVertexBetheL_phase_mul_zpow_neg_sub_one_tendsto
     have h := hcont.continuousAt.mono_left
       (inf_le_left : nhdsWithin (0 : Real) (Set.singleton (0 : Real))ᶜ ≤
         nhds (0 : Real))
-    convert h using 1
-    simp [sixVertexBethePhase]
+    simpa [sixVertexBethePhase] using! h
   have hprod := (sixVertexBetheL_phase_mul_one_sub_pow_tendsto c N).mul hzpow
   have hprod' : Tendsto (fun eps : Real =>
       sixVertexBetheL c (sixVertexBethePhase eps) *
@@ -378,7 +384,7 @@ theorem SixVertexSatisfiesMultiplicativeBetheEquations.perturbedConstantWordTota
   have hne : ∀ᶠ eps in nhdsWithin (0 : Real)
       (Set.singleton (0 : Real))ᶜ, eps ≠ 0 := by
     filter_upwards [self_mem_nhdsWithin] with eps heps
-    simpa using heps
+    exact heps
   have hinter : ∀ᶠ eps in nhdsWithin (0 : Real)
       (Set.singleton (0 : Real))ᶜ, eps ∈ Set.Ioo (-Real.pi) Real.pi :=
     mem_inf_of_left (Ioo_mem_nhds

@@ -3,7 +3,8 @@
 module
 
 public import Def.CPythonListsort.Code.Transcription.MergeState.Part3
-public import Structure.CPythonListsort.Code.Transcription.Binarysort.Part2
+public import Def.CPythonListsort.Code.Transcription.Binarysort.Part2
+public import Structure.CPythonListsort.BinarysortResult.SortSlice.Bool
 
 @[expose] public section
 /-!

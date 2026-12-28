@@ -27,6 +27,9 @@ public noncomputable section
 
 namespace UnivEnvelopingAction
 
+variable (R : Type*) [CommRing R]
+variable (L : Type*) [LieRing L] [LieAlgebra R L]
+
 structure InfinitesimalCharacter where
   toAlgHom : CenterUEA R L →ₐ[R] R
 

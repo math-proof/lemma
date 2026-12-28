@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part2
 open scoped BigOperators ENNReal

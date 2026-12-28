@@ -5,7 +5,9 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.UnitInterval
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section15.Part8
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section15.Part5
 open Topology
+open scoped unitInterval
 
 
 public section

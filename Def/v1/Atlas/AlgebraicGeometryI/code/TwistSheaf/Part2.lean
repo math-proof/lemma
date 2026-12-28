@@ -8,7 +8,7 @@ set_option maxHeartbeats 4000000
 open MvPolynomial QCohProjective
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TwistSheaf.lean -/
 /-

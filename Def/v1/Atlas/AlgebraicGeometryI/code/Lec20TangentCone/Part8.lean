@@ -6,7 +6,9 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.ReesAlgebra
 public import Mathlib.AlgebraicGeometry.Scheme
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part3
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec20TangentCone.Part7
+public import Instance.AddCommGroup.AssocGradedPiece
+public import Instance.Module.Type.AssocGradedPiece
 open Polynomial
 
 

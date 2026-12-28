@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Walls.bc20mengerroute
+import all Def.StatisticalMechanics.Code.Walls.bc20mengerroute.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc20mengerroute.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.bc19menger.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.MengerRouting.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part3

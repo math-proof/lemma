@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy
+import all Def.StatisticalMechanics.Code.Walls.gc8crossingallconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc8crossingallconn
 public import Theorem.StatisticalMechanics.Code.Walls.gc9switching

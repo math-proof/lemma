@@ -2,7 +2,8 @@ module
 
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
-public import Structure.Lean.Expr.Part4
+public import Def.Lean.Expr.Part4
+public import Structure.Special.Name
 
 @[expose] public section
 open Lean.Meta

@@ -1,7 +1,9 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part3
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Isogenies
-public import Structure.v1.Atlas.ArithmeticGeometry.code.IsogenyKernelAut.Part2
+public import Def.v1.Atlas.ArithmeticGeometry.code.IsogenyKernelAut
+public import Instance.FunLike.EllipticCurveIsogeny.PointToAffine.PointToAffine
+public import Structure.EllipticCurveIsogeny.TranslationPullbackData.FunctionFieldExtension.FunctionPointToAffineRingAutFunctionField.Function_FunctionPointToAffineFunctionField.All_ImpAll_EqEvalS.All_EqEvalS.All_ImpEqS.All_Imp_Any_NeEvalS
 open WeierstrassCurve
 
 

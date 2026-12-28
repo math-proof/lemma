@@ -1,5 +1,6 @@
 module
 public import Mathlib
+import all Def.StatisticalMechanics.Code.FK.TranslationInvariance
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance
 open MeasureTheory Filter Topology SimpleGraph Set

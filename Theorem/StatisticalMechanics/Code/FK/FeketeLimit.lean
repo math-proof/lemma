@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.SecantClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.IVPressureConvex.Part5
 open MeasureTheory Set Filter Topology Real

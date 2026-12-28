@@ -1,4 +1,6 @@
 module
+import all Def.Analysis.NormedSpace.RosenthalL1.Part13
+import all Def.Analysis.NormedSpace.RosenthalL1.Part15
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.List.Sublists
 public import Mathlib.Data.Nat.Nth

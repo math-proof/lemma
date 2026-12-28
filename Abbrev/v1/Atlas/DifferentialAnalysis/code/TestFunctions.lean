@@ -19,7 +19,8 @@ public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-public import Structure.v1.Atlas.DifferentialAnalysis.code.TestFunctions.Part4
+public import Def.v1.Atlas.DifferentialAnalysis.code.TestFunctions.Part3
+public import Structure.TestFunctions.SchwartzTestFunctionSpace.FunctionEuclideanSpaceRealFin_Complex.Any_All_EqToFunS
 open scoped ZeroAtInfty
 open Filter Topology
 

@@ -87,6 +87,7 @@ Formally speaking, this means the restriction of the map T to the set {(u,v) ∈
 
     The domain is {(u,v) ∈ Y(λ/μ) | v ≥ j}, and the function returns T(u,v)
     for each such cell. -/
+@[expose]
 def colGeq {lam mu : Fin N → ℕ} (T : Tableau lam mu) (j : ℕ) :
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ j} → Fin N :=
   fun ⟨c, hc⟩ => T ⟨c, hc.1⟩

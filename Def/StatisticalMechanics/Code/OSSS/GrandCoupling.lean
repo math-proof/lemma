@@ -29,6 +29,7 @@ open OSSS.Monotonic OSSS.Coding StatMech.Probability
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def Vcube (n : ℕ) : Measure (Fin n → ℝ) :=
   Measure.pi (fun _ : Fin n => volume.restrict (Set.Icc (0 : ℝ) 1))
 

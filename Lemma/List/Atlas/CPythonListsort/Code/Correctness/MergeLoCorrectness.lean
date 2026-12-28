@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Structure.CPythonListsort.Code.Correctness.MergeLoCorrectness
+import Def.Nat.Prop.MergeLoMachine
 open CPythonListsort
 
 
@@ -485,12 +486,12 @@ private lemma mergeLoOrdinary_correct_step
   (fuel : Nat) (machine : MergeLoMachine (Occurrence alpha) nu)
   (aCount bCount : Nat)
   (h : MergeLoSemanticMachineInvariant lt call machine)
-  (hfuel : MergeLoFuelInvariant (fuel + 1) machine)
+  (hfuel : Nat.MergeLoFuelInvariant (fuel + 1) machine)
   (hna : 1 < machine.na) (hnb : 0 < machine.nb)
   (ih : ∀ (next : MergeLoMachine (Occurrence alpha) nu)
     (phase : MergeLoPhase),
     MergeLoSemanticMachineInvariant lt call next →
-    MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
+    Nat.MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
     ∃ result, MergeLoLoopCorrectPost lt call
       (mergeLoLoop? fuel next phase) result) :
   ∃ result, MergeLoLoopCorrectPost lt call
@@ -526,8 +527,8 @@ private lemma mergeLoOrdinary_correct_step
         firstA firstB hactive hfirstA hfirstB hcompareMachine]
       simp [hcopy, hterminal, hresult]
     · have hnextNaPositive : 1 < next.na := by omega
-      have hnextFuel : MergeLoFuelInvariant fuel next := by
-        unfold MergeLoFuelInvariant at hfuel ⊢
+      have hnextFuel : Nat.MergeLoFuelInvariant fuel next := by
+        unfold Nat.MergeLoFuelInvariant at hfuel ⊢
         omega
       let nextACount := aCount + 1
       by_cases hgallop :
@@ -535,8 +536,8 @@ private lemma mergeLoOrdinary_correct_step
       all_goals dsimp only [nextACount] at hgallop
       · let adjusted := { next with minGallop := next.minGallop + 1 }
         have hadjusted := hnext.setMachineMinGallop (next.minGallop + 1)
-        have hadjustedFuel : MergeLoFuelInvariant fuel adjusted := by
-          unfold MergeLoFuelInvariant at hnextFuel ⊢
+        have hadjustedFuel : Nat.MergeLoFuelInvariant fuel adjusted := by
+          unfold Nat.MergeLoFuelInvariant at hnextFuel ⊢
           simpa only [adjusted] using hnextFuel
         rcases ih adjusted .galloping hadjusted hadjustedFuel (by
           simpa only [adjusted] using hnextNaPositive) (by
@@ -589,8 +590,8 @@ private lemma mergeLoOrdinary_correct_step
         firstA firstB hactive hfirstA hfirstB hcompareMachine]
       simp [hcopy, hterminal, hresult]
     · have hnextNbPositive : 0 < next.nb := by omega
-      have hnextFuel : MergeLoFuelInvariant fuel next := by
-        unfold MergeLoFuelInvariant at hfuel ⊢
+      have hnextFuel : Nat.MergeLoFuelInvariant fuel next := by
+        unfold Nat.MergeLoFuelInvariant at hfuel ⊢
         omega
       let nextBCount := bCount + 1
       by_cases hgallop :
@@ -598,8 +599,8 @@ private lemma mergeLoOrdinary_correct_step
       all_goals dsimp only [nextBCount] at hgallop
       · let adjusted := { next with minGallop := next.minGallop + 1 }
         have hadjusted := hnext.setMachineMinGallop (next.minGallop + 1)
-        have hadjustedFuel : MergeLoFuelInvariant fuel adjusted := by
-          unfold MergeLoFuelInvariant at hnextFuel ⊢
+        have hadjustedFuel : Nat.MergeLoFuelInvariant fuel adjusted := by
+          unfold Nat.MergeLoFuelInvariant at hnextFuel ⊢
           simpa only [adjusted] using hnextFuel
         rcases ih adjusted .galloping hadjusted hadjustedFuel (by
           simpa only [adjusted, hnextNa] using hna) (by
@@ -647,12 +648,12 @@ private lemma mergeLoGalloping_correct_step
   (hsemantic : MergeLoSemanticPre lt call)
   (fuel : Nat) (machine : MergeLoMachine (Occurrence alpha) nu)
   (h : MergeLoSemanticMachineInvariant lt call machine)
-  (hfuel : MergeLoFuelInvariant (fuel + 1) machine)
+  (hfuel : Nat.MergeLoFuelInvariant (fuel + 1) machine)
   (hna : 1 < machine.na) (hnb : 0 < machine.nb)
   (ih : ∀ (next : MergeLoMachine (Occurrence alpha) nu)
     (phase : MergeLoPhase),
     MergeLoSemanticMachineInvariant lt call next →
-    MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
+    Nat.MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
     ∃ result, MergeLoLoopCorrectPost lt call
       (mergeLoLoop? fuel next phase) result) :
   ∃ result, MergeLoLoopCorrectPost lt call
@@ -990,8 +991,8 @@ private lemma mergeLoGalloping_correct_step
   have hafterDMore : 1 < afterD.na := by
     have := hafterD.leftPositive
     omega
-  have hafterDFuel : MergeLoFuelInvariant fuel afterD := by
-    unfold MergeLoFuelInvariant at hfuel ⊢
+  have hafterDFuel : Nat.MergeLoFuelInvariant fuel afterD := by
+    unfold Nat.MergeLoFuelInvariant at hfuel ⊢
     dsimp only [afterC, afterA, adjusted] at *
     omega
   by_cases hstay : MIN_GALLOP.toNat ≤ aCount ∨ MIN_GALLOP.toNat ≤ bCount
@@ -1023,8 +1024,8 @@ private lemma mergeLoGalloping_correct_step
         state := { afterD.state with min_gallop := threshold }
         minGallop := threshold }
     have hadjustedD := hafterD.setMinGallop threshold
-    have hadjustedDFuel : MergeLoFuelInvariant fuel adjustedD := by
-      unfold MergeLoFuelInvariant at hafterDFuel ⊢
+    have hadjustedDFuel : Nat.MergeLoFuelInvariant fuel adjustedD := by
+      unfold Nat.MergeLoFuelInvariant at hafterDFuel ⊢
       simpa only [adjustedD] using hafterDFuel
     rcases ih adjustedD (.ordinary 0 0) hadjustedD hadjustedDFuel (by
       simpa only [adjustedD] using hafterDMore) (by
@@ -1061,7 +1062,6 @@ variable {alpha : Type u} {nu : Type v}
 [mergeLoLoop_correct](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/MergeLoCorrectness.lean)
 -/
 @[path]
-semantics whenever its arithmetic/storage and semantic invariants hold. -/
 private lemma mergeLoLoop_correct
   {lt : BoolComparator alpha}
   {pre : MergeState (Occurrence alpha) nu} {scanned i : Nat}
@@ -1072,13 +1072,13 @@ private lemma mergeLoLoop_correct
   (fuel : Nat) (machine : MergeLoMachine (Occurrence alpha) nu)
   (phase : MergeLoPhase)
   (h : MergeLoSemanticMachineInvariant lt call machine)
-  (hfuel : MergeLoFuelInvariant fuel machine)
+  (hfuel : Nat.MergeLoFuelInvariant fuel machine)
   (hna : 1 < machine.na) (hnb : 0 < machine.nb) :
   ∃ result, MergeLoLoopCorrectPost lt call
     (mergeLoLoop? fuel machine phase) result := by
   induction fuel generalizing machine phase with
   | zero =>
-    unfold MergeLoFuelInvariant at hfuel
+    unfold Nat.MergeLoFuelInvariant at hfuel
     omega
   | succ fuel ih =>
     cases phase with
@@ -1166,8 +1166,8 @@ private lemma mergeLo_semanticOutput_of_safety
   have hnaLarge : 1 < afterB.na := by
     have := hafterB.leftPositive
     omega
-  have hfuel : MergeLoFuelInvariant (call.na + call.nb + 1) afterB := by
-    unfold MergeLoFuelInvariant
+  have hfuel : Nat.MergeLoFuelInvariant (call.na + call.nb + 1) afterB := by
+    unfold Nat.MergeLoFuelInvariant
     have hleft := hafterB.leftCount
     have hright := hafterB.rightCount
     omega
@@ -1311,3 +1311,4 @@ end CPythonListsort
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-28

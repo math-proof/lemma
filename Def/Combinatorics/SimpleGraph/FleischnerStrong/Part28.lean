@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- Forced transitions after deleting the original/copy pair at the arc endpoint `cut`. -/
 noncomputable def cutSplitCycleTransition (c : G.Walk x x) (hc : c.IsCycle)

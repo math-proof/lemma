@@ -10,7 +10,9 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
+public import Structure.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
+public import Structure.GraphSetup.DFSMorphism_VF_P_VF₁.DFSMorphism_VF_P_VF₂.DFSMorphism_VF₁_VF₂.DFSMorphism_VF₁_VF_P.Nat.Nat.EqDimM₁DimM₂.All_EqPullback_Pullback.All_EqPullbackS
 public import Class.v1.Atlas.GeometryOfManifolds.code.SymplecticCapacity
 public section
 

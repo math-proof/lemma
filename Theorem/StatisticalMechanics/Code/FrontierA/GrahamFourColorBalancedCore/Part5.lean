@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -50,11 +52,11 @@ theorem middleSwap_involutive (m : Finset ι) (c : ↑m → Fin 4) :
 
 theorem colorClass_middleSwap (m : Finset ι) (c : ↑m → Fin 4) (a : Fin 4) :
     colorClass m (middleSwap m c) a = colorClass m c (Equiv.swap (1 : Fin 4) 2 a) := by
-  ext i
-  by_cases hi : i ∈ m
-  · simp [colorClass, middleSwap, Equiv.swap_apply_def, hi]
-    aesop
-  · simp [colorClass, hi]
+  unfold colorClass
+  apply congrArg _
+  apply Finset.filter_congr
+  intro i _
+  exact Equiv.swap_apply_eq_iff
 
 
 end FourColor

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part2
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

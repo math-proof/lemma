@@ -1,7 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry.Part34
+import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
 open StatMech StatMech.Universality
+open Nat (fkIsingSquareWiredMacroGauge)
 
 
 /--

@@ -76,36 +76,37 @@ instance dualMonoidalCategory : MonoidalCategory (DualCatObj C M) :=
       rw [← X₂.toFunctor.map_comp_assoc])
     (associator_naturality := fun {X₁ X₂ X₃ Y₁ Y₂ Y₃} f₁ f₂ f₃ => by
       apply Hom.ext'; ext N
-      simp only [MonoidalCategoryStruct.tensorHom,
-        comp_natTrans, NatTrans.comp_app]
-      dsimp [dualAssociator, dualWhiskerLeft, dualWhiskerRight, compModuleFunctor, Hom.comp]
+      change (X₃.toFunctor.map (X₂.toFunctor.map (f₁.natTrans.app N) ≫ f₂.natTrans.app (Y₁.toFunctor.obj N)) ≫
+        f₃.natTrans.app (Y₂.toFunctor.obj (Y₁.toFunctor.obj N))) ≫ 𝟙 _ =
+        𝟙 _ ≫ (X₃.toFunctor.map (X₂.toFunctor.map (f₁.natTrans.app N)) ≫
+          X₃.toFunctor.map (f₂.natTrans.app (Y₁.toFunctor.obj N)) ≫ f₃.natTrans.app (Y₂.toFunctor.obj (Y₁.toFunctor.obj N)))
       simp only [id_comp, comp_id]
       rw [X₃.toFunctor.map_comp, assoc])
     (leftUnitor_naturality := fun {X₁ X₂} f => by
       apply Hom.ext'; ext N
-      simp only [MonoidalCategoryStruct.tensorHom,
-        comp_natTrans, NatTrans.comp_app]
-      dsimp [dualLeftUnitor, dualWhiskerLeft, dualWhiskerRight,
-             compModuleFunctor, idModuleFunctor]
+      change (X₁.toFunctor.map (𝟙 N) ≫ f.natTrans.app N) ≫ 𝟙 _ = 𝟙 _ ≫ f.natTrans.app N
       simp)
     (rightUnitor_naturality := fun {X₁ X₂} f => by
       apply Hom.ext'; ext N
-      simp only [MonoidalCategoryStruct.tensorHom,
-        comp_natTrans, NatTrans.comp_app]
-      dsimp [dualRightUnitor, dualWhiskerLeft, dualWhiskerRight,
-             compModuleFunctor, idModuleFunctor]
+      change (f.natTrans.app N ≫ 𝟙 _) ≫ 𝟙 _ = 𝟙 _ ≫ f.natTrans.app N
       simp)
 
     (pentagon := fun W X Y Z => by
       apply Hom.ext'; ext N
       simp only [MonoidalCategoryStruct.tensorHom,
         comp_natTrans, NatTrans.comp_app]
-      dsimp [dualAssociator, dualWhiskerLeft, dualWhiskerRight, Hom.comp, compModuleFunctor]
+      dsimp [MonoidalCategoryStruct.associator, MonoidalCategoryStruct.leftUnitor,
+        MonoidalCategoryStruct.rightUnitor, MonoidalCategoryStruct.tensorObj,
+        MonoidalCategoryStruct.tensorUnit, dualMonoidalCategoryStruct,
+        dualAssociator, dualWhiskerLeft, dualWhiskerRight, Hom.comp, compModuleFunctor]
       simp [Functor.map_id])
     (triangle := fun X Y => by
       apply Hom.ext'; ext N
       simp only [MonoidalCategoryStruct.tensorHom, comp_natTrans, NatTrans.comp_app]
-      dsimp [dualAssociator, dualLeftUnitor, dualRightUnitor,
+      dsimp [MonoidalCategoryStruct.associator, MonoidalCategoryStruct.leftUnitor,
+        MonoidalCategoryStruct.rightUnitor, MonoidalCategoryStruct.tensorObj,
+        MonoidalCategoryStruct.tensorUnit, dualMonoidalCategoryStruct,
+        dualAssociator, dualLeftUnitor, dualRightUnitor,
              dualWhiskerLeft, dualWhiskerRight, Hom.comp, compModuleFunctor, idModuleFunctor]
       simp [Functor.map_id])
 

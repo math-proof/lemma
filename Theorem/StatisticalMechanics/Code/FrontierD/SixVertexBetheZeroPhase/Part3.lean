@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheVariational.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBetheOne.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part2

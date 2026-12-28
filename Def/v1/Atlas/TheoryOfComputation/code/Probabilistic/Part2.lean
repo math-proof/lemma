@@ -17,7 +17,8 @@ public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Structure.v1.Atlas.TheoryOfComputation.code.Probabilistic.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.Probabilistic
+public import Structure.Probabilistic.GraphPairEncoding.FunctionGraphPairDescList.FunctionList_OptionGraphPairDesc.InjectiveEncode.All_EqDecodeEncode_Some
 
 @[expose] public section
 

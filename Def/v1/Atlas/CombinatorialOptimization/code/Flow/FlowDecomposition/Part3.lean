@@ -12,7 +12,8 @@ module
 
 public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.FlowCutBound.Part2
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.FlowCutBound
-public import Structure.v1.Atlas.CombinatorialOptimization.code.Flow.FlowDecomposition.Part2
+public import Instance.v1.Atlas.CombinatorialOptimization.code.Flow.FlowDecomposition
+public import Structure.NetworkFlow.FlowDecomposition.STFlow.EqFlowValueS.SubsetFlowSupportS.Nat.FunctionFin_FlowPath.FunctionFin_Real.All_Lt0Weights.All_Eq_Sum_IteMemEdgesPaths.Le_CardFlowSupport_Fl
 
 @[expose] public section
 

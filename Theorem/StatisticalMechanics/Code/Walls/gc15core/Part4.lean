@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Walls.gc15core
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part3
+import all Def.StatisticalMechanics.Code.Walls.ghc_urselleqgap
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc10ghostfourpoint

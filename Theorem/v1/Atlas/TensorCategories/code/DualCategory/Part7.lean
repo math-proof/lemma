@@ -39,8 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- The identity module endofunctor of `M` is not a zero object of `DualCatObj C M`. -/
 theorem actWhiskerLeft_comp (X : C) {A B D : M} (f : A ⟶ B) (g : B ⟶ D) :
     X ◁ᵐ (f ≫ g) = X ◁ᵐ f ≫ X ◁ᵐ g := by

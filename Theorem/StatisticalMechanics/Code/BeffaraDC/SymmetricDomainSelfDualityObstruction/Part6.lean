@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part7
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part2
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part4
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part5
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part6
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part12
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDualityObstruction.Part6
@@ -30,8 +35,8 @@ theorem connectedRequiredEdges_subset :
   simp only [connectedRequiredEdges, Finset.mem_insert,
     Finset.mem_singleton] at he
   rcases he with rfl | rfl
-  · simpa only [SimpleGraph.mem_edgeFinset] using connected_adj_one_bridge
-  · simpa only [SimpleGraph.mem_edgeFinset] using connected_adj_two_bridge
+  · exact SimpleGraph.mem_edgeFinset.mpr (connectedSymmetricDomain.finiteGraph.mem_edgeSet.mpr connected_adj_one_bridge)
+  · exact SimpleGraph.mem_edgeFinset.mpr (connectedSymmetricDomain.finiteGraph.mem_edgeSet.mpr connected_adj_two_bridge)
 
 @[simp] theorem connectedRequiredEdges_card :
     connectedRequiredEdges.card = 2 := by

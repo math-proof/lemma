@@ -7,7 +7,7 @@ open scoped symmDiff
 set_option linter.unusedSectionVars false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Sharpness/BackbonePartialEdgeCopySwitching.lean -/
 /-

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyDischarge
@@ -51,7 +60,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 @[simp] theorem hcaBondSource_mk (o x y : V) :
-    hcaBondSource o s(x, y) = insert none ((({o} : Finset V) ∆ {x, y}).map someEmb) := rfl
+    hcaBondSource o s(x, y) = insert none ((({o} : Finset V) ∆ {x, y}).map someEmb) := by simp [hcaBondSource]
 
 
 end HcovAssembly

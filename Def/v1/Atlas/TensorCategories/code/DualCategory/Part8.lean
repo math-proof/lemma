@@ -9,7 +9,8 @@ public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon_
-public import Instance.v1.Atlas.TensorCategories.code.DualCategory.Part4
+public import Theorem.v1.Atlas.TensorCategories.code.DualCategory.Part7
+public import Instance.IsIso.ᵐ
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 800000
 
@@ -85,6 +86,7 @@ def actionFunctor (X : C) : M ⥤ M where
 
 /-- If `M` is an exact module category over `C`, the canonical evaluation action turns
 `M` into a left module category over the dual category `C*_M`. -/
+@[expose]
 def DoubleDualObj (C : Type u) [Category.{v} C] [MonoidalCategory C]
     (M : Type u) [Category.{v} M] [LeftModuleCategory C M]
     [LeftModuleCategory (DualCatObj C M) M] :=

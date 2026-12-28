@@ -21,6 +21,7 @@ namespace StatMech.Percolation
 
 variable {d : ℕ}
 
+@[expose]
 def tailComponentSites (omega : ConfigSpace (Sym2 (Site d))) (x : Site d)
     (K : Finset (Site d))
     (D : (tailClusterGraph omega x).ComponentCompl (tailClusterCut omega x K)) :

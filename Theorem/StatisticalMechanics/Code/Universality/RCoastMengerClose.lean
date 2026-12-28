@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

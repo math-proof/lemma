@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -48,6 +50,14 @@ theorem middleSwapOn_involutive (m X : Finset ι) (c : ↑m → Fin 4) :
   funext i
   by_cases hi : (i : ι) ∈ X <;> simp [middleSwapOn, hi]
 
+private theorem mem_colorClass_at {m : Finset ι} {i : ι} (hi : i ∈ m)
+    (c : ↑m → Fin 4) (a : Fin 4) : i ∈ colorClass m c a ↔ c ⟨i, hi⟩ = a := by
+  rw [colorClass, Finset.mem_map]
+  constructor
+  · rintro ⟨⟨j, hj⟩, h, rfl⟩
+    exact (Finset.mem_filter.mp h).2
+  · exact fun h => ⟨⟨i, hi⟩, Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, h⟩, rfl⟩
+
 theorem colorClass_middleSwapOn_zero (m X : Finset ι) (c : ↑m → Fin 4) :
     colorClass m (middleSwapOn m X c) 0 = colorClass m c 0 := by
   have hswap : ∀ x : Fin 4, Equiv.swap (1 : Fin 4) 2 x = 0 ↔ x = 0 := by
@@ -57,7 +67,7 @@ theorem colorClass_middleSwapOn_zero (m X : Finset ι) (c : ↑m → Fin 4) :
   ext i
   by_cases hi : i ∈ m
   · let im : ↑m := ⟨i, hi⟩
-    by_cases hiX : i ∈ X <;> simp [colorClass, middleSwapOn, hi, hiX, im, hswap]
+    by_cases hiX : i ∈ X <;> simp [mem_colorClass_at hi, middleSwapOn, hi, hiX, im, hswap]
   · simp [colorClass, hi]
 
 theorem colorClass_middleSwapOn_three (m X : Finset ι) (c : ↑m → Fin 4) :
@@ -69,7 +79,7 @@ theorem colorClass_middleSwapOn_three (m X : Finset ι) (c : ↑m → Fin 4) :
   ext i
   by_cases hi : i ∈ m
   · let im : ↑m := ⟨i, hi⟩
-    by_cases hiX : i ∈ X <;> simp [colorClass, middleSwapOn, hi, hiX, im, hswap]
+    by_cases hiX : i ∈ X <;> simp [mem_colorClass_at hi, middleSwapOn, hi, hiX, im, hswap]
   · simp [colorClass, hi]
 
 
@@ -82,11 +92,10 @@ theorem colorClass_middleSwapOn_one (m X : Finset ι) (c : ↑m → Fin 4)
     by_cases hiX : i ∈ X
     · have hmid := hX hiX
       simp only [Finset.mem_union] at hmid
-      simp only [colorClass, Finset.mem_map, Finset.mem_filter, Finset.mem_attach] at hmid
       simp only [Finset.mem_symmDiff]
-      simp [colorClass, middleSwapOn, Equiv.swap_apply_def, hi, hiX, im] at hmid ⊢
+      simp [mem_colorClass_at hi, middleSwapOn, Equiv.swap_apply_def, hi, hiX, im] at hmid ⊢
       aesop
-    · simp [colorClass, middleSwapOn, hi, hiX, im, Finset.mem_symmDiff]
+    · simp [mem_colorClass_at hi, middleSwapOn, hi, hiX, im, Finset.mem_symmDiff]
   · have hiX : i ∉ X := by
       intro h
       rcases Finset.mem_union.mp (hX h) with h1 | h2
@@ -103,11 +112,10 @@ theorem colorClass_middleSwapOn_two (m X : Finset ι) (c : ↑m → Fin 4)
     by_cases hiX : i ∈ X
     · have hmid := hX hiX
       simp only [Finset.mem_union] at hmid
-      simp only [colorClass, Finset.mem_map, Finset.mem_filter, Finset.mem_attach] at hmid
       simp only [Finset.mem_symmDiff]
-      simp [colorClass, middleSwapOn, Equiv.swap_apply_def, hi, hiX, im] at hmid ⊢
+      simp [mem_colorClass_at hi, middleSwapOn, Equiv.swap_apply_def, hi, hiX, im] at hmid ⊢
       aesop
-    · simp [colorClass, middleSwapOn, hi, hiX, im, Finset.mem_symmDiff]
+    · simp [mem_colorClass_at hi, middleSwapOn, hi, hiX, im, Finset.mem_symmDiff]
   · have hiX : i ∉ X := by
       intro h
       rcases Finset.mem_union.mp (hX h) with h1 | h2

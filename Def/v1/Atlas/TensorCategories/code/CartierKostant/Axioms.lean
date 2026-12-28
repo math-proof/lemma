@@ -37,11 +37,13 @@ universe u v
 
 
 /-- An element `x` of a bialgebra `H` is primitive if `Δ x = x ⊗ 1 + 1 ⊗ x`. -/
-def HopfAlgebra.IsPrimitive (x : H) : Prop :=
+def HopfAlgebra.IsPrimitive {R : Type u} {H : Type v}
+    [CommRing R] [Ring H] [Bialgebra R H] (x : H) : Prop :=
   Coalgebra.comul (R := R) x = x ⊗ₜ 1 + 1 ⊗ₜ x
 
 /-- The submodule of primitive elements of a bialgebra `H` over `R`. -/
-def HopfAlgebra.primitiveElements : Submodule R H where
+def HopfAlgebra.primitiveElements {R : Type u} {H : Type v}
+    [CommRing R] [Ring H] [Bialgebra R H] : Submodule R H where
   carrier := {x : H | HopfAlgebra.IsPrimitive (R := R) x}
   add_mem' {x y} (hx : HopfAlgebra.IsPrimitive x) (hy : HopfAlgebra.IsPrimitive y) := by
     show HopfAlgebra.IsPrimitive (R := R) (x + y)

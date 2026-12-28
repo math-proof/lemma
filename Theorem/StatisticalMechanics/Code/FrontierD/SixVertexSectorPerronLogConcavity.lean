@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCentralSectorDominance.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity
 open Finset Matrix Filter Topology

@@ -14,7 +14,8 @@ public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.GradedObject
 public import Mathlib.Tactic.Group
-public import Structure.v1.Atlas.TensorCategories.code.GradedVec.Part2
+public import Instance.v1.Atlas.TensorCategories.code.GradedVec
+public import Structure.NormalizedGroupCocycle3.GroupCocycle3.All_EqToFun_1
 
 @[expose] public section
 

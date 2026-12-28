@@ -22,27 +22,21 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.RingClassField
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.HilbertClassPolynomial
 public import Def.v1.Atlas.EllipticCurves.code.HilbertClassPolynomial.Part2
 public import Def.v1.Atlas.EllipticCurves.code.IsogenyVolcano.Part4
-/-- A multigraph on vertex set `V`: each unordered pair `(v, w)` carries a
+/- A multigraph on vertex set `V`: each unordered pair `(v, w)` carries a
 multiplicity `edgeMult v w : ℕ`, required to be symmetric in `v, w`. -/
-/-- Two vertices `v, w` are adjacent in `G` iff their edge multiplicity is positive. -/
-/-- The classical modular polynomial `Φ_ℓ(X, Y)` specialized to `Y = j₁`: a univariate
+/- Two vertices `v, w` are adjacent in `G` iff their edge multiplicity is positive. -/
+/- The classical modular polynomial `Φ_ℓ(X, Y)` specialized to `Y = j₁`: a univariate
 polynomial in `X` over `k` whose roots over an algebraic closure are the `j`-invariants
 of elliptic curves `ℓ`-isogenous to a curve with `j`-invariant `j₁`. -/
 
-
-namespace Multigraph
-
-variable {V : Type*} (G : Multigraph V)
-
-end Multigraph
 
 public noncomputable section
 
 open Polynomial Finset
 
-namespace CMConductorTrichotomy
+namespace IsogenyCount
 
-variable {C : OrdinaryIsogenyComponent} (K : KohelVolcano C)
+open CMConductorTrichotomy Elliptic_Curves Elliptic_Curves.Deuring
 
 /-- Counts of `ℓ`-isogenies from a CM elliptic curve over `F` (with `|F| = q`):
 horizontal, ascending, and descending counts, with the values prescribed by
@@ -55,14 +49,14 @@ structure IsogenyCount (C : CMCurveData) (F : Type*) [Field F] [Fintype F] where
   numAscending : ℕ
   numDescending : ℕ
   horizontal_eq : (numHorizontal : ℤ) = 1 + jacobiSym C.D C.ℓ
-  ascending_eq : numAscending = if C.ℓ ∣ C.f then 1 else 0
+  ascending_eq : numAscending = (if C.ℓ ∣ C.f then 1 else 0)
   descending_zero_of_empty :
     (ellCMSet C.descendantDisc F) = ∅ → numDescending = 0
   descending_eq_of_nonempty :
     (ellCMSet C.descendantDisc F).Nonempty →
     (numDescending : ℤ) = ↑C.ℓ - jacobiSym C.D C.ℓ
 
-/-- Existence of an `IsogenyCount` package for any CM data with a nonempty CM set
+/- Existence of an `IsogenyCount` package for any CM data with a nonempty CM set
 over `F`. -/
 
 end IsogenyCount

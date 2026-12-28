@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part3
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part2
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Percolation.DecoupledForestCount
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationCount
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount
 public import Def.StatisticalMechanics.Code.Percolation.DecoupledForestCount
 

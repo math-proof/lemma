@@ -1,4 +1,13 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.LocalCurrentTail
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.LocalCurrentTail.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail.Part2
 open MeasureTheory

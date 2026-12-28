@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec23DeltaFunctorDefs.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec23DeltaFunctorDefs
+public import Structure.Lec23DeltaFunctorDefs.SheafCohomologyData.Type.Field.Type.Nat.FunctionCohSheafFunctionNatS.All_Imp_EqCohomDim.FunctionCohSheafFunction_Function_Prop.All_Function_EqAlternatingSum_CohomDim_AddAlternatingSumS
 
 @[expose] public section
 

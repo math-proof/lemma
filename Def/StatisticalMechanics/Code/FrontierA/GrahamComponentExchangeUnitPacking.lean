@@ -19,6 +19,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
+@[expose]
 def componentExchangeSupportFiber
     (ends : I → Sym2 W) (m : Finset I) (j k l zero : W)
     (R : rightRowSupportIndex ends m j k l zero) :=

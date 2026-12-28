@@ -8,7 +8,8 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.LocalityPrinciple
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section10.Part2
+public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section10.Part4
+public import Structure.BrouwerFixedPoint.IsRetraction.Continuous.All_ImpInS.All_ImpIn_Sphere_Eq
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 

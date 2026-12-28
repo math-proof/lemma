@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part20
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Def.NumberTheory.QuadraticForms.ThreeSquares
 public import Theorem.Nat.QuadraticForms.ThreeSquares
@@ -15,6 +16,35 @@ public section
 Authors: Adam Kiezun, Muse Spark 1.3, Codex
 -/
 namespace MetaMathlibExt
+private lemma r3leg_smul_right_injective {p : ℕ} [Fact (Nat.Prime p)]
+    (v : r3legModVec p) (hv : v ≠ 0) :
+    Function.Injective (fun c : ZMod p => c • v) := by
+  intro a b hab
+  rcases v with ⟨⟨x, y⟩, z⟩
+  by_cases hx : x = 0
+  · by_cases hy : y = 0
+    · have hz : z ≠ 0 := by
+        intro hz
+        apply hv
+        simp [hx, hy, hz]
+      have h := congrArg (fun w : r3legModVec p => w.2) hab
+      exact mul_right_cancel₀ hz (by simpa using h)
+    · have h := congrArg (fun w : r3legModVec p => w.1.2) hab
+      exact mul_right_cancel₀ hy (by simpa using h)
+  · have h := congrArg (fun w : r3legModVec p => w.1.1) hab
+    exact mul_right_cancel₀ hx (by simpa using h)
+
+private lemma r3leg_primitiveUnitMap_injective {p n : ℕ} [Fact (Nat.Prime p)]
+  (hp3 : 3 ≤ p) (y : r3legIntVec) (hyq : r3legQ y = (p ^ 2 * n : ℕ))
+  (hyne : r3legRed p y ≠ 0) :
+  Function.Injective (r3leg_primitiveUnitMap hp3 y hyq hyne) := by
+  intro u v huv
+  apply Units.ext
+  apply r3leg_smul_right_injective (r3legRed p y) hyne
+  have h := congrArg
+    (fun w : {w : r3legIso p // r3legInc hp3 w y} => (w.1.1 : r3legModVec p)) huv
+  exact h
+
 
 lemma r3leg_primitiveUnitMap_surjective {p n : ℕ} [Fact (Nat.Prime p)]
     (hp3 : 3 ≤ p) (y : r3legIntVec) (hyq : r3legQ y = (p ^ 2 * n : ℕ))

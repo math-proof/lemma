@@ -5,7 +5,8 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution
 public import Theorem.MvPolynomial.LittlewoodRichardson
-public import Instance.Combinatorics.Young.SchurBasics.Part4
+public import Def.Combinatorics.Young.SchurBasics.Part6
+public import Instance.Decidable.IsSSYTFillingYoung
 
 
 public section
@@ -167,6 +168,7 @@ See also `AlgebraicCombinatorics.skewYoungDiagram` in LittlewoodRichardson.lean 
     - Row 0: (0, 2), (0, 3)  (since μ₀ = 2, λ₀ = 4)
     - Row 1: (1, 1), (1, 2)  (since μ₁ = 1, λ₁ = 3)
     - Row 2: (2, 0)          (since μ₂ = 0, λ₂ = 1) -/
+@[expose]
 def skewYoungDiagram {N : ℕ} [NeZero N] (lam mu : NPartition N) : Finset (Fin N × ℕ) :=
   lam.youngDiagram \ mu.youngDiagram
 

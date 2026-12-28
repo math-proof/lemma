@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyClose.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve2.Part2
 public import Mathlib.Combinatorics.SetFamily.HarrisKleitman
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3
@@ -21,10 +24,10 @@ namespace StatMech
 variable {α : Type*} [DecidableEq α]
 
 
-@[simp] theorem iterDownComp_nil (𝒜 : Finset (Finset α)) : iterDownComp [] 𝒜 = 𝒜 := rfl
+@[simp] theorem iterDownComp_nil (𝒜 : Finset (Finset α)) : iterDownComp [] 𝒜 = 𝒜 := by simp [iterDownComp]
 
 @[simp] theorem iterDownComp_cons (i : α) (cs : List α) (𝒜 : Finset (Finset α)) :
-    iterDownComp (i :: cs) 𝒜 = Down.compression i (iterDownComp cs 𝒜) := rfl
+    iterDownComp (i :: cs) 𝒜 = Down.compression i (iterDownComp cs 𝒜) := by simp [iterDownComp]
 
 
 theorem iterDownComp_card (cs : List α) (𝒜 : Finset (Finset α)) :

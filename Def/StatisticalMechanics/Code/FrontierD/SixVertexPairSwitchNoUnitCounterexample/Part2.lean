@@ -32,8 +32,8 @@ def sixVertexFourByTwoReducedArrows
 
 def sixVertexFourByTwoVertex (x : Fin 4) (y : Fin 2) :
     sixVertexFourByTwoTorus.Vertex :=
-  (⟨x.val, by change x.val < 4; exact x.isLt⟩,
-    ⟨y.val, by change y.val < 2; exact y.isLt⟩)
+  (⟨x.val, by simpa [sixVertexFourByTwoTorus] using x.isLt⟩,
+    ⟨y.val, by simpa [sixVertexFourByTwoTorus] using y.isLt⟩)
 
 def sixVertexFourByTwoReducedMaskOf
     (mask : SixVertexArrows sixVertexFourByTwoTorus) :

@@ -1,4 +1,15 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part11
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part12
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part2
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part3
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.FK.InducedBC
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.InducedBC.Part11
 public import Theorem.StatisticalMechanics.Code.FK.WiredBoxLimit.Part2
@@ -327,7 +338,7 @@ theorem connToBdry_succ_of_connToBdry (n : ℕ) (hn : 1 ≤ n) (ω : ConfigSpace
     · exfalso
       have hvinner : IsInnerVert d n v := by rw [← hx]; exact isInnerVert_boxVertIncl d n x
       rw [boxBoundary, mem_vertexBoundary] at hv
-      exact hv.2 (by simpa using hvinner)
+      exact hv.2 (by simpa [IsInnerVert] using hvinner)
   intro w hw
   induction hw with
   | refl => exact Or.inr ⟨IsingFK.boxOrigin d n, boxVertIncl_boxOrigin n, SimpleGraph.Reachable.refl _⟩

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part4
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part3
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8

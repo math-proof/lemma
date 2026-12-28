@@ -14,6 +14,7 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 public import Abbrev.Analysis.CStarAlgebra.Stinespring
+public import Instance.SeminormedAddCommGroup.StinespringPre
 @[expose] public section
 
 section
@@ -25,12 +26,6 @@ open scoped ComplexOrder InnerProductSpace
 universe u
 
 namespace MetaMathlibExt.Stinespring
-
-noncomputable instance StinespringPre_seminormed (A H : Type u) [CStarAlgebra A]
-    [PartialOrder A] [StarOrderedRing A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (φ : A →CP (H →L[ℂ] H)) :
-    SeminormedAddCommGroup (StinespringPre A H φ) :=
-  InnerProductSpace.Core.toSeminormedAddCommGroup (c := stinespringCore A H φ)
 
 noncomputable instance StinespringPre_inner (A H : Type u) [CStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

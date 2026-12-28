@@ -20,6 +20,7 @@ public import Mathlib.Data.Complex.Basic
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Def.v1.Atlas.LieGroups.code.MaximalQuotients.Part2
+public import Structure.IsAdmissibleBimodule.IsHarishChandraBimodule.All_Finite_HomAdEquivariant
 
 
 public noncomputable section
@@ -33,12 +34,5 @@ variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
 variable {R 𝔤}
 
 attribute [instance] LieBimodule.instAddCommGroup LieBimodule.instModule
-
-structure IsAdmissibleBimodule (M : LieBimodule R 𝔤) : Prop where
-  isHC : IsHarishChandraBimodule M
-  admissible : ∀ (V : Type 0) [AddCommGroup V] [Module R V]
-    [LieRingModule 𝔤 V] [LieModule R 𝔤 V]
-    [Module.Finite R V] [LieModule.IsIrreducible R 𝔤 V],
-    Module.Finite R (HomAdEquivariant V M)
 
 end

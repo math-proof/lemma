@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount
+import all Def.StatisticalMechanics.Code.Percolation.MengerRouting
 public import Theorem.StatisticalMechanics.Code.Walls.bc20mengerroute.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.bc12core.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part4

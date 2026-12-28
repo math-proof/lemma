@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TranslationInvariance
+import all Def.StatisticalMechanics.Code.FK.TranslationInvariance.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2
 public import Def.StatisticalMechanics.Code.FK.TranslationInvariance.Part2

@@ -7,7 +7,9 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Class.Probability.Process.GeneratorMatrix
 import Structure.Dynamics.ActorCritic.Part6
-import Structure.Probability.Process.FrozenInvariantLaw.Part2
+import Def.Probability.Process.FrozenInvariantLaw
+import Structure.FrozenResolventWitness.FunctionEuclideanVec_FunctionFunctionS_Real.All_ImpEq_0LeSum_Abs_MulDivCMixHMixΓ_Sum_Abs.All_ImpEqS
+import Structure.FrozenInvariantLawWitness.FunctionEuclideanVec_Function_Real.All_InvariantLaw.All_FunctionInvariantLaw.All_LeSum_Abs_MulDivMulCMixHMixLQHQ_Γ_Dist
 import Class.MatrixExponentialMixingBound.Real.FunctionEuclideanVec_Matrix.Real.Real
 import Lemma.Matrix.RowStochastic_Exp.of.Ge_0.GeneratorMatrix
 import Lemma.Matrix.EqVecMul_Exp.of.EqVecMul_0

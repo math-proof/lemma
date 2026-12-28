@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.GeometryOfManifolds.code.ComplexProjectiveSpace.Part2
+public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ManifoldDFS
+public import Def.v1.Atlas.GeometryOfManifolds.code.ManifoldDFS.Part2
+public import Abbrev.v1.Atlas.GeometryOfManifolds.code.ComplexProjectiveSpace
+public import Instance.DifferentialFormSpace.CPn_Ω.CPn_VF
 public section
 
 

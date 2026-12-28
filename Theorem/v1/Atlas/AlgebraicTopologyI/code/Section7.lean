@@ -14,8 +14,9 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.CrossProductExistence
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section8
 public import Def.v1.Atlas.AlgebraicTopologyI.code.CrossProductExistence.Part3
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section7.Part2
+public import Instance.AddCommGroup.HomologyGroup
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section7
+public import Structure.HomologyCrossProduct.HomologyCrossProductSingular.CrossProduct.All_IntChainComplex.All_GradedBilinearMapSingularIntComplexS.All_Function_FunctionHomologyGroupSSingularIntComplex.All_Eq_HomologyCrossProductGradedBilinear.All_Eq_MapSingularChainsProdMap.All_Eq_MapSingularChainsInclusionRight.All_Eq_MapSingularChainsInclusionLeft
 open ExactSequence
 
 public section

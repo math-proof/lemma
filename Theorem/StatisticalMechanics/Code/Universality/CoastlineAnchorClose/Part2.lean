@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.CoastlineAnchorClose
+import all Def.StatisticalMechanics.Code.Universality.CoastlineContinuityClose
+import all Def.StatisticalMechanics.Code.Universality.MengerBarrierClose
+import all Def.StatisticalMechanics.Code.Universality.PlanarMengerDualityClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc7distinctwitnessclusters
+import all Def.StatisticalMechanics.Code.Walls.bc8distinctcutclusters
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc4_core
 public import Theorem.StatisticalMechanics.Code.Walls.bc7distinctwitnessclusters.Part2
@@ -45,7 +49,7 @@ theorem bc8_threeArmClusters_distinct (n : ℕ) (ω : ConfigSpace (Sym2 (Site d)
 
 
 theorem bc8_distinctCutClusters_eq (n : ℕ) :
-    bc8_DistinctCutClusters d n = bc7_DistinctWitnessClusters d n := rfl
+    bc8_DistinctCutClusters d n = bc7_DistinctWitnessClusters d n := by rfl
 
 end Walls
 end StatMech

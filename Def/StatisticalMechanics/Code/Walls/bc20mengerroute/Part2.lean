@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc20mengerroute
 public import Theorem.StatisticalMechanics.Code.Walls.bc19menger.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.MengerRouting.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part3

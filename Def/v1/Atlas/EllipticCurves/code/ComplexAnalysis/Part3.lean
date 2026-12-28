@@ -24,7 +24,8 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Analytic.Order
-public import Structure.v1.Atlas.EllipticCurves.code.ComplexAnalysis.Part2
+public import Def.v1.Atlas.EllipticCurves.code.ComplexAnalysis.Part2
+public import Structure.SmoothCurve.PiecewiseSmoothCurve.Nat.Lt0.FunctionFin_SmoothCurve.All_EqAPieces_B.All_EqToFunSPieces
 
 @[expose] public section
 

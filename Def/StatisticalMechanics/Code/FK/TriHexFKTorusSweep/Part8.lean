@@ -23,6 +23,7 @@ open Universality
 open scoped BigOperators
 
 
+@[expose]
 def HexagonalTorusIsolatedCenter
     (L : ℕ) [Fact (2 < L)]
     (omega : ConfigSpace (hexagonalTorusGraph L).edgeSet) :=

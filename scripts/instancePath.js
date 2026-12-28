@@ -66,6 +66,10 @@ const PATH_SYMBOLS = [
  */
 const PATH_GLYPHS = [
   ["ᘁ", "LeftDual"],
+  // Postfix `ᵐᵒᵖ` (MulOpposite) is three modifier letters, hence a valid
+  // Unicode path component but not a Lean identifier: `GrRingOf/ᵐᵒᵖ` fails
+  // as a Lake module, while their semantic spelling is `Op`.
+  ["ᵐᵒᵖ", "Op"],
 ];
 
 const VALID_PATH_COMPONENT = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;

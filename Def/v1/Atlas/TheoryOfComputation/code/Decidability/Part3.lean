@@ -18,7 +18,8 @@ public import Mathlib.Data.Fintype.Prod
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Notation.v1.Atlas.TheoryOfComputation.code.Reductions
-public import Structure.v1.Atlas.TheoryOfComputation.code.Decidability.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part2
+public import Structure.Decidability.TuringMachine.TuringMachine.TMEncoding.FunctionTMDesc_List.FunctionList_OptionTMDesc.InjectiveEncode.All_EqDecodeEncode_Some.All_Any_IffAcceptsS.Any_AndAll_FunctionHaltsS.All_FunctionIsDecider_Imp_Any_And_All_Iff_AndAcceptsSTM.All_FunctionIsComputableFunction_All_FunctionIsDecider_Any_And_All_IffAcceptsSTM
 
 @[expose] public section
 

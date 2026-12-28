@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.FK.SuperMultiplicative.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
@@ -57,8 +60,7 @@ theorem fsm_edgeProduct_iso (φ : G ≃g H) (p : ℝ) (ω : Sym2 W → Bool) :
         | _ a b =>
           rw [mem_edgeSet] at he
           rw [Sym2.map_mk, mem_edgeSet]
-          have := φ.symm.map_rel_iff.mpr (show H.Adj a b from he)
-          simpa using this
+          exact φ.symm.map_rel_iff.mpr he
       · induction e using Sym2.ind with
         | _ a b =>
           simp only [Sym2.map_mk, Sym2.eq_iff]

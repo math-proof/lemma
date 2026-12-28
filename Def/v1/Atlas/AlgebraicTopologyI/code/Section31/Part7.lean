@@ -49,14 +49,11 @@ def fiberRepresentation {B : Type*} [TopologicalSpace B]
     (F : LocalCoefficientSystem B R) :
     Representation R (FundamentalGroup B b)
       (F.obj (FundamentalGroupoid.mk b)) where
-  toFun g := (F.map g).hom
+  toFun g := (F.map g.asHom).hom
   map_one' := by
-    have h : (1 : FundamentalGroup B b) = 𝟙 (FundamentalGroupoid.mk b) := End.one_def
-    rw [h, F.map_id]; ext; rfl
+    rw [End.one_asHom, F.map_id]; rfl
   map_mul' g₁ g₂ := by
-    have h : (g₁ * g₂ : FundamentalGroup B b) = (g₂ ≫ g₁ : End (FundamentalGroupoid.mk b)) :=
-      End.mul_def g₁ g₂
-    rw [h, F.map_comp]; ext; rfl
+    rw [End.mul_asHom, F.map_comp]; rfl
 
 /-- A natural transformation `η : F → G` of local coefficient systems restricts on
 fibers to an intertwining map between the corresponding `π₁(B, b)`-representations. -/
@@ -68,7 +65,7 @@ def fiberIntertwiningMap {B : Type*} [TopologicalSpace B]
     ext x
     simp only [fiberRepresentation, LinearMap.comp_apply]
     exact congr_fun (congrArg DFunLike.coe
-      (congr_arg ModuleCat.Hom.hom (η.naturality g))) x)
+      (congr_arg ModuleCat.Hom.hom (η.naturality g.asHom))) x)
 
 /-- The functor sending a local coefficient system to its fiber at `b` as an object of
 `Rep R (π₁(B, b))`. -/

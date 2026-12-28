@@ -31,11 +31,7 @@ open scoped Polynomial.Bivariate
 
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
+variable {k : Type*} [CommRing k]
 
 namespace VeluDeg2Data
 
@@ -63,5 +59,4 @@ structure VeluDeg2Isogeny (E : ShortWeierstrassCurve F) (d : VeluDeg2Data E) whe
 
 end FieldTheorems
 end VeluDeg2Data
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

@@ -18,7 +18,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Structure.Combinatorics.SimpleGraph.FleischnerStrong.Part2
+public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part3
+public import Structure.SimpleGraph.Walk.BadCycleIncidence.CycleCoverEdge.Type.InSomeVertexEdge.NotIsGoodCycleCoverEdgeEdge
 
 
 public section
@@ -43,7 +44,7 @@ namespace Walk
 
 attribute [instance] ComponentTrailCover.edge_finite
 
-abbrev NontrivialCoverEdge {S : Set V}
+abbrev NontrivialCoverEdge {V : Type*} {G : SimpleGraph V} {S : Set V}
     (p : (G.contractOutside S).square.Walk none none) :=
   {e : CycleCoverEdge p // IsGoodCycleCoverEdge e} ⊕ BadCycleIncidence p
 

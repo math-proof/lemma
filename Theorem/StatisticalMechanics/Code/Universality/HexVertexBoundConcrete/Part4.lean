@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part3
 

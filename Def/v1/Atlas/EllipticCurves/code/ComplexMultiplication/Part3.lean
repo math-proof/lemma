@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.ComplexMultiplication.Part2
 public import Def.v1.Atlas.EllipticCurves.code.EllipticFunction.Part3
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EllipticFunction
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Theorem161
@@ -10,7 +11,7 @@ public import Mathlib.RingTheory.Polynomial.Basic
 public import Theorem.v1.Atlas.EllipticCurves.code.ComplexMultiplication.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ComplexMultiplication.lean -/
 /-

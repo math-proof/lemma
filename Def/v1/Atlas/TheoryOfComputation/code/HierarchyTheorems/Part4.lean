@@ -15,7 +15,8 @@ public import Def.v1.Atlas.TheoryOfComputation.code.Complexity.Part2
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SpaceComplexity
 public import Def.v1.Atlas.TheoryOfComputation.code.SpaceComplexity.Part7
-public import Structure.v1.Atlas.TheoryOfComputation.code.HierarchyTheorems.Part3
+public import Def.v1.Atlas.TheoryOfComputation.code.HierarchyTheorems.Part3
+public import Structure.HierarchyTheorems.OracleNTM.Type.Set.NotInBlankInputAlpha.Function_Function_FunctionBoolSetProd.Type.Type.Type.NeQRejectQAccept.Type.SetList
 
 @[expose] public section
 

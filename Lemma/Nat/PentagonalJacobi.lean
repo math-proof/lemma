@@ -1,9 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.Partition.PentagonalJacobi.Part9
+import Def.Combinatorics.Enumerative.Partition.Basics.Part8
+import Def.State.FinsetInt
+import Def.State.Nat
+import Def.FinsetNat.State.FinsetNat
+import Def.Nat.SetState
+import Def.AlgebraicCombinatorics.GetWhiteSquareBracketInt
 import Lemma.Nat.Basics
-open AlgebraicCombinatorics
-open AlgebraicCombinatorics.State
+import Def.State.FinsetNat
+import Def.Int.GetWhiteSquareBracketRat.JacobiRing.Rat.Rat.Int
+open AlgebraicCombinatorics AlgebraicCombinatorics.State
+open Finset (fromFinsetPair)
+open Int (evalLaurentCoeff evalLaurentCoeffShifted evalJacobiCorrect)
+open Nat (statesWithEnergy)
 open scoped BigOperators Nat PowerSeries ArithmeticFunction.sigma
 
 
@@ -2766,7 +2775,7 @@ lemma summable_of_tendsto_order_cofinite {R : Type*} [CommRing R]
   rw [ENat.tendsto_nhds_top_iff_natCast_lt] at h
   specialize h n
   rw [Filter.eventually_cofinite] at h
-  refine summable_of_finite_support ?_
+  refine summable_of_hasFiniteSupport ?_
   apply Set.Finite.subset h
   intro ell hell
   simp only [Function.mem_support, Set.mem_ofPred_eq, not_lt] at hell ⊢
@@ -2854,7 +2863,7 @@ lemma partitionGenFunEval_constantCoeff (a : ℤ) (u : ℚ) (ha : a > 0) :
   have hsum : Summable f := by
     rw [hsummable]
     intro d
-    apply summable_of_finite_support
+    apply summable_of_hasFiniteSupport
     have h_supp : Function.support (fun i => PowerSeries.coeff (R := ℚ) d (f i)) ⊆
         {p : Σ n, Nat.Partition n | (2 * a * p.1).toNat = d} := by
       intro p hp
@@ -3034,7 +3043,7 @@ lemma summable_partition_terms' (a : ℤ) (u : ℚ) (ha : a > 0) :
   letI := PowerSeries.WithPiTopology.instTopologicalSpace (R := ℚ)
   rw [PowerSeries.WithPiTopology.summable_iff_summable_coeff]
   intro d
-  apply summable_of_finite_support
+  apply summable_of_hasFiniteSupport
   have h_supp : Function.support (fun p => PowerSeries.coeff (R := ℚ) d
       ((u^(2*p.1) : ℚ) • (PowerSeries.X : ℚ⟦X⟧) ^ (2 * a * p.1).toNat)) ⊆
       {p : Σ n, Nat.Partition n | (2 * a * p.1).toNat = d} := by
@@ -3314,7 +3323,7 @@ lemma summable_partitionGenFunEval_terms (a : ℤ) (u : ℚ) (ha : a > 0) :
   letI := PowerSeries.WithPiTopology.instTopologicalSpace (R := ℚ)
   rw [PowerSeries.WithPiTopology.summable_iff_summable_coeff]
   intro d
-  apply summable_of_finite_support
+  apply summable_of_hasFiniteSupport
   have h_supp : Function.support (fun p => PowerSeries.coeff (R := ℚ) d
       ((u^(2*p.1) : ℚ) • (PowerSeries.X : ℚ⟦X⟧) ^ (2 * a * p.1).toNat)) ⊆
       {p : Σ n, Nat.Partition n | (2 * a * p.1).toNat = d} := by
@@ -3998,7 +4007,7 @@ lemma partitionGenFunEval_mul_eulerProductParam (a : ℤ) (u : ℚ) (ha : a > 0)
           (u^(2*p.1) : ℚ) • (PowerSeries.X : ℚ⟦X⟧) ^ (2 * a * p.1).toNat) := by
         rw [PowerSeries.WithPiTopology.summable_iff_summable_coeff]
         intro d''
-        apply summable_of_finite_support
+        apply summable_of_hasFiniteSupport
         have h_supp : Function.support (fun p => PowerSeries.coeff (R := ℚ) d''
             ((u^(2*p.1) : ℚ) • (PowerSeries.X : ℚ⟦X⟧) ^ (2 * a * p.1).toNat)) ⊆
             {p : Σ n, Nat.Partition n | (2 * a * p.1).toNat = d''} := by
@@ -4164,7 +4173,7 @@ lemma partitionGenFunEval_mul_eulerProductParam (a : ℤ) (u : ℚ) (ha : a > 0)
             Nat.card n.Partition * u^(2*n) := by
           -- The only nonzero terms are those with p.1 = n
           have hsum : Summable (fun p : Σ m, Nat.Partition m => if p.1 = n then u^(2*n) else 0) :=
-            summable_of_finite_support (by
+            summable_of_hasFiniteSupport (by
               apply Set.Finite.subset (Set.finite_range (fun p : n.Partition => (⟨n, p⟩ : Σ m, Nat.Partition m)))
               intro p hp
               simp only [Function.mem_support, ne_eq] at hp
@@ -4590,7 +4599,7 @@ lemma summable_jacobiRHSEval_terms (a b : ℤ) (u v : ℚ) (ha : a > 0) (hab : a
   letI := PowerSeries.WithPiTopology.instTopologicalSpace (R := ℚ)
   rw [PowerSeries.WithPiTopology.summable_iff_summable_coeff]
   intro d
-  apply summable_of_finite_support
+  apply summable_of_hasFiniteSupport
   have h_supp : Function.support (fun ℓ => PowerSeries.coeff (R := ℚ) d
       ((u^(ℓ^2).natAbs * v^ℓ : ℚ) • (PowerSeries.X : ℚ⟦X⟧) ^ (a * ℓ^2 + b * ℓ).toNat)) ⊆
       {ℓ : ℤ | (a * ℓ^2 + b * ℓ).toNat = d} := by
@@ -4616,7 +4625,7 @@ lemma summable_product_terms (a b : ℤ) (u v : ℚ) (ha : a > 0) (hab : a ≥ |
   letI := PowerSeries.WithPiTopology.instTopologicalSpace (R := ℚ)
   rw [PowerSeries.WithPiTopology.summable_iff_summable_coeff]
   intro d
-  apply summable_of_finite_support
+  apply summable_of_hasFiniteSupport
   -- The support is contained in pairs with the right exponent
   have h_supp : Function.support (fun pair : ℤ × (Σ n, Nat.Partition n) =>
       PowerSeries.coeff (R := ℚ) d
@@ -9421,7 +9430,7 @@ lemma finite_statesWithEnergy (d : ℕ) : (statesWithEnergy d).Finite := by
       simp only [Set.mem_ofPred_eq, Set.mem_prod] at hPN ⊢
       constructor <;> omega
     exact Set.Finite.subset ((finite_finsets_sum_le d).prod (finite_finsets_sum_le d)) h_subset
-  apply Set.Finite.of_surjOn (fun (pair : Finset ℕ × Finset ℕ) => State.fromFinsetPair pair.1 pair.2)
+  apply Set.Finite.of_surjOn (fun (pair : Finset ℕ × Finset ℕ) => fromFinsetPair pair.1 pair.2)
   swap
   · exact h_finite
   · intro S hS
@@ -9458,7 +9467,7 @@ lemma sum_finsetPair_eq_sum_states (d : ℕ)
     simp only [Set.mem_ofPred_eq] at hp
     simp only [hp, ite_true]
   rw [h_simp]
-  apply Finset.sum_bij (fun pair _ => State.fromFinsetPair pair.1 pair.2)
+  apply Finset.sum_bij (fun pair _ => fromFinsetPair pair.1 pair.2)
   · intro ⟨P, N⟩ hp
     rw [Set.Finite.mem_toFinset] at hp ⊢
     simp only [Set.mem_ofPred_eq, statesWithEnergy] at hp ⊢

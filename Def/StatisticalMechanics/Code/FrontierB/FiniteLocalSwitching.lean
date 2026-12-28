@@ -24,6 +24,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
+@[expose]
 def currentLocalPattern (S : Finset (Sym2 V))
     (Q : (↑S → ℕ) → Prop) (n : Sharpness.Current V) : Prop :=
   Q (fun e => n e.1)

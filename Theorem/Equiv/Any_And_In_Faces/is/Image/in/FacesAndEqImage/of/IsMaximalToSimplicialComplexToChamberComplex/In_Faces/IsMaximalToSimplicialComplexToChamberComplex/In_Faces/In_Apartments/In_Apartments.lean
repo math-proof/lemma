@@ -1,4 +1,5 @@
 module
+import all Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -12,7 +13,6 @@ open scoped Classical
 /--
 [apartment_iso_sending_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 lemma apartment_iso_sending_chamber
   {V : Type}
   [DecidableEq V]
@@ -72,7 +72,6 @@ lemma apartment_iso_sending_chamber
 /--
 [bij_iso_fixing_chamber_is_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 lemma bij_iso_fixing_chamber_is_id
   {V : Type}
   [DecidableEq V]
@@ -110,7 +109,6 @@ lemma bij_iso_fixing_chamber_is_id
 /--
 [iso_bijective_fixing_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 lemma iso_bijective_fixing_chamber
   {V : Type}
   [DecidableEq V]
@@ -148,7 +146,6 @@ lemma iso_bijective_fixing_chamber
 /--
 [exists_canonical_retraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 lemma exists_canonical_retraction
   {V : Type}
   [DecidableEq V]
@@ -168,8 +165,8 @@ lemma exists_canonical_retraction
     have hD_max_B : B.IsMaximal D :=
       b.apartmentSystem.building_maximal_in_apt_is_apt_maximal B hB D hD_B hD_max
     obtain ⟨φ, hφ_bij, hφ_faces, hφ_D⟩ :=
-      iso_bijective_fixing_chamber b B hB B₀ hB₀ D hD_B hD_B₀ hD_max_B
-    have hid := bij_iso_fixing_chamber_is_id b B B₀ hB D hD_B hD_max φ hφ_bij hφ_faces hφ_D s hs
+      iso_bijective_fixing_chamber hB hB₀ hD_B hD_B₀ hD_max_B
+    have hid := bij_iso_fixing_chamber_is_id hB hD_B hD_max hφ_bij hφ_faces hφ_D s hs
     rw [← hid]
     exact (hφ_faces s).mp hs
   have apt_faces_sup : ∀ (B : SimplicialComplex V), B ∈ b.apartmentSystem.apartments →
@@ -178,8 +175,8 @@ lemma exists_canonical_retraction
     have hD_max_B₀ : B₀.IsMaximal D :=
       b.apartmentSystem.building_maximal_in_apt_is_apt_maximal B₀ hB₀ D hD_B₀ hD_max
     obtain ⟨ψ, hψ_bij, hψ_faces, hψ_D⟩ :=
-      iso_bijective_fixing_chamber b B₀ hB₀ B hB D hD_B₀ hD_B hD_max_B₀
-    have hid := bij_iso_fixing_chamber_is_id b B₀ B hB₀ D hD_B₀ hD_max ψ hψ_bij hψ_faces hψ_D s hs
+      iso_bijective_fixing_chamber hB₀ hB hD_B₀ hD_B hD_max_B₀
+    have hid := bij_iso_fixing_chamber_is_id hB₀ hD_B₀ hD_max hψ_bij hψ_faces hψ_D s hs
     rw [← hid]
     exact (hψ_faces s).mp hs
   have all_faces_in_B₀ : ∀ s ∈ b.toChamberComplex.toSimplicialComplex.faces,
@@ -212,14 +209,10 @@ lemma exists_canonical_retraction
   ·
     intro s _
     simp
-/-- Uniqueness of the retraction $\rho_{D;C,A}$: any two retractions onto
-$A$ centered at $C$ with the same chamber-level behaviour agree (Section
-15.5). -/
 
 /--
 [finset_image_ssubset_of_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 private lemma finset_image_ssubset_of_injective_eq
   {V : Type}
   [DecidableEq V]
@@ -236,7 +229,6 @@ private lemma finset_image_ssubset_of_injective_eq
 /--
 [apt_automorphism_sending_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 private lemma apt_automorphism_sending_chamber_eq
   {V : Type}
   [DecidableEq V]
@@ -256,7 +248,6 @@ private lemma apt_automorphism_sending_chamber_eq
 /--
 [bijective_face_iso_preserves_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/UniqueRetraction.lean)
 -/
-@[path]
 private lemma bijective_face_iso_preserves_maximal_eq
   {V : Type}
   [DecidableEq V]

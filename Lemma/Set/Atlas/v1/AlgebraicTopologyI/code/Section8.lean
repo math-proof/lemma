@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
+import Instance.AddCommGroup.HomologyGroup
 open ExactSequence AlgebraicTopologyI
 open AlgebraicTopologyI
 

@@ -35,6 +35,7 @@ variable {d : ℕ}
 
 namespace OafTree
 
+@[expose]
 def G : SimpleGraph V := SimpleGraph.fromRel E
 
 end OafTree

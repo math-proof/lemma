@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc9assembledDnonneg
+import all Def.StatisticalMechanics.Code.Walls.gc9assembledDnonneg.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc8core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc8crossingallconn

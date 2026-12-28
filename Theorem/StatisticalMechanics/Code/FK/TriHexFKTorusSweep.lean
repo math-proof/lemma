@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part6
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part5
+import all Abbrev.StatisticalMechanics.Code.FK.TriHexTorusDuality
+import all Abbrev.StatisticalMechanics.Code.Universality.STT
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part4
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part4
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Theorem.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part10
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4
@@ -30,12 +41,14 @@ theorem triHexTorusTriangleSweepEdge_val
         s(triHexTorusCellTerminal L z (triHexTriangleEdgeTerminal1 i),
           triHexTorusCellTerminal L z (triHexTriangleEdgeTerminal2 i)) := by
   fin_cases i <;>
-    simp [triHexTorusTriangleSweepEdgeEquiv,
+    simp [Equiv.ofBijective_apply, triHexTorusTriangleSweepEdgeEquiv,
       triHexTorusTriangleIndexEquiv, triHexTorusTriangleEdgeBaseShift,
       triangularTorusEdgeChartEquiv, triangularTorusEdgeChart,
       triangularTorusIndexedEdge, triHexTorusCellTerminal,
       triHexTriangleEdgeTerminal1, triHexTriangleEdgeTerminal2,
-      triangularTorusStep, hexagonalTorusStep, Prod.ext_iff, add_assoc]
+      triangularTorusStep, hexagonalTorusStep, Prod.ext_iff, add_assoc] <;>
+    change triangularTorusIndexedEdge L _ = _ <;>
+    simp [triangularTorusIndexedEdge, triangularTorusStep, add_assoc]
 
 
 theorem triHexTorusStarSweepEdge_val

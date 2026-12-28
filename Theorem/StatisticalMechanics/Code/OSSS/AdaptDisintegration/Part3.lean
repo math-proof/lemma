@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part3
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part6
 public import Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part3
 open scoped BigOperators ENNReal
@@ -73,9 +82,9 @@ lemma adsD_selMap2_measurePreserving (n s m : ℕ) :
         ((Measure.pi (fun _ : Fin n => unitMeasure)).prod (Measure.pi (fun _ : Fin n => unitMeasure)))
         (Measure.pi (fun _ : Fin n => unitMeasure)) := measurePreserving_fst
     have := hfst.comp hsum
-    convert this using 1
+    convert this using 1 <;> rfl
   have := (hproj.comp hperm).comp hcombine
-  convert this using 1
+  convert this using 1 <;> rfl
 
 
 theorem adsD_integral_g_adaptWt_fixed (μ : ConfigSpace E → ℝ) (hpos : ∀ ω, 0 < μ ω)

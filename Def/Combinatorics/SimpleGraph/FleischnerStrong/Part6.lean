@@ -1,4 +1,6 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part5
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -40,6 +42,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 attribute [instance] ComponentTrailCover.edge_finite
 
@@ -104,8 +107,13 @@ noncomputable def coverIncidenceToCycle [DecidableEq V]
       · have hdi : d = i.vertex := Subtype.ext hd
         exact hdi ▸ i.mem_edge
       · exfalso
-        have hd_out := c.componentVertices_subset_compl D d.property
-        exact hd_out (hd ▸ i.attachment_mem D hp hfirst hlast)
+        have hd_out : d.val ∉ c.support := by
+          obtain ⟨v, _, hv⟩ := d.property
+          exact hv ▸ v.property
+        apply hd_out
+        rw [hd]
+        unfold BadCycleIncidence.attachment
+        exact And.left (Classical.choose_spec (p := fun v => v ∈ c.support ∧ G.Adj i.vertex v) _)
 
 end Walk
 end SimpleGraph

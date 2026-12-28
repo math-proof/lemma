@@ -21,7 +21,9 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Data.Nat.Totient
-public import Structure.v1.Atlas.NumberTheoryI.code.ArithmeticFunctions.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.ArithmeticFunctions.Part2
+public import Structure.ArithFuncZ.IsDirichletCharacter.Lt0.IsTotallyMultiplicative.IsPeriodic
+public import Structure.ArithFuncZ.IsDirichletCharacterMod.IsDirichletCharacter.All_IffEq_0GtGcd
 @[expose] public section
 
 open scoped Nat

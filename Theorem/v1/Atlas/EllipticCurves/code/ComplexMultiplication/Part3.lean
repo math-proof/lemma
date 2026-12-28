@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.ComplexMultiplication.Part3
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Lattice
 public import Def.v1.Atlas.EllipticCurves.code.EllipticFunction.Part3
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EllipticFunction
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Theorem161
@@ -37,7 +39,7 @@ theorem lattice_subset_of_isImagQuadOrder (𝒪 : Subring ℂ)
 $\mathcal{O}$. -/
 theorem omega1_mem_of_isImagQuadOrder (𝒪 : Subring ℂ) (h𝒪 : IsImagQuadOrder 𝒪)
     (L : ProperIdeal 𝒪) : L.val.ω₁ ∈ 𝒪 :=
-  lattice_subset_of_isImagQuadOrder 𝒪 h𝒪 L L.val.ω₁ (ComplexLattice.ω₁_mem L.val)
+  lattice_subset_of_isImagQuadOrder 𝒪 h𝒪 L L.val.ω₁ (ω₁_mem L.val)
 
 /-- If $L_2 = c \cdot L_1$ (homothety) with $c \neq 0$ and both are proper
 $\mathcal{O}$-ideals, then $c \omega_1(L_1) \in \mathcal{O}$. -/
@@ -46,7 +48,7 @@ theorem lambda_omega1_mem_of_isImagQuadOrder (𝒪 : Subring ℂ)
     (L₁ L₂ : ProperIdeal 𝒪) (c : ℂ) (hc : c ≠ 0)
     (hL : (L₂.val.lattice : Set ℂ) = c • (L₁.val.lattice : Set ℂ)) :
     c * L₁.val.ω₁ ∈ 𝒪 := by
-  have hω₁_in_L₁ : L₁.val.ω₁ ∈ (L₁.val.lattice : Set ℂ) := ComplexLattice.ω₁_mem L₁.val
+  have hω₁_in_L₁ : L₁.val.ω₁ ∈ (L₁.val.lattice : Set ℂ) := ω₁_mem L₁.val
   have hcω₁_in_L₂ : c * L₁.val.ω₁ ∈ (L₂.val.lattice : Set ℂ) := by
     rw [hL]; exact ⟨L₁.val.ω₁, hω₁_in_L₁, rfl⟩
   exact lattice_subset_of_isImagQuadOrder 𝒪 h𝒪 L₂ (c * L₁.val.ω₁) hcω₁_in_L₂

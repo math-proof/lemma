@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
+import Structure.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
+import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
+import Structure.GraphSetup.DFSMorphism_VF_P_VF₁.DFSMorphism_VF_P_VF₂.DFSMorphism_VF₁_VF₂.DFSMorphism_VF₁_VF_P.Nat.Nat.EqDimM₁DimM₂.All_EqPullback_Pullback.All_EqPullbackS
 open DifferentialFormSpace
 
 

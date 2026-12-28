@@ -13,7 +13,9 @@ public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.GradedObject
 public import Mathlib.Tactic.Group
-public import Structure.v1.Atlas.TensorCategories.code.GradedVec.Part3
+public import Def.v1.Atlas.TensorCategories.code.GradedVec
+public import Structure.CG.Type
+public import Structure.CG.Hom.Type.EqValS
 set_option maxHeartbeats 800000
 
 open CategoryTheory

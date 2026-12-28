@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheSelectedPerron.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part2
 open Finset Filter Topology

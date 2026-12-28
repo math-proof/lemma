@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part3
 open scoped BigOperators ENNReal
@@ -32,7 +39,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 lemma stopVal_eq_stopValC (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n ≃ E)
     (f : ConfigSpace E → ℝ) (U : Fin n → ℝ) :
-    stopVal μ σ f U = stopValC σ f (codeMap μ (σ : Fin n → E) U) := rfl
+    stopVal μ σ f U = stopValC σ f (codeMap μ (σ : Fin n → E) U) := by rfl
 
 
 lemma stopVal_le (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n ≃ E) (f : ConfigSpace E → ℝ)

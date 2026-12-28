@@ -2,7 +2,6 @@ import Lemma.Tensor.GetDot.eq.DotGet
 import Lemma.Tensor.GetDot.eq.DotGetS
 import Lemma.Tensor.EqGetT
 import Lemma.Tensor.Sum_0.eq.Sum_Get
-import Instance.Data.Vector.Basic.Dot
 open Fin Tensor Vector
 set_option maxHeartbeats 625000
 
@@ -10,7 +9,7 @@ set_option maxHeartbeats 625000
 /--
 attribute generated:
 - [path](?lemma=Tensor.GetDot.eq.Sum_MulGetS)
-- [fin](?lemma=Tensor.GetDot.eq.Sum_MulGetS)
+- [fin](?lemma=Tensor.GetDot.eq.Sum_MulGetS.fin)
 -/
 @[path, fin]
 private lemma main

@@ -82,6 +82,7 @@ def equivColGeqOne {lam mu : Fin N → ℕ} :
   right_inv := embedColGeqOne_embedFromColGeqOne
 
 /-- The embedding from the domain of col_{≥k}(T) to the domain of col_{≥j}(T) when j ≤ k. -/
+@[expose]
 def embedColGeq {lam mu : Fin N → ℕ} {j k : ℕ} (hjk : j ≤ k) :
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ k} →
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ j} :=

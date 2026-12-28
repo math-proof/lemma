@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWStripSymmetry
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Def.StatisticalMechanics.Code.Universality.RSWStripSymmetry

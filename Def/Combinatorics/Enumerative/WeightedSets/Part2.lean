@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Structure.Combinatorics.Enumerative.WeightedSets.Part2
+public import Def.Combinatorics.Enumerative.WeightedSets
+public import Structure.WeightedSet.Isomorphism.Simeq.All_EqWeightS
 
 @[expose] public section
 

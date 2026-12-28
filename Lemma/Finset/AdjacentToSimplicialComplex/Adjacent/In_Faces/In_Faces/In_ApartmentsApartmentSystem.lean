@@ -1,6 +1,19 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.PrescribedGallery.Part2
+import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
+import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
+import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
+import Lemma.List.Any.of.Not.In_A.IsChainA
+import Theorem.Finset.IsMaximalToSimplicialComplex.of.IsMaximal.In_Apartments
+import Lemma.Nat.NotChamberAdjacent
+import Def.v1.Atlas.Buildings.code.Building.Labels
+import Def.v1.Atlas.Buildings.code.Building.Convexity
+import Structure.v1.Atlas.Buildings.code.Building.ApartmentsCoxeter
+import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
+import Theorem.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes
+import Def.v1.Atlas.Buildings.code.Building.RetractionDef
+import Def.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.PrescribedGallery.Part2
+import Structure.CombinatorialGeometry.PrescribedGalleryHypotheses.All_Function_Function_All_Any_AndEqHeadOption_Some_AndEqLength_Add_1AndAll_In_Faces_IsChainAdjacent.All_FunctionIn_Faces_Function_FunctionAdjacentS
 open CombinatorialGeometry
 open scoped Classical
 

@@ -101,7 +101,7 @@ public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section4
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section6
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section7.Part3
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
+public import Instance.AddCommGroup.HomologyGroup
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section9.Part3
 public import Def.v1.Atlas.AlgebraicTopologyI.code.StandardFormBridge
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.SubdivisionSmall.Part3

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKPressureDeriv
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.PressureDiff
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessSkeleton.Part3
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4

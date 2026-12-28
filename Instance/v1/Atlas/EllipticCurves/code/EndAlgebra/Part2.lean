@@ -3,7 +3,8 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.RingInvo
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
-public import Structure.v1.Atlas.EllipticCurves.code.EndAlgebra.Part2
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgebra
+public import Structure.RingInvolution.RingAntiHom.All_EqToFunToFun
 
 
 public section

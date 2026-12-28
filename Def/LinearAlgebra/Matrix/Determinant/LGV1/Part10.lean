@@ -7,7 +7,8 @@ module
 
 public import Mathlib
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
-public import Structure.LinearAlgebra.Matrix.Determinant.LGV1.Part2
+public import Def.LinearAlgebra.Matrix.Determinant.LGV1.Part9
+public import Structure.LGV1.SignedPathTuple2.LatticePath.LatticePath.Bool.IsPathFromToPath0_Ite.IsPathFromToPath1_Ite
 
 @[expose] public section
 

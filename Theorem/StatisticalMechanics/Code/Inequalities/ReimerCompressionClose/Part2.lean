@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompressionClose
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part5
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve.Part2
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerCompressionClose
@@ -26,11 +30,11 @@ variable {β : Type*} [Fintype β] [DecidableEq β]
 
 omit [Fintype β] in
 @[simp] lemma iterDoubleCompress_nil (𝒰 : Finset (Finset (β ⊕ β))) :
-    iterDoubleCompress [] 𝒰 = 𝒰 := rfl
+    iterDoubleCompress [] 𝒰 = 𝒰 := by rfl
 
 omit [Fintype β] in
 @[simp] lemma iterDoubleCompress_cons (i : β) (is : List β) (𝒰 : Finset (Finset (β ⊕ β))) :
-    iterDoubleCompress (i :: is) 𝒰 = doubleCompress i (iterDoubleCompress is 𝒰) := rfl
+    iterDoubleCompress (i :: is) 𝒰 = doubleCompress i (iterDoubleCompress is 𝒰) := by rfl
 
 omit [Fintype β] in
 

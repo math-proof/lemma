@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.EnsembleGHS
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight.Part2
+import all Def.StatisticalMechanics.Code.Ising.TwoCurrentProbBound
+import all Def.StatisticalMechanics.Code.Walls.gc5_ensembleurselleq
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.HdomNativeWeight.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.TwoCurrentProbBound
@@ -33,7 +38,8 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 theorem gc5_ensembleUrsell_eq_egh (β : ℝ) (J : Sym2 V → ℝ) (M : Finset (Current V))
     (B : Finset V) (o x y : V) :
-    gc5_ensembleUrsell G β J M B o x y = egh_ensembleUrsell G β J M B o x y := rfl
+    gc5_ensembleUrsell G β J M B o x y = egh_ensembleUrsell G β J M B o x y := by
+  simp only [gc5_ensembleUrsell, egh_ensembleUrsell]
 
 
 theorem gc5_three_pairings_collapse (β : ℝ) (J : Sym2 V → ℝ) (m : Current V) (B : Finset V)

@@ -14,7 +14,8 @@ public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.CanonicalMetric.Part2
 public import Lemma.Real.IsWInvariantEuclideanDist
 public import Mathlib.Topology.MetricSpace.Basic
-public import Structure.v1.Atlas.Buildings.code.Building.AffineMetric.Part2
+public import Def.v1.Atlas.Buildings.code.Building.AffineMetric.Part2
+public import Structure.ApartmentMetricData.Type.Function.Function_Function_Real.FunctionBrace_Function_Function_Real.All_Le0Dist_fn.All_EqDist_fnS.All_EqDist_fn.All_Le_AddDist_fnS.All_ImpAllS.All_Function_AndAll_Le_1Any_EqDist_fn
 
 @[expose] public section
 

@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part5
+import all Def.StatisticalMechanics.Code.OSSS.Revealment
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part3
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part4
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part2
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part3
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part4
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part6
+import all Def.StatisticalMechanics.Code.OSSS.TreeComplete.Part2
+import all Def.StatisticalMechanics.Code.OSSS.TreeComplete.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.TreeComplete.Part5
 public import Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part6
 open scoped BigOperators

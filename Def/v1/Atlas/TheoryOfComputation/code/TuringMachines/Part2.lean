@@ -13,7 +13,8 @@ module
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Order.RelClasses
-public import Structure.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part3
+public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines
+public import Structure.TuringMachine.LBA.TM.All_Let
 
 @[expose] public section
 

@@ -40,6 +40,8 @@ def IsIrreducibleAlgebraicSet (n : ℕ) (V : Set (AffineSpace_k k n)) : Prop :=
       IsAlgebraicSubset k n V₁ → IsAlgebraicSubset k n V₂ →
       V = V₁ ∪ V₂ → V₁ = V ∨ V₂ = V
 
+variable {k} {σ : Type*}
+
 /-- The vanishing ideal $I(Z)$ of a subset $Z \subseteq k^\sigma$: polynomials in $k[x_\sigma]$
 that vanish on every point of $Z$. -/
 def idealOfAlgebraicSet (Z : Set (σ → k)) : Ideal (MvPolynomial σ k) where

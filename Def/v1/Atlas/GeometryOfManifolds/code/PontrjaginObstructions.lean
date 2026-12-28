@@ -13,7 +13,8 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part2
+public import Class.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions
+public import Structure.HasChernPontrjaginData.Int.Int.Eq_EulerHtop
 
 @[expose] public section
 

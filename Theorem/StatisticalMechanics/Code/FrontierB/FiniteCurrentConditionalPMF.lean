@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional.Part2
 open MeasureTheory
 open scoped BigOperators ENNReal

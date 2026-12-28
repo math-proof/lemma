@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part7
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part9
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Theorem.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part10
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4
@@ -72,6 +74,7 @@ noncomputable def hexagonalTorusConnectedComponentEquiv
     · induction component using SimpleGraph.ConnectedComponent.ind with
       | h x => simp [hexagonalTorusVertexComponentLabel]
     · simp [hexagonalTorusVertexComponentLabel, z.2]
+      rfl
 
 
 end StatMech.FK.PeriodicPlanar

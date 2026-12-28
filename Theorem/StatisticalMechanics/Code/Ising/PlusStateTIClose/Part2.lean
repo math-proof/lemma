@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.PlusStateTI.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplexUncond
 public import Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part2
@@ -28,7 +29,7 @@ variable {d : ℕ}
 
 
 @[simp] theorem pstc_coordCM_apply (x : Site d) (ω : ConfigSpace (Site d)) :
-    pstc_coordCM x ω = if ω x then (1 : ℝ) else 0 := rfl
+    pstc_coordCM x ω = if ω x then (1 : ℝ) else 0 := by simp [pstc_coordCM]
 
 
 end Ising

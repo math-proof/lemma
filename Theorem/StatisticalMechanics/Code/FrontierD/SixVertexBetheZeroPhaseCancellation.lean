@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation
 open Finset

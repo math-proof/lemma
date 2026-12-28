@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox.Part2
+import all Def.StatisticalMechanics.Code.OSSS.LogCesaroLimit
+import all Def.StatisticalMechanics.Code.OSSS.LogCesaroLimit.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.Integration.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.BetaThresholdBound
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4

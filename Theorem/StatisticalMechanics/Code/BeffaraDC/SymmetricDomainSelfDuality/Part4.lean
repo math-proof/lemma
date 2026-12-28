@@ -1,4 +1,10 @@
 module
+import all Abbrev.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part4
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part5
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part7
+import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part8
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part10
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.PlanarFKDuality.Part6
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.SecantClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.PressureDiff
 public import Theorem.StatisticalMechanics.Code.FK.TiltSecant.Part2

@@ -18,7 +18,8 @@ public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
 public import Def.v1.Atlas.TheoryOfComputation.code.SharpSAT
 public import Def.v1.Atlas.TheoryOfComputation.code.GeographyGame.Part2
-public import Structure.v1.Atlas.TheoryOfComputation.code.SpaceComplexity.Part2
+public import Def.v1.Atlas.TheoryOfComputation.code.SpaceComplexity.Part3
+public import Structure.SpaceComplexity.QBFEncoding.FunctionQBFList.FunctionList_OptionQBF.InjectiveEncode.All_EqDecodeEncode_Some.All_NotInDefaultEncode.All_ImpEqS
 
 @[expose] public section
 

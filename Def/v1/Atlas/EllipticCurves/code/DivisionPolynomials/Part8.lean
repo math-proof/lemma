@@ -11,12 +11,13 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
-public import Structure.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part6
+public import Theorem.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part4
+public import Structure.ShortWeierstrassCurve.VeluOddData.FinsetAffinePoint.OddAddCardPts1
 open Polynomial
 open scoped Polynomial.Bivariate
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/DivisionPolynomials.lean -/
 /-
@@ -27,12 +28,6 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
-
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
 
 section VeluOdd
 
@@ -61,5 +56,4 @@ def imageCurve : ShortWeierstrassCurve k := ⟨d.A', d.B'⟩
 
 end VeluOddData
 end VeluOdd
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

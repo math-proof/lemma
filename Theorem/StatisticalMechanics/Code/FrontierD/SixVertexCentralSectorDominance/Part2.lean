@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCentralSectorDominance
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexWidthFreeEnergy
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexWidthFreeEnergy.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexParticleHole.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part13

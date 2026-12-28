@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5

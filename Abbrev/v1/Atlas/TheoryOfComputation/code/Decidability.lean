@@ -22,23 +22,12 @@ public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part4
 
 @[expose] public section
 
-
 namespace Decidability
-
-namespace TuringMachine
-
-variable {Γ : Type}
-
-namespace TuringMachine
-
-variable {Γ : Type}
 
 /-- The raw data of a finite-state Turing machine over `Γ`: a state count `n`, a blank symbol,
 a transition function, and start/accept/reject states. This is the carrier used to enumerate
 TMs in a countable family. -/
 abbrev TMDescType (Γ : Type) :=
-  Σ n : ℕ, Γ × (Fin n → Γ → Fin n × Γ × Direction) × Fin n × Fin n × Fin n
+  Σ n : ℕ, Γ × (Fin n → Γ → Fin n × Γ × _root_.TuringMachine.Direction) × Fin n × Fin n × Fin n
 
-end TuringMachine
-end TuringMachine
 end Decidability

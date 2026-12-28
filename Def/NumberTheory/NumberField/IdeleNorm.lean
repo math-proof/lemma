@@ -1,5 +1,7 @@
 module
-public import Abbrev.NumberTheory.NumberField.Idele.Part2
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.Topology.Algebra.Group.Units
+public import Abbrev.NumberField.TypeMax.Type.Type
 public import Theorem.Nat.NumberField.Idele
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.Tactic.Linarith

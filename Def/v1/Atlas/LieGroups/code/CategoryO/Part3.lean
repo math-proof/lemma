@@ -8,7 +8,9 @@ public import Instance.v1.Atlas.LieGroups.code.HilbertNoether
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
-public import Structure.v1.Atlas.LieGroups.code.CategoryO.Part2
+public import Def.v1.Atlas.LieGroups.code.CategoryO.Part2
+public import Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part3
+public import Structure.RootSystemWithReflections.FinsetFunction𝔥.All_In_AllRoots.All_OrInS_PosRootsRd.FunctionFunction𝔥.FunctionFunction𝔥.All_EqCorootPairingRd.All_EqDualActionWgReflection.All_EqMulReflectionS_1.All_InNeg_AllRoots.All_EqReflectionS.All_EqMulMulReflectionS_Reflection_ReflectionDualActionWg.All_InDualActionWgReflection.All_Eq_SubDualActionSWg.All_Eq_SMul_DualActionWg.All_Any_EqDualActionWg_Sum_SMul.All_ImpIn_AllRootsAll_ImpAnyS_Eq.All_Any_AndAll_In_AllRootsEq_ProdOfFnFun_Reflection.EqSMul2ΡWgSumPosRootsRd
 
 
 public section

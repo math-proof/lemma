@@ -28,6 +28,7 @@ noncomputable def kwDartPortIndex
   Fintype.equivFin (KWOutgoingDart (G := G) d.fst) ⟨d, rfl⟩
 
 
+@[expose]
 def KWDartPort
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :=

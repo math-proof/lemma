@@ -193,32 +193,17 @@ function* withoutOneOpen(source) {
   }
 }
 
-// Fingerprint helpers are shared from `Def/String/Expr/Expr.lean`. The probe
-// appends a JSON row for every elaborated constant in the probed module.
-const openProbe = `
-run_cmd do
-  let env ← Lean.getEnv
-  let normalize := String.defPathFingerprintExpr env.mainModule.toString
-  for (name, info) in env.constants.map₂.toList do
-    unless (\`String.defPathFingerprintExpr).isPrefixOf name || (\`String.defPathNormalizeName).isPrefixOf name do
-      let exprs := (repr (info.levelParams, normalize info.type,
-        info.value? (allowOpaque := true) |>.map normalize)).pretty
-      let row := Lean.Json.arr #[Lean.Json.str (String.defPathNormalizeName env.mainModule.toString name).toString, Lean.Json.str exprs]
-      IO.println ("DEF_PATH_OPEN " ++ row.compress)
-`;
-
-// A bare `module` does not see `Lean.Expr` or `run_cmd`. The probe is appended
-// inside whatever section the file left open, so its imports are public.
-// `Lean.Elab.Command` and `Def.String.Expr.Expr` must be `meta` imports for
-// their declarations to be usable inside `run_cmd`.
+// Execute in the module under test, after its last declaration.
+const openProbe = "run_cmd do Lean.Environment.defMoveFingerprints (← Lean.getEnv)\n";
+const probeModule = "Def.Environment.IOUnit";
 function ensureProbeImport(text) {
   const isModule = /^\s*module\b/m.test(text);
   const lines = text.split("\n");
   const wanted = isModule
-    ? ["public import Lean.Expr", "public meta import Lean.Elab.Command", "public meta import Def.String.Expr.Expr"]
-    : ["import Lean.Expr", "import Lean.Elab.Command", "import Def.String.Expr.Expr"];
+    ? ["public meta import Lean.Elab.Command", "public meta import " + probeModule]
+    : ["import Lean.Elab.Command", "import " + probeModule];
   const importAt = (moduleName) => lines.findIndex(line =>
-    new RegExp(`^(?:public\\s+)?(?:meta\\s+)?import\\s+${moduleName}\\b`).test(line.trim()));
+    new RegExp(`^(?:public\\s+)?(?:meta\\s+)?import\\s+${moduleName}(?=\\s|$)`).test(line.trim()));
   const moduleAt = lines.findIndex(line => /^\s*module\b/.test(line));
   let insertAt = moduleAt >= 0 ? moduleAt + 1 : 0;
   for (const line of wanted) {
@@ -236,12 +221,24 @@ function ensureProbeImport(text) {
   return lines.join("\n");
 }
 
-function withOpenProbe(text) {
+export function withOpenProbe(text) {
   return ensureProbeImport(text) + "\n" + openProbe;
 }
 
 function fingerprintRows(rows) {
   return rows ? rows.split("\n").map(row => JSON.parse(row)) : [];
+}
+
+const LEAN_CAPTURE_MAX_BUFFER = 200 * 1024 * 1024;
+
+function fingerprintDump(result, prefix) {
+  const lines = (result.stdout ?? "").split("\n");
+  if (result.error || result.status !== 0) {
+    const diagnostic = lines.filter(line => !line.startsWith(prefix)).join("\n").trim();
+    return { error: result.error?.message || diagnostic || result.stderr || "Lean probe failed" };
+  }
+  const rows = lines.filter(line => line.startsWith(prefix)).map(line => line.slice(prefix.length));
+  return { rows: rows.sort().join("\n") };
 }
 
 // Lean's pretty printer wraps `repr` at a fixed width, so replacing helper
@@ -299,8 +296,10 @@ export function normalizeFingerprintValue(text) {
   return collapseLayoutWhitespace(normalized);
 }
 
+// The Lean probe has already canonicalized the structural records. Never
+// rewrite their text here: string literals may themselves resemble Lean repr.
 function sameFingerprintValue(before, after) {
-  return normalizeFingerprintValue(before) === normalizeFingerprintValue(after);
+  return before === after;
 }
 
 // Unlike shared match helpers, these declarations must travel under their
@@ -321,9 +320,10 @@ export function verifiedMovedAuxiliaries(name, sourceBefore, sourceAfter, target
 
 export function isGeneratedHelperName(name) {
   const text = String(name ?? "").replace(/^«|»$/gu, "");
-  // `<decl>._proof_N` is an elaborator auxiliary (numeric-literal side proofs,
-  // well-founded obligations, …) and leaves the module with its parent.
-  return /\.(?:match_\d+(?:_\d+)*|_sparseCasesOn_\d+|_proof_\d+)$/u.test(text);
+  // `<decl>._proof_N` and `<decl>._simp_N` are elaborator auxiliaries
+  // (numeric-literal side proofs, well-founded obligations, simp lemmas, …)
+  // and leave the module with their parent.
+  return /\.(?:match_\d+(?:_\d+)*|_sparseCasesOn_\d+|_proof_\d+|_simp_\d+)$/u.test(text);
 }
 
 // Generated helpers are module-local implementation rows. Their keys can be
@@ -332,10 +332,9 @@ function generatedHelperMultiset(rows) {
   const counts = new Map();
   for (const [decl, value] of rows) {
     if (!isGeneratedHelperName(decl)) continue;
-    const normalized = normalizeFingerprintValue(value);
-    const decls = counts.get(normalized);
+    const decls = counts.get(value);
     if (decls) decls.push(decl);
-    else counts.set(normalized, [decl]);
+    else counts.set(value, [decl]);
   }
   return counts;
 }
@@ -440,20 +439,13 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     return spawnSync("lake", [
       "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean -j 2 "$@"',
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
-    ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
+    ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: LEAN_CAPTURE_MAX_BUFFER });
   };
   const rowPrefix = "DEF_PATH_OPEN ";
   const probe = (file, text) => {
     const key = file + "\0" + text;
     if (fingerprints.has(key)) return fingerprints.get(key);
-    const result = run(file, withOpenProbe(text));
-    const fingerprint = result.status !== 0 ? {
-      error: result.error?.message || result.stdout?.split("\n")
-        .filter(line => !line.startsWith(rowPrefix)).join("\n").trim() || result.stderr,
-    } : { rows: result.stdout.split("\n")
-      .filter(line => line.startsWith(rowPrefix))
-      .map(line => line.slice(rowPrefix.length))
-      .sort().join("\n") };
+    const fingerprint = fingerprintDump(run(file, withOpenProbe(text)), rowPrefix);
     fingerprints.set(key, fingerprint);
     return fingerprint;
   };
@@ -547,8 +539,8 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     const targetHelpersAfter = generatedHelperMultiset(targetAfter);
     // Non-helper declarations are keyed and checked strictly. Removing a
     // declaration can re-home or renumber generated match helpers, and it
-    // drops that declaration's `_proof_N` auxiliaries, so helper rows are
-    // compared by normalized value multisets instead of by key.
+    // drops that declaration's `_proof_N` / `_simp_N` auxiliaries, so helper
+    // rows are compared by normalized value multisets instead of by key.
     const changedSourceDecls = [...sourceAfter]
       .filter(([decl, value]) => !isGeneratedHelperName(decl) && sourceBefore.has(decl) &&
         !sameFingerprintValue(sourceBefore.get(decl), value))
@@ -638,7 +630,7 @@ function openCompileSession(sourceRel, targetRel, existingTarget) {
     return spawnSync("lake", [
       "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean -j 2 "$@"',
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
-    ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
+    ], { cwd: REPO_ROOT, env: LEAN_ENV, encoding: "utf8", maxBuffer: LEAN_CAPTURE_MAX_BUFFER });
   };
   const outputFiles = [sourceRel, targetRel].map(file => file.replace(/\.lean$/, ""));
   const build = path.join(REPO_ROOT, ".lake", "build", "lib", "lean");
@@ -919,8 +911,10 @@ export function pruneEmptyParents(dir) {
 }
 
 /** Mentions of `fullName`, ignoring comments and import lines.
- *  `full` is the dotted name. `field` is a projection `.softmax`, which resolves
- *  to that declaration only in a file that imports its defining module directly.
+ *  `full` is the dotted name. `bare` is the last component (`dickRho`), which
+ *  resolves to that declaration inside its namespace or after `open`. `field`
+ *  is a projection `.softmax`, which resolves to that declaration only in a
+ *  file that imports its defining module directly.
  */
 function declarationMentions(source, fullName) {
   const body = String(source)
@@ -933,43 +927,65 @@ function declarationMentions(source, fullName) {
   const field = fullName.slice(fullName.lastIndexOf(".") + 1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return {
     full: new RegExp(`(?<![\\w.])(?:_root_\\.)?${escaped}(?![\\w])`).test(body),
+    // Bare last component, not a suffix of `Real.dickRho` or `.dickRho`.
+    bare: field !== escaped && new RegExp(`(?<![\\w.])${field}(?![\\w])`).test(body),
     field: new RegExp(`(?<=\\.)${field}(?![\\w])`).test(body),
   };
 }
 
 function mentionsDeclaration(source, fullName) {
   const mention = declarationMentions(source, fullName);
-  return mention.full || mention.field;
+  return mention.full || mention.bare || mention.field;
+}
+
+// Discovery only: another move may retire a module after git grep or lstat.
+// Planned edits still require the exact original file in applyMoveEdits.
+export function readCallerCandidate(file, skipSymlinks = true) {
+  try {
+    if (skipSymlinks && fs.lstatSync(file).isSymbolicLink()) return null;
+    return fs.readFileSync(file, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
 }
 
 /**
  * `module` publicly re-exports `sourceModule` (itself, a public import chain,
  * or every import of a legacy file).
  */
-function publiclyReaches(moduleName, sourceModule, seen = new Set()) {
-  if (moduleName === sourceModule) return true;
-  if (seen.has(moduleName)) return false;
-  seen.add(moduleName);
+export function publicExportLookup(sourceModule, readModule = moduleName => {
   const file = path.join(REPO_ROOT, moduleName.replace(/\./g, "/") + ".lean");
-  if (!fs.existsSync(file)) return false;
-  const text = fs.readFileSync(file, "utf8");
-  const legacy = !/^\s*module\s*$/m.test(text);
-  for (const entry of importEntries(text)) {
-    if (entry.prefix.includes("meta")) continue;
-    if (!(legacy || entry.prefix === "public import")) continue;
-    if (publiclyReaches(entry.module, sourceModule, seen)) return true;
-  }
-  return false;
-}
-
-/** This file can resolve public declarations of `sourceModule`. */
-function seesSourceExports(text, sourceModule) {
-  for (const entry of importEntries(text)) {
-    if (entry.prefix.includes("meta")) continue;
-    if (entry.module === sourceModule) return true;
-    if (publiclyReaches(entry.module, sourceModule)) return true;
-  }
-  return false;
+  return readCallerCandidate(file, false) ?? "";
+}) {
+  // Scope both caches to one move. A later move may change the graph.
+  const reaches = new Map([[sourceModule, true]]);
+  const edges = new Map();
+  return function publiclyReaches(start) {
+    if (reaches.has(start)) return reaches.get(start);
+    const pending = [start], parents = new Map([[start, null]]);
+    while (pending.length) {
+      const current = pending.pop();
+      if (!edges.has(current)) {
+        const text = readModule(current);
+        const legacy = !/^\s*module\s*$/m.test(text);
+        edges.set(current, importEntries(text).filter(e =>
+          !e.prefix.includes("meta") && (legacy || e.prefix === "public import")).map(e => e.module));
+      }
+      for (const next of edges.get(current)) {
+        if (reaches.get(next)) {
+          for (let m = current; m !== null; m = parents.get(m)) reaches.set(m, true);
+          return true;
+        }
+        if (reaches.has(next) || parents.has(next)) continue;
+        parents.set(next, current);
+        pending.push(next);
+      }
+    }
+    // Only an exhausted search proves every visited module unreachable.
+    for (const m of parents.keys()) reaches.set(m, false);
+    return false;
+  };
 }
 
 /**
@@ -981,32 +997,40 @@ function seesSourceExports(text, sourceModule) {
  */
 export function callersNeedingDirectImport(sourceModule, declName, targetModule, skipAbs = []) {
   const field = declName.slice(declName.lastIndexOf(".") + 1);
+  // Every accepted mention ends in the field. Match JS \w boundaries in
+  // the C locale so a one-letter field does not select nearly every file.
+  const simple = /^[A-Za-z0-9_]+$/.test(field);
   const result = spawnSync("git", [
-    "grep", "--untracked", "-l", "-z", "-F",
-    "-e", declName, ...(field && field !== declName ? ["-e", "." + field] : []),
+    "grep", "--untracked", "-l", "-z", ...(simple
+      ? ["-E", "-e", "(^|[^a-zA-Z0-9_])" + field + "([^a-zA-Z0-9_]|$)"]
+      : ["-F", "-e", field || declName]),
     "--", "*.lean", ":(exclude)*.echo.lean",
-  ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
+  ], { cwd: REPO_ROOT, env: { ...process.env, LC_ALL: "C" }, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
   if (result.error || ![0, 1].includes(result.status)) {
     throw new Error(`Could not find mentions of ${declName}: ${result.error?.message || result.stderr}`);
   }
   const skip = new Set(skipAbs.map(file => path.resolve(file)));
+  const publiclyReaches = publicExportLookup(sourceModule);
   const callers = [];
   for (const file of result.stdout.split("\0").filter(Boolean)) {
     const abs = path.join(REPO_ROOT, file);
     if (skip.has(path.resolve(abs))) continue;
-    if (fs.lstatSync(abs).isSymbolicLink()) continue;
-    const original = fs.readFileSync(abs, "utf8");
+    const original = readCallerCandidate(abs);
+    if (original === null) continue;
     const mention = declarationMentions(original, declName);
-    const direct = importEntries(original).some(entry =>
-      entry.module === sourceModule && !entry.prefix.includes("meta"));
+    if (!mention.full && !mention.bare && !mention.field) continue;
+    const imports = importEntries(original).filter(entry => !entry.prefix.includes("meta"));
+    const direct = imports.some(entry => entry.module === sourceModule);
     // `.softmax` is also `Matrix.softmax` / `Tensor.softmax`. Count it only in a
     // file that imports the defining module itself, where the projection is
     // `Function.softmax` (`(A i).softmax` in Def/Analysis/Matrix/Softmax.lean).
-    if (!(mention.full && seesSourceExports(original, sourceModule)) && !(mention.field && direct)) continue;
+    // A bare `dickRho` is `Real.dickRho` inside `namespace Real` or after
+    // `open Real`; count it when the file can still see the source exports.
+    if (!direct && !mention.full && !mention.bare) continue;
     const callerIsModule = /^\s*module\s*$/m.test(original);
-    const existing = importEntries(original).find(entry =>
-      entry.module === targetModule && !entry.prefix.includes("meta"));
+    const existing = imports.find(entry => entry.module === targetModule);
     if (existing && (!callerIsModule || existing.prefix === "public import")) continue;
+    if (!direct && !imports.some(entry => publiclyReaches(entry.module))) continue;
     const updated = ensureImport(original, targetModule, callerIsModule);
     if (updated === original) continue;
     callers.push({
@@ -1199,7 +1223,7 @@ export function crackDownImports(seed, block) {
       cwd: REPO_ROOT,
       env: LEAN_ENV,
       encoding: "utf8",
-      maxBuffer: 200 * 1024 * 1024,
+      maxBuffer: LEAN_CAPTURE_MAX_BUFFER,
     }).status === 0;
   };
   try {
@@ -1431,7 +1455,7 @@ export function moveDef(filePath, defName, options = {}) {
           cwd: REPO_ROOT,
           env: LEAN_ENV,
           encoding: "utf8",
-          maxBuffer: 200 * 1024 * 1024,
+          maxBuffer: LEAN_CAPTURE_MAX_BUFFER,
         });
         buildResult = {
           ok: r.status === 0,

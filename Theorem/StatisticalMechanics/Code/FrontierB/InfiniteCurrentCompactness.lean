@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentCompactness
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part8
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentCompactness

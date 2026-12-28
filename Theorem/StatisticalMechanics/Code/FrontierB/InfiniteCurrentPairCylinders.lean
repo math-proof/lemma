@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentPairCylinders
 public import Theorem.StatisticalMechanics.Code.FrontierB.JointCurrentSubsequence
 public import Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentPairCylinders
 open Filter MeasureTheory Topology

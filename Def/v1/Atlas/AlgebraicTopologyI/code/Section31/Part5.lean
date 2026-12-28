@@ -21,7 +21,8 @@ public import Mathlib.RepresentationTheory.Rep.Iso
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section31.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section31.Part4
+public import Structure.OrientationHomology.ROrientation.Function_U21A5LocalHomologyModule.All_EqSpan_Brace.All_Any_All_EqHomRestrictToPoint
 open Topology MulAction CategoryTheory TopologicalSpace
 open CategoryTheory AlgebraicTopology SingularCohomology Limits
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
 public import Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2

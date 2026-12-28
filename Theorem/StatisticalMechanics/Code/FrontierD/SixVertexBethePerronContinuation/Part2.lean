@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.Analytic.Uniqueness
@@ -162,7 +165,7 @@ theorem tendsto_sixVertexSectorTransfer_normalized_atTop
     have hconst : Tendsto (fun _ : Real => (2 : Real)) atTop (nhds 2) :=
       tendsto_const_nhds
     have hscaled := hconst.mul hratio
-    simpa [sixVertexSectorTransfer, sixVertexTransfer, hn.ne'] using hscaled
+    simpa [sixVertexSectorTransfer, sixVertexTransfer, hn.ne', div_eq_mul_inv] using hscaled
   · have hrow : sixVertexSectorRow x ≠ sixVertexSectorRow y :=
       fun h => hxy (sixVertexSectorRow_injective h)
     by_cases hinter : SixVertexInterlaced (sixVertexSectorRow x)

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10

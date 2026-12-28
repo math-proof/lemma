@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardArf.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardTwist.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardTwist.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardTwist.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardTwist.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierA.SurfaceKacWardArf.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardForest
 public import Def.StatisticalMechanics.Code.FrontierA.SurfaceKacWardTwist.Part7

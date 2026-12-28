@@ -1,4 +1,5 @@
 module
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section26.CrossProducts
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part24
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section10
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section26

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Walls.bc3_anchordecomp
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc2_core.Part3
 public import Def.StatisticalMechanics.Code.Walls.bc3_anchordecomp

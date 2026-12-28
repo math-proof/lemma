@@ -18,6 +18,7 @@ namespace StatMech.Sharpness
 
 namespace shbK4Edge
 
+@[expose]
 def Incident : shbK4Edge → Fin 4 → Prop
   | e01, v => v = 0 ∨ v = 1
   | e02, v => v = 0 ∨ v = 2

@@ -58,6 +58,7 @@ def cechCohomologyLinearEquiv
 that `K ⊆ U`.  Ordered by *reverse inclusion* (smaller neighborhoods are
 "larger" in the poset), this indexes the directed system whose colimit
 defines the Čech cohomology of `K`. -/
+@[expose]
 def OpenNeighborhoods {X : Type*} [TopologicalSpace X] (K : Set X) : Type _ :=
   { U : Opens X // K ⊆ U.1 }
 

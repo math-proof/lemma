@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2Quantitative
 public import Theorem.StatisticalMechanics.Code.Ising.CorrelationRatio
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part3
@@ -106,7 +112,8 @@ theorem shb_backboneSelectSupport_mapLe
       exact shb_mapLe_restrictBackbonePath hHG n hSupp pG hpGback
     have hmapMinH : shb_pathMapLe hHG pH ≤ shb_pathMapLe hHG qH := by
       change (pH.1.mapLe hHG).support ≤ (qH.1.mapLe hHG).support
-      simpa only [SimpleGraph.Walk.support_mapLe_eq_support] using hminH
+      rw [SimpleGraph.Walk.support_mapLe_eq_support, SimpleGraph.Walk.support_mapLe_eq_support]
+      exact hminH
     exact le_antisymm (hmapMinH.trans_eq hmapq) hminG
   · have hG : ¬ (shb_backboneSet G n x y).Nonempty :=
       fun hg => hH (hne.mpr hg)

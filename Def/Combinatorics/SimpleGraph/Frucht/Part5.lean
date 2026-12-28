@@ -7,7 +7,7 @@ public import Mathlib.Order.Interval.Finset.Fin
 public import Theorem.Combinatorics.SimpleGraph.Frucht.Part4
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Frucht.lean -/
 /-

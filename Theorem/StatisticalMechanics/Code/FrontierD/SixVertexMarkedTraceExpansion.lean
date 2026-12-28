@@ -1,4 +1,6 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity.Part3
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion

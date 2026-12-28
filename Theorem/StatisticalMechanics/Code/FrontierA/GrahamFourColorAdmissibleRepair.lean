@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorInvariantMasks
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair
 open Finset

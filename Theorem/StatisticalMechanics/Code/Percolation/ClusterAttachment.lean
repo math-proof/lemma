@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BoxMengerAttachment
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BoxMengerAttachment.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneAttachment.Part4

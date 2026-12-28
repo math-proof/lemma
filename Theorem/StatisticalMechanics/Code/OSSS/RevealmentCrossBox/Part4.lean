@@ -1,4 +1,9 @@
 module
+import all Abbrev.StatisticalMechanics.Code.OSSS.RevealmentCrossBox
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part4
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part3
+import all Def.StatisticalMechanics.Code.OSSS.TreeComplete.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.TreeComplete.Part5
 public import Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part3
 open scoped BigOperators

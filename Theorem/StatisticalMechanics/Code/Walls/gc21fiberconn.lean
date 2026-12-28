@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc21fiberconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc20closure.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc19switching.Part2

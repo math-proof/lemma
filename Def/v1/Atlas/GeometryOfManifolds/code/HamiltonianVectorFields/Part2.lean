@@ -10,10 +10,15 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3
+public import Structure.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
+public import Structure.GraphSetup.DFSMorphism_VF_P_VF₁.DFSMorphism_VF_P_VF₂.DFSMorphism_VF₁_VF₂.DFSMorphism_VF₁_VF_P.Nat.Nat.EqDimM₁DimM₂.All_EqPullback_Pullback.All_EqPullbackS
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields
+public import Class.HasLieBracket.FunctionNat.Type.DifferentialFormSpace
+public import Structure.SymplecticIsotopy.FunctionRealDFSMorphism_VF.FunctionRealVF.All_IsSymplecticVectorField.All_EqPullback.All_EqPullback_Ω
+public import Structure.TimeDependentHamiltonianFlow.FunctionReal.Function_HamiltonianVectorField.FunctionRealDFSMorphism_VF.All_EqPullback.All_Function.All_Eq_Pullback_LInstXHv_t.All_ImpAllS_Eq
 
 @[expose] public section
 

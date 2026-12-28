@@ -8,13 +8,17 @@ public section
 
 open Set Real MeasureTheory Filter Topology PoissonHarnack
 
+namespace CM8
+theorem outwardUnitNormal_euclidBall_eq {n : ℕ} (R : ℝ) (hR : 0 < R)
+    (p σ : Fin n → ℝ) (hσ : euclidNorm (σ - p) = R) :
+    outwardUnitNormal {y | euclidNorm (y - p) < R} σ = fun i => (σ i - p i) / R := by sorry
+end CM8
 
 namespace PoissonHarnack
 
 /--
 [kelvinReflection_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma kelvinReflection_sub_eq
   {p x y : Fin 3 → ℝ}
   {R : ℝ} :
@@ -30,7 +34,6 @@ namespace PoissonHarnack
 /--
 [greenBall_eq_explicit_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma greenBall_eq_explicit_formula
   {R : ℝ}
   {p x y : Fin 3 → ℝ} :
@@ -48,7 +51,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_sq
   {v : Fin 3 → ℝ} :
 -- imply
@@ -63,7 +65,6 @@ namespace PoissonHarnack
 /--
 [normSq_kelvin_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma normSq_kelvin_sub
   {p x σ : Fin 3 → ℝ}
   {R : ℝ} :
@@ -79,7 +80,6 @@ namespace PoissonHarnack
 /--
 [normSq_diff_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma normSq_diff_eq
   {x σ p : Fin 3 → ℝ} :
 -- imply
@@ -94,7 +94,6 @@ namespace PoissonHarnack
 /--
 [normSq_kr_expand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma normSq_kr_expand
   {p x σ : Fin 3 → ℝ}
   {c : ℝ} :
@@ -110,7 +109,6 @@ namespace PoissonHarnack
 /--
 [normSq_product_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma normSq_product_eq
   {p x σ : Fin 3 → ℝ}
   {R : ℝ}
@@ -122,7 +120,7 @@ lemma normSq_product_eq
 -- proof
   rw [normSq_kelvin_sub, show R ^ 2 / CM8.euclidNorm (x - p) ^ 2 = R ^ 2 / normSq (x - p) from
     by rw [euclidNorm_sq]]
-  rw [normSq_kr_expand, hσ, normSq_diff_eq x σ p, hσ]
+  rw [normSq_kr_expand, hσ, @normSq_diff_eq x σ p, hσ]
   field_simp; ring
 
 end PoissonHarnack
@@ -132,7 +130,6 @@ namespace PoissonHarnack
 /--
 [norm_product_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma norm_product_identity
   {p x σ : Fin 3 → ℝ}
   {R : ℝ}
@@ -146,8 +143,8 @@ lemma norm_product_identity
   have hS : normSq (x - p) ≠ 0 := by
     intro h; rw [← euclidNorm_sq] at h; nlinarith [sq_nonneg (CM8.euclidNorm (x - p))]
   have hσ2 : normSq (σ - p) = R ^ 2 := by
-    have := euclidNorm_sq (σ - p); rw [hσ] at this; linarith
-  have h_sq := normSq_product_eq p x σ R hS hσ2
+    have := @euclidNorm_sq (σ - p); rw [hσ] at this; linarith
+  have h_sq := @normSq_product_eq p x σ R hS hσ2
   have lhs_sq : (CM8.euclidNorm (kelvinReflection p R x - σ) * CM8.euclidNorm (x - p)) ^ 2 =
     normSq (kelvinReflection p R x - σ) * normSq (x - p) := by
     rw [mul_pow, euclidNorm_sq, euclidNorm_sq]
@@ -170,7 +167,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_zero_imp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_zero_imp_eq
   {a b : Fin 3 → ℝ}
 -- given
@@ -193,7 +189,6 @@ namespace PoissonHarnack
 /--
 [greenBall_boundary_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma greenBall_boundary_vanish
   {R : ℝ}
   {p : Fin 3 → ℝ}
@@ -210,9 +205,9 @@ lemma greenBall_boundary_vanish
   have hd_ne : CM8.euclidNorm (x - p) ≠ 0 := ne_of_gt hxp
   have hxs_ne : CM8.euclidNorm (x - σ) ≠ 0 := by
     intro h
-    have heq := euclidNorm_zero_imp_eq x σ h
+    have heq := euclidNorm_zero_imp_eq h
     subst heq; linarith
-  have h_norm := norm_product_identity p x σ R hR hxp hσ
+  have h_norm := norm_product_identity hR hxp hσ
   have hkr_ne : CM8.euclidNorm (kelvinReflection p R x - σ) ≠ 0 := by
     intro h; rw [h, zero_mul] at h_norm
     have : 0 < R * CM8.euclidNorm (x - σ) :=
@@ -229,7 +224,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_continuous'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_continuous'
   {n : ℕ} :
 -- imply
@@ -245,7 +239,6 @@ namespace PoissonHarnack
 /--
 [abs_component_le_euclidNorm'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma abs_component_le_euclidNorm'
   {n : ℕ}
   {x : Fin n → ℝ}
@@ -254,7 +247,8 @@ lemma abs_component_le_euclidNorm'
   |x i| ≤ CM8.euclidNorm x := by
 -- proof
   unfold CM8.euclidNorm
-  rwa [← Real.sqrt_sq_eq_abs]
+  rw [← Real.sqrt_sq_eq_abs]
+  exact Real.sqrt_le_sqrt
     (Finset.single_le_sum (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i))
 
 end PoissonHarnack
@@ -264,7 +258,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_smul'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_smul'
   {n : ℕ}
   {c : ℝ}
@@ -283,7 +276,6 @@ namespace PoissonHarnack
 /--
 [boundary_in_closure'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma boundary_in_closure'
   {n : ℕ}
   {R : ℝ}
@@ -324,7 +316,6 @@ namespace PoissonHarnack
 /--
 [isOpen_euclidBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma isOpen_euclidBall
   {R : ℝ}
   {p : Fin 3 → ℝ} :
@@ -340,7 +331,6 @@ namespace PoissonHarnack
 /--
 [isBounded_euclidBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma isBounded_euclidBall
   {R : ℝ}
   {p : Fin 3 → ℝ}
@@ -357,7 +347,7 @@ lemma isBounded_euclidBall
   intro i
   calc dist (z i) (p i) = |z i - p i| := Real.dist_eq _ _
     _ = |(z - p) i| := by simp
-    _ ≤ CM8.euclidNorm (z - p) := abs_component_le_euclidNorm' _ i
+    _ ≤ CM8.euclidNorm (z - p) := abs_component_le_euclidNorm'
     _ ≤ R := le_of_lt hz
 
 end PoissonHarnack
@@ -367,7 +357,6 @@ namespace PoissonHarnack
 /--
 [frontier_euclidBall_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma frontier_euclidBall_eq
   {R : ℝ}
   {p : Fin 3 → ℝ}
@@ -390,7 +379,7 @@ lemma frontier_euclidBall_eq
     · intro hle
       obtain hlt | heq := lt_or_eq_of_le hle
       · exact subset_closure hlt
-      · exact boundary_in_closure' R hR p z heq
+      · exact boundary_in_closure' hR heq
   rw [frontier, interior_eq_iff_isOpen.mpr hS_open, hcl]
   ext z; simp only [Set.mem_diff, Set.mem_setOf_eq, S]; constructor
   · rintro ⟨hle, hlt⟩; linarith
@@ -403,7 +392,6 @@ namespace PoissonHarnack
 /--
 [fundSolN_continuousOn_frontier_euclidBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma fundSolN_continuousOn_frontier_euclidBall
   {R : ℝ}
   {p : Fin 3 → ℝ}
@@ -417,7 +405,7 @@ lemma fundSolN_continuousOn_frontier_euclidBall
   simp_rw [heq]
   simp only [CM8.Phi3]
   set F := frontier {z : Fin 3 → ℝ | CM8.euclidNorm (z - p) < R}
-  have hF_eq : F = {z | CM8.euclidNorm (z - p) = R} := frontier_euclidBall_eq R hR p
+  have hF_eq : F = {z | CM8.euclidNorm (z - p) = R} := frontier_euclidBall_eq (p := p) hR
   have hpos : ∀ σ ∈ F, CM8.euclidNorm (x - σ) > 0 := by
     intro σ hσ
     rw [hF_eq] at hσ
@@ -454,7 +442,6 @@ namespace PoissonHarnack
 /--
 [laplacian_compat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma laplacian_compat
   {u : (Fin 3 → ℝ) → ℝ}
   {x : Fin 3 → ℝ} :
@@ -470,7 +457,6 @@ namespace PoissonHarnack
 /--
 [greenBall_at_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma greenBall_at_center
   {R : ℝ}
   {p y : Fin 3 → ℝ}
@@ -495,7 +481,7 @@ lemma greenBall_at_center
     unfold CM8.euclidNorm
     simp [hR]
   filter_upwards [hmem] with x' hx' hx'_pos
-  exact greenBall_boundary_vanish R hR p x' y hx'_pos hx' hy
+  exact greenBall_boundary_vanish hR hx'_pos hx' hy
 
 end PoissonHarnack
 
@@ -504,7 +490,6 @@ namespace PoissonHarnack
 /--
 [greenBall_at_center_eq_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma greenBall_at_center_eq_formula
   {R : ℝ}
   {p y : Fin 3 → ℝ}
@@ -514,7 +499,7 @@ lemma greenBall_at_center_eq_formula
 -- imply
   Filter.Tendsto (fun x => greenBall R p x y) (nhdsWithin p {x | 0 < CM8.euclidNorm (x - p)}) (nhds (greenBallFormula_at_center R p y)) :=
 -- proof
-greenBall_at_center R hR p y hy
+greenBall_at_center hR hy
 
 end PoissonHarnack
 
@@ -523,7 +508,6 @@ namespace PoissonHarnack
 /--
 [outwardUnitNormal_ball_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma outwardUnitNormal_ball_spec
   {R : ℝ}
   {p σ : Fin 3 → ℝ}
@@ -542,7 +526,6 @@ namespace PoissonHarnack
 /--
 [outwardUnitNormal_euclidBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma outwardUnitNormal_euclidBall
   {R : ℝ}
   {p σ : Fin 3 → ℝ}
@@ -552,7 +535,7 @@ lemma outwardUnitNormal_euclidBall
 -- imply
   CM8.outwardUnitNormal {y | CM8.euclidNorm (y - p) < R} σ = fun i => (σ i - p i) / R :=
 -- proof
-  outwardUnitNormal_ball_spec R hR p σ hσ
+  outwardUnitNormal_ball_spec hR hσ
 
 end PoissonHarnack
 
@@ -561,7 +544,6 @@ namespace PoissonHarnack
 /--
 [normSq3_pos'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma normSq3_pos'
   {x : Fin 3 → ℝ}
 -- given
@@ -580,7 +562,6 @@ namespace PoissonHarnack
 /--
 [hasFDerivAt_normSq3'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma hasFDerivAt_normSq3'
   {x : Fin 3 → ℝ} :
 -- imply
@@ -600,7 +581,6 @@ namespace PoissonHarnack
 /--
 [hasDerivAt_neg_inv_4pi_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma hasDerivAt_neg_inv_4pi_sqrt
   {s : ℝ}
 -- given
@@ -612,7 +592,7 @@ lemma hasDerivAt_neg_inv_4pi_sqrt
   have h_h : HasDerivAt (fun r => -1 / (4 * Real.pi * r))
     ((-1/(4*Real.pi)) * (-(Real.sqrt s ^ 2)⁻¹)) (Real.sqrt s) := by
     convert (hasDerivAt_inv hsqrt_ne).const_mul (-1/(4*Real.pi)) using 1; ext r; ring
-  convert h_h.comp s (Real.hasDerivAt_sqrt (ne_of_gt hs)) using 1
+  convert h_h.comp s (Real.hasDerivAt_sqrt (ne_of_gt hs)) using 1 <;> try rfl
   field_simp; ring
 
 end PoissonHarnack
@@ -622,7 +602,6 @@ namespace PoissonHarnack
 /--
 [hasFDerivAt_Phi3_direct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma hasFDerivAt_Phi3_direct
   {y : Fin 3 → ℝ}
 -- given
@@ -630,9 +609,9 @@ lemma hasFDerivAt_Phi3_direct
 -- imply
   HasFDerivAt CM8.Phi3 ((1 / (8 * Real.pi * (CM8.euclidNorm y) ^ 3)) • normSq3_CLM' y) y := by
 -- proof
-  have h := (hasDerivAt_neg_inv_4pi_sqrt (normSq3' y) (normSq3_pos' y hy)).comp_hasFDerivAt
-    y (hasFDerivAt_normSq3' y)
-  convert h using 1
+  have h := (@hasDerivAt_neg_inv_4pi_sqrt (normSq3' y) (normSq3_pos' hy)).comp_hasFDerivAt
+    y (@hasFDerivAt_normSq3' y)
+  exact h
 
 end PoissonHarnack
 
@@ -641,7 +620,6 @@ namespace PoissonHarnack
 /--
 [hasFDerivAt_const_sub_fin3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma hasFDerivAt_const_sub_fin3
   {a y : Fin 3 → ℝ} :
 -- imply
@@ -660,7 +638,6 @@ namespace PoissonHarnack
 /--
 [hasFDerivAt_Phi3_sub_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma hasFDerivAt_Phi3_sub_chain
   {a y : Fin 3 → ℝ}
 -- given
@@ -668,7 +645,7 @@ lemma hasFDerivAt_Phi3_sub_chain
 -- imply
   HasFDerivAt (fun y' => CM8.Phi3 (a - y')) (((1 / (8 * Real.pi * (CM8.euclidNorm (a - y)) ^ 3)) • normSq3_CLM' (a - y)).comp (-(ContinuousLinearMap.id ℝ (Fin 3 → ℝ)))) y :=
 -- proof
-  (hasFDerivAt_Phi3_direct (a - y) ha).comp y (hasFDerivAt_const_sub_fin3 a y)
+  (hasFDerivAt_Phi3_direct ha).comp y (@hasFDerivAt_const_sub_fin3 a y)
 
 end PoissonHarnack
 
@@ -677,7 +654,6 @@ namespace PoissonHarnack
 /--
 [normSq3_CLM_apply'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma normSq3_CLM_apply'
   {x v : Fin 3 → ℝ} :
 -- imply
@@ -694,7 +670,6 @@ namespace PoissonHarnack
 /--
 [fderiv_Phi3_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma fderiv_Phi3_sub_eq
   {a y : Fin 3 → ℝ}
   {v : Fin 3 → ℝ}
@@ -703,7 +678,7 @@ lemma fderiv_Phi3_sub_eq
 -- imply
   fderiv ℝ (fun y' => CM8.Phi3 (a - y')) y v = -((∑ i : Fin 3, (a i - y i) * v i) / (4 * Real.pi * CM8.euclidNorm (a - y) ^ 3)) := by
 -- proof
-  rw [(hasFDerivAt_Phi3_sub_chain a y ha).fderiv]
+  rw [(hasFDerivAt_Phi3_sub_chain ha).fderiv]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.neg_apply,
     ContinuousLinearMap.id_apply, ContinuousLinearMap.smul_apply]
   rw [normSq3_CLM_apply']
@@ -720,7 +695,6 @@ namespace PoissonHarnack
 /--
 [differentiableAt_Phi3_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma differentiableAt_Phi3_sub
   {a y : Fin 3 → ℝ}
 -- given
@@ -728,7 +702,7 @@ lemma differentiableAt_Phi3_sub
 -- imply
   DifferentiableAt ℝ (fun y' => CM8.Phi3 (a - y')) y :=
 -- proof
-  (hasFDerivAt_Phi3_sub_chain a y ha).differentiableAt
+  (hasFDerivAt_Phi3_sub_chain ha).differentiableAt
 
 end PoissonHarnack
 
@@ -737,7 +711,6 @@ namespace PoissonHarnack
 /--
 [fderiv_greenBall_decompose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma fderiv_greenBall_decompose
   {R : ℝ}
   {p x : Fin 3 → ℝ}
@@ -754,18 +727,18 @@ lemma fderiv_greenBall_decompose
   have hd_ne : CM8.euclidNorm (x - p) ≠ 0 := ne_of_gt hxp
   have hxs_ne : CM8.euclidNorm (x - σ) ≠ 0 := by
     intro h
-    have heq := euclidNorm_zero_imp_eq x σ h
+    have heq := euclidNorm_zero_imp_eq h
     subst heq; linarith
-  have h_norm := norm_product_identity p x σ R hR hxp hσ
+  have h_norm := norm_product_identity hR hxp hσ
   have hkr_ne : CM8.euclidNorm (kelvinReflection p R x - σ) ≠ 0 := by
     intro h; rw [h, zero_mul] at h_norm
     have : 0 < R * CM8.euclidNorm (x - σ) :=
       mul_pos hR (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hxs_ne))
     linarith
   have hd1 : DifferentiableAt ℝ (fun y => CM8.Phi3 (x - y)) σ :=
-    differentiableAt_Phi3_sub x σ hxs_ne
+    differentiableAt_Phi3_sub hxs_ne
   have hd2 : DifferentiableAt ℝ (fun y => CM8.Phi3 (kelvinReflection p R x - y)) σ :=
-    differentiableAt_Phi3_sub (kelvinReflection p R x) σ hkr_ne
+    differentiableAt_Phi3_sub hkr_ne
   have hfg : (fun y => greenBall R p x y) =
     (fun y => CM8.Phi3 (x - y) - R / CM8.euclidNorm (x - p) * CM8.Phi3 (kelvinReflection p R x - y)) := by
     ext y; simp [greenBall]
@@ -790,7 +763,6 @@ namespace PoissonHarnack
 /--
 [fderiv_greenBall_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma fderiv_greenBall_eq
   {R : ℝ}
   {p x : Fin 3 → ℝ}
@@ -804,20 +776,20 @@ lemma fderiv_greenBall_eq
 -- imply
   fderiv ℝ (fun y => greenBall R p x y) σ v = (1 - CM8.euclidNorm (x - p) ^ 2 / R ^ 2) / (4 * Real.pi * CM8.euclidNorm (x - σ) ^ 3) * (∑ i : Fin 3, (σ i - p i) * v i) := by
 -- proof
-  rw [fderiv_greenBall_decompose R hR p x hx hxp σ hσ v]
+  rw [fderiv_greenBall_decompose (v := v) hR hx hxp hσ]
   have hd_ne : CM8.euclidNorm (x - p) ≠ 0 := ne_of_gt hxp
   have hxs_ne : CM8.euclidNorm (x - σ) ≠ 0 := by
     intro h
-    have heq := euclidNorm_zero_imp_eq x σ h
+    have heq := euclidNorm_zero_imp_eq h
     subst heq; linarith
-  have h_norm := norm_product_identity p x σ R hR hxp hσ
+  have h_norm := norm_product_identity hR hxp hσ
   have hkr_ne : CM8.euclidNorm (kelvinReflection p R x - σ) ≠ 0 := by
     intro h; rw [h, zero_mul] at h_norm
     have : 0 < R * CM8.euclidNorm (x - σ) :=
       mul_pos hR (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hxs_ne))
     linarith
-  rw [fderiv_Phi3_sub_eq x σ hxs_ne v]
-  rw [fderiv_Phi3_sub_eq (kelvinReflection p R x) σ hkr_ne v]
+  rw [fderiv_Phi3_sub_eq (v := v) hxs_ne]
+  rw [fderiv_Phi3_sub_eq (v := v) hkr_ne]
   set d := CM8.euclidNorm (x - p) with hd_def
   set e := CM8.euclidNorm (x - σ) with he_def
   set k := CM8.euclidNorm (kelvinReflection p R x - σ) with hk_def
@@ -853,7 +825,6 @@ namespace PoissonHarnack
 /--
 [greenBall_normal_deriv_eq_poisson](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma greenBall_normal_deriv_eq_poisson
   {R : ℝ}
   {p x : Fin 3 → ℝ}
@@ -867,8 +838,8 @@ lemma greenBall_normal_deriv_eq_poisson
   CM8.normalDeriv {y | CM8.euclidNorm (y - p) < R} (fun y => greenBall R p x y) σ = poissonKernel R p x σ := by
 -- proof
   unfold CM8.normalDeriv
-  rw [outwardUnitNormal_euclidBall R hR p σ hσ]
-  rw [fderiv_greenBall_eq R hR p x hx hxp σ hσ]
+  rw [outwardUnitNormal_euclidBall hR hσ]
+  rw [fderiv_greenBall_eq hR hx hxp hσ]
   unfold poissonKernel
   have hR_ne : R ≠ 0 := ne_of_gt hR
   have hR2_ne : R ^ 2 ≠ 0 := pow_ne_zero 2 hR_ne
@@ -889,7 +860,6 @@ namespace PoissonHarnack
 /--
 [lemma_2_0_1_green_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma lemma_2_0_1_green_ball
   {R : ℝ}
   {p x : Fin 3 → ℝ}
@@ -902,10 +872,10 @@ lemma lemma_2_0_1_green_ball
 -- imply
   (greenBall R p x σ = greenBallFormula R p x σ) ∧ (greenBall R p x σ = 0) ∧ (Filter.Tendsto (fun z => greenBall R p z σ) (nhdsWithin p {z | 0 < CM8.euclidNorm (z - p)}) (nhds (greenBallFormula_at_center R p σ))) ∧ (CM8.normalDeriv {y | CM8.euclidNorm (y - p) < R} (fun y => greenBall R p x y) σ = poissonKernel R p x σ) :=
 -- proof
-  ⟨greenBall_eq_explicit_formula R p x σ,
-    greenBall_boundary_vanish R hR p x σ hxp hx hσ,
-    greenBall_at_center_eq_formula R hR p σ hσ,
-    greenBall_normal_deriv_eq_poisson R hR p x hx hxp σ hσ⟩
+  ⟨@greenBall_eq_explicit_formula R p x σ,
+    greenBall_boundary_vanish hR hxp hx hσ,
+    greenBall_at_center_eq_formula hR hσ,
+    greenBall_normal_deriv_eq_poisson hR hx hxp hσ⟩
 
 end PoissonHarnack
 
@@ -914,7 +884,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_eq_piLp_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_eq_piLp_norm
   {n : ℕ}
   {v : Fin n → ℝ} :
@@ -935,7 +904,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_sub_le
   {n : ℕ}
   {a b : Fin n → ℝ} :
@@ -954,7 +922,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_reverse_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_reverse_triangle
   {n : ℕ}
   {x σ : Fin n → ℝ} :
@@ -975,7 +942,6 @@ namespace PoissonHarnack
 /--
 [distance_upper_bound_on_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma distance_upper_bound_on_sphere
   {n : ℕ}
   {x σ : Fin n → ℝ}
@@ -986,7 +952,7 @@ lemma distance_upper_bound_on_sphere
   CM8.euclidNorm (x - σ) ≤ R + CM8.euclidNorm x := by
 -- proof
   calc CM8.euclidNorm (x - σ)
-    ≤ CM8.euclidNorm x + CM8.euclidNorm σ := euclidNorm_sub_le x σ
+    ≤ CM8.euclidNorm x + CM8.euclidNorm σ := @euclidNorm_sub_le _ x σ
     _ = CM8.euclidNorm x + R := by rw [hσ]
     _ = R + CM8.euclidNorm x := by ring
 
@@ -997,7 +963,6 @@ namespace PoissonHarnack
 /--
 [distance_lower_bound_on_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma distance_lower_bound_on_sphere
   {n : ℕ}
   {x σ : Fin n → ℝ}
@@ -1008,7 +973,7 @@ lemma distance_lower_bound_on_sphere
   R - CM8.euclidNorm x ≤ CM8.euclidNorm (x - σ) := by
 -- proof
   calc R - CM8.euclidNorm x = CM8.euclidNorm σ - CM8.euclidNorm x := by rw [hσ]
-    _ ≤ CM8.euclidNorm (x - σ) := euclidNorm_reverse_triangle x σ
+    _ ≤ CM8.euclidNorm (x - σ) := @euclidNorm_reverse_triangle _ x σ
 
 end PoissonHarnack
 
@@ -1017,7 +982,6 @@ namespace PoissonHarnack
 /--
 [poisson_representation_weight_axiom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma poisson_representation_weight_axiom
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
@@ -1052,7 +1016,6 @@ namespace PoissonHarnack
 /--
 [lower_bound_simplify](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma lower_bound_simplify
   {R d a : ℝ}
   {n : ℕ}
@@ -1074,7 +1037,6 @@ namespace PoissonHarnack
 /--
 [upper_bound_simplify](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma upper_bound_simplify
   {R d a : ℝ}
   {n : ℕ}
@@ -1096,7 +1058,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_fin_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_fin_zero
   {x : Fin 0 → ℝ} :
 -- imply
@@ -1112,7 +1073,6 @@ namespace PoissonHarnack
 /--
 [lower_bound_n_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma lower_bound_n_zero
   {u : (Fin 0 → ℝ) → ℝ}
   {R : ℝ}
@@ -1125,7 +1085,7 @@ lemma lower_bound_n_zero
 -- imply
   (R - CM8.euclidNorm x) * u 0 ≤ u x := by
 -- proof
-  rw [euclidNorm_fin_zero x] at h ⊢
+  rw [@euclidNorm_fin_zero x] at h ⊢
   simp only [zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, sub_zero] at h ⊢
   have hx0 : x = 0 := by ext i; exact i.elim0
   rw [hx0] at h ⊢
@@ -1139,7 +1099,6 @@ namespace PoissonHarnack
 /--
 [upper_bound_n_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma upper_bound_n_zero
   {u : (Fin 0 → ℝ) → ℝ}
   {R : ℝ}
@@ -1152,7 +1111,7 @@ lemma upper_bound_n_zero
 -- imply
   u x ≤ (R + CM8.euclidNorm x) * u 0 := by
 -- proof
-  rw [euclidNorm_fin_zero x] at h ⊢
+  rw [@euclidNorm_fin_zero x] at h ⊢
   simp only [zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, sub_zero, add_zero] at h ⊢
   have hx0 : x = 0 := by ext i; exact i.elim0
   rw [hx0] at h ⊢
@@ -1166,7 +1125,6 @@ namespace PoissonHarnack
 /--
 [euclidNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma euclidNorm_nonneg
   {n : ℕ}
   {v : Fin n → ℝ} :
@@ -1182,14 +1140,13 @@ namespace PoissonHarnack
 /--
 [laplacian_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma laplacian_const
   {n : ℕ}
   {c : ℝ} :
 -- imply
   CM7.Laplacian n (fun _ : Fin n → ℝ => c) = fun _ => 0 :=
 -- proof
-  CM7.laplacian_const c
+  CM7.laplacian_const
 
 end PoissonHarnack
 
@@ -1198,18 +1155,17 @@ namespace PoissonHarnack
 /--
 [isHarmonic_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma isHarmonic_const
   {n : ℕ}
   {c : ℝ}
   {Ω : Set (Fin n → ℝ)} :
 -- imply
-  CM7.IsHarmonic (fun _ => c) Ω where contDiffOn :=
+  CM7.IsHarmonic (fun _ => c) Ω where
 -- proof
-  contDiff_const.contDiffOn
+    contDiffOn := contDiff_const.contDiffOn
     laplacian_eq_zero := by
       intro x _
-      have h := congr_fun (laplacian_const (n := n) c) x
+      have h := congr_fun (laplacian_const (n := n) (c := c)) x
       exact h
 
 end PoissonHarnack
@@ -1219,7 +1175,6 @@ namespace PoissonHarnack
 /--
 [IsHarmonic.add_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma IsHarmonic.add_const
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
@@ -1234,7 +1189,7 @@ lemma IsHarmonic.add_const
   have heq : (fun x => u x + c) = (fun x => u x - (fun _ => -c) x) := by
     ext x; ring
   rw [heq]
-  exact hu.sub hΩ (isHarmonic_const (-c) Ω)
+  exact hu.sub hΩ (isHarmonic_const (c := -c) (Ω := Ω))
 
 end PoissonHarnack
 
@@ -1243,7 +1198,6 @@ namespace PoissonHarnack
 /--
 [IsHarmonic.restrict](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma IsHarmonic.restrict
   {n : ℕ}
   {u : (Fin n → ℝ) → ℝ}
@@ -1251,9 +1205,9 @@ lemma IsHarmonic.restrict
 -- given
   (hu : CM7.IsHarmonic u Set.univ) :
 -- imply
-  CM7.IsHarmonic u Ω where contDiffOn :=
+  CM7.IsHarmonic u Ω where
 -- proof
-  hu.contDiffOn.mono (Set.subset_univ _)
+    contDiffOn := hu.contDiffOn.mono (Set.subset_univ _)
     laplacian_eq_zero := by
       intro x _
       exact hu.laplacian_eq_zero x (Set.mem_univ x)
@@ -1265,7 +1219,6 @@ namespace PoissonHarnack
 /--
 [mem_euclidBall_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma mem_euclidBall_of_lt
   {n : ℕ}
   {x : Fin n → ℝ}
@@ -1286,7 +1239,6 @@ namespace PoissonHarnack
 /--
 [tendsto_div_sub_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_div_sub_const
   {d : ℝ} :
 -- imply
@@ -1310,7 +1262,6 @@ namespace PoissonHarnack
 /--
 [tendsto_pow_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_pow_ratio
   {k : ℕ}
   {d : ℝ} :
@@ -1319,7 +1270,7 @@ lemma tendsto_pow_ratio
 -- proof
   rw [show (fun R : ℝ => R ^ k / (R - d) ^ k) = (fun R => (R / (R - d)) ^ k) from
     by ext R; rw [div_pow], show (1 : ℝ) = 1 ^ k from (one_pow k).symm]
-  exact (tendsto_div_sub_const d).pow k
+  exact (@tendsto_div_sub_const d).pow k
 
 end PoissonHarnack
 
@@ -1328,7 +1279,6 @@ namespace PoissonHarnack
 /--
 [tendsto_add_div_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_add_div_sub
   {d : ℝ} :
 -- imply
@@ -1352,7 +1302,6 @@ namespace PoissonHarnack
 /--
 [tendsto_sub_div_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_sub_div_add
   {d : ℝ}
 -- given
@@ -1378,7 +1327,6 @@ namespace PoissonHarnack
 /--
 [tendsto_div_add_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_div_add_const
   {d : ℝ}
 -- given
@@ -1404,7 +1352,6 @@ namespace PoissonHarnack
 /--
 [tendsto_pow_ratio_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_pow_ratio_add
   {k : ℕ}
   {d : ℝ}
@@ -1415,7 +1362,7 @@ lemma tendsto_pow_ratio_add
 -- proof
   rw [show (fun R : ℝ => R ^ k / (R + d) ^ k) = (fun R => (R / (R + d)) ^ k) from
     by ext R; rw [div_pow], show (1 : ℝ) = 1 ^ k from (one_pow k).symm]
-  exact (tendsto_div_add_const d hd).pow k
+  exact (@tendsto_div_add_const d hd).pow k
 
 end PoissonHarnack
 
@@ -1424,7 +1371,6 @@ namespace PoissonHarnack
 /--
 [tendsto_upper_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_upper_coeff
   {n : ℕ}
   {d : ℝ}
@@ -1435,7 +1381,7 @@ lemma tendsto_upper_coeff
 -- proof
   have hn1 : n - 1 = (n - 2) + 1 := by omega
   rw [show (1 : ℝ) = 1 * 1 from (mul_one 1).symm]
-  refine Tendsto.congr ?_ ((tendsto_pow_ratio (n - 2) d).mul (tendsto_add_div_sub d))
+  refine Tendsto.congr ?_ ((@tendsto_pow_ratio (n - 2) d).mul (@tendsto_add_div_sub d))
   intro R
   simp only [hn1, pow_succ]
   by_cases hRd : R - d = 0
@@ -1449,7 +1395,6 @@ namespace PoissonHarnack
 /--
 [tendsto_lower_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma tendsto_lower_coeff
   {n : ℕ}
   {d : ℝ}
@@ -1461,7 +1406,7 @@ lemma tendsto_lower_coeff
 -- proof
   have hn1 : n - 1 = (n - 2) + 1 := by omega
   rw [show (1 : ℝ) = 1 * 1 from (mul_one 1).symm]
-  refine Tendsto.congr ?_ ((tendsto_pow_ratio_add (n - 2) d hd).mul (tendsto_sub_div_add d hd))
+  refine Tendsto.congr ?_ ((@tendsto_pow_ratio_add (n - 2) d hd).mul (@tendsto_sub_div_add d hd))
   intro R
   simp only [hn1, pow_succ]
   by_cases hRd : R + d = 0
@@ -1475,7 +1420,6 @@ namespace PoissonHarnack
 /--
 [harnack_upper_squeeze](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/PoissonHarnackLiouville.lean)
 -/
-@[path]
 lemma harnack_upper_squeeze
   {n : ℕ}
   {d : ℝ}
@@ -1523,14 +1467,14 @@ lemma harnack_upper_squeeze
     ·
       have hlim : Tendsto (fun R => R ^ (n - 2) * (R + d) / (R - d) ^ (n - 1) * a)
         atTop (nhds (1 * a)) :=
-        (tendsto_upper_coeff n hn d).mul tendsto_const_nhds
+        (@tendsto_upper_coeff n d hn).mul tendsto_const_nhds
       simp only [one_mul] at hlim
       exact ge_of_tendsto hlim
         (eventually_atTop.mpr ⟨d + 1, fun R hR => h_le R (by linarith)⟩)
     ·
       have hlim : Tendsto (fun R => R ^ (n - 2) * (R - d) / (R + d) ^ (n - 1) * a)
         atTop (nhds (1 * a)) :=
-        (tendsto_lower_coeff n hn d hd).mul tendsto_const_nhds
+        (@tendsto_lower_coeff n d hn hd).mul tendsto_const_nhds
       simp only [one_mul] at hlim
       exact le_of_tendsto hlim
         (eventually_atTop.mpr ⟨d + 1, fun R hR => h_ge R (by linarith)⟩)

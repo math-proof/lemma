@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardReversibleCycleCoefficient
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardCycleCoefficient.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardReversibleCycleCoefficient
 open scoped BigOperators

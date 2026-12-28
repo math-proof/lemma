@@ -197,7 +197,16 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
 
     insert(caret, func, type) {
         const last = this.args[this.args.length - 1];
-        if (last === caret && !(caret instanceof L.LeanCaret) && type !== 'modifier') {
+        // `for x in xs` / `for x in (← …)`: `in` is a modifier, so it would
+        // otherwise bubble out of this list, drop the collection, and (when the
+        // collection starts with `(` or `#[`) spill the rest of the declaration
+        // as a module-level `LeanArgsSpaceSeparated`. Attach `LeanIn` here the
+        // same way `let x in e` does on `LeanLet`.
+        if (
+            last === caret &&
+            !(caret instanceof L.LeanCaret) &&
+            (type !== 'modifier' || func === 'LeanIn')
+        ) {
             const c = new L.LeanCaret(this.indent, caret.level);
             const Ctor = typeof func === 'string' ? L[func] : func;
             this.push(new Ctor(c, c.indent, c.level));

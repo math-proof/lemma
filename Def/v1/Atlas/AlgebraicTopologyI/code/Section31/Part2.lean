@@ -44,19 +44,15 @@ variable {π : Type*} {X : Type*} [Group π] [TopologicalSpace X] [MulAction π 
 
 /-- The monodromy action of `π₁(B, b)` on the fiber `p⁻¹(b)`, realised as a group
 homomorphism into the endomorphism monoid of the fiber under the monodromy functor. -/
-def fiberAction {B : Type u} [TopologicalSpace B] (b : B)
+noncomputable def fiberAction {B : Type u} [TopologicalSpace B] (b : B)
     {E : Type u} [TopologicalSpace E] {p : E → B}
     (cov : IsCoveringMap p) : FundamentalGroup B b →*
-    End (cov.monodromyFunctor.obj (FundamentalGroupoid.mk b)) where
-  toFun g := cov.monodromyFunctor.map g
-  map_one' := cov.monodromyFunctor.map_id _
-  map_mul' a c := by
-    simp only [End.mul_def]
-    exact cov.monodromyFunctor.map_comp c a
+    End (cov.monodromyFunctor.obj (FundamentalGroupoid.mk b)) :=
+  cov.monodromyFunctor.mapEnd (FundamentalGroupoid.mk b)
 
 /-- The fiber of a covering space over `b` packaged as a `π₁(B, b)`-set via the monodromy
 action. -/
-def fiberActionObj {B : Type u} [TopologicalSpace B] (b : B)
+noncomputable def fiberActionObj {B : Type u} [TopologicalSpace B] (b : B)
     (covSpace : CoveringSpaceOver B) : Action (Type u) (FundamentalGroup B b) where
   V := @IsCoveringMap.monodromyFunctor covSpace.E B covSpace.topE _ covSpace.proj
     covSpace.isCoveringMap |>.obj (FundamentalGroupoid.mk b)

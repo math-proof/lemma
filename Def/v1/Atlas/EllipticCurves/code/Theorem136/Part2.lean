@@ -4,7 +4,11 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.OrdinarySupersingular
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.PointCounting
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EndAlgebra
 public import Def.v1.Atlas.EllipticCurves.code.PointCounting.Part2
-public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
+public import Mathlib.RingTheory.RingInvo
+public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgebra.Part4
+public import Instance.AddCommGroup.EndomorphismAlgebra
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.AdjoinRoot
@@ -14,7 +18,7 @@ open Module Polynomial
 open scoped TensorProduct
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Theorem136.lean -/
 /-
@@ -34,7 +38,7 @@ variable {F : Type u} [Field F] [Fintype F] [DecidableEq F]
 /-- The endomorphism algebra $\mathrm{End}^0(E) = \mathbb{Q}[X]/(X^2 - \Delta_\pi)$ presented
 abstractly as the quotient algebra adjoining a square root of the Frobenius discriminant
 (Theorem 13.6). -/
-noncomputable def EndAlgebra (W : WeierstrassCurve.Affine F) : Type :=
+noncomputable abbrev EndAlgebra (W : WeierstrassCurve.Affine F) : Type :=
   AdjoinRoot (endPoly W)
 
 end EllipticCurve

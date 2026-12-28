@@ -5,7 +5,7 @@ public import Theorem.Combinatorics.Enumerative.Partition.PentagonalJacobi.Part4
 open scoped Nat PowerSeries
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

@@ -16,6 +16,8 @@ public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContra
 
 public noncomputable section
 
+open TriangularDecomposition
+
 universe uCatO
 
 structure CartanInvolution

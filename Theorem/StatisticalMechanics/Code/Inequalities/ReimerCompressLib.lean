@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompressLib
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5

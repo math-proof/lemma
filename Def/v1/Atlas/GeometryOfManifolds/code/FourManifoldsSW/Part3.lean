@@ -19,7 +19,8 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part2
+public import Structure.DiracOperator.FunctionFin4Ω1.Let.Let.All_Let.All_Let.FunctionSectionsPlusSpincFunction_Real.FunctionSectionsMinusSpincFunction_Real.Let
 
 @[expose] public section
 

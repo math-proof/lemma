@@ -10,7 +10,13 @@ LICENSE file in the root directory of this source tree.
 
 module
 public import Mathlib.RingTheory.Support
-public import Structure.v1.Atlas.LieGroups.code.DModuleApplications.Part5
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Algebra.Lie.Subalgebra
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RepresentationTheory.Irreducible
+public import Def.v1.Atlas.LieGroups.code.DModuleApplications.Part4
+public import Structure.HCClassifyingDatum.𝓕.Set𝓕.EqOrbitS.SubgroupK.Eq_StabilizerK_Basepoint.Type.AddCommGroup.ModuleComplex.RepresentationComplex.IsIrreducible.LieSubalgebraComplex𝔤.Function𝔤_Complex.FunctionLieKxFunction.All_Eq_SMulChar_lieKx
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Algebra.Category.ModuleCat.Basic

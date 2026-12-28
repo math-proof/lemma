@@ -1,4 +1,7 @@
 module
+import all Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -56,7 +59,7 @@ theorem colorClass_outerSwapOn_one (m Y : Finset ι) (c : ↑m → Fin 4) :
     exact Equiv.apply_eq_iff_eq _
   ext i
   by_cases hi : i ∈ m
-  · by_cases hiY : i ∈ Y <;> simp [colorClass, outerSwapOn, hi, hiY, hswap]
+  · by_cases hiY : i ∈ Y <;> simp [mem_colorClass_at hi, outerSwapOn, hi, hiY, hswap]
   · simp [colorClass, hi]
 
 theorem colorClass_outerSwapOn_two (m Y : Finset ι) (c : ↑m → Fin 4) :
@@ -67,7 +70,7 @@ theorem colorClass_outerSwapOn_two (m Y : Finset ι) (c : ↑m → Fin 4) :
     exact Equiv.apply_eq_iff_eq _
   ext i
   by_cases hi : i ∈ m
-  · by_cases hiY : i ∈ Y <;> simp [colorClass, outerSwapOn, hi, hiY, hswap]
+  · by_cases hiY : i ∈ Y <;> simp [mem_colorClass_at hi, outerSwapOn, hi, hiY, hswap]
   · simp [colorClass, hi]
 
 theorem colorClass_outerSwapOn_zero (m Y : Finset ι) (c : ↑m → Fin 4)
@@ -78,11 +81,10 @@ theorem colorClass_outerSwapOn_zero (m Y : Finset ι) (c : ↑m → Fin 4)
   · by_cases hiY : i ∈ Y
     · have hout := hY hiY
       simp only [Finset.mem_union] at hout
-      simp only [colorClass, Finset.mem_map, Finset.mem_filter, Finset.mem_attach] at hout
       simp only [Finset.mem_symmDiff]
-      simp [colorClass, outerSwapOn, Equiv.swap_apply_def, hi, hiY] at hout ⊢
+      simp [mem_colorClass_at hi, outerSwapOn, Equiv.swap_apply_def, hi, hiY] at hout ⊢
       aesop
-    · simp [colorClass, outerSwapOn, hi, hiY, Finset.mem_symmDiff]
+    · simp [mem_colorClass_at hi, outerSwapOn, hi, hiY, Finset.mem_symmDiff]
   · have hiY : i ∉ Y := by
       intro h
       rcases Finset.mem_union.mp (hY h) with h0 | h3
@@ -98,11 +100,10 @@ theorem colorClass_outerSwapOn_three (m Y : Finset ι) (c : ↑m → Fin 4)
   · by_cases hiY : i ∈ Y
     · have hout := hY hiY
       simp only [Finset.mem_union] at hout
-      simp only [colorClass, Finset.mem_map, Finset.mem_filter, Finset.mem_attach] at hout
       simp only [Finset.mem_symmDiff]
-      simp [colorClass, outerSwapOn, Equiv.swap_apply_def, hi, hiY] at hout ⊢
+      simp [mem_colorClass_at hi, outerSwapOn, Equiv.swap_apply_def, hi, hiY] at hout ⊢
       aesop
-    · simp [colorClass, outerSwapOn, hi, hiY, Finset.mem_symmDiff]
+    · simp [mem_colorClass_at hi, outerSwapOn, hi, hiY, Finset.mem_symmDiff]
   · have hiY : i ∉ Y := by
       intro h
       rcases Finset.mem_union.mp (hY h) with h0 | h3

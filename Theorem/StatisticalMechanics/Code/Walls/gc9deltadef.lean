@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy
+import all Def.StatisticalMechanics.Code.Walls.gc8crossingallconn
+import all Def.StatisticalMechanics.Code.Walls.gc9deltadef
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Switching.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingDichotomy.Part2
@@ -50,7 +53,7 @@ theorem gc9_delta_def (ends : ι → Sym2 V) (F : Finset ι → ℝ)
 theorem gc9_delta_caseA_eq (ends : ι → Sym2 V) (F : Finset ι → ℝ) (o x y g : V) :
     gc9_delta_caseA ends F o x y g
       = drd_pairSum ends ({o, x, y, g} : Finset V) F
-          (fun m => (¬ connK ends m o g) ∧ (connK ends m o x ∧ connK ends m y g)) := rfl
+          (fun m => (¬ connK ends m o g) ∧ (connK ends m o x ∧ connK ends m y g)) := by simp [gc9_delta_caseA, gc8_caseA]
 
 
 theorem gc9_delta_caseB_eq_swap (ends : ι → Sym2 V) (F : Finset ι → ℝ) (o x y g : V) :

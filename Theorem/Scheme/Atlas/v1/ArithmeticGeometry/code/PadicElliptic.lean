@@ -6,10 +6,37 @@ public import Theorem.v1.Atlas.ArithmeticGeometry.code.PadicElliptic
 public section
 
 open PadicElliptic
-open scoped Padic
+open scoped Padic Classical
 
 
 namespace PadicElliptic
+
+theorem addition_preserves_filtration {p : ℕ} [Fact (Nat.Prime p)] (W : WeierstrassCurve ℚ)
+    (ha1 : W.a₁ = 0) (ha2 : W.a₂ = 0) (ha3 : W.a₃ = 0) (n : ℕ)
+    (P Q : PadicPointGroup W (p := p)) :
+    InPadicFiltration W n P → InPadicFiltration W n Q →
+    InPadicFiltration W n (P + Q) := by
+  intro hP hQ
+  match P, Q with
+  | .zero, Q =>
+    exact hQ
+  | .some x₁ y₁ h₁, .zero =>
+    exact hP
+  | .some x₁ y₁ h₁, .some x₂ y₂ h₂ =>
+    simp only [InPadicFiltration] at hP hQ
+    obtain ⟨hy₁, hv₁⟩ := hP
+    obtain ⟨hy₂, hv₂⟩ := hQ
+    show InPadicFiltration W n
+      (WeierstrassCurve.Affine.Point.some x₁ y₁ h₁ +
+       WeierstrassCurve.Affine.Point.some x₂ y₂ h₂)
+    by_cases hxy : x₁ = x₂ ∧ y₁ = (W.baseChange ℚ_[p]).toAffine.negY x₂ y₂
+    ·
+      rw [WeierstrassCurve.Affine.Point.add_of_Y_eq hxy.1 hxy.2]
+      exact trivial
+    ·
+      rw [WeierstrassCurve.Affine.Point.add_some hxy]
+      exact addition_formula_preserves_valuation W ha1 ha2 ha3 n h₁ h₂ hxy
+        ⟨hy₁, hv₁⟩ ⟨hy₂, hv₂⟩
 
 /--
 [inPadicFiltration_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PadicElliptic.lean)

@@ -1,0 +1,45 @@
+/- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasicMonoidalDefs.lean -/
+
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
+
+module
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Mathlib.CategoryTheory.Monoidal.Opposite
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
+public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+public import Mathlib.CategoryTheory.Monoidal.End
+public import Mathlib.CategoryTheory.Monoidal.Skeleton
+public import Mathlib.CategoryTheory.Monoidal.Transport
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Def.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part2
+public import Abbrev.TensorCategories.Type.Type
+@[expose] public section
+open CategoryTheory MonoidalCategory Category
+
+
+namespace TensorCategories
+
+universe v₁ v₂ u₁ u₂
+variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+/-- The property of an object `U : C` being a (two-sided) unit object: tensoring with `U`
+on either side is naturally isomorphic to the identity. -/
+structure IsUnitObject (U : C) where
+  leftEquiv : ∀ X : C, U ⊗ X ≅ X
+  rightEquiv : ∀ X : C, X ⊗ U ≅ X
+
+end TensorCategories

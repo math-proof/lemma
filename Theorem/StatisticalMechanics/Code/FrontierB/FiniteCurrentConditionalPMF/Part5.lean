@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part4
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part4
 open MeasureTheory

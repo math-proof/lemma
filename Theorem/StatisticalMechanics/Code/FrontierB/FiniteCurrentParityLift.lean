@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParityLift
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentParity.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneSupportLexParityBridge.Part7
 public import Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParityLift

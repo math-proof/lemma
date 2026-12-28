@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParity
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParity.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentMeasures
 public import Theorem.StatisticalMechanics.Code.Sharpness.HighTempSources.Part3
 public import Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParity.Part2

@@ -28,8 +28,6 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
 open Polynomial
 
 open WeierstrassCurve.Affine in
@@ -47,6 +45,10 @@ def IsogenyChain.allPrimeDegree {F : Type*} [Field F] [DecidableEq F]
     IsogenyChain E₁ E₂ → Prop
   | .single φ => Nat.Prime φ.degree
   | .cons φ rest => Nat.Prime φ.degree ∧ rest.allPrimeDegree
+end ShortWeierstrassCurve
+
+namespace DivisionPolynomial
+
 
 /-- Public alias for the $n$-th division polynomial of a short Weierstrass curve. -/
 noncomputable def psi {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R) (n : ℤ) :
@@ -63,9 +65,9 @@ noncomputable def omegaNumer {R : Type*} [CommRing R] (E : ShortWeierstrassCurve
     R[X][Y] :=
   E.omegaPolyNumer n
 
-section BaseCases
+noncomputable section PointEvaluation
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
+variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
 
 /-- Numerical evaluation of $\psi_n$ at the affine point $(x_0, y_0)$. -/
 def evalPsi (n : ℤ) (x₀ y₀ : F) : F := E.evalDivisionPoly n x₀ y₀
@@ -82,5 +84,5 @@ def mulByN_x (n : ℤ) (x₀ y₀ : F) : F := E.mulByN_x n x₀ y₀
 /-- $y$-coordinate of $[n] P$ for $P = (x_0, y_0)$, as $\omega_n(P) / \psi_n(P)^3$. -/
 def mulByN_y (n : ℤ) (x₀ y₀ : F) : F := E.mulByN_y n x₀ y₀
 
-end BaseCases
-end ShortWeierstrassCurve
+end PointEvaluation
+end DivisionPolynomial

@@ -6,7 +6,8 @@ public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part9
 public import Def.CPythonListsort.Code.Assembly.GallopSafety
 public import Inductive.CPythonListsort.Code.Transcription.MergeAt
 public import Structure.CPythonListsort.Code.Transcription.MergeAt
-public import Structure.CPythonListsort.Code.Transcription.MergeAt.Part2
+public import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+public import Structure.CPythonListsort.MergeAtCall.MergeState.Int.Int.Nat.Nat.PendingRun.PendingRun.SortSliceEntry.SortSliceEntry.GallopResult.GallopResult
 public import Structure.CPythonListsort.Code.Transcription.MergeLo
 public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part2
 public import Structure.CPythonListsort.Code.Transcription.Gallop

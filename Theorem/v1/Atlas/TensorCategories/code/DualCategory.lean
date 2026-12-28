@@ -40,8 +40,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- Two morphisms in `DualCatObj C M` are equal whenever their underlying natural
 transformations agree. -/
 @[ext]

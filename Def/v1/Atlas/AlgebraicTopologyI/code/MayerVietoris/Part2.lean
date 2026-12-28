@@ -12,7 +12,8 @@ module
 
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section11
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.MayerVietoris.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.MayerVietoris
+public import Structure.MayerVietoris.MayerVietorisSequence.All_FunctionHS.All_ExactFunS.All_ExactFun_AddMapS_Add_1.All_ExactConnecting_Fun
 
 @[expose] public section
 

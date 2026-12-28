@@ -1,13 +1,50 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.GroupTheory.DicksonPGL2Tame.Part4
+public import Lemma.Nat.AddCardMul_SubCard1.eq.MulCard_QuotientOrbitRelCard
+public import Abbrev.GroupTheory.DicksonPGL2Tame
 open scoped BigOperators
 open MetaMathlibExt
 open Dickson
 
 
 public section
+
+namespace MulAction
+
+public theorem card_add_mul_card_sub_one_eq_card_orbits_mul_card
+    (G X : Type*) [Group G] [MulAction G X] [Finite G] [Finite X]
+    (c : ℕ)
+    (hfixed : ∀ g : G, g ≠ 1 → Nat.card (MulAction.fixedBy X g) = c) :
+    Nat.card X + c * (Nat.card G - 1) =
+      Nat.card (MulAction.orbitRel.Quotient G X) * Nat.card G := by
+  classical
+  let _ := Fintype.ofFinite G
+  let _ := Fintype.ofFinite X
+  let _ (g : G) := Fintype.ofFinite (MulAction.fixedBy X g)
+  let _ := Fintype.ofFinite (MulAction.orbitRel.Quotient G X)
+  simp only [Nat.card_eq_fintype_card] at hfixed ⊢
+  rw [← MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
+  symm
+  have hsum :
+      (∑ g ∈ (Finset.univ : Finset G).erase 1,
+        Fintype.card (MulAction.fixedBy X g)) =
+        ∑ _ ∈ (Finset.univ : Finset G).erase 1, c := by
+    apply Finset.sum_congr rfl
+    intro g hg
+    exact hfixed g (Finset.ne_of_mem_erase hg)
+  have h1 :
+      (∑ g : G, Fintype.card (MulAction.fixedBy X g)) =
+        (∑ g ∈ (Finset.univ : Finset G).erase 1,
+          Fintype.card (MulAction.fixedBy X g)) +
+          Fintype.card (MulAction.fixedBy X (1 : G)) := by
+    simpa using (Finset.sum_erase_add (Finset.univ : Finset G)
+      (fun g : G => Fintype.card (MulAction.fixedBy X g)) (Finset.mem_univ 1)).symm
+  rw [h1, hsum]
+  simp [MulAction.fixedBy_one_eq_univ, Nat.mul_comm]
+  omega
+
+end MulAction
 
 namespace Definitions
 end Definitions
@@ -16,15 +53,14 @@ namespace MetaMathlibExt
 /--
 [dickson_card_stabilizer_eq_of_quotient_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_stabilizer_eq_of_quotient_eq
+public theorem dickson_card_stabilizer_eq_of_quotient_eq
   {G X : Type*} [Group G] [MulAction G X] (u v : X)
   (huv : Quotient.mk'' u = (Quotient.mk'' v : MulAction.orbitRel.Quotient G X)) :
   Nat.card (MulAction.stabilizer G u) = Nat.card (MulAction.stabilizer G v) := by
   obtain ⟨g, hg⟩ := Quotient.exact huv
-  rwa [← hg, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
-    (Subgroup.equivMapOfInjective (MulAction.stabilizer G v)
-      (MulAut.conj g).toMonoidHom (MulAut.conj g).injective).symm
+  rw [← hg, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
+  exact Nat.card_congr
+    ((MulAut.conj g).subgroupMap (MulAction.stabilizer G v)).toEquiv.symm
 
 end MetaMathlibExt
 
@@ -33,8 +69,7 @@ namespace MetaMathlibExt
 /--
 [dicksonExceptional_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dicksonExceptional_finite {G X : Type*} [Group G] [MulAction G X]
+public theorem dicksonExceptional_finite {G X : Type*} [Group G] [MulAction G X]
   [Finite G] (hfixed : ∀ g : G, g ≠ 1 → Nat.card (MulAction.fixedBy X g) = 2) :
   Finite (dicksonExceptional G X) := by
   let NG := {g : G // g ≠ 1}
@@ -57,8 +92,7 @@ namespace MetaMathlibExt
 /--
 [dickson_two_mul_card_le_orbits_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_two_mul_card_le_orbits_mul_card
+public theorem dickson_two_mul_card_le_orbits_mul_card
   (G X : Type*) [Group G] [MulAction G X] [Finite G] [Finite X]
   (hnontrivial : ∀ x : X, Nontrivial (MulAction.stabilizer G x)) :
   2 * Nat.card X ≤ Nat.card (MulAction.orbitRel.Quotient G X) * Nat.card G := by
@@ -99,8 +133,7 @@ namespace MetaMathlibExt
 /--
 [dickson_orbitPerm_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_orbitPerm_injective (G X : Type*) [Group G] [MulAction G X]
+public theorem dickson_orbitPerm_injective (G X : Type*) [Group G] [MulAction G X]
   [Finite G] [Finite X]
   (hfixed : ∀ g : G, g ≠ 1 → Nat.card (MulAction.fixedBy X g) = 2)
   (x : X) (horbit : 3 ≤ Nat.card (MulAction.orbit G x)) :
@@ -131,8 +164,7 @@ namespace MetaMathlibExt
 /--
 [dickson_orbit_count_cases](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_orbit_count_cases (N E r : ℕ) (hN : 2 ≤ N)
+public theorem dickson_orbit_count_cases (N E r : ℕ) (hN : 2 ≤ N)
   (hcount : E + 2 * (N - 1) = r * N)
   (hupper : 2 * E ≤ r * N) (hlower : r ≤ E) : r = 2 ∨ r = 3 := by
   have hr2 : 2 ≤ r := by
@@ -157,8 +189,7 @@ namespace MetaMathlibExt
 /--
 [dickson_orbit_signature_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_orbit_signature_sorted (N a b c e f h : ℕ)
+public theorem dickson_orbit_signature_sorted (N a b c e f h : ℕ)
   (hN : 2 ≤ N) (ha : a * e = N) (hb : b * f = N) (hc : c * h = N)
   (he : 2 ≤ e) (hef : e ≤ f) (hfh : f ≤ h)
   (hsum : a + b + c = N + 2) :
@@ -226,8 +257,7 @@ namespace MetaMathlibExt
 /--
 [dickson_orbit_signature](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_orbit_signature (N a b c e f h : ℕ)
+public theorem dickson_orbit_signature (N a b c e f h : ℕ)
   (hN : 2 ≤ N) (ha : a * e = N) (hb : b * f = N) (hc : c * h = N)
   (he : 2 ≤ e) (hf : 2 ≤ f) (hh : 2 ≤ h)
   (hsum : a + b + c = N + 2) :
@@ -322,26 +352,26 @@ private theorem dickson_orbit_signature (N a b c e f h : ℕ)
           · exact Or.inr (Or.inr hd)
   by_cases hef : e ≤ f
   · by_cases hfh : f ≤ h
-    · exact finish e f h (by simp) (by simp) (by simp) (by intro d; rfl) hh
-      (dickson_orbit_signature_sorted N a b c e f h hN ha hb hc he hef hfh hsum)
+    · exact (finish e f h (by simp) (by simp) (by simp) (by intro d; rfl) hh
+        (dickson_orbit_signature_sorted N a b c e f h hN ha hb hc he hef hfh hsum))
     · have hhf : h ≤ f := by omega
       by_cases heh : e ≤ h
-      · exact finish e h f (by simp) (by simp) (by simp) (by intro d; tauto) hf
-        (dickson_orbit_signature_sorted N a c b e h f hN ha hc hb he heh hhf (by omega))
+      · exact (finish e h f (by simp) (by simp) (by simp) (by intro d; tauto) hf
+          (dickson_orbit_signature_sorted N a c b e h f hN ha hc hb he heh hhf (by omega)))
       · have hhe : h ≤ e := by omega
-        exact finish h e f (by simp) (by simp) (by simp) (by intro d; tauto) hf
-          (dickson_orbit_signature_sorted N c a b h e f hN hc ha hb hh hhe hef (by omega))
+        exact (finish h e f (by simp) (by simp) (by simp) (by intro d; tauto) hf
+          (dickson_orbit_signature_sorted N c a b h e f hN hc ha hb hh hhe hef (by omega)))
   · have hfe : f ≤ e := by omega
     by_cases heh : e ≤ h
-    · exact finish f e h (by simp) (by simp) (by simp) (by intro d; tauto) hh
-      (dickson_orbit_signature_sorted N b a c f e h hN hb ha hc hf hfe heh (by omega))
+    · exact (finish f e h (by simp) (by simp) (by simp) (by intro d; tauto) hh
+        (dickson_orbit_signature_sorted N b a c f e h hN hb ha hc hf hfe heh (by omega)))
     · have hhe : h ≤ e := by omega
       by_cases hfh : f ≤ h
-      · exact finish f h e (by simp) (by simp) (by simp) (by intro d; tauto) he
-        (dickson_orbit_signature_sorted N b c a f h e hN hb hc ha hf hfh hhe (by omega))
+      · exact (finish f h e (by simp) (by simp) (by simp) (by intro d; tauto) he
+          (dickson_orbit_signature_sorted N b c a f h e hN hb hc ha hf hfh hhe (by omega)))
       · have hhf : h ≤ f := by omega
-        exact finish h f e (by simp) (by simp) (by simp) (by intro d; tauto) he
-          (dickson_orbit_signature_sorted N c b a h f e hN hc hb ha hh hhf hfe (by omega))
+        exact (finish h f e (by simp) (by simp) (by simp) (by intro d; tauto) he
+          (dickson_orbit_signature_sorted N c b a h f e hN hc hb ha hh hhf hfe (by omega)))
 
 end MetaMathlibExt
 
@@ -350,8 +380,7 @@ namespace MetaMathlibExt
 /--
 [dickson_dihedral_of_index_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_dihedral_of_index_two {G : Type*} [Group G] [Finite G]
+public theorem dickson_dihedral_of_index_two {G : Type*} [Group G] [Finite G]
   (H : Subgroup G) (hHcyc : IsCyclic H) (hindex : H.index = 2)
   (houtside : ∀ g : G, g ∉ H → g ^ 2 = 1) (hH2 : 2 ≤ Nat.card H) :
   Nonempty (G ≃* DihedralGroup (Nat.card H)) := by
@@ -482,8 +511,7 @@ namespace MetaMathlibExt.Dickson
 /--
 [dickson_not_dvd_orderOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_not_dvd_orderOf {p : ℕ} {G : Type*} [Group G] [Finite G]
+public theorem dickson_not_dvd_orderOf {p : ℕ} {G : Type*} [Group G] [Finite G]
   (hG_tame : ¬p ∣ Nat.card G) (g : G) : ¬p ∣ orderOf g :=
   fun h ↦ hG_tame (h.trans (orderOf_dvd_natCard g))
 
@@ -494,8 +522,7 @@ namespace MetaMathlibExt.Dickson
 /--
 [dickson_mk_eq_one_of_toLin_eq_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_mk_eq_one_of_toLin_eq_smul {F : Type*} [Field F]
+public theorem dickson_mk_eq_one_of_toLin_eq_smul {F : Type*} [Field F]
   (A : GL (Fin 2) F) (a : F)
   (h : (↑(Matrix.GeneralLinearGroup.toLin A) : Module.End F (Fin 2 → F)) = a • 1) :
   Matrix.ProjGenLinGroup.mk A = 1 := by
@@ -522,8 +549,7 @@ namespace MetaMathlibExt.Dickson
 /--
 [dickson_exists_two_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_exists_two_eigenvalues
+public theorem dickson_exists_two_eigenvalues
   {F V : Type*} [Field F] [IsAlgClosed F] [AddCommGroup V] [Module F V]
   [FiniteDimensional F V] [Nontrivial V] (f : Module.End F V)
   (hf : f.IsSemisimple) (hnonscalar : ∀ a : F, f ≠ a • 1) :
@@ -558,8 +584,7 @@ namespace MetaMathlibExt.Dickson
 /--
 [dickson_finrank_eigenspace_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_finrank_eigenspace_eq_one
+public theorem dickson_finrank_eigenspace_eq_one
   {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
   [FiniteDimensional F V] (f : Module.End F V) (hdim : Module.finrank F V = 2)
   (hnonscalar : ∀ a : F, f ≠ a • 1) {a : F} (ha : f.HasEigenvalue a) :
@@ -586,8 +611,7 @@ namespace MetaMathlibExt.Dickson
 /--
 [dickson_fixed_hasEigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_fixed_hasEigenvector {F : Type*} [Field F]
+public theorem dickson_fixed_hasEigenvector {F : Type*} [Field F]
   (A : GL (Fin 2) F)
   (x : MulAction.fixedBy (Projectivization F (Fin 2 → F))
     (Matrix.ProjGenLinGroup.mk A)) :
@@ -609,8 +633,7 @@ namespace MetaMathlibExt.Dickson
 /--
 [dickson_card_fixedBy_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_fixedBy_mk {F : Type*} [Field F] [IsAlgClosed F]
+public theorem dickson_card_fixedBy_mk {F : Type*} [Field F] [IsAlgClosed F]
   (A : GL (Fin 2) F) (hne : Matrix.ProjGenLinGroup.mk A ≠ 1)
   (hsemi : Module.End.IsSemisimple
     (↑(Matrix.GeneralLinearGroup.toLin A) : Module.End F (Fin 2 → F))) :
@@ -734,8 +757,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_lift_isSemisimple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_lift_isSemisimple (A : GL (Fin 2) (K p)) (m : ℕ)
+public theorem dickson_lift_isSemisimple (A : GL (Fin 2) (K p)) (m : ℕ)
   (hm : (Matrix.ProjGenLinGroup.mk A) ^ m = 1) (hpm : ¬p ∣ m) :
   Module.End.IsSemisimple
     (↑(Matrix.GeneralLinearGroup.toLin A) : Module.End (K p) (Fin 2 → K p)) := by
@@ -769,8 +791,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_card_fixedBy](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_fixedBy (g : PGL p) (hg : g ≠ 1)
+public theorem dickson_card_fixedBy (g : PGL p) (hg : g ≠ 1)
   (hpg : ¬p ∣ orderOf g) :
   Nat.card (MulAction.fixedBy (Projectivization (K p) (Fin 2 → K p)) g) = 2 := by
   obtain ⟨A, rfl⟩ := Matrix.ProjGenLinGroup.mk_surjective g
@@ -786,8 +807,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_card_fixedBy_subgroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_fixedBy_subgroup (G : Subgroup (PGL p)) [Finite G]
+public theorem dickson_card_fixedBy_subgroup (G : Subgroup (PGL p)) [Finite G]
   (hG_tame : ¬p ∣ Nat.card G) (g : G) (hg : g ≠ 1) :
   Nat.card (MulAction.fixedBy (Projectivization (K p) (Fin 2 → K p)) g) = 2 := by
   change Nat.card (MulAction.fixedBy (Projectivization (K p) (Fin 2 → K p))
@@ -803,8 +823,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_card_orbits_exceptional](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_orbits_exceptional (G : Subgroup (PGL p)) [Finite G]
+public theorem dickson_card_orbits_exceptional (G : Subgroup (PGL p)) [Finite G]
   (hG_tame : ¬p ∣ Nat.card G) (hG_nontrivial : Nontrivial G) :
   let X := Projectivization (K p) (Fin 2 → K p)
   let E := dicksonExceptional G X
@@ -844,8 +863,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_exceptional_signature](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_exceptional_signature
+public theorem dickson_exceptional_signature
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hG_nontrivial : Nontrivial G)
   (horbits :
@@ -1008,8 +1026,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_isAlternatingFour](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_isAlternatingFour
+public theorem dickson_isAlternatingFour
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hG12 : Nat.card G = 12)
   (x : dicksonExceptional G (Projectivization (K p) (Fin 2 → K p)))
@@ -1065,8 +1082,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_same_orbit_of_stabilizer_card_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_same_orbit_of_stabilizer_card_two
+public theorem dickson_same_orbit_of_stabilizer_card_two
   {G X : Type*} [Group G] [MulAction G X] [Finite G]
   (x₂ x₃ x₅ : dicksonExceptional G X)
   (h₂ : Nat.card (MulAction.stabilizer G x₂) = 2)
@@ -1128,8 +1144,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_card_centralizer_le_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_centralizer_le_four
+public theorem dickson_card_centralizer_le_four
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hall : ∀ x : dicksonExceptional G (Projectivization (K p) (Fin 2 → K p)),
     Nat.card (MulAction.stabilizer G x) = 2 ∨
@@ -1216,8 +1231,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_sylow_two_sq_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_sylow_two_sq_eq_one
+public theorem dickson_sylow_two_sq_eq_one
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hG60 : Nat.card G = 60)
   (hall : ∀ x : dicksonExceptional G (Projectivization (K p) (Fin 2 → K p)),
@@ -1267,8 +1281,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_sylow_two_commute](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_sylow_two_commute
+public theorem dickson_sylow_two_commute
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hG60 : Nat.card G = 60)
   (hall : ∀ x : dicksonExceptional G (Projectivization (K p) (Fin 2 → K p)),
@@ -1297,8 +1310,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_sylow_two_unique_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_sylow_two_unique_of_mem
+public theorem dickson_sylow_two_unique_of_mem
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hG60 : Nat.card G = 60)
   (hall : ∀ x : dicksonExceptional G (Projectivization (K p) (Fin 2 → K p)),
@@ -1334,8 +1346,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_involutions_conjugate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_involutions_conjugate
+public theorem dickson_involutions_conjugate
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (horbits : Nat.card (MulAction.orbitRel.Quotient G
     (dicksonExceptional G (Projectivization (K p) (Fin 2 → K p)))) = 3)
@@ -1410,8 +1421,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_card_ne_one_of_card_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_ne_one_of_card_four
+public theorem dickson_card_ne_one_of_card_four
   {H : Type*} [Group H] [Finite H] (hH : Nat.card H = 4) :
   Nat.card {u : H // u ≠ 1} = 3 := by
   classical
@@ -1432,8 +1442,7 @@ variable (p : ℕ) [Fact (Nat.Prime p)]
 /--
 [dickson_card_sylow_two_eq_five](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
 -/
-@[path]
-private theorem dickson_card_sylow_two_eq_five
+public theorem dickson_card_sylow_two_eq_five
   (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
   (hG60 : Nat.card G = 60)
   (horbits : Nat.card (MulAction.orbitRel.Quotient G
@@ -1579,25 +1588,6 @@ private theorem dickson_card_sylow_two_eq_five
   omega
 
 end MetaMathlibExt.Dickson
-
-/--
-[classification_tame](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
--/
-@[path]
-private theorem classification_tame_eq
-  {p : ℕ} [Fact (Nat.Prime p)] [Fact (2 < p)]
-  {G : Subgroup (PGL p)} [Finite G]
--- given
-  (hG_tame : ¬ (p : ℕ) ∣ Nat.card G)
-  (hG_nontrivial : Nontrivial G) :
--- imply
-  (IsCyclic G) ∨
-    (∃ n : ℕ, n ≥ 2 ∧ Nonempty (G ≃* DihedralGroup n)) ∨
-    (Nonempty (G ≃* alternatingGroup (Fin 4))) ∨
-    (Nonempty (G ≃* Equiv.Perm (Fin 4))) ∨
-    (Nonempty (G ≃* alternatingGroup (Fin 5))) := by
--- proof
-  apply MetaMathlibExt.Dickson.classification_tame p G hG_tame hG_nontrivial
 
 
 -- created on 2026-10-20

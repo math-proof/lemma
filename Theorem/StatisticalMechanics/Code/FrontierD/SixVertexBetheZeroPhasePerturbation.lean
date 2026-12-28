@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheOddPhysicalExpansion
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhasePerturbation
 open Finset Filter Topology
@@ -44,7 +47,8 @@ theorem continuous_sixVertexBethePerturbRoot {n : Nat}
   intro j
   by_cases hj : j = ell
   · subst j
-    simpa using continuous_id
+    simp only [sixVertexBethePerturbRoot, if_pos rfl]
+    exact continuous_id
   · simpa [sixVertexBethePerturbRoot, hj] using
       (continuous_const : Continuous (fun _ : Real => p j))
 
@@ -127,7 +131,7 @@ theorem sixVertexBethePerturbRoot_eventually_phase_ne_one
   have hne : ∀ᶠ eps in nhdsWithin (0 : Real)
       (Set.singleton (0 : Real))ᶜ, eps ≠ 0 := by
     filter_upwards [self_mem_nhdsWithin] with eps heps
-    simpa using heps
+    exact heps
   filter_upwards [hinter, hne] with eps heps hneps j
   by_cases hj : j = ell
   · subst j

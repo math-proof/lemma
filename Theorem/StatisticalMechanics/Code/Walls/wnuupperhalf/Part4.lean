@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.wndwinding.Part2
+import all Def.StatisticalMechanics.Code.Walls.wnuupperhalf.Part2
+import all Def.StatisticalMechanics.Code.Walls.wnuupperhalf.Part3
+import all Def.StatisticalMechanics.Code.Walls.wnuupperhalf.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8
@@ -28,10 +32,11 @@ namespace Lattice
 
 theorem wnu_doubleSquare_signedList :
     wnu_signedList (![1, 1] : Site 2) wnu_doubleSquare = [1, 1] := by
-  unfold wnu_doubleSquare wnu_signedList wwit_unitSquareLoop
-  simp only [SimpleGraph.Walk.darts_append, SimpleGraph.Walk.darts_copy,
-    SimpleGraph.Walk.darts_reverse, List.map_append, List.map_reverse, List.map_map]
-  decide
+  have h := wnu_unitSquare_signedList
+  unfold wnu_doubleSquare
+  unfold wnu_signedList at h ⊢
+  rw [SimpleGraph.Walk.darts_append, List.map_append, List.filter_append, h]
+  rfl
 
 
 theorem wnu_doubleSquare_not_alternates :

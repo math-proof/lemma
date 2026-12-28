@@ -18,6 +18,7 @@ public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.Simproc.Factors
 public import Lemma.Nat.AddCardMul_SubCard1.eq.MulCard_QuotientOrbitRelCard
 public import Abbrev.GroupTheory.DicksonPGL2Tame
+public import Theorem.Nat.Card_Stabilizer
 
 
 public section
@@ -409,6 +410,7 @@ lemma dickson_order_twenty_four
       · exact Or.inl h
       · exact Or.inr (Or.inl h)
 
+set_option maxHeartbeats 1000000 in
 lemma dickson_order_sixty
     (G : Subgroup (PGL p)) [Finite G] (hG_tame : ¬p ∣ Nat.card G)
     (hG60 : Nat.card G = 60)
@@ -574,3 +576,19 @@ theorem classification_tame (G : Subgroup (PGL p)) [Finite G]
 
 end Dickson
 end MetaMathlibExt
+
+/--
+[classification_tame](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Tame.lean)
+-/
+@[path]
+private theorem classification_tame_eq
+  {p : ℕ} [Fact (Nat.Prime p)] [Fact (2 < p)]
+  {G : Subgroup (MetaMathlibExt.Dickson.PGL p)} [Finite G]
+  (hG_tame : ¬ (p : ℕ) ∣ Nat.card G)
+  (hG_nontrivial : Nontrivial G) :
+  (IsCyclic G) ∨
+    (∃ n : ℕ, n ≥ 2 ∧ Nonempty (G ≃* DihedralGroup n)) ∨
+    (Nonempty (G ≃* alternatingGroup (Fin 4))) ∨
+    (Nonempty (G ≃* Equiv.Perm (Fin 4))) ∨
+    (Nonempty (G ≃* alternatingGroup (Fin 5))) :=
+  MetaMathlibExt.Dickson.classification_tame p G hG_tame hG_nontrivial

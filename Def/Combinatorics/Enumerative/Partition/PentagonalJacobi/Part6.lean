@@ -5,7 +5,7 @@ public import Inductive.Combinatorics.Enumerative.Partition.PentagonalJacobi
 open scoped Nat PowerSeries
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

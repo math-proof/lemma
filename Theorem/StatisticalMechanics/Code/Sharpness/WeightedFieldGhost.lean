@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.WeightedFieldGhost
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part4
 public import Def.StatisticalMechanics.Code.Sharpness.WeightedFieldGhost
@@ -196,7 +205,7 @@ theorem hasDerivAt_weightedWeight (β h : ℝ) (J : Sym2 V -> ℝ)
     HasDerivAt (fun β => weightedWeight G β J h s)
       (weightedWeight G β J h s * weightedEnergy G J h s) β := by
   unfold weightedWeight
-  simpa [mul_comm] using
+  simpa [Function.comp_def, mul_comm] using
     (Real.hasDerivAt_exp (β * weightedEnergy G J h s)).comp β
       ((hasDerivAt_id β).mul_const (weightedEnergy G J h s))
 
@@ -236,7 +245,7 @@ theorem hasDerivAt_weightedExpectation (β h : ℝ) (J : Sym2 V -> ℝ)
       (∑ s : ConfigSpace V, weightedEnergy G J h s * weightedWeight G β J h s) /
         weightedZ G β J h := rfl
   rw [e1, e2, e3]
-  convert hdiv using 1
+  convert hdiv using 1 <;> try rfl
   field_simp [hZne]
   rw [show (∑ s : ConfigSpace V,
       f s * weightedEnergy G J h s * weightedWeight G β J h s) =

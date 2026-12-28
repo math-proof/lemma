@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc3_anchordecomp.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc3_barrierblocks
+import all Def.StatisticalMechanics.Code.Walls.bc3_core
+import all Def.StatisticalMechanics.Code.Walls.bc3_core.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc2_core.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc3_barrierblocks

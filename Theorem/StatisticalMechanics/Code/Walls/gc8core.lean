@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Walls.gc8crossingallconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc6_core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc7core

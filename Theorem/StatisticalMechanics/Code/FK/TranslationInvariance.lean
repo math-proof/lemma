@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TranslationInvariance
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2
 public import Def.StatisticalMechanics.Code.FK.TranslationInvariance
@@ -30,7 +31,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 
 theorem fkTI_reCfg_apply (σ : V ≃ V) (ω : ConfigSpace (Sym2 V)) (e : Sym2 V) :
-    reCfg σ ω e = ω (Sym2.map σ e) := rfl
+    reCfg σ ω e = ω (Sym2.map σ e) := by rfl
 
 theorem fkTI_reCfg_reCfg (σ : V ≃ V) (ω : ConfigSpace (Sym2 V)) :
     reCfg σ.symm (reCfg σ ω) = ω := by

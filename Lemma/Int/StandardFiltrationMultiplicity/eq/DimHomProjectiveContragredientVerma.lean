@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.LieGroups.code.CompositionSeries
-public section
+open TriangularDecomposition
 
 
 /--
@@ -10,20 +10,18 @@ public section
 -/
 @[path]
 private lemma main
-  {R : Type*}
   [CommRing R]
-  {𝔤 : Type*}
   [LieRing 𝔤]
   [LieAlgebra R 𝔤]
   {Δ : TriangularDecomposition R 𝔤}
-  {rd : PositiveRootData Δ}
-  {wg : WeylGroupData Δ}
-  {lam mu : Δ.𝔥 →ₗ[R] R} :
+  {r : PositiveRootData Δ}
+  {w : WeylGroupData Δ}
+  {ν μ : Δ.𝔥 →ₗ[R] R} :
 -- imply
-  standardFiltrationMultiplicity rd wg lam mu = dimHomProjectiveContragredientVerma R 𝔤 Δ rd wg lam mu := by
+  standardFiltrationMultiplicity r w ν μ = dimHomProjectiveContragredientVerma R 𝔤 Δ r w ν μ := by
 -- proof
-  apply stdFiltMult_eq_dimHom R 𝔤 rd wg lam mu
+  rfl
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-28

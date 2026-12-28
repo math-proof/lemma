@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section31.Part4
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section26.Part8
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section26
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section32

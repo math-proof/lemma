@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc24coarsetrif
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc24coarsetrif.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.ArmEndDisjointClose.Part4

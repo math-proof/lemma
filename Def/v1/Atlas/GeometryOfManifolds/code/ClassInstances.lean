@@ -17,7 +17,14 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ChernClassPropertie
 public import Instance.v1.Atlas.GeometryOfManifolds.code.TrivialDFS
 public import Def.v1.Atlas.GeometryOfManifolds.code.TwoDimDFS.Part3
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part4
-public import Structure.v1.Atlas.GeometryOfManifolds.code.MoserDarboux.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticStandardBasis
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HamiltonianVectorFields
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.SymplecticStandardBasis
+public import Def.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.MoserDarboux.Part2
+public import Structure.HasMoserFlowData.FunctionNatType.Type.DifferentialFormSpace_VF_U₀.DFSMorphism_VF_U₀_VF_MInst_U₀Inst_M.DFSMorphism_VF_X_VF_U₀Inst_XInst_U₀.FunctionNatType.Type.DifferentialFormSpace_VF_U₁.DFSMorphism_VF_U₁_VF_MInst_U₁Inst_M.DFSMorphism_VF_X_VF_U₁Inst_XInst_U₁.DFSMorphism_VF_U₀_VF_U₁Inst_U₀Inst_U₁.DFSMorphism_VF_U₁_VF_U₀Inst_U₁Inst_U₀.All_EqPullbackS.All_EqPullbackS.EqPullbackS.All_EqPullbackS.All_EqPullback_Pullback.All_EqPullback_Pullback.All_EqPullbackS
 public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part8
 public import Class.HasH1Injectivity.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold.CompactLagrangian
 public import Class.HasSymplecticHypersurface.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold

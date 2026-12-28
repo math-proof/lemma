@@ -15,7 +15,7 @@ open Real Set MeasureTheory Classical
 
 public section
 
-/-- Theorem 2.1 (basic existence and uniqueness for the Dirichlet problem):
+/- Theorem 2.1 (basic existence and uniqueness for the Dirichlet problem):
 on a bounded Lipschitz domain $\Omega \subset \mathbb{R}^n$ ($n \geq 2$) with
 continuous boundary data $g \in C(\partial \Omega)$, the Poisson problem
 $\Delta u = f$ in $\Omega$ with $u = g$ on $\partial \Omega$ has a unique solution

@@ -1,4 +1,7 @@
 module
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc.Part2
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc.Part2
@@ -12,7 +15,6 @@ namespace AffineBuilding
 /--
 [Wall.pos_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem Wall.pos_nonneg
   {V : Type}
   [DecidableEq V]
@@ -32,7 +34,6 @@ namespace AffineBuilding
 /--
 [Wall.neg_nonpos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem Wall.neg_nonpos
   {V : Type}
   [DecidableEq V]
@@ -52,7 +53,6 @@ namespace AffineBuilding
 /--
 [Wall.sector_partition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem Wall.sector_partition
   {V : Type}
   [DecidableEq V]
@@ -81,7 +81,6 @@ namespace AffineBuilding
 /--
 [Wall.sector_unbounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem Wall.sector_unbounded
   {V : Type}
   [DecidableEq V]
@@ -110,7 +109,6 @@ namespace AffineBuilding
 /--
 [sector_affine_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem sector_affine_decomposition
   {V : Type}
   [DecidableEq V]
@@ -133,10 +131,7 @@ namespace AffineBuilding
 /--
 [linear_part_definite_sign](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem linear_part_definite_sign
-  {V : Type}
-  [DecidableEq V]
   {V : Type}
   [DecidableEq V]
   {b : Building V}
@@ -177,7 +172,6 @@ namespace AffineBuilding
 /--
 [affine_functional_bounded_on_sector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem affine_functional_bounded_on_sector
   {V : Type}
   [DecidableEq V]
@@ -193,9 +187,9 @@ theorem affine_functional_bounded_on_sector
   BoundedAboveOn af.toFun S.vertices ∨ BoundedBelowOn af.toFun S.vertices := by
 -- proof
   obtain ⟨linear_part, hdecomp, hbase_zero⟩ :=
-    sector_affine_decomposition S af haf_apt
-  have hsign := linear_part_definite_sign S af eta haf_apt heta_apt hvanish
-    linear_part hdecomp hbase_zero
+    sector_affine_decomposition (S := S) (af := af) haf_apt
+  have hsign := linear_part_definite_sign (S := S) (af := af) (eta := eta) haf_apt heta_apt hvanish
+    hdecomp hbase_zero
   obtain h_nonneg | h_nonpos := hsign
   ·
     right
@@ -215,7 +209,6 @@ namespace AffineBuilding
 /--
 [wall_distance_bounded_one_side](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem wall_distance_bounded_one_side
   {V : Type}
   [DecidableEq V]
@@ -231,9 +224,9 @@ theorem wall_distance_bounded_one_side
     ⟨eta.apartment, eta.apartment_mem, eta.functional, eta.affineComb, eta.functionalIsAffine⟩
   have haf_apt : af.apartment = S.apartment := heta_apt
   have hvanish : af.VanishesOnWall eta := ⟨rfl, eta.functional_vanishes⟩
-  have hbound := affine_functional_bounded_on_sector b S af eta haf_apt heta_apt hvanish
+  have hbound := affine_functional_bounded_on_sector (S := S) (af := af) (eta := eta) haf_apt heta_apt hvanish
   have hnot_both : ¬ (BoundedAboveOn af.toFun S.vertices ∧ BoundedBelowOn af.toFun S.vertices) :=
-    eta.sector_unbounded S (heta_apt ▸ rfl)
+    Wall.sector_unbounded (eta := eta) (S := S) heta_apt.symm
   let Hpos : HalfApartment b :=
     ⟨eta.apartment, eta.apartment_mem, eta, rfl, eta.halfPos, eta.halfPos_in_apartment, Or.inl rfl⟩
   let Hneg : HalfApartment b :=
@@ -243,7 +236,7 @@ theorem wall_distance_bounded_one_side
   have hpos_nonneg : ∀ v ∈ Hpos.vertices, 0 ≤ af.toFun v := eta.pos_nonneg
   have hneg_nonpos : ∀ v ∈ Hneg.vertices, af.toFun v ≤ 0 := eta.neg_nonpos
   have hpart : ∀ v ∈ S.vertices, v ∈ Hpos.vertices ∨ v ∈ Hneg.vertices ∨ v ∈ eta.vertices :=
-    eta.sector_partition S (heta_apt ▸ rfl)
+    Wall.sector_partition (eta := eta) (S := S) heta_apt.symm
   obtain h_above | h_below := hbound
   ·
     obtain ⟨c_up, hc_up⟩ := h_above
@@ -311,7 +304,6 @@ namespace AffineBuilding
 /--
 [not_bounded_above_of_bounded_below_and_unbounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem not_bounded_above_of_bounded_below_and_unbounded
   {V : Type}
   [DecidableEq V]
@@ -325,7 +317,7 @@ theorem not_bounded_above_of_bounded_below_and_unbounded
   ¬ BoundedAboveOn eta.functional S.vertices := by
 -- proof
   intro habove
-  exact eta.sector_unbounded S (heta_apt ▸ rfl) ⟨habove, hbelow⟩
+  exact Wall.sector_unbounded (eta := eta) (S := S) heta_apt.symm ⟨habove, hbelow⟩
 
 end AffineBuilding
 
@@ -334,7 +326,6 @@ namespace AffineBuilding
 /--
 [not_bounded_below_of_bounded_above_and_unbounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem not_bounded_below_of_bounded_above_and_unbounded
   {V : Type}
   [DecidableEq V]
@@ -348,7 +339,7 @@ theorem not_bounded_below_of_bounded_above_and_unbounded
   ¬ BoundedBelowOn eta.functional S.vertices := by
 -- proof
   intro hbelow
-  exact eta.sector_unbounded S (heta_apt ▸ rfl) ⟨habove, hbelow⟩
+  exact Wall.sector_unbounded (eta := eta) (S := S) heta_apt.symm ⟨habove, hbelow⟩
 
 end AffineBuilding
 
@@ -357,7 +348,6 @@ namespace AffineBuilding
 /--
 [exists_vertex_above](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem exists_vertex_above
   {V : Type}
   [DecidableEq V]
@@ -381,7 +371,6 @@ namespace AffineBuilding
 /--
 [exists_vertex_below](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem exists_vertex_below
   {V : Type}
   [DecidableEq V]
@@ -405,7 +394,6 @@ namespace AffineBuilding
 /--
 [sector_subsector_in_half_apartment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem sector_subsector_in_half_apartment
   {V : Type}
   [DecidableEq V]
@@ -425,8 +413,8 @@ theorem sector_subsector_in_half_apartment
     have hbelow : BoundedBelowOn eta.functional S.vertices :=
       ⟨eta.functional S.baseVertex, fun z hz => h_base_le z hz⟩
     have hnot_above : ¬ BoundedAboveOn eta.functional S.vertices :=
-      not_bounded_above_of_bounded_below_and_unbounded S eta heta_apt hbelow
-    obtain ⟨v₀, hv₀_mem, hv₀_pos⟩ := exists_vertex_above S eta.functional hnot_above 0
+      not_bounded_above_of_bounded_below_and_unbounded (S := S) (eta := eta) heta_apt hbelow
+    obtain ⟨v₀, hv₀_mem, hv₀_pos⟩ := exists_vertex_above (S := S) (M := 0) hnot_above
     let S' : Sector b :=
       ⟨S.apartment, S.apartment_mem, v₀,
         S.vertices_in_apartment v₀ hv₀_mem,
@@ -449,7 +437,7 @@ theorem sector_subsector_in_half_apartment
     have hall_halfPos : ∀ v ∈ S'.vertices, v ∈ eta.halfPos := by
       intro v hv
       have hv_in_S : v ∈ S.vertices := hv
-      obtain hp | hn | hw := eta.sector_partition S (heta_apt ▸ rfl) v hv_in_S
+      obtain hp | hn | hw := Wall.sector_partition (eta := eta) (S := S) heta_apt.symm v hv_in_S
       · exact hp
       ·
         exfalso; linarith [eta.neg_nonpos v hn, hall_pos v hv]
@@ -457,13 +445,13 @@ theorem sector_subsector_in_half_apartment
         exfalso; linarith [eta.functional_vanishes v hw, hall_pos v hv]
     let Hpos : HalfApartment b :=
       ⟨eta.apartment, eta.apartment_mem, eta, rfl, eta.halfPos, eta.halfPos_in_apartment, Or.inl rfl⟩
-    exact ⟨Hpos, S', rfl, ⟨Set.Subset.refl _, Sector.SameDirection.refl b S⟩, hall_halfPos⟩
+    exact ⟨Hpos, S', rfl, ⟨Set.Subset.refl _, ⟨S, S, Set.Subset.refl _, Set.Subset.refl _, rfl⟩⟩, hall_halfPos⟩
   ·
     have habove : BoundedAboveOn eta.functional S.vertices :=
       ⟨eta.functional S.baseVertex, fun z hz => h_le_base z hz⟩
     have hnot_below : ¬ BoundedBelowOn eta.functional S.vertices :=
-      not_bounded_below_of_bounded_above_and_unbounded S eta heta_apt habove
-    obtain ⟨v₀, hv₀_mem, hv₀_neg⟩ := exists_vertex_below S eta.functional hnot_below 0
+      not_bounded_below_of_bounded_above_and_unbounded (S := S) (eta := eta) heta_apt habove
+    obtain ⟨v₀, hv₀_mem, hv₀_neg⟩ := exists_vertex_below (S := S) (M := 0) hnot_below
     let S' : Sector b :=
       ⟨S.apartment, S.apartment_mem, v₀,
         S.vertices_in_apartment v₀ hv₀_mem,
@@ -485,7 +473,7 @@ theorem sector_subsector_in_half_apartment
     have hall_halfNeg : ∀ v ∈ S'.vertices, v ∈ eta.halfNeg := by
       intro v hv
       have hv_in_S : v ∈ S.vertices := hv
-      obtain hp | hn | hw := eta.sector_partition S (heta_apt ▸ rfl) v hv_in_S
+      obtain hp | hn | hw := Wall.sector_partition (eta := eta) (S := S) heta_apt.symm v hv_in_S
       ·
         exfalso; linarith [eta.pos_nonneg v hp, hall_neg v hv]
       · exact hn
@@ -493,7 +481,7 @@ theorem sector_subsector_in_half_apartment
         exfalso; linarith [eta.functional_vanishes v hw, hall_neg v hv]
     let Hneg : HalfApartment b :=
       ⟨eta.apartment, eta.apartment_mem, eta, rfl, eta.halfNeg, eta.halfNeg_in_apartment, Or.inr rfl⟩
-    exact ⟨Hneg, S', rfl, ⟨Set.Subset.refl _, Sector.SameDirection.refl b S⟩, hall_halfNeg⟩
+    exact ⟨Hneg, S', rfl, ⟨Set.Subset.refl _, ⟨S, S, Set.Subset.refl _, Set.Subset.refl _, rfl⟩⟩, hall_halfNeg⟩
 
 end AffineBuilding
 
@@ -502,7 +490,6 @@ namespace AffineBuilding
 /--
 [exists_positive_half_apartment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/AffineFunc.lean)
 -/
-@[path]
 theorem exists_positive_half_apartment
   {V : Type}
   [DecidableEq V]
@@ -515,7 +502,7 @@ theorem exists_positive_half_apartment
   ∃ H : HalfApartment b, IsPositiveHalfApartment S eta H := by
 -- proof
   obtain ⟨H, S', hwall, hsubsec, hcontain⟩ :=
-    sector_subsector_in_half_apartment b S eta heta_apt
+    sector_subsector_in_half_apartment (S := S) (eta := eta) heta_apt
   exact ⟨H, hwall, S', hsubsec, hcontain⟩
 
 end AffineBuilding

@@ -22,7 +22,7 @@ open Height MvPolynomial
 
 namespace AbsoluteHeight
 
-variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Empty.Finite ι]
+variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Finite ι]
 
 structure TwoIsogenyData (W : WeierstrassCurve ℚ) [W.IsElliptic] where
   E'Points : Type
@@ -33,12 +33,12 @@ structure TwoIsogenyData (W : WeierstrassCurve ℚ) [W.IsElliptic] where
   descentTarget : Type
   instDescentTargetGroup : AddCommGroup descentTarget
   descentMap : E'Points →+ descentTarget
-  descentMap_range_finite : Empty.Finite descentMap.range
+  descentMap_range_finite : Finite descentMap.range
   descentMap_ker_eq : descentMap.ker = phi.range
   descentTarget' : Type
   instDescentTarget'Group : AddCommGroup descentTarget'
   descentMap' : W.toAffine.Point →+ descentTarget'
-  descentMap'_range_finite : Empty.Finite descentMap'.range
+  descentMap'_range_finite : Finite descentMap'.range
   descentMap'_ker_eq : descentMap'.ker = phi_hat.range
   phi_hat_ker_le_phi_range : phi_hat.ker ≤ phi.range
 

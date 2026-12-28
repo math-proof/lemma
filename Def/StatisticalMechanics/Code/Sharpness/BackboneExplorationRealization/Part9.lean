@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part6
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part7
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelector.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2CutResummation.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain

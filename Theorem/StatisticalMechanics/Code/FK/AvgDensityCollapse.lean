@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.DensityFiniteToInfinite
+import all Def.StatisticalMechanics.Code.FK.FKPressureDeriv
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKPressureDeriv.Part4
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2

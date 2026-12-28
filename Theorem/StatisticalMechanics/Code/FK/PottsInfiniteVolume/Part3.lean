@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
+import all Def.StatisticalMechanics.Code.FK.Potts.Part6
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsWired.Part11
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsLatticeBridge
@@ -66,7 +70,7 @@ theorem ivp_freeJointPMF_map_snd (q : ℕ) (p : ℝ)
   rw [Fintype.sum_prod_type]
   classical
   change (∑ s : V → Fin q, ∑ z : ConfigSpace (Sym2 V),
-      if w = z then ENNReal.ofReal (ivp_freeJointProb G q p (s, z)) else 0) = _
+      @ite ℝ≥0∞ (w = z) (Classical.propDecidable _) (ENNReal.ofReal (ivp_freeJointProb G q p (s, z))) 0) = _
   rw [Finset.sum_comm, Finset.sum_eq_single w]
   · simp only [if_pos]
     rw [← ENNReal.ofReal_sum_of_nonneg]

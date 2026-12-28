@@ -47,7 +47,7 @@ structure VermaJantzenFiltration
 
 end
 
-section JantzenFiltrationProps
+public section JantzenFiltrationProps
 
 variable {R : Type*} [CommRing R]
 

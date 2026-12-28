@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Coding
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.Coding.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.Lindeberg.Part4
 public import Theorem.StatisticalMechanics.Code.Probability.ContinuousFKG.Part3

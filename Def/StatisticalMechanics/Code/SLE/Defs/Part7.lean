@@ -12,7 +12,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.StatisticalMechanics.Code.SLE.Defs.Part3
+public import Theorem.StatisticalMechanics.Code.SLE.Defs.Part7
+public import Structure.StatMech.SLE.IsStandardBrownianMotion.All_Eq_0.All_ContinuousFun.All_Measurable.IsGaussianProcessFun.All_Function_HasLaw_GaussianReal0ToNNRealSub.All_Function_Function_Function_IndepFun_Fun_Sub
 
 @[expose] public section
 

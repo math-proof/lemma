@@ -12,7 +12,11 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part8
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part7
+public import Class.HasSobolevSpaces.FunctionNat.Type.DifferentialFormSpace
+public import Class.IsSmoothing.FunctionNat.Type.DifferentialFormSpace.HasSobolevSpaces.All_Function
+public import Structure.IsSmoothingOp.All_FunctionIsSobRegS
+public import Structure.HasParametrix.Function.Function.Function.All_Eq_Add.All_Eq_Add.FunctionNatFunction_Prop.FunctionNatFunction_Prop.IsSmoothingOp_IsSobRegE.IsSmoothingOp_IsSobRegF
 
 @[expose] public section
 

@@ -36,7 +36,6 @@ theorem coeffInvolution_zero : coeffInvolution 0 = 0 := by
 
 theorem coeffInvolution_add (a b : HeckeCoeffRing) :
     coeffInvolution (a + b) = coeffInvolution a + coeffInvolution b := by
-  unfold coeffInvolution
-  exact Finsupp.mapDomain_add
+  simp only [coeffInvolution_eq_ringHom, map_add]
 
 end

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.CoastlineAnchorClose
+import all Def.StatisticalMechanics.Code.Universality.MengerBarrierClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

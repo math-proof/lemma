@@ -42,6 +42,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def boundarySector (ends : ι → Sym2 W) (S : Finset ι) (b : Finset W) :=
   {T : Finset ι // T ⊆ S ∧ Sharpness.RandomCurrent.sources ends T = b}
 

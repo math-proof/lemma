@@ -19,7 +19,8 @@ public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-public import Structure.v1.Atlas.DifferentialAnalysis.code.TestFunctions.Part3
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.TestFunctions
+public import Structure.TestFunctions.WeightedContDiffZeroAtInfty.ContDiffZeroAtInftyN
 
 @[expose] public section
 

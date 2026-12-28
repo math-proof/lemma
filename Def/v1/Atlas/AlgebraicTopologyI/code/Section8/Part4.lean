@@ -46,13 +46,23 @@ noncomputable def NatChainComplex.Subcomplex.quotientComplex
   X n := B.X n ⧸ A.toSubgroup n
   instAddCommGroup _ := inferInstance
   d n := A.quotientD B n
-  d_comp_d n := A.quotientD_comp_quotientD B n
+  d_comp_d n := by
+    apply QuotientAddGroup.addMonoidHom_ext
+    ext x
+    simp only [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply,
+      QuotientAddGroup.mk'_apply]
+    show (A.quotientD B n) ((A.quotientD B (n + 1)) (QuotientAddGroup.mk x)) = 0
+    simp only [quotientD, QuotientAddGroup.lift_mk, AddMonoidHom.comp_apply,
+      QuotientAddGroup.mk'_apply]
+    have h := DFunLike.congr_fun (B.d_comp_d n) x
+    simp only [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply] at h
+    simp [h]
 
 /-- The singular chains of a subspace `A ⊆ X` form a subcomplex of `S_*(X)`: the image
 of `S_*(A) →+ S_*(X)` is preserved by the boundary map. -/
 noncomputable def relativeBoundaryMap (n : ℕ) (X : Type*) [TopologicalSpace X] (A : Set X) :
     RelativeSingularChains (n + 1) X A →+ RelativeSingularChains n X A :=
-  QuotientAddGroup.lift _
+  let induced := QuotientAddGroup.lift (singularChainsInclusion (n + 1) X A).range
     ((QuotientAddGroup.mk' (singularChainsInclusion n X A).range).comp (boundaryMap n X))
     (fun x hx => by
       simp only [AddMonoidHom.mem_ker]
@@ -63,6 +73,7 @@ noncomputable def relativeBoundaryMap (n : ℕ) (X : Type*) [TopologicalSpace X]
       show (QuotientAddGroup.mk' _) ((boundaryMap n X) ((singularChainsInclusion (n + 1) X A) a)) = 0
       rw [h, QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff]
       exact ⟨boundaryMap n ↥A a, rfl⟩)
+  induced
 
 /-- The group of `n`-cycles `Z_n(C)` of a naturally indexed chain complex. In degree
 `0` everything is a cycle (since `S_{-1}` is zero); in positive degrees it is the

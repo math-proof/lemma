@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part2
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
 public import Lemma.Finset.Adjacent
 public import Lemma.List.All.of.All.IsChain.Ne
@@ -6,6 +7,7 @@ public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasS
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.CoxeterProperties.Part2
 public import Mathlib.GroupTheory.Coxeter.Basic
+open Folding.ReversibleFolding
 open scoped Classical
 set_option maxHeartbeats 4000000
 

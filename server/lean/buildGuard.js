@@ -79,11 +79,10 @@ function admit(file, queued) {
       });
       return false;
     }
-    if (queued) event('resume', process.pid, file, { usage, reason: 'admission reopened' });
     // The kernel resolves 0 to this process. No PID discovery or migration
     // of existing processes. execve preserves membership across exec.
     fs.writeFileSync(group + '/cgroup.procs', '0');
-    event('admit', process.pid, file, { usage, reason: 'joined lean-build' });
+    if (queued) event('resume', process.pid, file, { usage, reason: 'admission reopened' });
     return true;
   } finally {
     fs.closeSync(fd);
@@ -100,10 +99,17 @@ function supervise(args, file) {
     process.once(signal, () => worker.kill(signal));
   }
   worker.on('exit', (code, signal) => {
+    process.exitCode = code ?? 1;
+    if (code === 0 && !signal) return;
     const after = oomCount();
     const groupOomKills = before == null || after == null ? null : after - before;
-    event('exit', worker.pid, file, { code, signal, groupOomKills });
-    process.exitCode = code ?? 1;
+    // Ordinary diagnostics belong to the compiler. The counter is shared
+    // across builds and cannot identify which process the kernel killed.
+    if (!signal && !(groupOomKills > 0)) return;
+    const reason = groupOomKills > 0
+      ? 'Shared cgroup OOM counter increased; victim PID unknown'
+      : 'Process terminated by signal; cause unknown';
+    event('exit', worker.pid, file, { code, signal, groupOomKills, reason });
   });
 }
 
@@ -127,9 +133,14 @@ if (process.argv[1] === launcher) {
   } else {
     if (managed) {
       let queued = false;
-      while (!admit(file, queued)) {
-        queued = true;
-        await delay(1000);
+      try {
+        while (!admit(file, queued)) {
+          queued = true;
+          await delay(1000);
+        }
+      } catch (error) {
+        event('reject', process.pid, file, { reason: error.message });
+        throw error;
       }
     }
     process.execve(wrapped ? binary + '.budget-original' : binary, [binary, ...args], process.env);

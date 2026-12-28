@@ -16,7 +16,9 @@ public import Instance.ClosedUnderAdd.Return_times
 public import Instance.StochasticVec.VecMul
 public import Instance.StochasticVec.Type.uniform_distribution
 public import Abbrev.Analysis.InnerProductSpace.EuclideanVec
-public import Structure.Dynamics.ActorCritic.Part2
+public import Def.Dynamics.ActorCritic.Part2
+public import Structure.PhaseBounded.Subset_Phase_spaceData.Any_AndLe0_All_LeNorm12
+public import Structure.ContinuousSemiflow.FunctionRealFunction.All_EqToFun0.All_ImpLe0_Imp_All_EqToFunS.All_FunctionLe0_ContinuousToFun.All_ContinuousFun_ToFun
 
 @[expose] public section
 

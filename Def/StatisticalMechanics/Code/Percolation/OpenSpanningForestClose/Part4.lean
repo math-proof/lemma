@@ -36,6 +36,7 @@ variable {d : ℕ}
 
 namespace OsfDoubleStar
 
+@[expose]
 def dsAdj (a b : Fin 8) : Bool :=
   match a, b with
   | 0, 1 | 0, 2 | 0, 3 | 1, 0 | 2, 0 | 3, 0 => true
@@ -43,6 +44,7 @@ def dsAdj (a b : Fin 8) : Bool :=
   | _, _ => false
 
 
+@[expose]
 def dsG : SimpleGraph (Fin 8) := SimpleGraph.fromRel (fun a b => dsAdj a b = true)
 
 end OsfDoubleStar

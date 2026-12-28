@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.LindebergTree
 public import Theorem.StatisticalMechanics.Code.OSSS.Lindeberg.Part4
 public import Def.StatisticalMechanics.Code.OSSS.LindebergTree
 open scoped BigOperators
@@ -40,7 +41,7 @@ variable {E : Type*} [DecidableEq E]
 
 lemma pathPrefix_node_succ (e : E) (t f : DecisionTree E) (ω : ConfigSpace E) (k : ℕ) :
     pathPrefix (node e t f) ω (k + 1)
-      = insert e (pathPrefix (if ω e then t else f) ω k) := rfl
+      = insert e (pathPrefix (if ω e then t else f) ω k) := by simp [pathPrefix]
 
 
 end Path

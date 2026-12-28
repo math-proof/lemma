@@ -1,5 +1,9 @@
 module
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Def.v1.Atlas.ArithmeticGeometry.code.JInvariant.Part3
+public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.JInvariant
+public import Def.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+public import Abbrev.ArithmeticGeometry.FunctionULift_Rat
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Twists
 
 

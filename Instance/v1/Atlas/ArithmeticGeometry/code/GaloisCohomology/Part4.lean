@@ -15,7 +15,8 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.SeparableClosure
-public import Structure.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part2
+public import Instance.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part3
+public import Structure.GaloisCohomology.ContCrossedHom.CrossedHom.ContinuousToFun
 
 @[expose] public section
 

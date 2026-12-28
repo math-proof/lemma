@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Walls.gc21fiberconn.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc20closure.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc19switching.Part2

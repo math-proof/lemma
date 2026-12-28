@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.MengerBarrierClose
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part2
+import all Def.StatisticalMechanics.Code.RSW.Defs.Part3
+import all Def.StatisticalMechanics.Code.TwoDim.Crossings.Part3
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomyClose
+import all Def.StatisticalMechanics.Code.Universality.RCoastMengerClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

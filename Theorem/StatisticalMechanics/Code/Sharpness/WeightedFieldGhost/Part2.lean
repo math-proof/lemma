@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.WeightedFieldGhost
+import all Def.StatisticalMechanics.Code.Sharpness.WeightedFieldGhost.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part4
 public import Def.StatisticalMechanics.Code.Sharpness.WeightedFieldGhost.Part2

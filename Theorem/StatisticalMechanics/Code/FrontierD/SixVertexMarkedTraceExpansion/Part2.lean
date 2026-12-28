@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity.Part3
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part2
@@ -23,18 +26,18 @@ open Polynomial
 
 
 theorem Polynomial.coeffNonnegative_zero :
-    Polynomial.CoeffNonnegative (0 : Real[X]) := by
+    Polynomial.CoeffNonnegative (0 : Polynomial Real) := by
   intro k
   simp
 
 theorem Polynomial.coeffNonnegative_one :
-    Polynomial.CoeffNonnegative (1 : Real[X]) := by
+    Polynomial.CoeffNonnegative (1 : Polynomial Real) := by
   intro k
   simp only [Polynomial.coeff_one]
   split <;> positivity
 
 theorem Polynomial.coeffNonnegative_add
-    {p q : Real[X]} (hp : Polynomial.CoeffNonnegative p)
+    {p q : Polynomial Real} (hp : Polynomial.CoeffNonnegative p)
     (hq : Polynomial.CoeffNonnegative q) :
     Polynomial.CoeffNonnegative (p + q) := by
   intro k
@@ -42,7 +45,7 @@ theorem Polynomial.coeffNonnegative_add
   exact add_nonneg (hp k) (hq k)
 
 theorem Polynomial.coeffNonnegative_mul
-    {p q : Real[X]} (hp : Polynomial.CoeffNonnegative p)
+    {p q : Polynomial Real} (hp : Polynomial.CoeffNonnegative p)
     (hq : Polynomial.CoeffNonnegative q) :
     Polynomial.CoeffNonnegative (p * q) := by
   intro k
@@ -50,7 +53,7 @@ theorem Polynomial.coeffNonnegative_mul
   exact Finset.sum_nonneg fun ij _ => mul_nonneg (hp ij.1) (hq ij.2)
 
 theorem Polynomial.coeffNonnegative_pow
-    {p : Real[X]} (hp : Polynomial.CoeffNonnegative p) (m : Nat) :
+    {p : Polynomial Real} (hp : Polynomial.CoeffNonnegative p) (m : Nat) :
     Polynomial.CoeffNonnegative (p ^ m) := by
   induction m with
   | zero => exact Polynomial.coeffNonnegative_one
@@ -59,7 +62,7 @@ theorem Polynomial.coeffNonnegative_pow
       exact Polynomial.coeffNonnegative_mul ih hp
 
 theorem Polynomial.coeffNonnegative_sum
-    {alpha : Type*} (s : Finset alpha) (f : alpha -> Real[X])
+    {alpha : Type*} (s : Finset alpha) (f : alpha -> Polynomial Real)
     (hf : ∀ i ∈ s, Polynomial.CoeffNonnegative (f i)) :
     Polynomial.CoeffNonnegative (∑ i ∈ s, f i) := by
   intro k
@@ -68,7 +71,7 @@ theorem Polynomial.coeffNonnegative_sum
   exact Finset.sum_nonneg fun i hi => hf i hi k
 
 theorem Polynomial.coeffNonnegative_two_add_X :
-    Polynomial.CoeffNonnegative (C 2 + X : Real[X]) := by
+    Polynomial.CoeffNonnegative (Polynomial.C 2 + Polynomial.X : Polynomial Real) := by
   intro k
   by_cases hk0 : k = 0
   · subst k

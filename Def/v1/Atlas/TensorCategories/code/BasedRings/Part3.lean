@@ -16,7 +16,8 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TannakaReconstruction
 public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 public import Structure.v1.Atlas.TensorCategories.code.TannakaReconstruction
-public import Structure.v1.Atlas.TensorCategories.code.BasedRings.Part3
+public import Def.v1.Atlas.TensorCategories.code.BasedRings.Part2
+public import Structure.MultifusionRingDef.Function_Function_Function_Nat.Finset.Function.All_EqStarStar.All_EqSumS_Mul.All_Eq_Ite_10.All_Eq_Ite_10.All_Eq_IteEq_Star_10.All_Eq
 
 @[expose] public section
 
@@ -45,8 +46,35 @@ def toMultifusionRingDef : MultifusionRingDef ι where
     intro j k; simp only [Finset.sum_singleton]; exact R.unit_mul j k
   sum_I₀_mul_right := by
     intro i k; simp only [Finset.sum_singleton]; exact R.mul_unit i k
-  duality_trace := R.duality_trace_singleton
-  star_anti := R.star_anti_involution
+  duality_trace := by
+    intro i j
+    simp only [Finset.sum_singleton]
+    rw [R.duality]
+    congr 1
+    exact propext ⟨fun h => by rw [h, R.star_star],
+      fun h => by rw [h, R.star_star]⟩
+  star_anti := by
+    intro i j k
+    have step1 : R.N i j k = R.N j (R.star k) (R.star i) := by
+      have assoc_eq := R.assoc i j (R.star k) R.unit
+      have lhs_simp : (∑ m : ι, R.N i j m * R.N m (R.star k) R.unit) = R.N i j k := by
+        have : ∀ m, R.N m (R.star k) R.unit = if m = k then 1 else 0 := by
+          intro m
+          rw [R.duality]
+          congr 1
+          exact propext ⟨fun h => by
+              have := congr_arg R.star h; simp only [R.star_star] at this; exact this.symm,
+            fun h => by rw [h]⟩
+        simp_rw [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      have rhs_simp : (∑ m : ι, R.N j (R.star k) m * R.N i m R.unit) =
+          R.N j (R.star k) (R.star i) := by
+        have : ∀ m, R.N i m R.unit = if m = R.star i then 1 else 0 := by
+          intro m; exact R.duality i m
+        simp_rw [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      linarith [assoc_eq]
+    have step2 : R.N j (R.star k) (R.star i) = R.N (R.star j) (R.star i) (R.star k) := by
+      exact R.N_star_transpose j (R.star k) (R.star i)
+    linarith [step1, step2]
 
 /-- The group ring `ℤ[G]` of a finite group `G`, regarded as a fusion ring with basis
 indexed by `G`: the structure constants encode multiplication in `G` and the duality

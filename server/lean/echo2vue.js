@@ -5,7 +5,8 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { exec, spawn } from 'child_process';
+import { execFile, spawn } from 'child_process';
+import { createHash } from 'node:crypto';
 import { promisify } from 'util';
 import { guardedArgs } from './buildGuard.js';
 import { REPO_ROOT } from './modulePath.js';
@@ -14,7 +15,7 @@ import { Lean, LeanModule, LeanTactic, LeanToken } from '../../server/parser/lea
 import { assertEchoSourceLines, traceEchoSource, withEchoAxiomsAttr } from './assert.js';
 import { completeAxiomMessage, extractBareAxiomReports, splitAxiomReports } from './axiomRules.js';
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 /** A parser fault is an error diagnostic, not a style warning and not a crash. */
 function internalParserError(err) {
@@ -399,48 +400,52 @@ export function prepareEchoSource(tree) {
   return { codeStr, echoPositions, parserErrors };
 }
 
-const LEAN_BUILD_LOCK = '/tmp/lean-echo2vue.lock';
-const LEAN_BUILD_LOCK_RETRY_MS = 100;
+const lockDir = path.join(REPO_ROOT, 'tmp', 'lean-module-locks');
+
+function lockPathFor(key) {
+  return path.join(lockDir, createHash('sha256').update(key).digest('hex') + '.lock');
+}
 
 /**
  * @template T
  * @param {() => Promise<T>} fn
- * @param {string} [lockPath]
+ * @param {string} lockPath
  * @returns {Promise<T>}
  */
-export async function withLeanBuildLock(fn, lockPath = LEAN_BUILD_LOCK) {
+export async function withLeanBuildLock(fn, lockPath) {
+  await fs.promises.mkdir(path.dirname(lockPath), { recursive: true });
   const handle = await fs.promises.open(lockPath, 'a');
   try {
     // `flock` locks the inherited open file description, so the parent's fd keeps
     // the exclusive lock alive after the short-lived flock child exits.
-    for (;;) {
-      const result = await new Promise((resolve, reject) => {
-        const child = spawn('flock', ['-x', '-E', '75', '3'], {
-          stdio: ['ignore', 'ignore', 'pipe', handle.fd],
-          windowsHide: true,
-        });
-        let stderr = '';
-        child.stderr.setEncoding('utf8');
-        child.stderr.on('data', (chunk) => { stderr += chunk; });
-        child.once('error', reject);
-        child.once('close', (code, signal) => resolve({ code, signal, stderr }));
+    await new Promise((resolve, reject) => {
+      const child = spawn('flock', ['-x', '3'], {
+        stdio: ['ignore', 'ignore', 'inherit', handle.fd],
+        windowsHide: true,
       });
-      if (result.code === 0) break;
-      if (result.code === 75) {
-        await new Promise((resolve) => setTimeout(resolve, LEAN_BUILD_LOCK_RETRY_MS));
-        continue;
-      }
-      throw new Error(`flock failed (${result.signal || result.code}): ${result.stderr.trim()}`);
-    }
+      child.once('error', reject);
+      child.once('close', (code, signal) => code === 0
+        ? resolve() : reject(new Error(`flock failed (${signal || code})`)));
+    });
     return await fn();
   } finally {
     await handle.close();
   }
 }
 
-/** Run one Echo/Lake job exclusively across all PM2 workers and manual builds. */
+// Acquire explicit Lake targets in a consistent order across Echo requests.
+// blast_radius.js uses the same dotted module keys.
+export function withModuleLocks(modules, fn) {
+  const keys = [...new Set(modules)].sort();
+  const enter = i => i === keys.length ? fn()
+    : withLeanBuildLock(() => enter(i + 1), lockPathFor(keys[i]));
+  return enter(0);
+}
+
+/** Serialize writers of one sidecar, independently of the Lake target locks. */
 export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
-  return withLeanBuildLock(() => runEcho2VueUnlocked(tree, leanFileAbs, opts));
+  const sidecar = leanEchoPath(path.resolve(leanFileAbs));
+  return withLeanBuildLock(() => runEcho2VueUnlocked(tree, leanFileAbs, opts), lockPathFor(sidecar));
 }
 
 async function runEcho2VueUnlocked(tree, leanFileAbs, opts = {}) {
@@ -460,17 +465,15 @@ async function runEcho2VueUnlocked(tree, leanFileAbs, opts = {}) {
   const env = get_lean_env(repoRoot);
   /** @type {{ code: string, line: number, col: number, type: string, info: string }[]} */
   const lakeBuildErrors = [];
-  const staleImports = codeStr ? collectStaleLocalImports(tree, repoRoot) : [];
+  let staleImports = codeStr ? collectStaleLocalImports(tree, repoRoot) : [];
   if (staleImports.length) {
-    const quoted = staleImports.map((n) => `"${n.replace(/"/g, '\\"')}"`).join(' ');
-    const cmd = `"${lakePath}" build ${quoted}`;
     try {
-      await execAsync(cmd, {
-        cwd: repoRoot,
-        env,
-        windowsHide: true,
-        shell: true,
-        maxBuffer: SPAWN_MAX_BUFFER,
+      await withModuleLocks(staleImports, async () => {
+        staleImports = staleImports.filter(pkg => isOleanStale(pkg, repoRoot));
+        if (!staleImports.length) return;
+        await execFileAsync(lakePath, ['build', ...staleImports], {
+          cwd: repoRoot, env, windowsHide: true, maxBuffer: SPAWN_MAX_BUFFER,
+        });
       });
     } catch (e) {
       const stdout = e?.stdout != null ? String(e.stdout) : '';

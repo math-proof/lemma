@@ -12,7 +12,6 @@ namespace NetworkFlow
 /--
 [diffFlow_value](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/LargeAugPath.lean)
 -/
-@[path]
 theorem diffFlow_value
   [Fintype V]
   [DecidableEq V]
@@ -57,7 +56,6 @@ namespace NetworkFlow
 /--
 [diffFlow_support_le_edgeCount](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/LargeAugPath.lean)
 -/
-@[path]
 theorem diffFlow_support_le_edgeCount
   [Fintype V]
   [DecidableEq V]
@@ -147,7 +145,6 @@ namespace NetworkFlow
 /--
 [FlowPath.consecutive_mem_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/LargeAugPath.lean)
 -/
-@[path]
 theorem FlowPath.consecutive_mem_edges
   [Fintype V]
   [DecidableEq V]
@@ -176,7 +173,6 @@ namespace NetworkFlow
 /--
 [FlowDecomposition.sum_ge_weight](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/LargeAugPath.lean)
 -/
-@[path]
 theorem FlowDecomposition.sum_ge_weight
   [Fintype V]
   [DecidableEq V]
@@ -211,7 +207,6 @@ namespace NetworkFlow
 /--
 [flowPath_to_augmenting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/LargeAugPath.lean)
 -/
-@[path]
 theorem flowPath_to_augmenting
   [Fintype V]
   [DecidableEq V]
@@ -237,8 +232,8 @@ theorem flowPath_to_augmenting
       have hfe := decomp.flow_eq
         (p.vertices.get ⟨idx, by omega⟩) (p.vertices.get ⟨idx + 1, hidx⟩)
       rw [hfe]
-      have hmem := FlowPath.consecutive_mem_edges p idx hidx
-      exact lt_of_lt_of_le (decomp.weights_pos i) (decomp.sum_ge_weight i _ _ hmem)
+      have hmem := FlowPath.consecutive_mem_edges (p := p) (idx := idx) hidx
+      exact lt_of_lt_of_le (decomp.weights_pos i) (decomp.sum_ge_weight (i := i) hmem)
     have hcap := decomp.f'.flow_cap
       (p.vertices.get ⟨idx, by omega⟩) (p.vertices.get ⟨idx + 1, hidx⟩)
     have hcap_eq : (residualNetwork N fl).cap (p.vertices.get ⟨idx, by omega⟩)

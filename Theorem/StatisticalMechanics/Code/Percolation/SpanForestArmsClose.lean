@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -52,7 +53,7 @@ theorem sfa_avoid_walk {V : Type*} {T : SimpleGraph V} {x a b : V} (ha : a ≠ x
   rw [hw', Walk.support_map, List.mem_map] at hx
   obtain ⟨⟨y, hy⟩, _, hyx⟩ := hx
   rw [Set.mem_compl_iff, Set.mem_singleton_iff] at hy
-  exact hy (by simpa [hf] using hyx)
+  exact hy hyx
 
 
 theorem sfa_glue_path {V : Type*} {T : SimpleGraph V} {x c0 c1 z0 z1 : V}

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RandomCluster
+import all Def.StatisticalMechanics.Code.FrontierB.FreeInfiniteParityTopology.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal
 public import Theorem.StatisticalMechanics.Code.FrontierB.CurrentConnectivityNoEscape.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4

@@ -39,10 +39,9 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- Left unitor for the monoidal structure on `DualCatObj C M`, witnessing
 `𝟙 ⊗ F ≅ F`. -/
+@[expose]
 def dualLeftUnitor (F : DualCatObj C M) :
     compModuleFunctor idModuleFunctor F ≅ F where
   hom := Hom.mk
@@ -61,8 +60,12 @@ def dualLeftUnitor (F : DualCatObj C M) :
       rw [← compModuleFunctor_left_id_strIso]
       dsimp [compModuleFunctor, idModuleFunctor]
       simp [LeftModuleCategory.actWhiskerLeft_id])
-  hom_inv_id := Hom.ext' (by ext; dsimp [Hom.comp, Hom.id, compModuleFunctor, idModuleFunctor]; simp)
-  inv_hom_id := Hom.ext' (by ext; dsimp [Hom.comp, Hom.id, compModuleFunctor, idModuleFunctor]; simp)
+  hom_inv_id := Hom.ext' (by
+    ext N
+    exact Category.id_comp (𝟙 (F.toFunctor.obj N)))
+  inv_hom_id := Hom.ext' (by
+    ext N
+    exact Category.id_comp (𝟙 (F.toFunctor.obj N)))
 
 end DualCatObj
 end CategoryTheory

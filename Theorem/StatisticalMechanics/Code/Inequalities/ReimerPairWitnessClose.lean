@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerPairWitnessClose
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose.Part2
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerPairWitnessClose
 open Finset MeasureTheory
@@ -24,11 +26,11 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma bfly2_fst (wit : ConfigSpace α × ConfigSpace α → (α → Bool))
-    (p : ConfigSpace α × ConfigSpace α) : (bfly2 wit p).1 = bglue (wit p) p.1 p.2 := rfl
+    (p : ConfigSpace α × ConfigSpace α) : (bfly2 wit p).1 = bglue (wit p) p.1 p.2 := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma bfly2_snd (wit : ConfigSpace α × ConfigSpace α → (α → Bool))
-    (p : ConfigSpace α × ConfigSpace α) : (bfly2 wit p).2 = bglue (wit p) p.2 p.1 := rfl
+    (p : ConfigSpace α × ConfigSpace α) : (bfly2 wit p).2 = bglue (wit p) p.2 p.1 := by rfl
 
 
 end StatMech

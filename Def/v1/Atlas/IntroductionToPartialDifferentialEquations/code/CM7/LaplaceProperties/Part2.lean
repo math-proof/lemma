@@ -21,7 +21,8 @@ public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties.Part2
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplaceProperties
+public import Structure.CM7.IsHarmonic.ContDiffOnReal2.All_EqLaplacian
 
 @[expose] public section
 

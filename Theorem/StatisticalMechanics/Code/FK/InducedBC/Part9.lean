@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.InducedBC.Part10
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

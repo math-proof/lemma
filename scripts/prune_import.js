@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Prune Lean imports and maintain lemma.meta.callee. */
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -356,11 +357,19 @@ function overlayBuild(build, overlay, replaced) {
   }
 }
 
-function planCallerFixes(module, original, current, dir) {
-  const listed = checkedCommand('git', ['grep', '--untracked', '-l', '-z', '-F',
-    '-e', 'import ' + module, '-e', 'import all ' + module,
+function directCallers(module) {
+  const listed = checkedCommand('git', ['grep', '--untracked', '-l', '-z', '-E',
+    '-e', 'import[[:blank:]]+(all[[:blank:]]+)?' + module.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'),
     '--', '*.lean', ':(exclude)*.echo.lean']);
   if (![0, 1].includes(listed.status)) throw new Error(listed.stderr.trim());
+  return listed.stdout.split('\0').filter(Boolean)
+    .map(file => file.slice(0, -5).replaceAll('/', '.'))
+    .filter(name => name !== module && isFile(source(name)) &&
+      moduleHeader(read(source(name))).imports.some(entry => entry.module === module))
+    .sort();
+}
+
+function planCallerFixes(module, original, current, dir, direct) {
   const headers = new Map();
   const headerFor = name => {
     if (!headers.has(name)) {
@@ -373,9 +382,6 @@ function planCallerFixes(module, original, current, dir) {
   const prior = { get: name => name === module ? originalHeader : headerFor(name) };
   const updatedHeaders = new Map([[module, moduleHeader(current)]]);
   const graph = { get: name => updatedHeaders.get(name) ?? headerFor(name) };
-  const direct = listed.stdout.split('\0').filter(Boolean)
-    .map(file => file.slice(0, -5).replaceAll('/', '.'))
-    .filter(name => name !== module && headerFor(name)?.imports.some(entry => entry.module === module));
   // Order direct callers only: when one imports another, compile the dependency
   // first. This DFS reads only their direct import lists, not their closures.
   const byName = new Map(direct.map(name => [name, headerFor(name)]));
@@ -750,7 +756,7 @@ function writeProgress(data) {
   fs.renameSync(tmp, file);
 }
 
-async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, pruneMathlib = false }) {
+async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, pruneMathlib = false }, direct) {
   if (!imports.length) return;
   const originalFile = fs.readFileSync(file, 'utf8');
   const original = render(prefix, imports, rest);
@@ -779,6 +785,12 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
   };
   const crlf = originalFile.includes('\r\n');
   const toDisk = text => crlf ? text.replaceAll('\n', '\r\n') : text;
+  const snapshots = new Map([[file, originalFile]]);
+  const checkSnapshots = () => {
+    for (const [f, expected] of snapshots) {
+      if (fs.readFileSync(f, 'utf8') !== expected) throw new Error('File changed during import verification: ' + f);
+    }
+  };
   const saved = dryRun ? null : readProgress(rel);
   const resume = saved?.written === original;
   const baseline = resume ? saved.baseline : original;
@@ -786,19 +798,17 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
   const progress = () => ({ rel, baseline, written: current ?? original, processed: [...processed] });
   const publish = next => {
     if (dryRun) return;
-    const disk = fs.readFileSync(file, 'utf8');
-    const expected = toDisk(current ?? original);
-    if (disk !== expected && disk !== originalFile) {
-      throw new Error('File changed during import verification: ' + file);
-    }
+    checkSnapshots();
     replaceFile(file, toDisk(next));
+    snapshots.set(file, toDisk(next));
     current = next;
     writeProgress(progress());
     log(`saved ${rel}`);
   };
-  if (!dryRun && !resume) writeProgress(progress());
-  if (resume) log(`resuming ${rel}: skipping ${processed.size} processed import(s)`);
   try {
+    for (const caller of direct.map(source)) snapshots.set(caller, fs.readFileSync(caller, 'utf8'));
+    if (!dryRun && !resume) writeProgress(progress());
+    if (resume) log(`resuming ${rel}: skipping ${processed.size} processed import(s)`);
     if (!compiles(original)) throw new Error(`Original file failed the Lean probe: ${rel}`);
     current = minimizeImports(original, compiles, {
       processed,
@@ -814,7 +824,10 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
           fileClosure(child).has(entry.module)) ? [] : children;
       },
     });
-    if (current !== baseline) callers = planCallerFixes(module, baseline, current, dir);
+    if (current !== baseline) {
+      checkSnapshots();
+      callers = planCallerFixes(module, baseline, current, dir, direct);
+    }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -840,7 +853,7 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
     log(`target file already saved; ${callers.failures.length} direct caller(s) could not be repaired`);
   } else {
     const after = toDisk(current);
-    const diskNow = fs.readFileSync(file, 'utf8');
+    const diskNow = snapshots.get(file);
     const edits = [
       ...(diskNow === after ? [] : [{ file, before: diskNow, after }]),
       ...callers.edits,
@@ -848,9 +861,18 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
     const written = [];
     const lemmaEdits = [{ file, after }, ...callers.edits]
       .filter(edit => path.relative(ROOT, edit.file).startsWith('Lemma' + path.sep));
+    if (JSON.stringify(directCallers(module)) !== JSON.stringify(direct))
+      throw new Error('Direct callers changed during verification. Rerun pruning for ' + rel);
     const db = lemmaEdits.length ? await getConnection() : null;
-    await db?.beginTransaction();
+    // Disjoint direct callers can still share transitive metadata. Serialize
+    // the graph snapshot and its updates after all probes and caller scans.
+    const metadata = db ? acquirePruneLock('metadata.lock', 'lemma metadata') : null;
+    let begun = false;
     try {
+      if (db) {
+        await db.beginTransaction();
+        begun = true;
+      }
       const changed = [];
       for (const { file: lemmaFile, after: lemmaSource } of lemmaEdits) {
         const name = normalize(path.relative(ROOT, lemmaFile).slice(0, -5).split(path.sep).join('.'));
@@ -862,21 +884,28 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
         const affected = findCallers(changed, graph);
         await updateMeta(affected, graph, computeReach(graph, affected));
       }
+      checkSnapshots();
       for (const edit of edits) {
         if (fs.readFileSync(edit.file, 'utf8') !== edit.before) {
           throw new Error('File changed during import verification: ' + edit.file);
         }
+        replaceFile(edit.file, edit.after);
         written.push(edit);
-        write(edit.file, edit.after);
       }
       await db?.commit();
     } catch (error) {
       try {
-        await db?.rollback();
+        if (begun) await db.rollback();
       } finally {
-        for (const edit of written.reverse()) write(edit.file, edit.before);
+        for (const edit of written.reverse()) {
+          if (isFile(edit.file) && fs.readFileSync(edit.file, 'utf8') === edit.after)
+            replaceFile(edit.file, edit.before);
+          else console.error('Rollback skipped externally changed file: ' + edit.file);
+        }
       }
       throw error;
+    } finally {
+      if (metadata !== null) fs.closeSync(metadata);
     }
     if (lemmaEdits.length) log('Synced imports and caller metadata for changed Lemma files');
     log(`updated imports in ${rel}`);
@@ -884,7 +913,6 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
 }
 
 async function processFile(file, options) {
-  const content = read(file);
   const relative = path.relative(ROOT, file);
   if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) {
     throw new Error(file + ' is outside the repository');
@@ -892,31 +920,44 @@ async function processFile(file, options) {
   const rel = relative.split(path.sep).join('/');
   if (!rel.endsWith('.lean')) throw new UsageError('expected a .lean file: ' + rel);
   const module = rel.slice(0, -'.lean'.length).replaceAll('/', '.');
-  const { imports, prefix, rest } = parseImports(content);
-  await pruneUnused(file, rel, module, imports, prefix, rest, options);
+  fs.mkdirSync(lockDir, { recursive: true });
+  for (;;) {
+    const direct = directCallers(module);
+    // Even an unchanged caller can depend on two targets re-exporting the same import.
+    const paths = new Set([file, ...direct.map(name => fs.realpathSync(source(name)))]);
+    const held = [];
+    try {
+      for (const target of [...paths].sort()) {
+        const key = createHash('sha256').update(target).digest('hex');
+        held.push(acquirePruneLock(key, path.relative(ROOT, target)));
+      }
+      if (JSON.stringify(directCallers(module)) !== JSON.stringify(direct)) continue;
+      const { imports, prefix, rest } = parseImports(read(file));
+      return await pruneUnused(file, rel, module, imports, prefix, rest, options, direct);
+    } finally {
+      for (const fd of held.reverse()) fs.closeSync(fd);
+    }
+  }
 }
 
 const USAGE = 'usage: prune_import.js [-h] [--dry-run] [--prune-mathlib] [--update MODULE] [--rebuild] [lean_file]';
 
-const PRUNE_LOCK = '/tmp/lean-prune_import.lock';
-
-// One copy elaborates at a time. flock, not a process count: copies that start
-// together cannot both pass a check and then both start Lean. A copy that finds
-// the lock busy waits. It does not start Lean until the lock is held.
-function acquirePruneLock() {
-  const fd = fs.openSync(PRUNE_LOCK, 'a');
+// Keep stable lock inodes across atomic source replacements and waiting jobs.
+const lockDir = path.join(ROOT, 'tmp', 'prune_import_locks');
+function acquirePruneLock(key, target) {
+  const fd = fs.openSync(path.join(lockDir, key), 'a');
   try {
     let result = spawnSync('flock', ['-n', '-E', '75', '3'], {
       stdio: ['ignore', 'ignore', 'ignore', fd],
     });
     if (result.status === 75) {
-      console.error('prune_import.js: another copy is already running; waiting for the lock');
+      console.error('prune_import.js: waiting for lock on ' + target);
       result = spawnSync('flock', ['-x', '3'], {
         stdio: ['ignore', 'ignore', 'ignore', fd],
       });
     }
     if (result.error) throw result.error;
-    if (result.status !== 0) throw new Error(`Cannot lock ${PRUNE_LOCK}: flock exited ${result.status}`);
+    if (result.status !== 0) throw new Error(`Cannot lock ${target}: flock exited ${result.status}`);
     return fd;
   } catch (error) {
     fs.closeSync(fd);
@@ -975,10 +1016,10 @@ async function main() {
       '                  Mathlib.Data.Nat.Init. Without this flag a Mathlib.* import is kept as-is\n' +
       '  --update MODULE incrementally update meta.callee for a changed module and its callers\n' +
       '  --rebuild       recompute meta.callee for every module from current direct imports\n\n' +
-      'One copy elaborates at a time. A further copy waits for /tmp/lean-prune_import.lock.');
+      'Jobs lock the target and all direct callers in sorted path order. Disjoint jobs probe concurrently.\n' +
+      'Only the final lemma metadata transaction uses a shared lock.');
     return;
   }
-  let slot;
   try {
     if (options.rebuild) {
       await rebuild();
@@ -1002,7 +1043,6 @@ async function main() {
       if (!name) throw new UsageError('no lean file provided');
       const candidate = path.resolve(ROOT, name);
       if (!fs.existsSync(candidate)) throw new UsageError('file not found: ' + candidate);
-      slot = acquirePruneLock();
       await processFile(fs.realpathSync(candidate), options);
     }
   } catch (err) {
@@ -1013,7 +1053,6 @@ async function main() {
     }
     process.exitCode = 1;
   } finally {
-    if (slot != null) fs.closeSync(slot);
     await connection?.end();
   }
 }

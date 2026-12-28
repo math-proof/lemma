@@ -26,5 +26,5 @@ noncomputable def retraction_map
     (A : SimplicialComplex V)
     (hA : A ∈ b.apartmentSystem.apartments)
     (C : Finset V) (hC_A : C ∈ A.faces) (hC_max : A.IsMaximal C) : V → V :=
-  Classical.choose (exists_canonical_retraction b A hA C hC_max)
+  Classical.choose (AptFoldingFromRetraction.exists_canonical_retraction hA hC_max)
 

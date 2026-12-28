@@ -13,7 +13,10 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Order.RelClasses
 public import Mathlib.Data.Matrix.Basic
-public import Structure.v1.Atlas.Buildings.code.SphericalBuilding.GLn.Part3
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLn.Part2
+public import Structure.GLnBuilding.Apartment.SubspaceFlag.All_IsCompatible
+public import Structure.GLnBuilding.IsBuilding.All_Imp_ImpEqLengthChain_Sub_2Any_And_And_And_AndAll_In_ChainAndAllS.All_Any_AndAllS_IsCompatible.All_Function_Function_Imp_Imp_Imp_Imp_Any_AndBijective_AndAll_FunctionIsCompatibleS
+public import Structure.GLnBuilding.GLnBNPairData.SubspaceFlag.IsChamber.Frame.SetMatrix_Fin.SetMatrix_Fin
 
 @[expose] public section
 

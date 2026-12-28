@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyClose.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompressLib.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
@@ -34,7 +39,7 @@ variable [Fintype α]
 
 
 lemma fwt_eq_pweight_supportCfg (w : α → Bool → ℝ) (S : Finset α) :
-    fwt w S = pweight w (supportCfg S) := rfl
+    fwt w S = pweight w (supportCfg S) := by rfl
 
 
 theorem fmarg_eq_wprob_familyEvent (w : α → Bool → ℝ) (𝒜 : Finset (Finset α)) :

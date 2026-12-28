@@ -16,7 +16,8 @@ public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.ArnoldConjecture
 public import Class.HasH1Injectivity.FunctionNat.Type.DifferentialFormSpace.SymplecticManifold.CompactLagrangian
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part3
+public import Class.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds
+public import Structure.Form01.Nat1.Nat1.All_EqΙSInst
 
 @[expose] public section
 

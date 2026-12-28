@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.CombinatorialOptimization.code.Flow.LargeAugPath
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -14,7 +15,6 @@ namespace NetworkFlow
 /--
 [isMaxFlow_of_noAugmentingPath](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowAugPath.lean)
 -/
-@[path]
 lemma isMaxFlow_of_noAugmentingPath
   [Fintype V]
   [DecidableEq V]
@@ -25,9 +25,9 @@ lemma isMaxFlow_of_noAugmentingPath
 -- imply
   IsMaxFlow N fl := by
 -- proof
-  obtain ⟨C, hC⟩ := max_flow_min_cut N fl hmax
+  obtain ⟨C, hC⟩ := max_flow_min_cut hmax
   intro fl'
-  calc flowValue N fl' ≤ cutCapacity N C := flow_le_cut N fl' C
+  calc flowValue N fl' ≤ cutCapacity N C := flow_le_cut
     _ = flowValue N fl := hC.symm
 
 end NetworkFlow
@@ -37,7 +37,6 @@ namespace NetworkFlow
 /--
 [general_path_augment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowAugPath.lean)
 -/
-@[path]
 lemma general_path_augment
   [Fintype V]
   [DecidableEq V]
@@ -306,7 +305,6 @@ namespace NetworkFlow
 /--
 [multi_hop_augment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowAugPath.lean)
 -/
-@[path]
 lemma multi_hop_augment
   [Fintype V]
   [DecidableEq V]
@@ -327,8 +325,8 @@ lemma multi_hop_augment
 -- proof
   have hreach := Relation.TransGen.to_reflTransGen htrans
   obtain ⟨l, hne_l, hchain_l, hnodup_l, hhead_l, hlast_l, hlen_l⟩ :=
-    exists_nodup_chain (resAdj' N fl) N.s N.t N.s_ne_t hreach
-  exact general_path_augment N fl l hne_l hchain_l hnodup_l hlen_l hhead_l hlast_l
+    exists_nodup_chain (resAdj' N fl) N.s_ne_t hreach
+  exact general_path_augment hne_l hchain_l hnodup_l hlen_l hhead_l hlast_l
 
 end NetworkFlow
 
@@ -337,10 +335,7 @@ namespace NetworkFlow
 /--
 [augment_along_residual_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowAugPath.lean)
 -/
-@[path]
 lemma augment_along_residual_path
-  [Fintype V]
-  [DecidableEq V]
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -504,7 +499,7 @@ lemma augment_along_residual_path
               Finset.mem_univ, if_true]
           linarith
     ·
-      exact multi_hop_augment N fl htrans c hsc hne hct d hsd hdt hds
+      exact multi_hop_augment htrans hsc hne hct hsd hdt hds
 
 end NetworkFlow
 
@@ -513,7 +508,6 @@ namespace NetworkFlow
 /--
 [exists_better_flow_of_resReachable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowAugPath.lean)
 -/
-@[path]
 lemma exists_better_flow_of_resReachable
   [Fintype V]
   [DecidableEq V]
@@ -524,7 +518,7 @@ lemma exists_better_flow_of_resReachable
 -- imply
   ∃ fl' : STFlow N, flowValue N fl < flowValue N fl' :=
 -- proof
-  augment_along_residual_path N fl hreach
+  augment_along_residual_path hreach
 
 end NetworkFlow
 
@@ -533,7 +527,6 @@ namespace NetworkFlow
 /--
 [isMaxFlow_iff_noAugmentingPath](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowAugPath.lean)
 -/
-@[path]
 lemma isMaxFlow_iff_noAugmentingPath
   [Fintype V]
   [DecidableEq V]
@@ -545,11 +538,11 @@ lemma isMaxFlow_iff_noAugmentingPath
   constructor
   ·
     intro hmax hreach
-    obtain ⟨fl', hfl'⟩ := exists_better_flow_of_resReachable N fl hreach
+    obtain ⟨fl', hfl'⟩ := exists_better_flow_of_resReachable hreach
     have := hmax fl'
     linarith
   ·
-    exact isMaxFlow_of_noAugmentingPath N fl
+    exact isMaxFlow_of_noAugmentingPath
 
 end NetworkFlow
 

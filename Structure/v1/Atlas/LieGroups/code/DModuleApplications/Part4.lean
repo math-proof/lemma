@@ -17,6 +17,7 @@ public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 public import Class.v1.Atlas.LieGroups.code.DModuleApplications
+public import Structure.HCGKModule.Type.AddCommGroupCarrier.ModuleComplexCarrier.LieRingModule𝔤_Carrier.LieModuleComplex𝔤_Carrier.MulActionK_Carrier.FunctionZUg_Complex
 
 
 public noncomputable section
@@ -68,14 +69,5 @@ attribute [instance] HarishChandraData.commRingZ
 attribute [instance] HarishChandraData.algebraZ
 
 attribute [instance] HarishChandraData.dotActionW
-
-structure HCGKModule (D : HarishChandraData) where
-  carrier : Type*
-  [addCommGroup : AddCommGroup carrier]
-  [module : Module ℂ carrier]
-  [lieRingModule : LieRingModule D.𝔤 carrier]
-  [lieModule : LieModule ℂ D.𝔤 carrier]
-  [mulAction : MulAction D.K carrier]
-  χ : D.Z_Ug →ₐ[ℂ] ℂ
 
 end

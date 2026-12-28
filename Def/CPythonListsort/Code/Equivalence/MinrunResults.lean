@@ -5,7 +5,8 @@ module
 public import Def.CPythonListsort.Code.Equivalence.Minrun.Part2
 public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
 public import Mathlib
-public import Structure.CPythonListsort.Code.Equivalence.MinrunResults.Part2
+public import Theorem.CPythonListsort.Code.Equivalence.MinrunResults
+public import Structure.CPythonListsort.MinrunSpecTrace.ListNat.Nat
 
 @[expose] public section
 

@@ -16,7 +16,10 @@ public import Instance.ClosedUnderAdd.Return_times
 public import Instance.StochasticVec.VecMul
 public import Instance.StochasticVec.Type.uniform_distribution
 public import Abbrev.Analysis.InnerProductSpace.EuclideanVec
-public import Structure.Dynamics.ActorCritic.Part3
+public import Def.Dynamics.ActorCritic.Part3
+public import Structure.IsGlobalAttractor.IsCompact.Subset_Phase_spaceData.Invariant.All_FunctionPhaseBoundedData_Attracts
+public import Structure.SolvesActorBoxEquation.All_ContinuousFun.All_ContinuousFun.All_HasDerivAt_MulMul_Add
+public import Structure.ForwardSolvesActorBoxEquation.All_ContinuousFun.All_ContinuousFun.All_FunctionLe0_HasDerivWithinAt_MulMul_Add
 
 @[expose] public section
 

@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part2
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part2
 open Finset Matrix Polynomial
@@ -49,7 +55,7 @@ theorem sixVertexMarkedPairMultiplicity_nonneg
     (homega : omega.IceRule) (heta : eta.IceRule) (k : Nat) :
     0 <= sixVertexMarkedPairMultiplicity omega eta k := by
   unfold sixVertexMarkedPairMultiplicity
-  apply Polynomial.coeffNonnegative_mul
+  refine Polynomial.coeffNonnegative_mul (p := sixVertexTorusMarkedWeight omega) (q := sixVertexTorusMarkedWeight eta) ?_ ?_ k
   · rw [sixVertexTorusMarkedWeight_eq_pow omega homega]
     exact Polynomial.coeffNonnegative_pow
       Polynomial.coeffNonnegative_two_add_X _

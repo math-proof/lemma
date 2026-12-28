@@ -10,7 +10,13 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.TensorCategories.code.Twists.Part2
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorsCohomology
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
+public import Def.v1.Atlas.TensorCategories.code.MonoidalFunctorsCohomology.Part5
+public import Def.v1.Atlas.TensorCategories.code.Twists.Part4
+public import Structure.MonoidalEquiv.Equivalence.Monoidal.Monoidal.IsMonoidal
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Twists
 
 @[expose] public section

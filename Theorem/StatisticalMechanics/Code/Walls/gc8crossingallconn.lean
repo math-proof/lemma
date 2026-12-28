@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Walls.gc8crossingallconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Switching.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingDichotomy.Part2
@@ -38,7 +41,7 @@ variable {ι V : Type*} [DecidableEq ι] [Fintype ι] [DecidableEq V] [Fintype V
 
 
 theorem gc8_caseB_eq_swap (ends : ι → Sym2 V) (o x y g : V) (m : Finset ι) :
-    gc8_caseB ends o x y g m = gc8_caseA ends o y x g m := rfl
+    gc8_caseB ends o x y g m = gc8_caseA ends o y x g m := by simp only [gc8_caseA, gc8_caseB]
 
 
 theorem gc8_four_marks_even (o x y : V) (hox : o ≠ x) (hoy : o ≠ y) (hxy : x ≠ y) :

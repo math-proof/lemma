@@ -15,6 +15,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
 public import Instance.v1.Atlas.ArithmeticGeometry.code.CurveTheory
+public import Structure.ArithmeticGeometry.FunctionField_k.DVROfFunctionField.ValuationSubring.All_InAlgebraMap.IsDiscreteValuationRingValRing.IsFractionRingValRing
 
 
 public noncomputable section
@@ -41,12 +42,6 @@ variable {k : Type*} [Field k]
 variable {F₁ : Type*} {F₂ : Type*} [Field F₁] [Field F₂]
 
 section Lemma18_11_Helpers
-
-structure DVROfFunctionField (k F : Type*) [Field k] [Field F] [Algebra k F] where
-  valRing : ValuationSubring F
-  contains_k : ∀ (a : k), algebraMap k F a ∈ valRing
-  isDVR : IsDiscreteValuationRing valRing
-  isFractionRing : IsFractionRing valRing F
 
 end Lemma18_11_Helpers
 end FunctionField_k

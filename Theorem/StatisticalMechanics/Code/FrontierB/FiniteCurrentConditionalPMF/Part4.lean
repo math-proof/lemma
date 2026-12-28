@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part3
 open MeasureTheory
@@ -54,5 +57,6 @@ theorem tsum_ofReal_fintypeParityKernel
   apply Fintype.prod_equiv e
   intro i
   simp [E, e, U]
+  rfl
 
 end StatMech.FrontierB

@@ -17,6 +17,7 @@ public import Theorem.v1.Atlas.ArithmeticGeometry.code.PadicElliptic
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeierstrassValBound
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part3
 open WeierstrassCurve
+open scoped Classical
 
 
 public section

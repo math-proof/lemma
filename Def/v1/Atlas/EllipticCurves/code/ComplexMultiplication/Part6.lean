@@ -38,6 +38,7 @@ def IsEvenFunction (f : ℂ → ℂ) : Prop :=
   ∀ z : ℂ, f (-z) = f z
 
 variable (L : ComplexLattice)
+open scoped Polynomial
 
 /-- $\wp_{L_2}(\alpha z)$ is a *rational function in $\wp_{L_1}(z)$*: there exist
 polynomials $u, v$ with $v \neq 0$ such that $v(\wp_{L_1}(z)) \wp_{L_2}(\alpha z) =

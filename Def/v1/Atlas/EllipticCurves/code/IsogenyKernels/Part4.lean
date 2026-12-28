@@ -20,7 +20,7 @@ public import Theorem.v1.Atlas.EllipticCurves.code.IsogenyKernels.Part3
 
 open Polynomial
 
-variable {E : ShortWeierstrassCurve k}
+variable {k : Type*} [Field k] {E : ShortWeierstrassCurve k}
 
 
 namespace VeluOddData

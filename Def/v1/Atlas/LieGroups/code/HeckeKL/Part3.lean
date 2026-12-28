@@ -29,6 +29,7 @@ attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
 def HeckeAlgebra.ofScalar (C : CoxeterGroupData) (a : HeckeCoeffRing) : HeckeAlgebra C :=
   Finsupp.single 1 a
 
+@[expose]
 def heckeAlgebraMap (C : CoxeterGroupData) : HeckeCoeffRing →+* HeckeAlgebra C where
   toFun r := Finsupp.single 1 r
   map_one' := rfl

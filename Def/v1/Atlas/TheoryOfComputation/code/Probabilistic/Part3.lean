@@ -17,7 +17,8 @@ public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Structure.v1.Atlas.TheoryOfComputation.code.Probabilistic.Part3
+public import Inductive.v1.Atlas.TheoryOfComputation.code.Probabilistic
+public import Structure.Probabilistic.BranchingProgram.Nat.Lt0NumNodes.FunctionFin_BPNode_NumNodes
 
 @[expose] public section
 

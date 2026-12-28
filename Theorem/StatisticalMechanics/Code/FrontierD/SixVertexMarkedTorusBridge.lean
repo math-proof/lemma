@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalMarkedDisagreementSwitch
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexLocalMarkedDisagreementSwitch
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorTransferBridge.Part2
 public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge

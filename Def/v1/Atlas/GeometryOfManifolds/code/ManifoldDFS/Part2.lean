@@ -102,3 +102,16 @@ noncomputable def termB {p : ℕ} (α : ManifoldΩ I M (p + 1))
 
 end TermB
 end ManifoldWedgeHelpers
+
+/-- The differential-form-space structure on a smooth manifold modelled on `(E, H, I)`,
+bundling `manifoldD`, `manifoldIota`, `manifoldFMul` and `manifoldWedge1`. -/
+noncomputable def manifoldDFS
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H]
+    (_I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] :
+    DifferentialFormSpace
+      (fun p => M → (E [⋀^Fin p]→L[ℝ] ℝ)) (M → E) := by
+  -- upstream gap: the invariant exterior derivative on `ManifoldΩ I M` and the
+  -- verification of the `DifferentialFormSpace` axioms (Cartan formula, `d² = 0`,
+  -- nondegeneracy of `ι`) are not yet constructed in Def/Theorem scope.
+  sorry

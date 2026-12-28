@@ -12,7 +12,6 @@ namespace SimpleGraph
 /--
 [square_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 theorem square_mono
   {G H : SimpleGraph V}
 -- given
@@ -31,7 +30,6 @@ namespace SimpleGraph
 /--
 [IsHamiltonian.square_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 theorem IsHamiltonian.square_mono
   [Fintype V] [DecidableEq V]
   {G H : SimpleGraph V}
@@ -50,7 +48,6 @@ namespace SimpleGraph
 /--
 [isChain_square_of_isChain_cons_cons](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 theorem isChain_square_of_isChain_cons_cons
   {G : SimpleGraph V}
   {u w v : V}
@@ -76,7 +73,6 @@ namespace SimpleGraph
 /--
 [IsHamiltonian.square_of_cyclic_list](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 theorem IsHamiltonian.square_of_cyclic_list
   [Fintype V] [DecidableEq V]
   {G : SimpleGraph V}
@@ -91,7 +87,7 @@ theorem IsHamiltonian.square_of_cyclic_list
 -- imply
   G.square.IsHamiltonian := by
 -- proof
-  apply HamiltonianCycle G.square l hne hclosed
+  apply HamiltonianCycle (G := G.square) (l := l) hne hclosed
   · exact hsteps
   · exact hnodup
   · exact hmem
@@ -102,7 +98,6 @@ end SimpleGraph
 /--
 [eq_square_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 theorem eq_square_iff
   {G H : SimpleGraph V} :
 -- imply
@@ -122,7 +117,6 @@ namespace SimpleGraph
 /--
 [IsVertexConnected.four_le_square_degree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 theorem IsVertexConnected.four_le_square_degree
   [Fintype V]
   {G : SimpleGraph V} [DecidableRel G.square.Adj]
@@ -134,7 +128,7 @@ theorem IsVertexConnected.four_le_square_degree
   4 ≤ G.square.degree v := by
 -- proof
   classical
-  have hdeg : 2 ≤ G.degree v := hG.two_le_degree v
+  have hdeg : 2 ≤ G.degree v := hG.two_le_degree (v := v)
   by_contra hfour
   have hsdeg : G.square.degree v ≤ 3 := by omega
   set N := G.neighborFinset v with hNdef
@@ -150,7 +144,7 @@ theorem IsVertexConnected.four_le_square_degree
   have hTcard : T.card < 2 := by
     rw [hTdef, Finset.card_sdiff_of_subset hNS, hNcard, hScard]
     omega
-  have hdel := hG.connected_induce_compl T hTcard
+  have hdel := hG.connected_induce_compl (S := T) hTcard
   have hvS : v ∉ S := by
     rw [hSdef, mem_neighborFinset]
     exact G.square.loopless.1 v
@@ -218,7 +212,6 @@ end SimpleGraph
 /--
 [square_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 private theorem square_adj_eq
   {G : SimpleGraph V}
   {u v : V} :
@@ -230,7 +223,6 @@ private theorem square_adj_eq
 /--
 [Connected.square](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Square.lean)
 -/
-@[path]
 private theorem Connected_square_eq
   {G : SimpleGraph V}
 -- given

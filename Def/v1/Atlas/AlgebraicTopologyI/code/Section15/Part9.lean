@@ -4,11 +4,13 @@ public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.UnitInterval
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section15.Part5
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section15.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section15.Part7
 open Topology
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section15.lean -/
 /-
@@ -22,13 +24,13 @@ namespace SphereInfty
 
 /-- The constant continuous map from $S^{\infty}$ to itself sending every point
 to the basepoint $e_1$. -/
-def constE1 : C(Sphere, Sphere) :=
+noncomputable def constE1 : C(Sphere, Sphere) :=
   ContinuousMap.const _ ⟨e1, e1_mem_sphere_set⟩
 
 
 /-- A homotopy on $S^{\infty}$ from the shift map $T$ to the identity, obtained
 by normalizing the straight-line family `v_id_T`. -/
-def homotopy_T_to_id : ContinuousMap.Homotopy TOnSphere (ContinuousMap.id Sphere) where
+noncomputable def homotopy_T_to_id : ContinuousMap.Homotopy TOnSphere (ContinuousMap.id Sphere) where
   toFun p := normalizeToSphere (v_id_T p) (v_id_T_ne_zero p) (v_id_T_mem_RInfty p)
   continuous_toFun :=
     (continuous_normalize_comp v_id_T continuous_v_id_T v_id_T_ne_zero).subtype_mk _
@@ -47,7 +49,7 @@ def homotopy_T_to_id : ContinuousMap.Homotopy TOnSphere (ContinuousMap.id Sphere
 
 /-- A homotopy on $S^{\infty}$ from the constant map at $e_1$ to the shift map
 $T$, obtained by normalizing the straight-line family `v_T_e1`. -/
-def homotopy_e1_to_T : ContinuousMap.Homotopy constE1 TOnSphere where
+noncomputable def homotopy_e1_to_T : ContinuousMap.Homotopy constE1 TOnSphere where
   toFun p := normalizeToSphere (v_T_e1 p) (v_T_e1_ne_zero p) (v_T_e1_mem_RInfty p)
   continuous_toFun :=
     (continuous_normalize_comp v_T_e1 continuous_v_T_e1 v_T_e1_ne_zero).subtype_mk _

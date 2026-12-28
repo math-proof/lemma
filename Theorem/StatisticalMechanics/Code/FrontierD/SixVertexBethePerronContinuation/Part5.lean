@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.Analytic.Uniqueness
@@ -26,16 +30,10 @@ theorem sixVertexNoAdjacentInfinityGraph_adjMatrix :
       sixVertexNoAdjacentTransferInfinity N n := by
   classical
   ext x y
-  by_cases hxy : x = y
-  · subst y
-    simp [sixVertexNoAdjacentInfinityGraph, SimpleGraph.induce,
-      sixVertexInfinityGraph, sixVertexNoAdjacentTransferInfinity,
-      sixVertexSectorTransferInfinity]
-  · have hval : x.1 ≠ y.1 := fun h => hxy (Subtype.ext h)
-    simp [sixVertexNoAdjacentInfinityGraph, SimpleGraph.induce,
-      sixVertexInfinityGraph, sixVertexNoAdjacentTransferInfinity,
-      sixVertexSectorTransferInfinity, hxy, hval]
-    rfl
+  rw [SimpleGraph.adjMatrix_apply]
+  simp [sixVertexNoAdjacentInfinityGraph, SimpleGraph.induce, SimpleGraph.comap,
+    sixVertexInfinityGraph, sixVertexNoAdjacentTransferInfinity, sixVertexSectorTransferInfinity]
+  congr 1
 
 end
 end StatMech.FrontierD

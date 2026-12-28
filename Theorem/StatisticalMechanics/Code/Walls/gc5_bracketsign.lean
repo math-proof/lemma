@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.TwoCurrentProbBound
+import all Def.StatisticalMechanics.Code.Walls.gc5_bracketsign
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.EnsembleGHS
 public import Def.StatisticalMechanics.Code.Walls.gc5_bracketsign
@@ -88,7 +90,8 @@ theorem gc5_bracket_sign_ensemble (β : ℝ) (J : Sym2 V → ℝ) (hβ : 0 ≤ �
 theorem gc5_bracket_eq_headline (β : ℝ) (J : Sym2 V → ℝ) (M : Finset (Current V)) (B : Finset V)
     (o x y : V) (μ : ℝ) :
     gc5_bracket μ (tcp_allConnProb G β J M B o x y)
-      = -2 * μ * tcp_allConnProb G β J M B o x y := rfl
+      = -2 * μ * tcp_allConnProb G β J M B o x y := by
+  simp [gc5_bracket]
 
 
 theorem gc5_bracket_at_one (μ : ℝ) : gc5_bracket μ 1 = -2 * μ := by

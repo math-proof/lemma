@@ -21,7 +21,8 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Data.Nat.Totient
-public import Structure.v1.Atlas.NumberTheoryI.code.ArithmeticFunctions.Part3
+public import Abbrev.v1.Atlas.NumberTheoryI.code.ArithmeticFunctions
+public import Structure.ArithFunc.IsTotallyMultiplicative.Eq_1.All_Eq_Mul
 
 @[expose] public section
 

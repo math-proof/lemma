@@ -14,7 +14,6 @@ namespace CM8
 /--
 [unitSphereArea_three](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem unitSphereArea_three :
 -- imply
   unitSphereArea 3 = 4 * Real.pi := by
@@ -39,7 +38,6 @@ namespace CM8
 /--
 [FundSolN_eq_Phi3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem FundSolN_eq_Phi3 :
 -- imply
   ∀ [inst : Fact (2 ≤ 3)] (x : Fin 3 → ℝ), @FundSolN 3 inst x = Phi3 x := by
@@ -57,7 +55,6 @@ namespace CM8
 /--
 [FundSolN_norm_on_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem FundSolN_norm_on_sphere
   {n : ℕ}
   [Fact (2 ≤ n)]
@@ -110,7 +107,6 @@ namespace CM8
 /--
 [sup_sphere_oscillation_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem sup_sphere_oscillation_tendsto_zero
   {n : ℕ}
   [Fact (2 ≤ n)]
@@ -156,7 +152,6 @@ namespace CM8
 /--
 [surfaceIntegral_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem surfaceIntegral_eq
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
@@ -173,7 +168,6 @@ namespace CM8
 /--
 [surfaceIntegral_congr_frontier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem surfaceIntegral_congr_frontier
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
@@ -193,7 +187,6 @@ namespace CM8
 /--
 [volume_integral_G_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
-@[path]
 public theorem volume_integral_G_decomp
   {n : ℕ}
   [Fact (2 ≤ n)]
@@ -213,7 +206,6 @@ public theorem volume_integral_G_decomp
     ring
   simp_rw [h_integrand]
   rw [MeasureTheory.integral_sub hPhi_int hcorr_int]
-/-- Differentiability of $z \mapsto \Phi(x - z)$ at any point $\sigma$. -/
 
 end CM8
 

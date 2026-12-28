@@ -169,6 +169,7 @@ end SimpleGraph
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- The cycle-edge index anchored at a vertex when the two arcs from zero to `k` are
 oriented away from zero. -/

@@ -24,13 +24,7 @@ public import Instance.v1.Atlas.TheoryOfComputation.code.Decidability.Part2
 
 namespace Decidability
 
-namespace TuringMachine
-
-variable {Γ : Type}
-
-namespace TuringMachine
-
-variable {Γ : Type}
+open _root_.TuringMachine
 
 /-- Map a piece of raw TM data to its language. If `qAccept = qReject` (ill-formed data) the
 language is empty; otherwise it is the language of the corresponding `TM`. -/
@@ -41,6 +35,4 @@ noncomputable def tmDescToLang (Γ : Type) [DecidableEq Γ] :
       (TM.mk blank ∅ (Set.notMem_empty _) δ q₀ qAccept qReject h : TM (Fin n) Γ).language
     else ∅
 
-end TuringMachine
-end TuringMachine
 end Decidability

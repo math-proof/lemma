@@ -6,14 +6,13 @@ public import Theorem.v1.Atlas.Buildings.code.Building.VertexActionHelper
 
 public section
 
-open ChamberComplex
+open ChamberComplex Folding.ReversibleFolding
 open scoped Classical
 
 
 /--
 [wallReflection_maps_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/VertexActionHelper.lean)
 -/
-@[path]
 lemma wallReflection_maps_chamber
   [DecidableEq V]
   {X : ChamberComplex V}

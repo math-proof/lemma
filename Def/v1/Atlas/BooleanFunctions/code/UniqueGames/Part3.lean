@@ -20,7 +20,8 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Algebra.BigOperators.Field
 public import Def.v1.Atlas.BooleanFunctions.code.PCP.Part5
 public import Theorem.v1.Atlas.BooleanFunctions.code.MISBound
-public import Structure.v1.Atlas.BooleanFunctions.code.UniqueGames.Part2
+public import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part2
+public import Structure.UniqueGames.NonBipartiteUniqueGame.FinsetProd.Function_Function_PermFin.Nat.All_EqCardFilterEdgesFun_Eq1
 
 @[expose] public section
 

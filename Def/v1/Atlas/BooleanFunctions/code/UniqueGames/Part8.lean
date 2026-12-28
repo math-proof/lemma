@@ -20,7 +20,8 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Algebra.BigOperators.Field
 public import Def.v1.Atlas.BooleanFunctions.code.PCP.Part5
 public import Theorem.v1.Atlas.BooleanFunctions.code.MISBound
-public import Structure.v1.Atlas.BooleanFunctions.code.UniqueGames.Part4
+public import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part7
+public import Structure.MaxCut.MaxCutInstance.FinsetProd.All_In_Edges
 
 @[expose] public section
 

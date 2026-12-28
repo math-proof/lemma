@@ -18,7 +18,9 @@ public import Mathlib.Data.Fintype.Prod
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Notation.v1.Atlas.TheoryOfComputation.code.Reductions
-public import Structure.v1.Atlas.TheoryOfComputation.code.Decidability.Part7
+public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part10
+public import Instance.Decidable.Accepts
+public import Structure.Decidability.TuringMachine.ELBA.LBAMachineDesc.Type.DecidableEq.Fintype.LBATuringMachine
 
 @[expose] public section
 
@@ -30,7 +32,7 @@ variable {Γ : Type}
 
 namespace ELBA
 
-open TuringMachine
+open _root_.TuringMachine
 
 variable {Γ : Type}
 

@@ -1,4 +1,16 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part8
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalReduction
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalReduction.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part8
 open Finset Matrix

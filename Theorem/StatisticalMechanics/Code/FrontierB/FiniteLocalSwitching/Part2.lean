@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteLocalSwitching.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentPairCylinders.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part4
 public import Def.StatisticalMechanics.Code.FrontierB.FiniteLocalSwitching.Part2

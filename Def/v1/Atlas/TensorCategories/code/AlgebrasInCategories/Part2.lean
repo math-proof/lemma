@@ -13,7 +13,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Mon_
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
-public import Structure.v1.Atlas.TensorCategories.code.AlgebrasInCategories.Part3
+public import Def.v1.Atlas.TensorCategories.code.AlgebrasInCategories
+public import Structure.CategoryTheory.RightMod_.Hom.X.GgEqGgActMod_HomHom
 
 @[expose] public section
 

@@ -1,7 +1,15 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.K0Bimodule.Part5
+public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
+public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
+public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Algebra.Group.Opposite
+public import Theorem.v1.Atlas.TensorCategories.code.K0Bimodule.Part3
+public import Instance.SMul.GrRingOf.K0GroupLemmas
+public import Instance.SMul.GrRingOf.K0GroupRightLemmas
+public import Instance.Module.GrRingOf.Op.K0Group
+public import Instance.SMulCommClass.GrRingOf.GrRingOf.Op.K0Group
 open Finset FusionRing FusionRing.K0Group
 
 

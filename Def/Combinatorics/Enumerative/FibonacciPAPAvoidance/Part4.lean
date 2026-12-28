@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Push
 public import Theorem.Combinatorics.Enumerative.FibonacciPAPAvoidance.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/FibonacciPAPAvoidance.lean -/
 namespace MetaMathlibExt

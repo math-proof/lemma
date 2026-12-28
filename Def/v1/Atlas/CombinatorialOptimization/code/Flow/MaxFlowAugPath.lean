@@ -22,6 +22,7 @@ namespace NetworkFlow
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+@[expose]
 def IsPathEdge (l : List V) (u v : V) : Prop :=
   ∃ i : Fin (l.length - 1), l[i.val]'(by omega) = u ∧ l[i.val + 1]'(by omega) = v
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardRibbonIdentification.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardFormanProduct
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialCellularRibbonDuality.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardRibbonIdentification.Part5

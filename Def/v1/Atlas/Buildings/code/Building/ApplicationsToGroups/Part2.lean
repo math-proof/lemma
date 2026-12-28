@@ -17,7 +17,8 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Order.Filter.AtTopBot.Group
 public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Structure.v1.Atlas.Buildings.code.Building.ApplicationsToGroups.Part2
+public import Def.v1.Atlas.Buildings.code.Building.ApplicationsToGroups
+public import Structure.ParabolicSubgroupAtInfinity.BNPair.Subgroup.IsParabolicBnpairSubgroup
 
 @[expose] public section
 

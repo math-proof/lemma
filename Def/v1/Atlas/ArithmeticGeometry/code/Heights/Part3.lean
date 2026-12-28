@@ -23,7 +23,6 @@ open Height MvPolynomial
 
 namespace AbsoluteHeight
 
-variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Empty.Finite ι]
 
 attribute [instance] TwoIsogenyData.instAddCommGroup
 
@@ -51,11 +50,19 @@ noncomputable def descentMapRaw (a b : ℚ) (hdisc : a ^ 2 - 4 * b ≠ 0) :
     else
       Additive.ofMul (QuotientGroup.mk' (Subgroup.square ℚˣ) (Units.mk0 x hx))
 
+end AbsoluteHeight
+
+namespace CanonicalHeight
+
+open Filter
+
+variable {E : Type*} [AddCommGroup E]
+
 def canonicalHeightSeq (h : E → ℝ) (P : E) (n : ℕ) : ℝ :=
   h ((2 ^ n : ℤ) • P) / (4 : ℝ) ^ n
 
 def canonicalHeight (h : E → ℝ) (P : E) : ℝ :=
   limUnder atTop (canonicalHeightSeq h P)
 
-end AbsoluteHeight
+end CanonicalHeight
 end

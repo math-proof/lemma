@@ -1,4 +1,5 @@
 module
+public import Class.v1.Atlas.AlgebraicTopologyI.code.Section30
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section30.Part4
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section30
 public import Mathlib.Topology.Basic
@@ -34,7 +35,7 @@ witnesses are presented as compact subsets of the complement of
 `compact_subset_complement_eventually_aux`. -/
 def ColimitDataForDecreasingCompact.ofManifold
     {M : Type*} [TopologicalSpace M]
-    (n : ℕ) [AlgebraicTopologyI.TopologicalManifold n M]
+    (n : ℕ) [SymmetricBilinearForms.TopologicalManifold n M]
     (A : ℕ → Set M)
     (hA_compact : ∀ i, IsCompact (A i))
     (hA_decreasing : ∀ i, A (i + 1) ⊆ A i)

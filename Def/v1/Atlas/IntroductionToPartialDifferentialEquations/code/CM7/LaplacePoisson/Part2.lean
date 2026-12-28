@@ -20,7 +20,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.Tactic
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM9.PoissonHarnackLiouville
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM9.PoissonHarnackLiouville
-public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplacePoisson.Part2
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplacePoisson
+public import Structure.LaplacePoisson.GreenFunctionLP.FunctionFunctionS_Real.IsOpen.All_Eq_0.All_FunctionContDiffReal2_FunctionHasCompactSupport_Imp_EqIntegral_Mul_LaplacianLP.All_DifferentiableAtReal.All_DifferentiableAtRealFun_FundamentalSolution_Sub.All_FunctionIsBounded_IntegrableOnFun_Mul.All_FunctionIsBounded_IntegrableOnFun_MulFundamentalSolution_Sub.All_IntegrableOn_Frontier_SurfaceMeasure.All_IntegrableOnFun_Mul_NormalDerivLP_Fun_FundamentalSolution_Sub
 
 @[expose] public section
 
@@ -62,6 +63,11 @@ $\nu(\sigma) = (\sigma - p)/R$ for $\sigma$ on the sphere of radius $R$ about $p
 def normalDerivE {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n)))
     (f : EuclideanSpace ℝ (Fin n) → ℝ) (σ : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∑ i : Fin n, fderiv ℝ f σ (EuclideanSpace.single i 1) * outwardUnitNormalE Ω σ i
+
+/-- Opaque surface (Hausdorff) measure on $\partial\Omega \subseteq$
+`EuclideanSpace ℝ (Fin n)`. -/
+opaque surfaceMeasureE {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n))) :
+    Measure (EuclideanSpace ℝ (Fin n))
 
 /-- Surface integral $\int_{\partial \Omega} f\,dS$ on `EuclideanSpace`. -/
 def surfaceIntegralE {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n)))

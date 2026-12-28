@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Walls.bc3_distinctwitnessclusters
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.PrivateArmProve.Part2

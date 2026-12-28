@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.Magnetization.Part3
+import all Def.StatisticalMechanics.Code.Ising.PeierlsOuterContour
+import all Def.StatisticalMechanics.Code.IsingFK.BetacPc
+import all Def.StatisticalMechanics.Code.IsingFK.BetacPc.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.EsInfinite
+import all Def.StatisticalMechanics.Code.IsingFK.Q2.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.OuterContourWindingClose.Part3
 public import Theorem.StatisticalMechanics.Code.IsingFK.HisingBoxClose.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcUpperUncond.Part4

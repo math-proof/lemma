@@ -5,7 +5,7 @@ public import Theorem.Combinatorics.Enumerative.QBinomialFormulas.Part4
 open Polynomial Finset BigOperators
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

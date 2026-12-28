@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Inequalities.FKG
 public import Theorem.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4

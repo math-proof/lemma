@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationExistence2
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BoxMergeFreeMenger.Part2
 public import Def.StatisticalMechanics.Code.Percolation.TrifurcationExistence2

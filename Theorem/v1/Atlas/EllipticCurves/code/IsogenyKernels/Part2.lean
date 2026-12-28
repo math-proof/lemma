@@ -18,6 +18,7 @@ open Polynomial
 
 public section
 
+variable {k : Type*} [Field k]
 variable {E : ShortWeierstrassCurve k}
 
 

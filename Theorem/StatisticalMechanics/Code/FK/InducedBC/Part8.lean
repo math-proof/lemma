@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InducedBC
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part3
+import all Def.StatisticalMechanics.Code.FK.InducedBC.Part3
+import all Def.StatisticalMechanics.Code.FK.InducedBC.Part6
+import all Def.StatisticalMechanics.Code.FK.InducedBC.Part7
+import all Def.StatisticalMechanics.Code.FK.InducedBC.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -38,13 +45,17 @@ variable {d : ℕ}
 theorem fullComponentMap_inl_mk (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n)))
     (ψ : ConfigSpace (Sym2 (boxVerts d (n+1)))) (x : boxVerts d n) :
     fullComponentMap d n ω ψ (Sum.inl ((innerGraph d n ω ψ).connectedComponentMk x))
-      = (fullGraph d n ω ψ).connectedComponentMk (boxVertIncl d n x) := rfl
+      = (fullGraph d n ω ψ).connectedComponentMk (boxVertIncl d n x) := by
+  unfold fullComponentMap
+  rfl
 
 theorem fullComponentMap_inr_mk (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n)))
     (ψ : ConfigSpace (Sym2 (boxVerts d (n+1)))) (v : boxVerts d (n+1))
     (hv : IsOutsideOnly d n ψ ((outsideGraph d n ψ).connectedComponentMk v)) :
     fullComponentMap d n ω ψ (Sum.inr ⟨(outsideGraph d n ψ).connectedComponentMk v, hv⟩)
-      = (fullGraph d n ω ψ).connectedComponentMk v := rfl
+      = (fullGraph d n ω ψ).connectedComponentMk v := by
+  unfold fullComponentMap
+  rfl
 
 
 theorem fullComponentMap_injective (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n)))

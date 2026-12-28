@@ -18,7 +18,10 @@ public import Mathlib.Algebra.Lie.Killing
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
-public import Structure.v1.Atlas.LieGroups.code.UnivEnvelopingAction.Part2
+public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
+public import Theorem.Complex.IsStronglyContinuousToMonoidHom
+public import Def.v1.Atlas.LieGroups.code.UnivEnvelopingAction.Part3
+public import Structure.UnivEnvelopingAction.IsKillingDualBasis.All_EqKillingForm.All_Eq_Sum_SMulKillingForm.All_Eq_Sum_SMulKillingForm
 
 @[expose] public section
 

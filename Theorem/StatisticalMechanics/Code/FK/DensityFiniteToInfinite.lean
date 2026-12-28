@@ -1,4 +1,12 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.EdgeMarginal
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessClose
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull.Part2
+import all Def.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.MonotoneWeakLimit.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8

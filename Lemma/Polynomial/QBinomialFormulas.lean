@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.QBinomialFormulas.Part7
+import Theorem.Combinatorics.Enumerative.QBinomialBasic.Part4
+import Def.Nat.Partition.Partition
 import Lemma.Polynomial.QBinomialBasic
 open Polynomial
 open Finset
@@ -2379,14 +2380,14 @@ lemma sorted_list_sort_eq (l : List ℕ) (hl : l.SortedGE) :
 
 -- conjugate.parts.card = original Young diagram's rowLen 0
 lemma conjugatePartition_parts_card' (m : ℕ) (p : Nat.Partition m) :
-    (conjugatePartition' m p).parts.card = (partitionToYoungDiagram' m p).rowLen 0 := by
-  unfold conjugatePartition'
+    (Nat.conjugatePartition' m p).parts.card = (partitionToYoungDiagram' m p).rowLen 0 := by
+  unfold Nat.conjugatePartition'
   simp only
   exact transpose_rowLens_length' _
 
 -- If all parts ≤ k, then conjugate has ≤ k parts
 lemma conjugatePartition_parts_card_le' (m k : ℕ) (p : Nat.Partition m)
-    (hp : ∀ i ∈ p.parts, i ≤ k) : (conjugatePartition' m p).parts.card ≤ k := by
+    (hp : ∀ i ∈ p.parts, i ≤ k) : (Nat.conjugatePartition' m p).parts.card ≤ k := by
   rw [conjugatePartition_parts_card']
   unfold partitionToYoungDiagram'
   by_cases hne : p.parts.card = 0
@@ -2409,9 +2410,9 @@ lemma conjugatePartition_parts_card_le' (m k : ℕ) (p : Nat.Partition m)
 
 -- If p has ≤ k parts, then all parts of conjugate are ≤ k
 lemma conjugatePartition_all_parts_le' (m k : ℕ) (p : Nat.Partition m)
-    (hp : p.parts.card ≤ k) : ∀ i ∈ (conjugatePartition' m p).parts, i ≤ k := by
+    (hp : p.parts.card ≤ k) : ∀ i ∈ (Nat.conjugatePartition' m p).parts, i ≤ k := by
   intro i hi
-  unfold conjugatePartition' at hi
+  unfold Nat.conjugatePartition' at hi
   simp only [Multiset.mem_coe] at hi
   have hmax : i ≤ (partitionToYoungDiagram' m p).transpose.rowLen 0 := by
     have hsorted : (partitionToYoungDiagram' m p).transpose.rowLens.SortedGE :=
@@ -2435,19 +2436,19 @@ lemma conjugatePartition_all_parts_le' (m k : ℕ) (p : Nat.Partition m)
 
 -- Conjugation is an involution
 lemma conjugatePartition_involution' (m : ℕ) (p : Nat.Partition m) :
-    conjugatePartition' m (conjugatePartition' m p) = p := by
+    Nat.conjugatePartition' m (Nat.conjugatePartition' m p) = p := by
   apply Nat.Partition.ext
-  have h1 : (conjugatePartition' m (conjugatePartition' m p)).parts =
-            (partitionToYoungDiagram' m (conjugatePartition' m p)).transpose.rowLens := rfl
-  have hconj_parts : (conjugatePartition' m p).parts =
+  have h1 : (Nat.conjugatePartition' m (Nat.conjugatePartition' m p)).parts =
+            (partitionToYoungDiagram' m (Nat.conjugatePartition' m p)).transpose.rowLens := rfl
+  have hconj_parts : (Nat.conjugatePartition' m p).parts =
                      (partitionToYoungDiagram' m p).transpose.rowLens := rfl
-  have hsorted_conj : ((conjugatePartition' m p).parts.sort (· ≥ ·)) =
+  have hsorted_conj : ((Nat.conjugatePartition' m p).parts.sort (· ≥ ·)) =
                       (partitionToYoungDiagram' m p).transpose.rowLens := by
     rw [hconj_parts]
     have hrl_sorted : (partitionToYoungDiagram' m p).transpose.rowLens.SortedGE :=
       (partitionToYoungDiagram' m p).transpose.rowLens_sorted
     exact sorted_list_sort_eq _ hrl_sorted
-  have h2 : partitionToYoungDiagram' m (conjugatePartition' m p) =
+  have h2 : partitionToYoungDiagram' m (Nat.conjugatePartition' m p) =
             (partitionToYoungDiagram' m p).transpose := by
     unfold partitionToYoungDiagram'
     simp only [hsorted_conj]
@@ -2465,18 +2466,18 @@ lemma restricted_card_eq_atMostKParts (n k : ℕ) :
               (Finset.univ.filter (fun p : Nat.Partition n => p.parts.card ≤ k)).card := by
     simp [partitionCountAtMostKParts, Nat.card, Fintype.card_subtype]
   rw [hlhs, hrhs]
-  apply Finset.card_bij (fun p _ => conjugatePartition' n p)
+  apply Finset.card_bij (fun p _ => Nat.conjugatePartition' n p)
   · intro p hp
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
     exact conjugatePartition_parts_card_le' n k p hp
   · intro p1 _ p2 _ heq
-    have h1 : conjugatePartition' n (conjugatePartition' n p1) =
-              conjugatePartition' n (conjugatePartition' n p2) := by rw [heq]
+    have h1 : Nat.conjugatePartition' n (Nat.conjugatePartition' n p1) =
+              Nat.conjugatePartition' n (Nat.conjugatePartition' n p2) := by rw [heq]
     rw [conjugatePartition_involution', conjugatePartition_involution'] at h1
     exact h1
   · intro q hq
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hq ⊢
-    use conjugatePartition' n q
+    use Nat.conjugatePartition' n q
     exact ⟨conjugatePartition_all_parts_le' n k q hq, conjugatePartition_involution' n q⟩
 
 /-- The limit of q-binomial coefficients equals the generating function for
@@ -3196,7 +3197,7 @@ private lemma qbf_conjugatePartition_involution'
   (m : ℕ)
   (p : Nat.Partition m) :
 -- imply
-  conjugatePartition' m (conjugatePartition' m p) = p := by
+  Nat.conjugatePartition' m (Nat.conjugatePartition' m p) = p := by
 -- proof
   apply AlgebraicCombinatorics.QBinomialRec.conjugatePartition_involution' m p
 
@@ -4145,7 +4146,7 @@ private lemma pv_conjugatePartition_parts_card'
   (m : ℕ)
   (p : Nat.Partition m) :
 -- imply
-  (conjugatePartition' m p).parts.card = (partitionToYoungDiagram' m p).rowLen 0 := by
+  (Nat.conjugatePartition' m p).parts.card = (partitionToYoungDiagram' m p).rowLen 0 := by
 -- proof
   apply AlgebraicCombinatorics.QBinomialRec.conjugatePartition_parts_card' m p
 
@@ -4159,7 +4160,7 @@ private lemma pv_conjugatePartition_parts_card_le'
   (p : Nat.Partition m)
   (hp : ∀ i ∈ p.parts, i ≤ k) :
 -- imply
-  (conjugatePartition' m p).parts.card ≤ k := by
+  (Nat.conjugatePartition' m p).parts.card ≤ k := by
 -- proof
   apply AlgebraicCombinatorics.QBinomialRec.conjugatePartition_parts_card_le' m k p hp
 
@@ -4173,9 +4174,10 @@ private lemma pv_conjugatePartition_all_parts_le'
   (p : Nat.Partition m)
   (hp : p.parts.card ≤ k) :
 -- imply
-  ∀ i ∈ (conjugatePartition' m p).parts, i ≤ k := by
+  ∀ i ∈ (Nat.conjugatePartition' m p).parts, i ≤ k := by
 -- proof
   apply AlgebraicCombinatorics.QBinomialRec.conjugatePartition_all_parts_le' m k p hp
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-28

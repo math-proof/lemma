@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.FiniteVolumeSum
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4
 public import Def.StatisticalMechanics.Code.Ising.FiniteVolumeSum

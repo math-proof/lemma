@@ -20,7 +20,9 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Algebra.BigOperators.Field
 public import Def.v1.Atlas.BooleanFunctions.code.PCP.Part5
 public import Theorem.v1.Atlas.BooleanFunctions.code.MISBound
-public import Structure.v1.Atlas.BooleanFunctions.code.UniqueGames.Part3
+public import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part5
+public import Structure.UniqueGames.LabelCover.FinsetProd.Function_Function_FunctionFinS
+public import Structure.UniqueGames.LabelCover.Labeling.Function_Fin.Function_Fin
 
 @[expose] public section
 

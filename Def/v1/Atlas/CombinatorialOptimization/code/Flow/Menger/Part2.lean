@@ -5,7 +5,8 @@ public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.MaxFlo
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.FlowDecomposition
 public import Instance.v1.Atlas.CombinatorialOptimization.code.Flow.MaxFlowAugPath
 public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.FlowDecomposition.Part3
-public import Structure.v1.Atlas.CombinatorialOptimization.code.Flow.Menger.Part3
+public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.Menger
+public import Structure.NetworkFlow.EdgeDisjointPaths.FunctionFin_DirPath.PairwiseEdgeDisjointPaths
 open Finset BigOperators Classical
 
 

@@ -41,7 +41,17 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
-public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
+public import Class.CategoryTheory.HasTensorProjectiveProperty.Type.Category.MonoidalCategory.HasZeroMorphisms
+public import Instance.HasTensorProjectiveProperty.Type
+public import Class.CategoryTheory.HasDualProjectiveProperty.Type.Category.MonoidalCategory.HasZeroMorphisms.RigidCategory
+public import Instance.HasDualProjectiveProperty.Type
+public import Class.CategoryTheory.HasProjectiveImpliesInjective.Type.Category
+public import Class.CategoryTheory.HasEnoughInjectivesFromRigid.Type.Category.MonoidalCategory.Abelian.RigidCategory.EnoughProjectives
+public import Class.CategoryTheory.HasJordanHolderMultiplicity.Type.Field.Type.Category.Preadditive.Linear
+public import Class.CategoryTheory.HasHomMultiplicityFormula.Type.Field.Type.Category.Preadditive.Linear.EnoughProjectives.HasJordanHolderMultiplicity
+public import Structure.CategoryTheory.FiniteTensorCategoryData.Type.Fintype.DecidableEq.Nonempty.Function_Real.Function_Real.Function_Function_Nat.All_GtFpDimSimple_0.All_GtFpDimProjCover_0.All_GeCartanEntry.All_EqSum_Mul_FpDimSimple_FpDimProjCover
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory
 
 @[expose] public section

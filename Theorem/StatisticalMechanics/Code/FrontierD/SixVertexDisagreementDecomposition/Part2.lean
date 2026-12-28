@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part3
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part2
@@ -32,10 +33,8 @@ theorem sixVertexPositiveSeamDisagreements_nonempty
     Finset.univ.filter fun i => omega.vertical (i, svFinLast T.height_pos)
   let B : Finset (Fin T.width) :=
     Finset.univ.filter fun i => eta.vertical (i, svFinLast T.height_pos)
-  have hA : A.card = n - 1 := by
-    simpa [A, sixVertexUpCount, svTorusVerticalRows] using homega
-  have hB : B.card = n + 1 := by
-    simpa [B, sixVertexUpCount, svTorusVerticalRows] using heta
+  have hA : A.card = n - 1 := homega
+  have hB : B.card = n + 1 := heta
   have hcard : A.card < B.card := by omega
   obtain ⟨i, hiB, hiA⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
   have hetaTrue : eta.vertical (i, svFinLast T.height_pos) = true := by

@@ -16,7 +16,9 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TannakaReconstruction
 public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 public import Structure.v1.Atlas.TensorCategories.code.TannakaReconstruction
-public import Structure.v1.Atlas.TensorCategories.code.BasedRings.Part4
+public import Def.v1.Atlas.TensorCategories.code.BasedRings.Part3
+public import Structure.FusionRing.FusionRingIso.Simeq.EqToEquiv_Unit.All_EqNS.All_EqToEquiv_Star_ToEquiv
+public import Structure.FusionRing.Categorification.u.Type.Brace.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory.CategoricalFusionData.FusionRingIsoToFusionRing
 
 @[expose] public section
 

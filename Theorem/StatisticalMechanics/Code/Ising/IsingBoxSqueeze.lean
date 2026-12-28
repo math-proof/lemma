@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part2
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part6
 public import Theorem.StatisticalMechanics.Code.Ising.PressureSurfaceVolume.Part2
 public import Theorem.StatisticalMechanics.Code.Foundations.MonotoneLimit
@@ -53,7 +56,7 @@ theorem ibs_integral_coordBcf (x : Site d) (μ : Measure (ConfigSpace (Site d)))
 
 theorem ibs_coordBcf_comp_shift (x : Site d) (g : Multiplicative (Site d))
     (ω : ConfigSpace (Site d)) :
-    pstc_coordBcf x (shift g ω) = pstc_coordBcf (g⁻¹ • x) ω := rfl
+    pstc_coordBcf x (shift g ω) = pstc_coordBcf (g⁻¹ • x) ω := by unfold pstc_coordBcf pstc_coordCM; rfl
 
 
 theorem ibs_decayFun_coord (μ : ℕ → ProbabilityMeasure (ConfigSpace (Site d)))

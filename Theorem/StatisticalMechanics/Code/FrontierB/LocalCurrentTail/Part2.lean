@@ -1,4 +1,12 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.LocalCurrentTail
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.KWSelfDuality.Part4
 public import Def.StatisticalMechanics.Code.FrontierB.LocalCurrentTail

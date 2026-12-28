@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- Forward forced transitions after deleting the copied closing edge and its original. -/
 noncomputable def forwardLastCutCycleTransition (c : G.Walk x x)

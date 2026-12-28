@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part6
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part2
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsWired.Part11
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsLatticeBridge

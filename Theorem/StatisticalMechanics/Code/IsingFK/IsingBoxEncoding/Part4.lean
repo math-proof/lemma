@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.IsingFK.IsingBoxEncoding.Part3
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired
+import all Def.StatisticalMechanics.Code.IsingFK.IsingBoxEncoding.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.IsingFK.FvES.Part4
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsWired.Part11

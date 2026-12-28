@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part5
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -40,6 +41,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 attribute [instance] ComponentTrailCover.edge_finite
 
@@ -54,7 +56,10 @@ theorem nontrivialCoverEnds_square_adj [DecidableEq V]
   cases e with
   | inl e => exact G.square.mem_edgeSet.mpr (goodCycleCoverEdge_adj e)
   | inr i =>
-      have hi := i.adj_attachment D hp hfirst hlast
+      have hi : G.Adj i.vertex (i.attachment D hp hfirst hlast) := by
+        unfold BadCycleIncidence.attachment
+        generalize_proofs h
+        exact (Classical.choose_spec h).2
       exact G.square.mem_edgeSet.mpr ⟨G.ne_of_adj hi, Or.inl hi⟩
 
 end Walk

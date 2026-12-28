@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.TwoReplica.Part6
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Walls.gc19switching
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc16core.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7core

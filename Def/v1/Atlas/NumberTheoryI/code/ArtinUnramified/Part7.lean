@@ -27,7 +27,9 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.RingTheory.FractionalIdeal.Extended
 public import Mathlib.RingTheory.Invariant.Basic
-public import Structure.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part2
+public import Structure.v1.Atlas.NumberTheoryI.code.ArtinUnramified
+public import Def.RamificationData.Prop
+public import Structure.ArtinUnramified.CyclicExtensionData.Type.Type.Group.Finite.IsCyclic.CommGroup.Finite.MulDistribMulAction.Nat.Lt0.Eq_Card.RamificationData.Nat.Lt0Card_ClK.Nat.Lt0Norm_units_index.Nat.Lt0Norm_index_IK.Nat.Lt0H0_ClL.EqMulS.LeNorm_index_IK.EqMulS
 
 @[expose] public section
 

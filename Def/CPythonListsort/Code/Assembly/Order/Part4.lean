@@ -4,7 +4,8 @@ module
 
 public import Def.CPythonListsort.Code.Transcription.Comparator
 public import Mathlib.Data.List.Sort
-public import Structure.CPythonListsort.Code.Assembly.Order.Part3
+public import Def.CPythonListsort.Code.Assembly.Order.Part3
+public import Structure.CPythonListsort.TaggedOutput.ArrayOccurrence
 
 @[expose] public section
 

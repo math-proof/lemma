@@ -16,7 +16,8 @@ public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.MetricSpace.Basic
-public import Structure.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part3
+public import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part3
+public import Structure.HyperplaneArrangement.Chamber.Set.Set.IsConnectedSet.All_FunctionSubset_ComplementArrFunctionIsConnected_SetImpSubsetS
 
 @[expose] public section
 

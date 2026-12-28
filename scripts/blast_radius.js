@@ -12,6 +12,7 @@
  *   node scripts/blast_radius.js --build Lemma/Nat/Add.lean
  *   node scripts/blast_radius.js --deep --build Lemma/Nat/Add.lean
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -226,15 +227,17 @@ export function ownerOf(file) {
   }
 }
 
-const BLAST_RADIUS_LOCK = '/tmp/lean-blast_radius.lock';
+const LOCK_DIR = path.join(ROOT, 'tmp', 'lean-module-locks');
 
 function lakeBuild(file) {
   const module = lakeTarget(file);
-  console.error(`lake build ${module}`);
-  const result = spawnSync('lake', ['build', module], {
-    cwd: ROOT,
-    env: { ...process.env, LEAN_NUM_THREADS: '2' },
-    stdio: 'inherit',
+  const result = withModuleLock(module, () => {
+    console.error(`lake build ${module}`);
+    return spawnSync('lake', ['build', module], {
+      cwd: ROOT,
+      env: { ...process.env, LEAN_NUM_THREADS: '2' },
+      stdio: 'inherit',
+    });
   });
   if (result.error) throw new Error(`could not run lake build ${module}: ${result.error.message}`);
   if (result.status === 0) return true;
@@ -244,20 +247,23 @@ function lakeBuild(file) {
   return false;
 }
 
-function withBlastRadiusLock(fn) {
-  const fd = fs.openSync(BLAST_RADIUS_LOCK, 'a');
+function withModuleLock(module, fn) {
+  fs.mkdirSync(LOCK_DIR, { recursive: true });
+  const hash = createHash('sha256').update(module, 'utf8').digest('hex');
+  // Keep the inode shared with Echo and any waiters after closing the fd.
+  const fd = fs.openSync(path.join(LOCK_DIR, hash + '.lock'), 'a');
   try {
     let result = spawnSync('flock', ['-n', '-E', '75', '3'], {
       stdio: ['ignore', 'ignore', 'inherit', fd],
     });
     if (result.status === 75) {
-      console.error('waiting for another blast_radius --build to finish...');
+      console.error(`waiting for the build lock on ${module}...`);
       result = spawnSync('flock', ['-x', '3'], {
         stdio: ['ignore', 'ignore', 'inherit', fd],
       });
     }
     if (result.error) throw result.error;
-    if (result.status !== 0) throw new Error(`Cannot lock ${BLAST_RADIUS_LOCK}: flock exited ${result.status}`);
+    if (result.status !== 0) throw new Error(`Cannot lock ${module}: flock exited ${result.status}`);
     return fn();
   } finally {
     fs.closeSync(fd);
@@ -265,13 +271,9 @@ function withBlastRadiusLock(fn) {
 }
 
 function buildSequentially(files) {
-  withBlastRadiusLock(() => {
-    let failed = false;
-    for (const file of files) {
-      if (!lakeBuild(file)) failed = true;
-    }
-    if (failed) process.exitCode = 1;
-  });
+  for (const file of files) {
+    if (!lakeBuild(file)) process.exitCode = 1;
+  }
 }
 
 function main(args) {
@@ -283,6 +285,8 @@ function main(args) {
   }
   if (parsed.help) {
     console.log(USAGE);
+    console.log('--build builds callers sequentially, or the input if no callers are selected.');
+    console.log('Concurrent runs and Echo share an exclusive lock per target. Different targets can build concurrently.');
     return;
   }
   const report = callerFiles(parsed.input, { deep: parsed.deep });

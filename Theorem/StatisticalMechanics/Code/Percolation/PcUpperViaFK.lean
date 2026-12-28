@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
 public import Theorem.StatisticalMechanics.Code.IsingFK.PcUpperPeierls
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull
@@ -239,7 +246,8 @@ theorem bernoulliProduct_map_boxRestrict (p : NNReal) (hp : p ≤ 1) (n : ℕ) :
     Measure.map (boxRestrict d n)
         (bernoulliProductMeasure (E := Sym2 (Site d)) p hp) =
       bernoulliProductMeasure (E := Sym2 (boxVerts d n)) p hp := by
-  simpa only [boxRestrict] using
+  unfold boxRestrict
+  exact
     (bernoulliProduct_map_injective_restrict p hp (edgeIncl d n)
       (edgeIncl_injective d n))
 
@@ -259,7 +267,7 @@ theorem bernoulliProduct_boxRestrict_preimage (p : NNReal) (hp : p ≤ 1)
 
 theorem wiredFinite_boxBdryConnEvent_le_bernoulli
     (p : NNReal) (hp0 : 0 < p) (hp1 : p < 1) (n : ℕ) :
-    (wiredFiniteMeasure d n (by exact_mod_cast hp0) (by exact_mod_cast hp1)
+    (wiredFiniteMeasure d n (by exact_mod_cast hp0 : 0 < (p : ℝ)) (by exact_mod_cast hp1)
         (by norm_num : (0 : ℝ) < 2) :
       Measure (ConfigSpace (Sym2 (Site d)))).real (boxBdryConnEvent d n) ≤
       (bernoulliProductMeasure (E := Sym2 (Site d)) p hp1.le).real
@@ -273,7 +281,7 @@ theorem wiredFinite_boxBdryConnEvent_le_bernoulli
     connToBdryEvent_dependsOn (boxGraph d n) (boxBoundary d n)
       (IsingFK.boxOrigin d n)
   have hHolley := wiredFkProb_le_fkProbOne_increasing
-    (boxGraph d n) (boxBoundary d n) (by exact_mod_cast hp0)
+    (boxGraph d n) (boxBoundary d n) (by exact_mod_cast hp0 : 0 < (p : ℝ))
       (by exact_mod_cast hp1) (by norm_num : (1 : ℝ) ≤ 2) hAinc
   have hfinite :
       (∑ omega : ConfigSpace (Sym2 (boxVerts d n)),
@@ -282,9 +290,9 @@ theorem wiredFinite_boxBdryConnEvent_le_bernoulli
       (bernoulliProductMeasure (E := Sym2 (boxVerts d n)) p hp1.le).real A := by
     exact hHolley.trans_eq
       (fkProbOne_event_eq_bernoulli (boxGraph d n)
-        (by exact_mod_cast hp0) (by exact_mod_cast hp1) A hAdep)
+        (by exact_mod_cast hp0 : 0 < (p : ℝ)) (by exact_mod_cast hp1) A hAdep)
   rw [show boxBdryConnEvent d n = boxRestrict d n ⁻¹' A from rfl,
-    wiredFiniteMeasure_real_boxRestrictEvent n (by exact_mod_cast hp0)
+    wiredFiniteMeasure_real_boxRestrictEvent n (by exact_mod_cast hp0 : 0 < (p : ℝ))
       (by exact_mod_cast hp1) A
       ((continuous_boxRestrict d n).measurable MeasurableSet.of_discrete),
     bernoulliProduct_boxRestrict_preimage]
@@ -293,11 +301,11 @@ theorem wiredFinite_boxBdryConnEvent_le_bernoulli
 
 theorem fkTheta_two_le_bernoulliTheta
     (p : NNReal) (hp0 : 0 < p) (hp1 : p < 1) :
-    fkTheta d (by exact_mod_cast hp0) (by exact_mod_cast hp1)
+    fkTheta d (by exact_mod_cast hp0 : 0 < (p : ℝ)) (by exact_mod_cast hp1)
         (by norm_num : (0 : ℝ) < 2) (q := 2) ≤
       Percolation.theta d p hp1.le := by
   have hfk := boxBdryConnEvent_diag_tendsto (d := d)
-    (by exact_mod_cast hp0) (by exact_mod_cast hp1)
+    (by exact_mod_cast hp0 : 0 < (p : ℝ)) (by exact_mod_cast hp1)
   have hbern := boxBdryConnEvent_real_tendsto_percolation (d := d)
     (bernoulliProductMeasure (E := Sym2 (Site d)) p hp1.le)
   apply le_of_tendsto_of_tendsto hfk

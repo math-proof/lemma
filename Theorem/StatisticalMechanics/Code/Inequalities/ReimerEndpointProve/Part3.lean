@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyClose.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompressLib.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part6
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompressLib.Part2
@@ -31,11 +39,11 @@ variable [Fintype α] [DecidableEq α]
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma doubleWeight_apply_inl (w : α → Bool → ℝ) (a : α) :
-    doubleWeight w (Sum.inl a) = w a := rfl
+    doubleWeight w (Sum.inl a) = w a := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma doubleWeight_apply_inr (w : α → Bool → ℝ) (a : α) :
-    doubleWeight w (Sum.inr a) = w a := rfl
+    doubleWeight w (Sum.inr a) = w a := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 

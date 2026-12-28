@@ -35,7 +35,11 @@ let filesCache = [];
 const LINE_FRAGMENT = /#L(\d+)(?:-L(\d+))?$/i;
 
 function parseTarget(raw) {
-  const s = String(raw || '').trim();
+  // Windows Explorer copies WSL paths as \\wsl.localhost\Distro\home\…
+  const s = String(raw || '').trim()
+    .replace(/^"(.+)"$/, '$1')
+    .replace(/\\/g, '/')
+    .replace(/^\/{2,}wsl(?:\.localhost|\$)\/[^/]+(?=\/)/i, '');
   const m = LINE_FRAGMENT.exec(s);
   if (!m) return { path: s, line: 0, endLine: 0 };
   return {
@@ -75,6 +79,8 @@ const self = new Vue({
       if (!q) return files.slice(0, 100);
       const score = (p) => {
         const lower = p.toLowerCase();
+        // Prefer an exact path or the longest matching checkout-relative suffix.
+        if (lower === q || q.endsWith('/' + lower)) return -p.length - 1;
         const base = lower.slice(lower.lastIndexOf('/') + 1);
         if (base.startsWith(q)) return 0;
         if (base.includes(q)) return 1;
@@ -93,7 +99,7 @@ const self = new Vue({
       const scored = [];
       for (const p of files) {
         const s = score(p);
-        if (s >= 0) scored.push({ p, s, len: p.length });
+        if (s !== -1) scored.push({ p, s, len: p.length });
       }
       scored.sort((a, b) => (a.s - b.s) || (a.len - b.len) || a.p.localeCompare(b.p));
       const out = scored.slice(0, 100).map((x) => x.p);

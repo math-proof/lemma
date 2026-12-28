@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def LeftPattern (ends : ι → Sym2 W) (m : Finset ι) (A B : Finset W)
     (u v : W) (c : ↑m → Fin 4) : Prop :=
   Sharpness.RandomCurrent.sources ends (colorClass m c 0) = A ∧
@@ -52,6 +53,7 @@ def LeftPattern (ends : ι → Sym2 W) (m : Finset ι) (A B : Finset W)
     RowsDisconnect ends m c u v
 
 
+@[expose]
 def RightPattern (ends : ι → Sym2 W) (m : Finset ι) (A B : Finset W)
     (u v : W) (c : ↑m → Fin 4) : Prop :=
   Sharpness.RandomCurrent.sources ends (colorClass m c 0) = A ∧

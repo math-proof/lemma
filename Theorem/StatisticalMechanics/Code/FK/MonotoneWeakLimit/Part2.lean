@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.MonotoneWeakLimit
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7

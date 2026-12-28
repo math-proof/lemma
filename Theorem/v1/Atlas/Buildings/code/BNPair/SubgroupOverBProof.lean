@@ -1,5 +1,8 @@
 module
-public import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Def.v1.Atlas.Buildings.code.BNPair.Basic
+public import Structure.BNPairAxioms.All_Imp_SubsetSetMulBruhatCellSBp_BruhatCell_Mul_SimpleToCoxeterSystem.All_Imp_SubsetSetMulBruhatCellSBp_UnionBruhatCellS.All_ImpEqU3A0Bp_SimpleToCoxeterSystem
 public import Def.v1.Atlas.Buildings.code.BNPair.ParabolicDefs.Part2
 public import Theorem.Nat.NonemptyBruhatCell
 public import Theorem.Nat.In_BruhatCell1.of.In_B

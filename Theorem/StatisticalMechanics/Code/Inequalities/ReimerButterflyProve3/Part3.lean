@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve2.Part2
 public import Mathlib.Combinatorics.SetFamily.HarrisKleitman
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part2

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyClose.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerClose2.Part4
 public import Mathlib.Combinatorics.SetFamily.Compression.Down

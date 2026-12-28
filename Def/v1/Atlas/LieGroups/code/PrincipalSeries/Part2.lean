@@ -8,7 +8,8 @@ public import Mathlib.Algebra.Lie.Submodule
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Structure.v1.Atlas.LieGroups.code.PrincipalSeries.Part2
+public import Abbrev.v1.Atlas.LieGroups.code.PrincipalSeries
+public import Structure.PrincipalSeriesBimodule.Function𝔥.Function𝔥.Type.AddCommGroup.Module.LieRingModule.LieModule.IsVermaModule.Type.AddCommGroup.Module.LieRingModule.LieModule.IsVermaModule
 
 
 public section

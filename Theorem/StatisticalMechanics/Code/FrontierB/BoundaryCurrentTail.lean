@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail
 public import Theorem.StatisticalMechanics.Code.FrontierB.LocalCurrentTail.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail
 open MeasureTheory

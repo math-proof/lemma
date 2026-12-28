@@ -203,7 +203,9 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.TorsorIffJacobian.Part2
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.TorsorIffJacobianVerification
 public import Def.v1.Atlas.ArithmeticGeometry.code.Torsors
 public import Def.v1.Atlas.ArithmeticGeometry.code.TraceNorm
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Def.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+public import Abbrev.ArithmeticGeometry.FunctionULift_Rat
 public import Def.v1.Atlas.ArithmeticGeometry.code.ValuationRings.Part4
 public import Def.v1.Atlas.ArithmeticGeometry.code.ValuedFields.Part2
 public import Def.v1.Atlas.ArithmeticGeometry.code.Varieties.Part9

@@ -11,12 +11,13 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
-public import Structure.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part5
+public import Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part6
+public import Structure.ShortWeierstrassCurve.AffinePoint.Type.Type.EqPow_2AddAddPow_3MulA
 open Polynomial
 open scoped Polynomial.Bivariate
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/DivisionPolynomials.lean -/
 /-
@@ -27,12 +28,6 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
-
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
 
 section VeluOdd
 
@@ -50,5 +45,4 @@ def AffinePoint.uQ (Q : AffinePoint E) : k := 2 * Q.y ^ 2
 def AffinePoint.wQ (Q : AffinePoint E) : k := Q.uQ + Q.tQ * Q.x
 
 end VeluOdd
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

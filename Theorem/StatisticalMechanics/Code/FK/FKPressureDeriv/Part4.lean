@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKPressureDeriv.Part3
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessSkeleton.Part2
+import all Def.StatisticalMechanics.Code.FK.SecantClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessSkeleton.Part3
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4

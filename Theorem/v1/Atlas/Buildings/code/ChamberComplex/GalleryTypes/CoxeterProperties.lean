@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.CoxeterProperties
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Lemma.List.All.of.All.IsChain.Ne
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun

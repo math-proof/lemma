@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort
@@ -77,7 +80,7 @@ theorem kwAngularPortOrder_rank_lt_of_angle_lt
       key ((Fintype.equivFin outgoing).symm j)
     rw [Prod.Lex.toLex_lt_toLex]
     left
-    simpa only [outgoing, key, kwDartOfPort, kwDartPortEquiv] using hangle
+    simpa only [outgoing, key, kwDartOfPort, kwDartPortEquiv] using! hangle
   change (oi.symm ((Fintype.equivFin outgoing).symm i)).val <
     (oi.symm ((Fintype.equivFin outgoing).symm j)).val
   exact (oi.symm.lt_iff_lt).2 hdart

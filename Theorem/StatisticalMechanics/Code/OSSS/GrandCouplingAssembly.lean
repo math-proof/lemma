@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.LindebergTree.Part6
 open scoped BigOperators ENNReal

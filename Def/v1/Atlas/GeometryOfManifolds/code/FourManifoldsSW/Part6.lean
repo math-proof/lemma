@@ -19,7 +19,8 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part6
+public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part5
+public import Structure.CliffordIsomorphisms.Let.Let.Type.Type.AddCommGroupΩ2plus.ModuleRealΩ2plus.AddCommGroupΩ2minus.ModuleRealΩ2minus.FunctionΩ2plusΩ2.FunctionΩ2minusΩ2.All_IsSelfDualHodgeStarSpincIncl_plus.All_IsAntiSelfDualHodgeStarSpincIncl_minus.Let.Let.Let.Let.Let
 
 @[expose] public section
 

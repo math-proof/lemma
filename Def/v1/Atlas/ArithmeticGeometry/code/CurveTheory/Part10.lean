@@ -14,7 +14,9 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
-public import Structure.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part9
+public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part9
+public import Structure.ArithmeticGeometry.FunctionField_k.AbstractCurveIsomorphism.SimeqP_DVROfFunctionField.All_EqRange_ValRingPointEquiv.ContinuousP_DVROfFunctionField.All_EqCarrierRegularFunctions_RegularFunctions_PropertyPointEquivSymm
+public import Structure.ArithmeticGeometry.FunctionField_k.IsAbstractCurveIsomorphism.All_EqRangeAlgebraMapR.All_IffInS
 public import Instance.IsDiscreteValuationRing.Val
 
 @[expose] public section

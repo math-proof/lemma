@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part2
 

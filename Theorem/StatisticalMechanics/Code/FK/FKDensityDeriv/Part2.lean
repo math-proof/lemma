@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKPressureDeriv.Part3
+import all Def.StatisticalMechanics.Code.FK.FKDensityDeriv
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKPressureDeriv.Part4
 public import Theorem.StatisticalMechanics.Code.FK.AvgDensityCollapse

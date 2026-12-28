@@ -7,7 +7,10 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.Trace
-import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+import Mathlib.RingTheory.Grassmannian
+import Def.v1.Atlas.AlgebraicGeometryI.code.Lec20GrassmannianTangent.Part2
+import Instance.Finite.Type.TautologicalQuotient
+import Instance.Projective.Type.TautologicalQuotient
 import Abbrev.Type.Grassmannian.Nat.Type.Type
 open KaehlerDifferential Module
 

@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 attribute [instance] ComponentTrailCover.edge_finite
 

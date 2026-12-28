@@ -6,6 +6,7 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.UnitInterval
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section15.Part7
 open Topology
+open scoped unitInterval
 
 
 public section

@@ -1,4 +1,10 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.TwoReplica
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw.Part3
 open MeasureTheory
 open scoped ENNReal BigOperators

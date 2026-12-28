@@ -4,7 +4,8 @@ module
 
 public import Def.CPythonListsort.Code.Transcription.Comparator
 public import Mathlib.Data.List.Sort
-public import Structure.CPythonListsort.Code.Assembly.Order.Part2
+public import Def.CPythonListsort.Code.Assembly.Order
+public import Structure.CPythonListsort.Occurrence.Type.Nat
 
 @[expose] public section
 

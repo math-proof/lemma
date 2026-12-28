@@ -53,10 +53,12 @@ def GrahamFiberMinor (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W) : P
     ≤ Fintype.card (rightFiber ends m {j, k} {k, l} k zero)
 
 
+@[expose]
 noncomputable def rowSupportWeight (ends : ι → Sym2 W) (m K : Finset ι) : ℕ :=
   Fintype.card (boundarySector ends K ∅) *
     Fintype.card (boundarySector ends (m \ K) ∅)
 
+@[expose]
 def LeftRowSupport (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W)
     (K : Finset ι) : Prop :=
   Sharpness.RandomCurrent.sources ends K = {j, k} ∧
@@ -64,6 +66,7 @@ def LeftRowSupport (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W)
     ¬ Sharpness.RandomCurrent.connK ends K k zero ∧
     ¬ Sharpness.RandomCurrent.connK ends (m \ K) k zero
 
+@[expose]
 def RightRowSupport (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W)
     (K : Finset ι) : Prop :=
   Sharpness.RandomCurrent.sources ends K = {j, k} ∆ {k, l} ∧
@@ -72,11 +75,13 @@ def RightRowSupport (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W)
     ¬ Sharpness.RandomCurrent.connK ends K k zero ∧
     ¬ Sharpness.RandomCurrent.connK ends (m \ K) k zero
 
+@[expose]
 noncomputable def leftRowSupports (ends : ι → Sym2 W) (m : Finset ι)
     (j k l zero : W) : Finset (Finset ι) := by
   classical
   exact m.powerset.filter (LeftRowSupport ends m j k l zero)
 
+@[expose]
 noncomputable def rightRowSupports (ends : ι → Sym2 W) (m : Finset ι)
     (j k l zero : W) : Finset (Finset ι) := by
   classical
@@ -90,9 +95,11 @@ noncomputable def GrahamWeightedRowMinor (ends : ι → Sym2 W) (m : Finset ι)
     (∑ K ∈ leftRowSupports ends m j k l zero, rowSupportWeight ends m K)
       ≤ ∑ K ∈ rightRowSupports ends m j k l zero, rowSupportWeight ends m K
 
+@[expose]
 def leftRowSupportIndex (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W) :=
   {K : Finset ι // K ⊆ m ∧ LeftRowSupport ends m j k l zero K}
 
+@[expose]
 def leftRowData (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W) :=
   Σ K : leftRowSupportIndex ends m j k l zero,
     boundarySector ends K.1 {j, k} × boundarySector ends (m \ K.1) {k, l}

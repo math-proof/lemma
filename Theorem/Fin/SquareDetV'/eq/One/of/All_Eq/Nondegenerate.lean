@@ -30,6 +30,10 @@ private lemma main
 -- imply
   ((g : V' →ₗ[k'] V').det) ^ 2 = 1 := by
 -- proof
+  by_cases hfin : Module.Finite k' V'
+  swap
+  · rw [LinearMap.det_eq_one_of_not_module_finite hfin, one_pow]
+  classical
   set b := Module.Free.chooseBasis k' V'
   set Q := LinearMap.BilinForm.toMatrix b B'
   set M := LinearMap.toMatrix b b (g : V' →ₗ[k'] V')
@@ -69,7 +73,7 @@ private lemma isometry_det_eq_one_or_neg_one
 -- imply
   (g : V' →ₗ[k'] V').det = 1 ∨ (g : V' →ₗ[k'] V').det = -1 := by
 -- proof
-  have h := isometry_det_sq_eq_one B' hnd g hiso
+  have h := main (k := k) (V := V) hnd hiso
   have h1 := sub_eq_zero.mpr h
   have h2 : ((g : V' →ₗ[k'] V').det - 1) * ((g : V' →ₗ[k'] V').det + 1) = 0 := by
     ring_nf; ring_nf at h1; exact h1
@@ -130,24 +134,34 @@ private lemma hyp_plane_swap_isometry_det
       simp [LinearMap.toMatrix_apply, hge1', hge2', Module.Basis.repr_self,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.of_apply]
   rw [hM, Matrix.det_fin_two]; simp; exact inv_mul_cancel₀ ha
+
 section DistinctOrbits
 variable {k' : Type*} [Field k'] {V' : Type*} [AddCommGroup V'] [Module k' V']
   [FiniteDimensional k' V']
 
+
+private theorem witt_extension_preserves_W₂
+    {k' : Type*} [Field k'] {V' : Type*} [AddCommGroup V'] [Module k' V']
+    [FiniteDimensional k' V']
+    (B' : LinearMap.BilinForm k' V') (hnd : B'.Nondegenerate) (n : ℕ)
+    (W₁ W₂ Y : Submodule k' V')
+    (hY_le_W₁ : Y ≤ W₁) (hY_le_W₂ : Y ≤ W₂)
+    (hY_dim : Module.finrank k' Y = n - 1)
+    (hW₁_dim : Module.finrank k' W₁ = n)
+    (g : V' ≃ₗ[k'] V')
+    (hg_isom : ∀ v w, B' (g v) (g w) = B' v w)
+    (hg_onto : Submodule.map g.toLinearMap W₁ = W₂) :
+    ∃ Φ : V' ≃ₗ[k'] V',
+      (∀ v ∈ Y, Φ (g v) = v) ∧
+      Submodule.map Φ.toLinearMap W₂ = W₂ ∧
+      (∀ v w, B' (Φ v) (Φ w) = B' v w) ∧
+      (Φ : V' →ₗ[k'] V').det = 1 := by sorry
 
 
 /--
 [extend_auto_to_SO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/Oriflamme.lean)
 -/
 private lemma extend_auto_to_SO
-  {k : Type*}
-  [Field k]
-  {V : Type*}
-  [AddCommGroup V]
-  [Module k V]
-  [Field k']
-  [AddCommGroup V']
-  [Module k' V']
   {B' : LinearMap.BilinForm k' V'}
   {n : ℕ}
   {W₁ W₂ Y : Submodule k' V'}
@@ -171,14 +185,6 @@ witt_extension_preserves_W₂ B' hnd n W₁ W₂ Y hY_le_W₁ hY_le_W₂ hY_dim 
 [witt_adjust_isometry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/Oriflamme.lean)
 -/
 private lemma witt_adjust_isometry
-  {k : Type*}
-  [Field k]
-  {V : Type*}
-  [AddCommGroup V]
-  [Module k V]
-  [Field k']
-  [AddCommGroup V']
-  [Module k' V']
   {B' : LinearMap.BilinForm k' V'}
   {n : ℕ}
   {Y : Submodule k' V'}
@@ -203,7 +209,7 @@ private lemma witt_adjust_isometry
   ∃ g' : V' ≃ₗ[k'] V', (∀ v w, B' (g' v) (g' w) = B' v w) ∧ V₁.map (g' : V' →ₗ[k'] V') = V₂ ∧ (∀ v ∈ Y, g' v = v) ∧ (g' : V' →ₗ[k'] V').det = (g : V' →ₗ[k'] V').det := by
 -- proof
   obtain ⟨h, h_undo_g, h_pres_V₂, h_isom, h_det⟩ :=
-    extend_auto_to_SO B' hnd n V₁ V₂ Y hY_le_V₁ hY_le_V₂ hY_dim hV₁_dim g hiso hmaps
+    extend_auto_to_SO hnd hY_le_V₁ hY_le_V₂ hY_dim hV₁_dim hiso hmaps
   refine ⟨g.trans h, ?_, ?_, ?_, ?_⟩
   ·
     intro u v
@@ -228,14 +234,6 @@ private lemma witt_adjust_isometry
 [det_quotient_VmodYperp_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/Oriflamme.lean)
 -/
 private lemma det_quotient_VmodYperp_eq_one
-  {k : Type*}
-  [Field k]
-  {V : Type*}
-  [AddCommGroup V]
-  [Module k V]
-  [Field k']
-  [AddCommGroup V']
-  [Module k' V']
   {B' : LinearMap.BilinForm k' V'}
   {Y : Submodule k' V'}
   {g' : V' ≃ₗ[k'] V'}
@@ -254,7 +252,6 @@ private lemma det_quotient_VmodYperp_eq_one
   rw [Submodule.Quotient.eq]
   rw [LinearMap.BilinForm.mem_orthogonal_iff]
   intro w hw
-  unfold LinearMap.BilinForm.IsOrtho
   have h2 : g'.symm w = w := (LinearEquiv.symm_apply_eq g').mpr (hfix w hw).symm
   have h3 : (B' w) ((g' : V' →ₗ[k'] V') v) = (B' w) v := by
     show (B' w) (g' v) = (B' w) v
@@ -270,14 +267,6 @@ private lemma det_quotient_VmodYperp_eq_one
 [det_quotient_YperpmodY_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/Oriflamme.lean)
 -/
 private lemma det_quotient_YperpmodY_eq_neg_one
-  {k : Type*}
-  [Field k]
-  {V : Type*}
-  [AddCommGroup V]
-  [Module k V]
-  [Field k']
-  [AddCommGroup V']
-  [Module k' V']
   {B' : LinearMap.BilinForm k' V'}
   {n : ℕ}
   {Y : Submodule k' V'}
@@ -314,8 +303,9 @@ private lemma det_quotient_YperpmodY_eq_neg_one
   simp [Matrix.cons_val_zero, Matrix.cons_val_one]
   ring_nf
   exact mul_inv_cancel₀ ha
-/-- Combines the three filtration pieces $(Y, Y^\perp/Y, V/Y^\perp)$ to compute
-$\det(g'|_{V/Y}) = -1$ for an isometry swapping the two distinct maximal isotropic subspaces. -/
+
+end DistinctOrbits
+
 section TwoOrbits
 variable {k' : Type*} [Field k'] {V' : Type*} [AddCommGroup V'] [Module k' V']
   [FiniteDimensional k' V']
@@ -326,14 +316,6 @@ variable {k' : Type*} [Field k'] {V' : Type*} [AddCommGroup V'] [Module k' V']
 [exactly_two_SO_orbits](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/Oriflamme.lean)
 -/
 private lemma exactly_two_SO_orbits
-  {k : Type*}
-  [Field k]
-  {V : Type*}
-  [AddCommGroup V]
-  [Module k V]
-  [Field k']
-  [AddCommGroup V']
-  [Module k' V']
   {B' : LinearMap.BilinForm k' V'}
   {n : ℕ}
   {V_plus V_minus : Submodule k' V'}
@@ -362,15 +344,4 @@ private lemma exactly_two_SO_orbits
   obtain h | h := prop1_transported g hg_SO W hW_ti hW_dim hYw_le_W
   · left; exact ⟨g, hg_SO, h.symm⟩
   · right; exact ⟨g, hg_SO, h.symm⟩
-section DistinctOrbitClasses
-variable {k' : Type*} [Field k'] {V' : Type*} [AddCommGroup V'] [Module k' V']
-  [FiniteDimensional k' V']
-/-- The two oriflamme orbit classes are disjoint: no maximal isotropic subspace lies in both
-orbit classes simultaneously, since otherwise an $\mathrm{SO}$-element would identify the two
-distinguished types $V_1$ and $V_2$, contradicting `distinct_SO_orbits`. -/
-
-
-
--- created on 2026-10-23
--- updated on 2026-10-26
-end
+end TwoOrbits

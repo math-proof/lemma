@@ -14,7 +14,6 @@ namespace AlgebraicTopologyI
 /--
 [singularSimplex_punit_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 lemma singularSimplex_punit_unique
   {n : ℕ}
   {σ τ : SingularSimplex n PUnit} :
@@ -30,7 +29,6 @@ namespace AlgebraicTopologyI
 /--
 [singularChains_punit_multiple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 lemma singularChains_punit_multiple
   {n : ℕ}
   {σ₀ : SingularSimplex n PUnit}
@@ -39,9 +37,9 @@ lemma singularChains_punit_multiple
   ∃ m : ℤ, c = m • FreeAbelianGroup.of σ₀ := by
 -- proof
   induction c using FreeAbelianGroup.induction_on with
-  | zero => exact ⟨0, by simp⟩
-  | of a => exact ⟨1, by rw [one_smul, singularSimplex_punit_unique n a σ₀]⟩
-  | neg a => exact ⟨-1, by simp [singularSimplex_punit_unique n a σ₀]⟩
+  | zero => exact ⟨0, by simp <;> rfl⟩
+  | of a => exact ⟨1, by rw [one_smul, singularSimplex_punit_unique (σ := a) (τ := σ₀)]⟩
+  | neg a => exact ⟨-1, by simp [singularSimplex_punit_unique (σ := a) (τ := σ₀)] <;> rfl⟩
   | add a b ha hb =>
     obtain ⟨m, rfl⟩ := ha; obtain ⟨k, rfl⟩ := hb
     exact ⟨m + k, by rw [add_smul]⟩
@@ -53,7 +51,6 @@ namespace AlgebraicTopologyI
 /--
 [freeAbelianGroup_smul_of_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 lemma freeAbelianGroup_smul_of_eq_zero
   {a : T}
   {m : ℤ}
@@ -74,7 +71,6 @@ namespace AlgebraicTopologyI
 /--
 [alternating_sum_range_parity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 lemma alternating_sum_range_parity
   {N : ℕ} :
 -- imply
@@ -96,7 +92,6 @@ namespace AlgebraicTopologyI
 /--
 [alternating_sum_fin_parity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 lemma alternating_sum_fin_parity
   {n : ℕ} :
 -- imply
@@ -113,7 +108,6 @@ namespace AlgebraicTopologyI
 /--
 [boundaryMap_punit_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 lemma boundaryMap_punit_gen
   {n : ℕ}
   {σ : SingularSimplex (n + 1) PUnit}
@@ -128,14 +122,13 @@ lemma boundaryMap_punit_gen
   conv_rhs => rw [show (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ)) • FreeAbelianGroup.of σ₀ =
     ∑ i : Fin (n + 2), ((-1 : ℤ) ^ (i : ℕ)) • FreeAbelianGroup.of σ₀
     from by rw [← Finset.sum_smul]]
-  simp_rw [singularSimplex_punit_unique n _ σ₀]
+  simp_rw [singularSimplex_punit_unique (τ := σ₀)]
 
 end AlgebraicTopologyI
 
 /--
 [stdSimplex_coord_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma stdSimplex_coord_le_one_eq
   {m : ℕ}
   {x : ↥(stdSimplex ℝ (Fin m))}
@@ -148,7 +141,6 @@ private lemma stdSimplex_coord_le_one_eq
 /--
 [coneSimplex_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma coneSimplex_continuous_eq
   {m n : ℕ}
   {b : ↥(stdSimplex ℝ (Fin m))}
@@ -161,7 +153,6 @@ private lemma coneSimplex_continuous_eq
 /--
 [coneSimplex_face_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma coneSimplex_face_zero_eq
   {p q n : ℕ}
   {σ : SingularSimplex (n + 1) (↥(stdSimplex ℝ (Fin (p+1))) × ↥(stdSimplex ℝ (Fin (q+1))))} :
@@ -173,7 +164,6 @@ private lemma coneSimplex_face_zero_eq
 /--
 [insertNth_succ_zero'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma insertNth_succ_zero'_eq
   {n : ℕ}
   {i : Fin (n + 2)}
@@ -186,7 +176,6 @@ private lemma insertNth_succ_zero'_eq
 /--
 [insertNth_succ_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma insertNth_succ_succ'_eq
   {n : ℕ}
   {i : Fin (n + 2)}
@@ -200,7 +189,6 @@ private lemma insertNth_succ_succ'_eq
 /--
 [rescaleTail_faceInclusion_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma rescaleTail_faceInclusion_succ_eq
   {n : ℕ}
   {i : Fin (n + 2)}
@@ -215,7 +203,6 @@ private lemma rescaleTail_faceInclusion_succ_eq
 /--
 [coneSimplex_face_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma coneSimplex_face_succ_eq
   {p q n : ℕ}
   {i : Fin (n + 2)}
@@ -228,7 +215,6 @@ private lemma coneSimplex_face_succ_eq
 /--
 [coneSimplex_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma coneSimplex_boundary_eq
   {p q n : ℕ}
   {c : SingularChains (n + 1) (↥(stdSimplex ℝ (Fin (p+1))) × ↥(stdSimplex ℝ (Fin (q+1))))} :
@@ -240,7 +226,6 @@ private lemma coneSimplex_boundary_eq
 /--
 [stdSimplex_prod_acyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
-@[path]
 private lemma stdSimplex_prod_acyclic_eq
   {p q n : ℕ}
   {c : SingularChains (n + 1) (↥(stdSimplex ℝ (Fin (p+1))) × ↥(stdSimplex ℝ (Fin (q+1))))}

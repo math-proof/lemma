@@ -10,7 +10,7 @@ open Finset SimpleGraph Set
 set_option maxHeartbeats 2400000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/GHSInhomogeneous.lean -/
 /-

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections
 

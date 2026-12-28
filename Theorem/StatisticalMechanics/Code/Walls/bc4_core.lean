@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Walls.bc3_distinctwitnessclusters
+import all Def.StatisticalMechanics.Code.Walls.bc3_distinctwitnessclusters.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Def.StatisticalMechanics.Code.Lattice.Clusters.Part7

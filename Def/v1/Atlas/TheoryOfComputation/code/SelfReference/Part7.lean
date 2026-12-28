@@ -17,13 +17,14 @@ public import Mathlib.Data.Set.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Order.RelClasses
 public import Mathlib.Tactic.Set
-public import Structure.v1.Atlas.TheoryOfComputation.code.SelfReference.Part6
+public import Def.v1.Atlas.TheoryOfComputation.code.SelfReference.Part6
+public import Structure.GodelIncompleteness.FormalProofSystem.TMEncoding.SetList.All_ImpInEncodeEnc_ProvableNotAccepts.IsTuringRecognizableTuringMachine_Provable
 
 @[expose] public section
 
-namespace TuringMachine
+namespace GodelIncompleteness
 
-open TuringMachine
+open Decidability.TuringMachine Decidability.TuringMachine.TuringMachine
 
 /-- A `FormalProofSystem` is *complete* if every true non-acceptance statement
 is provable: whenever `d` does not accept, `⟨d⟩ ∈ provable`. Gödel's
@@ -32,4 +33,4 @@ in this sense. -/
 def FormalProofSystem.isComplete {Γ : Type} (F : FormalProofSystem Γ) : Prop :=
   ∀ (d : TMDesc Γ), ¬d.accepts → F.enc.encode d ∈ F.provable
 
-end TuringMachine
+end GodelIncompleteness

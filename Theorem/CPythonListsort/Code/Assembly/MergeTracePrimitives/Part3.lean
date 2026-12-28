@@ -2,7 +2,10 @@
 
 module
 
-public import Structure.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part3
+public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part7
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part5
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MovementTraceSafe.EqFuelExhaustedTraceExecutionFalse.EqPushDepthsTraceExecution.allAccessesInBounds.tempPayloadAccessesLive
 public import Theorem.CPythonListsort.Code.Assembly.AccessTrace
 public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
 /-!

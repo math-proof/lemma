@@ -16,7 +16,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
-public import Structure.v1.Atlas.DifferentialGeometry.code.Manifolds.Part5
+public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds.Part4
+public import Structure.Hypersurface.OrientedHypersurface.IsHypersurface.Function.IsGaussMapGaussMap
 
 @[expose] public section
 

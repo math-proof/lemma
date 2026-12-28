@@ -4,7 +4,7 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.CrossProductExistence
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section8
 public import Def.v1.Atlas.AlgebraicTopologyI.code.CrossProductExistence.Part3
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
+public import Instance.AddCommGroup.HomologyGroup
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section7.Part2
 open ExactSequence
 

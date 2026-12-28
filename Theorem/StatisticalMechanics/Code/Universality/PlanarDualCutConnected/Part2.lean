@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.PlanarDualCutConnected
+import all Def.StatisticalMechanics.Code.Universality.DualCircuitToWalk.Part2
+import all Def.StatisticalMechanics.Code.Universality.PlanarDualCutConnected.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2
@@ -34,7 +37,8 @@ variable {ω : ConfigSpace (Sym2 (Site 2))} {n : ℤ}
 
 
 @[simp] theorem pdc_rot90Hom_apply (ω : ConfigSpace (Sym2 (Site 2))) (n : ℤ) (a : Site 2) :
-    pdc_rot90Hom ω n a = rot90Fun a := rfl
+    pdc_rot90Hom ω n a = rot90Fun a := by
+  simp [pdc_rot90Hom]
 
 
 theorem pdc_rot90Inv_adj_primal (ω : ConfigSpace (Sym2 (Site 2))) (n : ℤ) {p q : Site 2}

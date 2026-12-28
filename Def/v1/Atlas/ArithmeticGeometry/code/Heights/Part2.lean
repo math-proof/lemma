@@ -23,7 +23,6 @@ open Height MvPolynomial
 
 namespace AbsoluteHeight
 
-variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Empty.Finite ι]
 
 noncomputable def galoisEquivFinitePlace {K : Type*} [Field K] [NumberField K]
     (σ : K ≃ₐ[ℚ] K) : NumberField.FinitePlace K ≃ NumberField.FinitePlace K where

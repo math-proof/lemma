@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part4
 open Finset
 open scoped FinsetFamily
@@ -26,7 +28,7 @@ omit [DecidableEq α] in
 
 theorem rc6_totalSize_eq_sum (𝒜 : Finset (Finset α)) :
     totalSize 𝒜 = ∑ S ∈ 𝒜, S.card :=
-  rfl
+  by unfold totalSize; rfl
 
 
 theorem rc6_totalSize_nonincreasing (i : α) (𝒜 : Finset (Finset α)) :

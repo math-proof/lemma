@@ -1,4 +1,16 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part3
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeane.Part2
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneErgodic
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part4
+import all Def.StatisticalMechanics.Code.Percolation.MengerRouting
+import all Def.StatisticalMechanics.Code.Percolation.MengerRouting.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc12core
+import all Def.StatisticalMechanics.Code.Walls.bc21trifurc
 public import Theorem.StatisticalMechanics.Code.Walls.bc20mengerroute.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.bc12core.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part4
@@ -103,7 +115,7 @@ theorem bc21_threeRay_trif_at_origin :
       simp [px, py] at hc
   · refine ⟨⟨px_adj 0, ?_⟩, ⟨py_adj 0, ?_⟩, ?_, ?_⟩
     · have := px_ray_open 0; simpa [px] using this
-    · have := py_ray_open 0 (le_refl 0); simpa [py] using this
+    · have := py_ray_open 0 (le_refl 0); simpa [px, py] using this
     · rw [hypercubicLattice_adj, Fin.sum_univ_two]; simp [px]
     · have := px_ray_open (-1)
       rw [show ((-1 : ℤ) + 1) = 0 by ring] at this

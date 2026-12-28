@@ -1,0 +1,28 @@
+/- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ZagierCyclicPermutationProduct.lean -/
+
+/-
+Authors: Adam Kiezun, Muse Spark 1.3, Codex
+-/
+
+module
+public import Mathlib.Combinatorics.Enumerative.Stirling
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.GroupTheory.Perm.Fin
+public import Def.Combinatorics.Enumerative.Stirling.Part4
+public import Lemma.Finset.Enumerative.Stirling
+public import Theorem.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part31
+@[expose] public section
+
+
+namespace MetaMathlibExt
+
+structure ZagFullMergeResult {n : ℕ} (q : ZagOddMarkedPlane n) where
+  out : ZagPointedPlane n
+  root_eq : zagCycleMinPos out.order out.vertical out.point = q.root
+  preserves_before : ∀ r : Fin n,
+    r < q.root →
+    r ∈ zagCycleMinima q.order q.vertical →
+    r ∈ zagCycleMinima out.order out.vertical
+
+end MetaMathlibExt

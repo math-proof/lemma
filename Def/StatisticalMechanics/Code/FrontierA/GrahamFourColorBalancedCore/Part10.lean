@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def rowClass (m : Finset ι) (c : ↑m → Fin 4) (r : Fin 2) : Finset ι :=
   if r = 0 then colorClass m c 0 ∪ colorClass m c 1
   else colorClass m c 2 ∪ colorClass m c 3

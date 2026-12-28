@@ -1,4 +1,15 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.IsingFK.Q2.Part2
+import all Def.StatisticalMechanics.Code.Percolation.PcUpperViaFK
+import all Def.StatisticalMechanics.Code.Percolation.PcUpperViaFK.Part2
+import all Def.StatisticalMechanics.Code.Percolation.PcUpperViaFK.Part3
 public import Theorem.StatisticalMechanics.Code.IsingFK.PcUpperPeierls
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull
@@ -75,7 +86,7 @@ theorem theta_two_le_theta_add (k : ℕ) (p : NNReal) (hp : p ≤ 1) :
   let mud := bernoulliProductMeasure (E := Sym2 (Site (2 + k))) p hp
   let mu2 := bernoulliProductMeasure (E := Sym2 (Site 2)) p hp
   have hpres : MeasurePreserving (pcv_planeRestrict k) mud mu2 :=
-    ⟨measurable_pi_lambda _ fun _ => measurable_pi_apply _,
+    ⟨measurable_pi_lambda fun i => measurable_pi_apply (pcv_edgeEmbed k i),
       bernoulliProduct_map_planeRestrict k p hp⟩
   have hpre := hpres.measureReal_preimage
     (frp_measurableSet_percolationEvent 2).nullMeasurableSet

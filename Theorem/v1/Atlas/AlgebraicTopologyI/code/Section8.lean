@@ -28,7 +28,7 @@ theorem SingularSimplex.map_face {n : ℕ} {X Y : Type*} [TopologicalSpace X] [T
     (f : C(X, Y)) (i : Fin (n + 2)) (σ : SingularSimplex (n + 1) X) :
     SingularSimplex.face i (SingularSimplex.map f σ) =
     SingularSimplex.map f (SingularSimplex.face i σ) := by
-  simp [SingularSimplex.face, SingularSimplex.map, ContinuousMap.comp_assoc]
+  rfl
 
 /-- Naturality of the singular boundary map: pushforward along a continuous map
 commutes with the boundary, i.e. `f_* ∘ d = d ∘ f_*`. -/
@@ -42,7 +42,7 @@ theorem SingularChains.map_comp_boundaryMap {n : ℕ} {X Y : Type*}
     SingularChains.map f (boundaryMap n X (FreeAbelianGroup.of σ))
   simp only [SingularChains.map, boundaryMap]
   erw [FreeAbelianGroup.lift_apply_of, FreeAbelianGroup.lift_apply_of]
-  rw [map_sum]
+  erw [map_sum]
   congr 1
   ext i
   dsimp

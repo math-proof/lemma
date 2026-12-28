@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomy
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part2
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part6
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

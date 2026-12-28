@@ -6,7 +6,8 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
-public import Structure.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part3
+public import Theorem.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part25
+public import Structure.MetaMathlibExt.ZagMarkedPlane.PermFin.PermFin.ZagMarkedTripleOrderVertical
 
 
 public section

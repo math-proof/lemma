@@ -5,6 +5,7 @@ public import Def.v1.Atlas.AlgebraicTopologyI.code.CrossProductExistence.Part3
 
 public section
 
+open scoped unitInterval
 open Finset BigOperators AlgebraicTopologyI
 open ContinuousMap
 
@@ -28,8 +29,8 @@ public theorem SingularChains.map_comp
 -- proof
   show (FreeAbelianGroup.map (SingularSimplex.map (f.comp g))) s =
     (FreeAbelianGroup.map (SingularSimplex.map f)) ((FreeAbelianGroup.map (SingularSimplex.map g)) s)
-  rw [← FreeAbelianGroup.map_comp_apply]
-  congr 1
+  erw [← FreeAbelianGroup.map_comp_apply]
+  rfl
 
 end AlgebraicTopologyI
 
@@ -59,7 +60,6 @@ public theorem boundaryMap_map_comm
     congr 1
     ext i : 1
     erw [map_zsmul, FreeAbelianGroup.map_of_apply]
-    simp only [ContinuousMap.comp_assoc]
     rfl
   exact DFunLike.congr_fun h_eq s
 
@@ -70,7 +70,7 @@ namespace AlgebraicTopologyI
 /--
 [iotaSimplex_face0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/CrossProductExistence.lean)
 -/
-public theorem iotaSimplex_face0
+public theorem iotaSimplex_face0 :
 -- imply
   SingularSimplex.face 0 iotaSimplex = constSimplex ⟨1, unitInterval.one_mem⟩ := by
 -- proof
@@ -90,7 +90,7 @@ namespace AlgebraicTopologyI
 /--
 [iotaSimplex_face1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/CrossProductExistence.lean)
 -/
-public theorem iotaSimplex_face1
+public theorem iotaSimplex_face1 :
 -- imply
   SingularSimplex.face 1 iotaSimplex = constSimplex ⟨0, unitInterval.zero_mem⟩ := by
 -- proof
@@ -108,13 +108,13 @@ namespace AlgebraicTopologyI
 /--
 [boundary_iota](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/CrossProductExistence.lean)
 -/
-public theorem boundary_iota
+public theorem boundary_iota :
 -- imply
   boundaryMap 0 ↥I (FreeAbelianGroup.of iotaSimplex) = constChain ⟨1, unitInterval.one_mem⟩ - constChain ⟨0, unitInterval.zero_mem⟩ := by
 -- proof
   unfold boundaryMap
   erw [FreeAbelianGroup.lift_apply_of]
-  rw [Fin.sum_univ_two]
+  erw [Fin.sum_univ_two]
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_one_smul,
     iotaSimplex_face0, iotaSimplex_face1, constChain]
   abel
@@ -153,7 +153,7 @@ public theorem inclusionLeft_zero_eq_inclusion0
 `1`-simplex `ι₁` on `I` and using the Leibniz rule and normalization of
 the singular chain cross product. This is the chain-level engine behind
 Theorem 6.1. -/
-end
+end AlgebraicTopologyI
 
 
 

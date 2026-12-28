@@ -11,7 +11,7 @@ public import Mathlib.Data.Fintype.Sum
 public import Theorem.Combinatorics.Enumerative.CubicLatticeColoredMotzkin
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CubicLatticeColoredMotzkin.lean -/
 namespace MetaMathlibExt

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part6
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part6
 public import Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
 open scoped BigOperators ENNReal
@@ -143,7 +147,7 @@ theorem adsD_adaptStepCovBound_of_condBBB {μ : ConfigSpace E → ℝ} (hpos : �
       
       
       unfold fiberStep fiberDiag fiberCross
-      convert hbound using 2
+      simpa [e] using hbound
     · rw [if_neg hev, mul_zero, mul_zero]
   
   refine (integral_mono (adsD_integrable_fiberStep μ σ hfC t) ?_ hpt).trans ?_

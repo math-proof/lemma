@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.Percolation.InfiniteClusterTail
+import all Def.StatisticalMechanics.Code.Percolation.InfiniteClusterTail
+import all Def.StatisticalMechanics.Code.Percolation.InfiniteClusterTail.Part2
 public import Mathlib.Combinatorics.SimpleGraph.Ends.Properties
 public import Theorem.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanContour.Part3

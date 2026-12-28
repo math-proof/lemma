@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part5
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.LindebergTree.Part6
 public import Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part5
@@ -198,7 +207,7 @@ lemma integrable_prod_obs (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n ≃
 
 
 lemma sum_eq_mean (μ : ConfigSpace E → ℝ) (g : ConfigSpace E → ℝ) :
-    ∑ x, g x * μ x = Lindeberg.mean μ g := rfl
+    ∑ x, g x * μ x = Lindeberg.mean μ g := by rfl
 
 
 theorem step_le_two_cov {μ : ConfigSpace E → ℝ} (hpos : ∀ ω, 0 < μ ω)

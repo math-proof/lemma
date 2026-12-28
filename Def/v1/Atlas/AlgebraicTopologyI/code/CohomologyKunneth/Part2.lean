@@ -1,4 +1,5 @@
 module
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section25
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section33.Part2
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section33
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section29
@@ -10,7 +11,8 @@ public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Basis.Prod
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.CohomologyKunneth.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.CohomologyKunneth
+public import Abbrev.CohomologyKunneth.Type.TopCat.Type
 open CategoryTheory AlgebraicTopology Limits SingularCohomology
 
 

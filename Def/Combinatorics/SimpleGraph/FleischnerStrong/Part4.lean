@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part3
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -43,18 +44,18 @@ namespace Walk
 
 attribute [instance] ComponentTrailCover.edge_finite
 
-def NontrivialCoverEdge.sourceCycleEdge {S : Set V}
+def NontrivialCoverEdge.sourceCycleEdge {V : Type*} {G : SimpleGraph V} {S : Set V}
     {p : (G.contractOutside S).square.Walk none none} :
     NontrivialCoverEdge p → CycleCoverEdge p
   | Sum.inl e => e.1
   | Sum.inr i => i.edge
 
-noncomputable def goodCycleCoverLeft {S : Set V}
+noncomputable def goodCycleCoverLeft {V : Type*} {G : SimpleGraph V} {S : Set V}
     {p : (G.contractOutside S).square.Walk none none}
     (e : {e : CycleCoverEdge p // IsGoodCycleCoverEdge e}) : S :=
   e.property.choose
 
-noncomputable def goodCycleCoverRight {S : Set V}
+noncomputable def goodCycleCoverRight {V : Type*} {G : SimpleGraph V} {S : Set V}
     {p : (G.contractOutside S).square.Walk none none}
     (e : {e : CycleCoverEdge p // IsGoodCycleCoverEdge e}) : S :=
   e.property.choose_spec.choose

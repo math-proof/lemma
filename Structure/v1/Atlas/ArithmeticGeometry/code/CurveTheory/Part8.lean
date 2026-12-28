@@ -15,6 +15,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
 public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part7
+public import Structure.ArithmeticGeometry.FunctionField_k.AbstractCurveMorphism.FunctionDVROfFunctionFieldS.Function.All_EqPullback_AlgebraMap.All_ImpInS_ValRing
 
 
 public noncomputable section
@@ -43,14 +44,6 @@ variable {F₁ : Type*} {F₂ : Type*} [Field F₁] [Field F₂]
 section Lemma18_11_Helpers
 
 attribute [instance] DVROfFunctionField.isDVR DVROfFunctionField.isFractionRing
-
-structure AbstractCurveMorphism (k F₁ F₂ : Type*) [Field k] [Field F₁] [Field F₂]
-    [Algebra k F₁] [Algebra k F₂] where
-  toFun : DVROfFunctionField k F₁ → DVROfFunctionField k F₂
-  pullback : F₂ →+* F₁
-  pullback_comp : ∀ (a : k), pullback (algebraMap k F₂ a) = algebraMap k F₁ a
-  pullback_regular : ∀ (P : DVROfFunctionField k F₁) (f : F₂),
-    f ∈ (toFun P).valRing → pullback f ∈ P.valRing
 
 end Lemma18_11_Helpers
 end FunctionField_k

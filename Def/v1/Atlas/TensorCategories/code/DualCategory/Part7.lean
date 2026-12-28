@@ -39,8 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- Evaluation of a module endofunctor `F ∈ DualCatObj C M` at an object `N ∈ M`. -/
 def evalObj (F : DualCatObj C M) (N : M) : M := F.toFunctor.obj N
 

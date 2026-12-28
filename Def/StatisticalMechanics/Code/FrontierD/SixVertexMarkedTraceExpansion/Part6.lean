@@ -23,7 +23,7 @@ open Polynomial
 
 
 noncomputable def sixVertexMarkedTraceLogConcavityDifference
-    (N M n : Nat) : Real[X] :=
+    (N M n : Nat) : Polynomial Real :=
   sixVertexShiftedSectorTracePolynomial N M n ^ 2 -
     sixVertexShiftedSectorTracePolynomial N M (n - 1) *
       sixVertexShiftedSectorTracePolynomial N M (n + 1)

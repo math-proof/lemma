@@ -1,4 +1,6 @@
 module
+import Theorem.Analysis.NormedSpace.RosenthalL1.Part13
+import Theorem.Analysis.NormedSpace.RosenthalL1.Part14
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.List.Sublists
 public import Mathlib.Data.Nat.Nth
@@ -31,7 +33,7 @@ theorem rosenthal_exists_uniform_cell_pair
         ∀ θ : ℕ → ℕ, StrictMono θ →
           rosenthalPaired (rosenthalCellPair f delta u v) (ψ ∘ θ) := by
   classical
-  obtain ⟨t, ht⟩ := rosenthal_exists_finite_scalar_net (𝕜 := 𝕜) B delta hdelta
+  obtain ⟨t, ht⟩ := _root_.FunctionalAnalysis.RosenthalL1Wanted.rosenthal_exists_finite_scalar_net (𝕜 := 𝕜) B delta hdelta
   let colors := (t.product t).filter fun uv => epsilon ≤ dist uv.1 uv.2 + 2 * delta
   let R : 𝕜 × 𝕜 → K → ℕ → ℕ → Prop := fun uv =>
     rosenthalCellPair f delta uv.1 uv.2
@@ -72,7 +74,7 @@ theorem rosenthal_exists_uniform_cell_pair
       have hr' : dist c.1.2 (f ((φ ∘ θ) (2 * η 0 + 1)) k) ≤ delta := by
         simpa [dist_comm] using hr
       linarith
-    refine ⟨c.1, ?_, rosenthalPairLift η, rosenthal_pairLift_strictMono hη, ?_⟩
+    refine ⟨c.1, ?_, _root_.FunctionalAnalysis.RosenthalL1Wanted.rosenthalPairLift η, _root_.FunctionalAnalysis.RosenthalL1Wanted.rosenthal_pairLift_strictMono hη, ?_⟩
     · exact Finset.mem_filter.mpr ⟨c.2, hvalid⟩
     · refine ⟨k, ?_⟩
       intro n
@@ -81,7 +83,7 @@ theorem rosenthal_exists_uniform_cell_pair
       have hr := hright (η n)
       rw [hc] at hl hr
       simpa [R, rosenthalCellPair, Function.comp_def,
-        rosenthal_pairLift_even, rosenthal_pairLift_odd] using And.intro hl hr
+        _root_.FunctionalAnalysis.RosenthalL1Wanted.rosenthal_pairLift_even, _root_.FunctionalAnalysis.RosenthalL1Wanted.rosenthal_pairLift_odd] using And.intro hl hr
   obtain ⟨c, hc, ψ, hψ, hψrange, hall⟩ :=
     rosenthal_finite_closed_ramsey colors R hclosed hφ hcover
   exact ⟨c.1, c.2, (Finset.mem_filter.mp hc).2, ψ, hψ, hψrange, hall⟩

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardFormanTerm
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part17
 public import Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardFormanTerm
 

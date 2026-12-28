@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Walls.bc6raysetdef.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc3_core.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5

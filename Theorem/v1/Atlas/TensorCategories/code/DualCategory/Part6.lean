@@ -39,8 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 /-- Tensor product in `DualCatObj C M` is functor composition. -/
 @[simp] lemma tensorObj_eq (F G : DualCatObj C M) : F ⊗ G = compModuleFunctor F G := rfl
 

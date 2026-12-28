@@ -1,0 +1,78 @@
+/- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeHiSafety.lean -/
+
+module
+public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part6
+public import Def.CPythonListsort.Code.Transcription.MergeHi.Part4
+public import Def.CPythonListsort.Code.Transcription.TempStorageInvariant
+public import Def.CPythonListsort.Code.Assembly.SortSliceSafety
+public import Def.CPythonListsort.Code.Transcription.SortSlice.Part5
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part8
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainDataCopyDecrPost.EqResultMainDataCopyDecrTracedOptionStateDstSrcSomeResult.MovementTraceSafeMainDataCopyDecrTracedOptionStateDstSrc.EqEraseMainDataCopyDecrTracedOption_Dst_MergeHiCopyDataDecrOptionState_Src.MergeMovementFrameStateS.TempStorageInvA_AllocedStateResult.Live.ValuesModeInvariantHasValuesA_DataStateResult.EqDstResultSubDst1.EqSrcResultSubSrc1
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainDataMemmovePost.EqResultMainDataMemmoveTracedOptionStateDstSrcCountSomeResult.MovementTraceSafeMainDataMemmoveTracedOptionStateDstSrcCount.EqEraseMainDataMemmoveTracedOptionState_Src_MainDataMemmoveOption_Dst_Count.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.EqAccessesTraceMainDataMemmoveTracedOptionStateDstSrcCount
+public import Structure.CPythonListsort.Code.Assembly.MergeGetmemRequestBound
+public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
+public import Def.CPythonListsort.Code.Assembly.MergeHiSafety.Part5
+public import Def.CPythonListsort.Code.Assembly.MergeHiSafety.Part4
+public import Def.CPythonListsort.Code.Assembly.MergeHiSafety
+public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety
+public import Structure.CPythonListsort.MergeHiStableFrame.MergeHiStorageFrame.MergeHiCursorInvariant.MergeHiCorePost.EqResultExecutionSomeResult.EqReturnCodeResult0.EqFuelExhaustedResultFalse.MovementTraceSafeExecution.EqEraseExecutionReference.TempStorageInvA_AllocedStateResult.Live.LeRequestToNatAllocedStateResult.ValuesModeInvariantHasValuesA_DataStateResult.MergeHiStableFrameOriginStateResult.MergeHiStorageFrameOriginStateResult
+public import Theorem.CPythonListsort.Code.Assembly.MergeHiSafety
+public import Structure.CPythonListsort.Code.Transcription.MergeHi
+public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part2
+public import Def.CPythonListsort.Code.Transcription.MergeHi.Part5
+public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part2
+public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part4
+public import Def.CPythonListsort.Code.Assembly.MergeHiSafety.Part2
+public import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.EqMinGallopS.EqListlenS.EqBasekeysS.EqSizeSEntriesData.EqSizeSCellsA.EqBackingSA.EqHasValuesSA.EqAllocedS.EqPendingS.EqKeyCompareS.EqMrCurrentS.EqMrES.EqMrMaskS
+public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part7
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part5
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MovementTraceSafe.EqFuelExhaustedTraceExecutionFalse.EqPushDepthsTraceExecution.allAccessesInBounds.tempPayloadAccessesLive
+public import Structure.CPythonListsort.Code.Assembly.MergeMemcpyProvenance
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainToTempMemcpyPost.EqResultMainToTempMemcpyTracedOptionSitePermitCountStateTempDstMainSrcSomeResult.MovementTraceSafeMainToTempMemcpyTracedOptionSitePermitCountStateTempDstMainSrc.EqEraseMainToTempMemcpyTracedOptionSitePermitCount_TempDst_MainToTempMemcpyOption_State_MainSrc.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.TempRangeInitializedAResultTempDstCount.TempRangeValuesModeAResultTempDstCount.Distinct.MergeMemcpyCallsiteProvenanceContract.EqAccessesTraceMainToTempMemcpyTracedOptionSite_Count_TempDst_AppendAccessesTraceMainToTempKeysTracedOption_Permit_State_MainSrcIteHasValuesA_AccessesTraceMainToTempValuesPhaseTracedOption.FunctionLt0CountHasAccessTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc.FunctionLt0CountHasTempAccessTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc.FunctionLt0CountFunctionEqHasValuesA_TrueHasAccessTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc.ImpLt0CountNeAccessesTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.TempToMainMemcpyPost.EqResultTempToMainMemcpyTracedOptionSitePermitCountStateMainDstTempSrcSomeResult.MovementTraceSafeTempToMainMemcpyTracedOptionSitePermitCountStateMainDstTempSrc.EqEraseTempToMainMemcpyTracedOptionSitePermitCount_MainDst_TempToMainMemcpyOption_State_TempSrc.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.TempRangeInitializedAResultTempSrcCount.TempRangeValuesModeAResultTempSrcCount.Distinct.MergeMemcpyCallsiteProvenanceContract.EqAccessesTraceTempToMainMemcpyTracedOptionSite_Count_MainDst_AppendAccessesTraceTempToMainKeysTracedOption_Permit_State_TempSrcIteHasValuesA_AccessesTraceTempToMainValuesPhaseTracedOption.FunctionLt0CountHasTempAccessTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc.FunctionLt0CountHasAccessTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc.FunctionLt0CountFunctionEqHasValuesA_TrueHasAccessTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc.ImpLt0CountNeAccessesTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc
+@[expose] public section
+
+
+namespace CPythonListsort.MergeHiStableFrame.MergeHiStorageFrame.MergeHiCursorInvariant
+
+universe u v
+open AccessTrace
+open TempRangeInBounds
+open MergeMovementFrame
+open MovementAccessOnly
+open AccessTrace.HasAccess
+variable {κ : Type u} {ν : Type v}
+/-- Evidence produced by the call-site/allocation stage.  It fixes the exact
+initial `memcpy`, the forced first backward copy, and the cursor invariant that
+the recursive phase machine consumes. -/
+structure MergeHiPrepared
+    (pre : MergeState κ ν) (scanned i : Nat) (call : MergeAtCall κ ν)
+    (copied : MergeState κ ν) (forced : MergeHiDataCursorResult κ ν) : Prop where
+  requestFacts : MergeGetmemRequestBoundFacts pre scanned i call.nb call
+  geometry : MergeAtSafetyGeometry pre scanned i call
+  inputTempInvariant : TempStorageInv call.state.a call.state.alloced
+  inputTempLive : call.state.a.Live
+  inputValuesMode :
+    SortSlice.ValuesModeInvariant call.state.a.hasValues call.state.data
+  directionalDispatch : call.nb < call.na
+  allocation : MergeGetmemStoragePost call.state
+    (BitVec.ofNat 64 call.nb) (mergeHiAllocated call)
+  initialCopy : MainToTempMemcpyPost (.hi .initialDataToTemp)
+    mergeHiInitialDataToTempPermit call.nb (mergeHiAllocated call).state copied
+    0 call.ssb
+  forcedResult :
+    (mergeHiCopyDataDecrTraced? copied
+      (call.ssb + Int.ofNat (call.nb - 1))
+      (call.ssa + Int.ofNat (call.na - 1))).result = some forced
+  forcedSafe : MovementTraceSafe
+    (mergeHiCopyDataDecrTraced? copied
+      (call.ssb + Int.ofNat (call.nb - 1))
+      (call.ssa + Int.ofNat (call.na - 1)))
+  initialInvariant : MergeHiCursorInvariant (mergeHiAllocated call).state call.nb
+    (mergeHiInitialCursor call forced)
+  initialFuel : MergeHiFuelInvariant (call.na + call.nb)
+    (mergeHiInitialCursor call forced)
+
+end CPythonListsort.MergeHiStableFrame.MergeHiStorageFrame.MergeHiCursorInvariant

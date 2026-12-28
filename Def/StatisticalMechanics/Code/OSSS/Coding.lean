@@ -25,11 +25,13 @@ open OSSS.Monotonic
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def condProbBit (μ : ConfigSpace E → ℝ) (F : Finset E)
     (η : ConfigSpace E) (e : E) (b : Bool) : ℝ :=
   (∑ ω, if (Agree F η ω ∧ ω e = b) then μ ω else 0) / condNorm μ F η
 
 
+@[expose]
 noncomputable def condProbClosed (μ : ConfigSpace E → ℝ) (F : Finset E)
     (η : ConfigSpace E) (e : E) : ℝ :=
   condProbBit μ F η e false

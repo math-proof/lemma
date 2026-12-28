@@ -5,6 +5,7 @@ public import Def.Combinatorics.Young.LittlewoodRichardson.Part6
 public import Theorem.Combinatorics.Young.LittlewoodRichardson
 public import Instance.Fintype.Tableau
 public import Instance.Decidable.IsSemistandard
+public import Theorem.v1.Atlas.LieGroups.code.SyzygiesKoszul.Part2
 @[expose] public section
 
 
@@ -74,3 +75,15 @@ noncomputable instance semistandardTableau_fintype (lam mu : Fin N → ℕ) :
   Fintype.subtype (Finset.univ.filter IsSemistandard) (by simp)
 
 end AlgebraicCombinatorics
+
+section HilbertHelpers
+
+variable {n}
+
+/-- Finitely supported functions of fixed degree form a finite type. -/
+noncomputable instance fintypeFinsuppDegreeEq' (d : ℕ) :
+    Fintype {s : Fin n →₀ ℕ | Finsupp.degree s = d} :=
+  Fintype.ofFinset ((Finset.univ : Finset (Fin n)).finsuppAntidiag d)
+    (fun f => mem_finsuppAntidiag_univ_iff_degree' f)
+
+end HilbertHelpers

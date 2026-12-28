@@ -5,7 +5,8 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TannakaReconstruction
 public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 public import Structure.v1.Atlas.TensorCategories.code.TannakaReconstruction
-public import Instance.v1.Atlas.TensorCategories.code.BasedRings.Part2
+public import Def.v1.Atlas.TensorCategories.code.BasedRings.Part5
+public import Instance.NormalInnerAutSubgroup
 open Finset
 
 

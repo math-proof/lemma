@@ -16,7 +16,8 @@ public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.MetricSpace.Basic
-public import Structure.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part2
+public import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part2
+public import Structure.HyperplaneArrangement.SetAffineHyperplane
 
 @[expose] public section
 

@@ -13,7 +13,8 @@ module
 public import Instance.v1.Atlas.LieGroups.code.MaximalQuotients
 public import Theorem.Int.Any_EqUeaAction
 public import Mathlib.Algebra.Lie.Semisimple.Defs
-public import Structure.v1.Atlas.LieGroups.code.HCBimoduleProjectives.Part2
+public import Def.v1.Atlas.LieGroups.code.HCBimoduleProjectives
+public import Structure.IsInHCTheta.IsHarishChandraBimodule.Any_All_Imp_All_EqIteratedKerThetaRightAction
 
 @[expose] public section
 

@@ -41,7 +41,8 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
-public import Structure.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part3
+public import Abbrev.v1.Atlas.TensorCategories.code.FiniteTensorCategory
+public import Structure.CategoryTheory.FPdimFunction.Function_Real.EqFpDimTensorUnit_1.All_GtFpDim_0.All_EqFpDim_MulFpDimS.All_FunctionNonempty_EqFpDimS
 public import Class.CategoryTheory.HasGrothendieckFusionRing.Type.Category.MonoidalCategory
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory
 

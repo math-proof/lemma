@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.LindebergTree
+import all Def.StatisticalMechanics.Code.OSSS.LindebergTree.Part5
+import all Def.StatisticalMechanics.Code.OSSS.PredictableTreeQuery
 public import Theorem.StatisticalMechanics.Code.OSSS.LindebergTree.Part6
 public import Def.StatisticalMechanics.Code.OSSS.PredictableTreeQuery
 set_option linter.unusedSectionVars false

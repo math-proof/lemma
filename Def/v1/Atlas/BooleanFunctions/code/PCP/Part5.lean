@@ -14,7 +14,8 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Nat.Log
-public import Structure.v1.Atlas.BooleanFunctions.code.PCP.Part4
+public import Def.v1.Atlas.BooleanFunctions.code.PCP.Part4
+public import Structure.PCP.ThreeSATFormula.Nat.ListClauseNumVars.NeClauses
 
 @[expose] public section
 

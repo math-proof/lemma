@@ -13,7 +13,8 @@ module
 public import Mathlib
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.GaloisPlaceHelper
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GaloisPlaceHelper
-public import Structure.v1.Atlas.ArithmeticGeometry.code.Heights.Part2
+public import Def.v1.Atlas.ArithmeticGeometry.code.Heights.Part3
+public import Structure.AbsoluteHeight.IsWeilHeightOnCurve
 
 @[expose] public section
 

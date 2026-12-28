@@ -43,6 +43,102 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem eval_frobeniusTail (h k : F[X]) (x : F) (e : ℕ) :
+    (frobeniusTail h k e).eval x =
+      frobeniusValue (h.eval x) (k.eval x) e := by
+  induction e with
+  | zero => simp [frobeniusTail, frobeniusValue]
+  | succ e ih => simp [frobeniusTail, frobeniusValue, ih]
+
+private theorem ordinaryH_derivative [CharP F 2] (W : WeierstrassCurve F) :
+    (ordinaryH W).derivative = X ^ 2 := by
+  unfold ordinaryH
+  simp only [derivative_add, derivative_mul, derivative_pow, derivative_X,
+    derivative_C]
+  have htwo : ((2 : ℕ) : F) = 0 := CharP.cast_eq_zero F 2
+  have hthree : ((3 : ℕ) : F) = 1 := by
+    rw [show (3 : ℕ) = 2 + 1 by norm_num, Nat.cast_add, htwo,
+      Nat.cast_one, zero_add]
+  rw [htwo, hthree, map_zero, map_one]
+  norm_num
+
+private theorem derivative_frobeniusTail_ordinary [CharP F 2]
+    (W : WeierstrassCurve F) (e : ℕ) (he : 0 < e) :
+    (frobeniusTail (ordinaryH W) X e).derivative = X ^ (2 ^ e) := by
+  obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : e ≠ 0)
+  rw [frobeniusTail]
+  have hexponent : 2 ^ (e + 1) - 2 = 2 * (2 ^ e - 1) := by
+    rw [pow_succ]
+    omega
+  rw [hexponent, show X ^ (2 * (2 ^ e - 1)) =
+    (X ^ (2 ^ e - 1)) ^ 2 by
+      rw [← pow_mul]
+      congr 1
+      omega]
+  rw [derivative_add, derivative_pow, derivative_mul, derivative_pow,
+    ordinaryH_derivative]
+  have htwo : ((2 : ℕ) : F) = 0 := CharP.cast_eq_zero F 2
+  rw [htwo, map_zero]
+  norm_num
+  rw [← pow_mul, ← pow_add]
+  congr 1
+  rw [pow_succ]
+  have hpowpos : 0 < 2 ^ e := pow_pos (by norm_num) e
+  omega
+
+private theorem ordinaryH_natDegree (W : WeierstrassCurve F) :
+    (ordinaryH W).natDegree = 3 := by
+  unfold ordinaryH
+  compute_degree <;> norm_num
+
+private theorem frobeniusTail_ordinary_natDegree
+    (W : WeierstrassCurve F) (e : ℕ) (he : 0 < e) :
+    (frobeniusTail (ordinaryH W) X e).natDegree = 3 * 2 ^ (e - 1) := by
+  induction e using Nat.twoStepInduction with
+  | zero => omega
+  | one => simp [frobeniusTail, ordinaryH_natDegree]
+  | more e ih ih1 =>
+    rw [frobeniusTail]
+    have htail : frobeniusTail (ordinaryH W) X (e + 1) ≠ 0 := by
+      intro hzero
+      have hdegree := ih1 (by omega)
+      rw [hzero] at hdegree
+      simp at hdegree
+    have hxpow : X ^ (2 ^ (e + 2) - 2) ≠ (0 : F[X]) :=
+      pow_ne_zero _ X_ne_zero
+    have hH : ordinaryH W ≠ 0 := by
+      intro hzero
+      have hdegree := ordinaryH_natDegree W
+      rw [hzero] at hdegree
+      simp at hdegree
+    rw [natDegree_add_eq_left_of_natDegree_lt]
+    · rw [natDegree_pow, ih1 (by omega)]
+      simp [pow_succ]
+      ring
+    · rw [natDegree_mul hxpow hH, natDegree_pow, natDegree_X,
+      ordinaryH_natDegree, natDegree_pow, ih1 (by omega)]
+      norm_num
+      have hpow : 2 ≤ 2 ^ (e + 1) := by
+        rw [pow_succ]
+        have hpos : 0 < 2 ^ e := pow_pos (by norm_num) e
+        omega
+      rw [pow_succ]
+      omega
+
+private theorem frobeniusValue_zero_coefficient (c : F) (e : ℕ) (he : 0 < e) :
+    frobeniusValue c 0 e = c ^ (2 ^ (e - 1)) := by
+  induction e using Nat.twoStepInduction with
+  | zero => omega
+  | one => simp [frobeniusValue]
+  | more e ih ih1 =>
+    rw [frobeniusValue, ih1 (by omega)]
+    have hexponent : 0 < 2 ^ (e + 2) - 2 := by
+      have hpowpos : 0 < 2 ^ e := pow_pos (by norm_num) e
+      rw [show e + 2 = (e + 1) + 1 by omega, pow_succ, pow_succ]
+      omega
+    rw [zero_pow (Nat.ne_of_gt hexponent), zero_mul, add_zero, ← pow_mul]
+    congr 1
+
 lemma ordinaryU_derivative [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) :
     (ordinaryU W).derivative =
@@ -162,6 +258,12 @@ lemma eval_derivative_ordinaryMinusOneNumerator [Finite F]
     zero_mul, hexponent1, hexponent3, hx2q, hxq, hxq1]
   have hcancel : x ^ 2 + x ^ 2 = 0 := CharTwo.add_self_eq_zero _
   linear_combination hcancel
+
+private theorem ordinary_a₆_ne_zero [CharP F 2]
+    (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJNeZeroNF] :
+    W.a₆ ≠ 0 := by
+  have h := W.Δ'.ne_zero
+  rwa [W.coe_Δ', WeierstrassCurve.Δ_of_isCharTwoJNeZeroNF_of_char_two] at h
 
 lemma ordinaryTailValue_zero_ne_zero [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJNeZeroNF] :

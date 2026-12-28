@@ -49,8 +49,6 @@ noncomputable abbrev Definition_1_34_6_twistedAssociator
     (tw : QuasiBialgebraTwist R H) : H ⊗[R] (H ⊗[R] H) :=
   tw.twistedAssociator
 
-/-- New quasi-bialgebra structure on `H` obtained by twisting an existing one along a
-twist `tw`. -/
 
 end Def_1_34_6
 

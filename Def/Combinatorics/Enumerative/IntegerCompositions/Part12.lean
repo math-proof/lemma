@@ -6,7 +6,7 @@ open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

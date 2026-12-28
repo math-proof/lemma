@@ -1,6 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part7
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
+import Def.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part8
+import Structure.ChernConnection.Function.Function.Function.Type.Type.EqMul.EqMul.All_Eq_AddDel_Dbar.Type.Eq_Mul_Del.Eq_Del
 open Bundle NormedSpace DifferentialFormSpace
 open scoped Manifold ContDiff Topology
 open DifferentialFormSpace

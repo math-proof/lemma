@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part13
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingFull.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4

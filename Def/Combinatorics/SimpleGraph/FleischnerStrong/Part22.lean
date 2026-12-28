@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- Delete the original/copy pair at `cut` from the augmented trail multigraph. -/
 noncomputable def cutAugmentedTrailMultigraph (c : G.Walk x x)

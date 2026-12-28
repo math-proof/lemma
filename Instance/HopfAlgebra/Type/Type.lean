@@ -4,7 +4,10 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.TaftConcrete
 public import Def.v1.Atlas.TensorCategories.code.HopfAlgebraExamples.Part2
 public import Def.v1.Atlas.TensorCategories.code.TaftHopfInstance
 public import Theorem.v1.Atlas.TensorCategories.code.TaftHopfInstance
-public import Instance.v1.Atlas.TensorCategories.code.TaftHopfInstance.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.TaftHopfInstance.Part2
+public import Instance.Coalgebra.Type.Type
+public import Instance.Bialgebra.Type.Type
+public import Instance.HopfAlgebraStruct.Type.Type
 @[expose] public section
 open Coalgebra HopfAlgebra
 open scoped TensorProduct

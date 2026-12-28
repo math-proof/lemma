@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWStripSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Def.StatisticalMechanics.Code.Universality.RSWStripSymmetry.Part4
@@ -27,7 +28,7 @@ theorem rss_reflectConfig_apply (n : ℤ)
     (omega : ConfigSpace (Sym2 (Site 2))) (e : Sym2 (Site 2)) :
     rss_reflectConfig n omega e =
       omega (e.map (rss_stripReflect n).symm) := by
-  rw [rss_reflectConfig, Equiv.piCongrLeft_apply]
+  rw [rss_reflectConfig, Equiv.piCongrLeft_apply_eq_cast]
   simp [rss_stripReflectEdge, sym2Congr]
 
 

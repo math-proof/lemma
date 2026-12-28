@@ -27,7 +27,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.Algebra.Lie.Weights.RootSystem
-public import Structure.v1.Atlas.LieGroups.code.BorelWeil.Part3
+public import Def.v1.Atlas.LieGroups.code.BorelWeil.Part2
+public import Structure.SkewSymmetricBilinearForm.Function_Function.All_Eq_NegBilin
 
 @[expose] public section
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentFiniteMarginals
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentMeasures
 public import Theorem.StatisticalMechanics.Code.FrontierB.InfiniteCurrentPairCylinders.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentMeasures
 open Filter MeasureTheory

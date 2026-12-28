@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part5
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.TreeComplete.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.SharpnessFK
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part7
 public import Theorem.StatisticalMechanics.Code.OSSS.TreeComplete.Part5

@@ -1,4 +1,5 @@
 module
+import all Def.Analysis.FunctionalAnalysis.JosefsonNissenzweig
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Group.Quotient

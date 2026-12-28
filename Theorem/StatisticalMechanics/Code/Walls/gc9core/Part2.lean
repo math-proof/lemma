@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Walls.gc9Znormaliserpos
+import all Def.StatisticalMechanics.Code.Walls.gc9core.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc8core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc9Znormaliserpos
@@ -58,7 +68,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 @[simp] theorem gc9_deltaEdge_mk (β h : ℝ) (o x y : V) :
     gc9_deltaEdge G β h o s(x, y)
       = sourcePairDisconnSum (withGhost G) β (ghostCoupling h β (fun _ => 1))
-          (insert (none : Option V) (({o, x, y} : Finset V).map someEmb)) ∅ (some o) none := rfl
+          (insert (none : Option V) (({o, x, y} : Finset V).map someEmb)) ∅ (some o) none := by simp [gc9_deltaEdge]
 
 
 theorem gc9_eq20_perEdge_cov3 (β h : ℝ) (o : V) {e : Sym2 V}

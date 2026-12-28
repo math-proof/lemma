@@ -2,8 +2,11 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part3
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors
+import all Theorem.Finset.ImageRetractionMap.in.Faces.of.IsMaximal.In_Faces.In_Apartments
 open ChamberComplex AffineBuilding
-public section
+private abbrev coveredBy {V : Type} [DecidableEq V] (A : SimplicialComplex V) (S : Set V) : Prop :=
+  ∀ v ∈ S, ∃ s ∈ A.faces, v ∈ s
 
 
 /--
@@ -43,16 +46,14 @@ private lemma SectorInfrastructure.sector_chambers_transfer
 -- given
   (hA : A ∈ b.apartmentSystem.apartments)
   (hC : ∃ C, C ∈ A.faces ∧ S.apartment.IsMaximal C ∧ ∀ v ∈ C, v ∈ S.vertices)
-  (hD : D ∈ S.apartment.faces)
-  (hD_max : S.apartment.IsMaximal D)
-  (hD_in_S : ∀ w ∈ D, w ∈ S.vertices) :
+  (hD : D ∈ S.apartment.faces) :
 -- imply
   D ∈ A.faces := by
 -- proof
   obtain ⟨C, hC_A, hC_max_apt, _⟩ := hC
   have hC_bldg_max : b.toChamberComplex.toSimplicialComplex.IsMaximal C :=
     b.apartmentSystem.maximal_in_apt_is_maximal S.apartment S.apartment_mem C hC_max_apt
-  exact apt_faces_subset b A S.apartment hA S.apartment_mem C hC_A hC_max_apt.1 hC_bldg_max hD
+  exact apt_faces_subset (b := b) hA S.apartment_mem hC_A hC_max_apt.1 hC_bldg_max hD
 
 
 
@@ -69,7 +70,7 @@ private lemma SectorInfrastructure.sector_has_chamber
 -- proof
   intro S
   obtain ⟨v, hv⟩ := S.nonempty
-  obtain ⟨D, hD_face, hD_max, _, hD_in_S⟩ := si.sector_chamber_cover S v hv
+  obtain ⟨D, hD_face, hD_max, _, hD_in_S⟩ := main (si := si) S v hv
   exact ⟨D, hD_face, hD_max, hD_in_S⟩
 
 
@@ -88,12 +89,12 @@ private lemma SectorInfrastructure.sector_transfer
   (hA : A ∈ b.apartmentSystem.apartments)
   (hC : ∃ C, C ∈ A.faces ∧ S.apartment.IsMaximal C ∧ ∀ v ∈ C, v ∈ S.vertices) :
 -- imply
-  SetInApartment A S.vertices := by
+  coveredBy A S.vertices := by
 -- proof
   intro v hv
-  obtain ⟨D, hD_face, hD_max, hv_D, hD_in_S⟩ := si.sector_chamber_cover S v hv
+  obtain ⟨D, hD_face, _, hv_D, _⟩ := main (si := si) S v hv
   have hD_in_A : D ∈ A.faces :=
-    si.sector_chambers_transfer S A hA hC D hD_face hD_max hD_in_S
+    SectorInfrastructure.sector_chambers_transfer (_si := si) hA hC hD_face
   exact ⟨D, hD_in_A, hv_D⟩
 
 
@@ -157,15 +158,15 @@ private lemma SectorInfrastructure.chamber_sector_common_apartment
 -- given
   (hC : b.toSimplicialComplex.IsMaximal C) :
 -- imply
-  ∃ (A : SimplicialComplex V), A ∈ b.apartmentSystem.apartments ∧ C ∈ A.faces ∧ ∃ (S' : Sector b), Sector.Subsector b S' S ∧ SetInApartment A S'.vertices := by
+  ∃ (A : SimplicialComplex V), A ∈ b.apartmentSystem.apartments ∧ C ∈ A.faces ∧ ∃ (S' : Sector b), Sector.Subsector b S' S ∧ coveredBy A S'.vertices := by
 -- proof
-  obtain ⟨D, hD_face, hD_max, hD_in_S⟩ := si.sector_has_chamber S
+  obtain ⟨D, hD_face, hD_max, hD_in_S⟩ := SectorInfrastructure.sector_has_chamber (si := si) S
   have hD_bmax : b.toSimplicialComplex.IsMaximal D :=
     b.apartmentSystem.maximal_in_apt_is_maximal S.apartment S.apartment_mem D hD_max
   obtain ⟨A, hA_mem, hC_in_A, hD_in_A⟩ :=
     b.apartmentSystem.contains_pair C D hC hD_bmax
-  have hS_in_A : SetInApartment A S.vertices := by
-    apply si.sector_transfer S A hA_mem
+  have hS_in_A : coveredBy A S.vertices := by
+    apply SectorInfrastructure.sector_transfer (si := si) (S := S) hA_mem
     exact ⟨D, hD_in_A, hD_max, hD_in_S⟩
   exact ⟨A, hA_mem, hC_in_A, S, ⟨Set.Subset.refl _, S, S, Set.Subset.refl _, Set.Subset.refl _, rfl⟩, hS_in_A⟩
 
@@ -181,21 +182,21 @@ private lemma SectorInfrastructure.sectors_any_common_apartment
   {si : SectorInfrastructure b}
   {S₁ S₂ : Sector b} :
 -- imply
-  ∃ (A : SimplicialComplex V), A ∈ b.apartmentSystem.apartments ∧ SetInApartment A S₁.vertices ∧ SetInApartment A S₂.vertices := by
+  ∃ (A : SimplicialComplex V), A ∈ b.apartmentSystem.apartments ∧ coveredBy A S₁.vertices ∧ coveredBy A S₂.vertices := by
 -- proof
-  obtain ⟨C₁, hC₁_face, hC₁_max, hC₁_in_S₁⟩ := si.sector_has_chamber S₁
-  obtain ⟨C₂, hC₂_face, hC₂_max, hC₂_in_S₂⟩ := si.sector_has_chamber S₂
+  obtain ⟨C₁, hC₁_face, hC₁_max, hC₁_in_S₁⟩ := SectorInfrastructure.sector_has_chamber (si := si) S₁
+  obtain ⟨C₂, hC₂_face, hC₂_max, hC₂_in_S₂⟩ := SectorInfrastructure.sector_has_chamber (si := si) S₂
   have hC₁_bmax : b.toSimplicialComplex.IsMaximal C₁ :=
     b.apartmentSystem.maximal_in_apt_is_maximal S₁.apartment S₁.apartment_mem C₁ hC₁_max
   have hC₂_bmax : b.toSimplicialComplex.IsMaximal C₂ :=
     b.apartmentSystem.maximal_in_apt_is_maximal S₂.apartment S₂.apartment_mem C₂ hC₂_max
   obtain ⟨A, hA_mem, hC₁_in_A, hC₂_in_A⟩ :=
     b.apartmentSystem.contains_pair C₁ C₂ hC₁_bmax hC₂_bmax
-  have hS₁_in_A : SetInApartment A S₁.vertices := by
-    apply si.sector_transfer S₁ A hA_mem
+  have hS₁_in_A : coveredBy A S₁.vertices := by
+    apply SectorInfrastructure.sector_transfer (si := si) (S := S₁) hA_mem
     exact ⟨C₁, hC₁_in_A, hC₁_max, hC₁_in_S₁⟩
-  have hS₂_in_A : SetInApartment A S₂.vertices := by
-    apply si.sector_transfer S₂ A hA_mem
+  have hS₂_in_A : coveredBy A S₂.vertices := by
+    apply SectorInfrastructure.sector_transfer (si := si) (S := S₂) hA_mem
     exact ⟨C₂, hC₂_in_A, hC₂_max, hC₂_in_S₂⟩
   exact ⟨A, hA_mem, hS₁_in_A, hS₂_in_A⟩
 
@@ -245,7 +246,7 @@ private lemma Sector.Subsector.refl
 -- imply
   Sector.Subsector b S S :=
 -- proof
-  ⟨Set.Subset.refl _, Sector.SameDirection.refl b S⟩
+  ⟨Set.Subset.refl _, Sector.SameDirection.refl (S := S)⟩
 
 
 
@@ -259,9 +260,9 @@ private lemma sectors_any_common_apartment'
   {si : SectorInfrastructure b}
   {S₁ S₂ : Sector b} :
 -- imply
-  ∃ (A : SimplicialComplex V), A ∈ b.apartmentSystem.apartments ∧ SetInApartment A S₁.vertices ∧ SetInApartment A S₂.vertices :=
+  ∃ (A : SimplicialComplex V), A ∈ b.apartmentSystem.apartments ∧ coveredBy A S₁.vertices ∧ coveredBy A S₂.vertices :=
 -- proof
-  si.sectors_any_common_apartment S₁ S₂
+  SectorInfrastructure.sectors_any_common_apartment (si := si)
 
 
 /--
@@ -278,4 +279,4 @@ private lemma apt_face_extends_to_chamber_of_building_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-28

@@ -1,6 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
+import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part4
+import Theorem.v1.Atlas.Buildings.code.Reflection.WallSeparationCorollary
+import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
+import Structure.AffineWeylGroup.AffineWeylGroupData.AffineReflectionGroup.EqArrangementReflGroupAffineArrangementData.EqLinearPartGroupReflGroupWeylGroupData
 open Set AffineReflectionGroup
 open scoped InnerProductSpace
 

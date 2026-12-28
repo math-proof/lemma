@@ -13,7 +13,8 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
-public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.HeckeStructureTheorem.Part2
+public import Def.v1.Atlas.Buildings.code.HeckeAlgebra.HeckeStructureTheorem
+public import Structure.FullBNPairContext.Type.Ring.Algebra.Type.Ring.Algebra.Function.Function.Function.FunctionProd.BasisProd.All_Eq_Ch_full.All_EqCh_full_Ch.All_EqCh_full_InclCh_o.Function_Function.All_EqOmegaConj1.All_EqOmegaConjS.All_EqOmegaConj_1.All_Eq_MulOmegaConjS.All_EqMulChS_ChMul.All_EqIncl_MulInclS.EqCh_1.EqCh_o_1.EqIncl_1
 
 @[expose] public section
 

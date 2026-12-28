@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.ComplexMultiplication
 public import Def.v1.Atlas.EllipticCurves.code.EllipticFunction.Part3
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EllipticFunction
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Theorem161

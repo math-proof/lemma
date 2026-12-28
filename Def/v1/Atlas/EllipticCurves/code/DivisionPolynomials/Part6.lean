@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part4
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.RingDivision
@@ -28,15 +29,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
-variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
-
 namespace VeluDeg2Data
-
-variable {E : ShortWeierstrassCurve k} (d : VeluDeg2Data E)
 
 section FieldTheorems
 
@@ -44,12 +37,44 @@ variable {F : Type*} [Field F] {E : ShortWeierstrassCurve F} (d : VeluDeg2Data E
 
 /-- The Vélu degree-$2$ isogeny constructed from a Vélu datum. -/
 def velu_deg2_isogeny : VeluDeg2Isogeny E d where
-  phi_maps_points := fun x y hcurve => d.velu_phi_maps_points hcurve
-  degree_eq_two := d.velu_deg2_degree_eq_two
-  is_separable := d.velu_deg2_is_separable
+  phi_maps_points := fun x y hcurve => by
+    rw [show y ^ 2 = (x - d.x₀) * (x ^ 2 + d.x₀ * x + d.x₀ ^ 2 + E.A) by
+      rw [hcurve]; linear_combination d.root_eq, mul_left_comm]
+    congr 1
+    symm
+    simp only [t, w, A', B']
+    linear_combination (x - d.x₀) ^ 3 * d.root_eq
+  degree_eq_two := by
+    have h1 : (C d.x₀ * X : F[X]).natDegree ≤ 1 := by
+      calc (C d.x₀ * X : F[X]).natDegree
+          ≤ (C d.x₀ : F[X]).natDegree + X.natDegree := natDegree_mul_le
+        _ = 0 + 1 := by simp [natDegree_C, natDegree_X]
+        _ = 1 := by omega
+    have h2 : (X ^ 2 - C d.x₀ * X : F[X]).natDegree = 2 := by
+      rw [natDegree_sub_eq_left_of_natDegree_lt]
+      · rw [natDegree_pow, natDegree_X]
+      · rw [natDegree_pow, natDegree_X]; omega
+    rw [natDegree_add_eq_left_of_natDegree_lt (by rw [natDegree_C, h2]; omega), h2, natDegree_X_sub_C]
+    decide
+  is_separable := by
+    have hw :
+      Polynomial.derivative (X ^ 2 - C d.x₀ * X + C d.t : F[X]) * (X - C d.x₀) -
+      (X ^ 2 - C d.x₀ * X + C d.t) * Polynomial.derivative (X - C d.x₀) =
+      (X - C d.x₀) ^ 2 - C d.t := by
+      simp only [derivative_sub, derivative_add, derivative_pow, derivative_mul, derivative_C,
+        derivative_X, map_ofNat, Nat.cast_ofNat, mul_one, zero_mul, sub_zero, zero_add]
+      ring
+    rw [hw]
+    have h2 : ((X - C d.x₀ : F[X]) ^ 2).natDegree = 2 := by
+      rw [natDegree_pow, natDegree_X_sub_C]
+    have h4 : (C d.t : F[X]).natDegree < ((X - C d.x₀ : F[X]) ^ 2).natDegree := by
+      rw [h2, natDegree_C]; omega
+    have h6 : ((X - C d.x₀ : F[X]) ^ 2 - C d.t).natDegree = 2 :=
+      (natDegree_sub_eq_left_of_natDegree_lt h4).trans h2
+    intro h
+    rw [h] at h6; simp at h6
   kernel := d.velu_deg2_kernel
 
 end FieldTheorems
 end VeluDeg2Data
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

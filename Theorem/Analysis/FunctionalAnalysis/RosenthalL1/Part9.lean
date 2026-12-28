@@ -4,6 +4,8 @@
 Authors: Adam Kiezun, Muse Spark 1.3, @toskua, Avocado, Codex
 -/
 module
+import all Def.Analysis.FunctionalAnalysis.RosenthalL1
+import all Def.Analysis.FunctionalAnalysis.RosenthalL1.Part8
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.List.Sublists
@@ -21,6 +23,91 @@ public section
 
 
 namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+private theorem rosenthal_not_mem_of_rejects
+  {𝒜 : List ℕ → Prop} {s : List ℕ} {φ : ℕ → ℕ}
+  (h : rosenthalRejects 𝒜 s φ) : ¬𝒜 s := by
+  intro hs
+  have ha : rosenthalAccepts 𝒜 s φ := by
+    intro ψ hψ
+    exact ⟨0, by simpa [rosenthalInitialSegment] using hs⟩
+  exact h id strictMono_id (by simpa using ha)
+private theorem rosenthal_fusionStates_succ
+  (𝒜 : List ℕ → Prop) (st : RosenthalFusionState 𝒜) (n : ℕ) :
+  rosenthalFusionStates 𝒜 st (n + 1) =
+    rosenthalFusionNext 𝒜 (rosenthalFusionStates 𝒜 st n) := by
+  rw [show n + 1 = n.succ from rfl]
+  exact Function.iterate_succ_apply' (rosenthalFusionNext 𝒜) n st
+
+theorem rosenthal_fusionStates_chosen
+    (𝒜 : List ℕ → Prop) (st : RosenthalFusionState 𝒜) (hst : st.chosen = []) :
+    ∀ n, (rosenthalFusionStates 𝒜 st n).chosen =
+      rosenthalInitialSegment (rosenthalFusionPoints 𝒜 st) n := by
+  intro n
+  induction n with
+  | zero => exact hst
+  | succ n ih =>
+      rw [rosenthal_fusionStates_succ]
+      change (rosenthalFusionStates 𝒜 st n).chosen ++
+          [rosenthalFusionPoints 𝒜 st n] = _
+      rw [ih]
+      simp [rosenthalInitialSegment, List.range_succ]
+
+theorem rosenthal_fusionPoints_strictMono
+    (𝒜 : List ℕ → Prop) (st : RosenthalFusionState 𝒜) :
+    StrictMono (rosenthalFusionPoints 𝒜 st) := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  let cur := rosenthalFusionStates 𝒜 st n
+  let step := rosenthalFusionStep 𝒜 cur
+  have hstate : rosenthalFusionStates 𝒜 st (n + 1) = rosenthalFusionNext 𝒜 cur :=
+    rosenthal_fusionStates_succ 𝒜 st n
+  have hmem := (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st (n + 1))).point_mem
+  rw [hstate] at hmem
+  obtain ⟨j, hj⟩ := hmem
+  change step.point <
+    (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st (n + 1))).point
+  rw [hstate, ← hj]
+  exact step.above j
+
+theorem rosenthal_range_fusionState_tail_subset
+    (𝒜 : List ℕ → Prop) (st : RosenthalFusionState 𝒜) :
+    ∀ n, Set.range (rosenthalFusionStates 𝒜 st n).tail ⊆ Set.range st.tail := by
+  intro n
+  induction n with
+  | zero => exact Set.Subset.rfl
+  | succ n ih =>
+      rw [rosenthal_fusionStates_succ]
+      exact (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st n)).tail_subset.trans ih
+
+theorem rosenthal_range_fusionPoints_subset
+    (𝒜 : List ℕ → Prop) (st : RosenthalFusionState 𝒜) :
+    Set.range (rosenthalFusionPoints 𝒜 st) ⊆ Set.range st.tail := by
+  rintro _ ⟨n, rfl⟩
+  apply rosenthal_range_fusionState_tail_subset 𝒜 st n
+  exact (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st n)).point_mem
+
+theorem rosenthal_initialSegment_comp_sublist
+    (φ : ℕ → ℕ) {ψ : ℕ → ℕ} (hψ : StrictMono ψ) :
+    ∀ n, (rosenthalInitialSegment (φ ∘ ψ) n).Sublist
+      (rosenthalInitialSegment φ (ψ n)) := by
+  intro n
+  induction n with
+  | zero => exact List.nil_sublist _
+  | succ n ih =>
+      have hleft : rosenthalInitialSegment (φ ∘ ψ) (n + 1) =
+          rosenthalInitialSegment (φ ∘ ψ) n ++ [φ (ψ n)] := by
+        simp [rosenthalInitialSegment, List.range_succ, Function.comp_def]
+      rw [hleft]
+      have h₁ := ih.append_right [φ (ψ n)]
+      have hmiddle : rosenthalInitialSegment φ (ψ n) ++ [φ (ψ n)] =
+          rosenthalInitialSegment φ (ψ n + 1) := by
+        simp [rosenthalInitialSegment, List.range_succ]
+      rw [hmiddle] at h₁
+      have hbound : ψ n + 1 ≤ ψ (n + 1) := Nat.succ_le_of_lt (hψ (Nat.lt_succ_self n))
+      have h₂ : (rosenthalInitialSegment φ (ψ n + 1)).Sublist
+          (rosenthalInitialSegment φ (ψ (n + 1))) := by
+        exact (List.range_sublist.mpr hbound).map φ
+      exact h₁.trans h₂
 
 theorem rosenthal_open_ramsey
     (𝒜 : List ℕ → Prop) {φ : ℕ → ℕ} (hφ : StrictMono φ) :

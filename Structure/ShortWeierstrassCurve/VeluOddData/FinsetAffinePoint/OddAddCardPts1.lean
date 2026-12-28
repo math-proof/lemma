@@ -1,0 +1,40 @@
+/- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/DivisionPolynomials.lean -/
+
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
+
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.RingTheory.Polynomial.Wronskian
+public import Mathlib.FieldTheory.SeparableDegree
+public import Def.v1.Atlas.EllipticCurves.code.IsogenyKernels.Part4
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Isogenies
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
+public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
+public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
+public import Theorem.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part4
+@[expose] public section
+open Polynomial
+open scoped Polynomial.Bivariate
+
+
+namespace ShortWeierstrassCurve
+
+variable {k : Type*} [Field k]
+variable {E : ShortWeierstrassCurve k}
+/-- Data for the odd-degree Vélu isogeny: a finite set of nonidentity affine points such that
+the kernel order $|S| + 1$ is odd. -/
+structure VeluOddData (E : ShortWeierstrassCurve k) where
+  pts : Finset (AffinePoint E)
+  odd_order : Odd (pts.card + 1)
+
+end ShortWeierstrassCurve

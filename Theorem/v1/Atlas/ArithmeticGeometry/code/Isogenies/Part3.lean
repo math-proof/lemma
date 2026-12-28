@@ -15,7 +15,8 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.PadicElliptic
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeierstrassValBound
-public import Structure.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part2
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part2
+public import Structure.PadicFiltration.FunctionNatAddSubgroupPointToAffineBaseChange_Getℚ.AntitoneGroup.All_IffIn_Group_PadicFiltrationMem.EqGroup0.EqA₁_0.EqA₂_0.EqA₃_0
 open WeierstrassCurve
 open scoped Classical
 

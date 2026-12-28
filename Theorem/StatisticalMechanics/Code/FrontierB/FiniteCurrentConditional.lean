@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParityLift.Part2
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentParityLift.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional
 open MeasureTheory
@@ -40,13 +43,13 @@ theorem summable_conditionalCurrentTerm_filter
 theorem tsum_conditionalCurrentTerm_even (beta : ℝ) :
     (∑' k : ℕ, if Even k then conditionalCurrentTerm beta k else 0) =
       Real.cosh beta := by
-  simpa [conditionalCurrentTerm] using
+  simpa [conditionalCurrentTerm, parityCurrentTerm] using
     (tsum_parityCurrentTerm_even beta)
 
 theorem tsum_conditionalCurrentTerm_odd (beta : ℝ) :
     (∑' k : ℕ, if Odd k then conditionalCurrentTerm beta k else 0) =
       Real.sinh beta := by
-  simpa [conditionalCurrentTerm] using
+  simpa [conditionalCurrentTerm, parityCurrentTerm] using
     (tsum_parityCurrentTerm_odd beta)
 
 theorem summable_parityEdgeKernel (beta : ℝ) (odd : Bool) :

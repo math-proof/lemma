@@ -10,6 +10,7 @@ LICENSE file in the root directory of this source tree.
 
 module
 
+public import Structure.v1.Atlas.EllipticCurves.code.IsogenyKernels
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.RingDivision
@@ -22,15 +23,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
-public section
 
-open Polynomial
-open scoped Polynomial.Bivariate
-
-
-/-- A short Weierstrass curve $y^2 = x^3 + A x + B$ over a commutative ring $R$, parameterised
-by the coefficients $A$ and $B$. -/
-structure ShortWeierstrassCurve (R : Type*) where
-  A : R
-  B : R
+/- IsogenyKernels already defines ShortWeierstrassCurve with the same two
+coefficients over an arbitrary type. Share that declaration here. -/
 

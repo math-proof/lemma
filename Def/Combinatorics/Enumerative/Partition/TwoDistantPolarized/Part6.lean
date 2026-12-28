@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 public import Theorem.Combinatorics.Enumerative.Partition.TwoDistantPolarized.Part5
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/TwoDistantPolarized.lean -/
 namespace MetaMathlibExt.TwoDistantPolarized

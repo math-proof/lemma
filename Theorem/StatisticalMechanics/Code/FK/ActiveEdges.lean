@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
 public import Theorem.StatisticalMechanics.Code.FK.InhomogeneousFKG
 public import Theorem.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
 public import Theorem.StatisticalMechanics.Code.FK.FiniteEnergy.Part4

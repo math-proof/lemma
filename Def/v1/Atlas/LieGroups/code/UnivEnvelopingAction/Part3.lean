@@ -26,6 +26,8 @@ noncomputable section
 
 namespace UnivEnvelopingAction
 
+variable (R : Type*) [CommRing R] (L : Type*) [LieRing L] [LieAlgebra R L]
+
 def InfinitesimalCharacter.apply (χ : InfinitesimalCharacter R L) (z : CenterUEA R L) : R :=
   χ.toAlgHom z
 

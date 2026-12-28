@@ -19,7 +19,8 @@ public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-public import Structure.v1.Atlas.DifferentialAnalysis.code.TestFunctions.Part2
+public import Def.v1.Atlas.DifferentialAnalysis.code.TestFunctions
+public import Structure.TestFunctions.ContDiffZeroAtInftyN.EuclideanSpaceRealFinComplex.ContDiffReal_ToZeroAtInftyContinuousMap.TendstoFun_NormIteratedFDerivReal_ToZeroAtInftyContinuousMap_CocompactEuclideanSpace_Fin
 
 @[expose] public section
 

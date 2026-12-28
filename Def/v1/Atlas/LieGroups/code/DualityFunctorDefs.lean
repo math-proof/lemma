@@ -17,6 +17,7 @@ LICENSE file in the root directory of this source tree.
 noncomputable section
 
 universe uCatO
+open TriangularDecomposition
 
 attribute [instance] DualInO.instAddCommGroup DualInO.instModule
   DualInO.instLieRingModule DualInO.instLieModule

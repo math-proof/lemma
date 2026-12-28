@@ -68,6 +68,10 @@ namespace SimpleGraph
 
 namespace Walk
 
+universe u
+
+variable {V : Type u} {G : SimpleGraph V} {x : V}
+
 /-- A finite indexed multigraph covering one component outside a cycle. -/
 structure ComponentTrailCover (c : G.Walk x x)
     (D : c.outsideGraph.ConnectedComponent) where

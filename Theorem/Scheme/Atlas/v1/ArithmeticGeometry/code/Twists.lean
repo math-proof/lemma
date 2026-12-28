@@ -3,7 +3,11 @@ import all Def.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
 import all Def.v1.Atlas.ArithmeticGeometry.code.JInvariant.Part3
 import all Def.v1.Atlas.ArithmeticGeometry.code.JInvariant
 public import Mathlib
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Def.v1.Atlas.ArithmeticGeometry.code.JInvariant.Part3
+public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.JInvariant
+public import Def.v1.Atlas.ArithmeticGeometry.code.Twists.Part2
+public import Abbrev.ArithmeticGeometry.FunctionULift_Rat
 open AlgebraicGeometry CategoryTheory Limits ArithmeticGeometry
 
 

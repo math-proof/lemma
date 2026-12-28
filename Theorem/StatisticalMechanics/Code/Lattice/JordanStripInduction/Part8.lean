@@ -5,7 +5,8 @@ public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.Universality.HVIntersection.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.ArcSides.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.TwoPathsCrossWinding.Part2
-public import Structure.StatisticalMechanics.Code.Lattice.JordanStripInduction.Part2
+public import Theorem.StatisticalMechanics.Code.Lattice.JordanStripInduction.Part7
+public import Structure.StatMech.Lattice.JsiMonotoneArc.JsiRowArc.Le.All_OrEqSubColS_1OrEqS.All_Imp_Imp_ImpEq_ColSub_1Imp_Imp_In
 open Set SimpleGraph MeasureTheory
 
 

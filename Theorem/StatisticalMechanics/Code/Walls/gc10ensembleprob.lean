@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy
+import all Def.StatisticalMechanics.Code.Walls.gc10ensembleprob
+import all Def.StatisticalMechanics.Code.Walls.gc8crossingallconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc10deltasupport
@@ -67,7 +70,7 @@ theorem gc10_allConnMass_le_partitionFunction (ends : ι → Sym2 V) (o x y g : 
 theorem gc10_allConnProb_eq (ends : ι → Sym2 V) (o x y g : V) (F : Finset ι → ℝ) :
     gc10_allConnProb ends o x y g F
       = gc10_allConnMass ends o x y g F / gc10_partitionFunction ends o x y g F :=
-  rfl
+  by simp [gc10_allConnProb]
 
 
 theorem gc10_allConnProb_nonneg (ends : ι → Sym2 V) (o x y g : V) (F : Finset ι → ℝ)

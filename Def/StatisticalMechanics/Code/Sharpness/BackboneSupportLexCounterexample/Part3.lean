@@ -25,6 +25,7 @@ def shbK4Path03.edges : shbK4Path03 → Finset shbK4Edge
   | p03 => {shbK4Edge.e03}
 
 
+@[expose]
 def shbK4SupportsPath (A : Finset shbK4Edge) (p : shbK4Path03) : Prop :=
   p.edges ⊆ A
 

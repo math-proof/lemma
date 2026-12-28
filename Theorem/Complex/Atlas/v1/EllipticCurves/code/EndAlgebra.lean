@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.RingInvo
+public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgebra.Part4
+public import Instance.AddCommGroup.EndomorphismAlgebra
 open RingAntiHom RingInvolution
 open scoped TensorProduct
 

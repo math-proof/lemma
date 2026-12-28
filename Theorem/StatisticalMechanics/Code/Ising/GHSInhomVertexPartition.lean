@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8
 public import Def.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition
 open Finset Classical
@@ -26,11 +27,11 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 @[simp] theorem ghsiGhostCoupling_some_some (K : Sym2 V → ℝ) (hf : V → ℝ)
     (x y : V) :
-    ghsiGhostCoupling K hf s(some x, some y) = 2 * K s(x, y) := rfl
+    ghsiGhostCoupling K hf s(some x, some y) = 2 * K s(x, y) := by simp [ghsiGhostCoupling]
 
 @[simp] theorem ghsiGhostCoupling_some_none (K : Sym2 V → ℝ) (hf : V → ℝ)
     (x : V) :
-    ghsiGhostCoupling K hf s(some x, none) = 2 * hf x := rfl
+    ghsiGhostCoupling K hf s(some x, none) = 2 * hf x := by simp [ghsiGhostCoupling]
 
 
 end StatMech.Ising

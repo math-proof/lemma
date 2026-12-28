@@ -95,6 +95,16 @@ lemma d_eq_zero_iff_point_eq_zero [Finite F] (hchar : ringChar F ≠ 2)
         omega
       · exact fun hpzero ↦ (WeierstrassCurve.Affine.Point.some_ne_zero hxy hpzero).elim
 
+private theorem point_add_one [Finite F] (hchar : ringChar F ≠ 2)
+    (W : WeierstrassCurve F) [W.IsCharNeTwoNF] [W.IsElliptic] (n : ℤ) :
+    point hchar W (n + 1) = point hchar W n + Q W := by
+  rw [point, point, add_one_zsmul]
+  abel
+
+private theorem Q_ne_zero (W : WeierstrassCurve F) [W.IsCharNeTwoNF] [W.IsElliptic] :
+    Q W ≠ 0 :=
+  WeierstrassCurve.Affine.Point.some_ne_zero _
+
 lemma noAdjacentZeros [Finite F] (hchar : ringChar F ≠ 2)
     (W : WeierstrassCurve F) [W.IsCharNeTwoNF] [W.IsElliptic] :
     ∀ n, d hchar W n = 0 → d hchar W (n + 1) = 0 → False := by

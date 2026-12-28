@@ -37,6 +37,7 @@ namespace CechCohomology
 `𝒱` is contained in some member of `𝒰`; equivalently, `𝒱` is "finer"
 than `𝒰`.  This is the order on `OpenCover Y` used to form the directed
 system computing nerve cohomology. -/
+@[expose]
 def OpenCover.Refines {Y : Type} [TopologicalSpace Y]
     (𝒱 𝒰 : OpenCover Y) : Prop :=
   ∀ V ∈ 𝒱.members, ∃ U ∈ 𝒰.members, (V : Set Y) ⊆ U

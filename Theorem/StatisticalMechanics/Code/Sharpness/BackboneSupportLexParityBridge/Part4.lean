@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexParityBridge.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part2
 public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series

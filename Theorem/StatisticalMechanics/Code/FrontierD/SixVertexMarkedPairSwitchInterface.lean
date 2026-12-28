@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface
 open Finset Matrix Polynomial

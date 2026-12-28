@@ -9,7 +9,19 @@ LICENSE file in the root directory of this source tree.
 -/
 
 module
-public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part2
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
+public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Complex.Circle
+public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW
+public import Class.AreHomeomorphic4Manifolds.Type.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4.Has4ManifoldTopology.Has4ManifoldTopology
+public import Class.IsCompactSimplyConnected4Manifold.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4
+public import Structure.SpinCStructure.Type.Type.AddCommGroupSectionsPlus.ModuleRealSectionsPlus.AddCommGroupSectionsMinus.ModuleRealSectionsMinus.NontrivialSectionsPlus.Int.FunctionIntS.FunctionIntS.FunctionΩ1Function_Real.FunctionΩ1FunctionSectionsPlusSectionsMinus.FunctionΩ1FunctionSectionsMinusSectionsPlus.FunctionΩ2FunctionSectionsPlusS.FunctionΩ2FunctionSectionsMinusS.FunctionΩ2S.All_EqHodge_starHodge_star.All_Eq.All_Eq_Neg.All_Eq_SMulMulNeg2Metric_pairing.FunctionSectionsPlusFunction_Real.FunctionSectionsPlusReal.All_Le0NormSqPlus.All_IffEqS_0.All_EqHermitianInnerPlus.All_Eq_Mul_HermitianInnerPlus
 @[expose] public section
 
 

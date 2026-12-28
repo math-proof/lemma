@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhase.Part7
 open Finset
 

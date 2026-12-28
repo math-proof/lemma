@@ -20,6 +20,8 @@ public import Mathlib.Data.Complex.Basic
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Def.v1.Atlas.LieGroups.code.MaximalQuotients
+public import Structure.IsHarishChandraBimodule.All_Any_And_And_All_ImpInS
+public import Structure.LieBimodule.HasInfinitesimalCharacterPair.All_EqLeftAction.All_EqRightAction_Op
 
 
 public noncomputable section
@@ -33,19 +35,5 @@ variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
 variable {R 𝔤}
 
 attribute [instance] LieBimodule.instAddCommGroup LieBimodule.instModule
-
-structure IsHarishChandraBimodule (M : LieBimodule R 𝔤) : Prop where
-  locally_finite : ∀ (m : M.carrier), ∃ (S : Submodule R M.carrier),
-    Module.Finite R S ∧ m ∈ S ∧
-    ∀ (x : 𝔤), ∀ (s : M.carrier), s ∈ S → M.adjointAction x s ∈ S
-
-structure LieBimodule.HasInfinitesimalCharacterPair (M : LieBimodule R 𝔤)
-    (θ χ : ↥(Subalgebra.center R (UniversalEnvelopingAlgebra R 𝔤)) →ₐ[R] R) : Prop where
-  left_char : ∀ (z : Subalgebra.center R (UniversalEnvelopingAlgebra R 𝔤))
-    (m : M.carrier),
-    M.leftAction (z : UniversalEnvelopingAlgebra R 𝔤) m = θ z • m
-  right_char : ∀ (z : Subalgebra.center R (UniversalEnvelopingAlgebra R 𝔤))
-    (m : M.carrier),
-    M.rightAction (MulOpposite.op (z : UniversalEnvelopingAlgebra R 𝔤)) m = χ z • m
 
 end

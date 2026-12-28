@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- A trail system augmented by arbitrary parity-correcting cycle copies. -/
 noncomputable def augmentedTrailMultigraph (c : G.Walk x x)

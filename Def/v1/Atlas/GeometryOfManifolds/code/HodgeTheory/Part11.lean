@@ -12,7 +12,9 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part11
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part10
+public import Structure.ComplexL2InnerProduct.L2InnerProductCod.All_Function_Function_Real.All_Eq_SMulPowNeg_Add_1Integrate_delbar_top.All_EqSMulPowNeg_Add_1Integrate_delbar_top
+public import Structure.ComplexL2InnerProductDel.L2InnerProductCod.All_Function_Function_Real.All_Eq_SMulPowNeg_Add_1Integrate_del_top.All_EqSMulPowNeg_Add_1Integrate_del_top
 
 @[expose] public section
 

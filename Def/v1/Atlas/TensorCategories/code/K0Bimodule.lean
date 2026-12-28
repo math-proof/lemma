@@ -9,7 +9,7 @@ set_option maxHeartbeats 800000
 open Finset FusionRing
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/K0Bimodule.lean -/
 /-

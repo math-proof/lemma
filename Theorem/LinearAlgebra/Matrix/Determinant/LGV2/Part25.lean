@@ -5,7 +5,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Structure.LinearAlgebra.Matrix.Determinant.LGV2.Part3
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part28
+public import Structure.LGV.LatticePath'Tuple.FunctionFin.All_EqEndpoint_Paths
 open Finset BigOperators Matrix
 
 /-!

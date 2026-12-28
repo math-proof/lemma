@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.AffineVarieties.Part4
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -6,14 +7,12 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.AffineVarieties.Part5
 
 public section
 
-open Definition1213 Lemma1214
 open MvPolynomial
 
 
 /--
 [weak_nullstellensatz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma weak_nullstellensatz
   {k : Type*}
   [Field k]
@@ -33,17 +32,12 @@ lemma weak_nullstellensatz
   rw [MvPolynomial.vanishingIdeal_zeroLocus_eq_radical I] at hvan
   exact hI (Ideal.radical_eq_top.mp hvan)
 namespace Definition1213
-variable {R : Type*} [CommRing R] (I : Ideal R)
-
-namespace Definition1213
 
 /--
 [radical_eq_setOf_pow_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma radical_eq_setOf_pow_mem
-  {k : Type*}
-  [Field k]
+  {R : Type*}
   [CommRing R]
   {I : Ideal R} :
 -- imply
@@ -57,19 +51,14 @@ lemma radical_eq_setOf_pow_mem
   · rintro ⟨r, -, hr⟩
     exact ⟨r, hr⟩
 end Definition1213
-namespace Lemma1214
-
-end Definition1213
 
 namespace Lemma1214
 
 /--
 [radical_is_ideal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma radical_is_ideal
-  {k : Type*}
-  [Field k]
+  {R : Type*}
   [CommRing R]
   {I : Ideal R} :
 -- imply
@@ -82,7 +71,6 @@ end Lemma1214
 /--
 [algebraicSet_isAlgebraicSubset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma algebraicSet_isAlgebraicSubset
   {k : Type*}
   [Field k]
@@ -96,7 +84,6 @@ lemma algebraicSet_isAlgebraicSubset
 /--
 [IsIrreducibleAlgebraicSet.nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma IsIrreducibleAlgebraicSet.nonempty
   {k : Type*}
   [Field k]
@@ -113,10 +100,7 @@ section NoetherianRing
 /--
 [isNoetherianRing_iff_every_ideal_fg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma isNoetherianRing_iff_every_ideal_fg
-  {k : Type*}
-  [Field k]
   {R : Type*}
   [CommRing R] :
 -- imply
@@ -127,10 +111,7 @@ lemma isNoetherianRing_iff_every_ideal_fg
 /--
 [isNoetherianRing_iff_ideal_acc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma isNoetherianRing_iff_ideal_acc
-  {k : Type*}
-  [Field k]
   {R : Type*}
   [CommRing R] :
 -- imply
@@ -142,10 +123,7 @@ lemma isNoetherianRing_iff_ideal_acc
 /--
 [noetherian_fg_iff_acc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma noetherian_fg_iff_acc
-  {k : Type*}
-  [Field k]
   {R : Type*}
   [CommRing R] :
 -- imply
@@ -158,10 +136,7 @@ section HilbertBasis
 /--
 [hilbert_basis_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma hilbert_basis_theorem
-  {k : Type*}
-  [Field k]
   {R : Type*}
   [CommRing R]
   [IsNoetherianRing R] :
@@ -170,14 +145,10 @@ lemma hilbert_basis_theorem
 -- proof
   Polynomial.isNoetherianRing
 end HilbertBasis
-section IdealOfAlgebraicSet
-open MvPolynomial
-variable {k} {σ : Type*}
 
 /--
 [eval_surjective_algebraicClosure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma eval_surjective_algebraicClosure
   {k : Type*}
   [Field k]
@@ -191,7 +162,6 @@ lemma eval_surjective_algebraicClosure
 /--
 [ker_eval_eq_vanishingIdeal_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma ker_eval_eq_vanishingIdeal_singleton
   {k : Type*}
   [Field k]
@@ -206,7 +176,6 @@ lemma ker_eval_eq_vanishingIdeal_singleton
 /--
 [vanishingIdeal_singleton_isMaximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma vanishingIdeal_singleton_isMaximal
   {k : Type*}
   [Field k]
@@ -215,13 +184,12 @@ lemma vanishingIdeal_singleton_isMaximal
 -- imply
   (MvPolynomial.vanishingIdeal (AlgebraicClosure k) ({P} : Set (Fin n → AlgebraicClosure k))).IsMaximal := by
 -- proof
-  rw [← ker_eval_eq_vanishingIdeal_singleton k P]
-  exact RingHom.ker_isMaximal_of_surjective _ (eval_surjective_algebraicClosure k P)
+  rw [← ker_eval_eq_vanishingIdeal_singleton (P := P)]
+  exact RingHom.ker_isMaximal_of_surjective _ (eval_surjective_algebraicClosure (P := P))
 
 /--
 [maximal_ideal_eq_vanishingIdeal_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma maximal_ideal_eq_vanishingIdeal_singleton
   {k : Type*}
   [Field k]
@@ -249,15 +217,14 @@ lemma maximal_ideal_eq_vanishingIdeal_singleton
     (MvPolynomial.zeroLocus (AlgebraicClosure k) m) ≤
     MvPolynomial.vanishingIdeal (AlgebraicClosure k) {P} :=
     MvPolynomial.vanishingIdeal_anti_mono (Set.singleton_subset_iff.mpr hP)
-  haveI : (MvPolynomial.vanishingIdeal (AlgebraicClosure k)
+  have : (MvPolynomial.vanishingIdeal (AlgebraicClosure k)
     ({P} : Set (Fin n → AlgebraicClosure k))).IsMaximal :=
-    vanishingIdeal_singleton_isMaximal k P
+    vanishingIdeal_singleton_isMaximal (P := P)
   exact hm.eq_of_le (Ideal.IsMaximal.ne_top ‹_›) (le_trans h1 h2)
 
 /--
 [corollary_12_17](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma corollary_12_17
   {k : Type*}
   [Field k]
@@ -267,21 +234,16 @@ lemma corollary_12_17
   m.IsMaximal ↔ ∃ P : Fin n → AlgebraicClosure k, m = MvPolynomial.vanishingIdeal (AlgebraicClosure k) {P} := by
 -- proof
   constructor
-  · exact maximal_ideal_eq_vanishingIdeal_singleton k m
+  · exact maximal_ideal_eq_vanishingIdeal_singleton (m := m)
   · rintro ⟨P, rfl⟩
-    exact vanishingIdeal_singleton_isMaximal k P
-section AffineCoordinateRings
-open MvPolynomial
-variable {k}
+    exact vanishingIdeal_singleton_isMaximal (P := P)
 
 /--
 [mem_idealOverK_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
 -/
-@[path]
 lemma mem_idealOverK_iff
   {k : Type*}
   [Field k]
-  {k}
   {n : ℕ}
   {Z : Set (Fin n → AlgebraicClosure k)}
   {f : MvPolynomial (Fin n) k} :
@@ -326,13 +288,13 @@ private lemma algebraicSet_ideal_eq_zeroLocus_eq
 private lemma mem_idealOfAlgebraicSet_iff_eq
   {k : Type*}
   [Field k]
-  {k}
+  {σ : Type*}
   {Z : Set (σ → k)}
   {f : MvPolynomial σ k} :
 -- imply
   f ∈ idealOfAlgebraicSet Z ↔ ∀ P ∈ Z, MvPolynomial.eval P f = 0 := by
 -- proof
-  apply mem_idealOfAlgebraicSet_iff k
+  apply mem_idealOfAlgebraicSet_iff
 
 /--
 [idealOfAlgebraicSet_eq_vanishingIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
@@ -341,12 +303,12 @@ private lemma mem_idealOfAlgebraicSet_iff_eq
 private lemma idealOfAlgebraicSet_eq_vanishingIdeal_eq
   {k : Type*}
   [Field k]
-  {k}
+  {σ : Type*}
   {Z : Set (σ → k)} :
 -- imply
   idealOfAlgebraicSet Z = MvPolynomial.vanishingIdeal k Z := by
 -- proof
-  apply idealOfAlgebraicSet_eq_vanishingIdeal k Z
+  apply idealOfAlgebraicSet_eq_vanishingIdeal Z
 
 /--
 [idealOfAlgebraicSet_anti_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
@@ -355,14 +317,14 @@ private lemma idealOfAlgebraicSet_eq_vanishingIdeal_eq
 private lemma idealOfAlgebraicSet_anti_mono_eq
   {k : Type*}
   [Field k]
-  {k}
+  {σ : Type*}
   {Y Z : Set (σ → k)}
 -- given
   (h : Y ⊆ Z) :
 -- imply
   idealOfAlgebraicSet Z ≤ idealOfAlgebraicSet Y := by
 -- proof
-  apply idealOfAlgebraicSet_anti_mono k h
+  apply idealOfAlgebraicSet_anti_mono h
 
 /--
 [idealOfAlgebraicSet_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)
@@ -371,12 +333,12 @@ private lemma idealOfAlgebraicSet_anti_mono_eq
 private lemma idealOfAlgebraicSet_union_eq
   {k : Type*}
   [Field k]
-  {k}
+  {σ : Type*}
   {Y Z : Set (σ → k)} :
 -- imply
   idealOfAlgebraicSet (Y ∪ Z) = idealOfAlgebraicSet Y ⊓ idealOfAlgebraicSet Z := by
 -- proof
-  apply idealOfAlgebraicSet_union k Y Z
+  apply idealOfAlgebraicSet_union Y Z
 
 /--
 [hilbert_nullstellensatz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineVarieties.lean)

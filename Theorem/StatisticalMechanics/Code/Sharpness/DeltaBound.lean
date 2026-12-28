@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent
+import all Def.StatisticalMechanics.Code.Ising.TwoReplica
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingDichotomy.Part2
@@ -111,7 +117,7 @@ theorem currentConnected_of_sources_pair (m : ↥G.edgeFinset → ℕ) {u v : V}
     intro e he
     exact G.not_isDiag_of_mem_edgeFinset he
   have hodd := Ising.connOdd_of_sources G.edgeFinset (ofEdgeFun G m) hnd huv (by
-    simpa only using hsrc)
+    exact hsrc)
   have hpos := Ising.connOdd_imp_connPos G.edgeFinset (ofEdgeFun G m) hodd
   change Relation.ReflTransGen
     (Ising.adjP (Ising.posEdges G.edgeFinset (ofEdgeFun G m))) u v at hpos

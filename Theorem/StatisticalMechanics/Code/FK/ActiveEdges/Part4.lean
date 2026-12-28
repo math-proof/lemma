@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part3
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part4
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.FK.InhomogeneousFKG
 public import Theorem.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
 public import Theorem.StatisticalMechanics.Code.FK.FiniteEnergy.Part4
@@ -33,7 +40,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 lemma closedProd_antitone (S : Finset E) : Antitone (closedProd S) := by
   intro ω η hωη
   unfold closedProd
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro e he
     positivity
   · intro e he
@@ -133,7 +140,7 @@ theorem active_prod_closed_param_le {pf : Sym2 V → ℝ}
     fun ω => (activeProb_pos G hpf hpf1 hq0 ω).le
   have hμ1 := activeProb_sum_eq_one G hpf hpf1 hq0
   have hFKG := activeProb_FKGLatticeCondition G hpf hpf1 hq
-  refine (Finset.prod_le_prod (fun e he => by linarith [hpf1 e.1]) ?_).trans
+  refine (Finset.prod_le_prod₀ (fun e he => by linarith [hpf1 e.1]) ?_).trans
     (prod_one_sub_openMarginal_le_closedProd _ hμ0 hμ1 hFKG S)
   intro e he
   linarith [active_openMarginal_le_param G hpf hpf1 hq e]

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part14
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector.Part3
 open Finset

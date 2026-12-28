@@ -1,5 +1,6 @@
 module
 public import Mathlib
+import all Def.StatisticalMechanics.Code.IsingFK.IsingBoxEncoding.Part4
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.InfiniteVolume.Part9
 public import Theorem.StatisticalMechanics.Code.Lattice.ClusterContourBijection.Part4

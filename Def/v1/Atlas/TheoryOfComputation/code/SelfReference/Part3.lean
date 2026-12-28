@@ -17,7 +17,8 @@ public import Mathlib.Data.Set.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Order.RelClasses
 public import Mathlib.Tactic.Set
-public import Structure.v1.Atlas.TheoryOfComputation.code.SelfReference.Part3
+public import Def.v1.Atlas.TheoryOfComputation.code.SelfReference.Part2
+public import Structure.SelfReference.SelfRefFramework.FunctionTMDescription_List.FunctionList_TMDescription.All_HaltsWithOutputPrintTM.FunctionTMDescription_FunctionTMDescriptionS.All_Function_FunctionHaltsWithOutputS.FunctionList_FunctionListS.All_EqEncode_CombineDescEncodeS.TMDescription.All_HaltsWithOutputQuineB_CombineDescEncodeS
 
 @[expose] public section
 

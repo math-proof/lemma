@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part8
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part10
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.PlanarFKDuality.Part6
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4

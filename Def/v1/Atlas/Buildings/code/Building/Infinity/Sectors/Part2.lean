@@ -5,7 +5,8 @@ public import Lemma.Finset.AreOpposite.AreOpposite
 public import Theorem.Finset.ImageRetractionMap.in.Faces.of.IsMaximal.In_Faces.In_Apartments
 public import Def.v1.Atlas.Buildings.code.Building.Spherical
 public import Def.v1.Atlas.Buildings.code.Building.AptIsoFixesIntersection
-public import Structure.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part2
+public import Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors
+public import Structure.AffineBuilding.GeodesicRay.FunctionNat.All_EqBuildingDist_Md_ToFun_NatAbsSub
 set_option linter.unusedSectionVars false
 open ChamberComplex
 
@@ -20,7 +21,8 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+variable {V : Type}
 
 
 namespace AffineBuilding

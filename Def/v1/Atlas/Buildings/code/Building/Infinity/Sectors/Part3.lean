@@ -5,7 +5,8 @@ public import Lemma.Finset.AreOpposite.AreOpposite
 public import Theorem.Finset.ImageRetractionMap.in.Faces.of.IsMaximal.In_Faces.In_Apartments
 public import Def.v1.Atlas.Buildings.code.Building.Spherical
 public import Def.v1.Atlas.Buildings.code.Building.AptIsoFixesIntersection
-public import Structure.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part3
+public import Theorem.v1.Atlas.Buildings.code.Building.Infinity.Sectors
+public import Structure.AffineBuilding.SectorInfrastructure.All_ImpIn_ApartmentsApartmentSystem_All_Any_AndIsMaximal.All_FunctionIn_FacesApartment_Function_ImpAny_In_Vertices_All
 set_option linter.unusedSectionVars false
 open ChamberComplex
 

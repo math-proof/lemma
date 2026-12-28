@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part24
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section10
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section26
@@ -48,6 +49,13 @@ noncomputable def sphereTopCatIso (m : ℕ) :
     TopCat.sphere.{0} m ≅ TopCat.of (SphereHomology.Sphere m) :=
   TopCat.isoOfHomeo Homeomorph.ulift
 
+end SphereCupProduct
+end CupProduct
+
+namespace SphereHomology
+
+open CategoryTheory AlgebraicTopology AlgebraicTopologyI
+
 /-- Identification of the Mathlib sphere `TopCat.sphere m` with the local
 `SphereHomology.Sphere m`, repeated here in the `SphereHomology` namespace for
 ergonomic access. -/
@@ -60,8 +68,7 @@ a homeomorphism (or `TopCat`-iso) $X \simeq Y$ induces an isomorphism of chain
 complexes $C_*(X; \mathbb{Z}) \simeq C_*(Y; \mathbb{Z})$. -/
 noncomputable def singularChainComplexZ_iso_of_topIso {X Y : TopCat.{0}} (e : X ≅ Y) :
     singularChainComplexZ X ≅ singularChainComplexZ Y :=
-  ((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ)).mapIso e
+  ((singularChainComplexFunctor.{0} AddCommGrpCat.{0}).obj (AddCommGrpCat.of ℤ)).mapIso e
 
-end SphereCupProduct
-end CupProduct
+end SphereHomology
 end

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.AvoidingAttachment
+import all Def.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part2
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.ClusterAttachment.Part2
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.ClusterAttachment.Part3
 public import Def.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part2

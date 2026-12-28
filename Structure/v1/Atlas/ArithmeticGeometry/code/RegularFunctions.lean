@@ -42,6 +42,7 @@ with each $\varphi_i \in \bar k(X)$, together with the requirement that whenever
 is regular at $P \in X$, the resulting point $(\varphi_1(P), \dots, \varphi_{n_\mathrm{cod}}(P))$
 lies in the target $Y$. -/
 structure AffineRationalMap
+    {m n_cod : ℕ}
     (X : Set (Fin m → AlgebraicClosure k))
     (Y : Set (Fin n_cod → AlgebraicClosure k))
     [IsDomain (AffineCoordinateRingBar X)] where

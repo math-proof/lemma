@@ -19,7 +19,8 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part4
+public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part3
+public import Structure.SWSolution.DiracOperatorSpinc.SectionsPlus.Ω2.Real.Le0SupNormSq.EqSupNormSqNormSqPlusSpinc.Real.Real.Real.Le0LaplacianTerm.Le0CovDerivNormSq.Real.Real.Real.EqConnLapInnerProdAddLaplacianTermCovDerivNormSq.Eq_TracelessQuadraticSpinc.EqCliffordInnerProdHermitianInnerPlus_ΓOn2formsSpinc.EqCliffordInnerProdMulDiv1_PowSupNormSq2.Real.Real.EqDiracSq_diagonal_eq_connLapConnLapInnerProd.EqDiracSq_offdiagonal_eq_curvatureAddMulSDiv.EqDiracSqInnerProdAddDiracSq_diagonal_eq_connLapDiracSq_offdiagonal_eq_curvature.EqDiracSqInnerProd0
 
 @[expose] public section
 

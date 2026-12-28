@@ -21,6 +21,7 @@ namespace StatMech.Percolation
 
 variable {d : ℕ}
 
+@[expose]
 noncomputable def tailClusterCut (omega : ConfigSpace (Sym2 (Site d))) (x : Site d)
     (K : Finset (Site d)) : Finset (tailClusterVertex omega x) :=
   K.preimage Subtype.val Subtype.val_injective.injOn

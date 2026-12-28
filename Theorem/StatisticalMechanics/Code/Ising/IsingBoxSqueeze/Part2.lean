@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.IsingBoxSqueeze
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose
 public import Theorem.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part6
 public import Theorem.StatisticalMechanics.Code.Ising.PressureSurfaceVolume.Part2
 public import Theorem.StatisticalMechanics.Code.Foundations.MonotoneLimit

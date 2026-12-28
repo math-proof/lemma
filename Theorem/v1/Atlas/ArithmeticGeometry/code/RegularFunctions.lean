@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.ArithmeticGeometry.code.RegularFunctions
 public import Def.v1.Atlas.ArithmeticGeometry.code.AffineVarieties.Part5
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.AffineVarieties
 public import Mathlib.RingTheory.Localization.FractionRing

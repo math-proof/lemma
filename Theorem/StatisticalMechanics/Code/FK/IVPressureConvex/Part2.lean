@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6

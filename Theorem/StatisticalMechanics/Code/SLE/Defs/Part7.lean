@@ -10,7 +10,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Structure.StatisticalMechanics.Code.SLE.Defs.Part2
+public import Def.StatisticalMechanics.Code.SLE.Defs.Part6
+public import Structure.StatMech.SLE.LoewnerChain.FunctionRealS.ContinuousDriving.FunctionRealFunctionComplexS.SatisfiesLoewnerEquationDrivingMaps
 open scoped UpperHalfPlane NNReal
 open MeasureTheory ProbabilityTheory Complex Filter Topology
 

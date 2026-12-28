@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialDualPrefactor.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.SimpleGraphCellularRibbonEmbedding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardRibbonIdentification.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierA.SimpleGraphCellularRibbonEmbedding.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.IsoradialDualPrefactor.Part2

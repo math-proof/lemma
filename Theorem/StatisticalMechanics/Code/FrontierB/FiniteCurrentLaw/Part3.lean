@@ -1,4 +1,7 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentLaw.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Theorem.StatisticalMechanics.Code.Ising.CorrelationRatio
 public import Theorem.StatisticalMechanics.Code.Sharpness.TwoReplica.Part3

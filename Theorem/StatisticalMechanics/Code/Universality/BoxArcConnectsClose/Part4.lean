@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part4
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomyClose
+import all Def.StatisticalMechanics.Code.Universality.PlanarMengerDualityClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

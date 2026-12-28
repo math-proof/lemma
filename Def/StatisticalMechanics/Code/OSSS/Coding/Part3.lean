@@ -26,6 +26,7 @@ open OSSS.Monotonic
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
+@[expose]
 noncomputable def codePrefix (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n → E)
     (u : Fin n → ℝ) : ℕ → ConfigSpace E
   | 0 => fun _ => false
@@ -37,6 +38,7 @@ noncomputable def codePrefix (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n 
       else prev
 
 
+@[expose]
 noncomputable def codeMap (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n → E)
     (u : Fin n → ℝ) : ConfigSpace E :=
   codePrefix μ σ u n

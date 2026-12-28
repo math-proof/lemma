@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BoxMengerAttachment
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.BoxMergeFreeMenger.Part2
 public import Def.StatisticalMechanics.Code.Percolation.BoxMengerAttachment

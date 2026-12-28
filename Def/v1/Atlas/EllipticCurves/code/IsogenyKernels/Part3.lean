@@ -14,13 +14,14 @@ public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.Tactic.LinearCombination
-public import Structure.v1.Atlas.EllipticCurves.code.IsogenyKernels.Part2
+public import Theorem.v1.Atlas.EllipticCurves.code.IsogenyKernels.Part2
+public import Structure.VeluOddData.FinsetAffinePoint.OddAddCardPts1
 
 @[expose] public section
 
 open Polynomial
 
-variable {E : ShortWeierstrassCurve k}
+variable {k : Type*} [Field k] {E : ShortWeierstrassCurve k}
 
 
 namespace VeluOddData

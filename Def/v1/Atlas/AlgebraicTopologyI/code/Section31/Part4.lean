@@ -43,7 +43,7 @@ namespace OrientationHomology
 /-- The inclusion of a subspace `A ⊆ M` as a morphism in `TopCat`. -/
 def subsetIncl (M : Type) [TopologicalSpace M] (A : Set M) :
     TopCat.of A ⟶ TopCat.of M :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
 
 /-- The relative singular chain complex `S_*(M, A; R)`, defined as the cokernel of the
 chain map induced by the inclusion `A ↪ M`. -/
@@ -69,7 +69,7 @@ def localHomologyModule (R : Type) [CommRing R]
 def subsetToSubset (M : Type) [TopologicalSpace M]
     (A B : Set M) (h : A ⊆ B) :
     TopCat.of A ⟶ TopCat.of B :=
-  ⟨fun a => ⟨a.1, h a.2⟩, continuous_inclusion h⟩
+  TopCat.ofHom ⟨fun a => ⟨a.1, h a.2⟩, continuous_inclusion h⟩
 
 /-- For `A ⊆ B`, the natural chain map between the relative chain complexes
 `S_*(M, A; R) → S_*(M, B; R)` induced by the inclusion of subcomplexes. -/

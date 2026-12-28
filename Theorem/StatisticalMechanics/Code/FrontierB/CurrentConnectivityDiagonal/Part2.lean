@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityApproximation.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityDiagonal
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityDiagonal.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.InfiniteCurrentTopology.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierB.CurrentConnectivityApproximation.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityDiagonal.Part2
 open Filter MeasureTheory Set Topology

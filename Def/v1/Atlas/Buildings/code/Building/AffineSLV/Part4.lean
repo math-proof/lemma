@@ -15,7 +15,8 @@ public import Theorem.Nat.IsInO
 public import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
-public import Structure.v1.Atlas.Buildings.code.Building.AffineSLV.Part3
+public import Def.v1.Atlas.Buildings.code.Building.AffineSLV.Part3
+public import Structure.AffineBuildingSLVAxioms.IwahoriIdentification.All_FunctionStabilizesStandardFlag.All_Function_StabilizesStandardFlag
 
 @[expose] public section
 

@@ -17,7 +17,8 @@ public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Structure.v1.Atlas.TheoryOfComputation.code.Probabilistic.Part4
+public import Def.v1.Atlas.TheoryOfComputation.code.Probabilistic.Part3
+public import Structure.Probabilistic.ROBPPairDesc.Nat.BranchingProgramNumVars.BranchingProgramNumVars.IsReadOnce.IsReadOnce
 
 @[expose] public section
 

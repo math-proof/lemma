@@ -10,7 +10,10 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
+public import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part4
+public import Theorem.v1.Atlas.Buildings.code.Reflection.WallSeparationCorollary
+public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
+public import Structure.AffineWeylGroup.AffineWeylGroupData.AffineReflectionGroup.EqArrangementReflGroupAffineArrangementData.EqLinearPartGroupReflGroupWeylGroupData
 open scoped InnerProductSpace
 open Set
 

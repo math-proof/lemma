@@ -11,7 +11,9 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part4
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part4
+public import Class.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds
+public import Structure.KahlerWellsIdentities.All_EqAddDel_DelbarStarDol_lap_DelbarStar_DelDol_0.All_EqAddDelbar_DelStarDol_lap_DelStar_DelbarDol_0.All_EqSub_AddDelbar_DelbarStarDol_lap_DelbarStar_DelbarDol_0
 set_option autoImplicit false
 
 open DifferentialFormSpace

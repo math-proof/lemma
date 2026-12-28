@@ -5,9 +5,8 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveClosure
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPolygonBridge.Part2
 public import Macro.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry
 public import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredPortGeometry.lean -/
 /-
@@ -19,7 +18,8 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Universality
 
-open Nat StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
+open Nat (fkIsingSquareWiredMacroGauge fkIsingSquareWiredMacroTurnCoboundaryAt)
+open StatMech StatMech.FK StatMech.Lattice StatMech.FrontierD
 
 open scoped Affine
 
@@ -119,7 +119,7 @@ theorem fkIsingSquareWired_south_horizontal_south_leaf
     simpa [hqdirection] using hlength
   have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d = [0] := by
     simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-      hbase, hqdirection, hqslot, hdnotturn, if_false]
+      hbase, hqdirection, hqslot, hdnotturn, ite_false]
     simp [hlengthSouth, List.ofFn_succ, fkIsingSquareWiredRingStepIndex,
       fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
   have hcodeD : fkIsingSquareWiredPortMacroCodeWord n hn omega d = [5] := by
@@ -260,7 +260,7 @@ theorem fkIsingSquareWired_south_horizontal_west_leaf
     simp [fkIsingSquareWiredBondArcLength, hsQ, heastQ]
   have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d = [0, 1, 1] := by
     simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-      hbase, hqdirection, hqslot, hdnotturn, if_false]
+      hbase, hqdirection, hqslot, hdnotturn, ite_false]
     simp [hlengthWest, List.ofFn_succ, fkIsingSquareWiredRingStepIndex,
       fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
   have hcodeD : fkIsingSquareWiredPortMacroCodeWord n hn omega d = [5, 3, 3] := by
@@ -407,7 +407,7 @@ theorem fkIsingSquareWired_south_horizontal_north_leaf
   have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
       [0, 1, 1, 1, 3] := by
     simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-      hbase, hqdirection, hqslot, hdnotturn, if_false]
+      hbase, hqdirection, hqslot, hdnotturn, ite_false]
     simp [hlengthNorth, List.ofFn_succ, fkIsingSquareWiredRingStepIndex,
       fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
   have hcodeD : fkIsingSquareWiredPortMacroCodeWord n hn omega d =
@@ -433,7 +433,7 @@ theorem fkIsingSquareWired_south_horizontal_north_leaf
         (fkIsingSquareWiredBlackOfDart n d).1) = -4 := by
     have hprincipal : fkIsingSquareOrientedPrincipalBondTurn n hn d q = -4 := by
       simp only [fkIsingSquareOrientedPrincipalBondTurn, hdnotturn,
-        and_false, if_false]
+        and_false, ite_false]
       norm_num [
         fkIsingSquareWiredCarrierTangentCode, fkIsingSquareCornerTangentCode,
         hddirection, hdturn, hqdirection, hqturn,
@@ -545,7 +545,7 @@ theorem fkIsingSquareWired_south_vertical_east_leaf
     simp [fkIsingSquareWiredBondArcLength, hnorthQ]
   have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d = [2] := by
     simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-      hbase, hqdirection, hqslot, hdnotturn, if_false]
+      hbase, hqdirection, hqslot, hdnotturn, ite_false]
     simp [hlengthEast, List.ofFn_succ, fkIsingSquareWiredRingStepIndex,
       fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
   have hcodeD : fkIsingSquareWiredPortMacroCodeWord n hn omega d = [7] := by
@@ -682,7 +682,7 @@ theorem fkIsingSquareWired_south_vertical_south_leaf
     simp [fkIsingSquareWiredBondArcLength, heQ, hnorthQ]
   have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d = [2, 2, 0] := by
     simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-      hbase, hqdirection, hqslot, hdnotturn, if_false]
+      hbase, hqdirection, hqslot, hdnotturn, ite_false]
     simp [hlengthSouth, List.ofFn_succ, fkIsingSquareWiredRingStepIndex,
       fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
   have hcodeD : fkIsingSquareWiredPortMacroCodeWord n hn omega d = [7, 7, 5] := by
@@ -826,7 +826,7 @@ theorem fkIsingSquareWired_south_vertical_west_leaf
   have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
       [2, 2, 0, 1, 1] := by
     simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-      hbase, hqdirection, hqslot, hdnotturn, if_false]
+      hbase, hqdirection, hqslot, hdnotturn, ite_false]
     simp [hlengthWest, List.ofFn_succ, fkIsingSquareWiredRingStepIndex,
       fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
   have hcodeD : fkIsingSquareWiredPortMacroCodeWord n hn omega d =
@@ -852,7 +852,7 @@ theorem fkIsingSquareWired_south_vertical_west_leaf
         (fkIsingSquareWiredBlackOfDart n d).1) = -4 := by
     have hprincipal : fkIsingSquareOrientedPrincipalBondTurn n hn d q = -4 := by
       simp only [fkIsingSquareOrientedPrincipalBondTurn, hdnotturn,
-        and_false, if_false]
+        and_false, ite_false]
       norm_num [
         fkIsingSquareWiredCarrierTangentCode, fkIsingSquareCornerTangentCode,
         hddirection, hdturn, hqdirection, hqturn,
@@ -1332,7 +1332,8 @@ theorem fkIsingSquareWired_macro_turn_coboundary
           rintro (⟨_, hd⟩ | ⟨k, _, hd⟩)
           · exact hterminal (by simpa [d] using hd)
           · apply hboundary
-            exact ⟨.north k, by simpa [d] using hd.symm⟩
+            exact ⟨.north k, by
+              simpa [d, fkIsingSquareWiredBoundaryEmbedding] using hd.symm⟩
         have hmate : fkIsingSquareWiredTransitionMate n hn omega
             (fkIsingSquareWiredBlackOfDart n d).1 = .bond q := by
           simp [d, fkIsingSquareWiredBlackOfDart,
@@ -1379,7 +1380,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
               have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
                   [3] := by
                 simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-                  hbase, hqdirection, hqslot, hdnotturn, if_false]
+                  hbase, hqdirection, hqslot, hdnotturn, ite_false]
                 simp [hlength, List.ofFn_succ,
                   fkIsingSquareWiredRingStepIndex,
                   fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
@@ -1479,7 +1480,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
                 have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
                     [3, 2, 2] := by
                   simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-                    hbase, hqdirection, hqslot, hdnotturn, if_false]
+                    hbase, hqdirection, hqslot, hdnotturn, ite_false]
                   simp [hlength, List.ofFn_succ,
                     fkIsingSquareWiredRingStepIndex,
                     fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
@@ -1579,7 +1580,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
                 have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
                     [3, 2, 2, 2, 0] := by
                   simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-                    hbase, hqdirection, hqslot, hdnotturn, if_false]
+                    hbase, hqdirection, hqslot, hdnotturn, ite_false]
                   simp [hlength, List.ofFn_succ,
                     fkIsingSquareWiredRingStepIndex,
                     fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
@@ -1616,7 +1617,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
                   have hprincipal : fkIsingSquareOrientedPrincipalBondTurn
                       n hn d q = -4 := by
                     simp only [fkIsingSquareOrientedPrincipalBondTurn,
-                      hdnotturn, and_false, if_false]
+                      hdnotturn, and_false, ite_false]
                     norm_num [fkIsingSquareWiredCarrierTangentCode,
                       fkIsingSquareCornerTangentCode, hddirection, hdturn,
                       hqdirection, hqturn, FKIsingSquareDirection.eighthTurn,
@@ -1696,7 +1697,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
               have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
                   [1] := by
                 simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-                  hbase, hqdirection, hqslot, hdnotturn, if_false]
+                  hbase, hqdirection, hqslot, hdnotturn, ite_false]
                 simp [hlength, List.ofFn_succ,
                   fkIsingSquareWiredRingStepIndex,
                   fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
@@ -1796,7 +1797,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
                 have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
                     [1, 1, 3] := by
                   simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-                    hbase, hqdirection, hqslot, hdnotturn, if_false]
+                    hbase, hqdirection, hqslot, hdnotturn, ite_false]
                   simp [hlength, List.ofFn_succ,
                     fkIsingSquareWiredRingStepIndex,
                     fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
@@ -1896,7 +1897,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
                 have hstepD : fkIsingSquareWiredOrdinaryBondStepWord n hn d =
                     [1, 1, 3, 2, 2] := by
                   simp only [fkIsingSquareWiredOrdinaryBondStepWord,
-                    hbase, hqdirection, hqslot, hdnotturn, if_false]
+                    hbase, hqdirection, hqslot, hdnotturn, ite_false]
                   simp [hlength, List.ofFn_succ,
                     fkIsingSquareWiredRingStepIndex,
                     fkIsingSquareWiredUnitDiagonalReverse, Fin.add_def]
@@ -1933,7 +1934,7 @@ theorem fkIsingSquareWired_macro_turn_coboundary
                   have hprincipal : fkIsingSquareOrientedPrincipalBondTurn
                       n hn d q = -4 := by
                     simp only [fkIsingSquareOrientedPrincipalBondTurn,
-                      hdnotturn, and_false, if_false]
+                      hdnotturn, and_false, ite_false]
                     norm_num [fkIsingSquareWiredCarrierTangentCode,
                       fkIsingSquareCornerTangentCode, hddirection, hdturn,
                       hqdirection, hqturn, FKIsingSquareDirection.eighthTurn,
@@ -2028,7 +2029,7 @@ theorem fkIsingSquareWired_macroCode_cycle_turn_mod_sixteen
     (hterminalNext : ∀ d ∈ darts,
       fkIsingSquareWiredPortNext n hn omega d ≠
         fkIsingSquareWiredTerminalDart n hn)
-    (hchain : darts.Chain' fun d e =>
+    (hchain : darts.IsChain fun d e =>
       e = fkIsingSquareWiredPortNext n hn omega d)
     (hclose : fkIsingSquareWiredPortNext n hn omega
         (darts.getLast hdarts) = darts.head hdarts) :
@@ -2070,7 +2071,7 @@ theorem fkIsingSquareWired_macroCode_cycle_turn_mod_sixteen
         (darts.map internal).sum at hflat
   have hhead := List.head_flatMap_of_ne_nil code hcode darts hdarts
   have hlast := List.getLast_flatMap_of_ne_nil code hcode darts hdarts
-  have hboundaryChain : darts.Chain' fun d e =>
+  have hboundaryChain : darts.IsChain fun d e =>
       boundary d e = boundary d (f d) := by
     apply hchain.imp
     intro d e he
@@ -2116,7 +2117,7 @@ theorem fkIsingSquareWired_macroCode_cycle_turn_mod_sixteen
   have hblocks : (darts.map block).sum ≡
       (darts.map rhs).sum [ZMOD 16] :=
     List.sum_map_modEq darts 16 hblock
-  have hgaugeChain : darts.Chain' fun d e => gauge (f d) = gauge e := by
+  have hgaugeChain : darts.IsChain fun d e => gauge (f d) = gauge e := by
     apply hchain.imp
     intro d e he
     subst e
@@ -2227,7 +2228,7 @@ theorem fkIsingSquareWired_portNext_iterate_macroCode_cycle_turn_mod_sixteen
         omega
       rw [hik, hclose]
       exact hterminal 0 hk
-  have hchain : darts.Chain' fun q r => r = f q := by
+  have hchain : darts.IsChain fun q r => r = f q := by
     exact List.chain'_iterate f d k
   have hlast : f (darts.getLast hdarts) = darts.head hdarts := by
     have hgetLast : darts.getLast hdarts = f^[k - 1] d := by
@@ -2288,7 +2289,8 @@ theorem fkIsingSquareWiredBoundaryEmbedding_south_eq_source
   obtain ⟨i, hi⟩ := h
   cases i with
   | bottom =>
-      simpa [fkIsingSquareWiredSourceDart] using hi.symm
+      simpa [fkIsingSquareWiredSourceDart,
+        fkIsingSquareWiredBoundaryEmbedding] using hi.symm
   | west k =>
       have hs := congrArg Prod.snd hi
       simp [fkIsingSquareWiredBoundaryEmbedding,
@@ -2339,7 +2341,8 @@ theorem fkIsingSquareWiredBoundaryEmbedding_north_eq_terminal_or_north
       exact Or.inr ⟨k, hi.symm⟩
   | top =>
       exact Or.inl (by
-        simpa [fkIsingSquareWiredTerminalDart] using hi.symm)
+        simpa [fkIsingSquareWiredTerminalDart,
+          fkIsingSquareWiredBoundaryEmbedding] using hi.symm)
 
 
 theorem fkIsingSquareWiredExpandedGraph_reachable_portNext
@@ -2383,7 +2386,8 @@ theorem fkIsingSquareWiredExpandedGraph_reachable_portNext
         cases i with
         | bottom =>
             exact False.elim (hsource (by simpa
-              [fkIsingSquareWiredSourceDart] using hi.symm))
+              [fkIsingSquareWiredSourceDart,
+                fkIsingSquareWiredBoundaryEmbedding] using hi.symm))
         | west k =>
             have hs := congrArg Prod.snd hi
             simp [fkIsingSquareWiredBoundaryEmbedding,
@@ -2538,7 +2542,8 @@ theorem fkIsingSquareWiredExpandedGraph_exists_literal_portNext_path
         exact FKIsingMedialDart.localMate_ne omega (e, .west)
           (fkIsingSquareWiredDartSlot_injective n (Sum.inl.inj heq.symm))
       refine ⟨p, ?_, Or.inl rfl⟩
-      rw [SimpleGraph.Walk.isPath_def]
+      simp only [fkIsingSquareWiredPortNext]
+      rw [p.isPath_def]
       change [(.inl (fkIsingSquareWiredDartSlot n (e, .west)) :
           FKIsingSquareWiredExpandedCarrier n),
         .inl (fkIsingSquareWiredDartSlot n
@@ -2564,7 +2569,8 @@ theorem fkIsingSquareWiredExpandedGraph_exists_literal_portNext_path
         exact FKIsingMedialDart.localMate_ne omega (e, .east)
           (fkIsingSquareWiredDartSlot_injective n (Sum.inl.inj heq.symm))
       refine ⟨p, ?_, Or.inl rfl⟩
-      rw [SimpleGraph.Walk.isPath_def]
+      simp only [fkIsingSquareWiredPortNext]
+      rw [p.isPath_def]
       change [(.inl (fkIsingSquareWiredDartSlot n (e, .east)) :
           FKIsingSquareWiredExpandedCarrier n),
         .inl (fkIsingSquareWiredDartSlot n
@@ -2594,7 +2600,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_literal_portNext_path
             exact fkIsingSquareBondMate_ne n hn (e, .south)
               (fkIsingSquareWiredDartSlot_injective n (Sum.inl.inj heq.symm))
           refine ⟨p, ?_, Or.inl rfl⟩
-          rw [SimpleGraph.Walk.isPath_def]
+          rw [p.isPath_def]
           change [(.inl (fkIsingSquareWiredDartSlot n (e, .south)) :
               FKIsingSquareWiredExpandedCarrier n),
             .inl (fkIsingSquareWiredDartSlot n
@@ -2666,7 +2672,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_literal_portNext_path
             exact fkIsingSquareBondMate_ne n hn (e, .north)
               (fkIsingSquareWiredDartSlot_injective n (Sum.inl.inj heq.symm))
           refine ⟨p, ?_, Or.inl rfl⟩
-          rw [SimpleGraph.Walk.isPath_def]
+          rw [p.isPath_def]
           change [(.inl (fkIsingSquareWiredDartSlot n (e, .north)) :
               FKIsingSquareWiredExpandedCarrier n),
             .inl (fkIsingSquareWiredDartSlot n
@@ -2722,7 +2728,8 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_avoids_local
         exact FKIsingMedialDart.localMate_ne omega (e, .west)
           (fkIsingSquareWiredDartSlot_injective n (Sum.inl.inj heq.symm))
       refine ⟨p, ?_, ?_⟩
-      · rw [SimpleGraph.Walk.isPath_def]
+      · simp only [fkIsingSquareWiredPortNext]
+        rw [p.isPath_def]
         change [(.inl (fkIsingSquareWiredDartSlot n (e, .west)) :
             FKIsingSquareWiredExpandedCarrier n),
           .inl (fkIsingSquareWiredDartSlot n
@@ -2750,7 +2757,8 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_path_avoids_local
         exact FKIsingMedialDart.localMate_ne omega (e, .east)
           (fkIsingSquareWiredDartSlot_injective n (Sum.inl.inj heq.symm))
       refine ⟨p, ?_, ?_⟩
-      · rw [SimpleGraph.Walk.isPath_def]
+      · simp only [fkIsingSquareWiredPortNext]
+        rw [p.isPath_def]
         change [(.inl (fkIsingSquareWiredDartSlot n (e, .east)) :
             FKIsingSquareWiredExpandedCarrier n),
           .inl (fkIsingSquareWiredDartSlot n
@@ -2903,7 +2911,7 @@ theorem fkIsingSquareWiredExpandedGraph_exists_portNext_iterate_walk
       have hmPos : 1 ≤ m.length := by
         rcases hmLen with h | h | h <;> omega
       refine ⟨m.append q, ?_⟩
-      rw [SimpleGraph.Walk.length_append]
+      simp [SimpleGraph.Walk.length_append]
       calc
         Nat.succ k = k + 1 := by omega
         _ ≤ q.length + 1 := Nat.add_le_add_right hqLen 1
@@ -3002,24 +3010,28 @@ theorem fkIsingSquareWiredBlackBoundaryPerm_blackOfDart
       fkIsingSquareWiredBlackOfDart n
         (fkIsingSquareWiredPortNext n hn omega d) := by
   apply Subtype.ext
+  change (fkIsingSquareWiredBoundaryStep n hn omega)
+      (fkIsingSquareWiredBlackOfDart n d).1 =
+    (fkIsingSquareWiredBlackOfDart n
+      (fkIsingSquareWiredPortNext n hn omega d)).1
+  simp only [fkIsingSquareWiredBoundaryStep, Equiv.trans_apply]
+  change fkIsingSquareWiredCompletedIncidenceEquiv n
+      (fkIsingSquareWiredTransitionMate n hn omega
+        (fkIsingSquareWiredBlackOfDart n d).1) =
+    (fkIsingSquareWiredBlackOfDart n
+      (fkIsingSquareWiredPortNext n hn omega d)).1
   rcases d with ⟨e, side⟩
   cases side with
   | west =>
       cases homega : omega e.1 <;>
-        simp [fkIsingSquareWiredBlackBoundaryPerm,
-          fkIsingSquareWiredBoundaryStep,
-          fkIsingSquareWiredTransitionEquiv,
+        simp [fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredTransitionMate,
-          fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredBlackOfDart,
           fkIsingSquareWiredPortNext, FKIsingMedialDart.localMate, homega]
   | east =>
       cases homega : omega e.1 <;>
-        simp [fkIsingSquareWiredBlackBoundaryPerm,
-          fkIsingSquareWiredBoundaryStep,
-          fkIsingSquareWiredTransitionEquiv,
+        simp [fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredTransitionMate,
-          fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredBlackOfDart,
           fkIsingSquareWiredPortNext, FKIsingMedialDart.localMate, homega]
   | south =>
@@ -3028,18 +3040,12 @@ theorem fkIsingSquareWiredBlackBoundaryPerm_blackOfDart
       rw [hmate] at hturn
       rcases f with ⟨f, side⟩
       cases side
-      · simp [fkIsingSquareWiredBlackBoundaryPerm,
-          fkIsingSquareWiredBoundaryStep,
-          fkIsingSquareWiredTransitionEquiv,
+      · simp [fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredTransitionMate,
-          fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredBlackOfDart, fkIsingSquareWiredPortNext,
           hmate, hsource, hterminal]
-      · simp [fkIsingSquareWiredBlackBoundaryPerm,
-          fkIsingSquareWiredBoundaryStep,
-          fkIsingSquareWiredTransitionEquiv,
+      · simp [fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredTransitionMate,
-          fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredBlackOfDart, fkIsingSquareWiredPortNext,
           hmate, hsource, hterminal]
       · simp [fkIsingSquareSideCorner] at hturn
@@ -3050,18 +3056,12 @@ theorem fkIsingSquareWiredBlackBoundaryPerm_blackOfDart
       rw [hmate] at hturn
       rcases f with ⟨f, side⟩
       cases side
-      · simp [fkIsingSquareWiredBlackBoundaryPerm,
-          fkIsingSquareWiredBoundaryStep,
-          fkIsingSquareWiredTransitionEquiv,
+      · simp [fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredTransitionMate,
-          fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredBlackOfDart, fkIsingSquareWiredPortNext,
           hmate, hsource, hterminal]
-      · simp [fkIsingSquareWiredBlackBoundaryPerm,
-          fkIsingSquareWiredBoundaryStep,
-          fkIsingSquareWiredTransitionEquiv,
+      · simp [fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredTransitionMate,
-          fkIsingSquareWiredCompletedIncidenceEquiv,
           fkIsingSquareWiredBlackOfDart, fkIsingSquareWiredPortNext,
           hmate, hsource, hterminal]
       · simp [fkIsingSquareSideCorner] at hturn
@@ -3143,8 +3143,10 @@ theorem fkIsingSquareWiredPortNext_iterate_ne_cut_of_not_reachable_source
     rw [hblack]
     rw [fkIsingSquareWiredCompletedLoopGraph_adj_iff]
     left
-    simp [fkIsingSquareWiredTransitionEquiv,
-      fkIsingSquareWiredTransitionMate]
+    change FKIsingSquareWiredCarrier.source =
+      fkIsingSquareWiredTransitionMate n hn omega
+        (.bond (fkIsingSquareWiredSourceDart n hn))
+    simp [fkIsingSquareWiredTransitionMate]
   have hterminalToSource :
       (fkIsingSquareWiredCompletedLoopGraph n hn omega).Reachable
         (fkIsingSquareWiredBlackOfDart n
@@ -3174,8 +3176,11 @@ theorem fkIsingSquareWiredPortNext_iterate_ne_cut_of_not_reachable_source
         (fkIsingSquareWiredSourceDart_ne_terminalDart n hn).symm
       rw [fkIsingSquareWiredCompletedLoopGraph_adj_iff]
       left
-      simp [fkIsingSquareWiredTransitionEquiv,
-        fkIsingSquareWiredTransitionMate, hne]
+      change FKIsingSquareWiredCarrier.terminal =
+        fkIsingSquareWiredTransitionMate n hn omega
+          (.bond (fkIsingSquareWiredTerminalDart n hn))
+      simp [fkIsingSquareWiredTransitionMate, hne,
+        fkIsingSquareWiredSourceDart_ne_terminalDart]
     have hcut : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Adj
         (.terminal : FKIsingSquareWiredCarrier n) .source := by
       rw [fkIsingSquareWiredCompletedLoopGraph_adj_iff]
@@ -3735,12 +3740,11 @@ theorem walk_eq_of_isCycles_of_isPath_of_avoids_previous
     p = q := by
   induction p generalizing previous with
   | nil =>
-      exact ((SimpleGraph.Walk.isPath_iff_eq_nil q).mp hq).symm
+      exact (q.isPath_iff_nil.mp hq).eq_nil.symm
   | @cons _ next _ hstartNext ptail ih =>
       cases q with
       | nil =>
-          have hnil := (SimpleGraph.Walk.isPath_iff_eq_nil
-            (SimpleGraph.Walk.cons hstartNext ptail)).mp hp
+          have hnil := ((SimpleGraph.Walk.cons hstartNext ptail).isPath_iff_nil.mp hp).eq_nil
           contradiction
       | @cons _ next' _ hstartNext' qtail =>
           have hnextPrevious : next ≠ previous := by

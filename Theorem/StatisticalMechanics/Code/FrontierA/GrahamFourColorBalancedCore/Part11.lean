@@ -1,4 +1,9 @@
 module
+import all Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -53,10 +58,6 @@ theorem colorClasses_coloringOfRowData {m K P Q : Finset ι} (hKm : K ⊆ m)
   classical
   have hPm : P ⊆ m := hPK.trans hKm
   have hQm : Q ⊆ m := hQL.trans Finset.sdiff_subset
-  have hQK : Disjoint Q K := by
-    rw [Finset.disjoint_left]
-    intro i hiQ hiK
-    exact (Finset.mem_sdiff.mp (hQL hiQ)).2 hiK
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i
   all_goals
     have hKm_i := @hKm i
@@ -64,9 +65,13 @@ theorem colorClasses_coloringOfRowData {m K P Q : Finset ι} (hKm : K ⊆ m)
     have hQL_i := @hQL i
     have hPm_i := @hPm i
     have hQm_i := @hQm i
-    by_cases him : i ∈ m <;> by_cases hiK : i ∈ K <;>
-      by_cases hiP : i ∈ P <;> by_cases hiQ : i ∈ Q <;>
-        simp [colorClass, coloringOfRowData, him, hiK, hiP, hiQ] at hKm_i hPK_i hQL_i hPm_i hQm_i hQK ⊢
+    by_cases him : i ∈ m
+    · rw [mem_colorClass_at him]
+      by_cases hiK : i ∈ K <;>
+        by_cases hiP : i ∈ P <;> by_cases hiQ : i ∈ Q <;>
+          simp [coloringOfRowData, him, hiK, hiP, hiQ] at hKm_i hPK_i hQL_i hPm_i hQm_i ⊢
+    · simp [colorClass, him] at hKm_i hPm_i hQm_i ⊢
+      all_goals simp_all
 
 theorem rowClasses_coloringOfRowData {m K P Q : Finset ι} (hKm : K ⊆ m)
     (hPK : P ⊆ K) (hQL : Q ⊆ m \ K) :

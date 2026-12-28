@@ -6,7 +6,6 @@ Authors: Adam Kiezun, Muse Spark 1.3
 
 module
 
-public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.Set.Card
@@ -14,19 +13,31 @@ public import Mathlib.Data.List.GetD
 public import Mathlib.Data.Set.Finite.List
 public import Mathlib.Tactic.Ring
 public import Abbrev.Combinatorics.Words.TernaryAbelianCubeFreeLowerBound
+public import Def.MetaMathlibExt.ListProdProdFinS3ProdIntS
 
 @[expose] public section
+
+-- Parikh difference triple over two consecutive windows
+noncomputable def Function.ac_pdiff (ω : ℕ → Fin 3) (i j k : ℕ) : ℤ × ℤ × ℤ :=
+  ((MetaMathlibExt.ac_cnt ω 0 j k : ℤ) - (MetaMathlibExt.ac_cnt ω 0 i j : ℤ),
+   (MetaMathlibExt.ac_cnt ω 1 j k : ℤ) - (MetaMathlibExt.ac_cnt ω 1 i j : ℤ),
+   (MetaMathlibExt.ac_cnt ω 2 j k : ℤ) - (MetaMathlibExt.ac_cnt ω 2 i j : ℤ))
+
+-- Parikh vector of u on [i,j) as integers
+def List.ac_pu (u : List (Fin 3)) (i j : ℕ) : ℤ × ℤ × ℤ :=
+  let s := (u.drop i).take (j - i)
+  (s.count 0, s.count 1, s.count 2)
+
+-- template realization at i0 ≤ i1 ≤ i2 ≤ i3
+def Function.ac_realizes (ω : ℕ → Fin 3) (t : MetaMathlibExt.ac_Tpl) (i0 i1 i2 i3 : ℕ) : Prop :=
+  ω i0 = t.1.1 ∧ ω i1 = t.1.2.1 ∧ ω i2 = t.1.2.2.1 ∧ ω i3 = t.1.2.2.2 ∧
+    Function.ac_pdiff ω i0 i1 i2 = t.2.1 ∧ Function.ac_pdiff ω i1 i2 i3 = t.2.2
 
 namespace MetaMathlibExt
 
 section
 
 -- zero templates over all 81 letter-quadruples
-def ac_zeroTemplates : List ((Fin 3 × Fin 3 × Fin 3 × Fin 3) ×
-    ((ℤ × ℤ × ℤ) × (ℤ × ℤ × ℤ))) :=
-  (List.finRange 3).flatMap (fun a0 => (List.finRange 3).flatMap (fun a1 =>
-    (List.finRange 3).flatMap (fun a2 => (List.finRange 3).map (fun a3 =>
-      ((a0, a1, a2, a3), ((0, 0, 0), (0, 0, 0)))))))
 
 -- T pasted as a literal (closure of choice-parents of the 81 zero templates
 -- under plain parents; sizes 189 → 191 → 191). Pasting avoids recomputing
@@ -268,20 +279,15 @@ def ac_zeroCheck : Bool :=
           | some p => ac_T.contains p)
       else true))))
 
--- Parikh vector of u on [i,j) as integers
-def ac_pu (u : List (Fin 3)) (i j : ℕ) : ℤ × ℤ × ℤ :=
-  let s := (u.drop i).take (j - i)
-  (s.count 0, s.count 1, s.count 2)
-
 def ac_baseCheck : Bool :=
   (List.finRange 3).all (fun a => (List.finRange 3).all (fun b =>
     let u := ac_hImg a ++ ac_hImg b
     (List.range 12).all (fun p0 => (List.range 12).all (fun p1 =>
       (List.range 12).all (fun p2 => (List.range 12).all (fun p3 =>
         if p0 ≤ p1 ∧ p1 ≤ p2 ∧ p2 ≤ p3 ∧ p0 ≤ 5 ∧ 1 ≤ p3 - p0 ∧ p3 - p0 ≤ 5 then
-          let q01 := ac_pu u p0 p1
-          let q12 := ac_pu u p1 p2
-          let q23 := ac_pu u p2 p3
+          let q01 := List.ac_pu u p0 p1
+          let q12 := List.ac_pu u p1 p2
+          let q23 := List.ac_pu u p2 p3
           let t : ac_Tpl := ((u.getD p0 0, u.getD p1 0, u.getD p2 0, u.getD p3 0),
             ((q12.1 - q01.1, q12.2.1 - q01.2.1, q12.2.2 - q01.2.2),
              (q23.1 - q12.1, q23.2.1 - q12.2.1, q23.2.2 - q12.2.2)))
@@ -296,17 +302,6 @@ def ac_noaaCheck : Bool :=
       (List.range 10).all (fun i =>
         decide (¬ (u.getD i 0 = u.getD (i + 1) 0 ∧
                    u.getD (i + 1) 0 = u.getD (i + 2) 0)))))))
-
--- Parikh difference triple over two consecutive windows
-noncomputable def ac_pdiff (ω : ℕ → Fin 3) (i j k : ℕ) : ℤ × ℤ × ℤ :=
-  ((ac_cnt ω 0 j k : ℤ) - (ac_cnt ω 0 i j : ℤ),
-   (ac_cnt ω 1 j k : ℤ) - (ac_cnt ω 1 i j : ℤ),
-   (ac_cnt ω 2 j k : ℤ) - (ac_cnt ω 2 i j : ℤ))
-
--- template realization at i0 ≤ i1 ≤ i2 ≤ i3
-def ac_realizes (ω : ℕ → Fin 3) (t : ac_Tpl) (i0 i1 i2 i3 : ℕ) : Prop :=
-  ω i0 = t.1.1 ∧ ω i1 = t.1.2.1 ∧ ω i2 = t.1.2.2.1 ∧ ω i3 = t.1.2.2.2 ∧
-    ac_pdiff ω i0 i1 i2 = t.2.1 ∧ ac_pdiff ω i1 i2 i3 = t.2.2
 
 end
 end MetaMathlibExt

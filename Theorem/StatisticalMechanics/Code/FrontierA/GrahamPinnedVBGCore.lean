@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamPinnedVBGCore
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part3
+import all Def.StatisticalMechanics.Code.Walls.vbgtriangle
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8
 public import Theorem.StatisticalMechanics.Code.Ising.IsingFKGLayer
 public import Theorem.StatisticalMechanics.Code.Walls.vbgtriangle.Part3

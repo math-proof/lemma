@@ -9,7 +9,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Trails
-public import Structure.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+public import Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part3
+public import Structure.SimpleGraph.EdgeIndexedMultigraph.IncidenceCollapse.IndexedWalk.EqEdgesWalkEdgeProjectionSupport
 
 @[expose] public section
 
@@ -36,12 +37,12 @@ def collapseIncidence [DecidableEq V] {u v : V}
   | nil => exact ⟨.nil u, rfl⟩
   | @cons _ z _ h p =>
       cases z with
-      | inl w => exact False.elim (M.not_incidenceGraph_adj_inl_inl u w h)
+      | inl w => exact False.elim h
       | inr e =>
           cases hp₁ : p with
           | @cons _ z _ h' p' =>
               cases z with
-              | inr f => exact False.elim (M.not_incidenceGraph_adj_inr_inr e f h')
+              | inr f => exact False.elim h'
               | inl w =>
                   rw [hp₀, hp₁] at hp
                   have huw : u ≠ w := by

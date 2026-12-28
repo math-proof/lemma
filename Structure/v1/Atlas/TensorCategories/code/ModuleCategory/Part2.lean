@@ -12,6 +12,7 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part4
+public import Structure.CategoryTheory.ModuleEquivalence.ModuleFunctor.IsEquivalence
 public section
 
 set_option maxHeartbeats 800000
@@ -27,14 +28,5 @@ open LeftModCat
 
 
 attribute [reassoc] ModuleNatTrans.compatibility
-
-/-- An equivalence of left `C`-module categories: a `ModuleFunctor` whose underlying functor
-is an equivalence of categories. -/
-structure ModuleEquivalence
-    (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]
-    (M₁ : Type u₂) [Category.{v₂} M₁] [LeftModuleCategory C M₁]
-    (M₂ : Type u₃) [Category.{v₃} M₂] [LeftModuleCategory C M₂] extends
-    ModuleFunctor C M₁ M₂ where
-  isEquivalence : toFunctor.IsEquivalence
 
 end CategoryTheory

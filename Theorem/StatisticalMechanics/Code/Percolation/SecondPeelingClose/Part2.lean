@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part3
+import all Def.StatisticalMechanics.Code.Percolation.BKSpanningTreeClose
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part2
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part4
+import all Def.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part5
+import all Def.StatisticalMechanics.Code.Percolation.OpenSpanningForestClose.Part2
+import all Def.StatisticalMechanics.Code.Percolation.SecondPeelingClose
+import all Def.StatisticalMechanics.Code.Percolation.SecondPeelingClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -138,7 +148,6 @@ theorem spc_spanForestArms_of_boundary_edge (ω : ConfigSpace (Sym2 (Site d))) (
     obtain ⟨hmem, hne⟩ := huv
     simp only [Set.mem_singleton_iff, Sym2.eq_iff] at hmem
     rw [isBridge_iff]
-    refine ⟨by rw [fromEdgeSet_adj]; exact ⟨by simp [hmem], hne⟩, ?_⟩
     intro hreach
     obtain ⟨w⟩ := hreach
     have hbot : ((SimpleGraph.fromEdgeSet {s(b₁, b₂)}).deleteEdges {s(u, v)}) = ⊥ := by

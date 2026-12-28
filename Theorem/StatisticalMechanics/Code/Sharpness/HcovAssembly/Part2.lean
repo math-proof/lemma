@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaRewriteDichotomy.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyDischarge

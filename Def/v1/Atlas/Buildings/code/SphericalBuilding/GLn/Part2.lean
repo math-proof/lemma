@@ -13,7 +13,8 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Order.RelClasses
 public import Mathlib.Data.Matrix.Basic
-public import Structure.v1.Atlas.Buildings.code.SphericalBuilding.GLn.Part2
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLn
+public import Structure.GLnBuilding.Frame.FunctionFin_Submodule_Vec.All_EqFinrank_Lines_1.ISupIndepLines.EqSup_Lines
 
 @[expose] public section
 

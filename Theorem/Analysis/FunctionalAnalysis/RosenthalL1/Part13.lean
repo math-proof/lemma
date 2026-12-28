@@ -4,11 +4,21 @@
 Authors: Adam Kiezun, Muse Spark 1.3, @toskua, Avocado, Codex
 -/
 module
+import all Def.Analysis.FunctionalAnalysis.RosenthalL1.Part10
+import all Def.Analysis.NormedSpace.RosenthalL1.Part11
+import all Def.Analysis.FunctionalAnalysis.RosenthalL1.Part13
+import all Def.Analysis.FunctionalAnalysis.RosenthalL1.Part11
+import all Def.Analysis.NormedSpace.RosenthalL1.Part13
+import all Def.Analysis.NormedSpace.RosenthalL1.Part14
+import all Def.Analysis.NormedSpace.RosenthalL1.Part17
+import all Def.Analysis.NormedSpace.RosenthalL1.Part18
+import Theorem.Analysis.NormedSpace.RosenthalL1.Part19
 
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.List.Sublists
 public import Mathlib.Data.Nat.Nth
-public import Structure.Analysis.FunctionalAnalysis.RosenthalL1.Part2
+public import Def.Analysis.FunctionalAnalysis.RosenthalL1.Part13
+public import Structure.MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted.RosenthalSequenceState.FunctionNatS.StrictMonoSeq
 
 /-!
 # Rosenthal's `ℓ¹` theorem
@@ -20,6 +30,9 @@ Cauchy subsequence or a subsequence with a uniform `ℓ¹` lower bound.
 public section
 
 
+open FunctionalAnalysis.RosenthalL1Wanted (rosenthal_eventually_close_of_no_gap_paired
+  rosenthal_dualEval_continuous rosenthal_dualEval_bounded rosenthal_cell_pair_assignments
+  rosenthal_uniform_lower_bound_of_assignments rosenthal_weakCauchy_of_dualBall)
 namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 theorem rosenthal_pointwiseCauchy_or_uniformlySeparated
@@ -155,12 +168,10 @@ theorem rosenthal_l1
       epsilon hepsilon u v hcenters
     intro P Q hPQ
     obtain ⟨g, hgu, hgv⟩ := hassign P Q hPQ
-    exact ⟨g, by
-      simpa [eval, rosenthalDualEval, Function.comp_def] using hgu, by
-      simpa [eval, rosenthalDualEval, Function.comp_def] using hgv⟩
+    exact ⟨g, hgu, hgv⟩
   · obtain ⟨φ, hφ, hcauchy⟩ := hcauchy
     refine ⟨φ, hφ, Or.inl ?_⟩
     apply rosenthal_weakCauchy_of_dualBall x φ
-    simpa [eval] using hcauchy
+    exact hcauchy
 
 end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted

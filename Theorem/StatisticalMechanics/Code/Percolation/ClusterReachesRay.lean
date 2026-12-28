@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Percolation.LatticeMengerAttach
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.LatticeMengerAttach.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeane.Part5

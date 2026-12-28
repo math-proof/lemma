@@ -45,6 +45,12 @@ noncomputable def walkMatrix : Matrix V V ℝ :=
 noncomputable def stationaryVec : V → ℝ :=
   fun v => (G.degree v : ℝ) / (∑ u : V, (G.degree u : ℝ))
 
+end StationaryDist
+
+section LazyWalk
+
+variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
 noncomputable def rwMatrixGen : Matrix V V ℝ :=
   G.adjMatrix ℝ * Matrix.diagonal (fun v => (G.degree v : ℝ)⁻¹)
 

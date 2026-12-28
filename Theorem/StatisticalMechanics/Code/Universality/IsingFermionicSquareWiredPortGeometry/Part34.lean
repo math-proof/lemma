@@ -111,14 +111,19 @@ theorem fkIsingSquareWiredCompletedGraph_exists_portNext_carrier_path
     n hn omega d hsource hterminal
   have hvalue := congrArg (fun z : FKIsingSquareWiredBlackCarrier n => z.1) hstep
   have hboundary : fkIsingSquareWiredBoundaryStep n hn omega b = bn := by
-    simpa [b, bn] using hvalue
+    change ((fkIsingSquareWiredBlackBoundaryPerm n hn omega)
+        (fkIsingSquareWiredBlackOfDart n d)).1 = bn
+    simpa [bn] using hvalue
   have hbt : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Adj b t :=
     (fkIsingSquareWiredCompletedLoopGraph_adj_iff n hn omega b t).mpr
       (Or.inl rfl)
   have htbn : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Adj t bn :=
     (fkIsingSquareWiredCompletedLoopGraph_adj_iff n hn omega t bn).mpr
-      (Or.inr (by simpa [fkIsingSquareWiredBoundaryStep,
-        Equiv.trans_apply, t] using hboundary.symm))
+      (Or.inr (by
+        have hEq : fkIsingSquareWiredTransitionEquiv n hn omega b =
+            fkIsingSquareWiredTransitionMate n hn omega b := rfl
+        simpa [fkIsingSquareWiredBoundaryStep, Equiv.trans_apply, t, hEq]
+          using hboundary.symm))
   let p := SimpleGraph.Walk.cons hbt
     (SimpleGraph.Walk.cons htbn SimpleGraph.Walk.nil)
   refine ⟨p, ?_, ?_, ?_⟩
@@ -139,7 +144,9 @@ theorem fkIsingSquareWiredCompletedGraph_exists_portNext_carrier_path
         (fkIsingSquareWiredBlackOfDart n d).2.symm)
   · simp [p, fkIsingSquareWiredCarrierMacroVertexWord, b, t, bn]
   · have hincidence : fkIsingSquareWiredCompletedIncidenceEquiv n t = bn := by
-      simpa [fkIsingSquareWiredBoundaryStep, Equiv.trans_apply, t]
+      have hEq : fkIsingSquareWiredTransitionEquiv n hn omega b =
+          fkIsingSquareWiredTransitionMate n hn omega b := rfl
+      simpa [fkIsingSquareWiredBoundaryStep, Equiv.trans_apply, t, hEq]
         using hboundary
     have hsecond : fkIsingSquareWiredTransitionTurn n hn omega t bn = 0 := by
       rw [← hincidence]

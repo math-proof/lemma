@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.IntegerCompositions.Part17
+import Def.Nat.SimeqBoundedWeakComposition.Nat
 import Notation.Data.PNat
 open AlgebraicCombinatorics
 open AlgebraicCombinatorics.BoundedWeakComposition

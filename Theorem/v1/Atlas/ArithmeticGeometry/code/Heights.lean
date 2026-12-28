@@ -18,11 +18,10 @@ public section
 
 noncomputable section
 
-open Height MvPolynomial
+open Height MvPolynomial NumberField
 
 namespace AbsoluteHeight
 
-variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Empty.Finite ι]
 
 theorem NumberField.FinitePlace.isFinitePlace_comp_galois {K : Type*} [Field K] [NumberField K]
     (σ : K ≃ₐ[ℚ] K) (v : NumberField.FinitePlace K) :
@@ -39,9 +38,9 @@ theorem NumberField.FinitePlace.isFinitePlace_comp_galois {K : Type*} [Field K] 
         Ideal.comap (e.symm : NumberField.RingOfIntegers K →+* NumberField.RingOfIntegers K)
           p.asIdeal := by
       show (IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv e p).asIdeal = _
-      rw [IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv_apply,
-          IsDedekindDomain.HeightOneSpectrum.comap_asIdeal]
-    rw [hasideal, Ideal.absNorm_apply, Ideal.absNorm_apply, Submodule.cardQuot, Submodule.cardQuot]
+      rw [IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv_apply]
+      rfl
+    rw [hasideal, Ideal.absNorm_apply, Ideal.absNorm_apply]
     have h : p.asIdeal =
         (Ideal.comap (e.symm : NumberField.RingOfIntegers K →+* NumberField.RingOfIntegers K)
           p.asIdeal).map

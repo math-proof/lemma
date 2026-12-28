@@ -6,10 +6,12 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Int.Star
 public import Mathlib.Data.Nat.Choose.Sum
-public import Instance.Combinatorics.Enumerative.LunnonDimensionDecomposition.Part2
+public import Theorem.Combinatorics.Enumerative.LunnonDimensionDecomposition.Part6
+public import Instance.Subsingleton.LatticeCell0
+public import Instance.DecidableEq.LatticeCell
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/LunnonDimensionDecomposition.lean -/
 section
@@ -19,7 +21,7 @@ namespace MetaMathlibExt
 open scoped BigOperators
 
 -- fiber over support A
-def fiberSet_aux (d n : ℕ) (A : Finset (Fin d)) : Type :=
+abbrev fiberSet_aux (d n : ℕ) (A : Finset (Fin d)) : Type :=
   { P : fixedPolycube d n // supportFinset_aux d P.val = A }
 
 end MetaMathlibExt

@@ -24,9 +24,9 @@ open Polynomial Finset
 
 namespace BerlekampRabin
 
-section YunCorrectness
+section CantorZassenhaus
 
-variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+variable (F : Type*) [Field F] [Fintype F] [DecidableEq F]
 
 set_option linter.unusedSectionVars false in
 
@@ -92,5 +92,5 @@ noncomputable def cantorZassenhausAlgorithm (f : F[X])
     let irreds := factorSquarefree F gᵢ randomPolys
     irreds.map fun p => (p, i)
 
-end YunCorrectness
+end CantorZassenhaus
 end BerlekampRabin

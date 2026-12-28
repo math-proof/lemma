@@ -6,7 +6,8 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Def.v1.Atlas.LieGroups.code.CompositionSeries
 public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
-public import Structure.v1.Atlas.LieGroups.code.HeckeKL.Part2
+public import Def.v1.Atlas.LieGroups.code.HeckeKL.Part7
+public import Structure.CoxeterWeylCompatibility.SimeqWS
 
 
 public section
@@ -26,15 +27,7 @@ open Polynomial
 attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
   CoxeterGroupData.decEq
 
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
+open TriangularDecomposition
 
 def categoryOMultiplicity
     {R : Type*} [CommRing R]

@@ -22,7 +22,8 @@ public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part4
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
-public import Structure.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part2
+public import Def.v1.Atlas.DifferentialGeometry.code.GaussBonnet
+public import Structure.CombinatorialGaussBonnet.SurfaceTriangulation.Type.Type.Type.Fintype.Fintype.Fintype.DecidableEq.DecidableEq.Function_Finset.Function_Function_Real.Function_Finset.All_EqCardVerticesOf_3.All_IffInS.All_EqSum_Fun_AngleAt.EqMulS_Card
 
 @[expose] public section
 

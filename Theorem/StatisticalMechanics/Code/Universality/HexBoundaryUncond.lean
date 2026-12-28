@@ -1,10 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryUncond
 public import Theorem.StatisticalMechanics.Code.Universality.HexContourDecomp.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryUncond
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/HexBoundaryUncond.lean -/
 /-
@@ -16,14 +16,9 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Universality
 
-open Complex
-
-open scoped BigOperators
-
-
 @[simp]
-theorem hexUncondDomain_interiorVertices (a : ℂ) (h0 : ℤ) :
-    (hexUncondDomain a h0).interiorVertices = {0} := rfl
+theorem hexUncondDomain_interiorVertices (a : ℂ) (h₀ : ℤ) :
+  (hexUncondDomain a h₀).interiorVertices = {0} := by rfl
 
 
 end StatMech.Universality

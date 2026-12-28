@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Structure.Combinatorics.Tiling.DominoTilings.Part2
+public import Def.Combinatorics.Tiling.DominoTilings.Part5
+public import Structure.DominoTilings.DominoTiling.FinsetDomino.All_SubsetCells_Rectangle.EqBiUnionDominosCellsRectangle.All_Function_DisjointCellsS
 open Finset BigOperators
 
 public section

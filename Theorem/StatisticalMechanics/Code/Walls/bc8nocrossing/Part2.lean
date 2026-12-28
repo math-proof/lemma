@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc8nocrossing
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc7nocrossing
 public import Theorem.StatisticalMechanics.Code.Walls.bc8distinctcutclusters.Part2

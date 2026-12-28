@@ -97,6 +97,14 @@ noncomputable def evalRatFunAt
   let f := hg.2.choose
   evalBarAtPoint k X P hP f / evalBarAtPoint k X P hP g
 
+end RegularFunctions
+
+section RationalMaps
+
+variable {k} {m n_cod : ℕ}
+variable {X : Set (Fin m → AlgebraicClosure k)}
+variable [hdom : IsDomain (AffineCoordinateRingBar X)]
+
 /-- A tuple $(\varphi_1, \dots, \varphi_{n_\mathrm{cod}})$ of rational functions in
 $\bar k(X)$ is *regular at $P \in X$* if each component $\varphi_i$ is regular at $P$. -/
 def IsTupleRegularAt
@@ -114,4 +122,4 @@ noncomputable def evalTupleAt
     Fin n_cod → AlgebraicClosure k :=
   fun j => evalRatFunAt (φ j) P hP (hreg j)
 
-end RegularFunctions
+end RationalMaps

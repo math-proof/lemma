@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.HBridgeClose
 public import Theorem.StatisticalMechanics.Code.OSSS.OSFKAssemblyClose
 public import Theorem.StatisticalMechanics.Code.FK.TwoPoint.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FiniteEnergy.Part4

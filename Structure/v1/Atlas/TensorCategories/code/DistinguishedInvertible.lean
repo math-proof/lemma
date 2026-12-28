@@ -23,7 +23,13 @@ public import Mathlib.CategoryTheory.Yoneda
 public import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
 public import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
 public import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
-public import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Mathlib.CategoryTheory.Preadditive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
 public import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
 public import Def.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part2
 public section

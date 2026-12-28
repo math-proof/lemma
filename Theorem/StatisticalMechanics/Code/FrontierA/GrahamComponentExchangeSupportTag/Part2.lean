@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeSupportTag
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCycleComponentExchange.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeSupportTag
 open Finset

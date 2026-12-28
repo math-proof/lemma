@@ -44,10 +44,10 @@ variable {D : ℤ}
 def disc (t n : ℤ) : ℤ := t ^ 2 - 4 * n
 
 /-- The integer trace of `τ ∈ ℤ√d`, defined as `2 · τ.re`. -/
-def traceZ : ℤ := 2 * τ.re
+def traceZ {d : ℤ} (τ : Zsqrtd d) : ℤ := 2 * τ.re
 
 /-- The discriminant of `τ ∈ ℤ√d`, given by `disc (traceZ τ) (N τ)`. -/
-def discZsqrtd : ℤ := disc (traceZ τ) (Zsqrtd.norm τ)
+def discZsqrtd {d : ℤ} (τ : Zsqrtd d) : ℤ := disc (traceZ τ) (Zsqrtd.norm τ)
 
 /-- `D` is an imaginary quadratic discriminant if `D < 0` and `D ≡ 0` or `1 (mod 4)`. -/
 def IsImaginaryQuadraticDiscriminant (D : ℤ) : Prop :=

@@ -26,7 +26,8 @@ public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Def.v1.Atlas.EllipticCurves.code.FiniteFields.Part5
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.FiniteFields
 public import Mathlib.FieldTheory.Finite.Extension
-public import Structure.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part2
+public import Def.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part2
+public import Structure.FiniteFieldArith.Polynomial.DistinctDegreeState.Type.ListGet
 
 @[expose] public section
 

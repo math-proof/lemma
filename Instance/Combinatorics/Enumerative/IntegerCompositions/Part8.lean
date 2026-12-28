@@ -1,11 +1,11 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.IntegerCompositions.Part12
+public import Instance.Fintype.BoundedWeakComposition
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
-
-
 public section
+
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -67,12 +67,6 @@ See the source LaTeX file `AlgebraicCombinatorics/tex/FPS/IntegerCompositions.te
 namespace AlgebraicCombinatorics
 
 namespace BoundedWeakComposition
-
-/--
-The set of bounded weak compositions is finite.
--/
-instance fintype (n k p : ℕ) : Fintype (BoundedWeakComposition n k p) := 
-  Fintype.subtype (Finset.univ.filter (fun α => (∑ i, (α i).val) = n)) (by simp)
 
 end BoundedWeakComposition
 end AlgebraicCombinatorics

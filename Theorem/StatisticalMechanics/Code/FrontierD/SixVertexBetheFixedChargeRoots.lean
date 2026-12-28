@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheSelectedPerron.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots
 open Finset Filter Topology

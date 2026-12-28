@@ -5,7 +5,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Structure.Combinatorics.Enumerative.WeightedSets.Part3
+public import Theorem.Combinatorics.Enumerative.WeightedSets.Part2
+public import Structure.DominoTilingsZ.Tiling.SetDomino.PairwiseDisjointDominosToShape.EqBigcup_ToShape
 open PowerSeries Finset BigOperators
 
 /-!

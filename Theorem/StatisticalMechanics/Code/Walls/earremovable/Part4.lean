@@ -5,7 +5,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.EarContraction.Part9
 public import Theorem.StatisticalMechanics.Code.Walls.nbcnoncut.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.jc_leafremoval.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.atcattachstep.Part2
-public import Structure.StatisticalMechanics.Code.Walls.earremovable.Part2
+public import Theorem.StatisticalMechanics.Code.Walls.earremovable.Part3
+public import Structure.StatMech.Walls.ear_IsAntiExtreme.In.All_LeEar_gKeyS
 open Finset Set SimpleGraph Function
 
 

@@ -5,7 +5,8 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution
 public import Theorem.MvPolynomial.LittlewoodRichardson
-public import Instance.Combinatorics.Young.SchurBasics.Part3
+public import Def.Combinatorics.Young.SchurBasics.Part5
+public import Instance.Fintype.Filling
 
 
 public section
@@ -60,6 +61,7 @@ variable {R : Type*} [CommRing R]
     We check the conditions on pairs of cells in the diagram:
     - Row-weak: if c1 and c2 are in the same row with c1 to the left, then f(c1) ≤ f(c2)
     - Column-strict: if c1 and c2 are in the same column with c1 above, then f(c1) < f(c2) -/
+@[expose]
 def isSSYTFillingYoung {N : ℕ} [NeZero N] (lam : NPartition N) (f : Filling lam) : Prop :=
   -- Row-weak condition: check all pairs in the same row
   (∀ c1 c2 : { c // c ∈ lam.youngDiagram },

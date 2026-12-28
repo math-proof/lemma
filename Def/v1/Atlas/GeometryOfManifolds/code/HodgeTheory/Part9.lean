@@ -12,7 +12,9 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part9
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part8
+public import Structure.HasParametrixDFS.All_Function.All_Function.All_Function.All_Eq_Add.All_Eq_Add.IsSmoothing.IsSmoothing
+public import Structure.IsFredholm.All_Function.All_Function.All_Function.All_Eq_Add.All_Eq_Add.All_ImpEqS.All_Eq_Add.All_Eq_SMul.All_FiniteDimensionalReal_KerBrace.All_FiniteDimensionalReal.All_Any_AndEqS
 
 @[expose] public section
 

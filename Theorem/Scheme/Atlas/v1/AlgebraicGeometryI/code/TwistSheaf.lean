@@ -142,8 +142,8 @@ private lemma globalSections_serreTwist_eq
   (serreTwist k n (d : ℤ)).component 0 = ↥(homogeneousSubmodule (Fin (n + 1)) k d) := by
 -- proof
   trans (structureSheafData k n).component ↑d
-  · exact globalSections_serreTwist k n ↑d
-  · exact polyGrComp_nat k n d
+  · exact globalSections_serreTwist (k := k) (n := n) (d := (d : ℤ))
+  · exact polyGrComp_nat (k := k) (n := n) (d := d)
 
 
 
@@ -157,9 +157,11 @@ private lemma serreTwist_globalSections_finrank
   {n : ℕ}
   {d : ℕ} :
 -- imply
-  Module.finrank k ↥(homogeneousSubmodule (Fin (n + 1)) k d) = (n + d).choose n :=
+  Module.finrank k ↥(homogeneousSubmodule (Fin (n + 1)) k d) = (n + d).choose n := by
 -- proof
-  globalSections_Od_finrank k n d
+  rw [_root_.homogeneousSubmodule_finrank]
+  have h1 : n + 1 + d - 1 = n + d := by omega
+  rw [h1, Nat.choose_symm_add.symm]
 
 
 
@@ -175,7 +177,8 @@ private lemma serreTwist_globalSections_finrank_symm
 -- imply
   Module.finrank k ↥(homogeneousSubmodule (Fin (n + 1)) k d) = (n + d).choose d := by
 -- proof
-  rwa [serreTwist_globalSections_finrank]
+  rw [serreTwist_globalSections_finrank]
+  exact Nat.choose_symm_add
 
 
 
@@ -241,7 +244,7 @@ private lemma picard_group_twist
 -- imply
   (serreTwist k n (d₁ + d₂)).component i = ((serreTwist k n d₁).twist d₂).component i :=
 -- proof
-  twist_shift_add k n d₁ d₂ i
+  twist_shift_add (k := k) (n := n) (d₁ := d₁) (d₂ := d₂) (i := i)
 
 
 
@@ -276,7 +279,7 @@ private lemma globalSections_negative_trivial
 -- imply
   polyGrSub k n d = ⊥ :=
 -- proof
-  polyGrSub_neg k n d hd
+  polyGrSub_neg (k := k) (n := n) (d := d) hd
 
 
 

@@ -30,8 +30,7 @@ open ConfigSpace StatMech.Lattice
 theorem ivp2_expmul_hasDerivAt (c t : ℝ) :
     HasDerivAt (fun s => Real.exp (c * s)) (c * Real.exp (c * t)) t := by
   have h1 : HasDerivAt (fun s : ℝ => c * s) c t := by simpa using (hasDerivAt_id t).const_mul c
-  have := (Real.hasDerivAt_exp (c * t)).comp t h1
-  simpa [mul_comm] using this
+  simpa only [mul_comm] using h1.exp
 
 variable {ι : Type*} [Fintype ι]
 

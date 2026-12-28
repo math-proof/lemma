@@ -26,16 +26,6 @@ open Polynomial
 attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
   CoxeterGroupData.decEq
 
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
 abbrev categoryO_multiplicity := @categoryOMultiplicity
 
 end

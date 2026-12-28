@@ -1,4 +1,13 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.TriHexTorusDuality
+import all Abbrev.StatisticalMechanics.Code.Universality.STT
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part4
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part4
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Theorem.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part10
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4
@@ -30,7 +39,7 @@ open scoped BigOperators
     triangularTorusActiveConfigEquiv L omega z =
       (omega (triHexTorusTriangleSweepEdgeEquiv L (z, 0)),
         omega (triHexTorusTriangleSweepEdgeEquiv L (z, 1)),
-        omega (triHexTorusTriangleSweepEdgeEquiv L (z, 2))) := rfl
+        omega (triHexTorusTriangleSweepEdgeEquiv L (z, 2))) := by rfl
 
 @[simp] theorem triangularTorusActiveConfigEquiv_direction
     (L : ℕ) [Fact (2 < L)]
@@ -47,7 +56,7 @@ open scoped BigOperators
     hexagonalTorusActiveConfigEquiv L omega z =
       (omega (triHexTorusStarSweepEdgeEquiv L (z, 0)),
         omega (triHexTorusStarSweepEdgeEquiv L (z, 1)),
-        omega (triHexTorusStarSweepEdgeEquiv L (z, 2))) := rfl
+        omega (triHexTorusStarSweepEdgeEquiv L (z, 2))) := by rfl
 
 @[simp] theorem hexagonalTorusActiveConfigEquiv_direction
     (L : ℕ) [Fact (2 < L)]

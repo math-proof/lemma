@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part2
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
 public import Theorem.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part6
 public import Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part2
 open scoped BigOperators

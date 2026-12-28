@@ -51,7 +51,7 @@ This is the morphism whose restriction induces the structure map in the
 directed system of cochain complexes used to define Čech cohomology. -/
 def nbhdInclusion {X : Type*} [TopologicalSpace X] {K : Set X}
     {U V : OpenNeighborhoods K} (h : U ≤ V) : TopCat.of ↥V.1.1 ⟶ TopCat.of ↥U.1.1 :=
-  ⟨fun x => ⟨x.1, h x.2⟩, continuous_inclusion h⟩
+  TopCat.ofHom ⟨fun x => ⟨x.1, h x.2⟩, continuous_inclusion h⟩
 
 /-- **Singular cohomology of a neighborhood `U` of `K`** in degree `p`,
 with coefficients in `R`, packaged as a `ModuleCat R`.  This is the
@@ -64,6 +64,7 @@ def nbhdSingCohom (R : Type) [CommRing R] {X : Type} [TopologicalSpace X] {K : S
 /-- The underlying-type version of `nbhdSingCohom`, used so that the
 direct-limit machinery (which works on plain types with `Module` structure)
 can be applied to the family `U ↦ H^p(U; R)`. -/
+@[expose]
 def cechFamily (R : Type) [CommRing R] {X : Type} [TopologicalSpace X]
     (K : Set X) (p : ℕ) (U : OpenNeighborhoods K) : Type :=
   (nbhdSingCohom R U p : Type _)

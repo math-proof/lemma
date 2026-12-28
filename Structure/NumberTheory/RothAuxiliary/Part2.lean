@@ -27,6 +27,7 @@ public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Def.NumberTheory.RothAuxiliary.Part2
+public import Structure.MathlibExt.NumberTheory.RothAuxiliary.RothIntegralFactorData.RothMvIndex.NeCoeffV_CoeffIndex0.Type.NeWZ0.LeNatDegreeMulK.LeRothPolyL1WZMulAdd_1MulFactorial_PowMulPow2_RothMvL1_K.EqRothLastEquivRat_SMulCoeff_CoeffIndexMapAlgebraMapInt_U_MulCMap_V_MapCMap_WZ
 public section
 
 set_option maxHeartbeats 999999
@@ -45,24 +46,5 @@ namespace MathlibExt.NumberTheory.RothAuxiliary
 open scoped BigOperators nonZeroDivisors Polynomial
 
 attribute [local instance] Matrix.seminormedAddCommGroup
-
-structure RothIntegralFactorData {n : ℕ}
-    {P : MvPolynomial (Fin (n + 1)) ℤ} {r : Fin (n + 1) → ℕ}
-    (d : RothDeterminantData P r) where
-  coeffIndex : RothMvIndex n
-  coeff_ne : d.V.coeff coeffIndex ≠ 0
-  WZ : ℤ[X]
-  WZ_ne : WZ ≠ 0
-  WZ_degree : WZ.natDegree ≤ d.k * r (Fin.last n)
-  WZ_l1 : rothPolyL1 WZ ≤
-    (d.k * r (Fin.last n) + 1) *
-      (d.k.factorial * (2 ^ (∑ h, r h) * rothMvL1 P) ^ d.k)
-  scaled_factorization :
-    rothLastEquiv ℚ n
-        ((d.V.coeff coeffIndex : ℚ) •
-          MvPolynomial.map (algebraMap ℤ ℚ) d.U) =
-      Polynomial.C (MvPolynomial.map (algebraMap ℤ ℚ) d.V) *
-        Polynomial.map MvPolynomial.C
-          (Polynomial.map (algebraMap ℤ ℚ) WZ)
 
 end MathlibExt.NumberTheory.RothAuxiliary

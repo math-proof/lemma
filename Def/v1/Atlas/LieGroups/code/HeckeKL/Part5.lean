@@ -26,14 +26,17 @@ open Polynomial
 attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
   CoxeterGroupData.decEq
 
+@[expose]
 def coeffInvolution : HeckeCoeffRing → HeckeCoeffRing :=
-  Finsupp.mapDomain (fun (n : ℤ) => -n)
+  AddMonoidAlgebra.mapDomain (fun (n : ℤ) => -n)
 
+@[expose]
 def negAddHom : ℤ →+ ℤ where
   toFun n := -n
   map_zero' := by simp
   map_add' := by intros; simp [neg_add_rev, add_comm]
 
+@[expose]
 def coeffInvolutionRingHom : HeckeCoeffRing →+* HeckeCoeffRing :=
   AddMonoidAlgebra.mapDomainRingHom ℤ negAddHom
 

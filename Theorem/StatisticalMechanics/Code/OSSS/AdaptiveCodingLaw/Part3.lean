@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part6
 public import Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
 open scoped BigOperators
@@ -56,7 +62,7 @@ theorem ae_mem_adaptiveFibre_union (μ : ConfigSpace E → ℝ)
   have hreal := predictable_adaptive_fibres_full_measure μ hpos hμ1 σ hσ
   have hmass : (Vcube n) (⋃ x, adaptiveFibre μ σ x) = 1 :=
     (ENNReal.toReal_eq_one_iff _).mp hreal
-  simpa using hmass
+  exact hmass.trans (measure_univ.symm)
 
 
 theorem adaptiveCode_eq_iff_ae (μ : ConfigSpace E → ℝ)

@@ -71,6 +71,7 @@ variable {N : ℕ}
 
 /-- Subtraction of N-tuples, defined entrywise. Note: result is in ℤ.
     (def.sf.tuple-addition (b)) -/
+@[expose]
 def subTuple (α β : Fin N → ℕ) : Fin N → ℤ := fun i => (α i : ℤ) - (β i : ℤ)
 
 /-! ### API for def.sf.tuple-addition
@@ -100,6 +101,7 @@ variable (α β γ : Fin N → ℕ)
 end TupleAdditionAPI
 
 /-- The staircase partition ρ = (N-1, N-2, ..., 1, 0). -/
+@[expose]
 def rho (N : ℕ) : Fin N → ℕ := fun i => N - 1 - i.val
 
 /-! ## Tableaux and their content

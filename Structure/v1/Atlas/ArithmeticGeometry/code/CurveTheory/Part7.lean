@@ -16,6 +16,7 @@ public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
 public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part6
 public import Instance.TopologicalSpace.DVROfFunctionField
+public import Structure.ArithmeticGeometry.FunctionField_k.AbstractCurve.FG.Any_And_IsAlgebraicAdjoin_Brace.All_FunctionIsAlgebraic.TopologicalSpaceDVROfFunctionField
 
 
 public noncomputable section
@@ -44,13 +45,6 @@ variable {F₁ : Type*} {F₂ : Type*} [Field F₁] [Field F₂]
 section Lemma18_11_Helpers
 
 attribute [instance] DVROfFunctionField.isDVR DVROfFunctionField.isFractionRing
-
-structure AbstractCurve (k F : Type*) [Field k] [Field F] [Algebra k F] where
-  finitelyGenerated : (⊤ : IntermediateField k F).FG
-  transcendenceDegreeOne : ∃ (x : F), Transcendental k x ∧
-    Algebra.IsAlgebraic (IntermediateField.adjoin k {x}) F
-  algClosedInF : ∀ (x : F), IsAlgebraic k x → x ∈ (⊥ : IntermediateField k F)
-  topology : TopologicalSpace (DVROfFunctionField k F) := AbstractCurve.zariskiTopology
 
 end Lemma18_11_Helpers
 end FunctionField_k

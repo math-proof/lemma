@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsing
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Inequalities.FKG
 public import Theorem.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
@@ -79,6 +88,7 @@ lemma ghsvp_ghostEdges_filter_fieldSet (A : Finset V) :
     (FieldGhostDict.ghostEdges V).filter (Sharpness.edgeInside (ghsvp_fieldSet A)) =
       A.image (fun x => s(some x, none)) := by
   ext e
+  rw [Finset.mem_filter]
   induction e with
   | h x y =>
     rcases x with _ | x <;> rcases y with _ | y <;>
@@ -168,6 +178,7 @@ lemma ghsvp_origEdges_filter_someSet (G : SimpleGraph V) [DecidableRel G.Adj]
 lemma ghsvp_ghostEdges_filter_someSet (A : Finset V) :
     (FieldGhostDict.ghostEdges V).filter (Sharpness.edgeInside (ghsvp_someSet A)) = ∅ := by
   ext e
+  rw [Finset.mem_filter]
   induction e with
   | h x y =>
     rcases x with _ | x <;> rcases y with _ | y <;>

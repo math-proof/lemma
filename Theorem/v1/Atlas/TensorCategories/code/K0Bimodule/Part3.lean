@@ -3,7 +3,11 @@ public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Group.Opposite
-public import Instance.v1.Atlas.TensorCategories.code.K0Bimodule.Part4
+public import Theorem.v1.Atlas.TensorCategories.code.K0Bimodule.Part2
+public import Instance.Ring.GrRingOfLemmas
+public import Instance.SMul.GrRingOf.K0GroupLemmas
+public import Instance.Module.GrRingOf.K0Group
+public import Instance.SMul.GrRingOf.Op.K0Group
 set_option maxHeartbeats 800000
 open Finset FusionRing
 

@@ -14,7 +14,6 @@ namespace OrientationTheorem
 /--
 [orientation_theorem_union_of_ladder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma orientation_theorem_union_of_ladder
   [TopologicalSpace M]
   {n : ℕ}
@@ -86,7 +85,6 @@ namespace OrientationTheorem
 /--
 [compact_decreasing_sequence_subset_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma compact_decreasing_sequence_subset_open
   [TopologicalSpace M]
   [TopologicalSpace X]
@@ -117,14 +115,6 @@ lemma compact_decreasing_sequence_subset_open
     exact (iInter_inter Uᶜ A).symm
   rw [heq, Set.diff_eq_empty.mpr hAU] at hinter
   exact Set.not_nonempty_empty hinter
-variable {n : ℕ}
-  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
-  {Hrel : ℕ → Set M → Type*}
-  [∀ q K, AddCommGroup (Hrel q K)]
-  {Γsec : Set M → Type*}
-  [∀ K, AddCommGroup (Γsec K)]
-  {jMap : (K : Set M) → Hrel n K →+ Γsec K}
-
 end OrientationTheorem
 
 namespace OrientationTheorem
@@ -132,10 +122,15 @@ namespace OrientationTheorem
 /--
 [result_finset_biUnion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma result_finset_biUnion
   [TopologicalSpace M]
   {n : ℕ}
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  {Hrel : ℕ → Set M → Type*}
+  [∀ q K, AddCommGroup (Hrel q K)]
+  {Γsec : Set M → Type*}
+  [∀ K, AddCommGroup (Γsec K)]
+  {jMap : (K : Set M) → Hrel n K →+ Γsec K}
   [DecidableEq ι]
 -- given
   (union_step : ∀ (K₁ K₂ : Set M), IsClosed K₁ → IsClosed K₂ → OrientationTheoremResult n Hrel Γsec jMap K₁ → OrientationTheoremResult n Hrel Γsec jMap K₂ → OrientationTheoremResult n Hrel Γsec jMap (K₁ ∩ K₂) → OrientationTheoremResult n Hrel Γsec jMap (K₁ ∪ K₂)) :
@@ -152,9 +147,10 @@ lemma result_finset_biUnion
     obtain ⟨j, hj⟩ := hT
     by_cases hT' : (T.erase j).Nonempty
     · have hcard_erase : (T.erase j).card ≤ k := by
-      have := Finset.card_erase_of_mem hj; omega
+        have := Finset.card_erase_of_mem hj; omega
       have hT_eq : (⋃ i ∈ T, D i) = D j ∪ (⋃ i ∈ T.erase j, D i) := by
-        rw [show T = insert j (T.erase j) from (Finset.insert_erase hj).symm]; simp
+        conv_lhs => rw [← Finset.insert_erase hj]
+        simp only [Finset.set_biUnion_insert]
       rw [hT_eq]
       apply union_step
       · exact hD_closed j
@@ -191,13 +187,11 @@ namespace OrientationTheorem
 /--
 [orientation_theorem_from_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma orientation_theorem_from_cover
   [TopologicalSpace M]
   {n : ℕ}
-  {n : ℕ}
   {A : Set M}
-  [AlgebraicTopologyI.TopologicalManifold n M]
+  [SymmetricBilinearForms.TopologicalManifold n M]
   {Hrel : ℕ → Set M → Type*}
   [∀ q K, AddCommGroup (Hrel q K)]
   {Γsec : Set M → Type*}
@@ -244,9 +238,7 @@ namespace OrientationTheorem
 /--
 [RelativeHomologyColimitData.vanishing_propagation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma RelativeHomologyColimitData.vanishing_propagation
-  [TopologicalSpace M]
   [TopologicalSpace X]
   {A : ℕ → Set X}
   {G : Set X → Type*}
@@ -259,7 +251,8 @@ lemma RelativeHomologyColimitData.vanishing_propagation
 -- proof
   intro x
   obtain ⟨i, g, hg⟩ := col.surj x
-  rwa [hvan i g, map_zero] at hg
+  rw [hvan i g, map_zero] at hg
+  exact hg.symm
 
 end OrientationTheorem
 
@@ -268,9 +261,7 @@ namespace OrientationTheorem
 /--
 [RelativeHomologyColimitData.bijective_propagation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma RelativeHomologyColimitData.bijective_propagation
-  [TopologicalSpace M]
   [TopologicalSpace X]
   {A : ℕ → Set X}
   {G H : Set X → Type*}
@@ -323,7 +314,6 @@ namespace OrientationTheorem
 /--
 [orientation_theorem_iInter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma orientation_theorem_iInter
   [TopologicalSpace M]
   [T2Space M]
@@ -344,11 +334,12 @@ lemma orientation_theorem_iInter
   (hjMap_φ : ∀ i j (hij : i ≤ j), (colΓ.φ i j hij).comp (jMap (A i)) = (jMap (A j)).comp ((colH n).φ i j hij))
   (hsat : ∀ i, OrientationTheoremResult n Hrel Γsec jMap (A i)) :
 -- imply
-  OrientationTheoremResult n Hrel Γsec jMap (⋂ i, A i) where vanishing q hq x :=
+  OrientationTheoremResult n Hrel Γsec jMap (⋂ i, A i) where
+  vanishing q hq x :=
 -- proof
-  (colH q).vanishing_propagation (fun i g => (hsat i).vanishing q hq g) x
+    (colH q).vanishing_propagation (fun i g => (hsat i).vanishing q hq g) x
   isomorphism :=
-    RelativeHomologyColimitData.bijective_propagation (colH n) colΓ
+    RelativeHomologyColimitData.bijective_propagation (colG := colH n) (colH := colΓ)
       (fun K => jMap K) hjMap_ρ hjMap_φ (fun i => (hsat i).isomorphism)
 
 end OrientationTheorem
@@ -358,12 +349,10 @@ namespace OrientationTheorem
 /--
 [orientation_theorem_iInter_manifold](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 lemma orientation_theorem_iInter_manifold
   [TopologicalSpace M]
-  [TopologicalSpace M]
   {n : ℕ}
-  [AlgebraicTopologyI.TopologicalManifold n M]
+  [SymmetricBilinearForms.TopologicalManifold n M]
   {A : ℕ → Set M}
   {Hrel : ℕ → Set M → Type*}
   [∀ q K, AddCommGroup (Hrel q K)]
@@ -378,22 +367,15 @@ lemma orientation_theorem_iInter_manifold
 -- imply
   OrientationTheoremResult n Hrel Γsec jMap (⋂ i, A i) :=
 -- proof
-  orientation_theorem_iInter n hA_compact hA_decreasing Hrel Γsec jMap
-    cd.colH cd.colΓ cd.hjMap_ρ cd.hjMap_φ hsat
-/-- **Lemma 32.4-style auxiliary.** Any compact subset `A` of a
-topological `n`-manifold can be covered by finitely many closed sets
-`D i`, each contained in the source of an atlas chart. This is the
-reduction step that brings the proof of Theorem 32.1 to the
-Euclidean-chart base case. -/
+  orientation_theorem_iInter (n := n) (Hrel := Hrel) (Γsec := Γsec) (jMap := jMap)
+    (colΓ := cd.colΓ) hA_compact hA_decreasing cd.colH cd.hjMap_ρ cd.hjMap_φ hsat
 
 end OrientationTheorem
 
 /--
 [compact_subset_complement_eventually_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section32.lean)
 -/
-@[path]
 private lemma compact_subset_complement_eventually_aux_eq
-  [TopologicalSpace M]
   [TopologicalSpace X]
   {A : ℕ → Set X}
   {K : Set X}

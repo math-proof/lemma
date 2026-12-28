@@ -22,7 +22,7 @@ set_option linter.unusedSectionVars false
 
 open AffineBuilding
 
-variable {V : Type} [DecidableEq V]
+open scoped Classical
 
 
 namespace AffineBuilding
@@ -30,7 +30,7 @@ namespace AffineBuilding
 /-- A labelling of $X_\infty$: a label-finset map on simplices at infinity
 that is strictly monotone with respect to the face relation. -/
 structure InfinityLabelling
-    {V : Type} [DecidableEq V]
+    {V : Type}
     {b : Building V} {md : ApartmentMetricData b}
     (L_inf : Type*) [DecidableEq L_inf] where
   labelMap : SimplexAtInfinity b md → Finset L_inf

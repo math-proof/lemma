@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.SimpleGraph.Contraction.Part3
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -14,7 +15,6 @@ namespace SimpleGraph
 /--
 [collapseOutside_eq_none_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 lemma collapseOutside_eq_none_iff
   {D : Set V}
   {v : V} :
@@ -35,7 +35,6 @@ namespace SimpleGraph
 /--
 [collapseOutside_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 lemma collapseOutside_surjective
   {D : Set V}
 -- given
@@ -58,7 +57,6 @@ namespace SimpleGraph
 /--
 [contractOutside_adj_none](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 lemma contractOutside_adj_none
   {G : SimpleGraph V}
   {D : Set V}
@@ -85,10 +83,9 @@ namespace SimpleGraph
 /--
 [card_contractOutside_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 lemma card_contractOutside_lt
-  [Fintype V] [Fintype ↥(Dᶜ : Set V)]
-  {D : Set V} [Fintype D]
+  [Fintype V]
+  {D : Set V} [Fintype D] [Fintype ↥(Dᶜ : Set V)]
 -- given
   (hD : 2 ≤ Fintype.card ↥(Dᶜ : Set V)) :
 -- imply
@@ -102,11 +99,11 @@ lemma card_contractOutside_lt
 
 end SimpleGraph
 
+namespace SimpleGraph
 /--
 [map_function](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
-some edges collapse to vertices. -/
+/- some edges collapse to vertices. -/
 private lemma Reachable.map_function {V W : Type*} {G : SimpleGraph V} {u v : V}
   (h : G.Reachable u v) (f : V → W) :
   (G.map f).Reachable (f u) (f v) := by
@@ -118,14 +115,14 @@ private lemma Reachable.map_function {V W : Type*} {G : SimpleGraph V} {u v : V}
   · rw [heq]
   · exact Relation.ReflTransGen.single ⟨heq, a, b, hab, rfl, rfl⟩
 
+end SimpleGraph
 
 namespace SimpleGraph
 
 /--
 [of_surjective_map_or_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
-a connected graph to a connected graph. -/
+/- a connected graph to a connected graph. -/
 private lemma Connected.of_surjective_map_or_eq {V W : Type*} {G : SimpleGraph V}
   {H : SimpleGraph W} (hG : G.Connected) (f : V → W) (hf : Function.Surjective f)
   (hadj : ∀ ⦃a b⦄, G.Adj a b → f a = f b ∨ H.Adj (f a) (f b)) : H.Connected := by
@@ -150,7 +147,6 @@ namespace SimpleGraph
 /--
 [contractOutside](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma Connected.contractOutside {V : Type*} {G : SimpleGraph V} {D : Set V}
   (hG : G.Connected) (hD : Dᶜ.Nonempty) : (G.contractOutside D).Connected := by
   let f := collapseOutside D
@@ -168,7 +164,6 @@ namespace SimpleGraph
 /--
 [contractOutside_delete_none](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma Connected.contractOutside_delete_none {V : Type*} {G : SimpleGraph V}
   {D : Set V} (hD : (G.induce D).Connected) :
   ((G.contractOutside D).induce
@@ -187,8 +182,7 @@ namespace SimpleGraph
 /--
 [contractOutside_delete_some](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
-the contraction also leaves it connected. -/
+/- the contraction also leaves it connected. -/
 private lemma IsVertexConnected.contractOutside_delete_some {V : Type*} [Fintype V]
   {G : SimpleGraph V} {D : Set V} (hG : G.IsVertexConnected 2) (hD : Dᶜ.Nonempty)
   (d : D) :
@@ -218,7 +212,7 @@ private lemma IsVertexConnected.contractOutside_delete_some {V : Type*} [Fintype
       let a' : S := ⟨a, by simpa [S] using haval⟩
       refine ⟨a', Subtype.ext ?_⟩
       exact collapseOutside_of_mem D a.property
-  apply (hG.connected_compl_singleton (by omega) d).of_surjective_map_or_eq f hf
+  apply (hG.connected_compl_singleton (k := 2) (v := (d : V)) (by decide)).of_surjective_map_or_eq f hf
   intro a b hab
   by_cases heq : collapseOutside D a = collapseOutside D b
   · exact Or.inl (Subtype.ext heq)
@@ -230,7 +224,6 @@ end SimpleGraph
 /--
 [collapseOutside_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma collapseOutside_of_mem_eq
   {D : Set V}
   {v : V}
@@ -244,7 +237,6 @@ private lemma collapseOutside_of_mem_eq
 /--
 [collapseOutside_of_notMem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma collapseOutside_of_notMem_eq
   {D : Set V}
   {v : V}
@@ -258,7 +250,6 @@ private lemma collapseOutside_of_notMem_eq
 /--
 [collapseOutside_eq_some_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma collapseOutside_eq_some_iff_eq
   {D : Set V}
   {v : V}
@@ -271,7 +262,6 @@ private lemma collapseOutside_eq_some_iff_eq
 /--
 [contractOutside_adj_some](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma contractOutside_adj_some_eq
   {G : SimpleGraph V}
   {D : Set V}
@@ -284,7 +274,6 @@ private lemma contractOutside_adj_some_eq
 /--
 [IsVertexConnected.contractOutside](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Contraction.lean)
 -/
-@[path]
 private lemma IsVertexConnected_contractOutside_eq
   [Fintype V]
   {G : SimpleGraph V}

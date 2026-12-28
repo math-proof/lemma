@@ -25,6 +25,7 @@ section
 
 namespace MathlibExt.Analysis.FunctionalAnalysis.JosefsonNissenzweigWanted
 
+@[expose]
 def jnCoeffNorm (a : ℕ →₀ ℝ) : ℝ :=
   a.sum fun _ t => |t|
 

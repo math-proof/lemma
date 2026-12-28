@@ -28,12 +28,6 @@ attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
 
 attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
 
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
 noncomputable def HeckeAlgebra.D_addHom (C : CoxeterGroupData) :
     HeckeAlgebra C →+ HeckeAlgebra C where
   toFun := HeckeAlgebra.D C

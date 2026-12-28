@@ -18,6 +18,8 @@ public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriali
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Def.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part5
+public import Structure.GroupCohomology.IsLeftExact.MonoF.Exact
+public import Structure.GroupCohomology.IsRightExact.Exact.EpiG
 
 
 public noncomputable section
@@ -39,14 +41,6 @@ section ExactFunctor
 open CategoryTheory.Limits CategoryTheory.ShortComplex
 
 variable {C' : Type*} [Category C'] [Limits.HasZeroMorphisms C']
-
-structure IsLeftExact (S : ShortComplex C') : Prop where
-  mono_f : Mono S.f
-  exact : S.Exact
-
-structure IsRightExact (S : ShortComplex C') : Prop where
-  exact : S.Exact
-  epi_g : Epi S.g
 
 end ExactFunctor
 end GroupCohomology

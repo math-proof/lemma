@@ -10,7 +10,14 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.DifferentialGeometry.code.Manifolds.Part6
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
+public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
+public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds.Part5
+public import Structure.Hypersurface.IsTangentCurve.Eq.HasDerivAt.All_In
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.Manifolds
 
 @[expose] public section

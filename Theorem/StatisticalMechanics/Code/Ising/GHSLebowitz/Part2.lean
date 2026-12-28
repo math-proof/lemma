@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part4
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8

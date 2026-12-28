@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FiniteBidegreeCumulativeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.FiniteCumulativeGradeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FiniteBidegreeCumulativeHall.Part2

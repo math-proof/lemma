@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.ArmEndDisjointClose.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc26forest
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.ArmEndDisjointClose.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.DisjointArmEndsProve2.Part3

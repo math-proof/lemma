@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg.Part4
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS.Part2
+import all Def.StatisticalMechanics.Code.OSSS.MonotonicOSSS.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.Coding.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.MonotonicOSSS.Part3
 public import Def.StatisticalMechanics.Code.OSSS.Lindeberg.Part4
@@ -312,16 +321,16 @@ theorem monotonic_poincare {μ : ConfigSpace E → ℝ} (hpos : ∀ ω, 0 < μ �
 open OSSS.MonotonicMeasure in
 
 lemma cov_eq_genCov (μ : ConfigSpace E → ℝ) (f g : ConfigSpace E → ℝ) :
-    cov μ f g = genCov μ f g := rfl
+    cov μ f g = genCov μ f g := by simp only [cov, genCov, mean, genMean]
 
 open OSSS.MonotonicMeasure in
 
 lemma var_eq_genVar (μ : ConfigSpace E → ℝ) (g : ConfigSpace E → ℝ) :
-    var μ g = genVar μ g := rfl
+    var μ g = genVar μ g := by simp only [var, genVar, cov_eq_genCov]
 
 open OSSS.MonotonicMeasure in
 
-lemma coord_eq_genCoord (e : E) : (coord e : ConfigSpace E → ℝ) = genCoord e := rfl
+lemma coord_eq_genCoord (e : E) : (coord e : ConfigSpace E → ℝ) = genCoord e := by funext ω; rfl
 
 open OSSS.MonotonicMeasure in
 

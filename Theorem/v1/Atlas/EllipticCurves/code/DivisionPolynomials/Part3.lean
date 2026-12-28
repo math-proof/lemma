@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part2
+import all Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part3
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.RingDivision
@@ -28,10 +30,6 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ShortWeierstrassCurve
 
-variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
-
-namespace ShortWeierstrassCurve
-
 variable {F : Type*} [Field F] [DecidableEq F] (E : ShortWeierstrassCurve F)
 
 omit [DecidableEq F] in
@@ -46,5 +44,4 @@ omit [DecidableEq F] in
     E.evalPhiPoly 1 x₀ y₀ = x₀ := by
   simp [evalPhiPoly, phiPoly, Polynomial.evalBivariate, eval_C, eval_X]
 
-end ShortWeierstrassCurve
 end ShortWeierstrassCurve

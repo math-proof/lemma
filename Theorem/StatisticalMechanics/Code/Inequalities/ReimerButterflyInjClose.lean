@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose.Part4
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose
 open Finset
@@ -20,9 +21,9 @@ namespace StatMech
 open ConfigSpace
 
 
-@[simp] lemma rbi_cfg_zero (a b : Bool) : rbi_cfg a b 0 = a := rfl
+@[simp] lemma rbi_cfg_zero (a b : Bool) : rbi_cfg a b 0 = a := by rfl
 
-@[simp] lemma rbi_cfg_one (a b : Bool) : rbi_cfg a b 1 = b := rfl
+@[simp] lemma rbi_cfg_one (a b : Bool) : rbi_cfg a b 1 = b := by rfl
 
 
 end StatMech

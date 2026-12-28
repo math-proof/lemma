@@ -1,4 +1,8 @@
 module
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.SectorParallelism
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc.Part2
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.SectorParallelism
@@ -58,8 +62,6 @@ private theorem Sector.SameDirection.to_parallel
 private theorem same_direction_same_half_apartment_side
   {V : Type}
   [DecidableEq V]
-  {V : Type}
-  [DecidableEq V]
   {b : Building V}
   {S : Sector b}
   {eta : Wall b}
@@ -88,8 +90,8 @@ private theorem same_direction_same_half_apartment_side
     have hbelow : BoundedBelowOn eta.functional S.vertices :=
       ⟨eta.functional S.baseVertex, fun z hz => h_base_le z hz⟩
     have hnot_above : ¬ BoundedAboveOn eta.functional S.vertices :=
-      not_bounded_above_of_bounded_below_and_unbounded S eta heta_apt hbelow
-    obtain ⟨v₁, hv₁_mem, hv₁_pos⟩ := exists_vertex_above S eta.functional hnot_above 0
+      not_bounded_above_of_bounded_below_and_unbounded (S := S) (eta := eta) heta_apt hbelow
+    obtain ⟨v₁, hv₁_mem, hv₁_pos⟩ := exists_vertex_above (S := S) (M := 0) hnot_above
     let S' : Sector b :=
       ⟨S.apartment, S.apartment_mem, v₁,
         S.vertices_in_apartment v₁ hv₁_mem,
@@ -107,7 +109,7 @@ private theorem same_direction_same_half_apartment_side
         _ ≤ eta.functional v := h_incr v hv
     have hall_halfPos : ∀ v ∈ S.vertices, v ∈ eta.halfPos := by
       intro v hv
-      obtain hp | hn | hw := eta.sector_partition S (heta_apt ▸ rfl) v hv
+      obtain hp | hn | hw := Wall.sector_partition (eta := eta) (S := S) heta_apt.symm v hv
       · exact hp
       · exfalso; linarith [eta.neg_nonpos v hn, hall_pos v hv]
       · exfalso; linarith [eta.functional_vanishes v hw, hall_pos v hv]
@@ -123,13 +125,13 @@ private theorem same_direction_same_half_apartment_side
       intro v hv
       rw [hH_is_pos]
       exact hall_halfPos v (hT₂_sub.1 hv)
-    exact ⟨T₂, Sector.Subsector.refl b T₂, hT₂_in_H⟩
+    exact ⟨T₂, ⟨Set.Subset.refl _, T₂, T₂, Set.Subset.refl _, Set.Subset.refl _, rfl⟩, hT₂_in_H⟩
   ·
     have habove : BoundedAboveOn eta.functional S.vertices :=
       ⟨eta.functional S.baseVertex, fun z hz => h_le_base z hz⟩
     have hnot_below : ¬ BoundedBelowOn eta.functional S.vertices :=
-      not_bounded_below_of_bounded_above_and_unbounded S eta heta_apt habove
-    obtain ⟨v₁, hv₁_mem, hv₁_neg⟩ := exists_vertex_below S eta.functional hnot_below 0
+      not_bounded_below_of_bounded_above_and_unbounded (S := S) (eta := eta) heta_apt habove
+    obtain ⟨v₁, hv₁_mem, hv₁_neg⟩ := exists_vertex_below (S := S) (M := 0) hnot_below
     let S' : Sector b :=
       ⟨S.apartment, S.apartment_mem, v₁,
         S.vertices_in_apartment v₁ hv₁_mem,
@@ -147,7 +149,7 @@ private theorem same_direction_same_half_apartment_side
         _ < 0 := hv₁_neg
     have hall_halfNeg : ∀ v ∈ S.vertices, v ∈ eta.halfNeg := by
       intro v hv
-      obtain hp | hn | hw := eta.sector_partition S (heta_apt ▸ rfl) v hv
+      obtain hp | hn | hw := Wall.sector_partition (eta := eta) (S := S) heta_apt.symm v hv
       · exfalso; linarith [eta.pos_nonneg v hp, hall_neg v hv]
       · exact hn
       · exfalso; linarith [eta.functional_vanishes v hw, hall_neg v hv]
@@ -163,7 +165,7 @@ private theorem same_direction_same_half_apartment_side
       intro v hv
       rw [hH_is_neg]
       exact hall_halfNeg v (hT₂_sub.1 hv)
-    exact ⟨T₂, Sector.Subsector.refl b T₂, hT₂_in_H⟩
+    exact ⟨T₂, ⟨Set.Subset.refl _, T₂, T₂, Set.Subset.refl _, Set.Subset.refl _, rfl⟩, hT₂_in_H⟩
 
 
 
@@ -190,8 +192,8 @@ private theorem parallel_sectors_same_positive_half_apartment
   have hW₁_subsector : Sector.Subsector b W₁ S₁ :=
     ⟨hW₁_sub, ⟨W₁, W₁, Set.Subset.refl _, hW₁_sub, rfl⟩⟩
   obtain ⟨U, hU_sub_W₁, hU_in_H⟩ :=
-    same_direction_same_half_apartment_side b S₁ eta H heta_apt₁ hwall
-      T hT_sub_S₁ hT_in_H W₁ hW₁_subsector
+    same_direction_same_half_apartment_side (S := S₁) (eta := eta) (H := H) heta_apt₁ hwall
+      hT_sub_S₁ hT_in_H hW₁_subsector
   have hU_verts_in_S₂ : U.vertices ⊆ S₂.vertices := by
     intro v hv
     have hv_in_W₁ : v ∈ W₁.vertices := hU_sub_W₁.1 hv

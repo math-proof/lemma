@@ -41,8 +41,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
-
 section Lemma_2_14_7
 
 open MonObj in
@@ -61,13 +59,13 @@ structure RightModObj (B : C) [MonObj B] (Y : C) where
   act_one : (ρ_ Y).inv ≫ (Y ◁ MonObj.one) ≫ act = 𝟙 Y
   act_assoc : (α_ Y B B).inv ≫ (act ▷ B) ≫ act = (Y ◁ MonObj.mul) ≫ act
 
-/-- Theorem 2.11.2 (essential surjectivity, left version): every left `A`-module is
-isomorphic to one of the form `F N` for some `N ∈ C`. -/
+-- Theorem 2.11.2 (essential surjectivity, left version): every left `A`-module is
+-- isomorphic to one of the form `F N` for some `N ∈ C`.
 
 end Lemma_2_14_7
 
-/-- Lemma 2.14.7: classification of left and right `(ᘁA ⊗ A)`-modules in terms of
-tensor products with `ᘁA` or `A`. -/
+-- Lemma 2.14.7: classification of left and right `(ᘁA ⊗ A)`-modules in terms of
+-- tensor products with `ᘁA` or `A`.
 
 end DualCatObj
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part3
 
@@ -35,7 +38,7 @@ theorem grahamCorrectedRHS_eq (E : Finset (Sym2 V)) (J : Sym2 V → ℝ)
         grahamTwoPoint E J k l)
       + -2 * (grahamTwoPoint E J i m * grahamTwoPoint E J j m *
         grahamBridgeGap E J i k m * grahamBridgeGap E J i l m) :=
-  rfl
+  by simp [grahamCorrectedRHS, grahamLeadingTerm, grahamKCorrection, grahamICorrection]
 
 
 theorem grahamTwoPoint_nonneg (E : Finset (Sym2 V)) (J : Sym2 V → ℝ)

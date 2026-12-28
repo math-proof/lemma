@@ -23,6 +23,7 @@ open StatMech.Ising StatMech.Sharpness
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 
+@[expose]
 def grahamGraph (E : Finset (Sym2 V)) : SimpleGraph V where
   Adj x y := s(x, y) ∈ E ∧ x ≠ y
   symm := by

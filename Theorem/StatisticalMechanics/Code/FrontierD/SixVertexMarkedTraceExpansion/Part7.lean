@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity.Part3
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part7
@@ -19,7 +22,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 
 
 theorem
@@ -34,7 +37,7 @@ theorem
 
 
 theorem Polynomial.eval_nonneg_of_coeff_nonneg
-    (p : Real[X]) (t : Real) (ht : 0 <= t)
+    (p : Polynomial Real) (t : Real) (ht : 0 <= t)
     (hcoeff : forall k, 0 <= p.coeff k) :
     0 <= p.eval t := by
   rw [Polynomial.eval_eq_sum_range]

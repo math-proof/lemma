@@ -16,6 +16,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part9
+public import Structure.ClosedPoint.CurveWithOrd.FunctionFieldPlace.ValuationSubring.IsPrincipalIdealRingValuationSubring.NotIsFieldValuationSubring.Let
 public section
 
 attribute [instance] ClosedPointRes.residueFieldField ClosedPointRes.residueFieldAlgebra
@@ -29,13 +30,6 @@ variable {G : Type*} {C : Type*} [Group G] [MulAction G C]
 namespace CurveWithOrd
 
 variable {C : Type*} {F : Type*} [Field F] [FunctionFieldCurve C F]
-
-structure FunctionFieldPlace (F : Type*) [Field F] (k : Type*) [Field k] where
-  valuationSubring : ValuationSubring F
-  isPrincipalIdealRing : IsPrincipalIdealRing valuationSubring
-  notIsField : ¬ IsField valuationSubring
-  residueFieldEquiv : letI := valuationSubring.isLocalRing
-    IsLocalRing.ResidueField valuationSubring ≃+* k
 
 end CurveWithOrd
 end ClosedPoint

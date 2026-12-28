@@ -214,12 +214,6 @@ set_option maxHeartbeats 300000 in
 -/
 @[path]
 private theorem hensel_kurschak_scaling_step'
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  [Field K]
-  [Algebra A K]
-  [IsFractionRing A K]
   {f : K[X]}
 -- given
   (hirr : Irreducible f)
@@ -245,7 +239,7 @@ private theorem hensel_kurschak_scaling_step'
   obtain ⟨aₙ, haₙ⟩ := hlead
   have hirr_g : Irreducible g := primPart_irred_of_map_irred (b := b) (f := f) h hne hb_ne hirr hmap
   have hprim_coeff : ∃ i, g.coeff i ∉ maximalIdeal A :=
-    primitive_exists_coeff_not_in_maxIdeal (g := g) g.isPrimitive_primPart
+    primitive_exists_coeff_not_in_maxIdeal (K := K) (g := h.primPart) h.isPrimitive_primPart
   have hconst_mem : g.coeff 0 ∈ maximalIdeal A :=
     coeff_in_maxIdeal_of_not_inA (b := b) (f := f) (j := 0) (a := a₀) h hb_ne hmap hnotinA ha₀
   have hdeg : g.natDegree = f.natDegree :=

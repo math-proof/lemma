@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.TwoReplicaWeighted
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Walls.gc15core
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc16core.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc15core.Part5
@@ -62,7 +69,7 @@ theorem gc16_tpsum_eq_sigma (β : ℝ) (J : Sym2 V → ℝ) (m : ↥S.edgeFinset
     simp only [gc16_splitSigmaEquiv, Equiv.coe_fn_mk]
     have hsub : (fun e => m e - K.1.2 e - K.1.1 e) = (fun e => m e - K.1.1 e - K.1.2 e) := by
       ext e; omega
-    rw [hsub]; ring
+    rw [hsub]; ac_rfl
 
 
 theorem gc16_tpsum_bridge (β : ℝ) (J : Sym2 V → ℝ) (m : ↥S.edgeFinset → ℕ) (A B : Finset V) :

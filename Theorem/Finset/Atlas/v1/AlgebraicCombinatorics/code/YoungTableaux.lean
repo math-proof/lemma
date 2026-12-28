@@ -5,7 +5,7 @@ public import Def.v1.Atlas.AlgebraicCombinatorics.code.YoungTableaux
 
 public section
 
-open Finset YoungDiagram in
+open Finset YoungDiagram
 open scoped Classical
 
 
@@ -48,7 +48,7 @@ public theorem removableRow_succ_addable
   simp only [Nat.add_sub_cancel]
   obtain heq | hgt := hstep
   · rw [heq, rowLen_eq_zero_of_colLen_le μ (le_refl _)]
-    exact rowLen_pos_of_lt_colLen μ hlt
+    exact rowLen_pos_of_lt_colLen (μ := μ) hlt
   · exact hgt
 
 end YoungDiagram
@@ -114,10 +114,10 @@ public theorem addableRows_eq
     obtain rfl | hpos := Nat.eq_zero_or_pos i
     · left; rfl
     · right
-      exact ⟨i - 1, addableRow_pos_of_removable μ hi hpos, by omega⟩
+      exact ⟨i - 1, addableRow_pos_of_removable (μ := μ) hi hpos, by omega⟩
   · rintro (rfl | ⟨j, hj, rfl⟩)
-    · exact zero_mem_addableRows μ
-    · exact removableRow_succ_addable μ hj
+    · exact zero_mem_addableRows (μ := μ)
+    · exact removableRow_succ_addable (μ := μ) hj
 
 end YoungDiagram
 
@@ -167,9 +167,9 @@ public theorem card_addableRows_eq_card_removableRows_succ
   μ.addableRows.card = μ.removableRows.card + 1 := by
 -- proof
   rw [addableRows_eq,
-    Finset.card_union_of_disjoint (disjoint_zero_image_succ_removable μ),
+    Finset.card_union_of_disjoint (disjoint_zero_image_succ_removable (μ := μ)),
     Finset.card_singleton,
-    Finset.card_image_of_injOn (injOn_succ_removableRows μ)]
+    Finset.card_image_of_injOn (injOn_succ_removableRows (μ := μ))]
   omega
 
 end YoungDiagram
@@ -334,7 +334,7 @@ public theorem removableRow_of_addCell
     by_cases hrl : 0 < μ.rowLen i
     · left; exact mem_iff_lt_rowLen.mpr hrl
     · right; exact ⟨rfl, by omega⟩
-  · right; rw [rowLen_addCell_same, rowLen_addCell_ne μ i (i + 1) hadd (by omega)]
+  · right; rw [rowLen_addCell_same, rowLen_addCell_ne (μ := μ) (i := i) (j := i + 1) hadd (by omega)]
     have hanti : μ.rowLen (i + 1) ≤ μ.rowLen i := rowLen_antitone μ (Nat.le_succ i)
     omega
 
@@ -370,10 +370,12 @@ public theorem self_mem_coversDown_addCell
 -- imply
   μ ∈ (μ.addCell i hadd).coversDown := by
 -- proof
+  classical
   unfold coversDown; rw [Finset.mem_image]
-  exact ⟨i, removableRow_of_addCell μ i hadd, by
-    have hrem := mem_removableRows_of_mem _ (removableRow_of_addCell μ i hadd)
-    simp only [dif_pos hrem]; exact removeCell_addCell_same μ i hadd hrem⟩
+  exact ⟨i, removableRow_of_addCell (μ := μ) (i := i) hadd, by
+    have hrem := mem_removableRows_of_mem (μ := μ.addCell i hadd) (i := i)
+      (removableRow_of_addCell (μ := μ) (i := i) hadd)
+    simp only [dif_pos hrem]; exact removeCell_addCell_same (μ := μ) (i := i) hadd hrem⟩
 
 end YoungDiagram
 
@@ -413,12 +415,13 @@ public theorem DUCoeff_self_eq_card_coversUp
 -- imply
   (lam.coversUp.filter (fun σ => lam ∈ σ.coversDown)).card = lam.coversUp.card := by
 -- proof
+  classical
   congr 1; ext σ; simp only [Finset.mem_filter, and_iff_left_iff_imp]
   intro hσ; unfold coversUp at hσ; rw [Finset.mem_image] at hσ
   obtain ⟨i, hi, hσ_eq⟩ := hσ
-  have hadd := mem_addableRows_of_mem lam hi
+  have hadd := mem_addableRows_of_mem (μ := lam) (i := i) hi
   simp only [dif_pos hadd] at hσ_eq
-  rw [← hσ_eq]; exact self_mem_coversDown_addCell lam i hadd
+  rw [← hσ_eq]; exact self_mem_coversDown_addCell (μ := lam) (i := i) hadd
 
 end YoungDiagram
 
@@ -432,12 +435,13 @@ public theorem card_coversUp_eq_card_addableRows
 -- imply
   μ.coversUp.card = μ.addableRows.card := by
 -- proof
+  classical
   unfold coversUp; rw [Finset.card_image_of_injOn]
   intro i hi j hj heq
-  have hadd_i := mem_addableRows_of_mem μ hi
-  have hadd_j := mem_addableRows_of_mem μ hj
+  have hadd_i := mem_addableRows_of_mem (μ := μ) (i := i) hi
+  have hadd_j := mem_addableRows_of_mem (μ := μ) (i := j) hj
   simp only [dif_pos hadd_i, dif_pos hadd_j] at heq
-  exact addCell_injective μ hadd_i hadd_j heq
+  exact addCell_injective (μ := μ) (i := i) (j := j) hadd_i hadd_j heq
 
 end YoungDiagram
 
@@ -491,7 +495,7 @@ public theorem rowLen_removeCell_same
 -- proof
   have hpos : 0 < μ.rowLen i := by
     obtain h | h := h
-    · exact rowLen_pos_of_lt_colLen μ (by omega)
+    · exact rowLen_pos_of_lt_colLen (μ := μ) (by omega)
     · omega
   have h2 : (i, μ.rowLen i - 1) ∉ μ.removeCell i h := by
     rw [mem_removeCell_iff]; push Not; intro _; rfl
@@ -499,17 +503,16 @@ public theorem rowLen_removeCell_same
     intro hlt; exact h2 (mem_iff_lt_rowLen.mpr hlt)
   by_cases hrl : μ.rowLen i - 1 = 0
   · have h3 : (μ.removeCell i h).rowLen i = 0 := by
-    by_contra hne
-    have hmem : (i, 0) ∈ μ.removeCell i h := mem_iff_lt_rowLen.mpr (by omega)
-    rw [mem_removeCell_iff] at hmem
-    obtain ⟨_, hne2⟩ := hmem
-    apply hne2; rw [Prod.mk.injEq]; exact ⟨rfl, by omega⟩
+      by_contra hne
+      have hpos' : 0 < (μ.removeCell i h).rowLen i := Nat.pos_of_ne_zero hne
+      exact h_upper (by omega)
     omega
   · have h1 : (i, μ.rowLen i - 1 - 1) ∈ μ.removeCell i h := by
-    rw [mem_removeCell_iff]; constructor
-    · exact mem_iff_lt_rowLen.mpr (by omega)
-    · intro heq; rw [Prod.mk.injEq] at heq; omega
-    rw [mem_iff_lt_rowLen] at h1; omega
+      rw [mem_removeCell_iff (h := h)]; constructor
+      · exact mem_iff_lt_rowLen.mpr (by omega)
+      · intro heq; rw [Prod.mk.injEq] at heq; omega
+    rw [mem_iff_lt_rowLen] at h1
+    omega
 
 end YoungDiagram
 
@@ -564,7 +567,7 @@ public theorem addCell_removeCell_same
     · exact hmem
     · exact mem_iff_lt_rowLen.mpr (by
       obtain h | h := hrem
-      · exact Nat.sub_lt (rowLen_pos_of_lt_colLen μ (by omega)) Nat.one_pos
+      · exact Nat.sub_lt (rowLen_pos_of_lt_colLen (μ := μ) (by omega)) Nat.one_pos
       · omega)
   · intro hmem
     by_cases heq : a = i ∧ b = μ.rowLen i - 1
@@ -593,11 +596,11 @@ public theorem addableRow_of_removeCell
     obtain rfl | hpos := Nat.eq_zero_or_pos i
     · omega
     · have hrowpos : 0 < μ.rowLen (i - 1) := by
-      obtain h | h := hrem
-      · exact rowLen_pos_of_lt_colLen μ (by omega)
-      · have := rowLen_antitone μ (show i - 1 ≤ i by omega); omega
+        obtain h | h := hrem
+        · exact rowLen_pos_of_lt_colLen (μ := μ) (i := i - 1) (by omega)
+        · have := rowLen_antitone μ (show i - 1 ≤ i by omega); omega
       have hmem : (i - 1, 0) ∈ μ.removeCell i hrem := by
-        rw [mem_removeCell_iff]; constructor
+        rw [mem_removeCell_iff (h := hrem)]; constructor
         · exact mem_iff_lt_rowLen.mpr hrowpos
         · intro heq; rw [Prod.mk.injEq] at heq; omega
       have : i - 1 < (μ.removeCell i hrem).colLen 0 := mem_iff_lt_colLen.mp hmem
@@ -605,12 +608,12 @@ public theorem addableRow_of_removeCell
   · rcases Nat.eq_zero_or_pos i with rfl | hpos
     · left; rfl
     · right
-      rw [rowLen_removeCell_ne μ i (i - 1) hrem (by omega),
-        rowLen_removeCell_same μ i hrem]
+      rw [rowLen_removeCell_ne (μ := μ) (i := i) (j := i - 1) hrem (by omega),
+        rowLen_removeCell_same (μ := μ) (i := i) hrem]
       have := rowLen_antitone μ (show i - 1 ≤ i by omega)
       have hpos2 : 0 < μ.rowLen i := by
         obtain h | h := hrem
-        · exact rowLen_pos_of_lt_colLen μ (by omega)
+        · exact rowLen_pos_of_lt_colLen (μ := μ) (by omega)
         · omega
       omega
 
@@ -630,9 +633,20 @@ public theorem self_mem_coversUp_removeCell
   μ ∈ (μ.removeCell i hrem).coversUp := by
 -- proof
   unfold coversUp; rw [Finset.mem_image]
-  exact ⟨i, addableRow_of_removeCell μ i hrem, by
-    have hadd := mem_addableRows_of_mem _ (addableRow_of_removeCell μ i hrem)
-    simp only [dif_pos hadd]; exact addCell_removeCell_same μ i hrem hadd⟩
+  let hadd := addableRow_of_removeCell (μ := μ) (i := i) hrem
+  refine ⟨i, hadd, ?_⟩
+  change (if h : i = 0 ∨ (μ.removeCell i hrem).rowLen (i - 1) >
+      (μ.removeCell i hrem).rowLen i then (μ.removeCell i hrem).addCell i h
+    else μ.removeCell i hrem) = μ
+  have hadd' : i = 0 ∨ (μ.removeCell i hrem).rowLen (i - 1) >
+      (μ.removeCell i hrem).rowLen i := by
+    have hmem : i < (μ.removeCell i hrem).colLen 0 + 1 ∧
+        (i = 0 ∨ (μ.removeCell i hrem).rowLen (i - 1) >
+          (μ.removeCell i hrem).rowLen i) := by
+      simpa only [addableRows, Finset.mem_filter, Finset.mem_range] using hadd
+    exact hmem.2
+  rw [dif_pos hadd']
+  exact addCell_removeCell_same (μ := μ) (i := i) hrem hadd'
 
 end YoungDiagram
 
@@ -654,7 +668,7 @@ public theorem removeCell_injective
   by_contra hne
   have hpos : 0 < μ.rowLen i := by
     obtain h | h := hi
-    · exact rowLen_pos_of_lt_colLen μ (by omega)
+    · exact rowLen_pos_of_lt_colLen (μ := μ) (by omega)
     · omega
   have hmem_j : (i, μ.rowLen i - 1) ∈ μ.removeCell j hj := by
     rw [mem_removeCell_iff]; constructor
@@ -683,25 +697,25 @@ public theorem YoungDiagram.symm_diff_of_intermediate
   open YoungDiagram in
   unfold coversUp at hσ_up; rw [Finset.mem_image] at hσ_up
   obtain ⟨j, hj_mem, hσ_eq⟩ := hσ_up
-  have hadd_j := mem_addableRows_of_mem lam hj_mem
+  have hadd_j := mem_addableRows_of_mem (μ := lam) hj_mem
   simp only [dif_pos hadd_j] at hσ_eq
   unfold coversDown at hmu_down; rw [Finset.mem_image] at hmu_down
   obtain ⟨k, hk_mem, hmu_eq⟩ := hmu_down
-  have hrem_k := mem_removableRows_of_mem σ hk_mem
+  have hrem_k := mem_removableRows_of_mem (μ := σ) hk_mem
   simp only [dif_pos hrem_k] at hmu_eq
   subst hσ_eq
   have hjk : j ≠ k := by
     intro hjk_eq; subst hjk_eq
-    have := removeCell_addCell_same lam j hadd_j hrem_k
+    have := removeCell_addCell_same (μ := lam) (i := j) hadd_j hrem_k
     rw [this] at hmu_eq
     exact hne hmu_eq
   have hrlk_eq : (lam.addCell j hadd_j).rowLen k = lam.rowLen k :=
-    rowLen_addCell_ne lam j k hadd_j (Ne.symm hjk)
+    rowLen_addCell_ne (μ := lam) (i := j) (j := k) hadd_j (Ne.symm hjk)
   have hk_mem_rem : k ∈ (lam.addCell j hadd_j).removableRows := hk_mem
   have hrowk_pos : 0 < lam.rowLen k := by
     have : 0 < (lam.addCell j hadd_j).rowLen k := by
       simp only [removableRows, Finset.mem_filter, Finset.mem_range] at hk_mem_rem
-      exact rowLen_pos_of_lt_colLen _ hk_mem_rem.1
+      exact rowLen_pos_of_lt_colLen (μ := _) hk_mem_rem.1
     rwa [hrlk_eq] at this
   have hj_not_in_lam : (j, lam.rowLen j) ∉ lam.cells := by
     rw [mem_cells]; intro h
@@ -850,9 +864,9 @@ public theorem addCell_mem_intermediate_filter
   (hj : (mu.cells \ lam.cells) = {(j, lam.rowLen j)})
   (hjadd : j ∈ lam.addableRows) :
 -- imply
-  lam.addCell j (mem_addableRows_of_mem lam hjadd) ∈ lam.coversUp.filter (fun σ => mu ∈ σ.coversDown) := by
+  lam.addCell j (mem_addableRows_of_mem (μ := lam) hjadd) ∈ lam.coversUp.filter (fun σ => mu ∈ σ.coversDown) := by
 -- proof
-  have hadd := mem_addableRows_of_mem lam hjadd
+  have hadd := mem_addableRows_of_mem (μ := lam) hjadd
   rw [Finset.mem_filter]
   constructor
   · simp only [coversUp, Finset.mem_image]
@@ -869,7 +883,7 @@ public theorem addCell_mem_intermediate_filter
       obtain h | h := Nat.eq_or_lt_of_le (Nat.le_sub_one_of_lt hlt)
       · exact h
       · have hmem_next : (k, t + 1) ∈ lam.cells := by
-        rw [mem_cells, mem_iff_lt_rowLen]; omega
+          rw [mem_cells, mem_iff_lt_rowLen]; omega
         have hne_cell : (k, t + 1) ≠ (k, t) := by
           intro heq; rw [Prod.mk.injEq] at heq; omega
         have : (k, t + 1) ∉ lam.cells \ mu.cells := by
@@ -893,7 +907,7 @@ public theorem addCell_mem_intermediate_filter
         rw [mem_cells] at hj_mu; have := mem_iff_lt_rowLen.mp hj_mu; omega
       exact absurd ((mem_cells _).mpr this) hkmu
     have hrlk_eq : (lam.addCell j hadd).rowLen k = lam.rowLen k :=
-      rowLen_addCell_ne lam j k hadd (Ne.symm hjk)
+      rowLen_addCell_ne (μ := lam) (i := j) (j := k) hadd (Ne.symm hjk)
     have hrowk_pos : 0 < lam.rowLen k := by
       rw [mem_cells] at hklam
       have := mem_iff_lt_rowLen.mp hklam; omega
@@ -901,7 +915,7 @@ public theorem addCell_mem_intermediate_filter
       simp only [removableRows, Finset.mem_filter, Finset.mem_range]
       constructor
       · have : (k, 0) ∈ lam.addCell j hadd := by
-        rw [mem_addCell_iff]; left; exact mem_iff_lt_rowLen.mpr hrowk_pos
+          rw [mem_addCell_iff]; left; exact mem_iff_lt_rowLen.mpr hrowk_pos
         exact mem_iff_lt_colLen.mp this
       · right; rw [hrlk_eq]
         by_cases hjk1 : j = k + 1
@@ -922,7 +936,7 @@ public theorem addCell_mem_intermediate_filter
               exact lt_of_lt_of_le (mem_iff_lt_rowLen.mp hj_in_mu) (rowLen_antitone mu (by omega))
             rw [hcell_eq] at hkmu
             exact hkmu ((mem_cells _).mpr hk_in_mu)
-        · rw [rowLen_addCell_ne lam j (k + 1) hadd (Ne.symm hjk1)]
+        · rw [rowLen_addCell_ne (μ := lam) (i := j) (j := k + 1) hadd (Ne.symm hjk1)]
           by_contra hle
           push Not at hle
           have hmem_next : (k + 1, lam.rowLen k - 1) ∈ lam := by
@@ -939,7 +953,7 @@ public theorem addCell_mem_intermediate_filter
               rw [mem_iff_lt_rowLen]
               exact lt_of_lt_of_le (mem_iff_lt_rowLen.mp h2) (rowLen_antitone mu (by omega))
             exact absurd ((mem_cells _).mpr this) hkmu
-    have hrem := mem_removableRows_of_mem _ hk_rem
+    have hrem := mem_removableRows_of_mem (μ := lam.addCell j hadd) (i := k) hk_rem
     have mu_cells_eq : mu.cells =
       (lam.cells ∪ {(j, lam.rowLen j)}).erase (k, lam.rowLen k - 1) := by
       ext ⟨a, b⟩
@@ -967,7 +981,8 @@ public theorem addCell_mem_intermediate_filter
     refine ⟨k, hk_rem, ?_⟩
     simp only [dif_pos hrem]
     rw [YoungDiagram.ext_iff]
-    rwa [removeCell_cells_eq, addCell_cells, hrlk_eq]
+    rw [removeCell_cells_eq, addCell_cells, hrlk_eq]
+    exact mu_cells_eq.symm
 
 end YoungDiagram
 
@@ -987,24 +1002,24 @@ public theorem intermediate_filter_unique
   (hjadd : j ∈ lam.addableRows)
   (hσ : σ ∈ lam.coversUp.filter (fun σ => mu ∈ σ.coversDown)) :
 -- imply
-  σ = lam.addCell j (mem_addableRows_of_mem lam hjadd) := by
+  σ = lam.addCell j (mem_addableRows_of_mem (μ := lam) hjadd) := by
 -- proof
-  have hadd := mem_addableRows_of_mem lam hjadd
+  have hadd := mem_addableRows_of_mem (μ := lam) hjadd
   rw [Finset.mem_filter] at hσ
   obtain ⟨hσ_up, hmu_down⟩ := hσ
   simp only [coversUp, Finset.mem_image] at hσ_up
   obtain ⟨i, hi_mem, hσ_eq⟩ := hσ_up
-  have hadd_i := mem_addableRows_of_mem lam hi_mem
+  have hadd_i := mem_addableRows_of_mem (μ := lam) hi_mem
   simp only [dif_pos hadd_i] at hσ_eq
   subst hσ_eq
   have hi_sdiff : (i, lam.rowLen i) ∈ mu.cells \ lam.cells := by
     simp only [coversDown, Finset.mem_image] at hmu_down
     obtain ⟨k, hk_mem, hmu_eq⟩ := hmu_down
-    have hrem_k := mem_removableRows_of_mem _ hk_mem
+    have hrem_k := mem_removableRows_of_mem (μ := lam.addCell i hadd_i) (i := k) hk_mem
     simp only [dif_pos hrem_k] at hmu_eq
     have hik : i ≠ k := by
       intro hik_eq; subst hik_eq
-      have := removeCell_addCell_same lam i hadd_i hrem_k
+      have := removeCell_addCell_same (μ := lam) (i := i) hadd_i hrem_k
       rw [this] at hmu_eq; exact hne hmu_eq
     have hi_in_sigma : (i, lam.rowLen i) ∈ (lam.addCell i hadd_i).cells := by
       rw [addCell_cells]; exact Finset.mem_union_right _ (Finset.mem_singleton.mpr rfl)
@@ -1034,11 +1049,12 @@ public theorem YoungDiagram.intermediate_unique_of_symm_diff
 -- imply
   (lam.coversUp.filter (fun σ => mu ∈ σ.coversDown)).card = 1 := by
 -- proof
-  obtain ⟨j, hj, hjadd⟩ := sdiff_singleton_of_card_one lam mu hsymm.1
-  have hmem := addCell_mem_intermediate_filter lam mu hne hsymm j hj hjadd
+  obtain ⟨j, hj, hjadd⟩ := sdiff_singleton_of_card_one (lam := lam) (mu := mu) hsymm.1
+  have hmem := addCell_mem_intermediate_filter (lam := lam) (mu := mu) (j := j) hne hsymm hj hjadd
   rw [Finset.card_eq_one]
-  exact ⟨lam.addCell j (mem_addableRows_of_mem lam hjadd), Finset.ext fun σ => ⟨
-    fun hσ => Finset.mem_singleton.mpr (intermediate_filter_unique lam mu hne hsymm j hj hjadd σ hσ),
+  exact ⟨lam.addCell j (mem_addableRows_of_mem (μ := lam) hjadd), Finset.ext fun σ => ⟨
+    fun hσ => Finset.mem_singleton.mpr (intermediate_filter_unique (lam := lam) (mu := mu)
+      (j := j) hne hsymm hj hjadd hσ),
     fun hσ => Finset.mem_singleton.mp hσ ▸ hmem⟩⟩
 namespace YoungDiagram
 open Finset
@@ -1058,7 +1074,7 @@ public theorem no_intermediate_of_no_symm_diff
 -- proof
   rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   intro σ hσ hmu
-  exact hnsymm (symm_diff_of_intermediate lam mu hne σ hσ hmu)
+  exact hnsymm (symm_diff_of_intermediate (lam := lam) (mu := mu) hne hσ hmu)
 
 end YoungDiagram
 
@@ -1078,8 +1094,8 @@ public theorem DUCoeff_eq_cases
     rw [DUCoeff_self_eq_card_coversUp, card_coversUp_eq_card_addableRows]
   · rw [if_neg heq]
     split_ifs with hsymm
-    · exact intermediate_unique_of_symm_diff lam mu heq hsymm
-    · exact no_intermediate_of_no_symm_diff lam mu heq hsymm
+    · exact intermediate_unique_of_symm_diff (lam := lam) (mu := mu) heq hsymm
+    · exact no_intermediate_of_no_symm_diff (lam := lam) (mu := mu) heq hsymm
 
 end YoungDiagram
 
@@ -1096,9 +1112,9 @@ public theorem UDCoeff_self_eq_card_coversDown
   congr 1; ext ρ; simp only [Finset.mem_filter, and_iff_left_iff_imp]
   intro hρ; unfold coversDown at hρ; rw [Finset.mem_image] at hρ
   obtain ⟨i, hi, hρ_eq⟩ := hρ
-  have hrem := mem_removableRows_of_mem lam hi
+  have hrem := mem_removableRows_of_mem (μ := lam) hi
   simp only [dif_pos hrem] at hρ_eq
-  rw [← hρ_eq]; exact self_mem_coversUp_removeCell lam i hrem
+  rw [← hρ_eq]; exact self_mem_coversUp_removeCell (μ := lam) (i := i) hrem
 
 end YoungDiagram
 
@@ -1114,10 +1130,10 @@ public theorem card_coversDown_eq_card_removableRows
 -- proof
   unfold coversDown; rw [Finset.card_image_of_injOn]
   intro i hi j hj heq
-  have hrem_i := mem_removableRows_of_mem μ hi
-  have hrem_j := mem_removableRows_of_mem μ hj
+  have hrem_i := mem_removableRows_of_mem (μ := μ) (i := i) hi
+  have hrem_j := mem_removableRows_of_mem (μ := μ) (i := j) hj
   simp only [dif_pos hrem_i, dif_pos hrem_j] at heq
-  exact removeCell_injective μ hrem_i hrem_j heq
+  exact removeCell_injective (μ := μ) (i := i) (j := j) hrem_i hrem_j heq
 
 end YoungDiagram
 
@@ -1137,23 +1153,23 @@ public theorem YoungDiagram.symm_diff_of_intermediate_UD
   open YoungDiagram in
   unfold coversDown at hρ_down; rw [Finset.mem_image] at hρ_down
   obtain ⟨k, hk_mem, hρ_eq⟩ := hρ_down
-  have hrem_k := mem_removableRows_of_mem lam hk_mem
+  have hrem_k := mem_removableRows_of_mem (μ := lam) hk_mem
   simp only [dif_pos hrem_k] at hρ_eq
   unfold coversUp at hmu_up; rw [Finset.mem_image] at hmu_up
   obtain ⟨j, hj_mem, hmu_eq⟩ := hmu_up
-  have hadd_j := mem_addableRows_of_mem ρ hj_mem
+  have hadd_j := mem_addableRows_of_mem (μ := ρ) (i := j) hj_mem
   simp only [dif_pos hadd_j] at hmu_eq
   subst hρ_eq
   have hjk : j ≠ k := by
     intro hjk_eq; subst hjk_eq
-    have := addCell_removeCell_same lam j hrem_k hadd_j
+    have := addCell_removeCell_same (μ := lam) (i := j) hrem_k hadd_j
     rw [this] at hmu_eq
     exact hne hmu_eq
   have hrlj_eq : (lam.removeCell k hrem_k).rowLen j = lam.rowLen j :=
-    rowLen_removeCell_ne lam k j hrem_k hjk
+    rowLen_removeCell_ne (μ := lam) (i := k) (j := j) hrem_k hjk
   have hrowk_pos : 0 < lam.rowLen k := by
     obtain h | h := hrem_k
-    · exact rowLen_pos_of_lt_colLen lam (by omega)
+    · exact rowLen_pos_of_lt_colLen (μ := lam) (by omega)
     · omega
   have hk_in_lam : (k, lam.rowLen k - 1) ∈ lam.cells := by
     rw [mem_cells, mem_iff_lt_rowLen]; omega
@@ -1284,16 +1300,16 @@ public theorem removeCell_mem_intermediate_filter_UD
   (hk : (lam.cells \ mu.cells) = {(k, lam.rowLen k - 1)})
   (hkrem : k ∈ lam.removableRows) :
 -- imply
-  lam.removeCell k (mem_removableRows_of_mem lam hkrem) ∈ lam.coversDown.filter (fun ρ => mu ∈ ρ.coversUp) := by
+  lam.removeCell k (mem_removableRows_of_mem (μ := lam) hkrem) ∈ lam.coversDown.filter (fun ρ => mu ∈ ρ.coversUp) := by
 -- proof
-  have hrem := mem_removableRows_of_mem lam hkrem
+  have hrem := mem_removableRows_of_mem (μ := lam) hkrem
   rw [Finset.mem_filter]
   constructor
   ·
     simp only [coversDown, Finset.mem_image]
     exact ⟨k, hkrem, by simp only [dif_pos hrem]⟩
   ·
-    obtain ⟨j, hjt, hjadd_lam⟩ := sdiff_singleton_of_card_one lam mu hsymm.1
+    obtain ⟨j, hjt, hjadd_lam⟩ := sdiff_singleton_of_card_one (lam := lam) (mu := mu) hsymm.1
     have hjk : j ≠ k := by
       intro hjk_eq
       have h1 : (j, lam.rowLen j) ∈ mu.cells \ lam.cells := by
@@ -1309,7 +1325,7 @@ public theorem removeCell_mem_intermediate_filter_UD
       rw [hjk_eq] at this
       exact hk_sdiff.2 ((mem_cells _).mpr this)
     have hrlj_eq : (lam.removeCell k hrem).rowLen j = lam.rowLen j :=
-      rowLen_removeCell_ne lam k j hrem hjk
+      rowLen_removeCell_ne (μ := lam) (i := k) (j := j) hrem hjk
     have hj_add : j ∈ (lam.removeCell k hrem).addableRows := by
       simp only [addableRows, Finset.mem_filter, Finset.mem_range]
       constructor
@@ -1317,18 +1333,19 @@ public theorem removeCell_mem_intermediate_filter_UD
         obtain rfl | hj_pos := Nat.eq_zero_or_pos j
         · omega
         · suffices (j - 1, 0) ∈ lam.removeCell k hrem by
-          have := mem_iff_lt_colLen.mp this; omega
-          rw [mem_removeCell_iff]
+            have := mem_iff_lt_colLen.mp this; omega
+          rw [mem_removeCell_iff (h := hrem)]
           constructor
           · have : j - 1 < lam.colLen 0 := by
-            simp only [addableRows, Finset.mem_filter, Finset.mem_range] at hjadd_lam
-            omega
-            exact mem_iff_lt_rowLen.mpr (rowLen_pos_of_lt_colLen lam this)
+              simp only [addableRows, Finset.mem_filter, Finset.mem_range] at hjadd_lam
+              omega
+            exact mem_iff_lt_rowLen.mpr
+              (rowLen_pos_of_lt_colLen (μ := lam) (i := j - 1) this)
           · intro heq; rw [Prod.mk.injEq] at heq
             obtain ⟨hjk1, h0eq⟩ := heq
             have hrlk_pos : 0 < lam.rowLen k := by
               obtain h | h := hrem
-              · exact rowLen_pos_of_lt_colLen lam (by omega)
+              · exact rowLen_pos_of_lt_colLen (μ := lam) (by omega)
               · omega
             have hrlk1 : lam.rowLen k = 1 := by omega
             have hj_in_mu : (j, lam.rowLen j) ∈ mu.cells := by
@@ -1361,7 +1378,7 @@ public theorem removeCell_mem_intermediate_filter_UD
           rw [hrlj_eq]
           by_cases hjk1 : j - 1 = k
           ·
-            rw [hjk1, rowLen_removeCell_same lam k hrem]
+            rw [hjk1, rowLen_removeCell_same (μ := lam) (i := k) hrem]
             have hj_in_mu : (j, lam.rowLen j) ∈ mu.cells := by
               have : (j, lam.rowLen j) ∈ mu.cells \ lam.cells := by
                 rw [hjt]; exact Finset.mem_singleton_self _
@@ -1378,7 +1395,7 @@ public theorem removeCell_mem_intermediate_filter_UD
             have : lam.rowLen j < mu.rowLen k := mem_iff_lt_rowLen.mp hk_in_mu
             omega
           ·
-            rw [rowLen_removeCell_ne lam k (j - 1) hrem hjk1]
+            rw [rowLen_removeCell_ne (μ := lam) (i := k) (j := j - 1) hrem hjk1]
             have hj_in_mu : (j, lam.rowLen j) ∈ mu.cells := by
               have : (j, lam.rowLen j) ∈ mu.cells \ lam.cells := by
                 rw [hjt]; exact Finset.mem_singleton_self _
@@ -1394,7 +1411,7 @@ public theorem removeCell_mem_intermediate_filter_UD
             obtain h2 | h2 := hnotin
             · exact absurd ((mem_cells _).mpr hmem_above) h2
             · push Not at h2; exact mem_iff_lt_rowLen.mp h2
-    have hadd_j := mem_addableRows_of_mem _ hj_add
+    have hadd_j := mem_addableRows_of_mem (μ := lam.removeCell k hrem) (i := j) hj_add
     have mu_cells_eq : mu.cells =
       (lam.cells.erase (k, lam.rowLen k - 1)) ∪ {(j, lam.rowLen j)} := by
       ext ⟨a, b⟩
@@ -1424,7 +1441,8 @@ public theorem removeCell_mem_intermediate_filter_UD
     refine ⟨j, hj_add, ?_⟩
     simp only [dif_pos hadd_j]
     rw [YoungDiagram.ext_iff]
-    rwa [addCell_cells, removeCell_cells_eq, hrlj_eq]
+    rw [addCell_cells, removeCell_cells_eq, hrlj_eq]
+    exact mu_cells_eq.symm
 
 end YoungDiagram
 
@@ -1444,30 +1462,30 @@ public theorem intermediate_filter_unique_UD
   (hkrem : k ∈ lam.removableRows)
   (hρ : ρ ∈ lam.coversDown.filter (fun ρ => mu ∈ ρ.coversUp)) :
 -- imply
-  ρ = lam.removeCell k (mem_removableRows_of_mem lam hkrem) := by
+  ρ = lam.removeCell k (mem_removableRows_of_mem (μ := lam) hkrem) := by
 -- proof
-  have hrem := mem_removableRows_of_mem lam hkrem
+  have hrem := mem_removableRows_of_mem (μ := lam) hkrem
   rw [Finset.mem_filter] at hρ
   obtain ⟨hρ_down, hmu_up⟩ := hρ
   simp only [coversDown, Finset.mem_image] at hρ_down
   obtain ⟨i, hi_mem, hρ_eq⟩ := hρ_down
-  have hrem_i := mem_removableRows_of_mem lam hi_mem
+  have hrem_i := mem_removableRows_of_mem (μ := lam) hi_mem
   simp only [dif_pos hrem_i] at hρ_eq
   subst hρ_eq
   have hi_sdiff : (i, lam.rowLen i - 1) ∈ lam.cells \ mu.cells := by
     simp only [coversUp, Finset.mem_image] at hmu_up
     obtain ⟨j, hj_mem, hmu_eq⟩ := hmu_up
-    have hadd_j := mem_addableRows_of_mem _ hj_mem
+    have hadd_j := mem_addableRows_of_mem (μ := lam.removeCell i hrem_i) (i := j) hj_mem
     simp only [dif_pos hadd_j] at hmu_eq
     have hij : i ≠ j := by
       intro hij_eq; subst hij_eq
-      have := addCell_removeCell_same lam i hrem_i hadd_j
+      have := addCell_removeCell_same (μ := lam) (i := i) hrem_i hadd_j
       rw [this] at hmu_eq; exact hne hmu_eq
     have hi_in_lam : (i, lam.rowLen i - 1) ∈ lam.cells := by
       rw [mem_cells, mem_iff_lt_rowLen]
       have : 0 < lam.rowLen i := by
         obtain h | h := hrem_i
-        · exact rowLen_pos_of_lt_colLen lam (by omega)
+        · exact rowLen_pos_of_lt_colLen (μ := lam) (by omega)
         · omega
       omega
     have hi_not_rem : (i, lam.rowLen i - 1) ∉ (lam.removeCell i hrem_i).cells := by
@@ -1499,11 +1517,12 @@ public theorem intermediate_unique_of_symm_diff_UD
 -- imply
   (lam.coversDown.filter (fun ρ => mu ∈ ρ.coversUp)).card = 1 := by
 -- proof
-  obtain ⟨k, hk, hkrem⟩ := sdiff_singleton_of_card_one_UD lam mu hsymm.2
-  have hmem := removeCell_mem_intermediate_filter_UD lam mu hne hsymm k hk hkrem
+  obtain ⟨k, hk, hkrem⟩ := sdiff_singleton_of_card_one_UD (lam := lam) (mu := mu) hsymm.2
+  have hmem := removeCell_mem_intermediate_filter_UD (lam := lam) (mu := mu) (k := k) hne hsymm hk hkrem
   rw [Finset.card_eq_one]
-  exact ⟨lam.removeCell k (mem_removableRows_of_mem lam hkrem), Finset.ext fun ρ => ⟨
-    fun hρ => Finset.mem_singleton.mpr (intermediate_filter_unique_UD lam mu hne hsymm k hk hkrem ρ hρ),
+  exact ⟨lam.removeCell k (mem_removableRows_of_mem (μ := lam) hkrem), Finset.ext fun ρ => ⟨
+    fun hρ => Finset.mem_singleton.mpr (intermediate_filter_unique_UD (lam := lam) (mu := mu)
+      (k := k) hne hsymm hk hkrem hρ),
     fun hρ => Finset.mem_singleton.mp hρ ▸ hmem⟩⟩
 
 end YoungDiagram
@@ -1523,7 +1542,7 @@ public theorem no_intermediate_of_no_symm_diff_UD
 -- proof
   rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   intro ρ hρ hmu
-  exact hnsymm (symm_diff_of_intermediate_UD lam mu hne ρ hρ hmu)
+  exact hnsymm (symm_diff_of_intermediate_UD (lam := lam) (mu := mu) hne hρ hmu)
 
 end YoungDiagram
 
@@ -1543,8 +1562,8 @@ public theorem UDCoeff_eq_cases
     rw [UDCoeff_self_eq_card_coversDown, card_coversDown_eq_card_removableRows]
   · rw [if_neg heq]
     split_ifs with hsymm
-    · exact intermediate_unique_of_symm_diff_UD lam mu heq hsymm
-    · exact no_intermediate_of_no_symm_diff_UD lam mu heq hsymm
+    · exact intermediate_unique_of_symm_diff_UD (lam := lam) (mu := mu) heq hsymm
+    · exact no_intermediate_of_no_symm_diff_UD (lam := lam) (mu := mu) heq hsymm
 
 end YoungDiagram
 
@@ -1613,16 +1632,16 @@ public theorem young_commutation_coeff
   ·
     subst heq
     rw [if_pos rfl, DUCoeff_self, UDCoeff_self]
-    have h := card_addableRows_eq_card_removableRows_succ lam
+    have h := card_addableRows_eq_card_removableRows_succ (μ := lam)
     omega
   ·
     rw [if_neg heq]
-    have h := DUCoeff_eq_UDCoeff_of_ne lam mu heq
+    have h := DUCoeff_eq_UDCoeff_of_ne (lam := lam) (mu := mu) heq
     simp [h]
 end YoungDiagram
-end
-
 end YoungDiagram
+end YoungDiagram
+end
 
 /--
 [rowLen_eq_zero_of_colLen_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungTableaux.lean)

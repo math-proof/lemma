@@ -1,4 +1,10 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part11
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part12
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part13
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.Analytic.Uniqueness
@@ -132,6 +138,7 @@ theorem sixVertexInfinityGraph_adjMatrix :
   ext x y
   simp [SimpleGraph.adjMatrix, sixVertexInfinityGraph,
     sixVertexSectorTransferInfinity]
+  congr 1
 
 
 theorem sixVertexSectorTransferInfinity_pow_apply_eq_card_walk

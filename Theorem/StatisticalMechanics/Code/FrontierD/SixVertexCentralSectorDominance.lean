@@ -35,6 +35,7 @@ theorem sixVertexHalfFilledSectorTop_ge_two_add_pow
     (sixVertexInfinityGraph_adj_alternating hn hhalf.le).ne
   have hcross : A even odd = c ^ (2 * n) := by
     have hadj := sixVertexInfinityGraph_adj_alternating hn hhalf.le
+    rw [sixVertexInfinityGraph_adj_iff] at hadj
     have hrowne : sixVertexSectorRow even ≠ sixVertexSectorRow odd :=
       fun h => hne (sixVertexSectorRow_injective h)
     change sixVertexTransfer N c (sixVertexSectorRow even)

@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.RingDivision
@@ -31,19 +32,19 @@ namespace ShortWeierstrassCurve
 variable {R : Type*} [CommRing R] (E : ShortWeierstrassCurve R)
 
 /-- The first Weierstrass coefficient $a_1$ of a short Weierstrass curve vanishes. -/
-@[simp] lemma toWeierstrassCurve_a₁ : E.toWeierstrassCurve.a₁ = 0 := rfl
+@[simp] lemma toWeierstrassCurve_a₁ : E.toWeierstrassCurve.a₁ = 0 := by rfl
 
 /-- The second Weierstrass coefficient $a_2$ of a short Weierstrass curve vanishes. -/
-@[simp] lemma toWeierstrassCurve_a₂ : E.toWeierstrassCurve.a₂ = 0 := rfl
+@[simp] lemma toWeierstrassCurve_a₂ : E.toWeierstrassCurve.a₂ = 0 := by rfl
 
 /-- The third Weierstrass coefficient $a_3$ of a short Weierstrass curve vanishes. -/
-@[simp] lemma toWeierstrassCurve_a₃ : E.toWeierstrassCurve.a₃ = 0 := rfl
+@[simp] lemma toWeierstrassCurve_a₃ : E.toWeierstrassCurve.a₃ = 0 := by rfl
 
 /-- The fourth Weierstrass coefficient $a_4$ of a short Weierstrass curve equals $A$. -/
-@[simp] lemma toWeierstrassCurve_a₄ : E.toWeierstrassCurve.a₄ = E.A := rfl
+@[simp] lemma toWeierstrassCurve_a₄ : E.toWeierstrassCurve.a₄ = E.A := by rfl
 
 /-- The sixth Weierstrass coefficient $a_6$ of a short Weierstrass curve equals $B$. -/
-@[simp] lemma toWeierstrassCurve_a₆ : E.toWeierstrassCurve.a₆ = E.B := rfl
+@[simp] lemma toWeierstrassCurve_a₆ : E.toWeierstrassCurve.a₆ = E.B := by rfl
 
 /-- The auxiliary invariant $b_2 = a_1^2 + 4 a_2$ of a short Weierstrass curve vanishes. -/
 @[simp] lemma b₂_eq : E.toWeierstrassCurve.b₂ = 0 := by

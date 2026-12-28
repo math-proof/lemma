@@ -15,7 +15,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Hausdorff
-public import Structure.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part2
+public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part2
+public import Structure.GaussMapDegree.SmoothMapBetweenHypersurfaces.FunctionFunctionSFinAdd_1Real.ContDiffReal.SetFunctionFinAdd_1Real.IsCompact.IsSmHypersurface.Any_AndContinuous_All_EqNorm_1.SetFunctionFinAdd_1Real.IsCompact.IsConnected.IsSmHypersurface.Any_AndContinuous_All_EqNorm_1.All_In
 
 @[expose] public section
 

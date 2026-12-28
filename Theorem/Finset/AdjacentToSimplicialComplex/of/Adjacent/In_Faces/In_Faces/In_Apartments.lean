@@ -1,7 +1,20 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.PrescribedGallery.Part2
+public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
+public import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
+public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
+public import Lemma.List.Any.of.Not.In_A.IsChainA
+public import Theorem.Finset.IsMaximalToSimplicialComplex.of.IsMaximal.In_Apartments
+public import Lemma.Nat.NotChamberAdjacent
+public import Def.v1.Atlas.Buildings.code.Building.Labels
+public import Def.v1.Atlas.Buildings.code.Building.Convexity
+public import Structure.v1.Atlas.Buildings.code.Building.ApartmentsCoxeter
+public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
+public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes
+public import Def.v1.Atlas.Buildings.code.Building.RetractionDef
+public import Def.v1.Atlas.Buildings.code.Building.CombinatorialGeometry.PrescribedGallery.Part2
+public import Structure.CombinatorialGeometry.PrescribedGalleryHypotheses.All_Function_Function_All_Any_AndEqHeadOption_Some_AndEqLength_Add_1AndAll_In_Faces_IsChainAdjacent.All_FunctionIn_Faces_Function_FunctionAdjacentS
 open CombinatorialGeometry
 open scoped Classical
 
@@ -57,7 +70,7 @@ public theorem apt_chain_of_length
     have hDmax : A.IsMaximal D := hAdj_CD.2.1
     have hD : D ∈ A.faces := hDmax.1
     obtain ⟨cs_tail, hhead_tail, hlen_tail, hmem_tail, hchain_tail⟩ :=
-      ih D hD hDmax
+      ih hD hDmax
     refine ⟨C :: cs_tail, rfl, ?_, ?_, ?_⟩
     ·
       simp [hlen_tail]
@@ -82,13 +95,14 @@ public theorem mk_prescribed_gallery_hyp
 -- given
   (h_apt_has_adj : ∀ A ∈ b.apartmentSystem.apartments, ∀ C, A.IsMaximal C → ∃ D, A.Adjacent C D) :
 -- imply
-  PrescribedGalleryHypotheses b where apt_gallery_of_type := by
+  PrescribedGalleryHypotheses b where
+  apt_gallery_of_type := by
 -- proof
-  intro A hA C hC hCmax τ
-  exact apt_chain_of_length A (h_apt_has_adj A hA) C hC hCmax τ.length
+    intro A hA C hC hCmax τ
+    exact apt_chain_of_length (n := τ.length) (h_apt_has_adj A hA) hC hCmax
   apt_adj_implies_bldg_adj := by
     intro A hA C D hC hD hadj
-    exact apt_adj_lifts_to_bldg b A hA C D hC hD hadj
+    exact apt_adj_lifts_to_bldg hA hC hD hadj
 
 
 -- created on 2026-10-24

@@ -11,7 +11,11 @@ LICENSE file in the root directory of this source tree.
 -/
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part7
+public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part5
+public import Structure.IsDifferentialOperator.Nat.Function_All_Function.All_Eq_Add.All_Eq_SMul.All_Eq_SMulPow_OrderSymbol
+public import Structure.IsElliptic.Nat.Function_FunctionΓEΓF.All_Eq_Add.All_Eq_SMul.All_Eq_SMulPow_OrderSymbol.All_FunctionNe_0BijectiveSymbol
+public import Structure.IsEllipticEndo.IsDifferentialOperator.All_ImpNe_0All_BijectiveSymbol
 public section
 set_option autoImplicit false
 

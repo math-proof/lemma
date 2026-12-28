@@ -12,7 +12,10 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part6
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part2
+public import Structure.LefschetzOp.All_Function.All_Eq_DInst
+public import Structure.DualLefschetz.All_Function
+public import Structure.JActsOnForms.All_Function.All_Eq_Neg.All_Eq_Add.All_Eq_SMul
 
 @[expose] public section
 

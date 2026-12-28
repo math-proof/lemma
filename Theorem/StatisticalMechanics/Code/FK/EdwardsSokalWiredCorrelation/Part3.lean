@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part2
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired.Part6
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part8
 public import Theorem.StatisticalMechanics.Code.IsingFK.FvES.Part4
 public import Def.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part3

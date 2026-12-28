@@ -2,7 +2,7 @@ module
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.ConvexAcyclicity.Part2
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ConvexAcyclicity
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section8
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section8.Part3
+public import Instance.AddCommGroup.HomologyGroup
 
 
 public section

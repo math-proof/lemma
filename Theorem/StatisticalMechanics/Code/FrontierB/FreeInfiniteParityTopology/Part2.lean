@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.CurrentConnectivityNoEscape.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.FreeInfiniteParityTopology
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part4
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.CurrentConnectivityNoEscape.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4

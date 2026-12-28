@@ -9,7 +9,7 @@ public import Instance.v1.Atlas.TensorCategories.code.BasedRings
 open Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean -/
 /-

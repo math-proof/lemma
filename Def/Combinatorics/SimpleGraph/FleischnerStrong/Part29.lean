@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- The augmented trail multigraph after the two-arc transitions are compressed. -/
 noncomputable def splitCompressedMultigraph (c : G.Walk x x) (hc : c.IsCycle)

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerStep
+import all Def.StatisticalMechanics.Code.Walls.rc2_doubledboxcount
+import all Def.StatisticalMechanics.Code.Walls.rc2_doubledboxcount.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
 public import Def.StatisticalMechanics.Code.Walls.rc2_doubledboxcount.Part2
 open Finset

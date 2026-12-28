@@ -55,6 +55,42 @@ private lemma main
       have := Ne.of.NotEq hb
       simp_all
 
+@[path]
+private lemma ndarray
+  [Semifield float]
+  [CharZero float]
+-- given
+  (loss : NDArray float [batch_size, seq_length])
+  (mask : NDArray Bool [batch_size, seq_length]) :
+-- imply
+  let mask : NDArray float [batch_size, seq_length] := mask
+  let mask.sum : NDArray float [batch_size] := mask.sum
+  let loss.sum : NDArray float [batch_size] := loss.sum
+  let mask.sum.mean : NDArray float [] := mask.sum.mean
+  loss.sum.sum / mask.sum.sum = (loss.sum / mask.sum.mean).mean := by
+-- proof
+  intro mask mask.sum loss.sum mask.sum.mean
+  rw [MeanDiv.eq.DivMean.ndarray]
+  simp [mask.sum.mean]
+  simp [NDArray.mean]
+  if hb : batch_size = 0 then
+    subst hb
+    rw [Sum.eq.Zero.ndarray (X := loss.sum)]
+    rw [Sum.eq.Zero.ndarray (X := mask.sum)]
+    repeat erw [EqDiv0_0.ndarray_scalar]
+  else
+    erw [Div.eq.DivDivS.of.Ne_0.ndarray (A := ↑batch_size)]
+    .
+      simp [HDiv.hDiv]
+      apply congrArg NDArray.mk
+      funext i
+      simp [Div.eq.HDiv]
+      fin_cases i
+      simp
+    .
+      have := Ne.of.NotEq hb
+      simp_all
+
 
 -- created on 2025-08-29
--- updated on 2026-12-27
+-- updated on 2026-12-28

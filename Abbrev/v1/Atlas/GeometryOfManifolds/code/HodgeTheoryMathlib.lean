@@ -20,7 +20,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Data.Finsupp.Interval
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part3
+public import Structure.HodgeMathlib.L2InnerProduct.All_Function_FunctionDiffForm.All_ImpEqS_0.All_Le0Inner.All_EqInnerS.All_EqInnerS.All_Eq_AddInnerS.All_Eq_Mul_Inner
 @[expose] public section
 
 set_option autoImplicit false

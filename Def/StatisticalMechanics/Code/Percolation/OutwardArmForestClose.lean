@@ -32,6 +32,7 @@ namespace Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def oaf_cutGraph {V : Type*} (G : SimpleGraph V) (x : V) : SimpleGraph V where
   Adj a b := G.Adj a b ∧ a ≠ x ∧ b ≠ x
   symm := by constructor; rintro a b ⟨h, ha, hb⟩; exact ⟨h.symm, hb, ha⟩

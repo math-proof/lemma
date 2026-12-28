@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheEquations.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseCancellation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCoordinateBethe.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseConstant.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part2
 open Finset Filter Topology
@@ -922,7 +929,7 @@ theorem sixVertexBetheZeroHatTerm_normalize_mulRight
           rfl
         · intro sigma hroot
           rw [hw]
-          simpa using sixVertexBetheZeroHatTerm_singleton p ell hell sigma x a b
+          simpa using! sixVertexBetheZeroHatTerm_singleton p ell hell sigma x a b
             (by simp [b]) hab (by simpa [b] using hroot)
 
 

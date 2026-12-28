@@ -1,6 +1,13 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Structure.v1.Atlas.DifferentialGeometry.code.Manifolds.Part6
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
+public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
+public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds.Part5
+public import Structure.Hypersurface.IsTangentCurve.Eq.HasDerivAt.All_In
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 set_option linter.unusedVariables false

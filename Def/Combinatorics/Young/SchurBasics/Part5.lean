@@ -5,7 +5,8 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution
 public import Theorem.MvPolynomial.LittlewoodRichardson
-public import Instance.Combinatorics.Young.SchurBasics.Part2
+public import Def.Combinatorics.Young.SchurBasics.Part4
+public import Instance.Inhabited.SSYT
 
 
 public section
@@ -101,6 +102,7 @@ satisfying the SSYT conditions.
 
 /-- The type of all fillings of a Young diagram with entries in Fin N.
     This is finite since the diagram is finite and Fin N is finite. -/
+@[expose]
 def Filling {N : ℕ} [NeZero N] (lam : NPartition N) : Type :=
   { c // c ∈ lam.youngDiagram } → Fin N
 

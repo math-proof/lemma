@@ -12,7 +12,18 @@ module
 
 public import Structure.v1.Atlas.TensorCategories.code.FrobeniusPerron
 public import Structure.v1.Atlas.TensorCategories.code.GrothendieckRing
-public import Structure.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Ring.Defs
+public import Def.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
+public import Structure.FusionRing.FusionRingHom.Function_Function_Int.All_Eq_IteEq_Unit_10.All_EqSumS_Fun
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckRing.Part3
 
 @[expose] public section

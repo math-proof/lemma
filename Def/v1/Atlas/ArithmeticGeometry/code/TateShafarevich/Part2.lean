@@ -6,7 +6,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GaloisCohomology
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WCGroupH1
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part3
 public import Def.v1.Atlas.ArithmeticGeometry.code.WCGroupH1
-public import Instance.v1.Atlas.ArithmeticGeometry.code.TateShafarevich.Part2
+public import Instance.AddCommGroup.GaloisCohomologyH1
 
 
 public section

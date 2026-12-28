@@ -17,6 +17,7 @@ public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 public import Def.v1.Atlas.LieGroups.code.DModuleApplications.Part2
+public import Structure.HarishChandraData.Type.Group.Type.Group.Type.LieRing.LieAlgebraComplex.Type.MulAction.Type.Group.Fintype.Type.CommRing.AlgebraComplex.MulAction_Function_Complex.FunctionFunction_ComplexProp
 
 
 public noncomputable section
@@ -48,24 +49,5 @@ attribute [instance] IrredKEquivDModule.moduleC
 attribute [instance] IrredKEquivDModule.moduleDX
 
 attribute [instance] IrredKEquivDModule.mulActionK
-
-structure HarishChandraData where
-  G : Type*
-  [grpG : Group G]
-  K : Type*
-  [grpK : Group K]
-  𝔤 : Type*
-  [lieRing𝔤 : LieRing 𝔤]
-  [lieAlgebra𝔤 : LieAlgebra ℂ 𝔤]
-  𝓕 : Type*
-  [actK𝓕 : MulAction K 𝓕]
-  W : Type*
-  [grpW : Group W]
-  [fintypeW : Fintype W]
-  Z_Ug : Type*
-  [commRingZ : CommRing Z_Ug]
-  [algebraZ : Algebra ℂ Z_Ug]
-  [dotActionW : MulAction W (Z_Ug →ₐ[ℂ] ℂ)]
-  antidominance_pred : (Z_Ug →ₐ[ℂ] ℂ) → Prop
 
 end

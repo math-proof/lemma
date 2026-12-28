@@ -16,7 +16,9 @@ public import Instance.ClosedUnderAdd.Return_times
 public import Instance.StochasticVec.VecMul
 public import Instance.StochasticVec.Type.uniform_distribution
 public import Abbrev.Analysis.InnerProductSpace.EuclideanVec
-public import Structure.Dynamics.ActorCritic.Part5
+public import Def.Dynamics.ActorCritic.Part5
+public import Structure.SolvesCriticEquation.All_HasDerivAt_Critic_velocity
+public import Structure.ForwardSolvesCriticEquation.Continuous.All_FunctionLe0_HasDerivWithinAt_Critic_velocity
 
 @[expose] public section
 

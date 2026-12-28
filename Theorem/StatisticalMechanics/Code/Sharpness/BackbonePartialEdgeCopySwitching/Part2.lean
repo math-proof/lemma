@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part4
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part12
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
 public import Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part4

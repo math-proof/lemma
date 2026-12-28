@@ -8,7 +8,10 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.RingTheory.Artinian.Module
 public import Initialize.Tactic.Attr.Basic
-public import Def.v1.Atlas.TensorCategories.code.HopfAlgebra.Part3
+public import Def.v1.Atlas.TensorCategories.code.HopfAlgebra.Part2
+public import Def.Repr.Repr_Mul.Repr
+public import Def.Dual.Dual.Type
+public import Def.HopfAlgebra.FunctionOTimes
 public import Theorem.v1.Atlas.TensorCategories.code.HopfAlgebra.Part2
 public import Theorem.v1.Atlas.TensorCategories.code.HopfAlgebra.Part3
 

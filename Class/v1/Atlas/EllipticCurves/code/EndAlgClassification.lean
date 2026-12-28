@@ -17,7 +17,10 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.Algebra.QuaternionBasis
-public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.RingInvo
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgebra.Part4
+public import Instance.AddCommGroup.EndomorphismAlgebra
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Span.Defs

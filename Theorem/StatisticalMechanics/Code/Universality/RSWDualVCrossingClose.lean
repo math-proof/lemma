@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomy
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomyClose
+import all Def.StatisticalMechanics.Code.Universality.DualCircuitToWalk.Part2
+import all Def.StatisticalMechanics.Code.Universality.DualCutToPath.Part3
+import all Def.StatisticalMechanics.Code.Universality.JordanExhaustivityClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

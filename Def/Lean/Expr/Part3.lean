@@ -2,7 +2,9 @@ module
 
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
-public import Structure.Lean.Expr.Part3
+public import Def.UnaryPrefix.Func
+public import Def.UnaryPrefix.Bool
+public import Structure.UnaryPostfix.Name
 
 @[expose] public section
 open Lean.Meta

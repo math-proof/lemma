@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part4
 open Finset SimpleGraph
 open scoped BigOperators symmDiff

@@ -9,7 +9,7 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Instance.Combinatorics.Enumerative.LunnonDimensionDecomposition
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/LunnonDimensionDecomposition.lean -/
 section

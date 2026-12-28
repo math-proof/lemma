@@ -4,7 +4,8 @@ module
 
 public import Def.CPythonListsort.Code.Transcription.MergeState.Part3
 public import Def.CPythonListsort.Code.Transcription.ReverseSlice
-public import Structure.CPythonListsort.Code.Transcription.CountRun.Part2
+public import Def.CPythonListsort.Code.Transcription.CountRun.Part2
+public import Structure.CPythonListsort.ReverseEqualResult.SortSlice.Bool
 
 @[expose] public section
 /-!

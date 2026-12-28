@@ -42,12 +42,5 @@ class IsROriented (R : Type) [CommRing R] (n : ℕ) (M : Type) [TopologicalSpace
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] : Prop where
   isROrientable : OrientationHomology.IsROrientable n M R
 
-/-- **Existence of a fundamental class.**  For a compact `R`-oriented
-`n`-manifold `M`, there exists an element of `H_n(M; R)` — the
-*fundamental class* `[M]` — distinguished by its local restrictions
-agreeing with the chosen `R`-orientation.  This is the classical
-existence statement underlying Poincaré duality. -/
-class: `PD(α) = α ⌢ [M]`.  Theorem 34.2 (the Poincaré duality
-
 end PoincareDualityCompact
 end

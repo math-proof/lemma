@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Walls.vbgtriangle
+import all Def.StatisticalMechanics.Code.Walls.vbgtriangle.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part5
@@ -108,7 +112,7 @@ theorem vbg_condPlus_FKG {π Y : ConfigSpace E → ℝ} (hπ0 : 0 ≤ π) (hY0 :
     (hp0 : 0 < vbg_exp π Y) : FKGLatticeCondition (vbg_condPlus π Y) := by
   have hmul : FKGLatticeCondition (fun ω => π ω * Y ω) := vbg_mul_logSupermod hπ0 hY0 hπ hY
   have := vbg_div_const_logSupermod (vbg_exp π Y) hp0 hmul
-  convert this using 1
+  exact this
 
 
 theorem vbg_covPlus_nonneg {π Y f g : ConfigSpace E → ℝ} (hπ0 : 0 ≤ π) (hY0 : 0 ≤ Y)
@@ -212,7 +216,8 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 theorem vbg_isingExp_eq (β h : ℝ) (f : ConfigSpace V → ℝ) :
-    isingExpectation G β h f = vbg_exp (isingProb G β h) f := rfl
+    isingExpectation G β h f = vbg_exp (isingProb G β h) f := by
+  simp [vbg_exp, isingExpectation]
 
 
 theorem vbg_cov2_eq (β h : ℝ) (x y : V) :

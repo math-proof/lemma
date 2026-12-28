@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.TwoCurrentProbBound
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.TwoCurrentProbBound
 public import Theorem.StatisticalMechanics.Code.Ising.CrossClassHdom
@@ -57,7 +58,7 @@ theorem gc5_allConnProb_eq (β : ℝ) (J : Sym2 V → ℝ) (M : Finset (Ising.Cu
     (o x y : V) :
     tcp_allConnProb G β J M B o x y
       = tcp_allConnMass G β J M B o x y / tcp_partitionFunction G β J M B :=
-  rfl
+  by simp [tcp_allConnProb]
 
 
 theorem gc5_allConnProb_nonneg (β : ℝ) (J : Sym2 V → ℝ) (hβ : 0 ≤ β) (hJ : ∀ e, 0 ≤ J e)

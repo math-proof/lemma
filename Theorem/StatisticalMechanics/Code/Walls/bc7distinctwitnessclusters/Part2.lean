@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc3_distinctwitnessclusters.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc7distinctwitnessclusters
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc4_core
 public import Def.StatisticalMechanics.Code.Walls.bc7distinctwitnessclusters

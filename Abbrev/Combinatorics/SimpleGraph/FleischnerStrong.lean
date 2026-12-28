@@ -43,7 +43,7 @@ namespace Walk
 
 attribute [instance] ComponentTrailCover.edge_finite
 
-abbrev CycleCoverEdge {S : Set V}
+noncomputable abbrev CycleCoverEdge {V : Type*} {G : SimpleGraph V} {S : Set V}
     (p : (G.contractOutside S).square.Walk none none) :=
   p.toSubgraph.spanningCoe.edgeSet
 

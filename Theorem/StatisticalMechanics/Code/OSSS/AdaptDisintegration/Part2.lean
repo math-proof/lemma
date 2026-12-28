@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part6
 public import Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part2
 open scoped BigOperators ENNReal
@@ -31,7 +33,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 
 lemma sw2Equiv_symm_apply (n s m : ℕ) (x : Fin n ⊕ Fin n) :
-    (sw2Equiv n s m).symm x = sw2 n s m x := rfl
+    (sw2Equiv n s m).symm x = sw2 n s m x := by rfl
 
 
 end AdaptDisintegration

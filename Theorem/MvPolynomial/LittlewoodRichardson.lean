@@ -1,4 +1,21 @@
 module
+import all Def.Combinatorics.Young.LittlewoodRichardson
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part2
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part3
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part4
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part5
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part6
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part7
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part8
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part9
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part10
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part11
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part12
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part13
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part14
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part15
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part16
+import all Def.Combinatorics.Young.LittlewoodRichardson.Part17
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -59,7 +76,7 @@ public theorem isNPartition_zeroTuple : IsNPartition (zeroTuple : Fin N → ℕ)
 
 /-- Subtraction is computed entrywise. (def.sf.tuple-addition (b)) -/
 @[simp]
-public theorem subTuple_apply' (i : Fin N) : subTuple α β i = (α i : ℤ) - (β i : ℤ) := rfl
+public theorem subTuple_apply' (i : Fin N) : subTuple α β i = (α i : ℤ) - (β i : ℤ) := by rfl
 
 
 /-- Addition of N-tuples is associative. -/
@@ -236,7 +253,7 @@ public theorem xPow_mul (α β : Fin N → ℕ) :
 @[simp]
 public theorem colGeq_apply {lam mu : Fin N → ℕ} (T : Tableau lam mu) (j : ℕ)
     (c : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ j}) :
-    colGeq T j c = T ⟨c.val, c.prop.1⟩ := rfl
+    colGeq T j c = T ⟨c.val, c.prop.1⟩ := by rfl
 
 /-- For any cell in the domain of col_{≥j}(T), its column index is at least j. -/
 public theorem colGeq_col_ge {lam mu : Fin N → ℕ} (j : ℕ)
@@ -264,7 +281,7 @@ public theorem colGeq_one_eq_tableau {lam mu : Fin N → ℕ} (T : Tableau lam m
 /-- Composing column restrictions: col_{≥k}(T) factors through col_{≥j}(T) when j ≤ k. -/
 public theorem colGeq_compose {lam mu : Fin N → ℕ} (T : Tableau lam mu) {j k : ℕ} (hjk : j ≤ k)
     (c : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ k}) :
-    colGeq T j (embedColGeq hjk c) = colGeq T k c := rfl
+    colGeq T j (embedColGeq hjk c) = colGeq T k c := by rfl
 
 /-- The domain of col_{≥j}(T) is empty when j exceeds all column indices in the diagram.
 
@@ -839,11 +856,11 @@ public theorem alternant_rho_isRegular [IsDomain R] :
 
     This is definitional since `monomialTableau` is defined as `xPow (contentTableau T)`. -/
 public theorem monomialTableau_eq_xPow_content {lam mu : Fin N → ℕ} (T : Tableau lam mu) :
-    (monomialTableau T : MvPolynomial (Fin N) R) = xPow (contentTableau T) := rfl
+    (monomialTableau T : MvPolynomial (Fin N) R) = xPow (contentTableau T) := by rfl
 
 /-- s_{lam/0} = s_lam for any partition lam (definitional). -/
 public theorem skewSchurPoly_zero (lam : Fin N → ℕ) :
-    (skewSchurPoly lam 0 : MvPolynomial (Fin N) R) = schurPoly lam := rfl
+    (skewSchurPoly lam 0 : MvPolynomial (Fin N) R) = schurPoly lam := by rfl
 
 @[simp]
 public theorem swapAdjacentFin_k (k : Fin N) (hk : k.val + 1 < N) :
@@ -10362,7 +10379,6 @@ end
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_addTuple_apply
   {N : ℕ}
 -- given
@@ -10376,7 +10392,6 @@ public theorem lr_addTuple_apply
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_zeroTuple_apply
   {N : ℕ}
 -- given
@@ -10389,7 +10404,6 @@ public theorem lr_zeroTuple_apply
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_zeroTuple
   {N : ℕ} :
 -- imply
@@ -10400,7 +10414,6 @@ public theorem lr_isNPartition_zeroTuple
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_subTuple_apply'
   {N : ℕ}
 -- given
@@ -10414,7 +10427,6 @@ public theorem lr_subTuple_apply'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_addTuple_assoc
 -- given
   (α β γ : Fin N → ℕ) :
@@ -10426,7 +10438,6 @@ public theorem lr_addTuple_assoc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_addTuple_comm
 -- given
   (α β : Fin N → ℕ) :
@@ -10438,7 +10449,6 @@ public theorem lr_addTuple_comm
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_addTuple_zeroTuple
 -- given
   (α : Fin N → ℕ) :
@@ -10450,7 +10460,6 @@ public theorem lr_addTuple_zeroTuple
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_zeroTuple_addTuple
 -- given
   (α : Fin N → ℕ) :
@@ -10462,7 +10471,6 @@ public theorem lr_zeroTuple_addTuple
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_subTuple_add_left
 -- given
   (α β : Fin N → ℕ) :
@@ -10474,7 +10482,6 @@ public theorem lr_subTuple_add_left
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_subTuple_add_right
 -- given
   (α β : Fin N → ℕ) :
@@ -10486,7 +10493,6 @@ public theorem lr_subTuple_add_right
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_subTuple_self
 -- given
   (α : Fin N → ℕ) :
@@ -10498,7 +10504,6 @@ public theorem lr_subTuple_self
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_subTuple_zeroTuple
 -- given
   (α : Fin N → ℕ) :
@@ -10510,7 +10515,6 @@ public theorem lr_subTuple_zeroTuple
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_zeroTuple_subTuple
 -- given
   (α : Fin N → ℕ) :
@@ -10522,7 +10526,6 @@ public theorem lr_zeroTuple_subTuple
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_add
 -- given
   (α β : Fin N → ℕ)
@@ -10536,7 +10539,6 @@ public theorem lr_isNPartition_add
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_rho_apply
   {N : ℕ}
 -- given
@@ -10549,7 +10551,6 @@ public theorem lr_rho_apply
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_rho
   {N : ℕ} :
 -- imply
@@ -10560,7 +10561,6 @@ public theorem lr_isNPartition_rho
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_rho_strictAnti
   {N : ℕ} :
 -- imply
@@ -10571,7 +10571,6 @@ public theorem lr_rho_strictAnti
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_rho_antitone
   {N : ℕ} :
 -- imply
@@ -10582,7 +10581,6 @@ public theorem lr_rho_antitone
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_rho_zero
   {N : ℕ}
 -- given
@@ -10595,7 +10593,6 @@ public theorem lr_rho_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_rho_last
   {N : ℕ}
 -- given
@@ -10608,7 +10605,6 @@ public theorem lr_rho_last
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_rho_sum
   {N : ℕ} :
 -- imply
@@ -10619,7 +10615,6 @@ public theorem lr_rho_sum
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_skewYoungDiagram_finite
   {N : ℕ}
 -- given
@@ -10632,7 +10627,6 @@ public theorem lr_skewYoungDiagram_finite
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentTableau_eq_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10647,7 +10641,6 @@ public theorem lr_contentTableau_eq_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentTableau_sum
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10661,7 +10654,6 @@ public theorem lr_contentTableau_sum
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentTableau_nonneg
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10676,7 +10668,6 @@ public theorem lr_contentTableau_nonneg
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentTableau_eq_of_iff
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10692,7 +10683,6 @@ public theorem lr_contentTableau_eq_of_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_xPow_eq_monomialExp
   [CommRing R]
   {N : ℕ}
@@ -10706,7 +10696,6 @@ public theorem lr_xPow_eq_monomialExp
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_xPow_mul
   [CommRing R]
   {N : ℕ}
@@ -10720,7 +10709,6 @@ public theorem lr_xPow_mul
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_apply
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10736,7 +10724,6 @@ public theorem lr_colGeq_apply
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_col_ge
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10751,7 +10738,6 @@ public theorem lr_colGeq_col_ge
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_one
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10765,7 +10751,6 @@ public theorem lr_colGeq_one
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_skewYoungDiagram_col_pos
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10779,7 +10764,6 @@ public theorem lr_skewYoungDiagram_col_pos
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_embedColGeqOne_embedFromColGeqOne
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10793,7 +10777,6 @@ public theorem lr_embedColGeqOne_embedFromColGeqOne
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_embedFromColGeqOne_embedColGeqOne
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10807,7 +10790,6 @@ public theorem lr_embedFromColGeqOne_embedColGeqOne
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_one_eq_tableau
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10821,7 +10803,6 @@ public theorem lr_colGeq_one_eq_tableau
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_compose
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10838,7 +10819,6 @@ public theorem lr_colGeq_compose
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_empty_of_large
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10853,7 +10833,6 @@ public theorem lr_colGeq_empty_of_large
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_domain_subset
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10868,7 +10847,6 @@ public theorem lr_colGeq_domain_subset
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_colGeq_zero_domain
   {N : ℕ}
   {lam mu : Fin N → ℕ} :
@@ -10880,7 +10858,6 @@ public theorem lr_colGeq_zero_domain
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isSemistandard
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -10895,7 +10872,6 @@ public theorem lr_isSemistandard
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_add_contentColGeq
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -10912,7 +10888,6 @@ public theorem lr_isNPartition_add_contentColGeq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isYamanouchi_iff
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -10925,7 +10900,6 @@ public theorem lr_isYamanouchi_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_skewYoungDiagram_col_ge_one
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10940,7 +10914,6 @@ public theorem lr_skewYoungDiagram_col_ge_one
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentColGeq_one_eq_contentTableau
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10954,7 +10927,6 @@ public theorem lr_contentColGeq_one_eq_contentTableau
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentColGeq_mono
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10970,7 +10942,6 @@ public theorem lr_contentColGeq_mono
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentColGeq_succ_le
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -10987,7 +10958,6 @@ public theorem lr_contentColGeq_succ_le
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentTableau_ge_contentColGeq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11003,7 +10973,6 @@ public theorem lr_contentTableau_ge_contentColGeq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_add_content
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -11018,7 +10987,6 @@ public theorem lr_isNPartition_add_content
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_zero
   {N : ℕ} :
 -- imply
@@ -11029,7 +10997,6 @@ public theorem lr_isNPartition_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_add
   {N : ℕ}
   {α β : Fin N → ℕ}
@@ -11044,7 +11011,6 @@ public theorem lr_add
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isNPartition_content_of_zero
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11059,7 +11025,6 @@ public theorem lr_isNPartition_content_of_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_eq_det
   [CommRing R]
   {N : ℕ}
@@ -11073,7 +11038,6 @@ public theorem lr_alternant_eq_det
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_rho_eq_vandermonde
   [CommRing R]
   {N : ℕ} :
@@ -11085,7 +11049,6 @@ public theorem lr_alternant_rho_eq_vandermonde
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_eq_zero_of_repeated
   [CommRing R]
   {N : ℕ}
@@ -11100,7 +11063,6 @@ public theorem lr_alternant_eq_zero_of_repeated
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_swap
   [CommRing R]
   {N : ℕ}
@@ -11116,7 +11078,6 @@ public theorem lr_alternant_swap
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement_iff_isLeftRegular
   [CommRing L]
   {a : L} :
@@ -11128,7 +11089,6 @@ public theorem lr_isRegularElement_iff_isLeftRegular
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement_iff_isRightRegular
   [CommRing L]
   {a : L} :
@@ -11140,7 +11100,6 @@ public theorem lr_isRegularElement_iff_isRightRegular
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement_iff_isRegular
   [CommRing L]
   {a : L} :
@@ -11152,7 +11111,6 @@ public theorem lr_isRegularElement_iff_isRegular
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement_iff_mem_nonZeroDivisorsLeft
   [CommRing L]
   {a : L} :
@@ -11164,7 +11122,6 @@ public theorem lr_isRegularElement_iff_mem_nonZeroDivisorsLeft
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement_iff_mem_nonZeroDivisors
   [CommRing L]
   {a : L} :
@@ -11176,7 +11133,6 @@ public theorem lr_isRegularElement_iff_mem_nonZeroDivisors
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_ne_zero
   [CommRing L]
   [Nontrivial L]
@@ -11191,7 +11147,6 @@ public theorem lr_ne_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_not_isRegularElement_zero
   [CommRing L]
   [Nontrivial L] :
@@ -11203,7 +11158,6 @@ public theorem lr_not_isRegularElement_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement'
   [CommRing L]
   {a : L}
@@ -11217,7 +11171,6 @@ public theorem lr_isRegularElement'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegularElement_one
   [CommRing L] :
 -- imply
@@ -11228,7 +11181,6 @@ public theorem lr_isRegularElement_one
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_mul
   [CommRing L]
   {a b : L}
@@ -11243,7 +11195,6 @@ public theorem lr_mul
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_cancel
   [CommRing L]
   {a u v : L}
@@ -11258,7 +11209,6 @@ public theorem lr_cancel
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_cancel_of_mul_eq_zero
   [CommRing L]
   {a x : L}
@@ -11273,7 +11223,6 @@ public theorem lr_cancel_of_mul_eq_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_isRegular_cancel
   [CommRing L]
   {a u v : L}
@@ -11288,7 +11237,6 @@ public theorem lr_isRegular_cancel
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_X_sub_X_ne_zero
   [CommRing R]
   [IsDomain R]
@@ -11304,7 +11252,6 @@ public theorem lr_X_sub_X_ne_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_vandermonde_ne_zero
   [CommRing R]
   [IsDomain R]
@@ -11317,7 +11264,6 @@ public theorem lr_vandermonde_ne_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_rho_isRegular
   [CommRing R]
   [IsDomain R]
@@ -11330,7 +11276,6 @@ public theorem lr_alternant_rho_isRegular
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_monomialTableau_eq_xPow_content
   [CommRing R]
   {N : ℕ}
@@ -11345,7 +11290,6 @@ public theorem lr_monomialTableau_eq_xPow_content
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_skewSchurPoly_zero
   [CommRing R]
   {N : ℕ}
@@ -11359,7 +11303,6 @@ public theorem lr_skewSchurPoly_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_k
   {N : ℕ}
 -- given
@@ -11373,7 +11316,6 @@ public theorem lr_swapAdjacentFin_k
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_kSucc
   {N : ℕ}
 -- given
@@ -11387,7 +11329,6 @@ public theorem lr_swapAdjacentFin_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_other
   {N : ℕ}
 -- given
@@ -11403,7 +11344,6 @@ public theorem lr_swapAdjacentFin_other
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_involutive
   {N : ℕ}
 -- given
@@ -11418,7 +11358,6 @@ public theorem lr_swapAdjacentFin_involutive
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_ne_k_iff
   {N : ℕ}
 -- given
@@ -11433,7 +11372,6 @@ public theorem lr_swapAdjacentFin_ne_k_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_ne_kSucc_iff
   {N : ℕ}
 -- given
@@ -11448,7 +11386,6 @@ public theorem lr_swapAdjacentFin_ne_kSucc_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_lt_iff_of_ne
   {N : ℕ}
 -- given
@@ -11466,7 +11403,6 @@ public theorem lr_swapAdjacentFin_lt_iff_of_ne
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_swapAdjacentFin_k_lt_kSucc
   {N : ℕ}
 -- given
@@ -11480,7 +11416,6 @@ public theorem lr_swapAdjacentFin_k_lt_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_forced_k_preserved'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11499,7 +11434,6 @@ public theorem lr_forced_k_preserved'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_forced_kSucc_preserved'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11518,7 +11452,6 @@ public theorem lr_forced_kSucc_preserved'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_matched_k_stays_matched'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11539,7 +11472,6 @@ public theorem lr_matched_k_stays_matched'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_matched_kSucc_stays_matched'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11560,7 +11492,6 @@ public theorem lr_matched_kSucc_stays_matched'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_unmatched_k_becomes_unmatched_kSucc'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11579,7 +11510,6 @@ public theorem lr_unmatched_k_becomes_unmatched_kSucc'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_unmatched_kSucc_becomes_unmatched_k'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11598,7 +11528,6 @@ public theorem lr_unmatched_kSucc_becomes_unmatched_k'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_row_weak
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11620,7 +11549,6 @@ public theorem lr_benderKnuth_row_weak
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_column_strict
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11642,7 +11570,6 @@ public theorem lr_benderKnuth_column_strict
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_involutive
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11661,7 +11588,6 @@ public theorem lr_benderKnuth_involutive
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_semistandard
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11680,7 +11606,6 @@ public theorem lr_benderKnuth_semistandard
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_involutive_partition
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11699,7 +11624,6 @@ public theorem lr_benderKnuth_involutive_partition
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_content_swap
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11716,7 +11640,6 @@ public theorem lr_benderKnuth_content_swap
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuth_monomial
   [CommRing R]
   {N : ℕ}
@@ -11734,7 +11657,6 @@ public theorem lr_benderKnuth_monomial
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentColGeq_eq_zero_of_large
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11750,7 +11672,6 @@ public theorem lr_contentColGeq_eq_zero_of_large
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_column_j_no_k_at_max_violator
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11771,7 +11692,6 @@ public theorem lr_column_j_no_k_at_max_violator
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_eq_on_suffix
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11791,7 +11711,6 @@ public theorem lr_benderKnuthPrefixMatching_eq_on_suffix
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_semistandard_stembridge
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11815,7 +11734,6 @@ public theorem lr_benderKnuthPrefixMatching_semistandard_stembridge
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_contentColGeq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11833,7 +11751,6 @@ public theorem lr_benderKnuthPrefixMatching_contentColGeq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_contentColGeq_ge
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11853,7 +11770,6 @@ public theorem lr_benderKnuthPrefixMatching_contentColGeq_ge
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_contentTableau_other
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11874,7 +11790,6 @@ public theorem lr_benderKnuthPrefixMatching_contentTableau_other
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_involutive_stembridge
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -11898,7 +11813,6 @@ public theorem lr_benderKnuthPrefixMatching_involutive_stembridge
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_not_isNPartition_iff_exists_misstep
   {N : ℕ}
 -- given
@@ -11911,7 +11825,6 @@ public theorem lr_not_isNPartition_iff_exists_misstep
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_not_isYamanouchi_iff
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -11924,7 +11837,6 @@ public theorem lr_not_isYamanouchi_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_violatorColumns_nonempty_of_not_yamanouchi
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -11940,7 +11852,6 @@ public theorem lr_violatorColumns_nonempty_of_not_yamanouchi
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_misstepSet_nonempty_of_not_partition
   {N : ℕ}
   {α : Fin N → ℕ}
@@ -11954,7 +11865,6 @@ public theorem lr_misstepSet_nonempty_of_not_partition
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_violatorColumn_pos
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -11970,7 +11880,6 @@ public theorem lr_violatorColumn_pos
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_max_violator_succ_isNPartition
   {N : ℕ}
   {lam mu nu : Fin N → ℕ}
@@ -11987,7 +11896,6 @@ public theorem lr_max_violator_succ_isNPartition
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolutionMatching_semistandard
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12007,7 +11915,6 @@ public theorem lr_stembridgeInvolutionMatching_semistandard
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolutionMatching_involutive
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12027,7 +11934,6 @@ public theorem lr_stembridgeInvolutionMatching_involutive
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolutionMatching_contentColGeq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12047,7 +11953,6 @@ public theorem lr_stembridgeInvolutionMatching_contentColGeq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_involutive
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12067,7 +11972,6 @@ public theorem lr_stembridgeInvolution_involutive
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_semistandard
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12087,7 +11991,6 @@ public theorem lr_stembridgeInvolution_semistandard
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_not_yamanouchi
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12107,7 +12010,6 @@ public theorem lr_stembridgeInvolution_not_yamanouchi
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_benderKnuthPrefixMatching_content_swap
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12125,7 +12027,6 @@ public theorem lr_benderKnuthPrefixMatching_content_swap
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_content_transposition
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12143,7 +12044,6 @@ public theorem lr_stembridgeInvolution_content_transposition
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_sign_reversing
   [CommRing R]
   {N : ℕ}
@@ -12162,7 +12062,6 @@ public theorem lr_stembridgeInvolution_sign_reversing
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_fixed_point_implies_alternant_zero
   [CommRing R]
   {N : ℕ}
@@ -12182,7 +12081,6 @@ public theorem lr_stembridgeInvolution_fixed_point_implies_alternant_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeInvolution_no_fixed_points_of_alternant_ne_zero
   [CommRing R]
   {N : ℕ}
@@ -12202,7 +12100,6 @@ public theorem lr_stembridgeInvolution_no_fixed_points_of_alternant_ne_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_skewSchurPoly_isSymmetric
   [CommRing R]
   {N : ℕ}
@@ -12218,7 +12115,6 @@ public theorem lr_skewSchurPoly_isSymmetric
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_mul_skewSchurPoly_eq_sum
   [CommRing R]
   {N : ℕ}
@@ -12235,7 +12131,6 @@ public theorem lr_alternant_mul_skewSchurPoly_eq_sum
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_sum_split
   [CommRing R]
   {N : ℕ}
@@ -12248,7 +12143,6 @@ public theorem lr_alternant_sum_split
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_alternant_sum_non_yamanouchi_eq_zero
   [CommRing R]
   {N : ℕ}
@@ -12265,7 +12159,6 @@ public theorem lr_alternant_sum_non_yamanouchi_eq_zero
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_stembridgeLemma
   [CommRing R]
   {N : ℕ}
@@ -12282,7 +12175,6 @@ public theorem lr_stembridgeLemma
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_tableau_entry_ge_row
   {N : ℕ}
   {lam : Fin N → ℕ}
@@ -12299,7 +12191,6 @@ public theorem lr_tableau_entry_ge_row
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_minimalisticTableau_semistandard
   {N : ℕ}
 -- given
@@ -12312,7 +12203,6 @@ public theorem lr_minimalisticTableau_semistandard
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_minimalisticTableau_yamanouchi
   {N : ℕ}
 -- given
@@ -12326,7 +12216,6 @@ public theorem lr_minimalisticTableau_yamanouchi
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_contentTableau_minimalisticTableau
   {N : ℕ}
 -- given
@@ -12339,7 +12228,6 @@ public theorem lr_contentTableau_minimalisticTableau
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_yamanouchi_rightmost_entry
   {N : ℕ}
   {lam : Fin N → ℕ}
@@ -12357,7 +12245,6 @@ public theorem lr_yamanouchi_rightmost_entry
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_minimalisticTableau_unique
   {N : ℕ}
 -- given
@@ -12373,7 +12260,6 @@ public theorem lr_minimalisticTableau_unique
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_schurPoly_eq_alternant_div
   [CommRing R]
   {N : ℕ}
@@ -12388,7 +12274,6 @@ public theorem lr_schurPoly_eq_alternant_div
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_littlewoodRichardson
   [CommRing R]
   [IsDomain R]
@@ -12406,7 +12291,6 @@ public theorem lr_littlewoodRichardson
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem lr_schurPoly_mul_expansion
   [CommRing R]
   [IsDomain R]
@@ -12423,7 +12307,6 @@ public theorem lr_schurPoly_mul_expansion
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_prod_if_lt_eq_prod_Ioi'
   [CommMonoid α]
   {N : ℕ}
@@ -12437,7 +12320,6 @@ public theorem pv_prod_if_lt_eq_prod_Ioi'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_prod_neg_sub'
   [CommRing R]
   [DecidableEq ι]
@@ -12453,7 +12335,6 @@ public theorem pv_prod_neg_sub'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_vandermonde_eq_prod_Ioi
   [CommRing R]
   {N : ℕ} :
@@ -12465,7 +12346,6 @@ public theorem pv_vandermonde_eq_prod_Ioi
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_prod_prod_neg_sub'
   [CommRing R]
   {N : ℕ} :
@@ -12477,7 +12357,6 @@ public theorem pv_prod_prod_neg_sub'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_vandermonde_eq_signed_det_vandermonde
   [CommRing R]
   {N : ℕ} :
@@ -12489,7 +12368,6 @@ public theorem pv_vandermonde_eq_signed_det_vandermonde
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_alternantMatrix_rho_eq
   [CommRing R]
   {N : ℕ} :
@@ -12501,7 +12379,6 @@ public theorem pv_alternantMatrix_rho_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_det_alternantMatrix_rho
   [CommRing R]
   {N : ℕ} :
@@ -12513,7 +12390,6 @@ public theorem pv_det_alternantMatrix_rho
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_sum_sub_val_eq'
 -- given
   (n : ℕ) :
@@ -12525,7 +12401,6 @@ public theorem pv_sum_sub_val_eq'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_sign_revPerm_eq'
 -- given
   (n : ℕ) :
@@ -12537,7 +12412,6 @@ public theorem pv_sign_revPerm_eq'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_sum_card_Ioi_eq'
 -- given
   (n : ℕ) :
@@ -12549,7 +12423,6 @@ public theorem pv_sum_card_Ioi_eq'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_units_neg_one_pow_coe'
   [CommRing R]
   {N : ℕ}
@@ -12563,7 +12436,6 @@ public theorem pv_units_neg_one_pow_coe'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_mono
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12582,7 +12454,6 @@ public theorem pv_freeKCountUpTo_mono
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpTo_mono
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12601,7 +12472,6 @@ public theorem pv_freeKSuccCountUpTo_mono
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_strictMono_on_freeK
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12625,7 +12495,6 @@ public theorem pv_freeKCountUpTo_strictMono_on_freeK
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_le_freeKCountBefore
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12644,7 +12513,6 @@ public theorem pv_freeKCountUpTo_le_freeKCountBefore
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_le_freeKCount
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12662,7 +12530,6 @@ public theorem pv_freeKCountUpTo_le_freeKCount
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpTo_le_freeKSuccCount
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12680,7 +12547,6 @@ public theorem pv_freeKSuccCountUpTo_le_freeKSuccCount
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_not_unmatched_k_and_unmatched_kSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12701,7 +12567,6 @@ public theorem pv_not_unmatched_k_and_unmatched_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpTo_eq_between_k
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12723,7 +12588,6 @@ public theorem pv_freeKSuccCountUpTo_eq_between_k
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_k_propagates_left
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12746,7 +12610,6 @@ public theorem pv_matched_k_propagates_left
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountBefore_eq_between_kSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12768,7 +12631,6 @@ public theorem pv_freeKCountBefore_eq_between_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_eq_between_kSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12790,7 +12652,6 @@ public theorem pv_freeKCountUpTo_eq_between_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_eq_freeKCount_at_kSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12809,7 +12670,6 @@ public theorem pv_freeKCountUpTo_eq_freeKCount_at_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpTo_eq_zero_at_k
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12828,7 +12688,6 @@ public theorem pv_freeKSuccCountUpTo_eq_zero_at_k
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_kSucc_propagates_right
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12851,7 +12710,6 @@ public theorem pv_matched_kSucc_propagates_right
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_skewYoungDiagram_cell_below_exists'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12871,7 +12729,6 @@ public theorem pv_skewYoungDiagram_cell_below_exists'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_skewYoungDiagram_column_contiguous
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12894,7 +12751,6 @@ public theorem pv_skewYoungDiagram_column_contiguous
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_skewYoungDiagram_adjacent_or_intermediate
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12912,7 +12768,6 @@ public theorem pv_skewYoungDiagram_adjacent_or_intermediate
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_adjacent_k_kSucc_in_column
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12936,7 +12791,6 @@ public theorem pv_adjacent_k_kSucc_in_column
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_adjacent_k_kSucc_implies_forced_k
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12957,7 +12811,6 @@ public theorem pv_adjacent_k_kSucc_implies_forced_k
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_adjacent_k_kSucc_implies_forced_kSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12978,7 +12831,6 @@ public theorem pv_adjacent_k_kSucc_implies_forced_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_adjacent_k_kSucc_not_unmatched
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -12999,7 +12851,6 @@ public theorem pv_adjacent_k_kSucc_not_unmatched
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_no_free_k_left_of_forced_k
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13024,7 +12875,6 @@ public theorem pv_no_free_k_left_of_forced_k
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_unchanged'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13044,7 +12894,6 @@ public theorem pv_benderKnuth_unchanged'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_unmatched_k'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13063,7 +12912,6 @@ public theorem pv_benderKnuth_unmatched_k'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_unmatched_kSucc'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13082,7 +12930,6 @@ public theorem pv_benderKnuth_unmatched_kSucc'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_forced_k'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13101,7 +12948,6 @@ public theorem pv_benderKnuth_forced_k'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_forced_kSucc'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13120,7 +12966,6 @@ public theorem pv_benderKnuth_forced_kSucc'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatched_k_becomes_free_kSucc'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13139,7 +12984,6 @@ public theorem pv_unmatched_k_becomes_free_kSucc'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatched_kSucc_becomes_free_k'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13158,7 +13002,6 @@ public theorem pv_unmatched_kSucc_becomes_free_k'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_matched_k'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13179,7 +13022,6 @@ public theorem pv_benderKnuth_matched_k'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_matched_kSucc'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13200,7 +13042,6 @@ public theorem pv_benderKnuth_matched_kSucc'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedK_partner_spec
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13218,7 +13059,6 @@ public theorem pv_forcedK_partner_spec
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedKSucc_partner_spec
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13236,7 +13076,6 @@ public theorem pv_forcedKSucc_partner_spec
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedK_partner_isForcedKSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13254,7 +13093,6 @@ public theorem pv_forcedK_partner_isForcedKSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedKSucc_partner_isForcedK
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13272,7 +13110,6 @@ public theorem pv_forcedKSucc_partner_isForcedK
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedKSucc_partner_forcedK_partner
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13290,7 +13127,6 @@ public theorem pv_forcedKSucc_partner_forcedK_partner
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedK_partner_forcedKSucc_partner
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13308,7 +13144,6 @@ public theorem pv_forcedK_partner_forcedKSucc_partner
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_eq_k_iff
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13326,7 +13161,6 @@ public theorem pv_benderKnuth_eq_k_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuth_eq_kSucc_iff
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13344,7 +13178,6 @@ public theorem pv_benderKnuth_eq_kSucc_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forced_k_kSucc_bijection
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13360,7 +13193,6 @@ public theorem pv_forced_k_kSucc_bijection
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_notUnmatchedK_eq_union
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13376,7 +13208,6 @@ public theorem pv_notUnmatchedK_eq_union
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_notUnmatchedKSucc_eq_union
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13392,7 +13223,6 @@ public theorem pv_notUnmatchedKSucc_eq_union
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedK_matchedFreeK_disjoint
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13408,7 +13238,6 @@ public theorem pv_forcedK_matchedFreeK_disjoint
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedKSucc_matchedFreeKSucc_disjoint
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13424,7 +13253,6 @@ public theorem pv_forcedKSucc_matchedFreeKSucc_disjoint
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeK_distinct_cols
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13448,7 +13276,6 @@ public theorem pv_freeK_distinct_cols
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeK_col_injective
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13465,7 +13292,6 @@ public theorem pv_freeK_col_injective
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_count_gt_threshold
 -- given
   (m n : ℕ) :
@@ -13477,7 +13303,6 @@ public theorem pv_count_gt_threshold
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_count_le_threshold
 -- given
   (m n : ℕ) :
@@ -13489,7 +13314,6 @@ public theorem pv_count_le_threshold
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_count_le_nth_smallest
 -- given
   (S : Finset ℕ)
@@ -13502,7 +13326,6 @@ public theorem pv_count_le_nth_smallest
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_position_count
 -- given
   (m n : ℕ) :
@@ -13514,7 +13337,6 @@ public theorem pv_matched_position_count
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_filter_card_eq_symm_val
 -- given
   (S : Finset ℕ)
@@ -13527,7 +13349,6 @@ public theorem pv_filter_card_eq_symm_val
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_count_filter_card
 -- given
   (S : Finset ℕ)
@@ -13540,7 +13361,6 @@ public theorem pv_count_filter_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_cols_count
 -- given
   (S : Finset ℕ)
@@ -13553,7 +13373,6 @@ public theorem pv_matched_cols_count
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_kSucc_cols_count
 -- given
   (S : Finset ℕ)
@@ -13566,7 +13385,6 @@ public theorem pv_matched_kSucc_cols_count
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_count_with_column_bijection
   [Fintype α]
   [DecidableEq α]
@@ -13589,7 +13407,6 @@ public theorem pv_count_with_column_bijection
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_cellOfFreeKCol_spec
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13607,7 +13424,6 @@ public theorem pv_cellOfFreeKCol_spec
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCols_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13624,7 +13440,6 @@ public theorem pv_freeKCols_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_eq_filter_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13642,7 +13457,6 @@ public theorem pv_freeKCountUpTo_eq_filter_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_cellOfFreeKSuccCol_spec
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13660,7 +13474,6 @@ public theorem pv_cellOfFreeKSuccCol_spec
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCols_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13677,7 +13490,6 @@ public theorem pv_freeKSuccCols_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpTo_eq_filter_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13695,7 +13507,6 @@ public theorem pv_freeKSuccCountUpTo_eq_filter_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountBefore_eq_freeKCount_at_kSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13715,7 +13526,6 @@ public theorem pv_freeKCountBefore_eq_freeKCount_at_kSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeK_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13732,7 +13542,6 @@ public theorem pv_matchedFreeK_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeKSucc_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13749,7 +13558,6 @@ public theorem pv_matchedFreeKSucc_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatchedFreeK_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13766,7 +13574,6 @@ public theorem pv_unmatchedFreeK_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatchedFreeKSucc_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13783,7 +13590,6 @@ public theorem pv_unmatchedFreeKSucc_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeK_card_eq_matchedFreeKSucc_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13800,7 +13606,6 @@ public theorem pv_matchedFreeK_card_eq_matchedFreeKSucc_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_notUnmatched_k_kSucc_card_eq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13817,7 +13622,6 @@ public theorem pv_notUnmatched_k_kSucc_card_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSucc_in_benderKnuth_iff
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13835,7 +13639,6 @@ public theorem pv_freeKSucc_in_benderKnuth_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSucc_benderKnuth_eq_union
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13853,7 +13656,6 @@ public theorem pv_freeKSucc_benderKnuth_eq_union
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeKSucc_unmatchedFreeK_disjoint
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13870,7 +13672,6 @@ public theorem pv_matchedFreeKSucc_unmatchedFreeK_disjoint
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeK_in_benderKnuth_iff
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13888,7 +13689,6 @@ public theorem pv_freeK_in_benderKnuth_iff
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeK_benderKnuth_eq_union
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13906,7 +13706,6 @@ public theorem pv_freeK_benderKnuth_eq_union
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeK_unmatchedFreeKSucc_disjoint
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13923,7 +13722,6 @@ public theorem pv_matchedFreeK_unmatchedFreeKSucc_disjoint
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCount_benderKnuth
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13941,7 +13739,6 @@ public theorem pv_freeKSuccCount_benderKnuth
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCount_benderKnuth
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13959,7 +13756,6 @@ public theorem pv_freeKCount_benderKnuth
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_eq_freeKCountBefore_succ
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13977,7 +13773,6 @@ public theorem pv_freeKCountUpTo_eq_freeKCountBefore_succ
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpTo_pos
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -13996,7 +13791,6 @@ public theorem pv_freeKSuccCountUpTo_pos
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpTo_after_BK_ge
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14017,7 +13811,6 @@ public theorem pv_freeKCountUpTo_after_BK_ge
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCount_after_BK_eq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14036,7 +13829,6 @@ public theorem pv_freeKSuccCount_after_BK_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeKPrefix_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14054,7 +13846,6 @@ public theorem pv_matchedFreeKPrefix_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatchedFreeKPrefix_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14072,7 +13863,6 @@ public theorem pv_unmatchedFreeKPrefix_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeKSuccPrefix_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14090,7 +13880,6 @@ public theorem pv_matchedFreeKSuccPrefix_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatchedFreeKSuccPrefix_row_card
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14108,7 +13897,6 @@ public theorem pv_unmatchedFreeKSuccPrefix_row_card
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpToPrefix_mono
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14128,7 +13916,6 @@ public theorem pv_freeKCountUpToPrefix_mono
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpToPrefix_mono
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14148,7 +13935,6 @@ public theorem pv_freeKSuccCountUpToPrefix_mono
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountUpToPrefix_le_freeKCountPrefix
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14166,7 +13952,6 @@ public theorem pv_freeKCountUpToPrefix_le_freeKCountPrefix
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountUpToPrefix_le_freeKSuccCountPrefix
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14184,7 +13969,6 @@ public theorem pv_freeKSuccCountUpToPrefix_le_freeKSuccCountPrefix
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_not_unmatched_k_left_of_unmatched_kSucc_prefix
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14206,7 +13990,6 @@ public theorem pv_not_unmatched_k_left_of_unmatched_kSucc_prefix
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_k_propagates_left_prefix
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14229,7 +14012,6 @@ public theorem pv_matched_k_propagates_left_prefix
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_kSucc_propagates_right_prefix
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14252,7 +14034,6 @@ public theorem pv_matched_kSucc_propagates_right_prefix
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_cross_boundary_unmatched_k_not_eq_suffix_k
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14283,7 +14064,6 @@ public theorem pv_cross_boundary_unmatched_k_not_eq_suffix_k
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKCountPrefix_benderKnuthPrefixMatching
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14302,7 +14082,6 @@ public theorem pv_freeKCountPrefix_benderKnuthPrefixMatching
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_freeKSuccCountPrefix_benderKnuthPrefixMatching
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14321,7 +14100,6 @@ public theorem pv_freeKSuccCountPrefix_benderKnuthPrefixMatching
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuthPrefixMatching_unchanged'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14342,7 +14120,6 @@ public theorem pv_benderKnuthPrefixMatching_unchanged'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatched_k_becomes_free_kSucc_prefix'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14362,7 +14139,6 @@ public theorem pv_unmatched_k_becomes_free_kSucc_prefix'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matched_kSucc_stays_kSucc_prefix'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14382,7 +14158,6 @@ public theorem pv_matched_kSucc_stays_kSucc_prefix'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_row_forced_propagates_left'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14405,7 +14180,6 @@ public theorem pv_row_forced_propagates_left'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_skewYoungDiagram_cell_above_exists''
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14425,7 +14199,6 @@ public theorem pv_skewYoungDiagram_cell_above_exists''
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_row_forcedKSucc_propagates_right'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14448,7 +14221,6 @@ public theorem pv_row_forcedKSucc_propagates_right'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuthPrefixMatching_row_weak_stembridge
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14475,7 +14247,6 @@ public theorem pv_benderKnuthPrefixMatching_row_weak_stembridge
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuthPrefixMatching_column_strict
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14498,7 +14269,6 @@ public theorem pv_benderKnuthPrefixMatching_column_strict
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_k_col_lt_kSucc_col
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14519,7 +14289,6 @@ public theorem pv_k_col_lt_kSucc_col
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatchedFreeK_becomes_unmatchedFreeKSucc
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14539,7 +14308,6 @@ public theorem pv_unmatchedFreeK_becomes_unmatchedFreeKSucc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_unmatchedFreeKSucc_becomes_unmatchedFreeK
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14559,7 +14327,6 @@ public theorem pv_unmatchedFreeKSucc_becomes_unmatchedFreeK
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeK_stays_matched
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14582,7 +14349,6 @@ public theorem pv_matchedFreeK_stays_matched
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_matchedFreeKSucc_stays_matched
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14605,7 +14371,6 @@ public theorem pv_matchedFreeKSucc_stays_matched
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_max_violator_pos
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14622,7 +14387,6 @@ public theorem pv_max_violator_pos
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_max_violator_beta_partition
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14640,7 +14404,6 @@ public theorem pv_max_violator_beta_partition
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_max_violator_misstep
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14657,7 +14420,6 @@ public theorem pv_max_violator_misstep
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedK_partner_col_eq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14675,7 +14437,6 @@ public theorem pv_forcedK_partner_col_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forcedKSucc_partner_col_eq
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14693,7 +14454,6 @@ public theorem pv_forcedKSucc_partner_col_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_forced_k_kSucc_prefix_bijection
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14710,7 +14470,6 @@ public theorem pv_forced_k_kSucc_prefix_bijection
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuthPrefixMatching_content_total
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14728,7 +14487,6 @@ public theorem pv_benderKnuthPrefixMatching_content_total
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_benderKnuthPrefixMatching_content_swap'
   {N : ℕ}
   {lam mu : Fin N → ℕ}
@@ -14746,7 +14504,6 @@ public theorem pv_benderKnuthPrefixMatching_content_swap'
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_eq_of_comp_swap_eq
   {N : ℕ}
   {f : Fin N → ℕ}
@@ -14761,7 +14518,6 @@ public theorem pv_eq_of_comp_swap_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_has_repeated_of_comp_swap_eq
   {N : ℕ}
   {f : Fin N → ℕ}
@@ -14777,7 +14533,6 @@ public theorem pv_has_repeated_of_comp_swap_eq
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_comp_add_tuple
   {N : ℕ}
 -- given
@@ -14791,7 +14546,6 @@ public theorem pv_comp_add_tuple
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_rename_xPow
   [CommRing R]
   {N : ℕ}
@@ -14806,7 +14560,6 @@ public theorem pv_rename_xPow
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_swap_of_adjacent_swaps
   [CommRing R]
   {N : ℕ}
@@ -14823,7 +14576,6 @@ public theorem pv_swap_of_adjacent_swaps
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_isSymmetric_of_adjacent_swap_invariant
   [CommRing R]
   {N : ℕ}
@@ -14838,7 +14590,6 @@ public theorem pv_isSymmetric_of_adjacent_swap_invariant
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_sum_xPow_content_comp
   [CommRing R]
   {N : ℕ}
@@ -14855,7 +14606,6 @@ public theorem pv_sum_xPow_content_comp
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_restrictedCellsRow_eq_Ioc
   {N : ℕ}
 -- given
@@ -14871,7 +14621,6 @@ public theorem pv_restrictedCellsRow_eq_Ioc
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_card_restrictedCellsRow
   {N : ℕ}
 -- given
@@ -14887,7 +14636,6 @@ public theorem pv_card_restrictedCellsRow
 /--
 [LittlewoodRichardson](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/LittlewoodRichardson.lean)
 -/
-@[path]
 public theorem pv_contentColGeq_minimalisticTableau
   {N : ℕ}
 -- given

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part3
@@ -25,11 +26,11 @@ open scoped BigOperators
 
 @[simp] theorem hexStrip_finiteRegion_of_superset_verts (M verts : Finset ℂ) (a : ℂ)
     (ha : a ∈ M) (hsub : hexStrip_verts M ⊆ verts) :
-    (hexStrip_finiteRegion_of_superset M verts a ha hsub).verts = verts := rfl
+    (hexStrip_finiteRegion_of_superset M verts a ha hsub).verts = verts := by rfl
 
 @[simp] theorem hexStrip_finiteRegion_of_superset_mids (M verts : Finset ℂ) (a : ℂ)
     (ha : a ∈ M) (hsub : hexStrip_verts M ⊆ verts) :
-    (hexStrip_finiteRegion_of_superset M verts a ha hsub).mids = M := rfl
+    (hexStrip_finiteRegion_of_superset M verts a ha hsub).mids = M := by rfl
 
 
 end StatMech.Universality

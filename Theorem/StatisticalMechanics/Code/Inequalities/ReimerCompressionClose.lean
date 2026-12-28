@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyClose.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part4
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part5
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerEndpointProve.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve.Part2
 open Finset

@@ -16,6 +16,7 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section6
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section8
+public import Structure.AlgebraicTopologyI.NatChainComplex.FunctionNat.All_AddCommGroup.All_Function.All_EqComp
 
 
 public section
@@ -23,15 +24,6 @@ public section
 namespace AlgebraicTopologyI
 
 open AlgebraicTopologyI
-
-/-- A non-negatively graded chain complex: a sequence of abelian groups `X n` for `n : ℕ`
-together with differentials `d : X (n + 1) →+ X n` satisfying `d ∘ d = 0`. This is the
-form most naturally suited to the singular chain complex. -/
-structure NatChainComplex where
-  X : ℕ → Type*
-  instAddCommGroup : ∀ n, AddCommGroup (X n)
-  d : ∀ n, X (n + 1) →+ X n
-  d_comp_d : ∀ n, (d n).comp (d (n + 1)) = 0
 
 attribute [instance] NatChainComplex.instAddCommGroup
 

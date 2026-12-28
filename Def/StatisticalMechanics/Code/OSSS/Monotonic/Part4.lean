@@ -26,6 +26,7 @@ noncomputable def condProbOpen (μ : ConfigSpace E → ℝ) (F : Finset E)
   ∑ ω, (OpenAt e).indicator (fun _ => (1 : ℝ)) ω * condMass μ F η ω
 
 
+@[expose]
 def IsMonotonicMeasure (μ : ConfigSpace E → ℝ) : Prop :=
   ∀ (e : E) (F : Finset E) (ξ ζ : ConfigSpace E), (∀ f ∈ F, ξ f ≤ ζ f) →
     0 < condNorm μ F ξ → 0 < condNorm μ F ζ →

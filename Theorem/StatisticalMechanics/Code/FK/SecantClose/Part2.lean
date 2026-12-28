@@ -1,4 +1,9 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull.Part2
+import all Def.StatisticalMechanics.Code.FK.PressureDiff
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.FK.SecantClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.PressureDiff
 public import Theorem.StatisticalMechanics.Code.FK.TiltSecant.Part2

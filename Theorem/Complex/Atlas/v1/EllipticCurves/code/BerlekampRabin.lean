@@ -1,7 +1,13 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part2
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.Finite.Polynomial
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Div
+public import Def.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part3
+public import Structure.BerlekampRabin.IsIrreducibleFactorization.All_IrreducibleFactors.Eq_Prod_PowFactors_Multiplicities.All_Lt0Multiplicities.All_Imp_NotAssociatedFactorsS
 
 public section
 

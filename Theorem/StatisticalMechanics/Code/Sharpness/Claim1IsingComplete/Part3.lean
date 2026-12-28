@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Claim1IsingFull.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part4

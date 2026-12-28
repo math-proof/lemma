@@ -1,5 +1,15 @@
 module
-public import Structure.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part3
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.Analysis.Convex.Birkhoff
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part2
+public import Structure.Matchings.PartialMatching.SizedMatching.FinsetProdFinS.All_Adj_1_2.All_ImpIn_EdgesImp_ImpEqS.All_ImpIn_EdgesImp_ImpEqS.EqCardEdges
 @[expose] public section
 
 

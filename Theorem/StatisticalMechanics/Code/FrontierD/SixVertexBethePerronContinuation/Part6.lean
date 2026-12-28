@@ -1,4 +1,8 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.Analytic.Uniqueness
@@ -57,14 +61,10 @@ theorem sixVertexAlternatingEvenSector_noAdjacent
       (sixVertexAlternatingEvenSector N n hhalf) := by
   constructor
   · intro k hk
-    simp only [sixVertexSectorPosition_alternatingEven,
-      sixVertexAlternatingEvenEmbedding, OrderEmbedding.coe_ofStrictMono,
-      Fin.val_mk]
+    simp only [sixVertexSectorPosition_alternatingEven_apply_val, Fin.val_mk]
     omega
   · intro hn'
-    simp only [sixVertexSectorPosition_alternatingEven,
-      sixVertexAlternatingEvenEmbedding, OrderEmbedding.coe_ofStrictMono,
-      Fin.val_mk]
+    simp only [sixVertexSectorPosition_alternatingEven_apply_val, Fin.val_mk]
     omega
 
 theorem sixVertexAlternatingOddSector_noAdjacent
@@ -73,14 +73,10 @@ theorem sixVertexAlternatingOddSector_noAdjacent
       (sixVertexAlternatingOddSector N n hhalf) := by
   constructor
   · intro k hk
-    simp only [sixVertexSectorPosition_alternatingOdd,
-      sixVertexAlternatingOddEmbedding, OrderEmbedding.coe_ofStrictMono,
-      Fin.val_mk]
+    simp only [sixVertexSectorPosition_alternatingOdd_apply_val, Fin.val_mk]
     omega
   · intro hn'
-    simp only [sixVertexSectorPosition_alternatingOdd,
-      sixVertexAlternatingOddEmbedding, OrderEmbedding.coe_ofStrictMono,
-      Fin.val_mk]
+    simp only [sixVertexSectorPosition_alternatingOdd_apply_val, Fin.val_mk]
     omega
 
 theorem sixVertexAlternatingEven_disjoint_odd
@@ -101,9 +97,7 @@ theorem sixVertexAlternatingEven_disjoint_odd
   obtain ⟨i, hi⟩ := hzEven'
   obtain ⟨j, hj⟩ := hzOdd'
   have hval := congrArg Fin.val (hi.trans hj.symm)
-  simp only [sixVertexAlternatingEvenEmbedding,
-    sixVertexAlternatingOddEmbedding, OrderEmbedding.coe_ofStrictMono,
-    Fin.val_mk] at hval
+  change 2 * i.val = 2 * j.val + 1 at hval
   omega
 
 
@@ -117,10 +111,7 @@ theorem sixVertexInfinityGraph_adj_alternating
     have hpos := congrArg
       (fun x : SixVertexSector N n => (sixVertexSectorPosition x ⟨0, hn⟩).val)
       heq
-    simp only [sixVertexSectorPosition_alternatingEven,
-      sixVertexSectorPosition_alternatingOdd,
-      sixVertexAlternatingEvenEmbedding, sixVertexAlternatingOddEmbedding,
-      OrderEmbedding.coe_ofStrictMono, Fin.val_mk] at hpos
+    simp only [sixVertexSectorPosition_alternatingEven_apply_val, sixVertexSectorPosition_alternatingOdd_apply_val] at hpos
     omega
   · left
     apply sixVertexForwardInterlaced_of_positions

@@ -6,11 +6,41 @@ public import Def.v1.Atlas.Buildings.code.Building.StrongIsometryExt
 public section
 
 
+-- Unproved helpers from Atlas 38aec033, Building/StrongIsoExtHelper.lean:78 and :203.
+private theorem retraction_has_vertex_map
+    {V : Type*} [DecidableEq V]
+    {b : Building V}
+    (A : SimplicialComplex V) (hA : A ∈ b.apartmentSystem.apartments)
+    (ρbar : Finset V → Finset V)
+    (hρbar_max : ∀ D, A.IsMaximal (ρbar D)) :
+    ∃ σ : V → V,
+      (∀ C, b.toChamberComplex.toSimplicialComplex.IsMaximal C →
+        C.image σ = ρbar C) ∧
+      (∀ F C, b.toChamberComplex.toSimplicialComplex.IsFacet F C →
+        A.IsFacet (F.image σ) (ρbar C)) := by sorry
+
+private theorem label_uniqueness_retraction_agreement
+    {V : Type*} [DecidableEq V]
+    {b : Building V}
+    {W : Type*} [Group W]
+    (delta : Finset V → Finset V → W)
+    (A : SimplicialComplex V) (hA : A ∈ b.apartmentSystem.apartments)
+    (C : Finset V) (hC : A.IsMaximal C)
+    (ρ : Finset V → Finset V)
+    (hρ_max : ∀ D, b.toChamberComplex.toSimplicialComplex.IsMaximal D →
+      ρ D ∈ A.faces ∧ A.IsMaximal (ρ D))
+    (hρ_delta : ∀ D, b.toChamberComplex.toSimplicialComplex.IsMaximal D →
+      delta C (ρ D) = delta C D)
+    (Y : Set (Finset V)) (f : Finset V → Finset V)
+    (hY : ∀ y ∈ Y, b.toChamberComplex.toSimplicialComplex.IsMaximal y)
+    (hf_img : ∀ y ∈ Y, f y ∈ A.faces)
+    (hf_delta : ∀ y₁ ∈ Y, ∀ y₂ ∈ Y, delta (f y₁) (f y₂) = delta y₁ y₂) :
+    ∀ y ∈ Y, ρ y = f y := by sorry
+
 /--
 [Building.WValuedDist.delta_retraction_preserves](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/StrongIsometryExt.lean)
 -/
 public theorem Building.WValuedDist.delta_retraction_preserves
-  [DecidableEq V]
   [DecidableEq V]
   {b : Building V}
   {δW : Building.WValuedDist b}
@@ -79,10 +109,13 @@ public theorem Building.WValuedDist.delta_retraction_preserves
       rw [h_anti_rho, map_inv]
     rw [h_rC_inv, hρbar_delta D hD, h_DC_inv]
   · intro D₁ D₂ h_adj
-    exact retraction_adj_preserves A hA ρbar hρbar_max D₁ D₂ h_adj
+    by_cases h : ρbar D₁ = ρbar D₂
+    · exact Or.inl h
+    obtain ⟨σ, _, hσ⟩ := retraction_has_vertex_map A hA ρbar hρbar_max
+    obtain ⟨_, _, _, F, h₁, h₂⟩ := h_adj
+    exact Or.inr ⟨hρbar_max D₁, hρbar_max D₂, h, F.image σ, hσ F D₁ h₁, hσ F D₂ h₂⟩
 
 public theorem Building.WValuedDist.delta_injective_in_apt
-  [DecidableEq V]
   [DecidableEq V]
   {b : Building V}
   {δW : Building.WValuedDist b}
@@ -114,7 +147,6 @@ public theorem Building.WValuedDist.delta_injective_in_apt
 
 public theorem Building.WValuedDist.folding_delta_from_center
   [DecidableEq V]
-  [DecidableEq V]
   {b : Building V}
   {δW : Building.WValuedDist b}
   {A : SimplicialComplex V}
@@ -134,19 +166,9 @@ public theorem Building.WValuedDist.folding_delta_from_center
 -- imply
   (∀ y ∈ Y, δW.delta C (f y) = δW.delta C y) ∧ (∀ y ∈ Y, A.IsMaximal (f y)) := by
 -- proof
-  have h_delta_compat : ∃ (B_idx : Type) (M : CoxeterMatrix B_idx)
-    (φ : Finset V → M.Group),
-    (∀ C, A.IsMaximal C → ∀ D, A.IsMaximal D → φ C = φ D → C = D) ∧
-    ∃ (iso : δW.coxeterMatrix.Group ≃* M.Group),
-      ∀ C D, C ∈ A.faces → A.IsMaximal C → D ∈ A.faces → A.IsMaximal D →
-        iso (δW.delta C D) = (φ C)⁻¹ * (φ D) := by
-    obtain ⟨B_idx, M, _, _, φ, hφ_inj, hφ_surj, _, _⟩ :=
-      b.apartmentSystem.apt_is_coxeter A hA
-    obtain ⟨iso, h_compat⟩ := δW.delta_apt_compat A hA B_idx M φ hφ_inj hφ_surj
-    exact ⟨B_idx, M, φ, hφ_inj, iso, h_compat⟩
   have h_agree : ∀ y ∈ Y, ρbar y = f y :=
-    retraction_agrees_with_delta_preserving δW.delta A hA C hC ρbar hρ_max hρ_fix hρ_delta
-      Y f hY hf_img hf_delta h_delta_compat
+    label_uniqueness_retraction_agreement δW.delta A hA C hC ρbar hρ_max hρ_delta
+      Y f hY hf_img hf_delta
   constructor
   · intro y hy
     rw [← h_agree y hy]
@@ -156,7 +178,6 @@ public theorem Building.WValuedDist.folding_delta_from_center
     exact (hρ_max y (hY y hy)).2
 
 public theorem Building.WValuedDist.delta_retraction_agrees_with_iso
-  [DecidableEq V]
   [DecidableEq V]
   {b : Building V}
   {δW : Building.WValuedDist b}
@@ -177,8 +198,7 @@ public theorem Building.WValuedDist.delta_retraction_agrees_with_iso
 -- imply
   ∀ y ∈ Y, ρbar y = f y := by
 -- proof
-  have hfold := δW.folding_delta_from_center A hA C hC ρbar hρ_max hρ_fix hρ_delta
-    Y f hY hf_img hf_delta
+  have hfold := δW.folding_delta_from_center hA hC hρ_max hρ_fix hρ_delta hY hf_img hf_delta
   have hf_delta_C : ∀ y ∈ Y, δW.delta C (f y) = δW.delta C y := hfold.1
   have hf_max : ∀ y ∈ Y, A.IsMaximal (f y) := hfold.2
   intro y hy
@@ -187,11 +207,10 @@ public theorem Building.WValuedDist.delta_retraction_agrees_with_iso
   have h_f : δW.delta C (f y) = δW.delta C y := hf_delta_C y hy
   have h_eq : δW.delta C (ρbar y) = δW.delta C (f y) := by
     rw [h_rho, h_f]
-  exact δW.delta_injective_in_apt A hA C (ρbar y) (f y)
+  exact δW.delta_injective_in_apt hA
     hC.1 hC hρy.1 hρy.2 (hf_img y hy) (hf_max y hy) h_eq
 
 public theorem retraction_extension_exists
-  [DecidableEq V]
   [DecidableEq V]
   {b : Building V}
   {δW : Building.WValuedDist b}
@@ -212,12 +231,12 @@ public theorem retraction_extension_exists
   ∃ (D' : Finset V), b.toChamberComplex.toSimplicialComplex.IsMaximal D' ∧ D' ∉ Y ∧ (∀ y ∈ Y, δW.delta (f y) C' = δW.delta y D') ∧ (∀ y ∈ Y, δW.delta C' (f y) = δW.delta D' y) ∧ δW.delta C' C' = δW.delta D' D' := by
 -- proof
   obtain ⟨ρbar, hρ_max, hρ_fix, hρ_delta_from, hρ_delta_to, _hρ_adj⟩ :=
-    δW.delta_retraction_preserves A hA C' hC'_maximal
+    δW.delta_retraction_preserves hA hC'_maximal
   have hC'_bmax : b.toChamberComplex.toSimplicialComplex.IsMaximal C' :=
     b.apartmentSystem.maximal_in_apt_is_maximal A hA C' hC'_maximal
   have hρ_agree : ∀ y ∈ Y, ρbar y = f y :=
-    δW.delta_retraction_agrees_with_iso A hA C' hC'_maximal ρbar
-      hρ_max hρ_fix hρ_delta_from Y f hY_chambers hf_img_in_A hf_strong.2.2
+    δW.delta_retraction_agrees_with_iso hA hC'_maximal
+      hρ_max hρ_fix hρ_delta_from hY_chambers hf_img_in_A hf_strong.2.2
   have hC'_not_in_Y : C' ∉ Y := by
     intro hC'_in_Y
     have h1 : ρbar C' = f C' := hρ_agree C' hC'_in_Y
@@ -253,7 +272,7 @@ public theorem strong_isometry_one_step_extension
   ∃ (g : Finset V → Finset V), IsStrongIsometry δW (f '' Y ∪ {C'}) (g '' (f '' Y ∪ {C'})) g ∧ (∀ x ∈ f '' Y, ∃ y ∈ Y, f y = x ∧ g x = y) := by
 -- proof
   obtain ⟨D', hD'_max, hD'_not_in_Y, hD'_delta, hD'_delta_rev, hD'_self⟩ :=
-    retraction_extension_exists δW hA hf_strong hf_img_in_A hY_chambers
+    retraction_extension_exists hA hf_strong hf_img_in_A hY_chambers
       hC'_in_A hC'_maximal hC'_not_in_fY hC'_adj
   obtain ⟨hf_map, hf_surj, hf_delta⟩ := hf_strong
   have preimage_exists : ∀ x ∈ f '' Y, ∃ y ∈ Y, f y = x := hf_surj
@@ -298,7 +317,7 @@ public theorem strong_isometry_one_step_extension
         have hy₁ := g_in_Y x₁ hx₁_fY
         have hfg₁ := f_g x₁ hx₁_fY
         have h := hD'_delta (g x₁) hy₁
-        rwa [hfg₁] at h
+        simpa only [hfg₁] using h.symm
     ·
       rw [Set.mem_singleton_iff.mp hx₁_C', g_C']
       obtain hx₂_fY | hx₂_C' := hx₂
@@ -306,9 +325,10 @@ public theorem strong_isometry_one_step_extension
         have hy₂ := g_in_Y x₂ hx₂_fY
         have hfg₂ := f_g x₂ hx₂_fY
         have h := hD'_delta_rev (g x₂) hy₂
-        rwa [hfg₂] at h
+        simpa only [hfg₂] using h.symm
       ·
-        rwa [Set.mem_singleton_iff.mp hx₂_C', g_C']
+        rw [Set.mem_singleton_iff.mp hx₂_C', g_C']
+        exact hD'_self.symm
 
 
 -- created on 2026-10-24

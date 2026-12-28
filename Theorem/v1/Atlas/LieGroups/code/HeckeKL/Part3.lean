@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.LieGroups.code.HeckeKL.Part6
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Algebra.MonoidAlgebra.Defs
@@ -25,8 +26,6 @@ open Polynomial
 
 attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
   CoxeterGroupData.decEq
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
 
 attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
 

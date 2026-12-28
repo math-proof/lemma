@@ -21,14 +21,30 @@ attribute [instance] KernelAutData.field_top KernelAutData.field_bot KernelAutDa
 
 /-- Translation pullback restricted to $\ker\varphi_{\mathrm{hom}}$, viewed as an additive
 homomorphism into `Additive (RingAut FunctionField)`. -/
-def translationPullbackHomOnKer :
+def KernelAutData.translationPullbackHomOnKer
+    {F : Type*} [Field F] [DecidableEq F]
+    {W₁ W₂ : WeierstrassCurve F} [W₁.IsElliptic] [W₂.IsElliptic]
+    {φ_hom : W₁.toAffine.Point →+ W₂.toAffine.Point}
+    (data : KernelAutData φ_hom) :
     φ_hom.ker →+ Additive (RingAut data.FunctionField) where
   toFun P := Additive.ofMul (data.translationPullback P.val)
   map_zero' := by
     simp only [AddSubgroup.coe_zero]
-    exact congrArg Additive.ofMul data.translationPullback_zero
+    apply congrArg Additive.ofMul
+    ext f : 1
+    apply data.eval_ext
+    intro R
+    rw [data.eval_translationPullback, add_zero]
+    rfl
   map_add' P Q := by
     simp only [AddSubgroup.coe_add]
-    exact congrArg Additive.ofMul (data.translation_comp_pullback P.val Q.val)
+    apply congrArg Additive.ofMul
+    ext f : 1
+    apply data.eval_ext
+    intro R
+    change data.eval (data.translationPullback (P.val + Q.val) f) R =
+      data.eval ((data.translationPullback P.val * data.translationPullback Q.val) f) R
+    rw [data.eval_translationPullback, RingAut.mul_apply, data.eval_translationPullback,
+      data.eval_translationPullback, add_assoc]
 
 end EllipticCurveIsogeny

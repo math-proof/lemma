@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompressionClose.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerIterationClose.Part4
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose

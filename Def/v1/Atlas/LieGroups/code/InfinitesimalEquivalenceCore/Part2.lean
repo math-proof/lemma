@@ -6,7 +6,8 @@ public import Lemma.Submodule.EqContinuousLinearEquivOfBijective.of.Bijective
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
 public import Mathlib.Analysis.InnerProductSpace.Completion
 public import Mathlib.Analysis.Normed.Module.Completion
-public import Structure.v1.Atlas.LieGroups.code.InfinitesimalEquivalenceCore.Part2
+public import Def.v1.Atlas.LieGroups.code.InfinitesimalEquivalenceCore
+public import Structure.GKModule.IsUnitary.Function_Function_Complex.All_Eq_StarRingEndComplexForm.All_Le0ReForm.All_ImpEqS_0.All_ImpNe_0Lt_ReForm.All_EqFormS.All_EqAddFormS
 
 
 public section

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexFKStarTriangle
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKExternalWeight
 public import Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part3
 open Finset

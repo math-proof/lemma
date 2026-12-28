@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TranslationCofinal
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
 public import Def.StatisticalMechanics.Code.FK.TranslationCofinal
@@ -28,7 +29,7 @@ open StatMech.Lattice StatMech.IsingFK ConfigSpace
 variable {d : ℕ}
 
 
-@[simp] theorem fktc_translate_apply (v x : Site d) : fktc_translate v x = x + v := rfl
+@[simp] theorem fktc_translate_apply (v x : Site d) : fktc_translate v x = x + v := by rfl
 
 
 theorem fktc_translate_adj (v : Site d) (x y : Site d) :

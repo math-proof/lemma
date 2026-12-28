@@ -17,7 +17,8 @@ public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.BilinearForms
 public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.IsometryGroups.Part3
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.Oriflamme.Part5
-public import Structure.v1.Atlas.Buildings.code.Building.AffineIsometryGroups.StrongTransitivity.Part4
+public import Def.v1.Atlas.Buildings.code.Building.AffineIsometryGroups.StrongTransitivity.Part3
+public import Structure.AffineIsometryBuilding.SingleOriflammeComplex.SetFinsetOLattice.All_IsSingleOriflammeVertex.All_SingleOriflammeIncidence.All_Function_FunctionNonempty_In_Simplices
 
 @[expose] public section
 

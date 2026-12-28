@@ -13,10 +13,10 @@ public import Theorem.v1.Atlas.AlgebraicGeometryI.code.WeilDivisor
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.PicardGroup
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.CohomologyPicard
 public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec14DivisorsPicard
-open AlgebraicGeometry CategoryTheory
-
-
+import all Def.v1.Atlas.AlgebraicGeometryI.code.Lec14DivisorsPicard
+open AlgebraicGeometry Scheme
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec14DivisorsPicard.lean -/
 /-
@@ -33,15 +33,16 @@ universe u
 namespace Lec14DivisorsPicard
 
 section DivisorDegree
+variable {Y : Type*} [DecidableEq Y]
 
 /-- The degree of the zero divisor is `0`. -/
-theorem weilDivisorDegree_zero {Y : Type*} [DecidableEq Y] :
-    weilDivisorDegree (0 : WeilDivisor.Group Y) = 0 := by
+theorem weilDivisorDegree_zero :
+  weilDivisorDegree (0 : WeilDivisor.Group Y) = 0 := by
   simp [weilDivisorDegree, Finsupp.sum]
 
 /-- The degree map is additive: `deg(D₁ + D₂) = deg(D₁) + deg(D₂)`. -/
-theorem weilDivisorDegree_add {Y : Type*} [DecidableEq Y] (D₁ D₂ : WeilDivisor.Group Y) :
-    weilDivisorDegree (D₁ + D₂) = weilDivisorDegree D₁ + weilDivisorDegree D₂ := by
+theorem weilDivisorDegree_add (D₁ D₂ : WeilDivisor.Group Y) :
+  weilDivisorDegree (D₁ + D₂) = weilDivisorDegree D₁ + weilDivisorDegree D₂ := by
   simp only [weilDivisorDegree]
   rw [Finsupp.sum_add_index (by simp) (by intros; ring)]
 

@@ -4,7 +4,8 @@ public import Def.v1.Atlas.Buildings.code.CoxeterGroup.TypeACoxeterSystem.Part2
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.TypeAInjectivityHelper
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.SignedPermGroup.Part2
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.TypeCInjectivityHelper
-public import Instance.v1.Atlas.Buildings.code.CoxeterGroup.SevenFamilies.Part2
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.SevenFamilies.Part2
+public import Instance.Decidable.AffinDCond
 
 
 public section

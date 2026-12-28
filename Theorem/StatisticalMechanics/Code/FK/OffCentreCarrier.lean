@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoundaryInfluenceDecay
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.BoundaryInfluenceDecay.Part2
 open MeasureTheory Filter Topology SimpleGraph Set

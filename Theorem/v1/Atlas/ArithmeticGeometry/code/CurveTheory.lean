@@ -13,7 +13,8 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
-public import Structure.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part2
+public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory
+public import Structure.ArithmeticGeometry.MorphismToProj.RationalMapToProj.ExtendsMorphismToRationalMap
 
 public section
 

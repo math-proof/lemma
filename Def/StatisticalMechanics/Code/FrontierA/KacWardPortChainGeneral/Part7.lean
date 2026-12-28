@@ -21,6 +21,7 @@ namespace StatMech.FrontierA
 open SimpleGraph Finset
 
 
+@[expose]
 def KWOrderedExternalSplitDart
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (order : KWPortOrder G) :=

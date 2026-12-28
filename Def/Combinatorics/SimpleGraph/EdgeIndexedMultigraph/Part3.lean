@@ -26,6 +26,7 @@ namespace EdgeIndexedMultigraph
 variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
 
 /-- Keep the edge-index vertices from a list in the incidence subdivision. -/
+@[expose]
 def edgeProjection : List (V ⊕ E) → List E
   | [] => []
   | Sum.inl _ :: l => edgeProjection l

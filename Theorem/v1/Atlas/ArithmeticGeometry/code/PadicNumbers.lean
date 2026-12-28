@@ -15,7 +15,9 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib
-public import Structure.v1.Atlas.ArithmeticGeometry.code.PadicNumbers.Part3
+public import Def.v1.Atlas.ArithmeticGeometry.code.PadicNumbers.Part3
+public import Instance.CommRing.InverseLimitRingZmodRingInverseSystem
+public import Structure.DiscreteValuation.Function_WithTopInt.All_IffEqS.All_EqVal_AddValS.All_LeMin_Val_ValAdd
 public import Instance.CoeFun.DiscreteValuation.Fun_Function_WithTopInt
 
 public section

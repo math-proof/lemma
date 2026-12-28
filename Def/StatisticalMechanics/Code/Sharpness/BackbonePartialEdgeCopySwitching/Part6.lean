@@ -32,6 +32,7 @@ open RandomCurrent
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def Fiber (m : G.edgeFinset -> Nat) (A : Finset V)
     (Q : Finset (FluxEdgeCopy.Copy G m) -> Prop) :=
   {S : Finset (FluxEdgeCopy.Copy G m) //

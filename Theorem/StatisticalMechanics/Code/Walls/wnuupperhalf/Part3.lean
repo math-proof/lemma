@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.wndwinding
+import all Def.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part6
+import all Def.StatisticalMechanics.Code.Lattice.GaussBonnet.Part2
+import all Def.StatisticalMechanics.Code.Lattice.GaussBonnet.Part4
+import all Def.StatisticalMechanics.Code.Walls.wndwinding.Part2
+import all Def.StatisticalMechanics.Code.Walls.wndwinding.Part3
+import all Def.StatisticalMechanics.Code.Walls.wnuupperhalf
+import all Def.StatisticalMechanics.Code.Walls.wnuupperhalf.Part2
+import all Def.StatisticalMechanics.Code.Walls.wnuupperhalf.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8

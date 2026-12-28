@@ -1,7 +1,10 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeAtSafety.lean -/
 
 module
-public import Structure.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part3
+public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part7
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part5
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MovementTraceSafe.EqFuelExhaustedTraceExecutionFalse.EqPushDepthsTraceExecution.allAccessesInBounds.tempPayloadAccessesLive
 public import Def.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.MergeAt.Part3
 public import Structure.CPythonListsort.MergeAtStableFrame.EqListlenS.EqBasekeysS.EqSizeSEntriesData.EqHasValuesSA.EqKeyCompareS.EqMrCurrentS.EqMrES.EqMrMaskS

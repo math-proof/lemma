@@ -30,8 +30,8 @@ namespace ChamberComplex
 /-- Two chambers $C, D$ are *separated by a wall* if some reversible folding places them on
 opposite sides. -/
 def SeparatedByWall (K : ChamberComplex V) (C D : Finset V) : Prop :=
-  ∃ rf : ReversibleFolding K,
-    OppositeSides rf.f C D
+  ∃ rf : Folding.ReversibleFolding K,
+    Folding.ReversibleFolding.OppositeSides rf.f C D
 
 /-- $K$ is a *Coxeter complex*: it carries a bijective labelling $\varphi : \text{chambers} \to W$
 into a Coxeter group $W$ such that adjacency corresponds to right multiplication by a simple
@@ -58,7 +58,7 @@ swapping them as boundary chambers of the wall. -/
 def HasSufficientReversibleFoldings (K : ChamberComplex V) : Prop :=
   ∀ C D : Finset V,
     K.toSimplicialComplex.Adjacent C D →
-    ∃ (rf : ReversibleFolding K),
+    ∃ (rf : Folding.ReversibleFolding K),
       C.image rf.f.morph.toFun = C ∧ D.image rf.f.morph.toFun = C ∧
       D.image rf.g.morph.toFun = D ∧ C.image rf.g.morph.toFun = D
 

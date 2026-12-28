@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part2
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
@@ -35,7 +39,7 @@ theorem ivp2_Kcgf_hasDerivAt (w a : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hpos : 
     HasDerivAt (ivp2_Kcgf w a) (ivp2_S1 w a t / ivp2_Ssum w a t) t := by
   have hS := ivp2_Ssum_hasDerivAt w a t
   have := hS.log (ivp2_Ssum_pos w a hw hpos t).ne'
-  convert this using 1
+  exact this
 
 theorem ivp2_deriv_Kcgf (w a : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hpos : ∃ i, 0 < w i) :
     deriv (ivp2_Kcgf w a) = fun t => ivp2_S1 w a t / ivp2_Ssum w a t := by

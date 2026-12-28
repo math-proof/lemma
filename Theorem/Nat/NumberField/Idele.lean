@@ -2,7 +2,9 @@ module
 import all Def.NumberTheory.NumberField.Idele.Part4
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.NumberTheory.NumberField.Idele.Part2
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.Topology.Algebra.Group.Units
+public import Abbrev.NumberField.TypeMax.Type.Type
 open scoped RestrictedProduct NumberField.AdeleRing
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion AbsoluteValue.Completion IsDedekindDomain
 open NumberField

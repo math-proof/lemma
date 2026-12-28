@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
 public import Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
@@ -29,7 +30,7 @@ variable {d : ℕ}
 
 
 @[simp] theorem fvs_transEquiv_val (d m : ℕ) (v : Site d) (x : boxVerts d m) :
-    (fvs_transEquiv d m v x : Site d) = (x : Site d) + v := rfl
+    (fvs_transEquiv d m v x : Site d) = (x : Site d) + v := by rfl
 
 
 end FK

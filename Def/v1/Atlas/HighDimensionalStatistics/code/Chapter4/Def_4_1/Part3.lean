@@ -13,7 +13,8 @@ module
 public import Mathlib
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_2
 public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
-public import Structure.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Def_4_1.Part2
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Def_4_1.Part2
+public import Structure.SVD.Nat.Le_Min.FunctionFin_Real.FunctionFin_Function_Real.FunctionFin_Function_Real.All_Le0U3A3val
 
 @[expose] public section
 

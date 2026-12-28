@@ -25,6 +25,104 @@ namespace MathlibExt.Combinatorics.SimpleGraph.KneserLovaszWanted
 
 open Finset
 
+private theorem knNegLabel_invol_apply {n : ℕ} (l : Bool × Fin n) :
+    knNegLabel (knNegLabel l) = l := by
+  classical
+  obtain ⟨b, i⟩ := l
+  cases b <;> rfl
+
+private theorem knMem_subset_top {n : ℕ} (σ : Finset (Finset (Bool × Fin n)))
+    {x : Finset (Bool × Fin n)} (hx : x ∈ σ) : x ⊆ knTop σ := by
+  classical
+  have h := Finset.le_sup (s := σ) (f := id) hx
+  simpa [knTop] using h
+
+private theorem knTop_sup_le {n : ℕ} (σ : Finset (Finset (Bool × Fin n)))
+    {m : Finset (Bool × Fin n)} (h : ∀ x ∈ σ, x ⊆ m) : knTop σ ⊆ m := by
+  classical
+  have h2 : σ.sup id ≤ m := by
+    rw [Finset.sup_le_iff]
+    intro b hb
+    simpa using h b hb
+  simpa [knTop] using h2
+
+private theorem knChain_top_mem {n : ℕ} (σ : Finset (Finset (Bool × Fin n)))
+    (h : knChain σ) : knTop σ ∈ σ := by
+  classical
+  obtain ⟨hne, _, hchain⟩ := h
+  obtain ⟨m, hmσ, hmax⟩ := Finset.exists_max_image σ Finset.card hne
+  have hsub : ∀ x ∈ σ, x ⊆ m := by
+    intro x hx
+    obtain hsub | hsub := hchain x hx m hmσ
+    · exact hsub
+    · have hle : x.card ≤ m.card := hmax x hx
+      have hme : m = x := Finset.eq_of_subset_of_card_le hsub hle
+      subst hme
+      exact Subset.rfl
+  have htop : knTop σ = m := by
+    apply le_antisymm
+    · exact knTop_sup_le σ hsub
+    · exact knMem_subset_top σ hmσ
+  rwa [htop]
+
+private theorem knMem_negCell {n : ℕ} {x : Finset (Bool × Fin n)} {l : Bool × Fin n} :
+    l ∈ knNegCell x ↔ ∃ m ∈ x, knNegLabel m = l := by
+  classical
+  simp [knNegCell, knNegLabelEmb]
+
+private theorem knNegLabel_mem_negCell {n : ℕ} {x : Finset (Bool × Fin n)}
+    {m : Bool × Fin n} (hm : m ∈ x) : knNegLabel m ∈ knNegCell x := by
+  classical
+  rw [knMem_negCell]
+  exact ⟨m, hm, rfl⟩
+
+private theorem knNegCell_invol {n : ℕ} (x : Finset (Bool × Fin n)) :
+    knNegCell (knNegCell x) = x := by
+  classical
+  ext l
+  simp only [knMem_negCell]
+  constructor
+  · rintro ⟨m, hm, hml⟩
+    obtain ⟨m', hm', hm'm⟩ := hm
+    have hme : m' = l := by
+      have h1 : knNegLabel (knNegLabel m') = knNegLabel m :=
+        congrArg knNegLabel hm'm
+      rwa [knNegLabel_invol_apply, hml] at h1
+    rwa [← hme]
+  · intro hl
+    exact ⟨knNegLabel l, ⟨l, hl, rfl⟩, knNegLabel_invol_apply l⟩
+
+private theorem knNegCell_injective {n : ℕ} :
+    Function.Injective (@knNegCell n) :=
+  Function.Involutive.injective (fun x => knNegCell_invol x)
+
+private theorem knNegCell_mono {n : ℕ} {x y : Finset (Bool × Fin n)}
+    (h : x ⊆ y) : knNegCell x ⊆ knNegCell y := by
+  classical
+  intro l hl
+  obtain ⟨m, hm, hml⟩ := knMem_negCell.mp hl
+  rw [← hml]
+  exact knNegLabel_mem_negCell (h hm)
+
+private theorem knNegTop {n : ℕ} (σ : Finset (Finset (Bool × Fin n)))
+    (h : knChain σ) :
+    knTop (σ.image knNegCell) = knNegCell (knTop σ) := by
+  classical
+  apply le_antisymm
+  · apply knTop_sup_le
+    intro y hy
+    obtain ⟨x, hx, hxy⟩ := Finset.mem_image.mp hy
+    rw [← hxy]
+    exact knNegCell_mono (knMem_subset_top σ hx)
+  · have hmem : knNegCell (knTop σ) ∈ σ.image knNegCell :=
+    Finset.mem_image.mpr ⟨knTop σ, knChain_top_mem σ h, rfl⟩
+    exact knMem_subset_top _ hmem
+
+private theorem knNegCell_card {n : ℕ} (x : Finset (Bool × Fin n)) :
+    (knNegCell x).card = x.card := by
+  classical
+  simp [knNegCell]
+
 theorem knNegCell_consistent {n : ℕ} {x : Finset (Bool × Fin n)}
     (hcons : knConsistent x) : knConsistent (knNegCell x) := by
   classical

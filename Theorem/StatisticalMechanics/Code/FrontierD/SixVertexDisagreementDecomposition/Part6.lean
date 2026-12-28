@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part3
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part6
@@ -226,7 +235,7 @@ theorem sixVertexLexDisagreementComponentSwitch_ice
           (sixVertexLexDisagreementComponentMask T omega eta h) v d
         · rfl
         · exact False.elim (hactive ⟨d, hm⟩)
-      simpa [sixVertexLocalSwapMask, hzero] using
+      simpa [SixVertexLocalIncomingPattern.Ice, sixVertexLocalSwapMask, hzero] using
         (sixVertexLocalIncomingPattern_ice omega homega v)
   · rw [← sixVertexLocalIncomingPattern_count]
     have hpair := sixVertexTorusLocalIncomingPattern_pairSwitch
@@ -254,7 +263,7 @@ theorem sixVertexLexDisagreementComponentSwitch_ice
           (sixVertexLexDisagreementComponentMask T omega eta h) v d
         · rfl
         · exact False.elim (hactive ⟨d, hm⟩)
-      simpa [sixVertexLocalSwapMask, hzero] using
+      simpa [SixVertexLocalIncomingPattern.Ice, sixVertexLocalSwapMask, hzero] using
         (sixVertexLocalIncomingPattern_ice eta heta v)
 
 

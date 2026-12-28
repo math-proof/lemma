@@ -29,7 +29,9 @@ public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Structure.v1.Atlas.EllipticCurves.code.ModularForms.Part2
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.FermatsLastTheorem
+public import Def.v1.Atlas.EllipticCurves.code.ModularForms.Part2
+public import Structure.MinimalModel.IsMinimalModel.IsModelFor.All_FunctionIsModelFor
 open scoped CongruenceSubgroup MatrixGroups ModularForm Topology Manifold
 
 noncomputable section

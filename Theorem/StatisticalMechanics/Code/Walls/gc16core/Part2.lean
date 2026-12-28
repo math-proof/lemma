@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.TwoReplicaWeighted
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Walls.gc16core.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc15core.Part5
@@ -59,8 +62,8 @@ theorem gc16_inner_eq_splitWeightedSum (β : ℝ) (J : Sym2 V → ℝ)
     by_cases he : e ∈ S.edgeFinset <;> simp [he]
   rw [hsub]
   by_cases hA : sources S (ofEdgeFun S K₁.1) = A
-  · rw [if_pos hA, if_pos hA, one_mul]
-  · rw [if_neg hA, if_neg hA, zero_mul]
+  · simp [hA]
+  · simp [hA]
 
 
 end StatMech.Walls

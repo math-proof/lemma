@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part4
+import all Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.PlusStateTI.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsSimplexUncond
 public import Def.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part5
@@ -50,7 +53,7 @@ theorem pstc_decayFun_plus_eq (β h : ℝ) (g : Multiplicative (Site d)) (φ : �
       = fun n =>
         (∫ x, f x ∂((plusMeasure d (φ n) β h : ProbabilityMeasure _) : Measure _))
           - (∫ x, f (shift g x)
-              ∂((plusMeasure d (φ n) β h : ProbabilityMeasure _) : Measure _)) := rfl
+              ∂((plusMeasure d (φ n) β h : ProbabilityMeasure _) : Measure _)) := by funext n; rfl
 
 
 theorem pstc_decayFun_minus_eq (β h : ℝ) (g : Multiplicative (Site d)) (φ : ℕ → ℕ)
@@ -59,7 +62,7 @@ theorem pstc_decayFun_minus_eq (β h : ℝ) (g : Multiplicative (Site d)) (φ : 
       = fun n =>
         (∫ x, f x ∂((minusMeasure d (φ n) β h : ProbabilityMeasure _) : Measure _))
           - (∫ x, f (shift g x)
-              ∂((minusMeasure d (φ n) β h : ProbabilityMeasure _) : Measure _)) := rfl
+              ∂((minusMeasure d (φ n) β h : ProbabilityMeasure _) : Measure _)) := by funext n; rfl
 
 
 end Ising

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialDualPrefactor.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardRibbonIdentification.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierA.SimpleGraphCellularRibbonEmbedding.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.IsoradialDualPrefactor.Part3
@@ -34,7 +35,7 @@ theorem dualBoundaryCharacter_reverse
     (F : Finset E) (boundary : Fin (R.dualRibbonSystem.boundaryComponents F)) :
     R.dualBoundaryCharacter character F boundary =
       (character Fᶜ
-        (R.dualBoundaryIdentification.boundaryEquiv F boundary))⁻¹ := rfl
+        (R.dualBoundaryIdentification.boundaryEquiv F boundary))⁻¹ := by rfl
 
 end RibbonPermutationSystem
 

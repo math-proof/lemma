@@ -1,4 +1,10 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardFormanTerm
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardFormanTerm.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part17
 public import Def.StatisticalMechanics.Code.FrontierA.IsoradialKacWardFormanTerm.Part2
 
@@ -70,7 +76,9 @@ theorem finiteCRSF_nonfixed_product_reindex
         -conductance v (next v) * transport v (next v) := by
   rw [show (Finset.univ.filter fun v => S.ambientPerm v ≠ v) =
       S.carrier by
-    simpa [Equiv.Perm.mem_support] using S.ambientPerm_support]
+    rw [← S.ambientPerm_support]
+    ext v
+    simp [Equiv.Perm.mem_support]]
   rw [S.ambientPerm.prod_comp' S.carrier
     (fun v w => -conductance v w * transport v w)]
   · apply Finset.prod_congr rfl

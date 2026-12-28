@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part3
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part2
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part3
+import all Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part4
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.GrandCoupling.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.LindebergTree.Part6
 public import Def.StatisticalMechanics.Code.OSSS.GrandCouplingAssembly.Part4
@@ -64,9 +74,9 @@ lemma selMap_measurePreserving (n s : ℕ) :
         ((Measure.pi (fun _ : Fin n => unitMeasure)).prod (Measure.pi (fun _ : Fin n => unitMeasure)))
         (Measure.pi (fun _ : Fin n => unitMeasure)) := measurePreserving_fst
     have := hfst.comp hsum
-    convert this using 1
+    exact this
   have := (hproj.comp hperm).comp hcombine
-  convert this using 1
+  exact this
 
 
 theorem integral_g_codeMap_Wt (μ : ConfigSpace E → ℝ) (hpos : ∀ ω, 0 < μ ω)

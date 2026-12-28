@@ -22,7 +22,7 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-variable (k : Type*) [Field k]
+variable {k : Type*} [Field k]
 
 
 section Corollary1217
@@ -46,12 +46,14 @@ def IsDefinedOver {n : ℕ} (Z : Set (Fin n → AlgebraicClosure k)) : Prop :=
       (idealOverK Z)
 
 /-- The affine coordinate ring $k[Z] = k[x_1, \ldots, x_n] / I_k(Z)$ over the base field. -/
+@[expose]
 noncomputable def AffineCoordinateRing {n : ℕ}
     (Z : Set (Fin n → AlgebraicClosure k)) :=
   MvPolynomial (Fin n) k ⧸ idealOverK Z
 
 /-- The affine coordinate ring $\overline{k}[Z] = \overline{k}[x_1, \ldots, x_n] / I(Z)$ over
 the algebraic closure. -/
+@[expose]
 def AffineCoordinateRingBar {n : ℕ}
     (Z : Set (Fin n → AlgebraicClosure k)) :=
   MvPolynomial (Fin n) (AlgebraicClosure k) ⧸ idealOfAlgebraicSet Z

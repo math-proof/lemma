@@ -12,7 +12,8 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
-public import Structure.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part7
+public import Theorem.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part31
+public import Structure.MetaMathlibExt.ZagFullMergeResult.ZagPointedPlane.EqZagCycleMinPosOrderOutVertical_Point_Root.All_ImpLt_Root_ImpInS_ZagCycleMinimaOrder_Vertical
 
 @[expose] public section
 

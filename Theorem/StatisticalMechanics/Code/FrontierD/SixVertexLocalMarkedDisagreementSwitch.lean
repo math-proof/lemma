@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part2
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalMarkedDisagreementSwitch
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part7
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalMarkedDisagreementSwitch
@@ -57,12 +60,6 @@ theorem coeff_two_add_X_pow_mono {a b : Nat} (hab : a <= b) (k : Nat) :
         Polynomial.coeffNonnegative_two_add_X a ij.1)
       (Polynomial.coeffNonnegative_pow
         Polynomial.coeffNonnegative_two_add_X d ij.2)
-  have hsingle : f (k, 0) <=
-      ∑ ij ∈ Finset.antidiagonal k, f ij := by
-    apply Finset.single_le_sum
-    · intro ij hij
-      exact hnonneg ij
-    · exact Finset.mem_antidiagonal.mpr rfl
   have hconst : ((C 2 + X : Real[X]) ^ d).coeff 0 = 2 ^ d := by
     rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_pow]
     simp
@@ -75,7 +72,10 @@ theorem coeff_two_add_X_pow_mono {a b : Nat} (hab : a <= b) (k : Nat) :
     dsimp [f]
     rw [hconst]
     nlinarith
-  exact hfirst.trans (by simpa [f] using hsingle)
+  refine hfirst.trans ?_
+  apply Finset.single_le_sum (f := f) (a := (k, 0))
+  · exact fun ij _ => hnonneg ij
+  · simp
 
 
 theorem exists_sixVertexLocalSwapTwo_markedCoefficient_le

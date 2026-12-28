@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Abbrev.StatisticalMechanics.Code.FK.PottsInfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part2
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part4
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part6
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsWired.Part11
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsLatticeBridge
@@ -37,7 +44,7 @@ theorem freePottsJointFiniteMeasure_map_fst (d n q : ℕ) [NeZero q]
     (hp : 0 < 1 - Real.exp (-(beta * J)))
     (hp1 : 1 - Real.exp (-(beta * J)) < 1) :
     (freePottsJointFiniteMeasure d n q beta J hp hp1).map
-        continuous_fst.measurable.aemeasurable =
+        Prod.fst =
       freePottsFiniteMeasure d n q beta J := by
   ext s hs
   change (((ivp_freeJointPMF (boxGraph d n) q hp hp1
@@ -66,7 +73,7 @@ theorem freePottsJointFiniteMeasure_map_snd (d n q : ℕ) [NeZero q]
     (hp : 0 < 1 - Real.exp (-(beta * J)))
     (hp1 : 1 - Real.exp (-(beta * J)) < 1) :
     (freePottsJointFiniteMeasure d n q beta J hp hp1).map
-        continuous_snd.measurable.aemeasurable =
+        Prod.snd =
       freeFiniteMeasure d n hp hp1
         (by exact_mod_cast (Nat.pos_of_neZero q) : (0 : ℝ) < q) := by
   ext s hs
@@ -95,7 +102,7 @@ theorem wiredPottsJointFiniteMeasure_map_fst (d n q : ℕ) [NeZero q]
     (b : Fin q) (beta J : ℝ)
     (hp : 0 ≤ 1 - Real.exp (-(beta * J))) :
     (wiredPottsJointFiniteMeasure d n q b beta J hp).map
-        continuous_fst.measurable.aemeasurable =
+        Prod.fst =
       wiredPottsFiniteMeasure d n q b beta J := by
   ext s hs
   change (((Wired.ivp_wiredJointPMF (boxGraph d n) (boxBoundary d n)
@@ -121,7 +128,7 @@ theorem wiredPottsJointFiniteMeasure_map_snd (d n q : ℕ) [NeZero q]
     (hp : 0 < 1 - Real.exp (-(beta * J)))
     (hp1 : 1 - Real.exp (-(beta * J)) < 1) :
     (wiredPottsJointFiniteMeasure d n q b beta J hp.le).map
-        continuous_snd.measurable.aemeasurable =
+        Prod.snd =
       wiredFiniteMeasure d n hp hp1
         (by exact_mod_cast (Nat.pos_of_neZero q) : (0 : ℝ) < q) := by
   obtain ⟨v0, hv0⟩ := IsingFK.boxBoundary_nonempty d n hd hn
@@ -161,9 +168,9 @@ theorem freePottsInfiniteVolume_exists (d q : ℕ) [NeZero q] (hq : 2 ≤ q)
         atTop (nhds Xi) ∧
       Tendsto (fun n => freePottsFiniteMeasure d (phi n) q beta J)
         atTop (nhds mu) ∧
-      Xi.map continuous_fst.measurable.aemeasurable = mu ∧
-      Xi.map continuous_snd.measurable.aemeasurable =
-        freeInfiniteVolume d
+      Xi.map Prod.fst = mu ∧
+      Xi.map Prod.snd =
+        freeInfiniteVolume d (p := 1 - Real.exp (-(beta * J))) (q := (q : ℝ))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -187,7 +194,7 @@ theorem freePottsInfiniteVolume_exists (d q : ℕ) [NeZero q] (hq : 2 ≤ q)
     (fun n => freePottsJointFiniteMeasure d (psi n) q beta J hp hp1)
   let phi : ℕ → ℕ := psi ∘ eta
   let mu : ProbabilityMeasure (PottsConfig d q) :=
-    Xi.map continuous_fst.measurable.aemeasurable
+    Xi.map Prod.fst
   have hphi : StrictMono phi := hpsi.comp heta
   have hjoint : Tendsto
       (fun n => freePottsJointFiniteMeasure d (phi n) q beta J hp hp1)
@@ -203,12 +210,12 @@ theorem freePottsInfiniteVolume_exists (d q : ℕ) [NeZero q] (hq : 2 ≤ q)
     (fun n => freePottsJointFiniteMeasure d (phi n) q beta J hp hp1)
     Xi hjoint continuous_snd
   have hedge : Tendsto (fun n => freeFiniteMeasure d (phi n) hp hp1 hqR)
-      atTop (nhds (Xi.map continuous_snd.measurable.aemeasurable)) := by
+      atTop (nhds (Xi.map Prod.snd)) := by
     simpa only [freePottsJointFiniteMeasure_map_snd] using hedge0
   have hfk' : Tendsto (fun n => freeFiniteMeasure d (phi n) hp hp1 hqR)
       atTop (nhds (freeInfiniteVolume d hp hp1 hqR)) := by
     simpa [phi, Function.comp_def] using hfk.comp heta.tendsto_atTop
-  have hedgeEq : Xi.map continuous_snd.measurable.aemeasurable =
+  have hedgeEq : Xi.map Prod.snd =
       freeInfiniteVolume d hp hp1 hqR :=
     tendsto_nhds_unique hedge hfk'
   refine ⟨Xi, mu, phi, hphi, ?_, hspin, rfl, hedgeEq⟩
@@ -229,9 +236,9 @@ theorem wiredPottsInfiniteVolume_exists (d q : ℕ) [NeZero q]
         atTop (nhds Xi) ∧
       Tendsto (fun n => wiredPottsFiniteMeasure d (phi n) q b beta J)
         atTop (nhds mu) ∧
-      Xi.map continuous_fst.measurable.aemeasurable = mu ∧
-      Xi.map continuous_snd.measurable.aemeasurable =
-        wiredInfiniteVolume d
+      Xi.map Prod.fst = mu ∧
+      Xi.map Prod.snd =
+        wiredInfiniteVolume d (p := 1 - Real.exp (-(beta * J))) (q := (q : ℝ))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -266,7 +273,7 @@ theorem wiredPottsInfiniteVolume_exists (d q : ℕ) [NeZero q]
     (fun n => wiredPottsJointFiniteMeasure d (rho n) q b beta J hp.le)
   let phi : ℕ → ℕ := rho ∘ eta
   let mu : ProbabilityMeasure (PottsConfig d q) :=
-    Xi.map continuous_fst.measurable.aemeasurable
+    Xi.map Prod.fst
   have hphi : StrictMono phi := hrho.comp heta
   have hjoint : Tendsto
       (fun n => wiredPottsJointFiniteMeasure d (phi n) q b beta J hp.le)
@@ -283,18 +290,18 @@ theorem wiredPottsInfiniteVolume_exists (d q : ℕ) [NeZero q]
     Xi hjoint continuous_snd
   have hmapEdge : ∀ n,
       (wiredPottsJointFiniteMeasure d (phi n) q b beta J hp.le).map
-          continuous_snd.measurable.aemeasurable =
+          Prod.snd =
         wiredFiniteMeasure d (phi n) hp hp1 hqR := by
     intro n
     exact wiredPottsJointFiniteMeasure_map_snd d (phi n) q hd
       (by simpa [phi] using hrho_pos (eta n)) b beta J hp hp1
   have hedge : Tendsto (fun n => wiredFiniteMeasure d (phi n) hp hp1 hqR)
-      atTop (nhds (Xi.map continuous_snd.measurable.aemeasurable)) := by
+      atTop (nhds (Xi.map Prod.snd)) := by
     simpa only [hmapEdge] using hedge0
   have hfk' : Tendsto (fun n => wiredFiniteMeasure d (phi n) hp hp1 hqR)
       atTop (nhds (wiredInfiniteVolume d hp hp1 hqR)) := by
     simpa [phi, Function.comp_def] using hfkRho.comp heta.tendsto_atTop
-  have hedgeEq : Xi.map continuous_snd.measurable.aemeasurable =
+  have hedgeEq : Xi.map Prod.snd =
       wiredInfiniteVolume d hp hp1 hqR :=
     tendsto_nhds_unique hedge hfk'
   refine ⟨Xi, mu, phi, hphi, ?_, hspin, rfl, hedgeEq⟩

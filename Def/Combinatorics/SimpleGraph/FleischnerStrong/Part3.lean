@@ -43,7 +43,7 @@ namespace Walk
 
 attribute [instance] ComponentTrailCover.edge_finite
 
-def IsGoodCycleCoverEdge {S : Set V}
+def IsGoodCycleCoverEdge {V : Type*} {G : SimpleGraph V} {S : Set V}
     {p : (G.contractOutside S).square.Walk none none} (e : CycleCoverEdge p) : Prop :=
   ∃ a b : S, (e : Sym2 (Option S)) = s(some a, some b) ∧ G.square.Adj a b
 

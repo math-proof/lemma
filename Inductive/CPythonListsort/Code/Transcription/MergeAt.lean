@@ -5,7 +5,9 @@ module
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part6
 public import Def.CPythonListsort.Code.Transcription.MergeLo.Part6
 public import Structure.CPythonListsort.Code.Transcription.MergeAt
-public import Structure.CPythonListsort.Code.Transcription.MergeAt.Part2
+public import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+public import Structure.CPythonListsort.Code.Transcription.Gallop
+public import Structure.CPythonListsort.MergeAtCall.MergeState.Int.Int.Nat.Nat.PendingRun.PendingRun.SortSliceEntry.SortSliceEntry.GallopResult.GallopResult
 /-!
 # Pending-stack merge dispatch
 

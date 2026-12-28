@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section30
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section30.Part3
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -17,8 +19,7 @@ namespace SymmetricBilinearForms
 /--
 [hyperbolicPlusIdentity_matrixCongruent_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
 -/
-@[path]
-lemma hyperbolicPlusIdentity_matrixCongruent_one
+lemma hyperbolicPlusIdentity_matrixCongruent_one :
 -- imply
   MatrixCongruent hyperbolicPlusIdentity (1 : Matrix (Fin 3) (Fin 3) (ZMod 2)) := by
 -- proof
@@ -28,7 +29,6 @@ lemma hyperbolicPlusIdentity_matrixCongruent_one
   ·
     decide
 end SymmetricBilinearForms
-namespace AlgebraicTopologyI
 
 
 namespace SurfacesAndBilinearForms
@@ -36,8 +36,6 @@ namespace SurfacesAndBilinearForms
 /--
 [connectedSum_mv_restrictionMap₀_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
 -/
-@[path]
-the image of `H⁰(S₁∖B) ⊕ H⁰(S₂∖B) → H⁰(S¹)` equals the kernel of `δ⁰`. -/
 lemma connectedSum_mv_restrictionMap₀_surjective (S₁ S₂ : CompactSurface) :
   Function.Surjective (connectedSum_mv_restrictionMap₀ S₁ S₂) := by
   intro x
@@ -50,7 +48,6 @@ namespace BilinearForm
 /--
 [restrict_nondegenerate_iff_disjoint_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
 -/
-@[path]
 lemma restrict_nondegenerate_iff_disjoint_orthogonal
   [Field K]
   [AddCommGroup V]
@@ -73,7 +70,6 @@ namespace BilinearForm
 /--
 [restrict_orthogonal_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
 -/
-@[path]
 lemma restrict_orthogonal_nondegenerate
   [Field K]
   [AddCommGroup V]
@@ -99,7 +95,6 @@ namespace BilinearForm
 /--
 [orthogonalProdEquiv_respects_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
 -/
-@[path]
 lemma orthogonalProdEquiv_respects_form
   [Field K]
   [AddCommGroup V]
@@ -127,7 +122,6 @@ namespace BilinearForm
 /--
 [restrict_nondegenerate_characterization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
 -/
-@[path]
 lemma restrict_nondegenerate_characterization
   [Field K]
   [AddCommGroup V]
@@ -141,25 +135,8 @@ lemma restrict_nondegenerate_characterization
 -- imply
   ((B.restrict W).Nondegenerate ↔ Disjoint W (B.orthogonal W)) ∧ ((B.restrict W).Nondegenerate → (B.restrict (B.orthogonal W)).Nondegenerate) ∧ ((B.restrict W).Nondegenerate → ∃ (e : (↥W × ↥(B.orthogonal W)) ≃ₗ[K] V), ∀ (x y : ↥W × ↥(B.orthogonal W)), B (e x) (e y) = B (↑x.1) (↑y.1) + B (↑x.2) (↑y.2)) :=
 -- proof
-  ⟨restrict_nondegenerate_iff_disjoint_orthogonal B hB_refl W,
-    fun hW => restrict_orthogonal_nondegenerate B hB hB_refl hW,
+  ⟨restrict_nondegenerate_iff_disjoint_orthogonal hB_refl,
+    fun hW => restrict_orthogonal_nondegenerate hB hB_refl hW,
     fun hW => ⟨orthogonalProdEquiv B hB_refl hW,
-      orthogonalProdEquiv_respects_form B hB_refl hW⟩⟩
+      fun x y => orthogonalProdEquiv_respects_form (x := x) (y := y) hB_refl hW⟩⟩
 end BilinearForm
-end
-
-
-/--
-[connectedSum_mv_restrictionMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean)
--/
-@[path]
-private lemma connectedSum_mv_restrictionMap_eq
-  {S₁ S₂ : CompactSurface} :
--- imply
-  Function.Surjective (connectedSum_mv_restrictionMap₀ S₁ S₂) := by
--- proof
-  apply SurfacesAndBilinearForms.connectedSum_mv_restrictionMap S₁ S₂
-
-
--- created on 2026-10-23
-end

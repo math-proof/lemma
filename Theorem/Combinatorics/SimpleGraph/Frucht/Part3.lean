@@ -5,9 +5,9 @@ public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Order.Interval.Finset.Fin
 public import Def.Combinatorics.SimpleGraph.Frucht.Part3
-
-
+import all Def.Combinatorics.SimpleGraph.Frucht.Part3
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Frucht.lean -/
 /-
@@ -17,50 +17,53 @@ section
 
 namespace MathlibExt.Combinatorics.SimpleGraph.FruchtWanted
 
-theorem fruchtIso_degree_eq {W : Type*} [Fintype W] (Γ : SimpleGraph W)
-    [DecidableRel Γ.Adj] (ι : Γ ≃g Γ) (v : W) :
-    Γ.degree (ι v) = Γ.degree v :=
+theorem fruchtIso_degree_eq [Fintype W] (Γ : SimpleGraph W)
+  [DecidableRel Γ.Adj] (ι : Γ ≃g Γ) (v : W) :
+  Γ.degree (ι v) = Γ.degree v :=
   SimpleGraph.Iso.degree_eq ι v
 
-theorem card_filter_colour_le (N : ℕ) {G : Type*} [Group G] [Fintype G]
-    (e : G ≃ Fin N) (g : G) (j : Fin N) :
-    (Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j)).card = (j.val + 1) := by
+theorem card_filter_colour_le (N : ℕ) [Group G] [Fintype G]
+  (e : G ≃ Fin N) (g : G) (j : Fin N) :
+  (Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j)).card = (j.val + 1) := by
+  have hi : ∀ x, x ∈ Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j) →
+      e (g⁻¹ * x) ∈ Finset.Iic j := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    simp only [Finset.mem_Iic]
+    exact hx
+  have hj : ∀ k, k ∈ Finset.Iic j →
+      g * e.symm k ∈ Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j) := by
+    intro k hk
+    simp only [Finset.mem_Iic] at hk
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    have hgk : g⁻¹ * (g * e.symm k) = e.symm k :=
+      inv_mul_cancel_left g (e.symm k)
+    rwa [hgk, Equiv.apply_symm_apply]
+  have hleft : ∀ x, x ∈ Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j) →
+      g * e.symm (e (g⁻¹ * x)) = x := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    show g * e.symm (e (g⁻¹ * x)) = x
+    rw [Equiv.symm_apply_apply, mul_inv_cancel_left]
+  have hright : ∀ k, k ∈ Finset.Iic j → e (g⁻¹ * (g * e.symm k)) = k := by
+    intro k hk
+    simp only [Finset.mem_Iic] at hk
+    show e (g⁻¹ * (g * e.symm k)) = k
+    have hgk : g⁻¹ * (g * e.symm k) = e.symm k :=
+      inv_mul_cancel_left g (e.symm k)
+    rw [hgk, Equiv.apply_symm_apply]
   have h := Finset.card_bij'
     (s := Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j))
     (t := Finset.Iic j)
     (fun x _ => e (g⁻¹ * x)) (fun k _ => g * e.symm k)
-    (by
-      intro x hx
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
-      simp only [Finset.mem_Iic]
-      exact hx)
-    (by
-      intro k hk
-      simp only [Finset.mem_Iic] at hk
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      have hgk : g⁻¹ * (g * e.symm k) = e.symm k :=
-        inv_mul_cancel_left g (e.symm k)
-      rw [hgk, Equiv.apply_symm_apply]
-      exact hk)
-    (by
-      intro x hx
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
-      show g * e.symm (e (g⁻¹ * x)) = x
-      rw [Equiv.symm_apply_apply, mul_inv_cancel_left])
-    (by
-      intro k hk
-      simp only [Finset.mem_Iic] at hk
-      show e (g⁻¹ * (g * e.symm k)) = k
-      have hgk : g⁻¹ * (g * e.symm k) = e.symm k :=
-        inv_mul_cancel_left g (e.symm k)
-      rw [hgk, Equiv.apply_symm_apply])
+    hi hj hleft hright
   rw [h, Fin.card_Iic]
 
-theorem fruchtGraph_degree_inr_aux (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (g : G) (j : Fin N) :
-    (fruchtGraph N e).neighborFinset (.inr (g, j)) =
-      (Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j)).image Sum.inl ∪
-      (Finset.univ.erase j).image (fun i => (Sum.inr (g, i) : G ⊕ (G × Fin N))) := by
+theorem fruchtGraph_degree_inr_aux (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (g : G) (j : Fin N) :
+  (fruchtGraph N e).neighborFinset (.inr (g, j)) =
+    (Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j)).image Sum.inl ∪
+    (Finset.univ.erase j).image (fun i => (Sum.inr (g, i) : G ⊕ (G × Fin N))) := by
   apply Finset.ext
   intro w
   cases w with
@@ -69,16 +72,17 @@ theorem fruchtGraph_degree_inr_aux (N : ℕ) {G : Type*} [Group G] [DecidableEq 
     show (fruchtGraph N e).Adj (.inr (g, j)) (.inl x) ↔ _
     rw [Finset.mem_union, Finset.mem_image, Finset.mem_image]
     constructor
-    · intro hwx
+    ·
+      intro hwx
       exact Or.inl ⟨x, Finset.mem_filter.mpr ⟨Finset.mem_univ x, hwx⟩, rfl⟩
-    · intro hwx
+    ·
+      intro hwx
       cases hwx with
       | inl hleft =>
         obtain ⟨y, hy, hyeq⟩ := hleft
         have hyf : e (g⁻¹ * y) ≤ j := (Finset.mem_filter.mp hy).2
         have hye : y = x := Sum.inl_injective hyeq
-        rw [hye] at hyf
-        exact hyf
+        rwa [hye] at hyf
       | inr hright =>
         obtain ⟨_, _, heq⟩ := hright
         exact absurd heq (by simp)
@@ -88,12 +92,12 @@ theorem fruchtGraph_degree_inr_aux (N : ℕ) {G : Type*} [Group G] [DecidableEq 
     show (fruchtGraph N e).Adj (.inr (g, j)) (.inr (h2, i)) ↔ _
     rw [Finset.mem_union, Finset.mem_image, Finset.mem_image]
     constructor
-    · intro hwx
-      have hgh1 : g = h2 := hwx.1
-      have hgh2 : j ≠ i := hwx.2
-      exact Or.inr ⟨i, Finset.mem_erase.mpr ⟨Ne.symm hgh2, Finset.mem_univ i⟩,
-        by rw [hgh1]⟩
-    · intro hwx
+    ·
+      intro hwx
+      exact Or.inr ⟨i, Finset.mem_erase.mpr ⟨Ne.symm hwx.2, Finset.mem_univ i⟩,
+        by rw [hwx.1]⟩
+    ·
+      intro hwx
       cases hwx with
       | inl hleft =>
         obtain ⟨_, _, heq⟩ := hleft
@@ -106,16 +110,16 @@ theorem fruchtGraph_degree_inr_aux (N : ℕ) {G : Type*} [Group G] [DecidableEq 
         change g = h2 ∧ j ≠ i
         exact ⟨hprod.1, by rw [← hprod.2]; exact Ne.symm hmem⟩
 
-theorem fruchtGraph_degree_inr (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (g : G) (j : Fin N) :
-    (fruchtGraph N e).degree (.inr (g, j)) = N + j.val := by
+theorem fruchtGraph_degree_inr (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (g : G) (j : Fin N) :
+  (fruchtGraph N e).degree (.inr (g, j)) = N + j.val := by
   have hcard : (fruchtGraph N e).degree (.inr (g, j)) =
       ((fruchtGraph N e).neighborFinset (.inr (g, j))).card :=
     (SimpleGraph.card_neighborFinset_eq_degree _ _).symm
   rw [hcard, fruchtGraph_degree_inr_aux]
   have hdisj : Disjoint
-      ((Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j)).image (Sum.inl : G → G ⊕ (G × Fin N)))
-      ((Finset.univ.erase j).image (fun i => (Sum.inr (g, i) : G ⊕ (G × Fin N)))) := by
+    ((Finset.univ.filter (fun x => e (g⁻¹ * x) ≤ j)).image (Sum.inl : G → G ⊕ (G × Fin N)))
+    ((Finset.univ.erase j).image (fun i => (Sum.inr (g, i) : G ⊕ (G × Fin N)))) := by
     rw [Finset.disjoint_left]
     intro a ha1 ha2
     obtain ⟨x, _, hx⟩ := Finset.mem_image.mp ha1
@@ -131,17 +135,16 @@ theorem fruchtGraph_degree_inr (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [
       (fun i => (Sum.inr (g, i) : G ⊕ (G × Fin N)))).card = N - 1 := by
     have hinj : Function.Injective (fun i => (Sum.inr (g, i) : G ⊕ (G × Fin N))) := by
       intro a b hab
-      have h2 : (g, a) = (g, b) := Sum.inr_injective hab
-      exact (Prod.mk.inj h2).2
+      exact (Prod.mk.inj (Sum.inr_injective hab)).2
     rw [Finset.card_image_of_injective _ hinj, Finset.card_erase_of_mem (Finset.mem_univ j),
       Finset.card_univ, Fintype.card_fin]
   rw [hP, hQ]
-  have hj : j.val < N := Fin.is_lt j
+  have hj : j.val < N := j.is_lt
   omega
 
-theorem fruchtGraph_degree_inl_ge (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (hN : 2 ≤ N) (x : G) :
-    2 * N ≤ (fruchtGraph N e).degree (.inl x) := by
+theorem fruchtGraph_degree_inl_ge (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (h₀ : N ≥ 2) (x : G) :
+  2 * N ≤ (fruchtGraph N e).degree (.inl x) := by
   have hN1 : 1 ≤ N := by omega
   have hcardG : Fintype.card G = N := by
     rw [Fintype.card_congr e, Fintype.card_fin]
@@ -198,15 +201,15 @@ theorem fruchtGraph_degree_inl_ge (N : ℕ) {G : Type*} [Group G] [DecidableEq G
     rw [Finset.mem_union]
     push Not
     constructor
-    · intro hcA
+    ·
+      intro hcA
       obtain ⟨y, _, hay⟩ := Finset.mem_image.mp hcA
       exact absurd hay (by simp)
-    · intro hcB
+    ·
+      intro hcB
       obtain ⟨h, _, hbh⟩ := Finset.mem_image.mp hcB
       -- hbh : inr (h,t) = c = inr (x*(..)⁻¹, z)
-      have heq : (h, t) = (x * (e.symm z)⁻¹, z) := Sum.inr_injective hbh
-      have hprod : h = x * (e.symm z)⁻¹ ∧ t = z := Prod.mk.inj heq
-      exact hzt hprod.2.symm
+      exact hzt (Prod.mk.inj (Sum.inr_injective hbh)).2.symm
       -- careful: t = z contradicts z ≠ t
   have hsub : insert c (A ∪ B) ⊆ (fruchtGraph N e).neighborFinset (.inl x) := by
     intro a ha
@@ -230,21 +233,19 @@ theorem fruchtGraph_degree_inl_ge (N : ℕ) {G : Type*} [Group G] [DecidableEq G
     change (Finset.univ.image _).card = _
     have hinj : Function.Injective (fun h : G => (Sum.inr (h, t) : G ⊕ (G × Fin N))) := by
       intro a b hab
-      have h2 : (a, t) = (b, t) := Sum.inr_injective hab
-      exact (Prod.mk.inj h2).1
+      exact (Prod.mk.inj (Sum.inr_injective hab)).1
     rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, hcardG]
-  have hcardU : (A ∪ B).card = (N - 1) + N := by
+  have hcardU : (A ∪ B).card = N - 1 + N := by
     rw [Finset.card_union_of_disjoint hAB_disj, hcardA, hcardB]
-  have hcardI : (insert c (A ∪ B)).card = (N - 1) + N + 1 := by
+  have hcardI : (insert c (A ∪ B)).card = N - 1 + N + 1 := by
     rw [Finset.card_insert_of_notMem hc_not, hcardU]
-  have h2N : (N - 1) + N + 1 = 2 * N := by omega
+  have h2N : N - 1 + N + 1 = 2 * N := by omega
   rw [hcardI, h2N] at hcard_le
-  rw [hdeg] at hcard_le
-  exact hcard_le
+  rwa [hdeg] at hcard_le
 
-theorem fruchtAut_maps_inl (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (hN : 2 ≤ N) (σ : fruchtGraph N e ≃g fruchtGraph N e) (x : G) :
-    ∃ y : G, σ (.inl x) = .inl y := by
+theorem fruchtAut_maps_inl (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (h₀ : N ≥ 2) (σ : fruchtGraph N e ≃g fruchtGraph N e) (x : G) :
+  ∃ y : G, σ (.inl x) = .inl y := by
   cases hσ : σ (.inl x : G ⊕ (G × Fin N)) with
   | inl y => exact ⟨y, rfl⟩
   | inr p =>
@@ -252,46 +253,45 @@ theorem fruchtAut_maps_inl (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fint
     exfalso
     have hdeg := fruchtIso_degree_eq (fruchtGraph N e) σ (.inl x)
     rw [hσ, fruchtGraph_degree_inr N e h j'] at hdeg
-    have hle := fruchtGraph_degree_inl_ge N e hN x
-    have hj : j'.val < N := Fin.is_lt j'
+    have hle := fruchtGraph_degree_inl_ge N e h₀ x
+    have hj : j'.val < N := j'.is_lt
     omega
 
-theorem fruchtAut_maps_inr (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (hN : 2 ≤ N) (σ : fruchtGraph N e ≃g fruchtGraph N e) (g : G) (j : Fin N) :
-    ∃ h : G, σ (.inr (g, j)) = .inr (h, j) := by
+theorem fruchtAut_maps_inr (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (h₀ : N ≥ 2) (σ : fruchtGraph N e ≃g fruchtGraph N e) (g : G) (j : Fin N) :
+  ∃ h : G, σ (.inr (g, j)) = .inr (h, j) := by
   cases hσ : σ (.inr (g, j) : G ⊕ (G × Fin N)) with
   | inl y =>
     exfalso
     have hdeg := fruchtIso_degree_eq (fruchtGraph N e) σ (.inr (g, j))
     rw [hσ, fruchtGraph_degree_inr N e g j] at hdeg
-    have hle := fruchtGraph_degree_inl_ge N e hN y
-    have hj : j.val < N := Fin.is_lt j
+    have hle := fruchtGraph_degree_inl_ge N e h₀ y
+    have hj : j.val < N := j.is_lt
     omega
   | inr p =>
     obtain ⟨h, j'⟩ := p
     have hdeg := fruchtIso_degree_eq (fruchtGraph N e) σ (.inr (g, j))
     rw [hσ, fruchtGraph_degree_inr N e g j, fruchtGraph_degree_inr N e h j'] at hdeg
-    have hjj : j' = j := by
-      apply Fin.ext
-      omega
-    exact ⟨h, by rw [hjj]⟩
+    refine ⟨h, ?_⟩
+    rw [Fin.ext (show j'.val = j.val by omega)]
 
-theorem fruchtAut_inr_uniform (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (hN : 2 ≤ N) (σ : fruchtGraph N e ≃g fruchtGraph N e) (g : G) :
-    ∃ h : G, ∀ j : Fin N, σ (.inr (g, j)) = .inr (h, j) := by
+theorem fruchtAut_inr_uniform (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (h₀ : N ≥ 2) (σ : fruchtGraph N e ≃g fruchtGraph N e) (g : G) :
+  ∃ h : G, ∀ j : Fin N, σ (.inr (g, j)) = .inr (h, j) := by
   have hN1 : 1 ≤ N := by omega
   let j0 : Fin N := ⟨0, by omega⟩
-  obtain ⟨h, hh0⟩ := fruchtAut_maps_inr N e hN σ g j0
+  obtain ⟨h, hh0⟩ := fruchtAut_maps_inr N e h₀ σ g j0
   refine ⟨h, fun j => ?_⟩
-  obtain ⟨h', hhj⟩ := fruchtAut_maps_inr N e hN σ g j
-  by_cases hjj : j = j0
-  · subst hjj
+  obtain ⟨h', hhj⟩ := fruchtAut_maps_inr N e h₀ σ g j
+  if hjj : j = j0 then
+    subst hjj
     have heq : (Sum.inr (h, j0) : G ⊕ (G × Fin N)) = Sum.inr (h', j0) := by
       rw [← hh0, hhj]
     have hpair : (h, j0) = (h', j0) := Sum.inr_injective heq
     have hhh2 : h = h' := (Prod.mk.inj hpair).1
     rw [hhj, hhh2]
-  · have hadj : (fruchtGraph N e).Adj (.inr (g, j0)) (.inr (g, j)) :=
+  else
+    have hadj : (fruchtGraph N e).Adj (.inr (g, j0)) (.inr (g, j)) :=
       ⟨rfl, Ne.symm hjj⟩
     have himg := (σ.map_adj_iff (v := (.inr (g, j0) : G ⊕ (G × Fin N)))
       (w := (.inr (g, j) : G ⊕ (G × Fin N)))).symm.mp hadj
@@ -299,15 +299,15 @@ theorem fruchtAut_inr_uniform (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [F
     have hhh : h = h' := himg.1
     rw [hhj, hhh]
 
-theorem fruchtAut_eq_shift (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fintype G]
-    (e : G ≃ Fin N) (hN : 2 ≤ N) (σ : fruchtGraph N e ≃g fruchtGraph N e) :
-    ∃ a : G, σ = fruchtShiftIso N e a := by
+theorem fruchtAut_eq_shift (N : ℕ) [Group G] [DecidableEq G] [Fintype G]
+  (e : G ≃ Fin N) (h₀ : N ≥ 2) (σ : fruchtGraph N e ≃g fruchtGraph N e) :
+  ∃ a : G, σ = fruchtShiftIso N e a := by
   have hτ_ex : ∀ x : G, ∃ y : G, σ (.inl x : G ⊕ (G × Fin N)) = .inl y :=
-    fun x => fruchtAut_maps_inl N e hN σ x
+    fun x => fruchtAut_maps_inl N e h₀ σ x
   choose τ hτ using hτ_ex
   have hH_ex : ∀ g : G, ∃ h : G, ∀ j : Fin N,
       σ (.inr (g, j) : G ⊕ (G × Fin N)) = .inr (h, j) :=
-    fun g => fruchtAut_inr_uniform N e hN σ g
+    fun g => fruchtAut_inr_uniform N e h₀ σ g
   choose H hH using hH_ex
   have key : ∀ g x : G, g⁻¹ * x = (H g)⁻¹ * τ x := by
     intro g x
@@ -316,15 +316,13 @@ theorem fruchtAut_eq_shift (N : ℕ) {G : Type*} [Group G] [DecidableEq G] [Fint
     intro j
     have hiff := (σ.map_adj_iff (v := (.inl x : G ⊕ (G × Fin N)))
       (w := (.inr (g, j) : G ⊕ (G × Fin N)))).symm
-    rw [hτ x, hH g j] at hiff
-    exact hiff
+    rwa [hτ x, hH g j] at hiff
   have hτ_eq : ∀ x : G, τ x = H 1 * x := by
     intro x
     have h1 := key 1 x
     rw [inv_one, one_mul] at h1
     -- h1 : x = (H 1)⁻¹ * τ x
-    have h2 : (H 1)⁻¹ * τ x = x := h1.symm
-    exact eq_mul_of_inv_mul_eq h2
+    exact eq_mul_of_inv_mul_eq h1.symm
   have hH_eq : ∀ g : G, H g = H 1 * g := by
     intro g
     have hg := key g g

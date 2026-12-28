@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part6
 public import Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration
 open scoped BigOperators ENNReal

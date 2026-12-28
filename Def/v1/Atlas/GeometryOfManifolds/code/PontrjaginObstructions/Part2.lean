@@ -13,7 +13,8 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Tactic
-public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part3
+public import Def.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions
+public import Structure.ClosedOriented4ManifoldData.Int.Nat.Nat.Int.EqSignatureSubB₂_plusB₂_minus.FunctionFunctionS_Int.All_EqIntersectionFormS
 
 @[expose] public section
 

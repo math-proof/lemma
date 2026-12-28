@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.SuperMultiplicative
+import all Def.StatisticalMechanics.Code.FK.SuperMultiplicative.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
@@ -31,10 +33,10 @@ variable {V W : Type*}
 
 
 @[simp] theorem fsm_combine_inl (σ : Sym2 V → Bool) (τ : Sym2 W → Bool) (a b : V) :
-    fsm_combine σ τ s(Sum.inl a, Sum.inl b) = σ s(a, b) := rfl
+    fsm_combine σ τ s(Sum.inl a, Sum.inl b) = σ s(a, b) := by rfl
 
 @[simp] theorem fsm_combine_inr (σ : Sym2 V → Bool) (τ : Sym2 W → Bool) (a b : W) :
-    fsm_combine σ τ s(Sum.inr a, Sum.inr b) = τ s(a, b) := rfl
+    fsm_combine σ τ s(Sum.inr a, Sum.inr b) = τ s(a, b) := by rfl
 
 theorem fsm_combine_map_inl (σ : Sym2 V → Bool) (τ : Sym2 W → Bool) (e : Sym2 V) :
     fsm_combine σ τ (Sym2.map Sum.inl e) = σ e := by

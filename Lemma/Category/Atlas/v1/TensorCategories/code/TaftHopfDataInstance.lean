@@ -1,6 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.TensorCategories.code.TaftHopfInstance.Part3
+import Theorem.v1.Atlas.TensorCategories.code.TaftConcrete.Part4
+import Theorem.Category.Atlas.v1.TensorCategories.code.TaftConcrete
+import Def.v1.Atlas.TensorCategories.code.HopfAlgebraExamples.Part2
+import Theorem.v1.Atlas.TensorCategories.code.TaftHopfInstance.Part3
+import Instance.HopfAlgebra.Type.Type
+import Instance.TaftAlgebra.Type.TaftAlgebraType
 import Lemma.Category.Atlas.v1.TensorCategories.code.TaftHopfInstance
 import Lemma.Category.Atlas.v1.TensorCategories.code.QBinomial
 import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2

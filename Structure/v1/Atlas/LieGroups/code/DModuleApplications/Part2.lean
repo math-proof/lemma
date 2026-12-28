@@ -17,6 +17,8 @@ public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 public import Def.v1.Atlas.LieGroups.code.DModuleApplications
+public import Structure.OrbitRepPair.SetX.InOrbitOrbits.X.InBasepointOrbit.Type.GroupComponentGroup.FunctionStabilizerK_BasepointComponentGroup.SurjectiveQuotientMap.Type.AddCommGroup.ModuleComplex.RepresentationComplexComponentGroup.IsIrreducible
+public import Structure.IrredKEquivDModule.Type.AddCommGroupCarrier.ModuleComplexCarrier.ModuleDX_Carrier.MulActionK_Carrier.All_EqSMulS_SMul.IsSimpleModuleDX_Carrier
 
 
 public noncomputable section
@@ -35,35 +37,10 @@ attribute [instance] SmoothVarietyWithGroupAction.algebraDX
 
 attribute [instance] SmoothVarietyWithGroupAction.actKDX
 
-structure OrbitRepPair (S : SmoothVarietyWithGroupAction) where
-  orbit : Set S.X
-  orbit_mem : orbit ∈ S.orbits
-  basepoint : S.X
-  basepoint_mem : basepoint ∈ orbit
-  ComponentGroup : Type*
-  [compGrpGroup : Group ComponentGroup]
-  quotientMap : (MulAction.stabilizer S.K basepoint) →* ComponentGroup
-  quotientMap_surjective : Function.Surjective quotientMap
-  V : Type*
-  [addCommGroupV : AddCommGroup V]
-  [moduleV : Module ℂ V]
-  compGroupRep : Representation ℂ ComponentGroup V
-  V_irreducible : compGroupRep.IsIrreducible
-
 attribute [instance] OrbitRepPair.addCommGroupV
 
 attribute [instance] OrbitRepPair.moduleV
 
 attribute [instance] OrbitRepPair.compGrpGroup
-
-structure IrredKEquivDModule (S : SmoothVarietyWithGroupAction) where
-  carrier : Type*
-  [addCommGroup : AddCommGroup carrier]
-  [moduleC : Module ℂ carrier]
-  [moduleDX : Module S.DX carrier]
-  [mulActionK : MulAction S.K carrier]
-  equivariance : ∀ (k : S.K) (d : S.DX) (m : carrier),
-    k • (d • m) = (k • d) • (k • m)
-  isIrreducible : IsSimpleModule S.DX carrier
 
 end

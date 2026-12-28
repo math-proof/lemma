@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part3
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part5

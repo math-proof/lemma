@@ -30,7 +30,7 @@ structure FormalCharacterData
     (M : Type u_mod') [AddCommGroup M] [Module R M]
     [LieRingModule 𝔤 M] [LieModule R 𝔤 M]
     (wt : Δ.𝔥 →ₗ[R] R)
-    (hVM : IsVermaModule Δ M wt) where
+    (hVM : TriangularDecomposition.IsVermaModule Δ M wt) where
   CharGroup : Type u_ch'
   [instACG : AddCommGroup CharGroup]
   chSub : LieSubmodule R 𝔤 M → CharGroup

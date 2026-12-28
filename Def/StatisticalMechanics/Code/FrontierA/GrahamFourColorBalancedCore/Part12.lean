@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def coloringOfRowData (m K P Q : Finset ι) : ↑m → Fin 4 := fun i =>
   if (i : ι) ∈ P then 0 else if (i : ι) ∈ K then 1 else if (i : ι) ∈ Q then 2 else 3
 

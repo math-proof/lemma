@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 open Finset Matrix Polynomial
 

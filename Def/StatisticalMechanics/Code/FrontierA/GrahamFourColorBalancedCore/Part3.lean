@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def colorClass (m : Finset ι) (c : ↑m → Fin 4) (a : Fin 4) : Finset ι :=
   (m.attach.filter (fun i => c i = a)).map ⟨Subtype.val, Subtype.val_injective⟩
 

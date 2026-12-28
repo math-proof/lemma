@@ -28,11 +28,13 @@ def fourColorMaskProfile (m : Finset ι) (c : ↑m -> Fin 4) :
     Finset ι × Finset ι :=
   (middleMask m c, outerMask m c)
 
+@[expose]
 def leftMaskFiber (ends : ι -> Sym2 W) (m : Finset ι)
     (j k l zero : W) (p : Finset ι × Finset ι) :=
   {c : leftFiber ends m {j, k} {k, l} k zero //
     fourColorMaskProfile m c.1 = p}
 
+@[expose]
 def rightMaskFiber (ends : ι -> Sym2 W) (m : Finset ι)
     (j k l zero : W) (p : Finset ι × Finset ι) :=
   {c : rightFiber ends m {j, k} {k, l} k zero //

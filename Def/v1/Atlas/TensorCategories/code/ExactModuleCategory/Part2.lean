@@ -25,7 +25,8 @@ public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Noetherian
 public import Mathlib.RingTheory.Finiteness.Defs
-public import Instance.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part3
+public import Theorem.v1.Atlas.TensorCategories.code.ExactModuleCategory
+public import Instance.Projective.LeftDualP
 public import Class.CategoryTheory.ExactModuleCategory.ActionRightExact.Type.Category.MonoidalCategory.Type.Category.ExactModuleCategory.Abelian
 
 @[expose] public section

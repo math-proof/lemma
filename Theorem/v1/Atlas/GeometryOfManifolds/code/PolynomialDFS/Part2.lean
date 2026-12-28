@@ -11,7 +11,8 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
-public import Instance.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS.Part2
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS
+public import Instance.DifferentialFormSpace.PolyΩ.PolyVF
 set_option autoImplicit false
 
 public section

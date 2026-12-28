@@ -25,6 +25,17 @@ variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
+/-- The Chevalley-restriction / Harish-Chandra isomorphism identifying the center of
+`UniversalEnvelopingAlgebra R 𝔤` with the Weyl-invariant subalgebra of `U(𝔥)`. -/
+noncomputable def chevalley_restriction_hc_iso
+    {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
+    (Δ : TriangularDecomposition R 𝔤) (wg : WeylGroupData Δ) :
+    Subalgebra.center R (UniversalEnvelopingAlgebra R 𝔤) ≃ₐ[R]
+      wg.invariantSubalgebra := by
+  -- upstream gap: the Chevalley-restriction/Harish-Chandra isomorphism from the center
+  -- of `U(𝔤)` to the Weyl-invariant subalgebra of `U(𝔥)` is not yet constructed.
+  sorry
+
 def evalHC (Δ : TriangularDecomposition R 𝔤) (wg : WeylGroupData Δ) :
     (Δ.𝔥 →ₗ[R] R) →
     (↥(Subalgebra.center R (UniversalEnvelopingAlgebra R 𝔤)) →ₐ[R] R) :=

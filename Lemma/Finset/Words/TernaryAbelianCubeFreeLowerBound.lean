@@ -4,8 +4,6 @@ import Def.Combinatorics.Words.TernaryAbelianCubeFreeLowerBound.Part2
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
-
 /--
 [ac_cnt_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -17,10 +15,6 @@ private lemma ac_cnt_split (ω : ℕ → Fin 3) (a : Fin 3) {i j k : ℕ}
   rw [← Finset.Ico_union_Ico_eq_Ico hij hjk, Finset.filter_union,
     Finset.card_union_of_disjoint]
   exact Finset.disjoint_filter_filter (Finset.Ico_disjoint_Ico_consecutive i j k)
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_cnt_total](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -66,10 +60,6 @@ private lemma ac_cnt_total (ω : ℕ → Fin 3) {i j : ℕ} :
   rw [← Finset.card_union_of_disjoint d01, ← Finset.card_union_of_disjoint d012,
     hunion, Nat.card_Ico]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_list_total](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -92,10 +82,6 @@ private lemma ac_list_total (u : List (Fin 3)) :
     · refine h12.elim (fun h1 => ?_) (fun h2 => ?_)
       · subst h1; simp [e10, e12]; omega
       · subst h2; simp [e20, e21]; omega
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_cnt_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -136,10 +122,6 @@ private lemma ac_cnt_range (ω : ℕ → Fin 3) (a : Fin 3) (i L : ℕ) :
       by_cases h : ω (i + L) = a <;> simp [h]
     rw [hsplit', hmap, List.count_append, hsingle, ih]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_delta_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -147,10 +129,6 @@ namespace MetaMathlibExt
 private lemma ac_delta_zero : ac_delta 0 = 0 := by
   conv_lhs => rw [ac_delta.eq_1]
   simp
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_delta_unfold](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -170,10 +148,6 @@ private lemma ac_delta_unfold (q r : ℕ) (hr : r < 6) :
       Nat.div_eq_of_lt hr, Nat.zero_add, Nat.add_mul_mod_self_left,
       Nat.mod_eq_of_lt hr]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_omega_unfold](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -186,20 +160,12 @@ private lemma ac_omega_unfold (b : ℕ → Bool) (q r : ℕ) (hr : r < 6) :
     Nat.div_eq_of_lt hr, Nat.zero_add, Nat.add_mul_mod_self_left,
     Nat.mod_eq_of_lt hr]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_img_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_img_length : ∀ (c : Bool) (a : Fin 3), (ac_img c a).length = 6 := by
   decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_img_count](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -208,10 +174,6 @@ namespace MetaMathlibExt
 private lemma ac_img_count : ∀ (c : Bool) (a x : Fin 3),
   (ac_img c a).count x = (ac_hImg a).count x := by
   decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_M_entries](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -223,10 +185,6 @@ private lemma ac_M_entries : ((ac_hImg 0).count 0 = 4) ∧ ((ac_hImg 1).count 0 
   ((ac_hImg 0).count 2 = 1) ∧ ((ac_hImg 1).count 2 = 1) ∧
   ((ac_hImg 2).count 2 = 4) := by
   decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_block_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -285,10 +243,6 @@ private lemma ac_block_zero (ω δ : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     simp only [hδstep, mul_add, Finset.sum_add_distrib]
     rw [hsum]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_block_full](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -328,10 +282,6 @@ private lemma ac_block_full (ω δ : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
   have h := ac_cnt_range ω a (6 * q) r
   rw [h, hmap2]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_adj_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -344,10 +294,6 @@ private lemma ac_adj_mul {x0 x1 x2 v0 v1 v2 : ℤ}
   -3 * v0 + 15 * v1 - 3 * v2 = 36 * x1 ∧
   -2 * v0 - 2 * v1 + 10 * v2 = 36 * x2 := by
   refine ⟨?_, ?_, ?_⟩ <;> omega
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_block_eq_map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -406,10 +352,6 @@ private lemma ac_block_eq_map (ω : ℕ → Fin 3) (B n : ℕ)
       ω (B + (pre.length + i)) := by
       rw [List.getElem_ofFn hlen]
     rw [e1, e2, e3, e5, e4, hfin]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_list_factor_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -487,20 +429,12 @@ private lemma ac_list_factor_bridge (ω : ℕ → Fin 3) (B n : ℕ)
   · rw [cy a, cz a]
     exact hyz a
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_div_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_div_mono {i j : ℕ} (h : i ≤ j) : i / 6 ≤ j / 6 :=
   Nat.div_le_div_right h
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_span_descent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -510,64 +444,40 @@ private lemma ac_span_descent {i0 i3 : ℕ} (h : 6 ≤ i3 - i0) :
   1 ≤ i3 / 6 - i0 / 6 ∧ i3 / 6 - i0 / 6 < i3 - i0 := by
   constructor <;> omega
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_opts_len0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_opts_len0 : (ac_opts false 0).length = 7 := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_opts_len1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_opts_len1 : (ac_opts false 1).length = 5 := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_opts_len2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_opts_len2 : (ac_opts false 2).length = 6 := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_pre_ex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_pre_ex : ac_pre (ac_hImg 0) 3 = (2, 0, 1) := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_noaaCheck_ok](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_noaaCheck_ok : ac_noaaCheck = true := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_closedCheck_ok](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -576,10 +486,6 @@ namespace MetaMathlibExt
 private lemma ac_closedCheck_ok : ac_closedCheck = true := by
   decide +kernel
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_zeroCheck_ok](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -587,20 +493,12 @@ namespace MetaMathlibExt
 private lemma ac_zeroCheck_ok : ac_zeroCheck = true := by
   decide +kernel
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_baseCheck_ok](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_baseCheck_ok : ac_baseCheck = true := by
   decide +kernel
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_mem_opts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -621,10 +519,6 @@ private lemma ac_mem_opts (ch : Bool) (α' α : Fin 3) (u : List (Fin 3))
   rw [hget]
   exact ite_eq_left rfl
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_M_row0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -638,10 +532,6 @@ private lemma ac_M_row0 (f : Fin 3 → ℤ) :
   rw [m00, m10, m20]
   push_cast
   ring
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_M_row1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -657,10 +547,6 @@ private lemma ac_M_row1 (f : Fin 3 → ℤ) :
   push_cast
   ring
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_M_row2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -674,10 +560,6 @@ private lemma ac_M_row2 (f : Fin 3 → ℤ) :
   rw [m02, m12, m22]
   push_cast
   ring
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_window_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -717,10 +599,6 @@ private lemma ac_window_sub (ω δ : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
   push_cast
   ring
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_descent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -733,9 +611,9 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
   (hM : ∀ a q, (blk q).count a = (ac_hImg (δ' q)).count a)
   (t : ac_Tpl) (i0 i1 i2 i3 : ℕ)
   (h01 : i0 ≤ i1) (h12 : i1 ≤ i2) (h23 : i2 ≤ i3)
-  (hr : ac_realizes ω t i0 i1 i2 i3) (hspan : 6 ≤ i3 - i0) :
+  (hr : Function.ac_realizes ω t i0 i1 i2 i3) (hspan : 6 ≤ i3 - i0) :
   ∃ p : ac_Tpl,
-    ac_realizes δ' p (i0 / 6) (i1 / 6) (i2 / 6) (i3 / 6) ∧
+    Function.ac_realizes δ' p (i0 / 6) (i1 / 6) (i2 / 6) (i3 / 6) ∧
     1 ≤ i3 / 6 - i0 / 6 ∧
     i3 / 6 - i0 / 6 < i3 - i0 ∧
     (δ' (i0 / 6), ac_pre (blk (i0 / 6)) (i0 % 6)) ∈ ac_opts ch t.1.1 ∧
@@ -798,22 +676,22 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     hlen hω hM 2 (i2 / 6) (i3 / 6) (i2 % 6) (i3 % 6) hr2 hr3 le23
   have e1_0 : (ac_cnt ω 0 i1 i2 : ℤ) - (ac_cnt ω 0 i0 i1 : ℤ) = t.2.1.1 := by
     have h := congrArg (fun v : ℤ × ℤ × ℤ => v.1) pd1
-    simpa [ac_pdiff] using h
+    simpa [Function.ac_pdiff] using h
   have e1_1 : (ac_cnt ω 1 i1 i2 : ℤ) - (ac_cnt ω 1 i0 i1 : ℤ) = t.2.1.2.1 := by
     have h := congrArg (fun v : ℤ × ℤ × ℤ => v.2.1) pd1
-    simpa [ac_pdiff] using h
+    simpa [Function.ac_pdiff] using h
   have e1_2 : (ac_cnt ω 2 i1 i2 : ℤ) - (ac_cnt ω 2 i0 i1 : ℤ) = t.2.1.2.2 := by
     have h := congrArg (fun v : ℤ × ℤ × ℤ => v.2.2) pd1
-    simpa [ac_pdiff] using h
+    simpa [Function.ac_pdiff] using h
   have e2_0 : (ac_cnt ω 0 i2 i3 : ℤ) - (ac_cnt ω 0 i1 i2 : ℤ) = t.2.2.1 := by
     have h := congrArg (fun v : ℤ × ℤ × ℤ => v.1) pd2
-    simpa [ac_pdiff] using h
+    simpa [Function.ac_pdiff] using h
   have e2_1 : (ac_cnt ω 1 i2 i3 : ℤ) - (ac_cnt ω 1 i1 i2 : ℤ) = t.2.2.2.1 := by
     have h := congrArg (fun v : ℤ × ℤ × ℤ => v.2.1) pd2
-    simpa [ac_pdiff] using h
+    simpa [Function.ac_pdiff] using h
   have e2_2 : (ac_cnt ω 2 i2 i3 : ℤ) - (ac_cnt ω 2 i1 i2 : ℤ) = t.2.2.2.2 := by
     have h := congrArg (fun v : ℤ × ℤ × ℤ => v.2.2) pd2
-    simpa [ac_pdiff] using h
+    simpa [Function.ac_pdiff] using h
   rw [hi0, hi1, hi2] at e1_0 e1_1 e1_2
   rw [hi1, hi2, hi3] at e2_0 e2_1 e2_2
   have be0_0 : (ac_pre (blk (i0 / 6)) (i0 % 6)).1 =
@@ -840,27 +718,27 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     (((blk (i2 / 6)).take (i2 % 6)).count 2 : ℤ) := rfl
   have be3_2 : (ac_pre (blk (i3 / 6)) (i3 % 6)).2.2 =
     (((blk (i3 / 6)).take (i3 % 6)).count 2 : ℤ) := rfl
-  have bd1_0 : (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 =
+  have bd1_0 : (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 =
     (ac_cnt δ' 0 (i1 / 6) (i2 / 6) : ℤ) - (ac_cnt δ' 0 (i0 / 6) (i1 / 6) : ℤ) :=
     rfl
-  have bd1_1 : (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 =
+  have bd1_1 : (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 =
     (ac_cnt δ' 1 (i1 / 6) (i2 / 6) : ℤ) - (ac_cnt δ' 1 (i0 / 6) (i1 / 6) : ℤ) :=
     rfl
-  have bd1_2 : (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2 =
+  have bd1_2 : (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2 =
     (ac_cnt δ' 2 (i1 / 6) (i2 / 6) : ℤ) - (ac_cnt δ' 2 (i0 / 6) (i1 / 6) : ℤ) :=
     rfl
-  have bd2_0 : (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 =
+  have bd2_0 : (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 =
     (ac_cnt δ' 0 (i2 / 6) (i3 / 6) : ℤ) - (ac_cnt δ' 0 (i1 / 6) (i2 / 6) : ℤ) :=
     rfl
-  have bd2_1 : (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 =
+  have bd2_1 : (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 =
     (ac_cnt δ' 1 (i2 / 6) (i3 / 6) : ℤ) - (ac_cnt δ' 1 (i1 / 6) (i2 / 6) : ℤ) :=
     rfl
-  have bd2_2 : (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2 =
+  have bd2_2 : (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2 =
     (ac_cnt δ' 2 (i2 / 6) (i3 / 6) : ℤ) - (ac_cnt δ' 2 (i1 / 6) (i2 / 6) : ℤ) :=
     rfl
-  have key10 : 4 * (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 +
-    2 * (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 +
-    (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
+  have key10 : 4 * (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 +
+    2 * (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 +
+    (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
     = t.2.1.1 - (ac_pre (blk (i0 / 6)) (i0 % 6)).1
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).1
       - (ac_pre (blk (i2 / 6)) (i2 % 6)).1 := by
@@ -882,9 +760,9 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
       linear_combination -W12_0 + W01_0 + e1_0 + be0_0 - 2 * be1_0 + be2_0
     simp only [ac_M_row0] at hSig
     rwa [← bd1_0, ← bd1_1, ← bd1_2] at hSig
-  have key11 : (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 +
-    3 * (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 +
-    (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
+  have key11 : (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 +
+    3 * (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 +
+    (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
     = t.2.1.2.1 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.1
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).2.1
       - (ac_pre (blk (i2 / 6)) (i2 % 6)).2.1 := by
@@ -906,9 +784,9 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
       linear_combination -W12_1 + W01_1 + e1_1 + be0_1 - 2 * be1_1 + be2_1
     simp only [ac_M_row1] at hSig
     rwa [← bd1_0, ← bd1_1, ← bd1_2] at hSig
-  have key12 : (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 +
-    (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 +
-    4 * (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
+  have key12 : (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1 +
+    (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1 +
+    4 * (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
     = t.2.1.2.2 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.2
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       - (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2 := by
@@ -930,9 +808,9 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
       linear_combination -W12_2 + W01_2 + e1_2 + be0_2 - 2 * be1_2 + be2_2
     simp only [ac_M_row2] at hSig
     rwa [← bd1_0, ← bd1_1, ← bd1_2] at hSig
-  have key20 : 4 * (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 +
-    2 * (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 +
-    (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2
+  have key20 : 4 * (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 +
+    2 * (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 +
+    (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2
     = t.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).1
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).1
       - (ac_pre (blk (i3 / 6)) (i3 % 6)).1 := by
@@ -954,9 +832,9 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
       linear_combination -W23_0 + W12_0 + e2_0 + be1_0 - 2 * be2_0 + be3_0
     simp only [ac_M_row0] at hSig
     rwa [← bd2_0, ← bd2_1, ← bd2_2] at hSig
-  have key21 : (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 +
-    3 * (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 +
-    (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2
+  have key21 : (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 +
+    3 * (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 +
+    (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2
     = t.2.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.1
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).2.1
       - (ac_pre (blk (i3 / 6)) (i3 % 6)).2.1 := by
@@ -978,9 +856,9 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
       linear_combination -W23_1 + W12_1 + e2_1 + be1_1 - 2 * be2_1 + be3_1
     simp only [ac_M_row1] at hSig
     rwa [← bd2_0, ← bd2_1, ← bd2_2] at hSig
-  have key22 : (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 +
-    (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 +
-    4 * (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2
+  have key22 : (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1 +
+    (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1 +
+    4 * (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2
     = t.2.2.2.2 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2
       - (ac_pre (blk (i3 / 6)) (i3 % 6)).2.2 := by
@@ -1054,7 +932,7 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     - (t.2.1.2.2 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.2
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       - (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2)) / 36
-      = (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1
+      = (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).1
     ∧ (-3 * (t.2.1.1 - (ac_pre (blk (i0 / 6)) (i0 % 6)).1
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).1 - (ac_pre (blk (i2 / 6)) (i2 % 6)).1)
     + 15 * (t.2.1.2.1 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.1
@@ -1062,7 +940,7 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     - 3 * (t.2.1.2.2 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.2
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       - (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2)) / 36
-      = (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1
+      = (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.1
     ∧ (-2 * (t.2.1.1 - (ac_pre (blk (i0 / 6)) (i0 % 6)).1
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).1 - (ac_pre (blk (i2 / 6)) (i2 % 6)).1)
     - 2 * (t.2.1.2.1 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.1
@@ -1070,7 +948,7 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     + 10 * (t.2.1.2.2 - (ac_pre (blk (i0 / 6)) (i0 % 6)).2.2
       + 2 * (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       - (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2)) / 36
-      = (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
+      = (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6)).2.2
     ∧ (11 * (t.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).1
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).1 - (ac_pre (blk (i3 / 6)) (i3 % 6)).1)
     - 7 * (t.2.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.1
@@ -1078,7 +956,7 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     - (t.2.2.2.2 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2
       - (ac_pre (blk (i3 / 6)) (i3 % 6)).2.2)) / 36
-      = (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1
+      = (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).1
     ∧ (-3 * (t.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).1
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).1 - (ac_pre (blk (i3 / 6)) (i3 % 6)).1)
     + 15 * (t.2.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.1
@@ -1086,7 +964,7 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     - 3 * (t.2.2.2.2 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2
       - (ac_pre (blk (i3 / 6)) (i3 % 6)).2.2)) / 36
-      = (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1
+      = (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.1
     ∧ (-2 * (t.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).1
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).1 - (ac_pre (blk (i3 / 6)) (i3 % 6)).1)
     - 2 * (t.2.2.2.1 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.1
@@ -1094,18 +972,14 @@ private lemma ac_descent (ω δ' : ℕ → Fin 3) (blk : ℕ → List (Fin 3))
     + 10 * (t.2.2.2.2 - (ac_pre (blk (i1 / 6)) (i1 % 6)).2.2
       + 2 * (ac_pre (blk (i2 / 6)) (i2 % 6)).2.2
       - (ac_pre (blk (i3 / 6)) (i3 % 6)).2.2)) / 36
-      = (ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2 := by
+      = (Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6)).2.2 := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
   refine ⟨((δ' (i0 / 6), δ' (i1 / 6), δ' (i2 / 6), δ' (i3 / 6)),
-    (ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6),
-      ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6))),
+    (Function.ac_pdiff δ' (i0 / 6) (i1 / 6) (i2 / 6),
+      Function.ac_pdiff δ' (i1 / 6) (i2 / 6) (i3 / 6))),
     ?_, hSpos, hSlt, o0, o1, o2, o3, ?_⟩
   · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
   · simp only [ac_parent, ac_adjMul, hdiv, hq, true_and, ite_true, Prod.mk.eta]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_parent_div_of_some](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1137,10 +1011,6 @@ private lemma ac_parent_div_of_some (t : ac_Tpl)
   simp only [ac_parent, ac_adjMul, hc, ite_false] at h
   simp at h
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_closed_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1169,10 +1039,6 @@ private lemma ac_closed_spec (t : ac_Tpl) (ht : ac_T.contains t = true)
   have hx3 := hx2 a3 m3
   simpa [hp] using hx3
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_zero_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1182,10 +1048,6 @@ private lemma ac_zero_mem (α0 α1 α2 α3 : Fin 3) :
   unfold ac_zeroTemplates
   simp only [List.mem_flatMap, List.mem_map]
   exact ⟨α0, by simp, α1, by simp, α2, by simp, α3, by simp, rfl⟩
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_zero_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1217,10 +1079,6 @@ private lemma ac_zero_spec (α0 α1 α2 α3 : Fin 3)
   have hx3 := hx2 a3 m3
   simpa [hp] using hx3
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_tpl_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1230,10 +1088,6 @@ private lemma ac_tpl_eq (t x : ac_Tpl)
   (h3 : t.1.2.2.2 = x.1.2.2.2)
   (hd1 : t.2.1 = x.2.1) (hd2 : t.2.2 = x.2.2) : t = x :=
   Prod.ext (Prod.ext h0 (Prod.ext h1 (Prod.ext h2 h3))) (Prod.ext hd1 hd2)
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_base_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1246,18 +1100,18 @@ private lemma ac_base_spec (a b : Fin 3) (p0 p1 p2 p3 : ℕ)
     (ac_hImg a ++ ac_hImg b).getD p1 0,
     (ac_hImg a ++ ac_hImg b).getD p2 0,
     (ac_hImg a ++ ac_hImg b).getD p3 0),
-    (((ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).1
-      - (ac_pu (ac_hImg a ++ ac_hImg b) p0 p1).1,
-      (ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.1
-        - (ac_pu (ac_hImg a ++ ac_hImg b) p0 p1).2.1,
-      (ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.2
-        - (ac_pu (ac_hImg a ++ ac_hImg b) p0 p1).2.2),
-      ((ac_pu (ac_hImg a ++ ac_hImg b) p2 p3).1
-        - (ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).1,
-        (ac_pu (ac_hImg a ++ ac_hImg b) p2 p3).2.1
-          - (ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.1,
-        (ac_pu (ac_hImg a ++ ac_hImg b) p2 p3).2.2
-          - (ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.2))) = false := by
+    (((List.ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).1
+      - (List.ac_pu (ac_hImg a ++ ac_hImg b) p0 p1).1,
+      (List.ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.1
+        - (List.ac_pu (ac_hImg a ++ ac_hImg b) p0 p1).2.1,
+      (List.ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.2
+        - (List.ac_pu (ac_hImg a ++ ac_hImg b) p0 p1).2.2),
+      ((List.ac_pu (ac_hImg a ++ ac_hImg b) p2 p3).1
+        - (List.ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).1,
+        (List.ac_pu (ac_hImg a ++ ac_hImg b) p2 p3).2.1
+          - (List.ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.1,
+        (List.ac_pu (ac_hImg a ++ ac_hImg b) p2 p3).2.2
+          - (List.ac_pu (ac_hImg a ++ ac_hImg b) p1 p2).2.2))) = false := by
   have hchk := ac_baseCheck_ok
   unfold ac_baseCheck at hchk
   rw [List.all_eq_true] at hchk
@@ -1279,10 +1133,6 @@ private lemma ac_base_spec (a b : Fin 3) (p0 p1 p2 p3 : ℕ)
   have hx3 := hx2 p3 (List.mem_range.mpr hp3lt)
   simp only [h01, h12, h23, hp0, hpos, hle5, true_and, ite_true] at hx3
   simpa using hx3
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_noaa_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1308,31 +1158,19 @@ private lemma ac_noaa_spec (a b : Fin 3) (c c' : Bool) (i : ℕ) (hi : i < 10) :
   have hxi := hxc' i (List.mem_range.mpr hi)
   exact of_decide_eq_true hxi
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_hImg_len](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_hImg_len : ∀ a : Fin 3, (ac_hImg a).length = 6 := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_hImg_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_hImg_mem : ∀ a : Fin 3, ac_hImg a ∈ ac_imgs false a := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_img_memC](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1340,11 +1178,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma ac_img_memC : ∀ (c : Bool) (a : Fin 3),
   ac_img c a ∈ ac_imgs true a := by
-decide
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  decide
 
 /--
 [ac_base_contra](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1353,7 +1187,7 @@ namespace MetaMathlibExt
 private lemma ac_base_contra (t : ac_Tpl) (ht : ac_T.contains t = true)
   (i0 i1 i2 i3 : ℕ) (h01 : i0 ≤ i1) (h12 : i1 ≤ i2) (h23 : i2 ≤ i3)
   (hpos : 1 ≤ i3 - i0) (hle5 : i3 - i0 ≤ 5)
-  (hr : ac_realizes ac_delta t i0 i1 i2 i3) : False := by
+  (hr : Function.ac_realizes ac_delta t i0 i1 i2 i3) : False := by
   set Q : ℕ := i0 / 6 with hQdef
   have h6Q0 : 6 * Q ≤ i0 := by omega
   have hi0e : i0 = 6 * Q + (i0 - 6 * Q) := (Nat.add_sub_cancel' h6Q0).symm
@@ -1463,108 +1297,108 @@ private lemma ac_base_contra (t : ac_Tpl) (ht : ac_T.contains t = true)
     rw [← hi2e] at h'
     have hi23 : i2 + ((i3 - 6 * Q) - (i2 - 6 * Q)) = i3 := by omega
     rwa [hi23] at h'
-  have hd1 : t.2.1 = ((ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
-    - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1,
-    (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
-      - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1,
-    (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
-      - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2) := by
+  have hd1 : t.2.1 = ((List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
+    - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1,
+    (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
+      - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1,
+    (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
+      - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2) := by
     have c0 : (ac_cnt ac_delta 0 i1 i2 : ℤ) - (ac_cnt ac_delta 0 i0 i1 : ℤ) =
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1 := by
-      have q1 : (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1 =
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1 := by
+      have q1 : (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1 =
         (((u.drop (i1 - 6 * Q)).take ((i2 - 6 * Q) - (i1 - 6 * Q))).count 0 :
           ℤ) := rfl
-      have q0 : (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1 =
+      have q0 : (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1 =
         (((u.drop (i0 - 6 * Q)).take ((i1 - 6 * Q) - (i0 - 6 * Q))).count 0 :
           ℤ) := rfl
       rw [q1, q0, ← w12 0, ← w01 0]
     have c1 : (ac_cnt ac_delta 1 i1 i2 : ℤ) - (ac_cnt ac_delta 1 i0 i1 : ℤ) =
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1 := by
-      have q1 : (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1 =
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1 := by
+      have q1 : (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1 =
         (((u.drop (i1 - 6 * Q)).take ((i2 - 6 * Q) - (i1 - 6 * Q))).count 1 :
           ℤ) := rfl
-      have q0 : (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1 =
+      have q0 : (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1 =
         (((u.drop (i0 - 6 * Q)).take ((i1 - 6 * Q) - (i0 - 6 * Q))).count 1 :
           ℤ) := rfl
       rw [q1, q0, ← w12 1, ← w01 1]
     have c2 : (ac_cnt ac_delta 2 i1 i2 : ℤ) - (ac_cnt ac_delta 2 i0 i1 : ℤ) =
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2 := by
-      have q1 : (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2 =
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2 := by
+      have q1 : (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2 =
         (((u.drop (i1 - 6 * Q)).take ((i2 - 6 * Q) - (i1 - 6 * Q))).count 2 :
           ℤ) := rfl
-      have q0 : (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2 =
+      have q0 : (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2 =
         (((u.drop (i0 - 6 * Q)).take ((i1 - 6 * Q) - (i0 - 6 * Q))).count 2 :
           ℤ) := rfl
       rw [q1, q0, ← w12 2, ← w01 2]
-    have hpd : ac_pdiff ac_delta i0 i1 i2 = ((ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
-      - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1,
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1,
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2) :=
+    have hpd : Function.ac_pdiff ac_delta i0 i1 i2 = ((List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
+      - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1,
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1,
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2) :=
       Prod.ext c0 (Prod.ext c1 c2)
     exact pd1.symm.trans hpd
-  have hd2 : t.2.2 = ((ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
-    - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1,
-    (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
-      - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1,
-    (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
-      - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2) := by
+  have hd2 : t.2.2 = ((List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
+    - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1,
+    (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
+      - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1,
+    (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
+      - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2) := by
     have c0 : (ac_cnt ac_delta 0 i2 i3 : ℤ) - (ac_cnt ac_delta 0 i1 i2 : ℤ) =
-      (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
-        - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1 := by
-      have q1 : (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1 =
+      (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
+        - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1 := by
+      have q1 : (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1 =
         (((u.drop (i2 - 6 * Q)).take ((i3 - 6 * Q) - (i2 - 6 * Q))).count 0 :
           ℤ) := rfl
-      have q0 : (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1 =
+      have q0 : (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1 =
         (((u.drop (i1 - 6 * Q)).take ((i2 - 6 * Q) - (i1 - 6 * Q))).count 0 :
           ℤ) := rfl
       rw [q1, q0, ← w23 0, ← w12 0]
     have c1 : (ac_cnt ac_delta 1 i2 i3 : ℤ) - (ac_cnt ac_delta 1 i1 i2 : ℤ) =
-      (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
-        - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1 := by
-      have q1 : (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1 =
+      (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
+        - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1 := by
+      have q1 : (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1 =
         (((u.drop (i2 - 6 * Q)).take ((i3 - 6 * Q) - (i2 - 6 * Q))).count 1 :
           ℤ) := rfl
-      have q0 : (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1 =
+      have q0 : (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1 =
         (((u.drop (i1 - 6 * Q)).take ((i2 - 6 * Q) - (i1 - 6 * Q))).count 1 :
           ℤ) := rfl
       rw [q1, q0, ← w23 1, ← w12 1]
     have c2 : (ac_cnt ac_delta 2 i2 i3 : ℤ) - (ac_cnt ac_delta 2 i1 i2 : ℤ) =
-      (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
-        - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2 := by
-      have q1 : (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2 =
+      (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
+        - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2 := by
+      have q1 : (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2 =
         (((u.drop (i2 - 6 * Q)).take ((i3 - 6 * Q) - (i2 - 6 * Q))).count 2 :
           ℤ) := rfl
-      have q0 : (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2 =
+      have q0 : (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2 =
         (((u.drop (i1 - 6 * Q)).take ((i2 - 6 * Q) - (i1 - 6 * Q))).count 2 :
           ℤ) := rfl
       rw [q1, q0, ← w23 2, ← w12 2]
-    have hpd : ac_pdiff ac_delta i1 i2 i3 = ((ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
-      - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1,
-      (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
-        - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1,
-      (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
-        - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2) :=
+    have hpd : Function.ac_pdiff ac_delta i1 i2 i3 = ((List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
+      - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1,
+      (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
+        - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1,
+      (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
+        - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2) :=
       Prod.ext c0 (Prod.ext c1 c2)
     exact pd2.symm.trans hpd
   have teq : t = ((u.getD (i0 - 6 * Q) 0, u.getD (i1 - 6 * Q) 0,
     u.getD (i2 - 6 * Q) 0, u.getD (i3 - 6 * Q) 0),
-    (((ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
-      - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1,
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1,
-      (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
-        - (ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2),
-      ((ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
-        - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1,
-        (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
-          - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1,
-        (ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
-          - (ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2))) :=
+    (((List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1
+      - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).1,
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.1,
+      (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2
+        - (List.ac_pu u (i0 - 6 * Q) (i1 - 6 * Q)).2.2),
+      ((List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).1
+        - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).1,
+        (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.1
+          - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.1,
+        (List.ac_pu u (i2 - 6 * Q) (i3 - 6 * Q)).2.2
+          - (List.ac_pu u (i1 - 6 * Q) (i2 - 6 * Q)).2.2))) :=
     ac_tpl_eq t _ e0 e1 e2 e3 hd1 hd2
   have hfalse := ac_base_spec (ac_delta Q) (ac_delta (Q + 1)) (i0 - 6 * Q)
     (i1 - 6 * Q) (i2 - 6 * Q) (i3 - 6 * Q) hq01 hq12 hq23 (by omega)
@@ -1573,17 +1407,13 @@ private lemma ac_base_contra (t : ac_Tpl) (ht : ac_T.contains t = true)
   rw [hfalse] at ht
   simp at ht
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_delta_no_T_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_delta_no_T_aux : ∀ S : ℕ, ∀ (t : ac_Tpl),
   ac_T.contains t = true → ∀ i0 i1 i2 i3 : ℕ, i0 ≤ i1 → i1 ≤ i2 → i2 ≤ i3 →
-  i3 - i0 = S → 1 ≤ S → ¬ ac_realizes ac_delta t i0 i1 i2 i3 := by
+  i3 - i0 = S → 1 ≤ S → ¬ Function.ac_realizes ac_delta t i0 i1 i2 i3 := by
   intro S
   induction S using Nat.strong_induction_on with
   | _ S ih =>
@@ -1606,22 +1436,14 @@ private lemma ac_delta_no_T_aux : ∀ S : ℕ, ∀ (t : ac_Tpl),
       exact ih (i3 / 6 - i0 / 6) hltS p hpmem (i0 / 6) (i1 / 6) (i2 / 6)
         (i3 / 6) hq01 hq12 hq23 rfl hpos' hreal
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_delta_no_T](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_delta_no_T (t : ac_Tpl) (ht : ac_T.contains t = true)
   (i0 i1 i2 i3 : ℕ) (h01 : i0 ≤ i1) (h12 : i1 ≤ i2) (h23 : i2 ≤ i3)
-  (hpos : 1 ≤ i3 - i0) : ¬ ac_realizes ac_delta t i0 i1 i2 i3 :=
+  (hpos : 1 ≤ i3 - i0) : ¬ Function.ac_realizes ac_delta t i0 i1 i2 i3 :=
   ac_delta_no_T_aux (i3 - i0) t ht i0 i1 i2 i3 h01 h12 h23 rfl hpos
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_omega_cubeFree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1746,11 +1568,11 @@ private lemma ac_omega_cubeFree (b : ℕ → Bool) (i ℓ : ℕ) (hℓ : 1 ≤ �
     have d2 : (ac_cnt (ac_omega b) 2 (i + 2 * ℓ) (i + 3 * ℓ) : ℤ)
       - (ac_cnt (ac_omega b) 2 (i + ℓ) (i + 2 * ℓ) : ℤ) = 0 := by
       have h := (hcube 2).2; omega
-    have pd1 : ac_pdiff (ac_omega b) i (i + ℓ) (i + 2 * ℓ) = (0, 0, 0) :=
+    have pd1 : Function.ac_pdiff (ac_omega b) i (i + ℓ) (i + 2 * ℓ) = (0, 0, 0) :=
       Prod.ext c0 (Prod.ext c1 c2)
-    have pd2 : ac_pdiff (ac_omega b) (i + ℓ) (i + 2 * ℓ) (i + 3 * ℓ) = (0, 0, 0) :=
+    have pd2 : Function.ac_pdiff (ac_omega b) (i + ℓ) (i + 2 * ℓ) (i + 3 * ℓ) = (0, 0, 0) :=
       Prod.ext d0 (Prod.ext d1 d2)
-    have hr : ac_realizes (ac_omega b)
+    have hr : Function.ac_realizes (ac_omega b)
       ((ac_omega b i, ac_omega b (i + ℓ), ac_omega b (i + 2 * ℓ),
         ac_omega b (i + 3 * ℓ)), ((0, 0, 0), (0, 0, 0)))
       i (i + ℓ) (i + 2 * ℓ) (i + 3 * ℓ) :=
@@ -1768,10 +1590,6 @@ private lemma ac_omega_cubeFree (b : ℕ → Bool) (i ℓ : ℕ) (hℓ : 1 ≤ �
     exact ac_delta_no_T p hpmem (i / 6) ((i + ℓ) / 6) ((i + 2 * ℓ) / 6)
       ((i + 3 * ℓ) / 6) hq01 hq12 hq23 hpos' hreal
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_cnt_single](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1787,10 +1605,6 @@ private lemma ac_cnt_single (ω : ℕ → Fin 3) (a : Fin 3) (k : ℕ) :
     · intro hj; subst hj; exact ⟨le_refl _, Nat.lt_succ_self _⟩
   rw [hsing, Finset.filter_singleton]
   by_cases h : ω k = a <;> simp [h]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_delta_count_all](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1873,10 +1687,6 @@ private lemma ac_delta_count_all (j : ℕ) :
     · rw [r2z, p6, p3]
       linear_combination ih0 + ih1 + 4 * ih2
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_delta_one_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1885,10 +1695,6 @@ private lemma ac_delta_one_pow (j : ℕ) :
   4 * ac_cnt ac_delta 1 0 (6 ^ j) + 2 ^ j = 6 ^ j := by
   have h := (ac_delta_count_all j).2.1
   omega
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_cnt_le_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1902,10 +1708,6 @@ private lemma ac_cnt_le_length (ω : ℕ → Fin 3) (a : Fin 3) (i j : ℕ) :
       Finset.card_le_card (Finset.filter_subset _ _)
     _ = j - i := Nat.card_Ico i j
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_cnt_zero_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1914,10 +1716,6 @@ private lemma ac_cnt_zero_empty (ω : ℕ → Fin 3) (a : Fin 3) (i : ℕ) :
   ac_cnt ω a i i = 0 := by
   unfold ac_cnt
   simp
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_cnt_block_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -1936,10 +1734,6 @@ private lemma ac_cnt_block_sum (ω : ℕ → Fin 3) (a : Fin 3) (m q : ℕ) :
       (k := (q + 1) * m) (Nat.zero_le _) hle
     rw [hsplit, ih, Finset.sum_range_succ]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_lt_two_pow_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1954,10 +1748,6 @@ private lemma ac_lt_two_pow_self (n : ℕ) : n < 2 ^ n := by
     rw [hpow]
     omega
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_two_pow_le_three_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -1966,20 +1756,12 @@ private lemma ac_two_pow_le_three_pow (n : ℕ) : 2 ^ n ≤ 3 ^ n := by
   gcongr
   omega
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [ac_six_pow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
 private lemma ac_six_pow_eq (j : ℕ) : 6 ^ j = 2 ^ j * 3 ^ j := by
   rw [show (6 : ℕ) = 2 * 3 from rfl, mul_pow]
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ac_good_window](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
@@ -2098,10 +1880,7 @@ private lemma ac_good_window (m : ℕ) :
         linarith [h2K]
       linarith [hbig, key, hsmall, hlt]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
+set_option maxHeartbeats 800000 in
 /--
 [ac_ncard_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
@@ -2238,15 +2017,11 @@ private lemma ac_ncard_lower (n s : ℕ) :
     Set.ncard_le_ncard hmem_image hfin
   rwa [hcoe, Set.ncard_coe_finset, hcard] at hle
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [abelianCubeFree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/TernaryAbelianCubeFreeLowerBound.lean)
 -/
 @[path]
-lemma abelianCubeFree
+private lemma main
   :
 -- imply
   Asymptotics.IsBigO Filter.atTop (fun n : ℕ => (2 : ℝ) ^ ((n : ℝ) / 24))
@@ -2282,11 +2057,9 @@ lemma abelianCubeFree
   have hrpow_eq : (2 : ℝ) ^ (((Q.card : ℕ) : ℝ) + 1) =
     2 * (((2 ^ Q.card : ℕ)) : ℝ) := by
     have hMC : (2 : ℝ) ^ Q.card = (((2 ^ Q.card : ℕ)) : ℝ) := by norm_cast
-    calc (2 : ℝ) ^ (((Q.card : ℕ) : ℝ) + 1)
-      = (2 : ℝ) ^ (((Q.card : ℕ) : ℝ)) * 2 := by
-        rw [Real.rpow_add (by norm_num), Real.rpow_one]
-      _ = (((2 ^ Q.card : ℕ)) : ℝ) * 2 := by rw [Real.rpow_natCast, hMC]
-      _ = 2 * (((2 ^ Q.card : ℕ)) : ℝ) := by ring
+    have hpos : (0 : ℝ) < 2 := by norm_num
+    rw [Real.rpow_add hpos, Real.rpow_one, Real.rpow_natCast, hMC]
+    ring
   have hnn1 : (0 : ℝ) ≤ (2 : ℝ) ^ ((n : ℝ) / 24) :=
     Real.rpow_nonneg (by norm_num) _
   have hnn2 : (0 : ℝ) ≤ (((Set.ncard {w : List (Fin 3) | w.length = n ∧
@@ -2307,9 +2080,7 @@ lemma abelianCubeFree
         x ≠ [] ∧ y ≠ [] ∧ z ≠ [] ∧
         ∀ a : Fin 3, x.count a = y.count a ∧ y.count a = z.count a} : ℕ)) : ℝ) :=
       mul_le_mul_of_nonneg_left hA (by norm_num)
-end
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-28

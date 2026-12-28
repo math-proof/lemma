@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence
+import all Def.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part4
 open Equiv Finset SimpleGraph

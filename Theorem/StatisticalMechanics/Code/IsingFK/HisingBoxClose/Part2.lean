@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.IsingFK.IsingBoxEncoding.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.HisingBoxClose
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.InfiniteVolume.Part9

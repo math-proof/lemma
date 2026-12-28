@@ -13,7 +13,11 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
 public import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
 public import Abbrev.v1.Atlas.TensorCategories.code.SemisimpleMultitensor
 set_option maxHeartbeats 800000

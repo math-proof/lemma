@@ -16,7 +16,8 @@ public import Instance.ClosedUnderAdd.Return_times
 public import Instance.StochasticVec.VecMul
 public import Instance.StochasticVec.Type.uniform_distribution
 public import Abbrev.Analysis.InnerProductSpace.EuclideanVec
-public import Structure.Dynamics.ActorCritic.Part4
+public import Def.Dynamics.ActorCritic.Part4
+public import Structure.IsValidCriticRadius.Lt0LambdaC.Le0Bb.Le1RW.LeMul2DivBbLambdaCRW
 
 @[expose] public section
 

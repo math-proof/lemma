@@ -11,7 +11,9 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
-public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheory.Part5
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.HodgeTheory
+public import Structure.HasBigrading.Function_FunctionNat.All_Function.All_InjectiveIncl.All_Function_Function.All_Eq_AddInclS.All.All_EqIncl.All_Eq_CastCongrArg.All_FunctionLe_Mul2_Function.All_Any_Eq_Cast_Star_total_Incl
+public import Structure.KahlerBigradedData.All_Any_Eq_BoxBarDol_lapCastCongrArg.All_Any_Eq_LaplacianCodCastCongrArg.All_Any_AndAll_Any_EqCastCongrArg_AddSubCancel'MpLtSuccIffIsLt_InclBgVal_SubAdd_1
 set_option autoImplicit false
 
 open DifferentialFormSpace

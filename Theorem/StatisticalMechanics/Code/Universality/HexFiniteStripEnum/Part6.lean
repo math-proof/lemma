@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part5
@@ -24,9 +26,9 @@ open scoped BigOperators
 
 
 @[simp] theorem hexStrip_singleRegion_mids (a : ℂ) :
-    (hexStrip_singleRegion a).mids = ({a} : Finset ℂ) := rfl
+    (hexStrip_singleRegion a).mids = ({a} : Finset ℂ) := by rfl
 
 @[simp] theorem hexStrip_singleRegion_start (a : ℂ) :
-    (hexStrip_singleRegion a).start = a := rfl
+    (hexStrip_singleRegion a).start = a := by rfl
 
 end StatMech.Universality

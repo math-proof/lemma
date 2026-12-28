@@ -167,6 +167,7 @@ end RegularElements
 
 /-- The monomial x_T = ∏_i x_i^(# of i's in T) for a tableau T.
     By definition, this equals x^(cont(T)). -/
+@[expose]
 noncomputable def monomialTableau {lam mu : Fin N → ℕ} (T : Tableau lam mu) :
     MvPolynomial (Fin N) R :=
   xPow (contentTableau T)

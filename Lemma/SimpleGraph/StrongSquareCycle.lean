@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
+import all Def.Combinatorics.SimpleGraph.StrongSquareCycle
 open SimpleGraph
-public section
 
 
 /--
@@ -23,4 +23,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-11-30
+-- updated on 2026-12-28

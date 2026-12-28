@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- A retained original edge in the cut augmented multigraph. -/
 noncomputable def cutOriginalEdge (c : G.Walk x x)

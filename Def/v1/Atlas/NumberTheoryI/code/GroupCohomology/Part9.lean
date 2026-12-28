@@ -38,27 +38,14 @@ variable {R : Type v} [Ring R]
 def homotopyOp {ι : Type*} {V : Type*} [Category V] [Preadditive V]
     {c : ComplexShape ι} {C D : HomologicalComplex V c}
     {f g : C ⟶ D} (h : Homotopy f g) : Homotopy
-    ((opFunctor V c).map f.op)
-    ((opFunctor V c).map g.op) where
-  hom i j := (h.hom j i).op
-  zero i j hij := by
-    have := h.zero j i hij
-    rw [this]
-    exact Limits.op_zero _ _
-  comm i := by
-    have H := h.comm i
-    dsimp [dNext, prevD] at H ⊢
-    change (f.f i).op =
-      (h.hom i (c.prev i) ≫ D.d (c.prev i) i).op +
-      (C.d i (c.next i) ≫ h.hom (c.next i) i).op +
-      (g.f i).op
-    rw [H]
-    simp only [op_add, add_comm]
+    ((HomologicalComplex.opFunctor V c).map f.op)
+    ((HomologicalComplex.opFunctor V c).map g.op) :=
+  Homotopy.op h
 
 noncomputable def homStarFunctor (A : ModuleCat.{v} R) :
     (ChainComplexDef.ChainComplexRMod R)ᵒᵖ ⥤
     HomologicalComplex AddCommGrpCat.{v} (ComplexShape.down ℕ).symm :=
-  opFunctor _ _ ⋙ (preadditiveYoneda.obj A).mapHomologicalComplex _
+  HomologicalComplex.opFunctor _ _ ⋙ (preadditiveYoneda.obj A).mapHomologicalComplex _
 
 end LongExactDerived
 end

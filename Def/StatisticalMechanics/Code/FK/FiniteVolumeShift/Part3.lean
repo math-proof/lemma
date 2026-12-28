@@ -1,5 +1,6 @@
 module
 public import Mathlib
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
 open MeasureTheory Filter Topology SimpleGraph Set

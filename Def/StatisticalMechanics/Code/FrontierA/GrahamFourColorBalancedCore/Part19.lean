@@ -43,9 +43,11 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def rightRowSupportIndex (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W) :=
   {K : Finset ι // K ⊆ m ∧ RightRowSupport ends m j k l zero K}
 
+@[expose]
 def rightRowData (ends : ι → Sym2 W) (m : Finset ι) (j k l zero : W) :=
   Σ K : rightRowSupportIndex ends m j k l zero,
     boundarySector ends K.1 {j, k} × boundarySector ends (m \ K.1) ∅

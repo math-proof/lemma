@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexContourDecomp.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2

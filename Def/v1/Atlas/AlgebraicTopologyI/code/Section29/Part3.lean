@@ -40,6 +40,7 @@ variable (R : Type) [CommRing R]
 /-- The *augmentation cocycle* $\varepsilon \in C^0(X; R)$: the singular
 $0$-cochain assigning $1 \in R$ to every singular $0$-simplex. Its cohomology
 class is the unit of $H^*(X; R)$. -/
+@[expose]
 noncomputable def augmentationCocycle
     (R : Type) [CommRing R] (X : TopCat.{0}) :
     (singularCochainComplex R X (ModuleCat.of R R)).X 0 :=

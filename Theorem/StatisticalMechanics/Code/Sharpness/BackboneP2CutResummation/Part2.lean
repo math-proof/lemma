@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneP2CutResummation.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part5
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneP2CutResummation.Part2
 open SimpleGraph Finset

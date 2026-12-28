@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 noncomputable def cutSplitCompressedCoverHom (c : G.Walk x x)
     (hc : c.IsCycle)
@@ -83,6 +84,7 @@ end SimpleGraph
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 end Walk
 

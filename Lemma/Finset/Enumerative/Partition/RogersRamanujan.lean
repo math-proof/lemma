@@ -1,11 +1,21 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.Partition.RogersRamanujan.Part4
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Topology.Instances.Rat
+import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+import Mathlib.Combinatorics.Enumerative.Partition.Glaisher
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.PiTopology
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Def.Combinatorics.Enumerative.GaussianBinomial
+import Theorem.Finset.Enumerative.GaussianBinomial
+import Def.Combinatorics.Enumerative.Partition.RogersRamanujan.Part3
+import Def.Nat.PowerSeriesRat
 open scoped PowerSeries.WithPiTopology
-open MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
+open MathlibExt MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrQPoch_constantCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -22,10 +32,6 @@ private lemma rrQPoch_constantCoeff (Q : PowerSeries ℚ)
   rw [hQ]
   simp
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrQPoch_constantCoeff_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -33,11 +39,7 @@ namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 private lemma rrQPoch_constantCoeff_ne_zero (Q : PowerSeries ℚ)
   (hQ : PowerSeries.constantCoeff Q = 0) (m : ℕ) :
   PowerSeries.constantCoeff (qPochFin Q m) ≠ 0 := by
-  rwa [rrQPoch_constantCoeff Q hQ m]
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
+  simp [rrQPoch_constantCoeff Q hQ m]
 
 /--
 [rrQPoch_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -51,10 +53,6 @@ private lemma rrQPoch_ne_zero (Q : PowerSeries ℚ)
   rw [rrQPoch_constantCoeff Q hQ m] at hcc
   simp at hcc
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrQPoch_mul_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -63,10 +61,6 @@ private lemma rrQPoch_mul_inv (Q : PowerSeries ℚ)
   (hQ : PowerSeries.constantCoeff Q = 0) (m : ℕ) :
   qPochFin Q m * (qPochFin Q m)⁻¹ = 1 :=
   PowerSeries.mul_inv_cancel _ (rrQPoch_constantCoeff_ne_zero Q hQ m)
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrQPoch_inv_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -77,20 +71,15 @@ private lemma rrQPoch_inv_mul (Q : PowerSeries ℚ)
   (qPochFin Q m)⁻¹ * qPochFin Q m = 1 :=
   PowerSeries.inv_mul_cancel _ (rrQPoch_constantCoeff_ne_zero Q hQ m)
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrQBinom_eq_rrQPoch_mul_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
 @[path]
-`gaussBinom Q M k = qPochFin Q M * (qPochFin Q k)⁻¹ * (qPochFin Q (M-k))⁻¹`. -/
 private lemma rrQBinom_eq_rrQPoch_mul_inv (Q : PowerSeries ℚ)
   (hQ : PowerSeries.constantCoeff Q = 0) (M k : ℕ) (h : k ≤ M) :
   gaussBinom Q M k
     = qPochFin Q M * (qPochFin Q k)⁻¹ * (qPochFin Q (M - k))⁻¹ := by
-  have hprod := gaussBinom_mul_qPochFin_mul_qPochFin Q M k h
+  have hprod := gaussBinom_mul_qPochFin_mul_qPochFin (Q := Q) h
   have hk := rrQPoch_ne_zero Q hQ k
   have hMk := rrQPoch_ne_zero Q hQ (M - k)
   have key : gaussBinom Q M k * (qPochFin Q k * qPochFin Q (M - k))
@@ -105,18 +94,11 @@ private lemma rrQBinom_eq_rrQPoch_mul_inv (Q : PowerSeries ℚ)
       calc qPochFin Q M * (qPochFin Q k)⁻¹ * (qPochFin Q (M - k))⁻¹
         * (qPochFin Q k * qPochFin Q (M - k))
         = qPochFin Q M * ((qPochFin Q k)⁻¹ * qPochFin Q k)
-          * ((qPochFin Q (M - k))⁻¹ * qPochFin Q (M - k)) := by
-        ring
-        _ = qPochFin Q M := by
-          rw [rrQPoch_inv_mul Q hQ k, rrQPoch_inv_mul Q hQ (M - k)]
-          simp
+          * ((qPochFin Q (M - k))⁻¹ * qPochFin Q (M - k)) := by ring
+        _ = qPochFin Q M := by rw [rrQPoch_inv_mul Q hQ k, rrQPoch_inv_mul Q hQ (M - k)]; simp
     rw [h1]
   have hW : qPochFin Q k * qPochFin Q (M - k) ≠ 0 := mul_ne_zero hk hMk
   exact mul_right_cancel₀ hW key
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrQBinom_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -131,15 +113,10 @@ private lemma rrQBinom_symm (Q : PowerSeries ℚ)
   rw [hkM]
   ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrQBinom_succ_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
 @[path]
-`= gaussBinom Q M (k+1) + Q^(M-k) * gaussBinom Q M k`. -/
 private lemma rrQBinom_succ_succ' (Q : PowerSeries ℚ)
   (hQ : PowerSeries.constantCoeff Q = 0) (M k : ℕ) :
   gaussBinom Q (M + 1) (k + 1)
@@ -147,7 +124,7 @@ private lemma rrQBinom_succ_succ' (Q : PowerSeries ℚ)
   by_cases hle : k ≤ M
   · by_cases hkM : k = M
     · rw [hkM, gaussBinom_succ_succ,
-      gaussBinom_eq_zero_of_lt Q M (M + 1) (Nat.lt_succ_self M),
+      gaussBinom_eq_zero_of_lt (Nat.lt_succ_self M),
       gaussBinom_self]
       simp
     · have h1 : k + 1 ≤ M := by omega
@@ -172,16 +149,12 @@ private lemma rrQBinom_succ_succ' (Q : PowerSeries ℚ)
       rw [hMk1, hsym2, hsym3]
   · have hlt : M < k := by omega
     have h0a : gaussBinom Q (M + 1) (k + 1) = 0 :=
-      gaussBinom_eq_zero_of_lt Q (M + 1) (k + 1) (by omega)
+      gaussBinom_eq_zero_of_lt (by omega)
     have h0b : gaussBinom Q M (k + 1) = 0 :=
-      gaussBinom_eq_zero_of_lt Q M (k + 1) (by omega)
+      gaussBinom_eq_zero_of_lt (by omega)
     have h0c : gaussBinom Q M k = 0 :=
-      gaussBinom_eq_zero_of_lt Q M k hlt
+      gaussBinom_eq_zero_of_lt hlt
     rw [h0a, h0b, h0c, mul_zero, add_zero]
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrChoose_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -193,10 +166,6 @@ private lemma rrChoose_add (k : ℕ) : k.choose 2 + k = (k + 1).choose 2 := by
   have h2 : (1 : ℕ) + 1 = 2 := rfl
   rw [h2] at h
   omega
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrRothe_scale_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -210,16 +179,8 @@ private lemma rrRothe_scale_term {R : Type*} [CommRing R] (Q x y : R)
     rw [← pow_add, rrChoose_add k]
   calc Q ^ (k.choose 2) * gaussBinom Q m k * (x * Q) ^ k * y ^ (m - k)
     = (Q ^ (k.choose 2) * Q ^ k)
-      * (gaussBinom Q m k * x ^ k * y ^ (m - k)) := by
-        rw [mul_pow]
-        ring
-    _ = Q ^ ((k + 1).choose 2) * gaussBinom Q m k * x ^ k * y ^ (m - k) := by
-      rw [hQQ]
-      ring
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
+      * (gaussBinom Q m k * x ^ k * y ^ (m - k)) := by rw [mul_pow]; ring
+    _ = Q ^ ((k + 1).choose 2) * gaussBinom Q m k * x ^ k * y ^ (m - k) := by rw [hQQ]; ring
 
 /--
 [rrRothe_succ_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -243,15 +204,11 @@ private lemma rrRothe_succ_term {R : Type*} [CommRing R] (Q x y : R)
   rw [pow_succ' x k, ← hQQ2]
   ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrRothe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
 @[path]
-private theorem rrRothe {R : Type*} [CommRing R] (Q x y : R) (m : ℕ) :
+private lemma rrRothe {R : Type*} [CommRing R] (Q x y : R) (m : ℕ) :
   ∏ i ∈ Finset.range m, (y + x * Q ^ i)
     = ∑ j ∈ Finset.range (m + 1),
       Q ^ (j.choose 2) * gaussBinom Q m j * x ^ j * y ^ (m - j) := by
@@ -260,7 +217,7 @@ private theorem rrRothe {R : Type*} [CommRing R] (Q x y : R) (m : ℕ) :
     rw [Finset.prod_range_zero]
     have hc0 : (0 : ℕ).choose 2 = 0 := by decide
     rw [show (0 : ℕ) + 1 = 1 from rfl, Finset.sum_range_one]
-    simp [hc0]
+    simp [hc0, gaussBinom_zero_right]
   | succ m ih =>
     set S : R := ∑ k ∈ Finset.range (m + 1),
       Q ^ ((k + 1).choose 2) * gaussBinom Q m k * x ^ k * y ^ (m - k) with hS
@@ -327,7 +284,7 @@ private theorem rrRothe {R : Type*} [CommRing R] (Q x y : R) (m : ℕ) :
         ring
       have hM1 : Q ^ ((m + 1 + 1).choose 2) * gaussBinom Q m (m + 1)
         * x ^ (m + 1) * y ^ (m + 1 - (m + 1)) = 0 := by
-        rw [gaussBinom_eq_zero_of_lt Q m (m + 1) (Nat.lt_succ_self m)]
+        rw [gaussBinom_eq_zero_of_lt (Nat.lt_succ_self m)]
         simp
       rw [hYS, hM1, add_zero] at hU1
       have hU2 := Finset.sum_range_succ'
@@ -355,10 +312,6 @@ private theorem rrRothe {R : Type*} [CommRing R] (Q x y : R) (m : ℕ) :
           * y ^ (m + 1 - k) :=
         hRHS.symm
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrSum_fold](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -384,10 +337,6 @@ private lemma rrSum_fold (M : Type*) [AddCommMonoid M] (f : ℕ → M) (n : ℕ)
   rw [hlow, hhigh, Finset.sum_add_distrib]
   ac_rfl
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrXpow_constCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -396,10 +345,6 @@ private lemma rrXpow_constCoeff (c : ℕ) (hc : 1 ≤ c) :
   PowerSeries.constantCoeff (PowerSeries.X ^ c : PowerSeries ℚ) = 0 := by
   rw [map_pow, PowerSeries.constantCoeff_X]
   exact zero_pow (by omega : c ≠ 0)
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrDvd_mul_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -411,10 +356,6 @@ private lemma rrDvd_mul_sub (s t : ℕ) (f g : PowerSeries ℚ)
   have heq : f * g - f = f * (g - 1) := by ring
   rw [heq, pow_add]
   exact mul_dvd_mul hf hg
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrXpow_dvd_tail_prod_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -452,10 +393,6 @@ private lemma rrXpow_dvd_tail_prod_sub_one (c e K : ℕ) :
       rw [hrw]
       exact dvd_mul_left _ _
     exact dvd_sub ih hdiv
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrXpow_dvd_qPoch_sub_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -509,10 +446,6 @@ private lemma rrXpow_dvd_qPoch_sub_of_le (c a K : ℕ) :
   have hmul := mul_dvd_mul h1 h2
   rwa [pow_zero, one_mul] at hmul
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrXpow_dvd_qPoch_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -538,10 +471,6 @@ private lemma rrXpow_dvd_qPoch_sub (c a b : ℕ) :
     rw [hneg]
     exact dvd_neg.mpr hmain
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrXpow_dvd_qPoch_mul_inv_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -561,10 +490,6 @@ private lemma rrXpow_dvd_qPoch_mul_inv_sub_one (c a b : ℕ) (hc : 1 ≤ c) :
     rw [sub_mul, rrQPoch_mul_inv _ hQ b]
   rw [hcancel]
   exact dvd_mul_of_dvd_left hmain _
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrChuVander_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -601,7 +526,7 @@ private lemma rrChuVander_term {R : Type*} [CommRing R] (Q : R) (M a i : ℕ)
     rw [hexp]
   have hG : gaussBinom Q (M + 1) (i + 1)
     = gaussBinom Q M i + Q ^ (i + 1) * gaussBinom Q M (i + 1) :=
-    gaussBinom_succ_succ Q M i
+    gaussBinom_succ_succ
   have e1 : (i + 1) ^ 2 + a * (i + 1) = (i ^ 2 + (a + 1) * i) + (a + i + 1) := by
     ring
   have e2 : (i + 1) ^ 2 + (a + 1) * (i + 1)
@@ -616,10 +541,6 @@ private lemma rrChuVander_term {R : Type*} [CommRing R] (Q : R) (M a i : ℕ)
   rw [hG, hQ1, hQ0, qE1', qE1]
   ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrChuVander](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -633,7 +554,7 @@ private lemma rrChuVander {R : Type*} [CommRing R] (Q : R) (M a : ℕ) :
     rw [show (0 : ℕ) + 1 = 1 from rfl, Finset.sum_range_one]
     have e0 : (0 : ℕ) ^ 2 + a * 0 = 0 := by ring
     rw [e0]
-    simp
+    simp [gaussBinom_zero_right]
   | succ M ih =>
     rw [Finset.sum_range_succ']
     have hR : (∑ i ∈ Finset.range (M + 1),
@@ -671,7 +592,7 @@ private lemma rrChuVander {R : Type*} [CommRing R] (Q : R) (M a : ℕ) :
     have hTop : Q ^ ((M + 1) ^ 2 + (a + 1) * (M + 1)) * gaussBinom Q M (M + 1)
       * ∏ t ∈ Finset.range (M + 1 - (M + 1)),
         (1 - Q ^ (a + (M + 1) + 1 + t)) = 0 := by
-      rw [gaussBinom_eq_zero_of_lt Q M (M + 1) (Nat.lt_succ_self M)]
+      rw [gaussBinom_eq_zero_of_lt (Nat.lt_succ_self M)]
       simp
     have hBot : Q ^ ((0 : ℕ) ^ 2 + (a + 1) * 0) * gaussBinom Q M 0
       * ∏ t ∈ Finset.range (M + 1 - 0), (1 - Q ^ (a + 0 + 1 + t))
@@ -683,10 +604,6 @@ private lemma rrChuVander {R : Type*} [CommRing R] (Q : R) (M a : ℕ) :
     rw [hR, hB, hTop, hBot, hS]
     ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrP_mul_ip](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -694,10 +611,6 @@ namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 private lemma rrP_mul_ip (m : ℕ) : rrP m * rrIp m = 1 := by
   simp only [rrP, rrIp]
   exact rrQPoch_mul_inv _ PowerSeries.constantCoeff_X m
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrIp_mul_P](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -707,10 +620,6 @@ private lemma rrIp_mul_P (m : ℕ) : rrIp m * rrP m = 1 := by
   simp only [rrP, rrIp]
   exact rrQPoch_inv_mul _ PowerSeries.constantCoeff_X m
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrP5_mul_ip5](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -719,10 +628,6 @@ private lemma rrP5_mul_ip5 (m : ℕ) : rrP5 m * rrIp5 m = 1 := by
   simp only [rrP5, rrIp5]
   exact rrQPoch_mul_inv _ (rrXpow_constCoeff 5 (by omega)) m
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrIp5_mul_P5](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -730,10 +635,6 @@ namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 private lemma rrIp5_mul_P5 (m : ℕ) : rrIp5 m * rrP5 m = 1 := by
   simp only [rrP5, rrIp5]
   exact rrQPoch_inv_mul _ (rrXpow_constCoeff 5 (by omega)) m
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrP_mul_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -745,10 +646,6 @@ private lemma rrP_mul_tail (n m : ℕ) :
   simp only [rrP, qPochFin]
   rw [← Finset.prod_range_add]
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrP5_mul_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -759,10 +656,6 @@ private lemma rrP5_mul_tail (n m : ℕ) :
     = rrP5 (n + m) := by
   simp only [rrP5, qPochFin]
   rw [← Finset.prod_range_add]
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrBailey_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -850,10 +743,8 @@ private lemma rrBailey_kernel (r M : ℕ) :
     rw [Finset.sum_mul, h2, ← Finset.sum_mul, hC0, one_mul]
   have hKK : (rrP M * rrP (M + 2 * r)) * (rrIp M * rrIp (M + 2 * r)) = 1 := by
     calc (rrP M * rrP (M + 2 * r)) * (rrIp M * rrIp (M + 2 * r))
-      = (rrP M * rrIp M) * (rrP (M + 2 * r) * rrIp (M + 2 * r)) := by
-        ring
-      _ = 1 := by
-        rw [rrP_mul_ip, rrP_mul_ip, mul_one]
+      = (rrP M * rrIp M) * (rrP (M + 2 * r) * rrIp (M + 2 * r)) := by ring
+      _ = 1 := by rw [rrP_mul_ip, rrP_mul_ip, mul_one]
   have e1 : (∑ i ∈ Finset.range (M + 1),
     PowerSeries.X ^ ((r + i) ^ 2) * rrIp (M - i) * rrIp i * rrIp (2 * r + i))
     = (∑ i ∈ Finset.range (M + 1),
@@ -868,10 +759,6 @@ private lemma rrBailey_kernel (r M : ℕ) :
     = PowerSeries.X ^ (r ^ 2) * rrIp M * rrIp (M + 2 * r) := by
     linear_combination hfin * (rrIp M * rrIp (M + 2 * r))
   exact e1.trans e2
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrBailey_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -970,10 +857,6 @@ private lemma rrBailey_step (α β : ℕ → PowerSeries ℚ)
   rw [Finset.sum_congr rfl hIco]
   exact Finset.sum_congr rfl hinner
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrChoose_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -986,10 +869,6 @@ private lemma rrChoose_add_mul (a s : ℕ) :
     have h1 : a + (s + 1) = (a + s) + 1 := by omega
     rw [h1, ← rrChoose_add (a + s), ih, ← rrChoose_add s]
     ring
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrTwo_choose_add_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1005,10 +884,6 @@ private lemma rrTwo_choose_add_self (r : ℕ) : 2 * (r.choose 2) + r = r * r := 
       ring
     rw [h2, ih]
     ring
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrExp_plus](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1028,10 +903,6 @@ private lemma rrExp_plus (c b n r : ℕ) (h : r ≤ n) :
     rrChoose_add_mul r a
   rw [h1, h2]
   ring
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrExp_minus](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1055,10 +926,6 @@ private lemma rrExp_minus (c b n r : ℕ) (hle : r ≤ n) (hbc : b ≤ c) :
   rw [hnsub, hcb, h1, e1, hr]
   ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrSum_range_id_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -1070,10 +937,6 @@ private lemma rrSum_range_id_eq_choose (n : ℕ) :
   | succ n ih =>
     rw [Finset.sum_range_succ, ih, rrChoose_add n]
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrNegXpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -1082,10 +945,6 @@ private lemma rrNegXpow (b j : ℕ) :
   (-(PowerSeries.X : PowerSeries ℚ) ^ b) ^ j
     = (-1 : PowerSeries ℚ) ^ j * (PowerSeries.X : PowerSeries ℚ) ^ (b * j) := by
   rw [neg_eq_neg_one_mul, mul_pow, ← pow_mul]
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrNegOnePow_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1108,11 +967,8 @@ private lemma rrNegOnePow_sub (s n : ℕ) (hs : s ≤ n) :
         * ((-1 : PowerSeries ℚ) ^ s * (-1 : PowerSeries ℚ) ^ s) := by
       ring
     rw [hrr, hsq, mul_one]
-  rwa [hsub, pow_add]
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
+  rw [hsub, pow_add]
+  exact key.symm
 
 /--
 [rrFold_center](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1157,10 +1013,6 @@ private lemma rrFold_center (b d n : ℕ) :
     rw [← pow_add, ← pow_add, hexp]
   rw [hfac, heps0, hX]
   ring_nf
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrFold_pair](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1251,10 +1103,6 @@ private lemma rrFold_pair (b d n s : ℕ) (hc : 1 ≤ b + d) (hs1 : s ≠ 0)
   rw [hfac1, hfac2, heps, hXp, hXm]
   ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrFold_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -1323,10 +1171,6 @@ private lemma rrFold_sum_eq (b d n : ℕ) (hc : 1 ≤ b + d) :
       have hlt : r < n := Finset.mem_range.mp hr
       omega
     exact rrFold_pair b d n (r + 1) hc (by omega) hrle
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrSum_eps_mul_qBinom_eq_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1437,13 +1281,11 @@ private lemma rrSum_eps_mul_qBinom_eq_prod (c b n : ℕ) (hc : 1 ≤ c)
             = (b + d) * n + (b + (b + d) * i) := by ring
           calc (PowerSeries.X : PowerSeries ℚ) ^ b
             * (PowerSeries.X : PowerSeries ℚ) ^ ((b + d) * (n + i))
-            = (PowerSeries.X : PowerSeries ℚ) ^ (b + (b + d) * (n + i)) := by
-              rw [← pow_add]
+            = (PowerSeries.X : PowerSeries ℚ) ^ (b + (b + d) * (n + i)) := by rw [← pow_add]
             _ = (PowerSeries.X : PowerSeries ℚ)
               ^ ((b + d) * n + (b + (b + d) * i)) := by rw [e1]
             _ = (PowerSeries.X : PowerSeries ℚ) ^ ((b + d) * n)
-              * (PowerSeries.X : PowerSeries ℚ) ^ (b + (b + d) * i) := by
-              rw [pow_add]
+              * (PowerSeries.X : PowerSeries ℚ) ^ (b + (b + d) * i) := by rw [pow_add]
         rw [neg_mul, h1]
       rw [hXbQ]
       ring
@@ -1565,10 +1407,6 @@ private lemma rrSum_eps_mul_qBinom_eq_prod (c b n : ℕ) (hc : 1 ≤ c)
   have hCancel := mul_left_cancel₀ hCne hEq
   exact hCancel.symm
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrUnit_bailey_pair](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -1629,10 +1467,6 @@ private lemma rrUnit_bailey_pair (n : ℕ) :
       exact rrQPoch_ne_zero _ PowerSeries.constantCoeff_X _
     exact (mul_eq_zero.mp hLHS0).resolve_left hPne
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrTheta_of_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -1673,17 +1507,11 @@ private lemma rrTheta_of_unit (r : ℕ) :
           * (PowerSeries.X : PowerSeries ℚ) ^ (1 * (r.choose 2) + 0 * r))
           + ((PowerSeries.X : PowerSeries ℚ) ^ (2 * r ^ 2)
           * (PowerSeries.X : PowerSeries ℚ)
-            ^ (1 * (r.choose 2) + (1 - 0) * r))) := by
-        ring
+            ^ (1 * (r.choose 2) + (1 - 0) * r))) := by ring
       _ = (-1 : PowerSeries ℚ) ^ r
         * ((PowerSeries.X : PowerSeries ℚ) ^ (5 * (r.choose 2) + 2 * r)
           + (PowerSeries.X : PowerSeries ℚ)
-            ^ (5 * (r.choose 2) + (5 - 2) * r)) := by
-        rw [hX1, hX2]
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
+            ^ (5 * (r.choose 2) + (5 - 2) * r)) := by rw [hX1, hX2]
 
 /--
 [rrFinite_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1753,20 +1581,15 @@ private lemma rrFinite_identity (n : ℕ) :
       calc (PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2)
         * ((PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2) * rrU r)
         = ((PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2)
-          * (PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2)) * rrU r := by
-          ring
-        _ = (PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2 + r ^ 2) * rrU r := by
-          rw [← pow_add]
-        _ = (PowerSeries.X : PowerSeries ℚ) ^ (2 * r ^ 2) * rrU r := by
-          rw [hadd]
+          * (PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2)) * rrU r := by ring
+        _ = (PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2 + r ^ 2) * rrU r := by rw [← pow_add]
+        _ = (PowerSeries.X : PowerSeries ℚ) ^ (2 * r ^ 2) * rrU r := by rw [hadd]
     calc (PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2)
       * ((PowerSeries.X : PowerSeries ℚ) ^ (r ^ 2) * rrU r)
       * rrIp (n - r) * rrIp (n + r)
       = ((PowerSeries.X : PowerSeries ℚ) ^ (2 * r ^ 2) * rrU r)
-        * rrIp (n - r) * rrIp (n + r) := by
-        rw [hpow]
-      _ = rrTheta r * rrIp (n - r) * rrIp (n + r) := by
-        rw [hth]
+        * rrIp (n - r) * rrIp (n + r) := by rw [hpow]
+      _ = rrTheta r * rrIp (n - r) * rrIp (n + r) := by rw [hth]
   calc (∑ j ∈ Finset.range (n + 1),
     (PowerSeries.X : PowerSeries ℚ) ^ (j ^ 2) * rrIp (n - j) * rrIp j)
     = (∑ j ∈ Finset.range (n + 1),
@@ -1778,10 +1601,6 @@ private lemma rrFinite_identity (n : ℕ) :
         * rrIp (n - r) * rrIp (n + r)) := hstep2
     _ = ∑ r ∈ Finset.range (n + 1),
       rrTheta r * rrIp (n - r) * rrIp (n + r) := hRHS
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrXpow_dvd_theta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1812,10 +1631,6 @@ private lemma rrXpow_dvd_theta (r : ℕ) :
       dvd_add d1 d2
     exact dvd_mul_of_dvd_right dsum _
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrDvd_theta_mul_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -1841,10 +1656,6 @@ private lemma rrDvd_theta_mul_sub (r n : ℕ) (hr : r ≤ n) (U V : PowerSeries 
     = rrTheta r * (U - 1) * V + rrTheta r * (V - 1) := by ring
   rw [hdecomp]
   exact dvd_add t1 t2
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrTrunc_RR](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -1993,10 +1804,6 @@ private lemma rrTrunc_RR (n : ℕ) :
     intro r hr
     exact hright r hr
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrTrunc_JTP](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -2121,10 +1928,6 @@ private lemma rrTrunc_JTP (n : ℕ) :
   intro r hr
   exact hdiv r hr
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrGap2_insert_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -2170,10 +1973,6 @@ private lemma rrGap2_insert_filter (m : ℕ) :
         · have haIcc := Finset.mem_Icc.mp (hsub ha)
           omega
         · exact hgap a ha b hb hab
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrGap2_stepL](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -2228,10 +2027,6 @@ private lemma rrGap2_stepL (m : ℕ) :
     rw [hst, pow_add]
   rw [eIcc, Finset.sum_filter, hsplit, Finset.sum_filter, hsecond]
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrGap2_stepR](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -2270,9 +2065,10 @@ private lemma rrGap2_stepR (m : ℕ) :
     intro k hk
     rw [hPascal k hk]
     by_cases h2k : 2 * k ≤ m + 1
-    · have e1 : (k + 1) ^ 2 + (m + 1 - k - k) = (m + 2) + k ^ 2 := by
-      have hexp : (k + 1) ^ 2 = k ^ 2 + 2 * k + 1 := by ring
-      omega
+    · have hsubk : m + 1 - k - k = m + 1 - 2 * k := by omega
+      have e1 : (k + 1) ^ 2 + (m + 1 - k - k) = (m + 2) + k ^ 2 := by
+        have hexp : (k + 1) ^ 2 = k ^ 2 + 2 * k + 1 := by ring
+        omega
       have hX : (PowerSeries.X : PowerSeries ℚ) ^ ((k + 1) ^ 2)
         * (PowerSeries.X : PowerSeries ℚ) ^ (m + 1 - k - k)
         = (PowerSeries.X : PowerSeries ℚ) ^ (m + 2)
@@ -2292,7 +2088,7 @@ private lemma rrGap2_stepR (m : ℕ) :
       ring
     · have hlt : m + 1 - k < k := by omega
       have h0 : gaussBinom (PowerSeries.X : PowerSeries ℚ) (m + 1 - k) k = 0 :=
-        gaussBinom_eq_zero_of_lt _ _ _ hlt
+        gaussBinom_eq_zero_of_lt hlt
       rw [h0]
       simp only [mul_zero, add_zero]
   have hRsplit : (∑ k ∈ Finset.range (m + 2 + 1),
@@ -2358,7 +2154,7 @@ private lemma rrGap2_stepR (m : ℕ) :
     rw [hxeq]
     have h0 : gaussBinom (PowerSeries.X : PowerSeries ℚ) (m + 1 - (m + 1))
       ((m + 1) + 1) = 0 :=
-      gaussBinom_eq_zero_of_lt _ _ _ (by omega)
+      gaussBinom_eq_zero_of_lt (by omega)
     rw [h0]
     simp only [mul_zero]
   have hS2 : (∑ k ∈ Finset.range (m + 2),
@@ -2380,7 +2176,7 @@ private lemma rrGap2_stepR (m : ℕ) :
     rw [hxeq]
     have h0 : gaussBinom (PowerSeries.X : PowerSeries ℚ) (m + 1 - (m + 1))
       (m + 1) = 0 :=
-      gaussBinom_eq_zero_of_lt _ _ _ (by omega)
+      gaussBinom_eq_zero_of_lt (by omega)
     rw [h0]
     simp only [mul_zero]
   have hC0 : (PowerSeries.X : PowerSeries ℚ) ^ (0 ^ 2)
@@ -2390,10 +2186,6 @@ private lemma rrGap2_stepR (m : ℕ) :
     rw [gaussBinom_zero_right, gaussBinom_zero_right]
   rw [hRsplit, hS, hRm1peel, hG, hF, hS2, hC0]
   ring
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrGap2_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -2469,10 +2261,6 @@ private lemma rrGap2_sum (m : ℕ) :
       rw [hL, hR, h0, h1]
   exact (key m).1
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrA_eq_gap2_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -2530,7 +2318,7 @@ private lemma rrA_eq_gap2_card (N m : ℕ) (h : N ≤ m) :
       exact hgap' a (Multiset.mem_toFinset.mp ha) b
         (Multiset.mem_toFinset.mp hb) hab
     · have hval : p.parts.toFinset.val = p.parts := by
-      rw [Multiset.toFinset_val, Multiset.Nodup.dedup nodup]
+        rw [Multiset.toFinset_val, Multiset.Nodup.dedup nodup]
       calc p.parts.toFinset.sum id
         = Multiset.sum p.parts.toFinset.val := (Finset.sum_val _).symm
         _ = Multiset.sum p.parts := by rw [hval]
@@ -2551,10 +2339,6 @@ private lemma rrA_eq_gap2_card (N m : ℕ) (h : N ≤ m) :
   · intro S hS
     change Multiset.toFinset S.val = S
     exact Finset.val_toFinset S
-
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrTrunc_FA](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -2615,8 +2399,8 @@ private lemma rrTrunc_FA (n : ℕ) :
         omega
     by_cases h2k : 2 * k ≤ n + 1
     · have hmin : min (n + 1 - k) (n + 1 - 2 * k) = n + 1 - 2 * k := by
-      apply Nat.min_eq_right
-      omega
+        apply Nat.min_eq_right
+        omega
       have h0 := rrXpow_dvd_qPoch_mul_inv_sub_one 1 (n + 1 - k)
         (n + 1 - 2 * k) (by omega)
       have hmin1 : 1 * (min (n + 1 - k) (n + 1 - 2 * k) + 1)
@@ -2653,7 +2437,7 @@ private lemma rrTrunc_FA (n : ℕ) :
       exact dvd_trans hpow hprod
     · have hlt : n + 1 - k < k := by omega
       have h0 : gaussBinom (PowerSeries.X : PowerSeries ℚ) (n + 1 - k) k = 0 :=
-        gaussBinom_eq_zero_of_lt _ _ _ hlt
+        gaussBinom_eq_zero_of_lt hlt
       have hkle2 : n + 1 ≤ k ^ 2 := by omega
       have hpow : (PowerSeries.X : PowerSeries ℚ) ^ (n + 1)
         ∣ (PowerSeries.X : PowerSeries ℚ) ^ (k ^ 2) :=
@@ -2678,10 +2462,6 @@ private lemma rrTrunc_FA (n : ℕ) :
   rw [hdecomp]
   exact dvd_add hFL hLR
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrTrunc_FB](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -2689,9 +2469,9 @@ namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 private lemma rrTrunc_FB (n : ℕ) :
   (PowerSeries.X : PowerSeries ℚ) ^ (n + 1) ∣ rrE n * rrFB - 1 := by
   have hFBco : ∀ j : ℕ, j ≤ n →
-    PowerSeries.coeff j rrFB = PowerSeries.coeff j (rrFB' n) := by
+    PowerSeries.coeff j rrFB = PowerSeries.coeff j (Nat.rrFB' n) := by
     intro j hj
-    simp only [rrFB, rrB, rrFB', PowerSeries.coeff_mk]
+    simp only [rrFB, rrB, Nat.rrFB', PowerSeries.coeff_mk]
     have hset : (Finset.univ.filter (fun p : Nat.Partition j =>
       ∀ m ∈ p.parts, m % 5 = 1 ∨ m % 5 = 4))
       = Nat.Partition.restricted j (rrGoodLe n) := by
@@ -2706,17 +2486,17 @@ private lemma rrTrunc_FB (n : ℕ) :
       · intro hp m hm
         exact (hp m hm).1
     rw [hset]
-  have hFBdvd : (PowerSeries.X : PowerSeries ℚ) ^ (n + 1) ∣ rrFB - rrFB' n := by
+  have hFBdvd : (PowerSeries.X : PowerSeries ℚ) ^ (n + 1) ∣ rrFB - Nat.rrFB' n := by
     rw [PowerSeries.X_pow_dvd_iff]
     intro j hj
     have hjle : j ≤ n := by omega
     have hco := hFBco j hjle
-    have hsub : PowerSeries.coeff j (rrFB - rrFB' n)
-      = PowerSeries.coeff j rrFB - PowerSeries.coeff j (rrFB' n) :=
+    have hsub : PowerSeries.coeff j (rrFB - Nat.rrFB' n)
+      = PowerSeries.coeff j rrFB - PowerSeries.coeff j (Nat.rrFB' n) :=
       map_sub _ _ _
     rw [hsub, hco, sub_self]
   have hT := Nat.Partition.powerSeriesMk_card_restricted_eq_tprod ℚ (rrGoodLe n)
-  have hFB'eq : rrFB' n = ∏' i, (if rrGoodLe n (i + 1)
+  have hFB'eq : Nat.rrFB' n = ∏' i, (if rrGoodLe n (i + 1)
     then ∑' j : ℕ, (PowerSeries.X : PowerSeries ℚ) ^ ((i + 1) * j)
     else 1) :=
     hT
@@ -2734,7 +2514,7 @@ private lemma rrTrunc_FB (n : ℕ) :
       have hle := hcon.2
       omega
     rw [ite_eq_right hneg]
-  have hE1 : rrE n * rrFB' n = 1 := by
+  have hE1 : rrE n * Nat.rrFB' n = 1 := by
     rw [hFB'eq, hfin]
     simp only [rrE]
     rw [← Finset.prod_mul_distrib]
@@ -2751,19 +2531,19 @@ private lemma rrTrunc_FB (n : ℕ) :
         apply tsum_congr
         intro j
         rw [pow_mul]
-      rwa [htsum]
-        (by simp)
+      rw [htsum]
+      have hcc : PowerSeries.constantCoeff
+          ((PowerSeries.X : PowerSeries ℚ) ^ (i + 1)) = 0 := by
+        rw [map_pow, PowerSeries.constantCoeff_X]
+        exact zero_pow (by omega : i + 1 ≠ 0)
+      exact PowerSeries.WithPiTopology.one_sub_mul_tsum_pow_of_constantCoeff_eq_zero hcc
     · have hneg' : ¬ rrGoodLe n (i + 1) := fun hcon => hg hcon.1
       rw [ite_eq_right hg, ite_eq_right hneg', mul_one]
-  have hEFB : rrE n * rrFB - 1 = rrE n * (rrFB - rrFB' n) := by
+  have hEFB : rrE n * rrFB - 1 = rrE n * (rrFB - Nat.rrFB' n) := by
     rw [← hE1]
     ring
   rw [hEFB]
   exact dvd_mul_of_dvd_right hFBdvd _
-end
-
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
 
 /--
 [rrE_mul_Pi5](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
@@ -2851,10 +2631,6 @@ private lemma rrE_mul_Pi5 (n : ℕ) : rrE n * rrPi5 n = rrP (5 * n) := by
     rw [hprod5, hprod5']
     ring
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
 [rrE_constantCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
@@ -2875,15 +2651,11 @@ private lemma rrE_constantCoeff (n : ℕ) :
     rw [hX, sub_zero]
   · simp only [hg, ↓reduceIte, map_one]
 
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
-namespace MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 /--
-[rogers_ramanujan_difference_two_vs_one_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RogersRamanujan.lean)
 -/
 @[path]
-lemma rogers_ramanujan_difference_two_vs_one_four
+private lemma main
   {n : ℕ} :
 -- imply
   (Finset.univ.filter (fun p : Nat.Partition n =>
@@ -2970,7 +2742,7 @@ lemma rogers_ramanujan_difference_two_vs_one_four
       rw [e]
       exact dvd_sub h3 hFB
     have hEcc : PowerSeries.constantCoeff (rrE n) ≠ 0 := by
-      rwa [rrE_constantCoeff n]
+      simp [rrE_constantCoeff n]
     have hcancel : (rrE n)⁻¹ * rrE n = 1 :=
       PowerSeries.inv_mul_cancel _ hEcc
     have e1 : (PowerSeries.X : PowerSeries ℚ) ^ (n + 1)
@@ -2995,9 +2767,7 @@ lemma rogers_ramanujan_difference_two_vs_one_four
     sub_eq_zero.mp hsub
   have hNat : rrA n = rrB n := Nat.cast_injective hcast
   exact hNat
-end MathlibExt.Combinatorics.Enumerative.Partition.RogersRamanujanWanted
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-28

@@ -1,6 +1,34 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.CPythonListsort.Code.Assembly.MergeLoSafety.Part4
+import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part6
+import Def.CPythonListsort.Code.Transcription.MergeHi.Part4
+import Def.CPythonListsort.Code.Transcription.TempStorageInvariant
+import Def.CPythonListsort.Code.Assembly.SortSliceSafety
+import Def.CPythonListsort.Code.Transcription.SortSlice.Part5
+import Structure.CPythonListsort.Code.Transcription.MergeHi
+import Def.CPythonListsort.Code.Assembly.AccessTrace.Part8
+import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainDataCopyDecrPost.EqResultMainDataCopyDecrTracedOptionStateDstSrcSomeResult.MovementTraceSafeMainDataCopyDecrTracedOptionStateDstSrc.EqEraseMainDataCopyDecrTracedOption_Dst_MergeHiCopyDataDecrOptionState_Src.MergeMovementFrameStateS.TempStorageInvA_AllocedStateResult.Live.ValuesModeInvariantHasValuesA_DataStateResult.EqDstResultSubDst1.EqSrcResultSubSrc1
+import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainDataMemmovePost.EqResultMainDataMemmoveTracedOptionStateDstSrcCountSomeResult.MovementTraceSafeMainDataMemmoveTracedOptionStateDstSrcCount.EqEraseMainDataMemmoveTracedOptionState_Src_MainDataMemmoveOption_Dst_Count.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.EqAccessesTraceMainDataMemmoveTracedOptionStateDstSrcCount
+import Structure.CPythonListsort.Code.Assembly.MergeGetmemRequestBound
+import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
+import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopLeftSafety
+import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopRightSafety
+import Def.CPythonListsort.Code.Assembly.MergeLoSafety.Part4
+import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part2
+import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part4
+import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.EqMinGallopS.EqListlenS.EqBasekeysS.EqSizeSEntriesData.EqSizeSCellsA.EqBackingSA.EqHasValuesSA.EqAllocedS.EqPendingS.EqKeyCompareS.EqMrCurrentS.EqMrES.EqMrMaskS
+import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part7
+import Def.CPythonListsort.Code.Assembly.AccessTrace.Part5
+import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
+import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MovementTraceSafe.EqFuelExhaustedTraceExecutionFalse.EqPushDepthsTraceExecution.allAccessesInBounds.tempPayloadAccessesLive
+import Structure.CPythonListsort.Code.Assembly.MergeMemcpyProvenance
+import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainToTempMemcpyPost.EqResultMainToTempMemcpyTracedOptionSitePermitCountStateTempDstMainSrcSomeResult.MovementTraceSafeMainToTempMemcpyTracedOptionSitePermitCountStateTempDstMainSrc.EqEraseMainToTempMemcpyTracedOptionSitePermitCount_TempDst_MainToTempMemcpyOption_State_MainSrc.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.TempRangeInitializedAResultTempDstCount.TempRangeValuesModeAResultTempDstCount.Distinct.MergeMemcpyCallsiteProvenanceContract.EqAccessesTraceMainToTempMemcpyTracedOptionSite_Count_TempDst_AppendAccessesTraceMainToTempKeysTracedOption_Permit_State_MainSrcIteHasValuesA_AccessesTraceMainToTempValuesPhaseTracedOption.FunctionLt0CountHasAccessTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc.FunctionLt0CountHasTempAccessTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc.FunctionLt0CountFunctionEqHasValuesA_TrueHasAccessTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc.ImpLt0CountNeAccessesTraceMainToTempMemcpyTracedOptionSitePermit_StateTempDstMainSrc
+import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.TempToMainMemcpyPost.EqResultTempToMainMemcpyTracedOptionSitePermitCountStateMainDstTempSrcSomeResult.MovementTraceSafeTempToMainMemcpyTracedOptionSitePermitCountStateMainDstTempSrc.EqEraseTempToMainMemcpyTracedOptionSitePermitCount_MainDst_TempToMainMemcpyOption_State_TempSrc.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.TempRangeInitializedAResultTempSrcCount.TempRangeValuesModeAResultTempSrcCount.Distinct.MergeMemcpyCallsiteProvenanceContract.EqAccessesTraceTempToMainMemcpyTracedOptionSite_Count_MainDst_AppendAccessesTraceTempToMainKeysTracedOption_Permit_State_TempSrcIteHasValuesA_AccessesTraceTempToMainValuesPhaseTracedOption.FunctionLt0CountHasTempAccessTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc.FunctionLt0CountHasAccessTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc.FunctionLt0CountFunctionEqHasValuesA_TrueHasAccessTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc.ImpLt0CountNeAccessesTraceTempToMainMemcpyTracedOptionSitePermit_StateMainDstTempSrc
+import Structure.CPythonListsort.MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant.MergeLoCorePost.EqResultExecutionSomeResult.EqReturnCodeResult0.EqFuelExhaustedResultFalse.MovementTraceSafeHasAccessAccessTraceMovementAccessOnlyMergeMovementFrameExecution.EqEraseExecutionReference.LeTempTotalSizeCellsAStateResult.TempStorageInvA_AllocedStateResult.Live.ValuesModeInvariantHasValuesA_DataStateResult.MergeLoStableFrameOriginStateResult.MergeLoStorageFrameOriginStateResult
+import Structure.CPythonListsort.MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant.MergeLoInitialStage.MergeGetmemRequestBoundFactsPreScanned_Na_Call.MergeAtSafetyGeometryPreScanned_Call.TempStorageInvA_AllocedStateCall.Live.ValuesModeInvariantHasValuesA_DataStateCall.MergeGetmemStoragePostState_OfNat64Na_MergeLoAllocatedCall.MainToTempMemcpyPostHasAccessAccessTraceMovementAccessOnlyMergeMovementFrameLo_MergeLoInitialDataToTempPermitNa_StateMergeLoAllocated_Copied0SsaCall.MergeLoMachineInvariantStateMergeLoAllocatedCallNa_MergeLoEndIndex_MergeLoInitialMachine_Copied
+import Structure.CPythonListsort.MergeLoStableFrame.MergeLoStorageFrame.MergeLoMachineInvariant.MergeLoCoreStage.MergeLoCorePostStateMergeLoAllocated_Na_MergeLoTracedAfterCopyCall_MergeLoReferenceAfterCopy_CopiedResult.HasTempAccessTraceMergeLoTracedAfterCopyCallCopied
+import Def.Nat.Prop.MergeLoMachine
 open CPythonListsort CPythonListsort.MergeLoStableFrame CPythonListsort.MergeLoStorageFrame CPythonListsort.MergeLoMachineInvariant
 
 
@@ -2642,8 +2670,6 @@ variable {κ : Type u} {ν : Type v}
 [prepend](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-continuation.  The reference computation is prefixed by the erased primitive
-in exactly the same way. -/
 private lemma prepend
   (origin : MergeState κ ν) (tempTotal : Nat)
   (current : TraceResult α) (next : α → TraceResult (MergeLoResult κ ν))
@@ -3019,16 +3045,15 @@ variable {κ : Type u} {ν : Type v}
 [mergeLoOrdinaryTraced_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-contract so the galloping step can share the same structural induction. -/
 private lemma mergeLoOrdinaryTraced_safe
   (origin : MergeState κ ν) (tempTotal : Nat) (endIndex : Int)
   (fuel : Nat) (machine : MergeLoMachine κ ν) (aCount bCount : Nat)
   (hinvariant : MergeLoMachineInvariant origin tempTotal endIndex machine)
-  (hfuel : MergeLoFuelInvariant (fuel + 1) machine)
+  (hfuel : Nat.MergeLoFuelInvariant (fuel + 1) machine)
   (hna : 1 < machine.na) (hnb : 0 < machine.nb)
   (ih : ∀ (next : MergeLoMachine κ ν) (phase : MergeLoPhase),
     MergeLoMachineInvariant origin tempTotal endIndex next →
-    MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
+    Nat.MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
     ∃ result, MergeLoCorePost origin tempTotal
       (mergeLoLoopTraced? fuel next phase)
       (mergeLoLoop? fuel next phase) result) :
@@ -3124,8 +3149,8 @@ private lemma mergeLoOrdinaryTraced_safe
             { moved with minGallop := moved.minGallop + 1 } .galloping
         else
           mergeLoLoop? fuel moved (.ordinary nextACount 0)
-    have hnextFuel : MergeLoFuelInvariant fuel next := by
-      unfold MergeLoFuelInvariant at hfuel ⊢
+    have hnextFuel : Nat.MergeLoFuelInvariant fuel next := by
+      unfold Nat.MergeLoFuelInvariant at hfuel ⊢
       omega
     have htail : ∃ result, MergeLoCorePost origin tempTotal
       (tracedTail next) (referenceTail next) result := by
@@ -3136,7 +3161,7 @@ private lemma mergeLoOrdinaryTraced_safe
             hterminal hnextNb
       · have hnextNaPositive : 1 < next.na := by
         have : 0 < next.na := by
-          unfold MergeLoFuelInvariant at hnextFuel
+          unfold Nat.MergeLoFuelInvariant at hnextFuel
           omega
         omega
         have hnextNbPositive : 0 < next.nb := by simpa [hnextNb] using hnb
@@ -3145,7 +3170,7 @@ private lemma mergeLoOrdinaryTraced_safe
         · have hraisedInv : MergeLoMachineInvariant origin tempTotal endIndex
           { next with minGallop := next.minGallop + 1 } := by
           exact hnextInv.setMachineMinGallop _
-          have hraisedFuel : MergeLoFuelInvariant fuel
+          have hraisedFuel : Nat.MergeLoFuelInvariant fuel
             { next with minGallop := next.minGallop + 1 } := by
             exact hnextFuel
           simpa [tracedTail, referenceTail, hterminal, hgallop] using
@@ -3204,8 +3229,8 @@ private lemma mergeLoOrdinaryTraced_safe
             { moved with minGallop := moved.minGallop + 1 } .galloping
         else
           mergeLoLoop? fuel moved (.ordinary 0 nextBCount)
-    have hnextFuel : MergeLoFuelInvariant fuel next := by
-      unfold MergeLoFuelInvariant at hfuel ⊢
+    have hnextFuel : Nat.MergeLoFuelInvariant fuel next := by
+      unfold Nat.MergeLoFuelInvariant at hfuel ⊢
       omega
     have htail : ∃ result, MergeLoCorePost origin tempTotal
       (tracedTail next) (referenceTail next) result := by
@@ -3219,7 +3244,7 @@ private lemma mergeLoOrdinaryTraced_safe
         · have hraisedInv : MergeLoMachineInvariant origin tempTotal endIndex
           { next with minGallop := next.minGallop + 1 } := by
           exact hnextInv.setMachineMinGallop _
-          have hraisedFuel : MergeLoFuelInvariant fuel
+          have hraisedFuel : Nat.MergeLoFuelInvariant fuel
             { next with minGallop := next.minGallop + 1 } := by
             exact hnextFuel
           simpa [tracedTail, referenceTail, hterminal, hgallop] using
@@ -3262,8 +3287,6 @@ variable {κ : Type u} {ν : Type v}
 [mergeLoGallopSuffixTraced_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-The weak budget is intentional: the mandatory B and A cell moves establish
-the strict smaller-fuel invariant before the only recursive continuation. -/
 private lemma mergeLoGallopSuffixTraced_safe
   (origin : MergeState κ ν) (tempTotal : Nat) (endIndex : Int)
   (fuel aCount : Nat) (machine : MergeLoMachine κ ν)
@@ -3272,7 +3295,7 @@ private lemma mergeLoGallopSuffixTraced_safe
   (hnb : 0 < machine.nb)
   (ih : ∀ (next : MergeLoMachine κ ν) (phase : MergeLoPhase),
     MergeLoMachineInvariant origin tempTotal endIndex next →
-    MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
+    Nat.MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
     ∃ result, MergeLoCorePost origin tempTotal
       (mergeLoLoopTraced? fuel next phase)
       (mergeLoLoop? fuel next phase) result) :
@@ -3614,8 +3637,8 @@ private lemma mergeLoGallopSuffixTraced_safe
                   omega
                   have hafterANbPositive : 0 < afterA.nb := by
                     simpa [hafterANb] using hmovedNbPositive
-                  have hafterAFuel : MergeLoFuelInvariant fuel afterA := by
-                    unfold MergeLoFuelInvariant
+                  have hafterAFuel : Nat.MergeLoFuelInvariant fuel afterA := by
+                    unfold Nat.MergeLoFuelInvariant
                     rw [hafterANa, hafterANb, hmovedNa, hmovedNbEq]
                     omega
                   by_cases hstay : MIN_GALLOP.toNat ≤ aCount ∨
@@ -3631,7 +3654,7 @@ private lemma mergeLoGallopSuffixTraced_safe
                     have hadjustedInv : MergeLoMachineInvariant origin tempTotal
                       endIndex adjusted := by
                       exact hafterAInv.setMinGallop minGallop
-                    have hadjustedFuel : MergeLoFuelInvariant fuel adjusted := by
+                    have hadjustedFuel : Nat.MergeLoFuelInvariant fuel adjusted := by
                       exact hafterAFuel
                     simpa [tracedFinal, referenceFinal, hterminalA, hstay,
                       adjusted, minGallop] using
@@ -3745,19 +3768,15 @@ variable {κ : Type u} {ν : Type v}
 [mergeLoGallopingTraced_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-allowed to differ briefly from `state.min_gallop`: the straight-to-gallop
-transition increments only the local field, exactly as in the reviewed
-transcription, and this step immediately writes the decreased threshold back
-to the state. -/
 private lemma mergeLoGallopingTraced_safe
   (origin : MergeState κ ν) (tempTotal : Nat) (endIndex : Int)
   (fuel : Nat) (machine : MergeLoMachine κ ν)
   (hinvariant : MergeLoMachineInvariant origin tempTotal endIndex machine)
-  (hfuel : MergeLoFuelInvariant (fuel + 1) machine)
+  (hfuel : Nat.MergeLoFuelInvariant (fuel + 1) machine)
   (hna : 1 < machine.na) (hnb : 0 < machine.nb)
   (ih : ∀ (next : MergeLoMachine κ ν) (phase : MergeLoPhase),
     MergeLoMachineInvariant origin tempTotal endIndex next →
-    MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
+    Nat.MergeLoFuelInvariant fuel next → 1 < next.na → 0 < next.nb →
     ∃ result, MergeLoCorePost origin tempTotal
       (mergeLoLoopTraced? fuel next phase)
       (mergeLoLoop? fuel next phase) result) :
@@ -3852,7 +3871,7 @@ private lemma mergeLoGallopingTraced_safe
     hadjustedInv.copyABlock aCount haCount copiedState hcopy.frame hcopyTemp
       hcopy.valuesMode
   have hafterABudget : afterA.na + afterA.nb ≤ fuel := by
-    unfold MergeLoFuelInvariant at hfuel
+    unfold Nat.MergeLoFuelInvariant at hfuel
     dsimp [afterA, adjusted]
     omega
   have hafterANb : 0 < afterA.nb := by
@@ -4103,19 +4122,18 @@ variable {κ : Type u} {ν : Type v}
 [mergeLoLoopTraced_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-zero-fuel marker and is decreased only after at least one real merge move. -/
 private lemma mergeLoLoopTraced_safe
   (origin : MergeState κ ν) (tempTotal : Nat) (endIndex : Int)
   (fuel : Nat) (machine : MergeLoMachine κ ν) (phase : MergeLoPhase)
   (hinvariant : MergeLoMachineInvariant origin tempTotal endIndex machine)
-  (hfuel : MergeLoFuelInvariant fuel machine)
+  (hfuel : Nat.MergeLoFuelInvariant fuel machine)
   (hna : 1 < machine.na) (hnb : 0 < machine.nb) :
   ∃ result, MergeLoCorePost origin tempTotal
     (mergeLoLoopTraced? fuel machine phase)
     (mergeLoLoop? fuel machine phase) result := by
   induction fuel generalizing machine phase with
   | zero =>
-    unfold MergeLoFuelInvariant at hfuel
+    unfold Nat.MergeLoFuelInvariant at hfuel
     omega
   | succ fuel ih =>
     cases phase with
@@ -4424,7 +4442,6 @@ variable {κ : Type u} {ν : Type v}
 [mergeLo_runCore](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-shapes: immediate success, `CopyB`, or the fuel-bounded lockstep loop. -/
 private lemma mergeLo_runCore
   (pre : MergeState κ ν) (scanned i : Nat) (call : MergeAtCall κ ν)
   (copied : MergeState κ ν)
@@ -4471,8 +4488,8 @@ private lemma mergeLo_runCore
         simpa [initial, mergeLoInitialMachine] using
           stage.geometry.leftPositive
         have hnaLarge : 1 < afterB.na := by omega
-        have hfuel : MergeLoFuelInvariant (call.na + call.nb + 1) afterB := by
-          unfold MergeLoFuelInvariant
+        have hfuel : Nat.MergeLoFuelInvariant (call.na + call.nb + 1) afterB := by
+          unfold Nat.MergeLoFuelInvariant
           rw [hafterBNa, hafterBNb]
           simp only [initial, mergeLoInitialMachine]
           omega
@@ -4511,8 +4528,6 @@ variable {κ : Type u} {ν : Type v}
 [mergeLo_finish](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/MergeLoSafety.lean)
 -/
 @[path]
-the externally consumable trace, erasure, frame, storage, and provenance
-witnesses. -/
 private lemma mergeLo_finish
   (pre : MergeState κ ν) (scanned i : Nat) (call : MergeAtCall κ ν)
   (copied : MergeState κ ν)
@@ -5062,3 +5077,4 @@ private lemma mergeLoFinalTempToDataPermit_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-28

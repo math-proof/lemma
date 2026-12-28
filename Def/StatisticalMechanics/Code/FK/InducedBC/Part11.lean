@@ -16,7 +16,7 @@ set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/InducedBC.lean -/
 /-

@@ -16,6 +16,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part10
+public import Structure.ClosedPoint.CurveWithOrd.CurveWithConstants.CurveMorphismData.Function.Function_Int.Function_Finset.All_EqToFun.All_Imp_In_Fiber.Function_Int
 attribute [instance] ClosedPointRes.residueFieldField ClosedPointRes.residueFieldAlgebra
     ClosedPointRes.finiteDimensional
 
@@ -36,14 +37,6 @@ variable {C : Type*} {k : Type*} {F : Type*} [Field k] [Field F]
   [Algebra k F] [CurveWithConstants C k F]
 
 open CurveWithOrd CurveDivisor
-
-structure CurveMorphismData (C₁ : Type*) (C₂ : Type*) where
-  toFun : C₁ → C₂
-  ramificationIndex : C₁ → ℤ
-  fiber : C₂ → Finset C₁
-  fiber_maps_to : ∀ Q : C₂, ∀ P ∈ fiber Q, toFun P = Q
-  fiber_complete : ∀ Q : C₂, ∀ P : C₁, toFun P = Q → P ∈ fiber Q
-  residueFieldDegreeRatio : C₁ → ℤ
 
 end CurveWithConstants
 end

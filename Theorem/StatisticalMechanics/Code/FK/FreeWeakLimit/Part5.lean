@@ -1,4 +1,11 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.FreeWeakLimit
+import all Abbrev.StatisticalMechanics.Code.FK.InfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.BoxCrossGraph.Part3
+import all Def.StatisticalMechanics.Code.FK.FreeWeakLimit.Part2
+import all Def.StatisticalMechanics.Code.FK.FreeWeakLimit.Part3
+import all Def.StatisticalMechanics.Code.FK.FreeWeakLimit.Part5
+import all Def.StatisticalMechanics.Code.FK.InducedBC.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.InducedBC.Part11
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4
@@ -37,14 +44,14 @@ variable {d : ℕ}
 theorem fullComponentMapFree_inl_mk (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n)))
     (ψ : ConfigSpace (Sym2 (boxVerts d (n+1)))) (x : boxVerts d n) :
     fullComponentMapFree d n ω ψ (Sum.inl ((innerGraphFree d n ω ψ).connectedComponentMk x))
-      = (fullGraphFree d n ω ψ).connectedComponentMk (boxVertIncl d n x) := rfl
+      = (fullGraphFree d n ω ψ).connectedComponentMk (boxVertIncl d n x) := by unfold fullComponentMapFree; rfl
 
 theorem fullComponentMapFree_inr_mk (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n)))
     (ψ : ConfigSpace (Sym2 (boxVerts d (n+1)))) (v : boxVerts d (n+1))
     (hv : IsOutsideOnlyFree d n ψ ((outsideOpenGraph d n ψ).connectedComponentMk v)) :
     fullComponentMapFree d n ω ψ
         (Sum.inr ⟨(outsideOpenGraph d n ψ).connectedComponentMk v, hv⟩)
-      = (fullGraphFree d n ω ψ).connectedComponentMk v := rfl
+      = (fullGraphFree d n ω ψ).connectedComponentMk v := by unfold fullComponentMapFree; rfl
 
 
 theorem fullComponentMapFree_injective (d n : ℕ) (ω : ConfigSpace (Sym2 (boxVerts d n)))

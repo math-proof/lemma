@@ -19,7 +19,10 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part5
+public import Def.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part4
+public import Structure.IsSWSolutionWith.Let.All_Let
+public import Structure.IsSWSolution.Let.All_EqΓOn2formsSpincFAPlusSol_TracelessQuadratic_Ψ
+public import Structure.GaugeActionData.Type.GroupGaugeGroup.FunctionGaugeGroupFunctionSWSolutionSSpinc.FunctionGaugeGroupFunctionSectionsPlusSSpinc.FunctionGaugeGroupFunctionΩ2S.All_EqΨ_Gauge_transform_spinor_Ψ.All_EqFAPlus_Gauge_transform_curvature_FAPlus.All_EqGauge_action1.All_EqGauge_actionS.All_EqSupNormSqS.Any_Ne_1.All_ImpNotIsReducible_All_ImpEqS
 
 @[expose] public section
 

@@ -40,6 +40,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- Split anchors in a multigraph with the distinguished parallel pair deleted. -/
 noncomputable def cutSplitCycleAnchor (c : G.Walk x x)

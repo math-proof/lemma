@@ -14,7 +14,8 @@ public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.CanonicalMetric.Part2
 public import Lemma.Real.IsWInvariantEuclideanDist
 public import Mathlib.Topology.MetricSpace.Basic
-public import Structure.v1.Atlas.Buildings.code.Building.AffineMetric.Part3
+public import Def.v1.Atlas.Buildings.code.Building.AffineMetric.Part4
+public import Structure.GeodesicPath.List.EqHeadOptionVerticesSome.EqGetLastOptionVerticesSome.NeVertices.EqSumZipWithBuildingDist_MdVerticesTail_BuildingDist
 
 @[expose] public section
 

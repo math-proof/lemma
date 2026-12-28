@@ -16,7 +16,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
-public import Structure.v1.Atlas.DifferentialGeometry.code.Manifolds.Part2
+public import Def.v1.Atlas.DifferentialGeometry.code.Manifolds
+public import Structure.Hypersurface.IsSmoothLocalDefiningFunction.Any_AndIsOpen_And_AndContDiffOnReal
 
 @[expose] public section
 

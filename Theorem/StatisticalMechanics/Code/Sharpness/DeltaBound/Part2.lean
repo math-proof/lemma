@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaBound
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingDichotomy.Part2

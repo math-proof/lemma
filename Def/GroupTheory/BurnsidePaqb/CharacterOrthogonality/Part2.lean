@@ -16,7 +16,7 @@ public import Theorem.GroupTheory.BurnsidePaqb.CharacterOrthogonality.Part2
 open CategoryTheory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/BurnsidePaqb/CharacterOrthogonality.lean -/
 /-!

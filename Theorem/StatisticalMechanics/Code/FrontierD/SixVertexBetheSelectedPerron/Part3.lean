@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFiniteRoots
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSelectedPerron
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSelectedPerron.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheThermodynamicReduction.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheFiniteRoots.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part15
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSelectedPerron.Part2
@@ -41,7 +48,7 @@ theorem sixVertexHasSymmetricBetheIdentification_of_selectedWavePositive
         (sixVertexFourWidth 0 k / 2) (Nat.div_le_self _ _) c := by
     simpa only [hhalf] using heq
   unfold sixVertexLambdaAlongFour sixVertexLambda
-  simpa only [Nat.sub_zero] using heq'.symm
+  simpa only [Nat.sub_zero, sixVertexPositiveHalfBetheRootFamily] using heq'.symm
 
 end
 end StatMech.FrontierD

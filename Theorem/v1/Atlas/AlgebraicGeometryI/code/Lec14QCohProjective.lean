@@ -24,7 +24,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import Structure.v1.Atlas.AlgebraicGeometryI.code.Lec14QCohProjective.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec14QCohProjective.Part2
+public import Structure.GrMod.Hom.FunctionCarrierS
 open CategoryTheory Limits TopologicalSpace AlgebraicGeometry
 
 public section

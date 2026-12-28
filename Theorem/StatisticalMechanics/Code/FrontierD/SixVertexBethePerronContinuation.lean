@@ -1,4 +1,6 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhaseSingle.Part3
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.Analytic.Uniqueness
@@ -28,7 +30,7 @@ theorem sixVertexSectorTransferInfinity_apply (N n : Nat)
           (sixVertexSectorRow y) ∧
           sixVertexRowDistance (sixVertexSectorRow x)
             (sixVertexSectorRow y) = 2 * n then 1 else 0 :=
-  rfl
+  by simp [sixVertexSectorTransferInfinity]
 
 theorem sixVertexSectorTransferInfinity_nonneg (N n : Nat)
     (x y : SixVertexSector N n) :

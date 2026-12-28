@@ -14,7 +14,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.GroupTheory.Coxeter.Basic
 public import Mathlib.GroupTheory.Coxeter.Length
-public import Structure.v1.Atlas.Buildings.code.SphericalBuilding.IsometryGroups.Part2
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.IsometryGroups.Part2
+public import Structure.IsometryBuilding.IsometryBNPair.SubgroupSimeq.IsotropicFlag.All_Eq.All_EqMap_ToLinearMap_ChainMaxFlag.SubgroupSimeq.HyperbolicFrame.All_Eq.All_Any_OrEqS.All_Any_OrEqS.SubgroupSimeq.EqTorusInterBorelFrameStab
 
 @[expose] public section
 

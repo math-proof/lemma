@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain
 public import Instance.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part3
 open Finset

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc22edgecopy
+import all Def.StatisticalMechanics.Code.Walls.gc23allconn
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc22edgecopy.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc21fiberconn.Part3

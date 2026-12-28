@@ -17,6 +17,14 @@ public import Class.HasH1Injectivity.FunctionNat.Type.DifferentialFormSpace.Symp
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.KahlerManifolds
+public import Structure.IsIntegrableACS.All_EqNijenhuisTensorFieldJstr
+public import Structure.IsCompatibleMfd.All_EqΩS.All_ImpNe_0GtΩ
+public import Structure.KahlerStructure.SymplecticFormOnMfd.AlmostComplexStructure.IsIntegrableACS.IsCompatibleMfd
+public import Structure.NijenhuisTensor.FunctionVFFunctionVFS.All_Eq_NegΙInst
+public import Structure.IsNijenhuisOf.All_Eq_SubSub_ΙInstJ_BracketHbr_J.All_Eq_SubSub_ΙInstJ_J_BracketHbr_J
+public import Structure.IsIntegrable.All_EqΙInstNNij
+public import Structure.IsKahler.Any_AndIsNijenhuisOf.IsCompatibleACS
+public import Structure.DolbeaultOps.All_Function.All_Function.All_EqDInst_AddDel_Delbar.All_EqDelDel_0.All_EqDelbarDelbar_0.All_EqDelbar_AddDelbarS.All_EqDelbar_SMul_Delbar
 set_option autoImplicit false
 
 
@@ -33,93 +41,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- An almost complex structure is integrable (i.e., a complex structure) when its Nijenhuis tensor vanishes identically. -/
-structure IsIntegrableACS [IsManifold I ⊤ M]
-    (Jstr : AlmostComplexStructure I M) : Prop where
-  nijenhuis_vanishes : ∀ (U V : ∀ x : M, TangentSpace I x) (x : M),
-    nijenhuisTensorField Jstr U V x = 0
-
-/-- $J$ is compatible with $\omega$: $\omega(JU, JV) = \omega(U, V)$ and $\omega(u, Ju) > 0$ for $u \ne 0$ (taming). -/
-structure IsCompatibleMfd [IsManifold I ⊤ M]
-    (ω : SymplecticFormOnMfd I M) (Jstr : AlmostComplexStructure I M) : Prop where
-  preserves : ∀ (x : M) (u v : TangentSpace I x),
-    ω.ω x (Jstr.J x u) (Jstr.J x v) = ω.ω x u v
-  taming : ∀ (x : M) (u : TangentSpace I x), u ≠ 0 → ω.ω x u (Jstr.J x u) > 0
-
-/-- A Kähler structure on $M$: a symplectic form $\omega$ and an integrable almost complex structure $J$ that are compatible. -/
-structure KahlerStructure
-    (I : ModelWithCorners ℝ E H)
-    (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ⊤ M] where
-  ω : SymplecticFormOnMfd I M
-  J : AlmostComplexStructure I M
-  integrable : IsIntegrableACS J
-  compatible : IsCompatibleMfd ω J
-
 end MfdKahler
 
 
 section DFSKahler
 
 open DifferentialFormSpace
-
-
-/-- The Nijenhuis tensor of an almost complex structure $J$, packaged as a bilinear vector-field-valued operation $N(U, V)$ that is antisymmetric on $1$-forms. -/
-structure NijenhuisTensor
-    {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
-    (J : AlmostComplexStr (inst := inst)) where
-  N : VF → VF → VF
-  antisymm : ∀ (u v : VF) (α : Ω 1),
-    inst.ι (N u v) α = -(inst.ι (N v u) α)
-
-
-/-- `nij` represents the Nijenhuis tensor of $J$, i.e. it equals $[JX, JY] - J[JX, Y] - J[X, JY] - [X, Y]$ as evaluated on $1$-forms. -/
-structure IsNijenhuisOf
-    {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
-    [hbr : HasLieBracket Ω VF]
-    (J : AlmostComplexStr (inst := inst))
-    (nij : NijenhuisTensor J) : Prop where
-  nijenhuis_eq : ∀ (X Y : VF) {p : ℕ} (α : Ω (p + 1)),
-    inst.ι (nij.N X Y) α =
-      inst.ι (hbr.bracket (J.J X) (J.J Y)) α
-      - inst.ι (J.J (hbr.bracket (J.J X) Y)) α
-      - inst.ι (J.J (hbr.bracket X (J.J Y))) α
-      - inst.ι (hbr.bracket X Y) α
-  nijenhuis_eq_J : ∀ (X Y : VF) {p : ℕ} (α : Ω (p + 1)),
-    inst.ι (J.J (nij.N X Y)) α =
-      inst.ι (J.J (hbr.bracket (J.J X) (J.J Y))) α
-      - inst.ι (J.J (J.J (hbr.bracket (J.J X) Y))) α
-      - inst.ι (J.J (J.J (hbr.bracket X (J.J Y)))) α
-      - inst.ι (J.J (hbr.bracket X Y)) α
-
-
-/-- The almost complex structure $J$ is integrable when its Nijenhuis tensor vanishes when paired with any $1$-form. -/
-structure IsIntegrable
-    {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
-    (J : AlmostComplexStr (inst := inst))
-    (nij : NijenhuisTensor J) : Prop where
-  vanishes : ∀ (u v : VF) (α : Ω 1), inst.ι (nij.N u v) α = 0
-
-
-/-- A symplectic manifold $(M, \omega)$ together with $J$ is Kähler when $J$ is an integrable almost complex structure compatible with $\omega$. -/
-structure IsKahler
-    {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF]
-    [HasLieBracket Ω VF]
-    (S : SymplecticManifold Ω VF) (J : AlmostComplexStr (inst := inst)) : Prop where
-  integrable : ∃ nij : NijenhuisTensor J, IsNijenhuisOf J nij ∧ IsIntegrable J nij
-  compatible : IsCompatibleACS S J
-
-
-/-- The Dolbeault operators $\partial$ and $\bar\partial$ on a complex manifold, satisfying $d = \partial + \bar\partial$, $\partial^2 = 0$, $\bar\partial^2 = 0$. -/
-structure DolbeaultOps
-    {Ω : ℕ → Type*} {VF : Type*} [inst : DifferentialFormSpace Ω VF] where
-  del : ∀ {p : ℕ}, Ω p → Ω (p + 1)
-  delbar : ∀ {p : ℕ}, Ω p → Ω (p + 1)
-  decomp : ∀ {p : ℕ} (α : Ω p), inst.d α = del α + delbar α
-  del_sq : ∀ {p : ℕ} (α : Ω p), del (del α) = 0
-  delbar_sq : ∀ {p : ℕ} (α : Ω p), delbar (delbar α) = 0
-  delbar_add : ∀ {p : ℕ} (α β : Ω p), delbar (α + β) = delbar α + delbar β
-  delbar_smul : ∀ {p : ℕ} (r : ℝ) (α : Ω p), delbar (r • α) = r • delbar α
-
 
 end DFSKahler
 end

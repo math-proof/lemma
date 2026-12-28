@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.SubtractiveMethods.Part3
+import Def.Nat.SimeqFunctionFin_ZMod2Finset
 open scoped BigOperators
 open AlgebraicCombinatorics.SubtractiveMethods
 
@@ -261,10 +261,10 @@ lemma sum_signProduct_eq_allEven_count (n d : ℕ) :
 lemma sum_signSum_pow_eq_sum_subset (n d : ℕ) :
     ∑ e : Fin d → ZMod 2, (signSum e)^n =
     ∑ S : Finset (Fin d), (d - 2 * S.card : ℤ)^n := by
-  rw [Fintype.sum_equiv (signTupleEquivSubset d)]
+  rw [Fintype.sum_equiv (Nat.signTupleEquivSubset d)]
   intro e
   rw [signSum_eq_card]
-  simp [signTupleEquivSubset]
+  simp [Nat.signTupleEquivSubset]
 
 /-- Group sum over subsets by cardinality -/
 lemma sum_subset_eq_sum_choose (n d : ℕ) :

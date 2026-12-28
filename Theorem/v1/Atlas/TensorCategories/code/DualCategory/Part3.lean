@@ -39,7 +39,6 @@ namespace DualCatObj
 
 variable {C M}
 
-attribute [reassoc] Hom.comm
 
 /-- The module-structure isomorphisms of the two ways of bracketing a triple composition
 of module endofunctors agree on objects. -/

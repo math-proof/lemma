@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.CorridorSidesFromClusters
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc2_core
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.CorridorSidesFromClusters.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc2_forcedpathconn

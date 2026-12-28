@@ -15,6 +15,53 @@ public section
 Authors: Adam Kiezun, Muse Spark 1.3, Codex
 -/
 namespace MetaMathlibExt
+private lemma r3leg_sqrtPairs_card {p : ℕ} [Fact (Nat.Prime p)]
+    (hp3 : 3 ≤ p) (Δ : ZMod p) :
+    (Fintype.card (r3legSqrtPairs p Δ) : ℤ) =
+      1 + ((p : ℤ) - 1) * (1 + quadraticChar (ZMod p) Δ) := by
+  classical
+  have hchar : ringChar (ZMod p) ≠ 2 := by
+    rw [ZMod.ringChar_zmod_n]
+    omega
+  have hsqrt : (Fintype.card (r3legSqrts p Δ) : ℤ) =
+      quadraticChar (ZMod p) Δ + 1 := by
+    let s := {x : ZMod p | x ^ 2 = Δ}.toFinset
+    let e : r3legSqrts p Δ ≃ ↥s := Equiv.subtypeEquiv (Equiv.refl _) (by
+      intro x
+      simp [s])
+    have hc := Fintype.card_congr e
+    rw [Fintype.card_coe] at hc
+    rw [hc]
+    simpa [s] using quadraticChar_card_sqrts hchar Δ
+  have hu : Fintype.card (ZMod p)ˣ = p - 1 := by
+    rw [Fintype.card_units, ZMod.card]
+  have hcard := Fintype.card_congr (r3leg_sqrtPairEquiv Δ)
+  rw [Fintype.card_option, Fintype.card_prod, hu] at hcard
+  have hcard' : (Fintype.card (r3legSqrtPairs p Δ) : ℤ) =
+      ((p - 1 : ℕ) : ℤ) * Fintype.card (r3legSqrts p Δ) + 1 := by
+    exact_mod_cast hcard
+  have hsub : ((p - 1 : ℕ) : ℤ) = (p : ℤ) - 1 := by omega
+  rw [hsub, hsqrt] at hcard'
+  linear_combination hcard'
+
+private lemma r3leg_binary_card_of_left_ne_zero {p : ℕ} [Fact (Nat.Prime p)]
+    (hp3 : 3 ≤ p) (a b d : ZMod p) (ha : a ≠ 0) :
+    (Fintype.card (r3legBinaryZeros p a b d) : ℤ) =
+      1 + ((p : ℤ) - 1) *
+        (1 + quadraticChar (ZMod p) (b ^ 2 - a * d)) := by
+  rw [Fintype.card_congr (r3leg_binarySqrtEquiv a b d ha)]
+  exact r3leg_sqrtPairs_card hp3 _
+
+private lemma r3leg_zeroProd_card {p : ℕ} [Fact (Nat.Prime p)] (hp3 : 3 ≤ p) :
+    (Fintype.card (r3legZeroProd p) : ℤ) = 2 * (p : ℤ) - 1 := by
+  have hcard := Fintype.card_congr (r3leg_zeroProdEquiv (p := p))
+  rw [Fintype.card_sum, ZMod.card, Fintype.card_units, ZMod.card] at hcard
+  have hcard' : (Fintype.card (r3legZeroProd p) : ℤ) =
+      (p : ℤ) + ((p - 1 : ℕ) : ℤ) := by exact_mod_cast hcard
+  have hsub : ((p - 1 : ℕ) : ℤ) = (p : ℤ) - 1 := by omega
+  rw [hsub] at hcard'
+  linear_combination hcard'
+
 
 lemma r3leg_binary_card {p : ℕ} [Fact (Nat.Prime p)]
     (hp3 : 3 ≤ p) (a b d : ZMod p) (hcoeff : a ≠ 0 ∨ b ≠ 0 ∨ d ≠ 0) :

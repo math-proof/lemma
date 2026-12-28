@@ -9,7 +9,10 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Def.v1.Atlas.Buildings.code.BNPair.Basic
+public import Structure.BNPairAxioms.All_Imp_SubsetSetMulBruhatCellSBp_BruhatCell_Mul_SimpleToCoxeterSystem.All_Imp_SubsetSetMulBruhatCellSBp_UnionBruhatCellS.All_ImpEqU3A0Bp_SimpleToCoxeterSystem
 public import Mathlib.Tactic.Group
 set_option linter.unusedSectionVars false
 

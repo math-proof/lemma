@@ -4,7 +4,8 @@ module
 
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part9
 public import Def.CPythonListsort.Code.Assembly.MergeCost.Part3
-public import Structure.CPythonListsort.Code.Assembly.MergeTreeCost.Part2
+public import Def.CPythonListsort.Code.Assembly.MergeTreeCost.Part3
+public import Structure.CPythonListsort.SpannedMergeTree.PoweredMergeReplayStep.LogicalMergeEvent.Nat
 
 @[expose] public section
 

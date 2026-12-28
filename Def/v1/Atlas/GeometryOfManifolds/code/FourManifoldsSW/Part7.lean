@@ -19,7 +19,9 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Circle
-public import Structure.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW.Part7
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.FourManifoldsSW
+public import Structure.SWModuliSpace.GaugeActionDataSpinc.Type.FunctionSWSolutionSpincQuotientType.All_IsSWSolution.All_IffEqQuotientProjS_GaugeEquivGauge.Int.Nat.Int.LeNatAbsSignedCountNumPoints
+public import Structure.HasSWInvariant.GeB₂PlusQHtop1.FunctionSpinCStructure_Ω1Ω2Int.All_ImpAll_NotIsSWSolution_EqSW_0.All_ImpEqS.FiniteBraceSpinc.FunctionIntS.All_EqSW_SW_of_c₁C₁L
 public import Class.HasScalarCurvature.Type.TopologicalSpace.ChartedSpaceEuclideanSpaceRealFin4
 
 @[expose] public section

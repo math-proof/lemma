@@ -1,4 +1,16 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part4
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part5
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part7
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part5
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part8
@@ -150,7 +162,7 @@ theorem ghsvp_subsetMass_eq_card_mul_fibreMass (β h : ℝ) (q : ConfigSpace V) 
       intro a _
       rw [← ghsLTWeight_eq_wJ_restricted, ghsLTWeight_split]
       simp [fT]]
-    simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using hs
+    simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] using hs
   have hu : ghsvp_uZ G β (ghsLAgreeFinset q)ᶜ =
       Fintype.card T * ∑ su : U, fU su := by
     unfold ghsvp_uZ Sharpness.ZJ
@@ -163,7 +175,7 @@ theorem ghsvp_subsetMass_eq_card_mul_fibreMass (β h : ℝ) (q : ConfigSpace V) 
       intro a _
       rw [← ghsLUWeight_eq_wJ, ghsLUWeight_split]
       simp [fU]]
-    simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using hs
+    simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] using hs
   have hcard : Fintype.card (ConfigSpace V) = Fintype.card T * Fintype.card U := by
     rw [Fintype.card_congr (ghsLSplitEquiv q), Fintype.card_prod]
   rw [ghsvp_subsetMass_eq_four_mul_tZ_uZ, ht, hu, hmass, hcard]

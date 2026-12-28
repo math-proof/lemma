@@ -20,7 +20,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.Tactic
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM9.PoissonHarnackLiouville
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM9.PoissonHarnackLiouville
-public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplacePoisson.Part3
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM7.LaplacePoisson.Part2
+public import Structure.LaplacePoisson.GreenFunctionE.FunctionEuclideanSpace_Fin_Function_Real.IsOpen.All_Eq_0.All_FunctionContDiffReal2_FunctionHasCompactSupport_Imp_EqIntegral_Mul_LaplacianE
 
 @[expose] public section
 

@@ -17,6 +17,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section34.Part2
 open CategoryTheory AlgebraicTopology TopologicalSpace SingularCohomology
+open scoped Simplicial
 
 
 public section
@@ -42,7 +43,7 @@ chain map between singular-chain complexes.  This is the standard
 "relative chain complex" construction. -/
 noncomputable def relativeSingularHomologyModule
     (R : Type) [CommRing R] (Y : TopCat.{0}) (A : Set Y) (n : ℕ) : ModuleCat.{0} R :=
-  let incl : TopCat.of A ⟶ Y := ⟨Subtype.val, continuous_subtype_val⟩
+  let incl : TopCat.of A ⟶ Y := TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
   let chainMap := ((singularChainComplexFunctor.{0} (ModuleCat.{0} R)).obj
     (ModuleCat.of R R)).map incl
   (CategoryTheory.Limits.cokernel chainMap).homology n
@@ -61,12 +62,15 @@ def relativePushforwardMap
   classical
   by_cases hf : Set.MapsTo f A B
   · let f_A : TopCat.of A ⟶ TopCat.of B :=
-      ⟨fun a => ⟨f a.val, hf a.property⟩, by fun_prop⟩
+      TopCat.ofHom ⟨fun a => ⟨f a.val, hf a.property⟩,
+        (f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
     let SCF := ((singularChainComplexFunctor.{0} (ModuleCat.{0} R)).obj (ModuleCat.of R R))
-    have comm : SCF.map (show TopCat.of A ⟶ Y from ⟨Subtype.val, continuous_subtype_val⟩) ≫
+    have comm : SCF.map (show TopCat.of A ⟶ Y from
+        TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩) ≫
         SCF.map f =
         SCF.map f_A ≫
-        SCF.map (show TopCat.of B ⟶ Z from ⟨Subtype.val, continuous_subtype_val⟩) := by
+        SCF.map (show TopCat.of B ⟶ Z from
+        TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩) := by
       rw [← Functor.map_comp, ← Functor.map_comp]
       congr 1
     exact (HomologicalComplex.homologyMap

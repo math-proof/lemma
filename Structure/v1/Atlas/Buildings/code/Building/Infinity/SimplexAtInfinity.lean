@@ -18,7 +18,9 @@ set_option linter.unusedSectionVars false
 
 open ChamberComplex
 
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type}
 
 
 namespace AffineBuilding

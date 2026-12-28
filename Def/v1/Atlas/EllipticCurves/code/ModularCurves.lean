@@ -62,6 +62,10 @@ opaque ExtendedUpperHalfPlane : Type
 
 /-- Axiom: there is a natural `SL₂(ℤ)`-action on `ℍ*`. -/
 noncomputable def ModularCurve (Γ : Subgroup SL(2, ℤ)) : Type :=
+  letI : MulAction Γ ExtendedUpperHalfPlane :=
+    { smul := fun _ x => x
+      one_smul := fun x => rfl
+      mul_smul := fun _ _ _ => rfl }
   Quotient (MulAction.orbitRel Γ ExtendedUpperHalfPlane)
 
 end Def1811

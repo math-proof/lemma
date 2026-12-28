@@ -26,12 +26,12 @@ open ContinuousMap
 
 /-- The bottom inclusion `X → X × I` given by `x ↦ (x, 0)`. -/
 noncomputable def inclusion0 (X : Type) [TopologicalSpace X] :
-    C(X, X × ↥I) :=
+    C(X, X × ↥unitInterval) :=
   ContinuousMap.prodMk (ContinuousMap.id X) (ContinuousMap.const X ⟨0, unitInterval.zero_mem⟩)
 
 /-- The top inclusion `X → X × I` given by `x ↦ (x, 1)`. -/
 noncomputable def inclusion1 (X : Type) [TopologicalSpace X] :
-    C(X, X × ↥I) :=
+    C(X, X × ↥unitInterval) :=
   ContinuousMap.prodMk (ContinuousMap.id X) (ContinuousMap.const X ⟨1, unitInterval.one_mem⟩)
 
 end

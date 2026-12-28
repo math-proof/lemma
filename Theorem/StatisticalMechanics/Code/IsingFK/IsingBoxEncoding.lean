@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations
+import all Def.StatisticalMechanics.Code.IsingFK.IsingBoxEncoding
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.IsingFK.FvES.Part4
 public import Theorem.StatisticalMechanics.Code.IsingFK.EsWired.Part11
@@ -38,7 +40,9 @@ variable (bdry : V → Prop) [DecidablePred bdry]
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 @[simp] theorem isingBond_mk (σ : V → Fin 2) (x y : V) :
-    isingBond σ s(x, y) = isingSpin (σ x) * isingSpin (σ y) := rfl
+    isingBond σ s(x, y) = isingSpin (σ x) * isingSpin (σ y) := by
+  unfold isingBond
+  rfl
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 

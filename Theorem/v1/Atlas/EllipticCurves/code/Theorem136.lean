@@ -4,7 +4,11 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.OrdinarySupersingular
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.PointCounting
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EndAlgebra
 public import Def.v1.Atlas.EllipticCurves.code.PointCounting.Part2
-public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
+public import Mathlib.RingTheory.RingInvo
+public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
+public import Def.v1.Atlas.EllipticCurves.code.EndAlgebra.Part4
+public import Instance.AddCommGroup.EndomorphismAlgebra
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.AdjoinRoot

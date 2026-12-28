@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part2
+import all Def.StatisticalMechanics.Code.Universality.PlanarMengerDualityClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
 public import Theorem.StatisticalMechanics.Code.RSW.SelfDuality.Part2

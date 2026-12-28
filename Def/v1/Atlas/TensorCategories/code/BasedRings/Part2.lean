@@ -16,7 +16,8 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TannakaReconstruction
 public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 public import Structure.v1.Atlas.TensorCategories.code.TannakaReconstruction
-public import Structure.v1.Atlas.TensorCategories.code.BasedRings.Part2
+public import Def.v1.Atlas.TensorCategories.code.BasedRings
+public import Structure.BasedRingDef.ZPlusRingDef.Function.All_EqStarStar.All_Eq_IteEq_Star_10.All_Eq
 
 @[expose] public section
 

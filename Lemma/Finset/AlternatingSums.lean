@@ -1,6 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.AlternatingSums.Part3
+import Theorem.Combinatorics.Enumerative.QBinomialBasic.Part4
+import Def.Combinatorics.Enumerative.AlternatingSums.Part2
+import Def.Nat.Nat.NonemptySplitBlockIndices.FinsetNat.Nat
+import Def.Nat.FinsetNat.FinsetNat.FinsetNat.Nat
+import Def.Nat.ProdFinsetSNat.FinsetNat.Nat
+import Def.Nat.Prop.FinsetNat
+import Def.Nat.FinsetFinsetNat.Nat
 import Lemma.Polynomial.QBinomialBasic
 open Finset
 open AlgebraicCombinatorics.SignedCounting
@@ -1869,9 +1875,9 @@ lemma isSplitBlock_rotateSetInBlockK (d n i j : ℕ) (hd : 0 < d) (S : Finset �
 
 /-- The set of split blocks is the same after rotation -/
 lemma splitBlockIndices_rotateSetInBlockK (d n i : ℕ) (hd : 0 < d) (S : Finset ℕ) (k : ℕ) :
-    splitBlockIndices d n (rotateSetInBlockK d i k S) = splitBlockIndices d n S := by
+    Nat.splitBlockIndices d n (rotateSetInBlockK d i k S) = Nat.splitBlockIndices d n S := by
   ext j
-  simp only [splitBlockIndices, Finset.mem_filter, Finset.mem_range]
+  simp only [Nat.splitBlockIndices, Finset.mem_filter, Finset.mem_range]
   constructor
   · intro ⟨hj, hsplit⟩
     exact ⟨hj, (isSplitBlock_rotateSetInBlockK d n i j hd S k).mp hsplit⟩
@@ -1881,47 +1887,47 @@ lemma splitBlockIndices_rotateSetInBlockK (d n i : ℕ) (hd : 0 < d) (S : Finset
 /-- For non-blocky S, the set of split block indices is nonempty -/
 lemma splitBlockIndices_nonempty_of_nonBlocky {d n : ℕ} {S : Finset ℕ}
     (hS : S ⊆ Finset.range n) (hNB : ¬IsDBlocky d n S) :
-    (splitBlockIndices d n S).Nonempty := by
+    (Nat.splitBlockIndices d n S).Nonempty := by
   obtain ⟨i, hi, hsplit⟩ := nonBlocky_has_split_block hS hNB
   use i
-  simp only [splitBlockIndices, Finset.mem_filter, Finset.mem_range]
+  simp only [Nat.splitBlockIndices, Finset.mem_filter, Finset.mem_range]
   exact ⟨hi, hsplit⟩
 
 lemma smallestSplitBlockIdx_mem {d n : ℕ} {S : Finset ℕ}
-    (hne : (splitBlockIndices d n S).Nonempty) :
-    smallestSplitBlockIdx d n S hne ∈ splitBlockIndices d n S :=
+    (hne : (Nat.splitBlockIndices d n S).Nonempty) :
+    Nat.smallestSplitBlockIdx d n S hne ∈ Nat.splitBlockIndices d n S :=
   Finset.min'_mem _ hne
 
 lemma smallestSplitBlockIdx_lt {d n : ℕ} {S : Finset ℕ}
-    (hne : (splitBlockIndices d n S).Nonempty) :
-    smallestSplitBlockIdx d n S hne < n / d := by
+    (hne : (Nat.splitBlockIndices d n S).Nonempty) :
+    Nat.smallestSplitBlockIdx d n S hne < n / d := by
   have h := smallestSplitBlockIdx_mem hne
-  simp only [splitBlockIndices, Finset.mem_filter, Finset.mem_range] at h
+  simp only [Nat.splitBlockIndices, Finset.mem_filter, Finset.mem_range] at h
   exact h.1
 
 lemma smallestSplitBlockIdx_isSplit {d n : ℕ} {S : Finset ℕ}
-    (hne : (splitBlockIndices d n S).Nonempty) :
-    isSplitBlock d n (smallestSplitBlockIdx d n S hne) S := by
+    (hne : (Nat.splitBlockIndices d n S).Nonempty) :
+    isSplitBlock d n (Nat.smallestSplitBlockIdx d n S hne) S := by
   have h := smallestSplitBlockIdx_mem hne
-  simp only [splitBlockIndices, Finset.mem_filter, Finset.mem_range] at h
+  simp only [Nat.splitBlockIndices, Finset.mem_filter, Finset.mem_range] at h
   exact h.2
 
 lemma smallestSplitBlockIdx_le {d n : ℕ} {S : Finset ℕ}
-    (hne : (splitBlockIndices d n S).Nonempty) (i : ℕ) 
-    (hi : i ∈ splitBlockIndices d n S) :
-    smallestSplitBlockIdx d n S hne ≤ i :=
+    (hne : (Nat.splitBlockIndices d n S).Nonempty) (i : ℕ) 
+    (hi : i ∈ Nat.splitBlockIndices d n S) :
+    Nat.smallestSplitBlockIdx d n S hne ≤ i :=
   Finset.min'_le _ i hi
 
 /-- KEY LEMMA: The smallest split block is preserved by rotation.
 This is the crucial property that ensures orbits (defined using smallest split block)
 partition NonBlocky, making the orbit-based cancellation argument work. -/
 lemma smallestSplitBlockIdx_rotateSetInBlockK {d n i : ℕ} (hd : 0 < d) {S : Finset ℕ} 
-    (hne : (splitBlockIndices d n S).Nonempty) (k : ℕ) :
+    (hne : (Nat.splitBlockIndices d n S).Nonempty) (k : ℕ) :
     let hne' := by rw [splitBlockIndices_rotateSetInBlockK d n i hd S k]; exact hne
-    smallestSplitBlockIdx d n (rotateSetInBlockK d i k S) hne' = 
-    smallestSplitBlockIdx d n S hne := by
+    Nat.smallestSplitBlockIdx d n (rotateSetInBlockK d i k S) hne' = 
+    Nat.smallestSplitBlockIdx d n S hne := by
   intro hne'
-  unfold smallestSplitBlockIdx
+  unfold Nat.smallestSplitBlockIdx
   congr 1
   exact splitBlockIndices_rotateSetInBlockK d n i hd S k
 
@@ -2010,8 +2016,8 @@ lemma sum_nonBlocky_subset_eq_zero {K : Type*} [Field K] {ω : K} {d : ℕ}
     -- 1. All elements of an orbit O (under block i₀) have the same smallest split block i₀
     -- 2. If S ∉ O has smallest split block i_S ≠ i₀, rotating S in block i_S keeps it in A \ O
     (hOrbitClosed : ∀ S ∈ A, 
-        (hne_S : (splitBlockIndices d n S).Nonempty) →
-        let i_S := smallestSplitBlockIdx d n S hne_S
+        (hne_S : (Nat.splitBlockIndices d n S).Nonempty) →
+        let i_S := Nat.smallestSplitBlockIdx d n S hne_S
         ∀ iter, rotateSetInBlockK d i_S iter S ∈ A) :
     ∑ S ∈ A, ω ^ (S.sum id) = 0 := by
   classical
@@ -2034,11 +2040,11 @@ lemma sum_nonBlocky_subset_eq_zero {K : Type*} [Field K] {ω : K} {d : ℕ}
         rw [hNB_def] at hS₀_NB
         simp only [mem_filter, kSubsets, mem_powersetCard] at hS₀_NB
         exact hS₀_NB.1.1
-      -- Use smallestSplitBlockIdx for canonical orbit definition
+      -- Use Nat.smallestSplitBlockIdx for canonical orbit definition
       -- This ensures orbits partition NonBlocky, making the induction work
-      have hne₀ : (splitBlockIndices d n S₀).Nonempty :=
+      have hne₀ : (Nat.splitBlockIndices d n S₀).Nonempty :=
         splitBlockIndices_nonempty_of_nonBlocky hS₀_sub hS₀_nb
-      let i₀ := smallestSplitBlockIdx d n S₀ hne₀
+      let i₀ := Nat.smallestSplitBlockIdx d n S₀ hne₀
       have hi₀ : i₀ < n / d := smallestSplitBlockIdx_lt hne₀
       have hsplit₀ : isSplitBlock d n i₀ S₀ := smallestSplitBlockIdx_isSplit hne₀
       -- Define orbit parameters
@@ -2109,15 +2115,15 @@ lemma sum_nonBlocky_subset_eq_zero {K : Type*} [Field K] {ω : K} {d : ℕ}
                 exact card_sdiff_lt_card_of_nonempty hO_ne hO_sub_A
               have hA_O_sub : A \ O ⊆ NonBlocky := fun x hx => hA_sub (mem_sdiff.mp hx).1
               -- Prove orbit-closure for A \ O under SMALLEST split block
-              -- Key insight: Since O is defined using smallestSplitBlockIdx of S₀,
-              -- and smallestSplitBlockIdx is preserved by rotation, orbits partition NonBlocky.
+              -- Key insight: Since O is defined using Nat.smallestSplitBlockIdx of S₀,
+              -- and Nat.smallestSplitBlockIdx is preserved by rotation, orbits partition NonBlocky.
               -- If S ∉ O has smallest split block i_S, then:
               -- - If i_S ≠ i₀: rotating S in block i_S gives T with smallest split block i_S ≠ i₀,
               --   so T ∉ O (elements of O have smallest split block i₀)
               -- - If i_S = i₀: S would be in the same orbit as S₀ (contradiction)
               have hA_O_closed : ∀ S ∈ A \ O, 
-                  (hne_S : (splitBlockIndices d n S).Nonempty) →
-                  let i_S := smallestSplitBlockIdx d n S hne_S
+                  (hne_S : (Nat.splitBlockIndices d n S).Nonempty) →
+                  let i_S := Nat.smallestSplitBlockIdx d n S hne_S
                   ∀ iter, rotateSetInBlockK d i_S iter S ∈ A \ O := by
                 intro S hS hne_S i_S iter
                 have hS_in_A : S ∈ A := (mem_sdiff.mp hS).1
@@ -2131,7 +2137,7 @@ lemma sum_nonBlocky_subset_eq_zero {K : Type*} [Field K] {ω : K} {d : ℕ}
                 · -- rotateSetInBlockK d i_S iter S ∉ O
                   -- Key: smallest split block is preserved by rotation
                   -- Let T = rotateSetInBlockK d i_S iter S
-                  -- Then smallestSplitBlockIdx of T = smallestSplitBlockIdx of S = i_S
+                  -- Then Nat.smallestSplitBlockIdx of T = Nat.smallestSplitBlockIdx of S = i_S
                   -- If i_S ≠ i₀, then T has different smallest split block than elements of O
                   -- If i_S = i₀, then we use rotateSetInBlockK_eq_implies_same_orbit_full
                   intro hT_in_O
@@ -2168,45 +2174,45 @@ lemma sum_nonBlocky_subset_eq_zero {K : Type*} [Field K] {ω : K} {d : ℕ}
                     -- But hT_eq says T = rotate(S₀) in block i₀, which has smallest split block i₀
                     -- This is a contradiction since i_S ≠ i₀
                     -- 
-                    -- Key: smallestSplitBlockIdx is preserved by rotation, and depends only on the SET,
+                    -- Key: Nat.smallestSplitBlockIdx is preserved by rotation, and depends only on the SET,
                     -- not on how it was constructed. So if T = rotateSetInBlockK d i₀ k S₀,
-                    -- then smallestSplitBlockIdx of T = smallestSplitBlockIdx of S₀ = i₀
+                    -- then Nat.smallestSplitBlockIdx of T = Nat.smallestSplitBlockIdx of S₀ = i₀
                     -- But T = rotateSetInBlockK d i_S iter S, so 
-                    -- smallestSplitBlockIdx of T = smallestSplitBlockIdx of S = i_S
+                    -- Nat.smallestSplitBlockIdx of T = Nat.smallestSplitBlockIdx of S = i_S
                     -- Since i_S ≠ i₀, we have a contradiction.
                     -- 
                     -- The technical challenge is handling the dependent Nonempty proof.
                     -- We use a helper that extracts the index without the proof dependency.
-                    have hS_smallest : smallestSplitBlockIdx d n S hne_S = i_S := rfl
+                    have hS_smallest : Nat.smallestSplitBlockIdx d n S hne_S = i_S := rfl
                     -- Show that the smallest split block of S equals that of S₀ via the rotation equality
-                    -- smallestSplitBlockIdx(rotate^iter_S(S)) = smallestSplitBlockIdx(S) = i_S
-                    -- smallestSplitBlockIdx(rotate^k_i₀(S₀)) = smallestSplitBlockIdx(S₀) = i₀
+                    -- Nat.smallestSplitBlockIdx(rotate^iter_S(S)) = Nat.smallestSplitBlockIdx(S) = i_S
+                    -- Nat.smallestSplitBlockIdx(rotate^k_i₀(S₀)) = Nat.smallestSplitBlockIdx(S₀) = i₀
                     -- But these two rotations are equal (by hT_eq), so i_S = i₀
-                    have h1 : smallestSplitBlockIdx d n S hne_S = i_S := rfl
-                    have h2 : smallestSplitBlockIdx d n S₀ hne₀ = i₀ := rfl
+                    have h1 : Nat.smallestSplitBlockIdx d n S hne_S = i_S := rfl
+                    have h2 : Nat.smallestSplitBlockIdx d n S₀ hne₀ = i₀ := rfl
                     -- By smallestSplitBlockIdx_rotateSetInBlockK:
-                    -- smallestSplitBlockIdx(rotate^iter_S(S)) = smallestSplitBlockIdx(S) = i_S
-                    -- smallestSplitBlockIdx(rotate^k_i₀(S₀)) = smallestSplitBlockIdx(S₀) = i₀
+                    -- Nat.smallestSplitBlockIdx(rotate^iter_S(S)) = Nat.smallestSplitBlockIdx(S) = i_S
+                    -- Nat.smallestSplitBlockIdx(rotate^k_i₀(S₀)) = Nat.smallestSplitBlockIdx(S₀) = i₀
                     -- Since rotate^iter_S(S) = rotate^k_i₀(S₀) (by hT_eq), we have i_S = i₀
                     -- This is a contradiction with hi_eq
                     -- 
-                    -- To formalize, we use the fact that splitBlockIndices only depends on the set
-                    have hsplit_eq : splitBlockIndices d n (rotateSetInBlockK d i_S iter S) = 
-                                     splitBlockIndices d n (rotateSetInBlockK d i₀ k S₀) := by
+                    -- To formalize, we use the fact that Nat.splitBlockIndices only depends on the set
+                    have hsplit_eq : Nat.splitBlockIndices d n (rotateSetInBlockK d i_S iter S) = 
+                                     Nat.splitBlockIndices d n (rotateSetInBlockK d i₀ k S₀) := by
                       rw [hT_eq]
-                    -- Both sides equal splitBlockIndices of the original sets (by the rotation lemma)
-                    have hsplit_S : splitBlockIndices d n (rotateSetInBlockK d i_S iter S) = 
-                                    splitBlockIndices d n S := 
+                    -- Both sides equal Nat.splitBlockIndices of the original sets (by the rotation lemma)
+                    have hsplit_S : Nat.splitBlockIndices d n (rotateSetInBlockK d i_S iter S) = 
+                                    Nat.splitBlockIndices d n S := 
                       splitBlockIndices_rotateSetInBlockK d n i_S hd_pos S iter
-                    have hsplit_S₀ : splitBlockIndices d n (rotateSetInBlockK d i₀ k S₀) = 
-                                     splitBlockIndices d n S₀ := 
+                    have hsplit_S₀ : Nat.splitBlockIndices d n (rotateSetInBlockK d i₀ k S₀) = 
+                                     Nat.splitBlockIndices d n S₀ := 
                       splitBlockIndices_rotateSetInBlockK d n i₀ hd_pos S₀ k
-                    -- So splitBlockIndices d n S = splitBlockIndices d n S₀
-                    have hsplit_same : splitBlockIndices d n S = splitBlockIndices d n S₀ := by
+                    -- So Nat.splitBlockIndices d n S = Nat.splitBlockIndices d n S₀
+                    have hsplit_same : Nat.splitBlockIndices d n S = Nat.splitBlockIndices d n S₀ := by
                       rw [← hsplit_S, hsplit_eq, hsplit_S₀]
                     -- Therefore their mins are equal
-                    have hmin_eq : (splitBlockIndices d n S).min' hne_S = 
-                                   (splitBlockIndices d n S₀).min' hne₀ := by
+                    have hmin_eq : (Nat.splitBlockIndices d n S).min' hne_S = 
+                                   (Nat.splitBlockIndices d n S₀).min' hne₀ := by
                       simp only [hsplit_same]
                     -- But this means i_S = i₀
                     have hidx_eq : i_S = i₀ := hmin_eq
@@ -2453,8 +2459,8 @@ lemma nonBlocky_contributions_cancel {K : Type*} [Field K] {ω : K} {d : ℕ}
   
   -- Prove orbit-closure for NonBlocky: rotation in SMALLEST split block preserves membership
   have hNB_closed : ∀ S ∈ NonBlocky, 
-      (hne_S : (splitBlockIndices d n S).Nonempty) →
-      let i_S := smallestSplitBlockIdx d n S hne_S
+      (hne_S : (Nat.splitBlockIndices d n S).Nonempty) →
+      let i_S := Nat.smallestSplitBlockIdx d n S hne_S
       ∀ iter, rotateSetInBlockK d i_S iter S ∈ NonBlocky := by
     intro S hS hne_S i_S iter
     simp only [NonBlocky, mem_filter]
@@ -2485,13 +2491,13 @@ lemma div_mod_eq' (x d : ℕ) (_hd : 0 < d) : x = (x / d) * d + x % d :=
 lemma mul_add_mod_left' (a b d : ℕ) (hb : b < d) : (a * d + b) % d = b := by
   rw [mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hb]
 
-/-- The subset produced by componentsToSubset is contained in [n] -/
+/-- The subset produced by Nat.componentsToSubset is contained in [n] -/
 lemma componentsToSubset_subset (d n : ℕ) (_hd : 0 < d)
     (B : Finset ℕ) (hB : B ⊆ Finset.range (n / d))
     (P : Finset ℕ) (hP : P ⊆ Finset.range (n % d)) :
-    componentsToSubset d n B P ⊆ Finset.range n := by
+    Nat.componentsToSubset d n B P ⊆ Finset.range n := by
   intro x hx
-  simp only [componentsToSubset, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
+  simp only [Nat.componentsToSubset, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
              Finset.mem_range] at hx ⊢
   rcases hx with ⟨i, hi, j, hj, rfl⟩ | ⟨p, hp, rfl⟩
   · have hi' : i < n / d := Finset.mem_range.mp (hB hi)
@@ -2503,12 +2509,12 @@ lemma componentsToSubset_subset (d n : ℕ) (_hd : 0 < d)
     have h := Nat.div_add_mod n d
     linarith
 
-/-- The cardinality of componentsToSubset -/
+/-- The cardinality of Nat.componentsToSubset -/
 lemma componentsToSubset_card (d n : ℕ) (hd : 0 < d)
     (B : Finset ℕ) (hB : B ⊆ Finset.range (n / d))
     (P : Finset ℕ) (hP : P ⊆ Finset.range (n % d)) :
-    (componentsToSubset d n B P).card = B.card * d + P.card := by
-  simp only [componentsToSubset]
+    (Nat.componentsToSubset d n B P).card = B.card * d + P.card := by
+  simp only [Nat.componentsToSubset]
   have hdisj : Disjoint
       (B.biUnion (fun i => (Finset.range d).image (fun j => i * d + j)))
       (P.image (fun p => (n / d) * d + p)) := by
@@ -2554,23 +2560,23 @@ lemma componentsToSubset_card (d n : ℕ) (hd : 0 < d)
     have : (n / d) * d + a = (n / d) * d + b := hab
     omega
 
-/-- The subset produced by componentsToSubset is blocky -/
+/-- The subset produced by Nat.componentsToSubset is blocky -/
 lemma componentsToSubset_isBlocky (d n : ℕ) (hd : 0 < d)
     (B : Finset ℕ) (_hB : B ⊆ Finset.range (n / d))
     (P : Finset ℕ) (hP : P ⊆ Finset.range (n % d)) :
-    ∀ i < n / d, (∀ j < d, i * d + j ∈ componentsToSubset d n B P) ∨
-                 (∀ j < d, i * d + j ∉ componentsToSubset d n B P) := by
+    ∀ i < n / d, (∀ j < d, i * d + j ∈ Nat.componentsToSubset d n B P) ∨
+                 (∀ j < d, i * d + j ∉ Nat.componentsToSubset d n B P) := by
   intro i hi
   by_cases hiB : i ∈ B
   · left
     intro j hj
-    simp only [componentsToSubset, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
+    simp only [Nat.componentsToSubset, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
                Finset.mem_range]
     left
     exact ⟨i, hiB, j, hj, rfl⟩
   · right
     intro j hj
-    simp only [componentsToSubset, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
+    simp only [Nat.componentsToSubset, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
                Finset.mem_range]
     push Not
     constructor
@@ -4172,16 +4178,16 @@ lemma mem_acceptableSets_iff (n m : ℕ) (I : Finset ℕ) :
     I ∈ acceptableSets n m ↔ I ⊆ range n ∧ I.card ≤ m := by
   simp only [acceptableSets, mem_filter, mem_powerset]
 
-lemma moving_fixed_disjoint (n m : ℕ) : Disjoint (movingSets n m) (fixedSets n m) := by
-  simp only [movingSets, fixedSets]
+lemma moving_fixed_disjoint (n m : ℕ) : Disjoint (Nat.movingSets n m) (Nat.fixedSets n m) := by
+  simp only [Nat.movingSets, Nat.fixedSets]
   rw [Finset.disjoint_filter]
   intro I _ hI
   simp only [not_not]
   exact hI
 
-lemma moving_fixed_union (n m : ℕ) : movingSets n m ∪ fixedSets n m = acceptableSets n m := by
+lemma moving_fixed_union (n m : ℕ) : Nat.movingSets n m ∪ Nat.fixedSets n m = acceptableSets n m := by
   ext I
-  simp only [movingSets, fixedSets, mem_union, mem_filter]
+  simp only [Nat.movingSets, Nat.fixedSets, mem_union, mem_filter]
   constructor
   · intro h
     rcases h with ⟨hI, _⟩ | ⟨hI, _⟩ <;> exact hI
@@ -4190,15 +4196,15 @@ lemma moving_fixed_union (n m : ℕ) : movingSets n m ∪ fixedSets n m = accept
     · left; exact ⟨hI, hp⟩
     · right; exact ⟨hI, hp⟩
 
-lemma partner_mem_movingSets (n m : ℕ) (I : Finset ℕ) (hI : I ∈ movingSets n m) :
-    partner I ∈ movingSets n m := by
-  simp only [movingSets, mem_filter] at hI ⊢
+lemma partner_mem_movingSets (n m : ℕ) (I : Finset ℕ) (hI : I ∈ Nat.movingSets n m) :
+    partner I ∈ Nat.movingSets n m := by
+  simp only [Nat.movingSets, mem_filter] at hI ⊢
   constructor
   · exact hI.2
   · rw [partner_partner]; exact hI.1
 
 /-- The sum over moving sets is zero by sign-reversing involution. -/
-lemma sum_movingSets_eq_zero (n m : ℕ) : ∑ I ∈ movingSets n m, setSign I = 0 := by
+lemma sum_movingSets_eq_zero (n m : ℕ) : ∑ I ∈ Nat.movingSets n m, setSign I = 0 := by
   apply Finset.sum_involution (fun I _ => partner I)
   · intro I _
     rw [partner_sign]
@@ -4214,23 +4220,23 @@ lemma sum_movingSets_eq_zero (n m : ℕ) : ∑ I ∈ movingSets n m, setSign I =
   · intro I _
     exact partner_partner I
 
-lemma fixedSets_card_eq_m (n m : ℕ) (hn : 0 < n) (I : Finset ℕ) (hI : I ∈ fixedSets n m) :
+lemma fixedSets_card_eq_m (n m : ℕ) (hn : 0 < n) (I : Finset ℕ) (hI : I ∈ Nat.fixedSets n m) :
     I.card = m := by
-  simp only [fixedSets, mem_filter] at hI
+  simp only [Nat.fixedSets, mem_filter] at hI
   have := (acceptable_nonAcceptablePartner_iff n m hn I hI.1).mp hI.2
   exact this.2
 
-lemma fixedSets_setSign (n m : ℕ) (hn : 0 < n) (I : Finset ℕ) (hI : I ∈ fixedSets n m) :
+lemma fixedSets_setSign (n m : ℕ) (hn : 0 < n) (I : Finset ℕ) (hI : I ∈ Nat.fixedSets n m) :
     setSign I = (-1 : ℤ) ^ m := by
   simp only [setSign]
   rw [fixedSets_card_eq_m n m hn I hI]
 
 lemma fixedSets_eq (n m : ℕ) (hn : 0 < n) :
-    fixedSets n m = ((range n).erase 0).powerset.filter (fun I => I.card = m) := by
+    Nat.fixedSets n m = ((range n).erase 0).powerset.filter (fun I => I.card = m) := by
   ext I
   constructor
   · intro hI
-    simp only [fixedSets, mem_filter] at hI
+    simp only [Nat.fixedSets, mem_filter] at hI
     simp only [mem_filter, mem_powerset]
     obtain ⟨hIacc, hpartner⟩ := hI
     have hchar := (acceptable_nonAcceptablePartner_iff n m hn I hIacc).mp hpartner
@@ -4244,7 +4250,7 @@ lemma fixedSets_eq (n m : ℕ) (hn : 0 < n) :
     · exact hchar.2
   · intro hI
     simp only [mem_filter, mem_powerset] at hI
-    simp only [fixedSets, mem_filter]
+    simp only [Nat.fixedSets, mem_filter]
     obtain ⟨hIsub, hIcard⟩ := hI
     have h0 : 0 ∉ I := by
       intro h0
@@ -4263,7 +4269,7 @@ lemma fixedSets_eq (n m : ℕ) (hn : 0 < n) :
     · exact (acceptable_nonAcceptablePartner_iff n m hn I hIacc).mpr ⟨h0, hIcard⟩
 
 lemma card_fixedSets (n m : ℕ) (hn : 0 < n) :
-    (fixedSets n m).card = (n - 1).choose m := by
+    (Nat.fixedSets n m).card = (n - 1).choose m := by
   rw [fixedSets_eq n m hn]
   have h : ((range n).erase 0).powerset.filter (fun I => I.card = m) =
            ((range n).erase 0).powersetCard m := by
@@ -4274,13 +4280,13 @@ lemma card_fixedSets (n m : ℕ) (hn : 0 < n) :
   rw [card_erase_of_mem h0, card_range]
 
 lemma sum_fixedSets (n m : ℕ) (hn : 0 < n) :
-    ∑ I ∈ fixedSets n m, setSign I = (-1 : ℤ) ^ m * ((n - 1).choose m) := by
-  calc ∑ I ∈ fixedSets n m, setSign I
-      = ∑ I ∈ fixedSets n m, (-1 : ℤ) ^ m := by
+    ∑ I ∈ Nat.fixedSets n m, setSign I = (-1 : ℤ) ^ m * ((n - 1).choose m) := by
+  calc ∑ I ∈ Nat.fixedSets n m, setSign I
+      = ∑ I ∈ Nat.fixedSets n m, (-1 : ℤ) ^ m := by
         apply sum_congr rfl
         intro I hI
         exact fixedSets_setSign n m hn I hI
-    _ = (fixedSets n m).card * ((-1 : ℤ) ^ m) := by
+    _ = (Nat.fixedSets n m).card * ((-1 : ℤ) ^ m) := by
         rw [sum_const, nsmul_eq_mul]
     _ = (-1 : ℤ) ^ m * ((n - 1).choose m) := by
         rw [card_fixedSets n m hn]
@@ -4895,7 +4901,7 @@ private lemma as_sum_nonBlocky_subset_eq_zero
   (hrot_nonblocky : ∀ S ∈ NonBlocky, ∀ rotBlock < n / d, ∀ iter : ℕ, ¬IsDBlocky d n (rotateSetInBlockK d rotBlock iter S))
   (horbit_sum_zero : ∀ S ∈ NonBlocky, ∀ i < n / d, isSplitBlock d n i S → ∑ k ∈ Finset.range (d / Nat.gcd d (blockOffsets d i S).card), ω ^ ((rotateSetInBlockK d i k S).sum id) = 0)
   (hA_sub : A ⊆ NonBlocky)
-  (hOrbitClosed : ∀ S ∈ A, (hne_S : (splitBlockIndices d n S).Nonempty) → ∀ iter, rotateSetInBlockK d (smallestSplitBlockIdx d n S hne_S) iter S ∈ A) :
+  (hOrbitClosed : ∀ S ∈ A, (hne_S : (Nat.splitBlockIndices d n S).Nonempty) → ∀ iter, rotateSetInBlockK d (Nat.smallestSplitBlockIdx d n S hne_S) iter S ∈ A) :
 -- imply
   ∑ S ∈ A, ω ^ (S.sum id) = 0 := by
 -- proof
@@ -5629,7 +5635,7 @@ private lemma pv_splitBlockIndices_rotateSetInBlockK
   (S : Finset ℕ)
   (k : ℕ) :
 -- imply
-  splitBlockIndices d n (rotateSetInBlockK d i k S) = splitBlockIndices d n S := by
+  Nat.splitBlockIndices d n (rotateSetInBlockK d i k S) = Nat.splitBlockIndices d n S := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.splitBlockIndices_rotateSetInBlockK d n i hd S k
 
@@ -5644,7 +5650,7 @@ private lemma pv_splitBlockIndices_nonempty_of_nonBlocky
   (hS : S ⊆ Finset.range n)
   (hNB : ¬IsDBlocky d n S) :
 -- imply
-  (splitBlockIndices d n S).Nonempty := by
+  (Nat.splitBlockIndices d n S).Nonempty := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.splitBlockIndices_nonempty_of_nonBlocky hS hNB
 
@@ -5656,9 +5662,9 @@ private lemma pv_smallestSplitBlockIdx_mem
   {d n : ℕ}
   {S : Finset ℕ}
 -- given
-  (hne : (splitBlockIndices d n S).Nonempty) :
+  (hne : (Nat.splitBlockIndices d n S).Nonempty) :
 -- imply
-  smallestSplitBlockIdx d n S hne ∈ splitBlockIndices d n S := by
+  Nat.smallestSplitBlockIdx d n S hne ∈ Nat.splitBlockIndices d n S := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.smallestSplitBlockIdx_mem hne
 
@@ -5670,9 +5676,9 @@ private lemma pv_smallestSplitBlockIdx_lt
   {d n : ℕ}
   {S : Finset ℕ}
 -- given
-  (hne : (splitBlockIndices d n S).Nonempty) :
+  (hne : (Nat.splitBlockIndices d n S).Nonempty) :
 -- imply
-  smallestSplitBlockIdx d n S hne < n / d := by
+  Nat.smallestSplitBlockIdx d n S hne < n / d := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.smallestSplitBlockIdx_lt hne
 
@@ -5684,9 +5690,9 @@ private lemma pv_smallestSplitBlockIdx_isSplit
   {d n : ℕ}
   {S : Finset ℕ}
 -- given
-  (hne : (splitBlockIndices d n S).Nonempty) :
+  (hne : (Nat.splitBlockIndices d n S).Nonempty) :
 -- imply
-  isSplitBlock d n (smallestSplitBlockIdx d n S hne) S := by
+  isSplitBlock d n (Nat.smallestSplitBlockIdx d n S hne) S := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.smallestSplitBlockIdx_isSplit hne
 
@@ -5699,10 +5705,10 @@ private lemma pv_smallestSplitBlockIdx_le
   {S : Finset ℕ}
 -- given
   (i : ℕ)
-  (hne : (splitBlockIndices d n S).Nonempty)
-  (hi : i ∈ splitBlockIndices d n S) :
+  (hne : (Nat.splitBlockIndices d n S).Nonempty)
+  (hi : i ∈ Nat.splitBlockIndices d n S) :
 -- imply
-  smallestSplitBlockIdx d n S hne ≤ i := by
+  Nat.smallestSplitBlockIdx d n S hne ≤ i := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.smallestSplitBlockIdx_le hne i hi
 
@@ -5715,10 +5721,10 @@ private lemma pv_smallestSplitBlockIdx_rotateSetInBlockK
   {S : Finset ℕ}
 -- given
   (hd : 0 < d)
-  (hne : (splitBlockIndices d n S).Nonempty)
+  (hne : (Nat.splitBlockIndices d n S).Nonempty)
   (k : ℕ) :
 -- imply
-  smallestSplitBlockIdx d n (rotateSetInBlockK d i k S) (by rwa [splitBlockIndices_rotateSetInBlockK d n i hd S k]) = smallestSplitBlockIdx d n S hne := by
+  Nat.smallestSplitBlockIdx d n (rotateSetInBlockK d i k S) (by rwa [splitBlockIndices_rotateSetInBlockK d n i hd S k]) = Nat.smallestSplitBlockIdx d n S hne := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.smallestSplitBlockIdx_rotateSetInBlockK hd hne k
 
@@ -5852,7 +5858,7 @@ private lemma pv_componentsToSubset_subset
   (hB : B ⊆ Finset.range (n / d))
   (hP : P ⊆ Finset.range (n % d)) :
 -- imply
-  componentsToSubset d n B P ⊆ Finset.range n := by
+  Nat.componentsToSubset d n B P ⊆ Finset.range n := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.componentsToSubset_subset d n hd B hB P hP
 
@@ -5868,7 +5874,7 @@ private lemma pv_componentsToSubset_card
   (hB : B ⊆ Finset.range (n / d))
   (hP : P ⊆ Finset.range (n % d)) :
 -- imply
-  (componentsToSubset d n B P).card = B.card * d + P.card := by
+  (Nat.componentsToSubset d n B P).card = B.card * d + P.card := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.componentsToSubset_card d n hd B hB P hP
 
@@ -5884,7 +5890,7 @@ private lemma pv_componentsToSubset_isBlocky
   (hB : B ⊆ Finset.range (n / d))
   (hP : P ⊆ Finset.range (n % d)) :
 -- imply
-  ∀ i < n / d, (∀ j < d, i * d + j ∈ componentsToSubset d n B P) ∨ (∀ j < d, i * d + j ∉ componentsToSubset d n B P) := by
+  ∀ i < n / d, (∀ j < d, i * d + j ∈ Nat.componentsToSubset d n B P) ∨ (∀ j < d, i * d + j ∉ Nat.componentsToSubset d n B P) := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.componentsToSubset_isBlocky d n hd B hB P hP
 
@@ -5974,7 +5980,7 @@ private lemma pv_moving_fixed_disjoint
 -- given
   (n m : ℕ) :
 -- imply
-  Disjoint (movingSets n m) (fixedSets n m) := by
+  Disjoint (Nat.movingSets n m) (Nat.fixedSets n m) := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.moving_fixed_disjoint n m
 
@@ -5986,7 +5992,7 @@ private lemma pv_moving_fixed_union
 -- given
   (n m : ℕ) :
 -- imply
-  movingSets n m ∪ fixedSets n m = acceptableSets n m := by
+  Nat.movingSets n m ∪ Nat.fixedSets n m = acceptableSets n m := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.moving_fixed_union n m
 
@@ -5998,9 +6004,9 @@ private lemma pv_partner_mem_movingSets
 -- given
   (n m : ℕ)
   (I : Finset ℕ)
-  (hI : I ∈ movingSets n m) :
+  (hI : I ∈ Nat.movingSets n m) :
 -- imply
-  partner I ∈ movingSets n m := by
+  partner I ∈ Nat.movingSets n m := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.partner_mem_movingSets n m I hI
 
@@ -6012,7 +6018,7 @@ private lemma pv_sum_movingSets_eq_zero
 -- given
   (n m : ℕ) :
 -- imply
-  ∑ I ∈ movingSets n m, setSign I = 0 := by
+  ∑ I ∈ Nat.movingSets n m, setSign I = 0 := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.sum_movingSets_eq_zero n m
 
@@ -6025,7 +6031,7 @@ private lemma pv_fixedSets_card_eq_m
   (n m : ℕ)
   (I : Finset ℕ)
   (hn : 0 < n)
-  (hI : I ∈ fixedSets n m) :
+  (hI : I ∈ Nat.fixedSets n m) :
 -- imply
   I.card = m := by
 -- proof
@@ -6040,7 +6046,7 @@ private lemma pv_fixedSets_setSign
   (n m : ℕ)
   (I : Finset ℕ)
   (hn : 0 < n)
-  (hI : I ∈ fixedSets n m) :
+  (hI : I ∈ Nat.fixedSets n m) :
 -- imply
   setSign I = (-1 : ℤ) ^ m := by
 -- proof
@@ -6055,7 +6061,7 @@ private lemma pv_fixedSets_eq
   (n m : ℕ)
   (hn : 0 < n) :
 -- imply
-  fixedSets n m = ((range n).erase 0).powerset.filter (fun I => I.card = m) := by
+  Nat.fixedSets n m = ((range n).erase 0).powerset.filter (fun I => I.card = m) := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.fixedSets_eq n m hn
 
@@ -6068,7 +6074,7 @@ private lemma pv_card_fixedSets
   (n m : ℕ)
   (hn : 0 < n) :
 -- imply
-  (fixedSets n m).card = (n - 1).choose m := by
+  (Nat.fixedSets n m).card = (n - 1).choose m := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.card_fixedSets n m hn
 
@@ -6081,9 +6087,10 @@ private lemma pv_sum_fixedSets
   (n m : ℕ)
   (hn : 0 < n) :
 -- imply
-  ∑ I ∈ fixedSets n m, setSign I = (-1 : ℤ) ^ m * ((n - 1).choose m) := by
+  ∑ I ∈ Nat.fixedSets n m, setSign I = (-1 : ℤ) ^ m * ((n - 1).choose m) := by
 -- proof
   apply AlgebraicCombinatorics.SignedCounting.sum_fixedSets n m hn
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-28

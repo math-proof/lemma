@@ -17,7 +17,8 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Order.Filter.AtTopBot.Group
 public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Structure.v1.Atlas.Buildings.code.Building.ApplicationsToGroups.Part3
+public import Def.v1.Atlas.Buildings.code.Building.ApplicationsToGroups.Part2
+public import Structure.TopologicalGroupDef.ContinuousFun_Mul1_2.ContinuousInv
 
 @[expose] public section
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc9core
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part4

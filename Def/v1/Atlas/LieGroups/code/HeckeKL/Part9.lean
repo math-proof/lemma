@@ -8,7 +8,6 @@ public import Def.v1.Atlas.LieGroups.code.CompositionSeries
 public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
 public import Abbrev.v1.Atlas.LieGroups.code.HeckeKL.Part5
 
-
 public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/HeckeKL.lean -/
@@ -22,19 +21,10 @@ LICENSE file in the root directory of this source tree.
 noncomputable section
 
 open Polynomial
+open TriangularDecomposition
 
 attribute [instance] CoxeterGroupData.grpInst CoxeterGroupData.finInst
   CoxeterGroupData.decEq
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
-
-attribute [-instance] HeckeAlgebra.instRing HeckeAlgebra.instAlgebra in
 
 def IsDominantRegularWeight
     {R : Type*} [CommRing R]

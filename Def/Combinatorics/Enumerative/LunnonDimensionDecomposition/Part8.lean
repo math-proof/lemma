@@ -6,7 +6,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Int.Star
 public import Mathlib.Data.Nat.Choose.Sum
-public import Instance.Combinatorics.Enumerative.LunnonDimensionDecomposition.Part3
+public import Def.Combinatorics.Enumerative.LunnonDimensionDecomposition.Part7
+public import Instance.Finite.FiberSet_aux
 
 
 public section
