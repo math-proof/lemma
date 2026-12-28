@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeSupportTag.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeUnitPacking
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeSupportTag
 open Finset
 
 

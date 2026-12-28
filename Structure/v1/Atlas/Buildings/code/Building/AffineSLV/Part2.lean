@@ -17,15 +17,3 @@ public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
 public import Def.v1.Atlas.Buildings.code.Building.AffineSLV.Part2
 public import Structure.AffineBuildingSLV.PeriodicFlag.FunctionIntOLattice.All_SubsetCarrierSLattice.All_EqCarrierLatticeAdd_N_BraceCond_Any_Eq_Oscal_Uniformizer.All_InOscal_Uniformizer.All_Any_AndNotIn_CarrierLattice_All_Any_InFun_Sub_MulEmbed
-public section
-
-set_option linter.unusedSectionVars false
-
-
-namespace AffineBuildingSLV
-
-variable (C : DVRContext)
-
-attribute [local instance] DVRContext.inst_field DVRContext.inst_comm_ring DVRContext.inst_domain
-
-end AffineBuildingSLV

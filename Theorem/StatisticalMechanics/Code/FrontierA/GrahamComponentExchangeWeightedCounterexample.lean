@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeWeightedCounterexample
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeUnitPacking.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeWeightedCounterexample
 open Finset

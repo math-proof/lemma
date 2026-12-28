@@ -28,17 +28,3 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.Projection
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section30.Part3
 public import Structure.SurfacesAndBilinearForms.NondegenSymmBilinFormF2.Type.AddCommGroup.ModuleZMod2.FiniteDimensionalZMod2.BilinForm_ZMod2.IsSymm.Nondegenerate
-open Matrix
-
-
-public noncomputable section
-
-namespace SurfacesAndBilinearForms
-
-open CategoryTheory AlgebraicTopology SingularCohomology
-
-attribute [instance] CompactSurface.compact CompactSurface.connected
-  CompactSurface.t2 CompactSurface.charted
-
-end SurfacesAndBilinearForms
-end

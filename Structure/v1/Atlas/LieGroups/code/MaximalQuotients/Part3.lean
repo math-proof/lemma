@@ -21,18 +21,3 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Def.v1.Atlas.LieGroups.code.MaximalQuotients.Part2
 public import Structure.IsAdmissibleBimodule.IsHarishChandraBimodule.All_Finite_HomAdEquivariant
-
-
-public noncomputable section
-
-attribute [local instance 100] LieRing.ofAssociativeRing
-
-variable (R : Type*) [CommRing R]
-
-variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
-
-variable {R 𝔤}
-
-attribute [instance] LieBimodule.instAddCommGroup LieBimodule.instModule
-
-end

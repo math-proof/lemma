@@ -1,5 +1,18 @@
 module
-public import Structure.v1.Atlas.EllipticCurves.code.Isogenies.Part6
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Algebra.MvPolynomial.Monad
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.Algebra.Squarefree.Basic
+public import Abbrev.v1.Atlas.EllipticCurves.code.Isogenies.Part5
+public import Structure.Isogeny.FunctionPointS.SurjectiveToAddMonoidHom.Nat.Lt0Degree
 @[expose] public section
 
 

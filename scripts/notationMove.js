@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
-import { importEntries } from "./prune_import.js";
+import { importEntries, minimizeImportsCompiled } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { get_lake_path, get_lean_env } from "../server/lean/echo2vue.js";
 import { cls } from "./lemmaSection.js";
@@ -264,7 +264,11 @@ export function moveNotation(filePath, selector, options = {}) {
   const merged = namespaceEnd
     ? insertIntoNamespaceBody(targetSource, namespaceEnd, bodyBlock)
     : targetSource.trimEnd() + "\n\n" + trimmedBlock;
-  const targetText = normalizeModuleHeader(merged.trimEnd() + "\n");
+  // Redirected callers still need the source's remaining declarations.
+  const targetText = minimizeImportsCompiled(normalizeModuleHeader(merged.trimEnd() + "\n"), {
+    module: targetModule,
+    keep: entry => sourceRemains && entry.module === sourceModule,
+  }).source;
   const targetImports = importEntries(targetText).map((entry) => entry.module);
 
   let callers = null;

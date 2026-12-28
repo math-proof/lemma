@@ -5,7 +5,8 @@ module
 public import Def.CPythonListsort.Code.Transcription.Comparator
 public import Def.CPythonListsort.Code.Transcription.Minrun.Part3
 public import Theorem.CPythonListsort.Code.Transcription.SortSlice
-public import Structure.CPythonListsort.Code.Transcription.MergeState.Part2
+public import Inductive.CPythonListsort.Code.Transcription.MergeState
+public import Structure.CPythonListsort.MergeMemcpyBackings.MergeStorageRegion.MergeStorageRegion
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationCumulativePairedBranch
 public import Theorem.StatisticalMechanics.Code.FrontierD.FiniteBidegreeCumulativeHall.Part4
 public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationCumulativePairedBranch.Part2
 
@@ -43,8 +44,8 @@ theorem sixVertexMarkedTraceCoefficientwiseLogConcave_of_cumulativePairedBranche
   apply sixVertexMarkedTraceCoefficientwiseLogConcave_of_totalCCumulative
     T middle hmiddle_pos hmiddle_lt
   intro totalC
-  simpa [sixVertexConfigurationCumulativeTotalC] using
-    embeddings.upperCumulative totalC
+  convert embeddings.upperCumulative totalC using 1 <;> apply congrArg Finset.card <;>
+    ext pair <;> rw [Finset.mem_filter, Finset.mem_filter] <;> simp [sixVertexConfigurationCumulativeTotalC]
 
 end
 end StatMech.FrontierD

@@ -20,7 +20,11 @@ public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.Mov
 public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MainDataMemmovePost.EqResultMainDataMemmoveTracedOptionStateDstSrcCountSomeResult.MovementTraceSafeMainDataMemmoveTracedOptionStateDstSrcCount.EqEraseMainDataMemmoveTracedOptionState_Src_MainDataMemmoveOption_Dst_Count.MergeMovementFrameStateResult.TempStorageInvA_AllocedResult.Live.ValuesModeInvariantHasValuesA_DataResult.EqAccessesTraceMainDataMemmoveTracedOptionStateDstSrcCount
 public import Structure.CPythonListsort.Code.Assembly.MergeGetmemRequestBound
 public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part3
+public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
+public import Def.CPythonListsort.Code.Transcription.MergeMemory.Part3
+public import Structure.CPythonListsort.MergeHiResult.MergeState.Int.Bool
+public import Inductive.CPythonListsort.MergeHiPhase.straightNatNat.gallopingNatNat
+public import Structure.CPythonListsort.MergeHiCursor.MergeState.Int.Int.Int.Int.Nat.Nat.PySSize.MergeHiPhase
 /-!
 # `merge_hi` traced execution and safety
 

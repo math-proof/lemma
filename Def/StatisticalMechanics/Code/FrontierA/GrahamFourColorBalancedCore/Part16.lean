@@ -88,6 +88,7 @@ noncomputable def rightRowSupports (ends : ι → Sym2 W) (m : Finset ι)
   exact m.powerset.filter (RightRowSupport ends m j k l zero)
 
 
+@[expose]
 noncomputable def GrahamWeightedRowMinor (ends : ι → Sym2 W) (m : Finset ι)
     (j k l zero : W) : Prop := by
   classical

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor.Part2
+import all Def.StatisticalMechanics.Code.Probability.ContinuousFKG.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
 public import Def.StatisticalMechanics.Code.OSSS.UBlockFactor.Part2
 open scoped BigOperators ENNReal
@@ -27,11 +29,11 @@ open StatMech.Probability
 
 
 lemma ubfSplit_apply_fst (n t : ℕ) (U : Fin n → ℝ) (i : {i : Fin n // (i : ℕ) < t}) :
-    ((ubfSplit n t) U).1 i = U (i : Fin n) := rfl
+    ((ubfSplit n t) U).1 i = U (i : Fin n) := by rfl
 
 
 lemma ubfSplit_apply_snd (n t : ℕ) (U : Fin n → ℝ) (i : {i : Fin n // ¬ (i : ℕ) < t}) :
-    ((ubfSplit n t) U).2 i = U (i : Fin n) := rfl
+    ((ubfSplit n t) U).2 i = U (i : Fin n) := by rfl
 
 
 theorem ubf_pi_block_split (n t : ℕ) :

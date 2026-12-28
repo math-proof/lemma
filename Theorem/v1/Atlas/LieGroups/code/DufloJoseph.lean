@@ -20,6 +20,7 @@ LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
@@ -32,7 +33,9 @@ theorem UniversalEnvelopingAlgebra.induction
     (hmul : ∀ a b, motive a → motive b → motive (a * b))
     (hadd : ∀ a b, motive a → motive b → motive (a + b))
     (u : UniversalEnvelopingAlgebra R 𝔤) : motive u := by
-  obtain ⟨t, rfl⟩ := RingQuot.mkAlgHom_surjective R (UniversalEnvelopingAlgebra.Rel R 𝔤) u
+  obtain ⟨t, ht⟩ := Quotient.exists_rep u
+  change UniversalEnvelopingAlgebra.mkAlgHom R 𝔤 t = u at ht
+  subst u
   induction t using TensorAlgebra.induction with
   | algebraMap r => rw [AlgHom.commutes]; exact halg r
   | ι x => exact hι x

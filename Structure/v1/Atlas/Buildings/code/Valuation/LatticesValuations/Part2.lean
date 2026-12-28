@@ -22,15 +22,3 @@ public import Mathlib.Topology.MetricSpace.Ultra.Basic
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Def.v1.Atlas.Buildings.code.Valuation.LatticesValuations
 public import Structure.DVRContext.OLattice.SetFunctionFinN_K.In0Carrier.All_ImpIn_CarrierImpInS.All_ImpInS_Carrier.All_Any_AndAll_In_CarrierEq_Sum_SMul.All_Imp_ImpAll_In_CarrierInSum_SMul
-public section
-
-open Polynomial Matrix
-
-
-namespace DVRContext
-
-variable (C : DVRContext)
-
-attribute [instance] DVRContext.inst_field DVRContext.inst_comm_ring DVRContext.inst_domain
-
-end DVRContext

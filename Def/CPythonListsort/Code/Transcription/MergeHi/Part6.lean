@@ -4,8 +4,11 @@ module
 
 public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
 public import Def.CPythonListsort.Code.Transcription.MergeMemory.Part3
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part3
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part4
+public import Structure.CPythonListsort.MergeHiResult.MergeState.Int.Bool
+public import Inductive.CPythonListsort.MergeHiPhase.straightNatNat.gallopingNatNat
+public import Structure.CPythonListsort.MergeHiCursor.MergeState.Int.Int.Int.Int.Nat.Nat.PySSize.MergeHiPhase
+public import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+public import Structure.CPythonListsort.MergeHiLayoutFrame.PySSize.Nat.Nat.ArrayPendingRun
 
 @[expose] public section
 /-!

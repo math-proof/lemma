@@ -22,7 +22,10 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.Algebra.Squarefree.Basic
-public import Structure.v1.Atlas.EllipticCurves.code.Isogenies.Part7
+public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part9
+public import Structure.IsogenyAlt.RationalMapPolynomialS.IsNonConstant.SendsBasePointToBasePoint
+public import Structure.IsogenyStandardForm.WithCurveData.IsogenyStandardForm.Type.Type.EqMulSPow.IsCoprime.Squarefree
+public import Structure.IsogenyStandardForm.WithCurveData.HomogeneousTriple.MvPolynomialFin3.MvPolynomialFin3.MvPolynomialFin3.Nat.IsHomogeneous_Deg.IsHomogeneous_Deg.IsHomogeneous_Deg
 
 @[expose] public section
 

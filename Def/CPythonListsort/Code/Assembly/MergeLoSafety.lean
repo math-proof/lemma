@@ -24,7 +24,8 @@ public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part6
 public import Def.CPythonListsort.Code.Assembly.GallopSafety
 public import Def.CPythonListsort.Code.Transcription.MergeLo.Part2
 public import Def.CPythonListsort.Code.Transcription.MergeLo.Part4
-public import Structure.CPythonListsort.Code.Transcription.MergeLo.Part2
+public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
+public import Structure.CPythonListsort.MergeLoMachine.MergeState.Int.Nat.Int.Nat.Nat.PySSize
 
 @[expose] public section
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.BoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7

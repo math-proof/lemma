@@ -692,12 +692,16 @@ export function minimizeImportsCompiled(source, {
   const tmp = path.join(ROOT, "tmp");
   fs.mkdirSync(tmp, { recursive: true });
   const dir = fs.mkdtempSync(path.join(tmp, "prune_import_compiled_"));
-  const probe = path.join(dir, path.basename(probeName));
+  // Attributes such as @[path] derive the exported name from the module.
+  // Mirror its path under a temporary Lean root, including during previews.
+  const probe = module && !/[\\/]/.test(module) && module.split('.').every(Boolean)
+    ? path.join(dir, ...module.split('.')) + '.lean'
+    : path.join(dir, path.basename(probeName));
   const checked = new Map();
   const compiles = body => {
     if (checked.has(body)) return checked.get(body);
     write(probe, body);
-    const result = spawnSync("lake", ["env", "lean", "-j", "2", probe], {
+    const result = spawnSync("lake", ["env", "lean", "-j", "2", "--root=" + dir, probe], {
       cwd: ROOT, env: { ...process.env, LEAN_NUM_THREADS: '2' }, encoding: "utf8", maxBuffer: 20 * 1024 * 1024,
     });
     if (result.error || result.signal || result.status == null) {
@@ -708,14 +712,17 @@ export function minimizeImportsCompiled(source, {
     return ok;
   };
   try {
+    fs.mkdirSync(path.dirname(probe), { recursive: true });
     if (!compiles(source)) {
       return { source, pruned: false, verified: false, removed: [] };
     }
     const resolveDependencies = dependencies ?? (entry => {
       const children = narrowerImports(entry.module, entry.line, { pruneMathlib });
       if (!module) return children;
-      return children.some(child => child === module ||
-        fileClosure(child).has(entry.module)) ? [] : children;
+      return children.some(child => {
+        const closure = fileClosure(child);
+        return child === module || closure.has(module) || closure.has(entry.module);
+      }) ? [] : children;
     });
     const minimized = minimizeImports(source, compiles, {
       dependencies: resolveDependencies,

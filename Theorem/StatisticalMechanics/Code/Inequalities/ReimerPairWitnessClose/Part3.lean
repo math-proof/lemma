@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerDoubleCoverClose.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerPairWitnessClose.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose.Part2
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerPairWitnessClose.Part3
 open Finset MeasureTheory

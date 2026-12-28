@@ -20,28 +20,3 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Def.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part5
 public import Structure.GroupCohomology.IsLeftExact.MonoF.Exact
 public import Structure.GroupCohomology.IsRightExact.Exact.EpiG
-
-
-public noncomputable section
-
-open CategoryTheory
-
-universe u
-
-namespace GroupCohomology
-
-variable {k : Type u} [CommRing k] {G : Type u} [Group G]
-
-attribute [instance] FreeResolution.free
-
-attribute [instance] IsAdditiveCategory.hasFiniteBiproducts
-
-section ExactFunctor
-
-open CategoryTheory.Limits CategoryTheory.ShortComplex
-
-variable {C' : Type*} [Category C'] [Limits.HasZeroMorphisms C']
-
-end ExactFunctor
-end GroupCohomology
-end

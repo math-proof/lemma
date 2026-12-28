@@ -20,7 +20,8 @@ public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.Mov
 public import Structure.CPythonListsort.Code.Assembly.MergeGetmemRequestBound
 public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
 public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part2
+public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
+public import Structure.CPythonListsort.MergeHiResult.MergeState.Int.Bool
 @[expose] public section
 
 

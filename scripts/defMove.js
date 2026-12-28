@@ -237,8 +237,91 @@ function fingerprintDump(result, prefix) {
     const diagnostic = lines.filter(line => !line.startsWith(prefix)).join("\n").trim();
     return { error: result.error?.message || diagnostic || result.stderr || "Lean probe failed" };
   }
-  const rows = lines.filter(line => line.startsWith(prefix)).map(line => line.slice(prefix.length));
+  const rows = lines.filter(line => line.startsWith(prefix)).map(line =>
+    normalizeFingerprintRow(line.slice(prefix.length)));
   return { rows: rows.sort().join("\n") };
+}
+
+function utf8Frame(text) {
+  return Buffer.byteLength(text, "utf8") + ":" + text;
+}
+
+function parseFramedFields(payload) {
+  const buf = Buffer.from(payload, "utf8");
+  const fields = [];
+  let i = 0;
+  while (i < buf.length) {
+    let colon = i;
+    while (colon < buf.length && buf[colon] !== 0x3a) colon++;
+    if (colon >= buf.length) return null;
+    const len = Number(buf.slice(i, colon).toString("utf8"));
+    if (!Number.isInteger(len) || len < 0) return null;
+    const start = colon + 1;
+    const end = start + len;
+    if (end > buf.length) return null;
+    fields.push(buf.slice(start, end).toString("utf8"));
+    i = end;
+  }
+  return fields;
+}
+
+function decodeFramedNameKey(key) {
+  if (!key.startsWith(".")) return null;
+  const buf = Buffer.from(key, "utf8");
+  const parts = [];
+  let i = 0;
+  while (i < buf.length) {
+    if (buf[i] !== 0x2e) return null;
+    i++;
+    let colon = i;
+    while (colon < buf.length && buf[colon] !== 0x3a) colon++;
+    if (colon >= buf.length) return null;
+    const len = Number(buf.slice(i, colon).toString("utf8"));
+    if (!Number.isInteger(len) || len < 0) return null;
+    const start = colon + 1;
+    const end = start + len;
+    if (end > buf.length) return null;
+    parts.push(buf.slice(start, end).toString("utf8"));
+    i = end;
+  }
+  return parts.join(".");
+}
+
+// Shared `_proof_N` / `_simp_N` auxiliaries keep their owner in the Lean probe
+// fingerprint. Re-homing or renumbering that owner changes every sibling that
+// still refers to the helper, even though the helper body is unchanged.
+function canonicalGeneratedHelperKey(key) {
+  const decoded = decodeFramedNameKey(key);
+  if (!decoded) return key;
+  if (/\._proof_\d+$/u.test(decoded) || /^_proof_\d+$/u.test(decoded))
+    return "." + utf8Frame("_proof_N");
+  if (/\._simp_\d+$/u.test(decoded) || /^_simp_\d+$/u.test(decoded))
+    return "." + utf8Frame("_simp_N");
+  return key;
+}
+
+function normalizeStructuralFingerprint(text) {
+  return String(text ?? "").split("\n").map(line => {
+    const space = line.indexOf(" ");
+    if (space < 0) return line;
+    const tag = line.slice(0, space);
+    if (tag !== "c" && tag !== "proj") return line;
+    const fields = parseFramedFields(line.slice(space + 1));
+    if (!fields?.length) return line;
+    fields[0] = canonicalGeneratedHelperKey(fields[0]);
+    return tag + " " + fields.map(utf8Frame).join("");
+  }).join("\n");
+}
+
+function normalizeFingerprintRow(row) {
+  try {
+    const parsed = JSON.parse(row);
+    if (!Array.isArray(parsed) || parsed.length < 2) return row;
+    parsed[1] = normalizeStructuralFingerprint(parsed[1]);
+    return JSON.stringify(parsed);
+  } catch {
+    return row;
+  }
 }
 
 // Lean's pretty printer wraps `repr` at a fixed width, so replacing helper
@@ -292,12 +375,15 @@ export function normalizeFingerprintValue(text) {
     // `forallE`/`lam`/`letE` repr are only alpha-renaming metadata.
     .replace(/(Lean\.Expr\.(?:forallE|lam|letE)\s+)`(?:«[^»]*»|[^\s()]+)/gu, "$1`_`")
     .replace(/`[^`\s()]*\._sparseCasesOn_\d+\b/gu, "`_sparseCasesOn_N")
-    .replace(/`[^`\s()]*\.match_\d+(?:_\d+)*\b/gu, "`match_N");
+    .replace(/`[^`\s()]*\.match_\d+(?:_\d+)*\b/gu, "`match_N")
+    .replace(/`[^`\s()]*\._proof_\d+\b/gu, "`_proof_N")
+    .replace(/`[^`\s()]*\._simp_\d+\b/gu, "`_simp_N");
   return collapseLayoutWhitespace(normalized);
 }
 
-// The Lean probe has already canonicalized the structural records. Never
-// rewrite their text here: string literals may themselves resemble Lean repr.
+// The Lean probe canonicalizes match helpers. `_proof_N` / `_simp_N` owners
+// are rewritten in `normalizeStructuralFingerprint` before this comparison.
+// Never rewrite string-literal fields: they may themselves resemble Lean repr.
 function sameFingerprintValue(before, after) {
   return before === after;
 }
@@ -755,6 +841,41 @@ export function precedingDocLine(children, defIndex) {
   while (j >= 0 && isCaret(children[j])) j--;
   if (j >= 0 && cls(children[j]) === "LeanDocString") return children[j].line;
   return null;
+}
+
+function isCommentNode(node) {
+  if (cls(node) === "LeanDocString") return false;
+  return !!(node?.is_comment?.() || cls(node) === "LeanLineComment" || cls(node) === "LeanBlockComment");
+}
+
+/** `set_option … in` scopes the option to the following command. The parser
+ *  emits that command as a sibling, so the wrapper is not nested on the def. */
+export function isLocalSetOption(node, lines = null) {
+  if (cls(node) !== "LeanSetOption") return false;
+  const line = lines?.[node.line - 1] ?? String(node);
+  return /\bset_option\b/.test(line) && /\bin\b/.test(String(node) + "\n" + line);
+}
+
+/** 1-indexed start line of the docstring and/or `set_option … in` wrappers
+ *  that belong to the declaration at `defIndex`. Comments between those
+ *  wrappers and the declaration stay inside the extracted line range. */
+export function precedingDeclLeadLine(children, defIndex, lines = null) {
+  let j = defIndex - 1;
+  let lead = null;
+  while (j >= 0) {
+    const node = children[j];
+    if (isCaret(node) || isCommentNode(node)) {
+      j--;
+      continue;
+    }
+    if (cls(node) === "LeanDocString" || isLocalSetOption(node, lines)) {
+      lead = node.line;
+      j--;
+      continue;
+    }
+    break;
+  }
+  return lead;
 }
 
 /** Leading spaces/tabs on a source line. */
@@ -1314,9 +1435,10 @@ export function moveDef(filePath, defName, options = {}) {
   if (defIndex < 0) {
     return { moved: false, reason: `def ${info.name} not found at line ${info.line}`, info };
   }
-  const docLine = precedingDocLine(children, defIndex);
-  const nextLine = nextSiblingLine(children, defIndex, source.split("\n"));
-  const { startIdx, endIdx, block } = extractDefBlock(source, children[defIndex].line, docLine, nextLine);
+  const sourceLines = source.split("\n");
+  const leadLine = precedingDeclLeadLine(children, defIndex, sourceLines);
+  const nextLine = nextSiblingLine(children, defIndex, sourceLines);
+  const { startIdx, endIdx, block } = extractDefBlock(source, children[defIndex].line, leadLine, nextLine);
   const created = !fileExists(targetAbs);
   const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
   const targetHasDeclarations = existingTarget != null && !isImportOnly(existingTarget);

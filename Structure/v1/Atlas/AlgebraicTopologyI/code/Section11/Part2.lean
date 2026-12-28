@@ -19,15 +19,3 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.Algebra.Module.Prod
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Structure.EilenbergSteenrod.MapOfPairs.FunctionSpaceS.ContinuousToFun.MapsToToFun_Sub
-public section
-
-open Set Topology
-
-universe u
-
-
-namespace EilenbergSteenrod
-
-attribute [instance] TopPair.instTop
-
-end EilenbergSteenrod

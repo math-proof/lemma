@@ -25,10 +25,12 @@ namespace AdaptDisintegration
 open StatMech.Probability
 
 
+@[expose]
 noncomputable def ubfHead (n t : ℕ) : Measure ({i : Fin n // (i : ℕ) < t} → ℝ) :=
   Measure.pi (fun _ => unitMeasure)
 
 
+@[expose]
 noncomputable def ubfTail (n t : ℕ) : Measure ({i : Fin n // ¬ (i : ℕ) < t} → ℝ) :=
   Measure.pi (fun _ => unitMeasure)
 

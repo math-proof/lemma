@@ -4,7 +4,8 @@ module
 
 public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
 public import Def.CPythonListsort.Code.Transcription.MergeMemory.Part3
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part2
+public import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+public import Structure.CPythonListsort.MergeHiResult.MergeState.Int.Bool
 /-!
 # Right-to-left stable merge transcription
 

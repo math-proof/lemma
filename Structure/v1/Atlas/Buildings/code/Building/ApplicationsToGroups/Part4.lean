@@ -25,7 +25,7 @@ set_option linter.unusedSectionVars false
 open ChamberComplex
 
 
-section TopologicalGroupDefinition
+section StrongTransitivity
 
 /-- Bundle of data witnessing a maximally strongly transitive action of a
 topological group $G$ on a building-like set $X$. It records the action, a

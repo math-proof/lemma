@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IntegralDecayClose.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 public import Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part3

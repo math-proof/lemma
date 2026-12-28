@@ -63,4 +63,6 @@ structure HomologyTheory where
       (DirectSum.toAddMonoid (β := fun i => H n (TopPair.ofSpace (X i)))
         (fun i => map n (coproductInclusion ι X i)))
 
+attribute [scoped instance] HomologyTheory.instAddCommGroup
+
 end EilenbergSteenrod

@@ -19,13 +19,3 @@ public import Mathlib.Topology.NoetherianSpace
 public import Def.v1.Atlas.ArithmeticGeometry.code.CompletenessValuationCriterion
 public import Structure.AlgebraicGeometry.CompletenessValuationCriterion.DominantProjectionData.SubvarietyOf.AlgVariety.FunctionCarrierProdCarrier.All_InEmbed.FunctionCarrierS.FunctionFunctionFieldS.InjectivePsiStar.All_EqPsiStarBaseEmbedToVariety
 public import Structure.AlgebraicGeometry.CompletenessValuationCriterion.CoordRingEvalData.SubringFunctionFieldVvarDpd.FunctionCoordRingY.All_InBaseEmbedVvarDpd_CoordRingY.All_EqEvalAtQ.All_EqPsiStar_BaseEmbedToVarietyZDpd_BaseEmbedVvar
-public section
-
-universe u
-
-
-namespace AlgebraicGeometry.CompletenessValuationCriterion
-
-attribute [instance] AlgVariety.topInst AlgVariety.ffField
-
-end AlgebraicGeometry.CompletenessValuationCriterion

@@ -17,6 +17,7 @@ import { cls } from './lemmaSection.js';
 import { syntaxPath } from './syntaxPath.js';
 import { precedingDocLine, nextSiblingLine, extractDefBlock, expandImportOnlyModule, isImportOnly } from './defMove.js';
 import { applyExtraction } from './lemmaMove.js';
+import { minimizeImportsCompiled, importEntries } from './prune_import.js';
 
 function nameOf(node) {
   for (const arg of node.production?.lhs?.args ?? []) {
@@ -136,14 +137,20 @@ export function moveSyntax(file, options = {}) {
       throw new Error('Missing or circular re-export: ' + report.target);
   } else if (fs.existsSync(dest)) throw new Error('Destination already exists: ' + report.target);
   const retire = isImportOnly(updated);
-  const callers = retire ? expandImportOnlyModule(oldModule, updated) : [];
+  const destination = bridge ? null : minimizeImportsCompiled(targetSource, { module: report.module }).source;
+  // When the entire family moves, the old bridge must still expose imports
+  // dropped from the destination to callers of the original module.
+  const retained = new Set(importEntries(destination ?? '').map(e => e.line));
+  const extra = !bridge && retire ? importEntries(source).filter(e => !retained.has(e.line)) : [];
+  const expansion = updated + extra.map(e => e.line + '\n').join('');
+  const callers = retire ? expandImportOnlyModule(oldModule, expansion) : [];
   if (!callers || callers.some(c => c.abs === dest))
     throw new Error('Cannot safely redirect all callers of ' + oldModule);
   if (!options.dryRun) {
     const changes = new Map();
     const expected = new Map([[abs, source]]);
     if (!bridge) {
-      changes.set(dest, targetSource);
+      changes.set(dest, destination);
       expected.set(dest, null);
     }
     for (const caller of callers) {
@@ -160,7 +167,8 @@ export function moveSyntax(file, options = {}) {
       if (result.error || result.status !== 0) throw result.error ?? new Error('Build failed, restored sources');
     }, expected);
   }
-  return { source: rel, ...report, retire, callers: callers.map(c => c.file), dryRun: !!options.dryRun };
+  return { source: rel, ...report, retire, callers: callers.map(c => c.file), dryRun: !!options.dryRun,
+    ...(destination !== null && { imports: importEntries(destination).map(e => e.module) }) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

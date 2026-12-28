@@ -11,7 +11,9 @@ public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part2
 public import Structure.CPythonListsort.Code.Assembly.AccessTrace.Part3
 public import Def.CPythonListsort.Code.Transcription.MergeMemory
 public import Structure.CPythonListsort.Code.Transcription.MergeLo
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part2
+public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
+public import Structure.CPythonListsort.Code.Transcription.MergeState.Part3
+public import Structure.CPythonListsort.MergeHiResult.MergeState.Int.Bool
 
 @[expose] public section
 

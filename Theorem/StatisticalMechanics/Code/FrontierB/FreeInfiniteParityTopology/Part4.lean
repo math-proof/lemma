@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FreeInfiniteParityTopology.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FreeInfiniteParityTopology.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal
+import all Def.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction.Part3
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.CurrentConnectivityNoEscape.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4
@@ -99,7 +106,7 @@ theorem frontier_allClustersEvenEvent_subset_atLeastTwoInfinite
     intro eta heta
     apply allClustersEven_congr_of_mark_connectivity
     intro x hx y hy
-    simpa only [openSub, openSubgraph, FK.Connected] using
+    simpa only [openSub, openSubgraph, IsOpenEdge, Lattice.Connected, FK.Connected] using
       connectivityStableNeighborhood_connectivity omega eta A heta hx hy
   by_cases heven : AllClustersEven (hypercubicLattice d) omega A
   · apply homega.2

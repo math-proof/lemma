@@ -11,6 +11,8 @@ public import Def.CPythonListsort.Code.Correctness.PendingRunCorrectness
 public import Theorem.List.Atlas.CPythonListsort.Code.Policy.MergeAtPreservation
 public import Theorem.List.Atlas.CPythonListsort.Code.Policy.MergeTopPowerPreservation
 public import Def.CPythonListsort.Code.Correctness.MergeAtCorrectness
+public import Def.CPythonListsort.Code.Correctness.SortSliceRange
+public import Structure.CPythonListsort.MergeAtStableFrame.MergeAtSafetyPost.EqResultExecutionSomeResult.EqReturnCodeResult0.EqFuelExhaustedResultFalse.EqFuelExhaustedTraceExecutionFalse.allAccessesInBounds.tempPayloadAccessesLive.EqPushDepthsTraceExecution.MemoryEventsValidTraceExecutionHasValuesAPre.onlyMergeMemoryEvents.FunctionPhysicalBoundOfStatePreMergeMemoryEventsBoundedTraceExecution.OrEqMemoryEventsTraceExecutionAny_Eq_MergeCall.MergeMemorySegmentTraceExecutionOfStatePreOfStateStateResult.EqEraseExecutionMergeAtOptionPre.TempStorageInvA_AllocedStateResult.Live.ValuesModeInvariantHasValuesA_DataStateResult.EqHasValuesSA.MergeAtStableFramePreStateResult.PendingLayoutStateResultScanned.Any.FunctionPhysicalBoundSOfState
 /-!
 # Functional correctness of `merge_at`
 
@@ -28,6 +30,8 @@ public section
 
 
 namespace CPythonListsort
+
+open MergeAtStableFrame
 
 universe u v
 

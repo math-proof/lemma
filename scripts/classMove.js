@@ -21,7 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
-import { importEntries } from "./prune_import.js";
+import { importEntries, minimizeImportsCompiled } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { get_lake_path, get_lean_env } from "../server/lean/echo2vue.js";
 import { cls } from "./lemmaSection.js";
@@ -214,9 +214,10 @@ export function moveClass(filePath, selector, options = {}) {
       targetSource = targetLines.join("\n");
     }
     if (plainOpens.length) targetSource = insertPreambleOpens(targetSource, plainOpens);
-    targetText = normalizeModuleHeader(
+    const initialTarget = normalizeModuleHeader(
       (targetSource.trimEnd() + "\n\n" + trimmedBlock).trimEnd() + "\n",
     );
+    targetText = minimizeImportsCompiled(initialTarget, { module: targetModule }).source;
     targetImports = importEntries(targetText).map((entry) => entry.module);
   }
 

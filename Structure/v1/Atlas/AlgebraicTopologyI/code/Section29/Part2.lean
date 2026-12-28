@@ -30,29 +30,3 @@ public import Mathlib.LinearAlgebra.DirectSum.Basis
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section29
 public import Structure.CupProduct.GradedRAlgebra.IsGradedCommutative.All_Eq_SMulNegOnePow_CastCongrArgAAdd_comm
 public import Structure.SingularCohomology.CupProductAlgebra.DirectSumNatFun_SingularCohomology
-open DirectSum GradedMonoid
-
-
-namespace CupProduct
-
-attribute [instance] GradedRAlgebra.instAddCommGroup GradedRAlgebra.instModule
-  GradedRAlgebra.instGSemiring GradedRAlgebra.instGAlgebra
-
-namespace GradedRAlgebra
-
-variable {R : Type*} [CommRing R] (GA : GradedRAlgebra R)
-
-end GradedRAlgebra
-
-end CupProduct
-
-open CategoryTheory AlgebraicTopology Limits AlgebraicTopologyI
-
-public noncomputable section
-
-namespace SingularCohomology
-
-variable (R : Type) [CommRing R]
-
-end SingularCohomology
-end

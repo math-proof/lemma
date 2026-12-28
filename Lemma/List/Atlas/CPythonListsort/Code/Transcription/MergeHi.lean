@@ -6,7 +6,11 @@ public import Def.CPythonListsort.Code.Transcription.MergeHi.Part3
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part4
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part5
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part6
-public import Structure.CPythonListsort.Code.Transcription.MergeState.Part2
+public import Def.CPythonListsort.Code.Transcription.Comparator
+public import Def.CPythonListsort.Code.Transcription.Minrun.Part3
+public import Theorem.CPythonListsort.Code.Transcription.SortSlice
+public import Inductive.CPythonListsort.Code.Transcription.MergeState
+public import Structure.CPythonListsort.MergeMemcpyBackings.MergeStorageRegion.MergeStorageRegion
 public import Def.CPythonListsort.Code.Transcription.MergeState.Part2
 public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
 

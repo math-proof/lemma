@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compileLemmaSource, suggestExpressionPath } from './lemmaPath.js';
 import { compile } from '../server/parser/lean.js';
 import { unwrappedCommand } from './defPath.js';
+import { importEntries, importKey, minimizeImportsCompiled } from './prune_import.js';
 import { collapseBlankRun, ensureImport, extractDefBlock, nextSiblingLine, precedingDocLine } from './defMove.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -527,7 +528,7 @@ export function retireGeneratedAliasMysql(oldPublished, newPublished) {
   return { count };
 }
 
-function updateMysql(src, dst, sublemma) {
+function updateMysql(src, dst, sublemma, imports) {
   const client = mysqlCli('axiom.lemma hierarchy update');
   if (!client) return;
   const { host, login, mysql } = client;
@@ -552,7 +553,9 @@ function updateMysql(src, dst, sublemma) {
   const updateModule = merge
     ? 'DELETE FROM inverted WHERE id = ' + srcId + '; SELECT ROW_COUNT(); DELETE FROM lemma WHERE id = ' + srcId + ';'
     : 'UPDATE lemma SET module = ' + newModule + ' WHERE module = ' + oldModule + ';';
-  const result = mysql('START TRANSACTION; ' + updateModule + ' SELECT ROW_COUNT(); ' + updateImports + ' COMMIT;', login);
+  const syncDestination = imports === undefined ? '' :
+    ' UPDATE lemma SET imports = ' + literal(JSON.stringify(imports)) + ' WHERE module = ' + newModule + ';';
+  const result = mysql('START TRANSACTION; ' + updateModule + ' SELECT ROW_COUNT(); ' + updateImports + syncDestination + ' COMMIT;', login);
   if (result.status !== 0) {
     console.warn('warning: MySQL hierarchy update failed:\n' + (result.stderr || result.error?.message || ''));
     return;
@@ -1112,6 +1115,13 @@ function locatePublishedSource(published, leanFile) {
   return null;
 }
 
+function pruneDestination(source, module, dryRun) {
+  const result = minimizeImportsCompiled(source, { module });
+  if (!result.verified) console.warn('warning: could not verify ' + module + ', keeping its imports');
+  if (result.pruned) console.log((dryRun ? 'would prune ' : 'pruning ') + module + ': ' + result.removed.join(', '));
+  return result.source;
+}
+
 function renameModule(from, to, options = {}) {
   const explicit = options.suffix;
   if (explicit !== undefined) validateSuffix(explicit);
@@ -1238,9 +1248,13 @@ function renameModule(from, to, options = {}) {
   }
   const callerTargets = [...new Set([...affectedFiles].map((file) => lakeTarget(file)).filter(Boolean))];
   const dstTarget = lakeTarget(dstFile);
+  const planDestination = text => {
+    const rewritten = rewrite(text, dstFile);
+    return sameFile ? rewritten : pruneDestination(rewritten, lib + '.' + realDst, options.dryRun);
+  };
   if (options.dryRun) {
     const preview = sameFile ? renamePrivateLemma(source, srcLemma, dstLemma, today) : mergedSource ?? source;
-    const planned = rewrite(preview, dstFile);
+    const planned = planDestination(preview);
     console.log('dry-run: ' + src + ' -> ' + dst);
     if (mergedSource) {
       const exports = exportedPathDeclarations(compileLemmaSource(planned));
@@ -1322,7 +1336,7 @@ function renameModule(from, to, options = {}) {
     // Rewrite self-references inside the merged file against its new content.
     if (isFile(dstFile)) {
       const merged = fs.readFileSync(dstFile, 'utf8');
-      const rewritten = rewrite(merged, dstFile);
+      const rewritten = planDestination(merged);
       if (rewritten !== merged) fs.writeFileSync(dstFile, rewritten);
     }
 
@@ -1352,7 +1366,8 @@ function renameModule(from, to, options = {}) {
     throw error;
   }
 
-  if (!sameFile) updateMysql(src, realDst, sublemma);
+  if (!sameFile) updateMysql(src, realDst, sublemma, lib === 'Lemma'
+    ? importEntries(fs.readFileSync(dstFile, 'utf8')).map(e => e.module) : undefined);
   else retireGeneratedAliasMysql(publishedName(src, srcLemma), publishedName(src, dstLemma));
   if (!skipBuild) logRename(src, realDst, dst, sublemma, now, today);
 
@@ -1487,9 +1502,30 @@ export function mergePublished(existing, plan, suffix) {
   if (ast.args.some(n => declarationName(n) === suffix)) throw new Error(`Destination already declares ${suffix}`);
   // Merge only into a compatible module. A second extraction can share the
   // exact private helpers and local tactics installed by the first one.
-  const header = plan.header.split('\n').filter(line => !line.endsWith('import Lemma.' + normalize(plan.relative)));
-  if (!existing.startsWith(header.join('\n') + '\n') || /^end\b/m.test(existing))
+  // The first extraction may have pruned imports needed only by this sibling.
+  // Compare scopes independently and re-prune the combined header.
+  const self = 'Lemma.' + normalize(plan.relative);
+  const split = text => {
+    const lines = text.split('\n');
+    const start = lines[0] === 'module' ? 1 : 0;
+    const imports = [];
+    for (const entry of importEntries(text)) {
+      if (entry.index !== start + imports.length) break;
+      imports.push(entry);
+    }
+    return { start, imports, rest: lines.slice(start + imports.length).join('\n') };
+  };
+  const before = split(existing), incoming = split(plan.header);
+  if (before.start !== incoming.start || (incoming.rest && !before.rest.startsWith(incoming.rest + '\n')) ||
+      (!incoming.rest && !before.rest.startsWith('\n')) || /^end\b/m.test(existing))
     throw new Error('Destination has incompatible imports or scopes');
+  const seen = new Set(before.imports.map(importKey));
+  const missing = incoming.imports.filter(e => e.module !== self && !seen.has(importKey(e)));
+  if (missing.length) {
+    const lines = existing.split('\n');
+    lines.splice(before.start + before.imports.length, 0, ...missing.map(e => e.line));
+    existing = lines.join('\n');
+  }
   const added = [...plan.helpers.filter(h => !existing.includes(h)), plan.body].join('\n\n');
   const at = existing.search(/^-- (?:created|updated) on /m);
   return at < 0 ? existing.trimEnd() + '\n\n' + added + '\n'
@@ -1547,7 +1583,8 @@ function extractLemmaFile(from, name, dryRun, suffix) {
   if (!suffix && fs.existsSync(dest)) throw new Error(`${relative} already exists`);
   if (suffix && !isFile(dest)) throw new Error('--suffix requires an existing destination');
   const existing = suffix ? fs.readFileSync(dest, 'utf8') : null;
-  const target = suffix ? mergePublished(existing, plan, suffix) : plan.target;
+  const target = pruneDestination(suffix ? mergePublished(existing, plan, suffix) : plan.target,
+    relative.slice(0, -5).replaceAll('/', '.'), dryRun);
   console.log(`${dryRun ? 'dry-run: ' : ''}${name} -> ${newName ? newName + ' as ' + (suffix || 'main') : relative}`);
   if (dryRun) return;
   const callers = newName ? publishedCallers(plan, file, dest) : new Map();

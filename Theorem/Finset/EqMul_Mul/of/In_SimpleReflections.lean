@@ -1,4 +1,8 @@
 module
+import all Def.v1.Atlas.LieGroups.code.HeckeKL.Part2
+import all Def.v1.Atlas.LieGroups.code.HeckeKL.Part4
+import all Def.v1.Atlas.LieGroups.code.HeckeKL.Part6
+import all Def.v1.Atlas.LieGroups.code.HeckeKL.Part7
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
@@ -12,7 +16,6 @@ open Polynomial
 /--
 [CoxeterGroupData.simple_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/HeckeKL.lean)
 -/
-@[path]
 lemma CoxeterGroupData.simple_cancel
   {C : CoxeterGroupData}
   {s : C.W}
@@ -52,12 +55,12 @@ private lemma CoxeterGroupData.descentRefl_of_simple
 -- imply
   C.descentRefl s = s := by
 -- proof
-  have hs_ne : s ≠ 1 := C.simple_ne_one s hs
+  have hs_ne : s ≠ 1 := C.simple_ne_one hs
   have h1 : C.length (C.descentRefl s * s) = 0 := by
     have := C.descentRefl_length s hs_ne
     have := C.length_simple s hs
     omega
-  have h2 : C.descentRefl s * s = 1 := C.length_zero_eq_one _ h1
+  have h2 : C.descentRefl s * s = 1 := C.length_zero_eq_one h1
   calc C.descentRefl s = C.descentRefl s * 1 := (mul_one _).symm
     _ = C.descentRefl s * (s * s) := by rw [C.simple_sq s hs]
     _ = (C.descentRefl s * s) * s := (mul_assoc _ _ _).symm
@@ -70,7 +73,7 @@ private lemma simpleReflMulBasis_apply
 -- imply
   (simpleReflMulBasis C s y) w = if C.length (s * y) = C.length y + 1 then if s * y = w then 1 else 0 else (if y = w then hecke_q - 1 else 0) + (if s * y = w then hecke_q else 0) := by
 -- proof
-  simp only [simpleReflMulBasis, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [simpleReflMulBasis]
   split_ifs <;> simp_all
 
 private lemma heckeMul_single_single
@@ -130,14 +133,14 @@ private lemma heckeStdBasis_coe_eq_T
 -- imply
   (heckeStdBasis C : C.W → HeckeAlgebra C) = HeckeAlgebra.T C :=
 -- proof
-  funext (heckeStdBasis_eq_T C)
+  funext fun _ => heckeStdBasis_eq_T
 
 private lemma hecke_basis
   {C : CoxeterGroupData} :
 -- imply
   LinearIndependent HeckeCoeffRing (HeckeAlgebra.T C) ∧ Submodule.span HeckeCoeffRing (Set.range (HeckeAlgebra.T C)) = ⊤ := by
 -- proof
-  have hcoe := heckeStdBasis_coe_eq_T C
+  have hcoe := heckeStdBasis_coe_eq_T (C := C)
   exact ⟨hcoe ▸ (heckeStdBasis C).linearIndependent, hcoe ▸ (heckeStdBasis C).span_eq⟩
 
 private lemma hecke_basis_injective
@@ -145,16 +148,15 @@ private lemma hecke_basis_injective
 -- imply
   Function.Injective (HeckeAlgebra.T C) :=
 -- proof
-  (hecke_basis C).1.injective
+  (hecke_basis (C := C)).1.injective
 
-private lemma coeffInvolution_involutive
+private lemma coeffInvolution_involutive :
 -- imply
   Function.Involutive coeffInvolution := by
 -- proof
   intro x
-  simp only [coeffInvolution]
-  rw [← Finsupp.mapDomain_comp]
-  simp [Finsupp.mapDomain_id]
+  ext n
+  simp [coeffInvolution, AddMonoidAlgebra.mapDomain, ← Finsupp.mapDomain_comp]
 
 private lemma coeffInvolution_T
   {n : ℤ} :
@@ -162,7 +164,7 @@ private lemma coeffInvolution_T
   coeffInvolution (LaurentPolynomial.T n) = LaurentPolynomial.T (-n) := by
 -- proof
   unfold coeffInvolution LaurentPolynomial.T
-  rw [Finsupp.mapDomain_single]
+  rw [AddMonoidAlgebra.mapDomain_single]
 
 private lemma coeffInvolution_mul
   {a b : HeckeCoeffRing} :
@@ -193,9 +195,10 @@ private lemma HeckeAlgebra.D_semilinear
   HeckeAlgebra.D C (a • h) = coeffInvolution a • HeckeAlgebra.D C h := by
 -- proof
   unfold HeckeAlgebra.D
-  calc Finsupp.sum (a • h) (fun w aw => coeffInvolution aw • D_on_basis C w)
-    = Finsupp.sum h (fun i c => coeffInvolution (a • c) • D_on_basis C i) := by
-      exact Finsupp.sum_smul_index' (fun i => by simp [coeffInvolution_zero])
+  calc
+    Finsupp.sum (a • h) (fun w aw => coeffInvolution aw • D_on_basis C w)
+      = Finsupp.sum h (fun i c => coeffInvolution (a • c) • D_on_basis C i) := by
+        exact Finsupp.sum_smul_index' (fun i => by simp [coeffInvolution_zero])
     _ = Finsupp.sum h (fun i c => coeffInvolution a • (coeffInvolution c • D_on_basis C i)) := by
       congr 1; ext i c; rw [show a • c = a * c from rfl, coeffInvolution_mul, mul_smul]
     _ = coeffInvolution a • Finsupp.sum h (fun w aw => coeffInvolution aw • D_on_basis C w) := by
@@ -245,7 +248,7 @@ private lemma RPoly_unfold_lt
   RPoly C x y = RPoly C (C.descentRefl y * x) (C.descentRefl y * y) := by
 -- proof
   conv_lhs => rw [RPoly]
-  simp only [dif_neg hy]
+  simp only [dite_eq_right hy]
   simp only [hlt, ite_true]
 
 private lemma RPoly_unfold_ge
@@ -258,7 +261,7 @@ private lemma RPoly_unfold_ge
   RPoly C x y = (Polynomial.X - Polynomial.C 1) * RPoly C x (C.descentRefl y * y) + Polynomial.X * RPoly C (C.descentRefl y * x) (C.descentRefl y * y) := by
 -- proof
   conv_lhs => rw [RPoly]
-  simp only [dif_neg hy]
+  simp only [dite_eq_right hy]
   simp only [hge, ite_false]
 
 private lemma sum_single_ite_eq
@@ -362,7 +365,7 @@ private lemma kl_poly_unique
 -- given
   (hQ_zero : ∀ y w, ¬ C.bruhatLE y w → Q y w = 0)
   (hQ_diag : ∀ w, Q w w = 1)
-  (hQ_deg : ∀ y w, C.bruhatLE y w → y ≠ w → (Q y w).natDegree ≤ (C.length w - C.length y - 1) / 2)
+  (_hQ_deg : ∀ y w, C.bruhatLE y w → y ≠ w → (Q y w).natDegree ≤ (C.length w - C.length y - 1) / 2)
   (hQ_recursion : ∀ y w, C.bruhatLE y w → y ≠ w → Q y w = mkBoundedPoly ((C.length w - C.length y - 1) / 2) (self_dual_coeffs C y w ((C.length w - C.length y - 1) / 2) (fun z => if C.bruhatLE y z ∧ z ≠ y ∧ C.bruhatLE z w then Q z w else 0))) :
 -- imply
   Q y w = KazhdanLusztigPoly C y w := by
@@ -397,13 +400,12 @@ private lemma kl_poly_unique
           then KazhdanLusztigPoly C z w' else 0) := by
           funext z
           split_ifs with h
-          · exact ih_applied z
-            (C.bruhat_length_strict y' z h.1 (Ne.symm h.2.1)) h.2.2
+          · exact ih_applied z (C.bruhat_length_strict y' z h.1 (Ne.symm h.2.1)) h.2.2
           · rfl
         rw [rec_eq] at hQ_rec
-        rw [hQ_rec, klp_unfold C y' w' hle heq]
+        rw [hQ_rec, klp_unfold hle heq]
     ·
-      rw [hQ_zero y' w' hle, kl_poly_zero_unless_bruhat_le C y' w' hle]
+      rw [hQ_zero y' w' hle, kl_poly_zero_unless_bruhat_le hle]
 
 private lemma simpleActOnLinComb_single_eq
   {C : CoxeterGroupData}

@@ -16,37 +16,3 @@ public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
 public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part7
 public import Structure.ArithmeticGeometry.FunctionField_k.AbstractCurveMorphism.FunctionDVROfFunctionFieldS.Function.All_EqPullback_AlgebraMap.All_ImpInS_ValRing
-
-
-public noncomputable section
-
-open Module IsDiscreteValuationRing
-
-namespace ArithmeticGeometry
-
-section DVRNormalization
-
-variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-
-variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
-
-attribute [instance] SmoothProjectiveCurveData.instCR SmoothProjectiveCurveData.instID
-  SmoothProjectiveCurveData.instDVR SmoothProjectiveCurveData.instAlg
-  SmoothProjectiveCurveData.instFR SmoothProjectiveCurveData.instAlgKR
-  SmoothProjectiveCurveData.instScalarTower
-
-namespace FunctionField_k
-
-variable {k : Type*} [Field k]
-
-variable {F₁ : Type*} {F₂ : Type*} [Field F₁] [Field F₂]
-
-section Lemma18_11_Helpers
-
-attribute [instance] DVROfFunctionField.isDVR DVROfFunctionField.isFractionRing
-
-end Lemma18_11_Helpers
-end FunctionField_k
-end DVRNormalization
-end ArithmeticGeometry
-end

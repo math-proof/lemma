@@ -22,7 +22,8 @@ public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
 public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety
 public import Structure.CPythonListsort.Code.Assembly.MergeMemcpyProvenance
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part5
-public import Structure.CPythonListsort.Code.Transcription.MergeHi.Part2
+public import Def.CPythonListsort.Code.Transcription.Gallop.Part2
+public import Structure.CPythonListsort.MergeHiResult.MergeState.Int.Bool
 public import Def.CPythonListsort.Code.Assembly.MergeHiSafety.Part4
 public import Def.CPythonListsort.Code.Assembly.MergeTracePrimitives.Part4
 @[expose] public section

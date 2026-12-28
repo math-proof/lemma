@@ -22,18 +22,3 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Def.v1.Atlas.LieGroups.code.MaximalQuotients
 public import Structure.IsHarishChandraBimodule.All_Any_And_And_All_ImpInS
 public import Structure.LieBimodule.HasInfinitesimalCharacterPair.All_EqLeftAction.All_EqRightAction_Op
-
-
-public noncomputable section
-
-attribute [local instance 100] LieRing.ofAssociativeRing
-
-variable (R : Type*) [CommRing R]
-
-variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
-
-variable {R 𝔤}
-
-attribute [instance] LieBimodule.instAddCommGroup LieBimodule.instModule
-
-end

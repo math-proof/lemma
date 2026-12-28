@@ -1,6 +1,13 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Words.TernaryAbelianCubeFreeLowerBound.Part2
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.List.Count
+import Mathlib.Data.Set.Card
+import Mathlib.Data.List.GetD
+import Mathlib.Data.Set.Finite.List
+import Mathlib.Tactic.Ring
+import Def.FunctionNatFin3.Prop.Nat.Nat.Nat.Nat.ac_Tpl
+import Def.MetaMathlibExt.Bool
 open MetaMathlibExt
 
 

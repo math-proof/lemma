@@ -20,12 +20,3 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Def.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds
 public import Structure.IsContinuousPath.u.Type.AddCommGroupAmbientSpace.ModuleRealAmbientSpace_ToAddCommMonoidAmbientAddCommGroup.AmbientSpace.AmbientSpace.FunctionAmbientSpace.All_Eq_NormalizeSemicolonLetS
-public section
-
-set_option autoImplicit false
-set_option allowUnsafeReducibility true
-
-open DifferentialFormSpace SymplecticLinearAlgebra
-
-
-attribute [local reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule

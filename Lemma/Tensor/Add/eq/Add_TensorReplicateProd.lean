@@ -1,5 +1,6 @@
 import Lemma.Tensor.DataAdd.eq.AddDataS
 import Lemma.Tensor.Eq.is.EqDataS
+import Instance.HAdd.Tensor.Type.Tensor
 open Tensor Vector
 
 
