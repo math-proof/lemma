@@ -18,7 +18,7 @@ def apply(eq_Ah, eq_Al, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Nat, Finset
+    from Lemma import Tensor, Bool, Nat, Finset, Matrix
 
     n, d_z = Symbol(integer=True, positive=True)
     h = Symbol(domain=Range(1, n))
@@ -110,7 +110,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (i,))
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.Stack_Ite.eq.Append)
+    Eq << Eq[-1].this.rhs.apply(Matrix.Stack_Ite_Get.eq.Hstack)
 
     Eq << Eq[-1].this.find(Stack).apply(Tensor.Stack_Mul.eq.MulStackS)
 

@@ -72,3 +72,4 @@ from . import XEqGetSDotGetSoftmax_Slice_Add
 from . import DistributedFun_ToLp2AppendOfLpS_MultivariateGaussian0
 from . import XEq_Vstack_MulSoftmaxMul_T_VstackGetS
 from . import DetOfVecConsFunS
+from . import Stack_Ite_Get

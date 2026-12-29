@@ -12,7 +12,7 @@ def apply(is_nonzero, x1, m, d):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Tensor, Rat, Real, Nat
+    from Lemma import Finset, Tensor, Rat, Real, Nat, Matrix
 
     d = Symbol(integer=True, positive=True)
     m = Symbol(domain=Range(d + 1, oo))
@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Mul ** Symbol).apply(Real.PowMul.eq.MulPowS)
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.Stack_Ite.eq.Append)
+    Eq << Eq[-1].this.rhs.apply(Matrix.Stack_Ite_Get.eq.Hstack)
 
     Eq << Tensor.Det.of.Eq.apply(Eq[-1])
 

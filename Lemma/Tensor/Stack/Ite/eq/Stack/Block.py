@@ -33,7 +33,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     N, n0, n1, n2, n3, m = Symbol(positive=True, integer=True, given=False)
     X0 = Symbol(shape=(N, n0, m), real=True)
@@ -46,7 +46,7 @@ def prove(Eq):
     k = Symbol(domain=Range(N))
     Eq << Tensor.Eq.given.All_EqGetS.apply(Eq[0], k)
 
-    Eq << Eq[-1].this.lhs.apply(Tensor.Stack_Ite.eq.Append)
+    Eq << Eq[-1].this.lhs.apply(Matrix.Stack_Ite_Get.eq.Hstack)
 
 
 if __name__ == '__main__':

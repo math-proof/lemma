@@ -115,7 +115,6 @@ from . import SquareReducedSum
 from . import Stack
 from . import Stack_Dot
 from . import Stack_Get
-from . import Stack_Ite
 from . import Stack_Mul
 from . import Stack_PowGetS
 from . import Stack_Sum_MulGetS

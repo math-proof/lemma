@@ -11,7 +11,7 @@ def apply(is_nonzero, n, x1):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Tensor, Nat, Rat, Real
+    from Lemma import Finset, Tensor, Nat, Rat, Real, Matrix
 
     n = Symbol(integer=True, positive=True)
     x1, x2 = Symbol(complex=True)
@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Mul ** Symbol).apply(Real.PowMul.eq.MulPowS)
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.Stack_Ite.eq.Append)
+    Eq << Eq[-1].this.rhs.apply(Matrix.Stack_Ite_Get.eq.Hstack)
 
     Eq << Tensor.Det.of.Eq.apply(Eq[-1])
 

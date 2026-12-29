@@ -76,5 +76,5 @@ def prove(Eq):
 
 if __name__ == '__main__':
     run()
-# created on 2021-10-04
-# updated on 2022-01-15
+# created on 2026-10-07
+# updated on 2026-12-29
