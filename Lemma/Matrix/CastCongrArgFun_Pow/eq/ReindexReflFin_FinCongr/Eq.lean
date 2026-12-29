@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Lemma.Matrix.CastCongrArg₂Fun_Pow.eq.Reindex_FinCongr.Eq.Eq
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
@@ -10,9 +10,9 @@ private lemma main
   {m n n' : ℕ}
 -- given
   (h_n : n = n')
-  (A : α ^ [m, n]) :
+  (A : α ^ (m × n)) :
 -- imply
-  cast (congrArg (fun b => α ^ [m, b]) h_n) A =
+  cast (congrArg (fun b => α ^ (m × b)) h_n) A =
     Matrix.reindex (Equiv.refl (Fin m)) (finCongr h_n) A := by
 -- proof
   subst h_n

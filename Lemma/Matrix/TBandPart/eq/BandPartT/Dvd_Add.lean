@@ -1,6 +1,6 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -15,7 +15,7 @@ private lemma main
   {m n d l u : ℕ}
 -- given
   (h : (d : ℤ) ∣ (l + u : ℤ))
-  (X : α ^ [m, n]) :
+  (X : α ^ (m × n)) :
 -- imply
   (X.band_part l u d)ᵀ = Xᵀ.band_part u l d := by
 -- proof

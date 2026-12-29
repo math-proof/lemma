@@ -35,7 +35,7 @@ theorem Matrix.funSlice_singleton_length (n : ℕ) :
   omega
 
 /-- Singleton slice `V[n:n+1]` as a 1-row matrix.
-Used by the `CoeDep` instance; prefer the cast `(s : α ^ [1, d])` at call sites. -/
+Used by the `CoeDep` instance; prefer the cast `(s : α ^ (1 × d))` at call sites. -/
 def Matrix.ofFunSliceSingleton {d n : ℕ} {α : Type*}
   (s : FunSlice.Out (Fin d → α) ⟨(n : ℤ), (n : ℤ) + 1, (1 : ℤ)⟩) :
   Matrix (Fin 1) (Fin d) α :=

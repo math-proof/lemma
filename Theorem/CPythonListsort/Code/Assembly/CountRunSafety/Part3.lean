@@ -25,10 +25,25 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 
 variable {κ : Type u} {ν : Type v}
+
+private theorem CountTraceSafe.pure (value : α) :
+  CountTraceSafe (TraceResult.pure value) := by
+  refine ⟨rfl, rfl, ?_, ?_⟩
+  · exact AccessTrace.allAccessesInBounds_empty
+  · exact AccessTrace.tempPayloadAccessesLive_empty
+
+private lemma countKeyRead_safe (slice : SortSlice κ ν) (index : Int)
+  (hindex : SortSlice.IndexInBounds slice index) :
+  CountTraceSafe (TraceResult.sortSliceKeysRead? slice index) := by
+  constructor <;> simp [TraceResult.trace_sortSliceKeysRead, AccessTrace.singletonAccess,
+    AccessTrace.allAccessesInBounds, AccessTrace.tempPayloadAccessesLive,
+    AccessEvent.InBounds, AccessEvent.TempPayloadLive, SortSlice.IndexInBounds] at hindex ⊢
+  exact hindex
 
 theorem ascendingScanTraced_safe
     (fuel : Nat) (lt : BoolComparator κ) (slice : SortSlice κ ν)
@@ -45,14 +60,14 @@ theorem ascendingScanTraced_safe
       refine ⟨result, ?_⟩
       exact
         { resultEq := by
-            simp only [ascendingScanTraced?, hstop, if_false]
+            simp only [ascendingScanTraced?, hstop, ite_false]
             rfl
           resultFuel := rfl
           traceSafe := by
             simpa [ascendingScanTraced?, hstop, result,
               ascendingScanResult', ascendingScanResult] using
               (CountTraceSafe.pure result)
-          exactErasure := erase_ascendingScanTraced _ _ _ _ _ _
+          exactErasure := erase_ascendingScanTraced
           lengthBounds := ⟨le_rfl, hnUpper⟩ }
   | succ fuel ih =>
       by_cases hactive : n < nremaining
@@ -95,20 +110,20 @@ theorem ascendingScanTraced_safe
                     ascendingScanTraced? fuel lt slice base nremaining
                       (n + 1)) := by
             apply CountTraceSafe.bind _ _ next hnext hnextSafe
-            simpa only [hsmaller, if_true] using
+            simpa only [hsmaller, ite_true] using
               (CountTraceSafe.pure (ascendingScanResult n false))
           refine ⟨result, ?_⟩
           exact
             { resultEq := by
-                simp only [ascendingScanTraced?, hactive, if_true,
+                simp only [ascendingScanTraced?, hactive, ite_true,
                   TraceResult.bind, hprevious, hnext, hsmaller]
                 rfl
               resultFuel := rfl
               traceSafe := by
-                simp only [ascendingScanTraced?, hactive, if_true]
+                simp only [ascendingScanTraced?, hactive, ite_true]
                 exact CountTraceSafe.bind _ _ previous hprevious
                   hpreviousSafe htailSafe
-              exactErasure := erase_ascendingScanTraced _ _ _ _ _ _
+              exactErasure := erase_ascendingScanTraced
               lengthBounds := ⟨le_rfl, hnUpper⟩ }
         · have hnextFuel : nremaining ≤ n + 1 + fuel := by omega
           change ¬lt next.key previous.key = true at hsmaller
@@ -123,21 +138,21 @@ theorem ascendingScanTraced_safe
                     ascendingScanTraced? fuel lt slice base nremaining
                       (n + 1)) := by
             apply CountTraceSafe.bind _ _ next hnext hnextSafe
-            simpa only [iflt, hsmaller, Bool.false_eq_true, if_false] using
+            simpa only [iflt, hsmaller, Bool.false_eq_true, ite_false] using
               hresult.traceSafe
           refine ⟨result, ?_⟩
           exact
             { resultEq := by
-                simpa only [ascendingScanTraced?, hactive, if_true,
+                simpa only [ascendingScanTraced?, hactive, ite_true,
                   TraceResult.bind, hprevious, hnext, iflt, hsmaller,
-                  Bool.false_eq_true, if_false]
+                  Bool.false_eq_true, ite_false]
                   using hresult.resultEq
               resultFuel := hresult.resultFuel
               traceSafe := by
-                simp only [ascendingScanTraced?, hactive, if_true]
+                simp only [ascendingScanTraced?, hactive, ite_true]
                 exact CountTraceSafe.bind _ _ previous hprevious
                   hpreviousSafe htailSafe
-              exactErasure := erase_ascendingScanTraced _ _ _ _ _ _
+              exactErasure := erase_ascendingScanTraced
               lengthBounds :=
                 ⟨le_trans (by omega) hresult.lengthBounds.1,
                   hresult.lengthBounds.2⟩ }
@@ -145,14 +160,14 @@ theorem ascendingScanTraced_safe
         refine ⟨result, ?_⟩
         exact
           { resultEq := by
-              simp only [ascendingScanTraced?, hactive, if_false]
+              simp only [ascendingScanTraced?, hactive, ite_false]
               rfl
             resultFuel := rfl
             traceSafe := by
               simpa [ascendingScanTraced?, hactive, result,
                 ascendingScanResult', ascendingScanResult] using
                 (CountTraceSafe.pure result)
-            exactErasure := erase_ascendingScanTraced _ _ _ _ _ _
+            exactErasure := erase_ascendingScanTraced
             lengthBounds := ⟨le_rfl, hnUpper⟩ }
 
 end CPythonListsort

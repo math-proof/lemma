@@ -1,89 +1,65 @@
 module
 public import Mathlib
-public import Mathlib.NumberTheory.NumberField.Basic
-public import Def.Combinatorics.Young.LittlewoodRichardson.Part6
-public import Theorem.Combinatorics.Young.LittlewoodRichardson
-public import Instance.Fintype.Tableau
-public import Instance.Decidable.IsSemistandard
-public import Theorem.v1.Atlas.LieGroups.code.SyzygiesKoszul.Part2
+public import Theorem.Combinatorics.Enumerative.Partition.NPartition.Part4
+public import Instance.AddCommMonoid.NPartition
+public import Instance.CoeFun.NPartition.Fun_FunctionFin_Nat
+public import Instance.LE.NPartition
+public import Instance.Preorder.NPartition
+public import Instance.PartialOrder.NPartition
+noncomputable section
+
 @[expose] public section
 
-
-namespace NumberField.Ideal
-
-section
-
-variable (K : Type*) [Field K] [NumberField K]
-
-/-- `Fintype` for the rational primes bounded by `M`. -/
-noncomputable instance instFintypePrimeBounds (M : ℕ) :
-    Fintype {p : ℕ // p.Prime ∧ p ≤ M} := by
-  have hfin : {p : ℕ | p.Prime ∧ p ≤ M}.Finite :=
-    (Finset.range (M + 1)).finite_toSet.subset fun p hp =>
-      Finset.mem_coe.mpr (Finset.mem_range.mpr (Nat.lt_succ_of_le hp.2))
-  exact hfin.fintype
-
-end
-
-end NumberField.Ideal
-
-open Finset Function BigOperators Polynomial MvPolynomial
-
-namespace AlgebraicCombinatorics
-
-variable {R : Type*} [CommRing R]
+open Finset BigOperators
 
 variable {N : ℕ}
 
-/-- The type of non-Yamanouchi semistandard tableaux is finite. -/
-noncomputable instance nonYamanouchiTableau_fintype (lam mu nu : Fin N → ℕ) :
-    Fintype {T : Tableau lam mu // IsSemistandard T ∧ ¬IsYamanouchi nu T} := by
-  have h : Set.Finite {T : Tableau lam mu | IsSemistandard T ∧ ¬IsYamanouchi nu T} := by
-    apply Set.Finite.subset (Set.toFinite (Set.univ : Set (Tableau lam mu)))
-    intro T _
-    exact Set.mem_univ T
-  exact Set.Finite.fintype h
-
-end AlgebraicCombinatorics
-
-namespace AlgebraicCombinatorics
-
-variable {R : Type*} [CommRing R]
+namespace NPartition
 
 variable {N : ℕ}
 
-/-- The type of Yamanouchi tableaux of a given shape is finite. -/
-noncomputable instance yamanouchiTableau_fintype (lam mu nu : Fin N → ℕ) :
-    Fintype {T : Tableau lam mu // IsYamanouchi nu T} := by
-  have h : Set.Finite {T : Tableau lam mu | IsYamanouchi nu T} := by
-    apply Set.Finite.subset (Set.toFinite (Set.univ : Set (Tableau lam mu)))
-    intro T _
-    exact Set.mem_univ T
-  exact Set.Finite.fintype h
+/-- The set of N-partitions with entries bounded by M is finite.
+    This is useful for cardinality arguments in symmetric function theory. -/
 
-end AlgebraicCombinatorics
+noncomputable instance instFintypeBounded (M : ℕ) :
+    Fintype { μ : NPartition N // ∀ i, μ.parts i ≤ M } := by
+  -- Strategy: embed into Fin N → Fin (M + 1) which is finite
+  let S := { f : Fin N → Fin (M + 1) // Antitone f }
+  have hS : Fintype S := Subtype.fintype _
+  let φ : { μ : NPartition N // ∀ i, μ.parts i ≤ M } → S := fun ⟨μ, hμ⟩ =>
+    ⟨fun i => ⟨μ.parts i, Nat.lt_succ_of_le (hμ i)⟩, fun i j hij =>
+      Fin.mk_le_mk.mpr (μ.antitone hij)⟩
+  have hφ : Function.Injective φ := by
+    intro ⟨μ₁, h₁⟩ ⟨μ₂, h₂⟩ heq
+    apply Subtype.ext
+    apply ext
+    funext i
+    exact Fin.val_eq_of_eq (congr_fun (congr_arg Subtype.val heq) i)
+  exact Fintype.ofInjective φ hφ
 
-namespace AlgebraicCombinatorics
+noncomputable instance instFintypeSizeBounded (n : ℕ) :
+    Fintype { μ : NPartition N // μ.size ≤ n } := by
+  -- If size ≤ n, then all entries are ≤ n (since each entry ≤ size)
+  -- So we can embed into the bounded-entry type
+  let T := { μ : NPartition N // ∀ i, μ.parts i ≤ n }
+  have hT : Fintype T := instFintypeBounded n
+  let φ : { μ : NPartition N // μ.size ≤ n } → T := fun ⟨μ, hμ⟩ =>
+    ⟨μ, fun i => le_trans (parts_le_size μ i) hμ⟩
+  have hφ : Function.Injective φ := by
+    intro a b heq
+    apply Subtype.ext
+    simpa [φ] using congrArg (Subtype.val : T → NPartition N) heq
+  exact Fintype.ofInjective φ hφ
 
-variable {R : Type*} [CommRing R]
+noncomputable instance instFintypeSizeEq (n : ℕ) :
+    Fintype { μ : NPartition N // μ.size = n } := by
+  have hBounded : Fintype { μ : NPartition N // μ.size ≤ n } := instFintypeSizeBounded n
+  let φ : { μ : NPartition N // μ.size = n } → { μ : NPartition N // μ.size ≤ n } :=
+    fun ⟨μ, hμ⟩ => ⟨μ, le_of_eq hμ⟩
+  have hφ : Function.Injective φ := by
+    intro ⟨μ₁, _⟩ ⟨μ₂, _⟩ heq
+    apply Subtype.ext
+    simpa [φ] using heq
+  exact Fintype.ofInjective φ hφ
 
-variable {N : ℕ}
-
-/-- The type of semistandard tableaux of a given shape is finite. -/
-noncomputable instance semistandardTableau_fintype (lam mu : Fin N → ℕ) :
-    Fintype {T : Tableau lam mu // IsSemistandard T} :=
-  Fintype.subtype (Finset.univ.filter IsSemistandard) (by simp)
-
-end AlgebraicCombinatorics
-
-section HilbertHelpers
-
-variable {n}
-
-/-- Finitely supported functions of fixed degree form a finite type. -/
-noncomputable instance fintypeFinsuppDegreeEq' (d : ℕ) :
-    Fintype {s : Fin n →₀ ℕ | Finsupp.degree s = d} :=
-  Fintype.ofFinset ((Finset.univ : Finset (Fin n)).finsuppAntidiag d)
-    (fun f => mem_finsuppAntidiag_univ_iff_degree' f)
-
-end HilbertHelpers
+end NPartition

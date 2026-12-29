@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open scoped MatrixGroups Topology
 open Filter
 
@@ -26,7 +26,7 @@ private lemma main
       congr 1
     have hlift : ∀ γ ∈ Γ, ∃ g : Matrix.SpecialLinearGroup (Fin 2) ℝ, φ g = γ := by
       intro γ hγ
-      refine ⟨⟨(γ : ℝ ^ [2, 2]), ?_⟩, Units.ext rfl⟩
+      refine ⟨⟨(γ : ℝ ^ (2 × 2)), ?_⟩, Units.ext rfl⟩
       have := congrArg Units.val (h₀ γ hγ)
       simpa using this
     have : DiscreteTopology ↥𝒢 := by

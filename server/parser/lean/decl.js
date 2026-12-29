@@ -9,7 +9,7 @@
  */
 import { LeanArgs, LeanBinary, LeanUnary } from './abstract.js';
 import { LeanBy, LeanDeclarationEquations, LeanTacticSyntax } from './tactic.js';
-import { leanIsInfixContinue } from './utility.js';
+import { leanIsInfixContinue, PostUnary } from './utility.js';
 import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
@@ -468,22 +468,51 @@ export class LeanInstance extends LeanDef {
     static { this.register(); }
 }
 
-export class LeanSepBy extends LeanBinary {
+export class LeanSyntaxPost extends PostUnary(LeanUnary) {
     static { this.register(); }
 
-    strFormat() { return '%s%s*'; }
+    static input_priority = 100;
 }
 
-export class LeanSepBy1 extends LeanSepBy {
+export class LeanSyntaxMany extends LeanSyntaxPost {
     static { this.register(); }
 
-    strFormat() { return '%s%s+'; }
+    get operator() { return '*'; }
+}
+
+export class LeanSyntaxMany1 extends LeanSyntaxMany {
+    static { this.register(); }
+
+    get operator() { return '+'; }
+}
+
+export class LeanSyntaxOptional extends LeanSyntaxPost {
+    static { this.register(); }
+
+    get operator() { return '?'; }
 }
 
 export class LeanDo extends LeanUnary {
     static { this.register(); }
 
-    strFormat() { return 'do\n%s'; }
+    startInline() {
+        this.inlineFirst = true;
+        this.arg.indent = 0;
+        this.arg = new L.LeanStatements([this.arg], this.indent + 1, this.level);
+    }
+
+    insert_newline(caret, count, indent, next) {
+        if (caret instanceof L.LeanCaret && indent > this.indent) {
+            caret.indent = indent;
+            caret.stampFollowingLine(count - 1);
+            caret.leadingBlanks = count - 1;
+            this.arg = new L.LeanStatements([caret], indent, caret.level);
+            return caret;
+        }
+        return super.insert_newline(caret, count, indent, next);
+    }
+
+    strFormat() { return this.inlineFirst ? 'do %s' : 'do\n%s'; }
 }
 
 export class LeanMacro extends LeanDef {
@@ -507,6 +536,16 @@ export class LeanSyntax extends LeanDef {
     // Keyword precedence (syntax:80 or syntax:max). The optional
     // (priority := high) remains a separate named argument.
     priority = null;
+
+    get isNamedParser() {
+        return this.constructor === LeanSyntax && this.assignment instanceof L.LeanAssign;
+    }
+
+    static containsAtom(node) {
+        for (let p = node; p; p = p.parent)
+            if (p instanceof LeanDef) return p.constructor === LeanSyntax;
+        return false;
+    }
 
     get production() {
         const body = this.assignment;
@@ -703,6 +742,9 @@ export class LeanLet extends LeanTacticSyntax {
     is_term() {
         const parent = this.parent;
         if (parent instanceof L.LeanColon || parent instanceof L.LeanAssign) return parent.rhs === this;
+        // `P ↔\n  let x := v\n  body` — the `let` is the iff operand, so the next
+        // aligned line is the term body, not a sibling of the `↔`.
+        if (parent instanceof L.Lean_leftrightarrow) return parent.rhs === this;
         if (parent instanceof L.LeanParenthesis) return true;
         if (parent instanceof LeanLet) return parent.hasTermBody && parent.args[1] === this;
         // `(h :⏎    let r := f; P r)`: the newline after `:` wraps the type in `LeanStatements`
@@ -751,9 +793,12 @@ export class LeanLet extends LeanTacticSyntax {
         return !(parent instanceof L.LeanSemicolon);
     }
 
-    toJSON() {
+    toJSON(ctx = { leaves: new Map() }) {
+        // A term `let x := v; body` is a local abbreviation. The fingerprint is
+        // the body, so `let a' := b / a; …; x ∈ s` is `In(x, s)`, not `Let`.
+        if (this.hasTermBody && this.args[1]) return this.args[1].toJSON(ctx);
         return {
-            [this.pathToken]: this.args[0].toJSON(),
+            [this.pathToken]: this.args[0].toJSON(ctx),
         };
     }
 

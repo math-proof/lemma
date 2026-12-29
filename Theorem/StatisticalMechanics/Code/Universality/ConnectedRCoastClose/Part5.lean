@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.BoxArcConnectsClose
+import all Def.StatisticalMechanics.Code.Universality.BoxCrossingDichotomy
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.BoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
@@ -232,7 +235,7 @@ theorem crr_leftFill_reaches_leftReach
     (hu : u ∈ crr_leftFill omega n) :
     ∃ z : Site 2, ∃ hzL : z ∈ bcd_leftReach omega n,
       ((hypercubicLattice 2).induce (crr_leftFill omega n)).Reachable
-        ⟨u, hu⟩ ⟨z, ⟨bcd_leftReach_subset_box omega n hzL,
+        ⟨u, hu⟩ ⟨z, by exact ⟨bcd_leftReach_subset_box omega n hzL,
           fun hzR => (bac_rightComplement_mem omega n hzR).2 hzL⟩⟩ := by
   by_cases huL : u ∈ bcd_leftReach omega n
   · exact ⟨u, huL, SimpleGraph.Reachable.refl _⟩
@@ -303,13 +306,12 @@ theorem crr_leftFill_connected_pair (omega : ConfigSpace (Sym2 (Site 2))) (n : I
   have hLR := crr_leftReach_connected_pair omega n hzuL hzvL
   obtain ⟨pLR⟩ := hLR
   let pFill : (hypercubicLattice 2).Walk zu zv :=
-    (pLR.map (SimpleGraph.Embedding.induce (bcd_leftReach omega n)).toHom).mapLe
-      (fun _ _ h => h)
+    (pLR.map (SimpleGraph.Embedding.induce (bcd_leftReach omega n)).toHom)
   have hpFill : ∀ z ∈ pFill.support, z ∈ crr_leftFill omega n := by
     intro z hz
     have hz' : z ∈ (pLR.map
         (SimpleGraph.Embedding.induce (bcd_leftReach omega n)).toHom).support := by
-      simpa [pFill] using hz
+      exact hz
     rw [SimpleGraph.Walk.support_map] at hz'
     obtain ⟨z', _hz', rfl⟩ := List.mem_map.mp hz'
     exact ⟨bcd_leftReach_subset_box omega n z'.2,

@@ -8,7 +8,10 @@ import Class.Data.Nat.GCD.Intfunc
 import Abbrev.Probability.Process.StochasticProcessTypes.Part2
 import Class.RowStochastic.Type.Fintype.Matrix
 import Class.StochasticIrreducible.Type.Fintype.DecidableEq.Matrix.RowStochastic
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Theorem.Matrix.EqGet.Type
 import Def.Matrix.Function
 import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
@@ -31,7 +34,7 @@ private lemma main
   [NeZero (r : ℕ)]
   {n : ℕ}
 -- given
-  (Q K : ℝ ^ [n, r]) :
+  (Q K : ℝ ^ (n × r)) :
 -- imply
   let φ := fun x : ℝ => x.elu + 1
   let A := (Q.map φ * (K.map φ)ᵀ).tril

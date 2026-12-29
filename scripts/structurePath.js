@@ -500,8 +500,8 @@ export function suggestedStructurePath(namespace, signature) {
   // Explicit application (@) is syntax, including inside a composite type.
   const parts = [ROOT, ...ns, signature.typeName, ...components]
     .flatMap(part => part.split(".")).map(moduleSegment);
-  // A qualified declaration can contribute several Lake module segments.
-  const moduleName = parts.join(".");
+  // Temporary path convention shared with Def and Instance. Keep Lean names intact.
+  const moduleName = parts.join(".").replaceAll("NDArray", "Tensor");
   return {
     namespace: ns.join("."),
     typeName: signature.typeName,
@@ -519,15 +519,30 @@ export function suggestedStructurePath(namespace, signature) {
 export function parseStructureSource(source) {
   const docs = [];
   const masked = blankLeanComments(source, docs);
+  // A scoped option can absorb the structure and its first field into LeanIn.
+  // Hide only wrappers directly attached to structures from the header parser.
+  // Keep their original lines for extraction, including intervening docstrings.
+  const optionStarts = new Map();
+  const lines = masked.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^\s*(?:(?:public|private|protected|noncomputable)\s+)*structure\s+/.test(lines[i])) continue;
+    for (let j = i - 1; j >= 0; j--) {
+      if (!lines[j].trim()) continue;
+      if (!/^\s*set_option\s+\S+\s+.+?\s+in\s*$/.test(lines[j])) break;
+      optionStarts.set(i + 1, j + 1);
+      lines[j] = "";
+    }
+  }
+  const headerSource = optionStarts.size ? lines.join("\n") : masked;
   let ast;
   try {
-    ast = compileForDefPath(masked);
+    ast = compileForDefPath(headerSource);
   } catch (error) {
     if (!String(error.message ?? error).includes("LeanArgsIndented.insert_newline")) throw error;
     // Only the header AST is needed here. Field types are parsed separately
     // from the full masked layout, so nested field indentation can be omitted
     // in this retry without changing the field text or sibling line numbers.
-    const lines = masked.split("\n");
+    const lines = headerSource.split("\n");
     for (let i = 0; i < lines.length; i++) {
       if (!/^\s*(?:(?:public|private|protected|noncomputable)\s+)*structure\s+/.test(lines[i])) continue;
       const indent = leadingIndent(lines[i]);
@@ -540,7 +555,7 @@ export function parseStructureSource(source) {
     }
     ast = compileForDefPath(lines.join("\n"));
   }
-  return { masked, docs, ast };
+  return { masked, docs, ast, optionStarts };
 }
 
 /**

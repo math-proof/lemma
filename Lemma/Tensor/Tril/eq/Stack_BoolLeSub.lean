@@ -17,7 +17,7 @@ private lemma main
 -- proof
   have hmf : (1 : Tensor α [n, n]).tril d =
       [i < n] [j < n] (if d < (j : ℤ) - (i : ℤ) then (0 : Tensor α []) else
-        (Tensor.get (1 : Tensor α [n, n]) ⟨i, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) := by
+        ((1 : Tensor α [n, n]).get ⟨i, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) := by
     unfold Tensor.tril Tensor.masked_fill
     simp only [List.length_cons, List.length_nil]
     simp
@@ -26,7 +26,7 @@ private lemma main
   intro i
   refine Eq.trans (EqGetStack.fin (f := fun k : Fin n =>
     [j < n] if d < (j : ℤ) - (k : ℤ) then (0 : Tensor α []) else
-      (Tensor.get (1 : Tensor α [n, n]) ⟨k, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) i) ?_
+      ((1 : Tensor α [n, n]).get ⟨k, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) i) ?_
   symm
   refine Eq.trans (EqGetStack.fin (f := fun k : Fin n =>
     [j < n] ((decide (((j : ℤ) - (k : ℤ)) ≤ d)).toNat : Tensor α [])) i) ?_
@@ -35,7 +35,7 @@ private lemma main
   intro j
   refine Eq.trans (EqGetStack.fin (f := fun k : Fin n =>
     if d < (k : ℤ) - (i : ℤ) then (0 : Tensor α []) else
-      (Tensor.get (1 : Tensor α [n, n]) ⟨i, by simp [Tensor.length]⟩).get ⟨k, by simp [Tensor.length]⟩) j) ?_
+      ((1 : Tensor α [n, n]).get ⟨i, by simp [Tensor.length]⟩).get ⟨k, by simp [Tensor.length]⟩) j) ?_
   symm
   refine Eq.trans (EqGetStack.fin (f := fun k : Fin n =>
     ((decide (((k : ℤ) - (i : ℤ)) ≤ d)).toNat : Tensor α [])) j) ?_
@@ -51,9 +51,9 @@ private lemma main
     simp [hcond, h2]
     let hSh1 : [n, n].tail = [n] := rfl
     let hSh2 : [n].tail = [] := rfl
-    let h1 : @Eq (Tensor α [n]) (Tensor.get (1 : Tensor α [n, n]) ⟨(i : ℕ), by simp [Tensor.length]⟩) (1 : Tensor α [n]) :=
+    let h1 : @Eq (Tensor α [n]) ((1 : Tensor α [n, n]).get ⟨(i : ℕ), by simp [Tensor.length]⟩) (1 : Tensor α [n]) :=
       hSh1 ▸ EqGet1_1.fin (s := [n, n]) (i := ⟨(i : ℕ), by simp [Tensor.length]⟩)
-    let h2' : @Eq (Tensor α []) (Tensor.get (1 : Tensor α [n]) ⟨(j : ℕ), by simp [Tensor.length]⟩) (1 : Tensor α []) :=
+    let h2' : @Eq (Tensor α []) ((1 : Tensor α [n]).get ⟨(j : ℕ), by simp [Tensor.length]⟩) (1 : Tensor α []) :=
       hSh2 ▸ EqGet1_1.fin (s := [n]) (i := ⟨(j : ℕ), by simp [Tensor.length]⟩)
     refine Eq.trans (congrArg (fun M : Tensor α [n] => M.get ⟨(j : ℕ), by simp [Tensor.length]⟩) h1) ?_
     exact h2'
@@ -71,7 +71,7 @@ private lemma ndarray
   unfold NDArray.masked_fill
   apply congrArg NDArray.mk
   funext k
-  simp only [NDArray.Stack, List.length_cons, List.length_nil, lt_self_iff_false, ↓reduceIte,
+  simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat, List.length_cons, List.length_nil, lt_self_iff_false, ↓reduceIte,
     List.prod_cons, List.prod_nil, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
     List.headD_eq_head?_getD, List.head?_cons, Option.getD_some, List.drop_succ_cons, List.drop_zero,
     gt_iff_lt, decide_eq_true_eq, Nat.div_one, mul_one, Nat.mod_one]
@@ -100,4 +100,4 @@ private lemma ndarray
 
 
 -- created on 2026-01-03
--- updated on 2026-12-20
+-- updated on 2026-12-28

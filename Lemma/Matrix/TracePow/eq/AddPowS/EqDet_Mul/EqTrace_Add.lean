@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Notation.Algebra.Power
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -9,7 +9,7 @@ import Syntax.Term.Pow_List
 @[path]
 private lemma main
   [CommRing R]
-  {M : R ^ [2, 2]}
+  {M : R ^ (2 × 2)}
   {α β : R}
   {k : ℕ}
 -- given
@@ -28,7 +28,7 @@ private lemma main
     have h_rec : ∀ n : ℕ, (M ^ (n + 2)).trace =
         M.trace * (M ^ (n + 1)).trace - M.det * (M ^ n).trace := by
       intro n
-      have h_sq : M² = M.trace • M - M.det • (1 : R ^ [2, 2]) := by
+      have h_sq : M² = M.trace • M - M.det • (1 : R ^ (2 × 2)) := by
         ext i j
         simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
           Matrix.det_fin_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]

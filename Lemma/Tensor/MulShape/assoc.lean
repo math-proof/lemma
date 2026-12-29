@@ -8,30 +8,30 @@ private lemma main
 -- given
   (s s' s'' : List ℕ) :
 -- imply
-  mul_shape (mul_shape s s') s'' =
-      mul_shape s (mul_shape s' s'') := by
+  List.mul_shape (List.mul_shape s s') s'' =
+      List.mul_shape s (List.mul_shape s' s'') := by
 -- proof
   let r := s.length ⊔ s'.length ⊔ s''.length
-  have hABlen : (mul_shape s s').length ⊔ s''.length = r := by
+  have hABlen : (List.mul_shape s s').length ⊔ s''.length = r := by
     rw [mul_shape_length]
-  have hBClen : s.length ⊔ (mul_shape s' s'').length = r := by
+  have hBClen : s.length ⊔ (List.mul_shape s' s'').length = r := by
     rw [mul_shape_length]
     simp [r, max_comm, max_left_comm]
   have hL :
-    mul_shape (mul_shape s s') s'' =
-        (pad1 (mul_shape s s') r).zipWith Nat.lcm (pad1 s'' r) := by
+    List.mul_shape (List.mul_shape s s') s'' =
+        (pad1 (List.mul_shape s s') r).zipWith Nat.lcm (pad1 s'' r) := by
     rw [mul_shape_eq, hABlen]
   have hR :
-    mul_shape s (mul_shape s' s'') =
-        (pad1 s r).zipWith Nat.lcm (pad1 (mul_shape s' s'') r) := by
+    List.mul_shape s (List.mul_shape s' s'') =
+        (pad1 s r).zipWith Nat.lcm (pad1 (List.mul_shape s' s'') r) := by
     rw [mul_shape_eq, hBClen]
   have hABpad :
-    pad1 (mul_shape s s') r =
+    pad1 (List.mul_shape s s') r =
         (pad1 s r).zipWith Nat.lcm (pad1 s' r) := by
     rw [mul_shape_eq]
     exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength le_rfl le_sup_left
   have hBCpad :
-    pad1 (mul_shape s' s'') r =
+    pad1 (List.mul_shape s' s'') r =
         (pad1 s' r).zipWith Nat.lcm (pad1 s'' r) := by
     rw [mul_shape_eq]
     exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength le_rfl

@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Mul
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
@@ -72,8 +72,8 @@ private lemma main
   [Semiring α]
   {n k l u : ℕ} [NeZero (l : ℕ)] [NeZero (u : ℕ)]
 -- given
-  (A : α ^ [n, n])
-  (V : α ^ [n, k])
+  (A : α ^ (n × n))
+  (V : α ^ (n × k))
   (i : Fin n) :
 -- imply
   let Ξ := (Matrix.of fun (_ : Fin n) (_ : Fin n) => (1 : α)).band_part (l - 1) (u - 1)

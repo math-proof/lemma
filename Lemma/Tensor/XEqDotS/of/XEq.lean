@@ -14,7 +14,7 @@ private lemma get_col
   (A : Tensor ℝ* [n]) (X : Tensor ℝ [n, m])
   (j : Fin m) :
 -- imply
-  (A ⬝ᵥ (X : Tensor ℝ* [n, m])).get ⟨j, by simp [matmul_shape]; grind⟩ = A ⬝ᵥ (id (α := Tensor ℝ [n]) (Xᵀ.get j) : Tensor ℝ* [n]) := by
+  (A ⬝ᵥ (X : Tensor ℝ* [n, m])).get ⟨j, j.isLt⟩ = A ⬝ᵥ (id (α := Tensor ℝ [n]) (Xᵀ.get j) : Tensor ℝ* [n]) := by
 -- proof
   rw [GetDot.eq.Dot_GetT.fin A (X : Tensor ℝ* [n, m]) j]
   conv_lhs => simp [GetElem.getElem]
@@ -37,7 +37,7 @@ private lemma get_row
   (A : Tensor ℝ* [n])
   (i : Fin m) :
 -- imply
-  ((X : Tensor ℝ* [m, n]) ⬝ᵥ A).get ⟨i, by grind [matmul_shape]⟩ = (id (α := Tensor ℝ [n]) X[i] : Tensor ℝ* [n]) ⬝ᵥ A := by
+  ((X : Tensor ℝ* [m, n]) ⬝ᵥ A).get ⟨i, i.isLt⟩ = (id (α := Tensor ℝ [n]) X[i] : Tensor ℝ* [n]) ⬝ᵥ A := by
 -- proof
   have h := GetDot.eq.DotGet.une.fin (X : Tensor ℝ* [m, n]) A i
   simp at h
@@ -62,7 +62,7 @@ private lemma main
   A ⬝ᵥ (X : Tensor ℝ* [n, m]) ≈ (B : Tensor ℝ* [n]) ⬝ᵥ (X : Tensor ℝ* [n, m]) := by
 -- proof
   let B' : Tensor ℝ* [n] := B
-  apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp [matmul_shape])
+  apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp [List.matmul_shape])
   intro j
   rw [get_col A X j, get_col B' X j]
   refine XEqDotS.of.XEq.OrAll_NotInfinite.All_Imp_XEqInvS (fun i h_inf => absurd h_inf ?_) (Or.inl fun i => ?_) (by simpa [B'] using h)
@@ -83,7 +83,7 @@ private lemma left
   (X : Tensor ℝ* [m, n]) ⬝ᵥ A ≈ (X : Tensor ℝ* [m, n]) ⬝ᵥ (B : Tensor ℝ* [n]) := by
 -- proof
   let B' : Tensor ℝ* [n] := B
-  apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp [matmul_shape])
+  apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp [List.matmul_shape])
   intro i
   rw [get_row X A i, get_row X B' i]
   rw [@Tensor.Dot.comm]
@@ -96,4 +96,4 @@ private lemma left
 
 
 -- created on 2026-07-29
--- updated on 2026-10-26
+-- updated on 2026-12-29

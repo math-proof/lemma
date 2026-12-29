@@ -24,6 +24,7 @@ variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
+attribute [local instance 100] LieRing.ofAssociativeRing in
 def ueaIotaRange : Submodule R (UniversalEnvelopingAlgebra R 𝔤) :=
   LinearMap.range (UniversalEnvelopingAlgebra.ι R : 𝔤 →ₗ⁅R⁆ UniversalEnvelopingAlgebra R 𝔤).toLinearMap
 

@@ -24,7 +24,7 @@ private lemma main
   rw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp)]
   apply Cast.of.SEq.Eq
   ·
-    simp [broadcast_shape, matmul_shape]
+    simp [List.broadcast_shape, List.matmul_shape]
   ·
     simp
     erw [hmax]
@@ -107,7 +107,7 @@ private lemma ndarray
   rw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp)]
   apply Cast.of.SEq.Eq
   ·
-    simp [broadcast_shape, matmul_shape]
+    simp [List.broadcast_shape, List.matmul_shape]
   ·
     simp
     erw [hmax]

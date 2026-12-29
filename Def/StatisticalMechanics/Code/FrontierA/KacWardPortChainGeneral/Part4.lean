@@ -50,6 +50,7 @@ noncomputable def kwAngularPortOrder
   exact (Fintype.equivFin (KWOutgoingDart (G := G) v)).symm |>.trans
     (Fintype.orderIsoFinOfCardEq (KWOutgoingDart (G := G) v) rfl).symm
 
+@[expose]
 def kwOrderedPortRank
     {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj]

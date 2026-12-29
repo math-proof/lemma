@@ -129,7 +129,7 @@ private lemma slice_sum
 
 /--
 Dilated sliding-window attention with band lower reach `l`, upper reach `u` and step `d`:
-the softmax of `A + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞`, with the dilated band `Ξ` keeping entry `(i, j)` when
+the softmax of `A + (Ξ - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞`, with the dilated band `Ξ` keeping entry `(i, j)` when
 `i - l ≤ j ≤ i + u` and the step `d` divides `j - i + l`, is infinitesimally close
 to the sliced exponential-weighted average of the value rows
 `β[i], β[i] + d, β[i] + 2d, …`
@@ -154,14 +154,14 @@ private lemma main
   [NeZero (d : ℕ)]
   {n d_z l u : ℕ}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : α ^ [n, n]).band_part l u d).sum₁)
-  (A : ℝ ^ [n, n])
-  (V : ℝ ^ [n, d_z]) :
+  (h_sum : 0 < ((𝟙[n, n] : α ^ (n × n)).band_part l u d).sum₁)
+  (A : ℝ ^ (n × n))
+  (V : ℝ ^ (n × d_z)) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ [n, d_z]) := by
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
+    ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ (n × d_z)) := by
 -- proof
   intro βz ζ
   let β (i : Fin n) : ℕ := (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d).toNat
@@ -244,16 +244,16 @@ private lemma main
       have hβi : (β[i] : ℤ) = a := by rw [hβa, max_eq_left hle]
       have : (β[i] : ℤ) ≤ (j : ℤ) := by rwa [hβi]
       exact_mod_cast this
-  have h_pos : 0 < ((𝟙[n, n] : ℝ ^ [n, n]).band_part l u d).sum₁ := by
+  have h_pos : 0 < ((𝟙[n, n] : ℝ ^ (n × n)).band_part l u d).sum₁ := by
     intro i
     have : NeZero n := ⟨(Fin.pos i).ne'⟩
     apply Lt0Sum.of.LtToNat_Min_AddAdd (i := i)
     simpa only [β, ζ, GetElem.fin] using h_ne i
-  let M : ℝ ^ [n, n] :=
+  let M : ℝ ^ (n × n) :=
     (A.exp).band_part l u d / (([i < n] (A[i][β[i]:ζ[i]:d].exp).sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ
-  have hnew : ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
-    (M : ℝ* ^ [n, n]) := by
+  have hnew : ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+    (M : ℝ* ^ (n × n)) := by
     refine (XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum (h_pos := h_pos) A).trans
       (XEq.of.Eq ?_)
     ext i j
@@ -272,15 +272,15 @@ private lemma main
       (∀ _ : ((j : ℤ) - i.val + (l : ℤ)) % d = 0, β[i] ≤ j) := by
     intro j hj hmod
     exact hbound3 i j hj hmod
-  have hmulcl : (((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) i a ≈
+  have hmulcl : (((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) i a ≈
     ↑((M * V) i a) := by
-    let S : ℝ* ^ [n, n] :=
-      (A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞
-    have hnewS : S.softmax ≈ (M : ℝ* ^ [n, n]) := hnew
+    let S : ℝ* ^ (n × n) :=
+      (A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞
+    have hnewS : S.softmax ≈ (M : ℝ* ^ (n × n)) := hnew
     have hleft :
-      (((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) i a =
+      (((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) i a =
         ∑ k : Fin n, S.softmax i k * (V k a : ℝ*) := by
-      change (S.softmax * (V : ℝ* ^ [n, d_z])) i a = _
+      change (S.softmax * (V : ℝ* ^ (n × d_z))) i a = _
       rw [Matrix.mul_apply]
       apply Finset.sum_congr rfl
       intro k _

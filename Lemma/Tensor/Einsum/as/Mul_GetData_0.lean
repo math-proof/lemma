@@ -32,7 +32,7 @@ private lemma main
     ·
       apply Cast.of.SEq.Eq
       .
-        simp [matmul_shape]
+        simp [List.matmul_shape]
       .
         subst h_s
         apply SEq.of.Eq
@@ -48,7 +48,7 @@ private lemma main
     ·
       simp
   .
-    simp [matmul_shape]
+    simp [List.matmul_shape]
 
 @[path]
 private lemma ndarray

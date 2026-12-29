@@ -4,8 +4,11 @@ import Instance.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 import Instance.LinearAlgebra.Matrix.SignPow
 import Lemma.Matrix.Eq_Pow_SignSub.Eq_1.All_Eq_Inv
@@ -25,14 +28,14 @@ private lemma main
   [ExpField α]
   {n d : ℕ}
   {τ : Fin d → α}
-  {ℛ : (Fin d → α) → α ^ [d + d, d + d]}
+  {ℛ : (Fin d → α) → α ^ (d + d × d + d)}
 -- given
   (h₀ : ℛ 0 = 1)
   (h₁ : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
   (h₂ : ∀ (φ ψ : Fin d → α) (q k : Fin (d + d) → α),
     ℛ φ *ᵥ q ⬝ᵥ ℛ ψ *ᵥ k =
       q ⬝ᵥ ℛ (ψ - φ) *ᵥ k)
-  (Q K V : α ^ [n, d + d]) :
+  (Q K V : α ^ (n × d + d)) :
 -- imply
   let R (i : Fin n) := ℛ ((i : α) • τ)
   (([i < n] (R[i] *ᵥ Q[i])) * ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
@@ -50,9 +53,9 @@ private lemma main
   ·
     ext i j
     simp only [Matrix.ofFun_apply]
-    let RQ : α ^ [n, d + d] := [p < n] (R[p] *ᵥ Q[p])
-    let RK : α ^ [n, d + d] := [p < n] (R[p] *ᵥ K[p])
-    let S : α ^ [n, n] := RQ * RKᵀ
+    let RQ : α ^ (n × d + d) := [p < n] (R[p] *ᵥ Q[p])
+    let RK : α ^ (n × d + d) := [p < n] (R[p] *ᵥ K[p])
+    let S : α ^ (n × n) := RQ * RKᵀ
     have hRQ (p : Fin n) : RQ p = R[p] *ᵥ Q[p] := by
       ext j
       simp [RQ]
@@ -129,14 +132,14 @@ private lemma rotary2d
   {«τ^{\color{magenta} r}» : Fin «d^{\color{magenta} r}» → α}
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → α}
   {ℛ : (Fin («d^{\color{magenta} r}» + «d^{\color{magenta} c}») → α) →
-    α ^ [«d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»), «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]}
+    α ^ («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))}
   {r c : Fin n → Fin n}
 -- given
   (h₀ : ℛ 0 = 1)
   (h₁ : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
   (h₂ : ∀ φ ψ q k,
     ℛ φ *ᵥ q ⬝ᵥ ℛ ψ *ᵥ k = q ⬝ᵥ ℛ (ψ - φ) *ᵥ k)
-  (Q K V : α ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]) :
+  (Q K V : α ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) :
 -- imply
   let R (a b : Fin n) :=
     ℛ ((a : α) • «τ^{\color{magenta} r}» ++ (b : α) • «τ^{\color{magenta} c}»)
@@ -164,9 +167,9 @@ private lemma rotary2d
   ·
     ext i t
     simp only [Matrix.ofFun_apply]
-    let RQ : α ^ [n, d + d] := [p < n] (R[r[p]][c[p]] *ᵥ Q[p])
-    let RK : α ^ [n, d + d] := [p < n] (R[r[p]][c[p]] *ᵥ K[p])
-    let S : α ^ [n, n] := RQ * RKᵀ
+    let RQ : α ^ (n × d + d) := [p < n] (R[r[p]][c[p]] *ᵥ Q[p])
+    let RK : α ^ (n × d + d) := [p < n] (R[r[p]][c[p]] *ᵥ K[p])
+    let S : α ^ (n × n) := RQ * RKᵀ
     have hRQ (p : Fin n) : RQ p = R[r[p]][c[p]] *ᵥ Q[p] := by
       ext j
       simp [RQ]
@@ -305,14 +308,14 @@ private lemma rotary3d
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → α}
   {«τ^{\color{magenta} z}» : Fin «d^{\color{magenta} z}» → α}
   {ℛ : (Fin («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}») → α) →
-    α ^ [«d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»), «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]}
+    α ^ («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))}
   {r c z : Fin n → Fin n}
 -- given
   (h₀ : ℛ 0 = 1)
   (h₁ : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
   (h₂ : ∀ φ ψ q k,
     ℛ φ *ᵥ q ⬝ᵥ ℛ ψ *ᵥ k = q ⬝ᵥ ℛ (ψ - φ) *ᵥ k)
-  (Q K V : α ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]) :
+  (Q K V : α ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) :
 -- imply
   let R (a b c : Fin n) :=
     ℛ ((a : α) • «τ^{\color{magenta} r}» ++ (b : α) • «τ^{\color{magenta} c}» ++ (c : α) • «τ^{\color{magenta} z}»)
@@ -336,9 +339,9 @@ private lemma rotary3d
   ·
     ext i t
     simp only [Matrix.ofFun_apply]
-    let RQ : α ^ [n, d + d] := [p < n] (R[r[p]][c[p]][z[p]] *ᵥ Q[p])
-    let RK : α ^ [n, d + d] := [p < n] (R[r[p]][c[p]][z[p]] *ᵥ K[p])
-    let S : α ^ [n, n] := RQ * RKᵀ
+    let RQ : α ^ (n × d + d) := [p < n] (R[r[p]][c[p]][z[p]] *ᵥ Q[p])
+    let RK : α ^ (n × d + d) := [p < n] (R[r[p]][c[p]][z[p]] *ᵥ K[p])
+    let S : α ^ (n × n) := RQ * RKᵀ
     have hRQ (p : Fin n) : RQ p = R[r[p]][c[p]][z[p]] *ᵥ Q[p] := by
       ext j
       simp [RQ]

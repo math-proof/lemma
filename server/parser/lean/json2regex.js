@@ -19,6 +19,7 @@
  * Big operators ignore the binder/domain entirely (see `stripBinderDomains`), so
  * De Bruijn indices and the membership/type annotation never reach a suggestion.
  */
+import { jsonHead } from './base.js';
 
 /**
  * `toJSON` names free leaves `$1`, `$2`, … and bound ones `?0`, `?1`, … (De Bruijn depth);
@@ -368,6 +369,13 @@ export function json2plural(node) {
 
 /** Generate one validated path token per base or plural pattern. */
 export function json2pathPatterns(node) {
+    // LeanTactic.toJSON() retains modifiers and an optional "only" beside the
+    // tactic name. Project just the head for paths, including after a JSON round trip.
+    if (Array.isArray(node?.modifiers)) {
+        const names = Object.keys(node).filter(key => key !== 'modifiers' && key !== 'only');
+        if (names.length === 1 && /^[\p{L}_][\p{L}\p{N}_']*$/u.test(names[0]))
+            node = { [jsonHead(names[0])]: [] };
+    }
     const patterns = [
         { regex: json2regex(node), dag: json2dag(node) },
         ...json2plural(node).map((regex) => ({ regex, dag: regex2dag(regex) })),

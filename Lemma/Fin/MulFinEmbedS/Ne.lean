@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open IsDedekindDomain RestrictedProduct NumberField
 open scoped Classical AdeleRing
 set_option linter.defProp false
@@ -21,7 +21,7 @@ def AdelicDockPort.finAdeleEval_apply (R K : Type*) [CommRing R] [IsDedekindDoma
 def AdelicDockPort.matrix_eq_of_forall_mapMatrix_finAdeleEval_eq
   (R K : Type*) [CommRing R] [IsDedekindDomain R]
     [Field K] [Algebra R K] [IsFractionRing R K]
-    {M N : FiniteAdeleRing R K ^ [2, 2]}
+    {M N : FiniteAdeleRing R K ^ (2 × 2)}
     (h : ∀ w : HeightOneSpectrum R,
       (AdelicDockPort.finAdeleEval R K w).mapMatrix M =
         (AdelicDockPort.finAdeleEval R K w).mapMatrix N) :
@@ -58,25 +58,25 @@ def AdelicDockPort.splice_apply_of_ne (R K : Type*) [CommRing R] [IsDedekindDoma
 
 noncomputable def AdelicDockPort.localMat (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ [2, 2]) :
-    FiniteAdeleRing R K ^ [2, 2] :=
+    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ (2 × 2)) :
+    FiniteAdeleRing R K ^ (2 × 2) :=
   Matrix.of fun i j =>
     AdelicDockPort.splice R K v
-      ((1 : FiniteAdeleRing R K ^ [2, 2]) i j) (g i j)
+      ((1 : FiniteAdeleRing R K ^ (2 × 2)) i j) (g i j)
 
 def AdelicDockPort.localMat_apply_self (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ [2, 2])
+    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ (2 × 2))
     (i j : Fin 2) :
     AdelicDockPort.localMat R K v g i j v = g i j := by
   simp [AdelicDockPort.localMat]
 
 def AdelicDockPort.localMat_apply_of_ne (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ [2, 2])
+    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ (2 × 2))
     (i j : Fin 2) {w : HeightOneSpectrum R} (h : w ≠ v) :
     AdelicDockPort.localMat R K v g i j w =
-      (1 : w.adicCompletion K ^ [2, 2]) i j := by
+      (1 : w.adicCompletion K ^ (2 × 2)) i j := by
   simp only [AdelicDockPort.localMat, Matrix.of_apply,
     AdelicDockPort.splice_apply_of_ne R K v _ _ h]
   rw [Matrix.one_apply, Matrix.one_apply]
@@ -84,7 +84,7 @@ def AdelicDockPort.localMat_apply_of_ne (R K : Type*) [CommRing R] [IsDedekindDo
 
 def AdelicDockPort.mapMatrix_localMat_self (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ [2, 2]) :
+    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ (2 × 2)) :
     (AdelicDockPort.finAdeleEval R K v).mapMatrix (AdelicDockPort.localMat R K v g) = g := by
   ext i j
   simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicDockPort.finAdeleEval_apply,
@@ -92,7 +92,7 @@ def AdelicDockPort.mapMatrix_localMat_self (R K : Type*) [CommRing R] [IsDedekin
 
 def AdelicDockPort.mapMatrix_localMat_of_ne (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ [2, 2])
+    (v : HeightOneSpectrum R) (g : v.adicCompletion K ^ (2 × 2))
     {w : HeightOneSpectrum R} (h : w ≠ v) :
     (AdelicDockPort.finAdeleEval R K w).mapMatrix (AdelicDockPort.localMat R K v g) = 1 := by
   ext i j
@@ -111,7 +111,7 @@ def AdelicDockPort.localMat_one (R K : Type*) [CommRing R] [IsDedekindDomain R]
 
 def AdelicDockPort.localMat_mul (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
-    (g h : v.adicCompletion K ^ [2, 2]) :
+    (g h : v.adicCompletion K ^ (2 × 2)) :
     AdelicDockPort.localMat R K v (g * h) =
       AdelicDockPort.localMat R K v g * AdelicDockPort.localMat R K v h := by
   refine AdelicDockPort.matrix_eq_of_forall_mapMatrix_finAdeleEval_eq R K fun w => ?_
@@ -172,7 +172,7 @@ def AdelicDockPort.adeleFin_apply (R K : Type*) [CommRing R] [IsDedekindDomain R
 
 def AdelicDockPort.matrix_eq_of_mapMatrix_arch_fin_eq (R K : Type*) [CommRing R]
   [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {M N : AdeleRing R K ^ [2, 2]}
+    {M N : AdeleRing R K ^ (2 × 2)}
     (h₁ : (AdelicDockPort.adeleArch R K).mapMatrix M =
       (AdelicDockPort.adeleArch R K).mapMatrix N)
     (h₂ : (AdelicDockPort.adeleFin R K).mapMatrix M =
@@ -187,20 +187,20 @@ def AdelicDockPort.matrix_eq_of_mapMatrix_arch_fin_eq (R K : Type*) [CommRing R]
 
 noncomputable def AdelicDockPort.finMat (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (g : FiniteAdeleRing R K ^ [2, 2]) :
-    AdeleRing R K ^ [2, 2] :=
-  fun i j => ((1 : InfiniteAdeleRing K ^ [2, 2]) i j, g i j)
+    (g : FiniteAdeleRing R K ^ (2 × 2)) :
+    AdeleRing R K ^ (2 × 2) :=
+  fun i j => ((1 : InfiniteAdeleRing K ^ (2 × 2)) i j, g i j)
 
 def AdelicDockPort.mapMatrix_arch_finMat (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (g : FiniteAdeleRing R K ^ [2, 2]) :
+    (g : FiniteAdeleRing R K ^ (2 × 2)) :
     (AdelicDockPort.adeleArch R K).mapMatrix (AdelicDockPort.finMat R K g) = 1 := by
   ext i j
   rfl
 
 def AdelicDockPort.mapMatrix_fin_finMat (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-    (g : FiniteAdeleRing R K ^ [2, 2]) :
+    (g : FiniteAdeleRing R K ^ (2 × 2)) :
     (AdelicDockPort.adeleFin R K).mapMatrix (AdelicDockPort.finMat R K g) = g := by
   ext i j
   rfl
@@ -214,7 +214,7 @@ def AdelicDockPort.finMat_one (R K : Type*) [CommRing R] [IsDedekindDomain R]
 
 def AdelicDockPort.finMat_mul (R K : Type*) [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
-  (g h : FiniteAdeleRing R K ^ [2, 2]) :
+  (g h : FiniteAdeleRing R K ^ (2 × 2)) :
     AdelicDockPort.finMat R K (g * h) =
       AdelicDockPort.finMat R K g * AdelicDockPort.finMat R K h := by
   refine AdelicDockPort.matrix_eq_of_mapMatrix_arch_fin_eq R K ?_ ?_

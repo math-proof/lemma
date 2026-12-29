@@ -2,8 +2,11 @@ import Def.Matrix.Matrix
 import Def.Data.Vector.Functions
 import Instance.Analysis.SpecialFunctions.Exponential
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 open Matrix
 open scoped Matrix
@@ -19,9 +22,9 @@ column sum of that Hadamard product.
 private lemma main
   {T d : ℕ}
 -- given
-  (Q K V : ℝ ^ [T, d]) :
+  (Q K V : ℝ ^ (T × d)) :
 -- imply
-  ([t < T] (Q[t].sigmoid * ∑ i : Fin T, (K.softmax₀ ⊙ V)[i]) : ℝ ^ [T, d]) =
+  ([t < T] (Q[t].sigmoid * ∑ i : Fin T, (K.softmax₀ ⊙ V)[i]) : ℝ ^ (T × d)) =
     Q.sigmoid * (K.softmax₀ ⊙ V).sum := by
 -- proof
   ext t c

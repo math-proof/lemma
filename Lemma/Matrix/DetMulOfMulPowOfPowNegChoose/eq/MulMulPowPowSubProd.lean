@@ -4,7 +4,10 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Lemma.Matrix.DetOf_PowAdd.eq.ProdFactorial
 import Lemma.Matrix.MulOfMulPowOfPowNegChoose.eq.MulOfChooseSumOf
 import Lemma.Matrix.Det.eq.Prod.of.All_All_Eq_0
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open scoped Matrix
 open Matrix Nat
 

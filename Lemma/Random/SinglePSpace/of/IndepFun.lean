@@ -1,3 +1,4 @@
+import Theorem.Probability.JointRv.AsRV
 import Lemma.Random.SinglePSpace.of.Eq_WithDensity.Measurable.AEMeasurable
 import Lemma.Random.Map.eq.WithDensityProb
 import Initialize.Tactic.Attr.Basic
@@ -22,7 +23,7 @@ private lemma main
   [ReferenceMeasure β]
   {π : Measure Ω} {x : Ω → α} {y : Ω → β} [SinglePSpace π x] [SinglePSpace π y]
 -- given
-  (hxy : ProbabilityTheory.IndepFun x y π) :
+  (h₀ : ProbabilityTheory.IndepFun x y π) :
 -- imply
   SinglePSpace π (x, y) := by
 -- proof
@@ -30,19 +31,19 @@ private lemma main
   let ν : Measure β := ReferenceMeasure.measure
   let px := π.prob x
   let py := π.prob y
-  let p : α × β → ENNReal := fun z ↦ px z.1 * py z.2
+  let p (z : α × β) := px z.1 * py z.2
   have hpx : Measurable px := Measure.measurable_rnDeriv _ _
   have hpy : Measurable py := Measure.measurable_rnDeriv _ _
   have hp : Measurable p :=
     (hpx.comp measurable_fst).mul (hpy.comp measurable_snd)
   have haex : AEMeasurable x π := PSpace.aemeasurable
   have haey : AEMeasurable y π := PSpace.aemeasurable
-  have hindep : π.map (x, y) = (π.map x).prod (π.map y) :=
-    ProbabilityTheory.IndepFun.map_prod_eq_prod_map_map haex haey hxy
+  have hindep : π.map (fun ω => (x ω, y ω)) = (π.map x).prod (π.map y) :=
+    ProbabilityTheory.IndepFun.map_prod_eq_prod_map_map haex haey h₀
   apply SinglePSpace.of.Eq_WithDensity.Measurable.AEMeasurable (haex.prodMk haey) hp
   rw [hindep, Map.eq.WithDensityProb,
     Map.eq.WithDensityProb, prod_withDensity hpx hpy]
 
 
 -- created on 2026-10-07
--- updated on 2026-11-17
+-- updated on 2026-12-29

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.EReal.Inv
-public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
+public import Lemma.Measure.Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum
 public import Lemma.Measure.AbsAddMulInv_LogToReal_Inf'.le.DivMulCard_AddAddLogAdd_1DivLog_2.All_ImpLtS0.Nonempty.All_EqSum.Lt0
 public import Initialize.Tactic.Attr.Basic
 open Asymptotics Filter Fin Finset MeasureTheory Real Measure
@@ -121,7 +121,7 @@ private lemma rate_le [Fintype α] [DecidableEq α] [MeasurableSpace α] [Measur
         refine Set.mem_iUnion₂.mpr ⟨c, hc, ?_⟩
         simpa [empiricalSet] using hω
       refine lt_of_lt_of_le ?_ (measure_mono hsub)
-      rwa [ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum (hs c hc) μ]
+      rwa [Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum (hs c hc) μ]
     have hneTop : (Measure.pi fun _ : Fin n => μ.toMeasure)
         (⋃ c ∈ s, (empiricalSet n c : Set (Fin n → α))) ≠ ⊤ := by
       refine ne_top_of_le_ne_top ENNReal.one_ne_top ?_

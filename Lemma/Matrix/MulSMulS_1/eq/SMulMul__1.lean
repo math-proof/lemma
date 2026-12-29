@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Theorem.Matrix.Eq_Mul.Type.Type.Function
 import Mathlib.Data.Matrix.Mul
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -17,10 +17,10 @@ private lemma main
 -- given
   (a b : Fin d → α) :
 -- imply
-  a • (1 : α ^ [d, d]) * b • (1 : α ^ [d, d]) =
-    (a * b) • (1 : α ^ [d, d]) := by
+  a • (1 : α ^ (d × d)) * b • (1 : α ^ (d × d)) =
+    (a * b) • (1 : α ^ (d × d)) := by
 -- proof
-  have h (v : Fin d → α) : v • (1 : α ^ [d, d]) = Matrix.diagonal v := by
+  have h (v : Fin d → α) : v • (1 : α ^ (d × d)) = Matrix.diagonal v := by
     ext i j
     by_cases hij : i = j <;> simp [Matrix.vec_smul_apply, hij]
   rw [h a, h b, h (a * b)]

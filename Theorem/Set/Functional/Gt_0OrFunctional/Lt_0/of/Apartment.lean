@@ -1,4 +1,8 @@
 module
+import all Theorem.Fin.SameDirection.of.Parallel
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc.Part2
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.SectorParallelism
@@ -13,7 +17,6 @@ namespace AffineBuilding
 /--
 [sector_functional_strictly_positive_or_negative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/CorSectorParallelism.lean)
 -/
-@[path]
 theorem sector_functional_strictly_positive_or_negative
   {V : Type}
   [DecidableEq V]
@@ -32,8 +35,8 @@ theorem sector_functional_strictly_positive_or_negative
     have hbelow : BoundedBelowOn eta.functional S.vertices :=
       ⟨eta.functional S.baseVertex, fun z hz => h_base_le z hz⟩
     have hnot_above : ¬ BoundedAboveOn eta.functional S.vertices :=
-      not_bounded_above_of_bounded_below_and_unbounded S eta heta_apt hbelow
-    obtain ⟨v₁, hv₁_mem, hv₁_pos⟩ := exists_vertex_above S eta.functional hnot_above 0
+      not_bounded_above_of_bounded_below_and_unbounded heta_apt hbelow
+    obtain ⟨v₁, hv₁_mem, hv₁_pos⟩ := exists_vertex_above (M := 0) hnot_above
     let S' : Sector b :=
       ⟨S.apartment, S.apartment_mem, v₁,
         S.vertices_in_apartment v₁ hv₁_mem,
@@ -51,8 +54,8 @@ theorem sector_functional_strictly_positive_or_negative
     have habove : BoundedAboveOn eta.functional S.vertices :=
       ⟨eta.functional S.baseVertex, fun z hz => h_le_base z hz⟩
     have hnot_below : ¬ BoundedBelowOn eta.functional S.vertices :=
-      not_bounded_below_of_bounded_above_and_unbounded S eta heta_apt habove
-    obtain ⟨v₁, hv₁_mem, hv₁_neg⟩ := exists_vertex_below S eta.functional hnot_below 0
+      not_bounded_below_of_bounded_above_and_unbounded heta_apt habove
+    obtain ⟨v₁, hv₁_mem, hv₁_neg⟩ := exists_vertex_below (M := 0) hnot_below
     let S' : Sector b :=
       ⟨S.apartment, S.apartment_mem, v₁,
         S.vertices_in_apartment v₁ hv₁_mem,
@@ -74,7 +77,6 @@ namespace AffineBuilding
 /--
 [positive_half_apartment_canonical_side](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/CorSectorParallelism.lean)
 -/
-@[path]
 theorem positive_half_apartment_canonical_side
   {V : Type}
   [DecidableEq V]
@@ -96,7 +98,7 @@ theorem positive_half_apartment_canonical_side
     obtain h | h := H.is_canonical
     · left; rw [← hwall]; exact h
     · right; rw [← hwall]; exact h
-  rcases sector_functional_strictly_positive_or_negative b S eta heta_apt with
+  rcases sector_functional_strictly_positive_or_negative heta_apt with
     hall_pos | hall_neg
   ·
     left
@@ -128,7 +130,6 @@ namespace AffineBuilding
 /--
 [positive_half_apartment_unique_vertices](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/CorSectorParallelism.lean)
 -/
-@[path]
 theorem positive_half_apartment_unique_vertices
   {V : Type}
   [DecidableEq V]
@@ -169,7 +170,6 @@ namespace AffineBuilding
 /--
 [parallel_sectors_positive_half_apartment_unique_vertices](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Infinity/CorSectorParallelism.lean)
 -/
-@[path]
 theorem parallel_sectors_positive_half_apartment_unique_vertices
   {V : Type}
   [DecidableEq V]

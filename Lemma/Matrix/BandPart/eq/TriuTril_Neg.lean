@@ -1,6 +1,6 @@
 import Def.LinearAlgebra.Matrix.BandPart
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -15,7 +15,7 @@ private lemma main
   [Zero α]
   {m n l : ℕ}
 -- given
-  (X : α ^ [m, n]) :
+  (X : α ^ (m × n)) :
 -- imply
   X.band_part l 0 = X.tril.triu (-l) := by
 -- proof

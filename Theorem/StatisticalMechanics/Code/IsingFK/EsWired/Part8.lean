@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
 public import Theorem.StatisticalMechanics.Code.IsingFK.Coloring.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10
-public import Instance.StatisticalMechanics.Code.IsingFK.EsWired.Part3
+public import Instance.Decidable.ConstOnWired_Bdry
 open scoped BigOperators
 
 

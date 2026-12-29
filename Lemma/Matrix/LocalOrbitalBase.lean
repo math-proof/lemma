@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Theorem.Matrix.FactorizableTestFn
 public import Abbrev.AutomorphicForm_LocalOrbitalBase
 public import Lemma.AdelicLevelIntegralFiniteMem
@@ -13,11 +13,11 @@ open NumberField IsDedekindDomain MeasureTheory TopologicalSpace AutomorphicForm
 @[expose] noncomputable section
 
 
-public def AutomorphicForm.integralMatrixSet {A : Type*} (U : Set A) : Set (A ^ [2, 2]) := {m | ∀ i j, m i j ∈ U}
+public def AutomorphicForm.integralMatrixSet {A : Type*} (U : Set A) : Set (A ^ (2 × 2)) := {m | ∀ i j, m i j ∈ U}
 
 public def AutomorphicForm.integralUnitsSet {A : Type*} [CommRing A] (U : Set A) : Set (GL (Fin 2) A) :=
-  {g | (g : A ^ [2, 2]) ∈ integralMatrixSet U ∧
-    ((g⁻¹ : GL (Fin 2) A) : A ^ [2, 2]) ∈ integralMatrixSet U}
+  {g | (g : A ^ (2 × 2)) ∈ integralMatrixSet U ∧
+    ((g⁻¹ : GL (Fin 2) A) : A ^ (2 × 2)) ∈ integralMatrixSet U}
 
 public def AutomorphicForm.IsLocalTestFn (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (fv : GL (Fin 2) (v.adicCompletion K) → ℂ) : Prop :=
   IsLocallyConstant fv ∧ HasCompactSupport fv
@@ -28,10 +28,12 @@ public def AutomorphicForm.localAt (K : Type*) [Field K] [NumberField K] (v : He
 public def AutomorphicForm.localIntegralSet (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) : Set (GL (Fin 2) (v.adicCompletion K)) :=
   integralUnitsSet (v.adicCompletionIntegers K : Set (v.adicCompletion K))
 
-@[reducible] public def AutomorphicForm.localGLBorel (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
+@[reducible]
+public def AutomorphicForm.localGLBorel (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
   MeasurableSpace (GL (Fin 2) (v.adicCompletion K)) := borel _
 
-@[reducible] public def AutomorphicForm.localCentralizerBorel (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (γ : GL (Fin 2) (v.adicCompletion K)) :
+@[reducible]
+public def AutomorphicForm.localCentralizerBorel (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (γ : GL (Fin 2) (v.adicCompletion K)) :
   MeasurableSpace (localCentralizer K v γ) := borel _
 
 public def AutomorphicForm.localIntegralCompacts
@@ -50,7 +52,7 @@ public def AutomorphicForm.localIntegralCompacts
       rw [hpre]
       exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => hU
     have hpre : integralUnitsSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)) =
-        Units.embedProduct (v.adicCompletion K ^ [2, 2]) ⁻¹'
+        Units.embedProduct (v.adicCompletion K ^ (2 × 2)) ⁻¹'
           (integralMatrixSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)) ×ˢ
             Set.image MulOpposite.op (integralMatrixSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)))) := by
       ext g
@@ -64,8 +66,8 @@ public def AutomorphicForm.localIntegralCompacts
         rintro ⟨h1, m, hm, hm'⟩
         refine ⟨h1, ?_⟩
         have : m = ((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) :
-            v.adicCompletion K ^ [2, 2]) := MulOpposite.op_injective hm'
-        rwa [← this]
+            v.adicCompletion K ^ (2 × 2)) := MulOpposite.op_injective hm'
+        rwa [this] at hm
     rw [localIntegralSet]
     change IsCompact (integralUnitsSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)))
     simpa only [hpre] using Units.isClosedEmbedding_embedProduct.isCompact_preimage
@@ -85,7 +87,7 @@ public def AutomorphicForm.localIntegralCompacts
         rw [hpre]
         exact isOpen_set_pi Set.finite_univ fun _ _ => isOpen_set_pi Set.finite_univ fun _ _ => hop
       have hpre : integralUnitsSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)) =
-          Units.embedProduct (v.adicCompletion K ^ [2, 2]) ⁻¹'
+          Units.embedProduct (v.adicCompletion K ^ (2 × 2)) ⁻¹'
             (integralMatrixSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)) ×ˢ
               Set.image MulOpposite.op (integralMatrixSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)))) := by
         ext g
@@ -99,21 +101,21 @@ public def AutomorphicForm.localIntegralCompacts
           rintro ⟨h1, m, hm, hm'⟩
           refine ⟨h1, ?_⟩
           have : m = ((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) :
-              v.adicCompletion K ^ [2, 2]) := MulOpposite.op_injective hm'
-          rwa [← this]
+              v.adicCompletion K ^ (2 × 2)) := MulOpposite.op_injective hm'
+          rwa [this] at hm
       rw [hpre]
       exact ((hmat.prod (MulOpposite.opHomeomorph.isOpenMap _ hmat)).preimage
         Units.continuous_embedProduct)
     rw [hopen.interior_eq]
     have h0 : (0 : v.adicCompletion K) ∈ (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := zero_mem _
     have h1 : (1 : v.adicCompletion K) ∈ (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := one_mem _
-    have hmat1 : (1 : v.adicCompletion K ^ [2, 2]) ∈
+    have hmat1 : (1 : v.adicCompletion K ^ (2 × 2)) ∈
       integralMatrixSet (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := fun i j => by
       obtain h | h := eq_or_ne i j
       ·
         subst h
-        rwa [Matrix.one_apply_eq]
-      · rwa [Matrix.one_apply_ne h]
+        simpa only [Matrix.one_apply_eq] using h1
+      · simpa only [Matrix.one_apply_ne h] using h0
     refine ⟨1, ?_⟩
     refine ⟨?_, ?_⟩
     · rwa [Units.val_one]
@@ -122,15 +124,15 @@ public def AutomorphicForm.localIntegralCompacts
 
 public def AutomorphicForm.localHaar
   (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
-    @Measure (GL (Fin 2) (v.adicCompletion K)) (localGLBorel K v) := by
+    @Measure (GL (Fin 2) (v.adicCompletion K)) (localGLBorel K v) :=
   let : MeasurableSpace (GL (Fin 2) (v.adicCompletion K)) := localGLBorel K v
   have : BorelSpace (GL (Fin 2) (v.adicCompletion K)) :=
     @BorelSpace.mk (GL (Fin 2) (v.adicCompletion K)) inferInstance (localGLBorel K v) rfl
   have : LocallyCompactSpace (GL (Fin 2) (v.adicCompletion K)) := by
-    have : LocallyCompactSpace (v.adicCompletion K ^ [2, 2]) :=
+    have : LocallyCompactSpace (v.adicCompletion K ^ (2 × 2)) :=
       inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → v.adicCompletion K))
     infer_instance
-  exact Measure.haarMeasure (localIntegralCompacts K v)
+  Measure.haarMeasure (localIntegralCompacts K v)
 
 
 public def AutomorphicForm.IsSectionFn (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (γ : GL (Fin 2) (v.adicCompletion K))
@@ -174,7 +176,7 @@ public def AutomorphicForm.IsIntegralLevel (K : Type) [Field K] [NumberField K] 
     AdelicLevel.glFin (𝓞 K) K u ∈ AdelicLevel.finiteIntegralGL2 (𝓞 K) K
 
 public def AutomorphicForm.IsRegularSemisimple {A : Type*} [CommRing A] (g : GL (Fin 2) A) : Prop :=
-  IsUnit (Matrix.trace (g : A ^ [2, 2]) ^ 2 - 4 * Matrix.det (g : A ^ [2, 2]))
+  IsUnit (Matrix.trace (g : A ^ (2 × 2)) ^ 2 - 4 * Matrix.det (g : A ^ (2 × 2)))
 
 @[path]
 private lemma main :
@@ -202,24 +204,24 @@ public abbrev AutomorphicForm.isOpen_integralMatrixSet {A : Type*} [TopologicalS
   exact isOpen_set_pi Set.finite_univ fun _ _ => isOpen_set_pi Set.finite_univ fun _ _ => hU
 
 public abbrev AutomorphicForm.mem_integralUnitsSet {A : Type*} [CommRing A] {U : Set A} {g : GL (Fin 2) A} :
-  g ∈ integralUnitsSet U ↔ (∀ i j, (g : A ^ [2, 2]) i j ∈ U) ∧
-      ∀ i j, ((g⁻¹ : GL (Fin 2) A) : A ^ [2, 2]) i j ∈ U :=
+  g ∈ integralUnitsSet U ↔ (∀ i j, (g : A ^ (2 × 2)) i j ∈ U) ∧
+      ∀ i j, ((g⁻¹ : GL (Fin 2) A) : A ^ (2 × 2)) i j ∈ U :=
   Iff.rfl
 
 public abbrev AutomorphicForm.one_mem_integralUnitsSet {A : Type*} [CommRing A] {U : Set A} (h0 : (0 : A) ∈ U) (h1 : (1 : A) ∈ U) :
   (1 : GL (Fin 2) A) ∈ integralUnitsSet U := by
-  have hmat : (1 : A ^ [2, 2]) ∈ integralMatrixSet U := fun i j => by
+  have hmat : (1 : A ^ (2 × 2)) ∈ integralMatrixSet U := fun i j => by
     if h : i = j then
       subst h
-      rwa [Matrix.one_apply_eq]
+      simpa only [Matrix.one_apply_eq] using h1
     else
-      rwa [Matrix.one_apply_ne h]
+      simpa only [Matrix.one_apply_ne h] using h0
   refine ⟨?_, ?_⟩
   · rwa [Units.val_one]
   · rwa [inv_one, Units.val_one]
 
 public abbrev AutomorphicForm.integralUnitsSet_eq_preimage {A : Type*} [CommRing A] (U : Set A) :
-  integralUnitsSet U = Units.embedProduct (A ^ [2, 2]) ⁻¹'
+  integralUnitsSet U = Units.embedProduct (A ^ (2 × 2)) ⁻¹'
     (integralMatrixSet U ×ˢ Set.image MulOpposite.op (integralMatrixSet U)) := by
   ext g
   simp only [integralUnitsSet, Set.mem_ofPred_eq, Set.mem_preimage, Units.embedProduct_apply,
@@ -231,8 +233,8 @@ public abbrev AutomorphicForm.integralUnitsSet_eq_preimage {A : Type*} [CommRing
   ·
     rintro ⟨h1, m, hm, hm'⟩
     refine ⟨h1, ?_⟩
-    have : m = ((g⁻¹ : GL (Fin 2) A) : A ^ [2, 2]) := MulOpposite.op_injective hm'
-    rwa [← this]
+    have : m = ((g⁻¹ : GL (Fin 2) A) : A ^ (2 × 2)) := MulOpposite.op_injective hm'
+    rwa [this] at hm
 
 public abbrev AutomorphicForm.isCompact_integralUnitsSet {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] {U : Set A}
   (hU : IsCompact U) :
@@ -257,8 +259,8 @@ public abbrev AutomorphicForm.continuous_localAt (K : Type*) [Field K] [NumberFi
 
 public abbrev AutomorphicForm.mem_localIntegralSet (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) {g : GL (Fin 2) (v.adicCompletion K)} :
   g ∈ localIntegralSet K v ↔
-      (∀ i j, (g : v.adicCompletion K ^ [2, 2]) i j ∈ v.adicCompletionIntegers K) ∧
-      ∀ i j, ((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : v.adicCompletion K ^ [2, 2]) i j
+      (∀ i j, (g : v.adicCompletion K ^ (2 × 2)) i j ∈ v.adicCompletionIntegers K) ∧
+      ∀ i j, ((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : v.adicCompletion K ^ (2 × 2)) i j
         ∈ v.adicCompletionIntegers K :=
   Iff.rfl
 
@@ -309,7 +311,7 @@ public abbrev AutomorphicForm.borelSpace_localGLBorel (K : Type*) [Field K] [Num
   @BorelSpace.mk (GL (Fin 2) (v.adicCompletion K)) inferInstance (localGLBorel K v) rfl
 
 public abbrev AutomorphicForm.locallyCompactSpace_matrix_adicCompletion (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
-  LocallyCompactSpace (v.adicCompletion K ^ [2, 2]) :=
+  LocallyCompactSpace (v.adicCompletion K ^ (2 × 2)) :=
   inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → v.adicCompletion K))
 
 public abbrev AutomorphicForm.locallyCompactSpace_localGL (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) : LocallyCompactSpace (GL (Fin 2) (v.adicCompletion K)) := by
@@ -482,26 +484,27 @@ public abbrev AutomorphicForm.isUnitFactorizableAt_zero (K : Type) [Field K] [Nu
 
 public abbrev AutomorphicForm.isRegularSemisimple_iff {A : Type*} [CommRing A] (g : GL (Fin 2) A) :
   IsRegularSemisimple g ↔
-      IsUnit (Matrix.trace (g : A ^ [2, 2]) ^ 2 - 4 * Matrix.det (g : A ^ [2, 2])) :=
+      IsUnit (Matrix.trace (g : A ^ (2 × 2)) ^ 2 - 4 * Matrix.det (g : A ^ (2 × 2))) :=
   Iff.rfl
 
 public abbrev AutomorphicForm.isRegularSemisimple_iff_ne_zero {A : Type*} [CommRing A] {F : Type*} [Field F] (g : GL (Fin 2) F) :
   IsRegularSemisimple g ↔
-      Matrix.trace (g : F ^ [2, 2]) ^ 2 - 4 * Matrix.det (g : F ^ [2, 2]) ≠ 0 :=
+      Matrix.trace (g : F ^ (2 × 2)) ^ 2 - 4 * Matrix.det (g : F ^ (2 × 2)) ≠ 0 :=
   isUnit_iff_ne_zero
 
 public abbrev AutomorphicForm.IsRegularSemisimple.conj {A : Type*} [CommRing A] {g : GL (Fin 2) A} (hg : IsRegularSemisimple g) (x : GL (Fin 2) A) :
   IsRegularSemisimple (x⁻¹ * g * x) := by
   unfold IsRegularSemisimple at hg ⊢
-  have htr : Matrix.trace ((x⁻¹ * g * x : GL (Fin 2) A) : A ^ [2, 2]) =
-      Matrix.trace (g : A ^ [2, 2]) := by
+  have htr : Matrix.trace ((x⁻¹ * g * x : GL (Fin 2) A) : A ^ (2 × 2)) =
+      Matrix.trace (g : A ^ (2 × 2)) := by
     rw [Units.val_mul, Units.val_mul, Matrix.trace_mul_cycle, ← Units.val_mul, mul_inv_cancel,
       Units.val_one, Matrix.one_mul]
-  have hdet : Matrix.det ((x⁻¹ * g * x : GL (Fin 2) A) : A ^ [2, 2]) =
-      Matrix.det (g : A ^ [2, 2]) := by
+  have hdet : Matrix.det ((x⁻¹ * g * x : GL (Fin 2) A) : A ^ (2 × 2)) =
+      Matrix.det (g : A ^ (2 × 2)) := by
     rw [Units.val_mul, Units.val_mul, Matrix.det_mul, Matrix.det_mul, mul_comm, ← mul_assoc,
       ← Matrix.det_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.det_one, one_mul]
   rwa [htr, hdet]
 
 
 -- created on 2026-12-21
+-- updated on 2026-12-28

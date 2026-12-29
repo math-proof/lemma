@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part4
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.UBlockFactor
 public import Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2
 open scoped BigOperators ENNReal

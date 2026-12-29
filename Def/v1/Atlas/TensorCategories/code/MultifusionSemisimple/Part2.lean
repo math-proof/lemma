@@ -4,7 +4,12 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.StarAlgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.BasedRings
 public import Abbrev.v1.Atlas.TensorCategories.code.BasedRings
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Instance.v1.Atlas.TensorCategories.code.MultifusionSemisimple.Part2
+public import Instance.Ring.MfGrRingOfC
+public import Instance.SMul.Complex.MfGrRingOfC
+public import Instance.Module.Complex.MfGrRingOfC
+public import Instance.StarRing.MfGrRingOfC
+public import Instance.StarModule.Complex.MfGrRingOfC
+public import Instance.FiniteDimensional.Complex.MfGrRingOfC
 set_option maxHeartbeats 800000
 set_option linter.unusedSimpArgs false
 open Finset Complex

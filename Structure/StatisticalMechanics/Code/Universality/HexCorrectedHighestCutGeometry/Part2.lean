@@ -22,7 +22,7 @@ open HexWalk
 
 public noncomputable section
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 800000
 
 
 structure HexCSHighestCutGeometry (T : ℕ) (hT : 1 ≤ T) where

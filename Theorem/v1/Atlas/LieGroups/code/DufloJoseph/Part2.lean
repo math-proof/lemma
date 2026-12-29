@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.LieGroups.code.DufloJoseph.Part2
 public import Instance.v1.Atlas.LieGroups.code.MaximalQuotients
 public import Theorem.Int.Any_EqUeaAction
 public import Lemma.Fin.Any_Eq.Ne_0
@@ -19,6 +20,7 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {R : Type*} [CommRing R]
 
@@ -48,7 +50,10 @@ theorem ueaAdLocallyFinite [Module.Finite R 𝔤]
       exact ⟨0, map_zero _⟩
   | hι y =>
     refine ⟨ueaIotaRange ⊔ ueaScalarsSubmodule, ?_, ?_, ?_⟩
-    · rw [Module.Finite.iff_fg]; exact ueaIotaRange_fg.sup ueaScalarsSubmodule_fg
+    · rw [Module.Finite.iff_fg]
+      apply Submodule.FG.sup _ ueaScalarsSubmodule_fg
+      rw [ueaIotaRange, LinearMap.range_eq_map]
+      exact Module.Finite.fg_top.map _
     · exact Submodule.mem_sup_left (LinearMap.mem_range_self _ y)
     · intro x v hv
       rw [Submodule.mem_sup] at hv

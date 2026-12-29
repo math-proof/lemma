@@ -14,7 +14,8 @@ public import Theorem.StatisticalMechanics.Code.Walls.gc10ghostfourpoint
 public import Theorem.StatisticalMechanics.Code.Walls.ghc_urselleqgap
 public import Theorem.StatisticalMechanics.Code.Walls.vbgtriangle.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.gc7ghosteven
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part2
+public import Instance.Fintype.LeftFiber
+public import Instance.Fintype.RightFiber
 open scoped BigOperators symmDiff
 open Finset
 

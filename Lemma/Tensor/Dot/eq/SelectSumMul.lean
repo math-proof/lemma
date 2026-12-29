@@ -29,24 +29,24 @@ private lemma main
   simp [Dot.dot]
   simp [einsum]
   simp [tensordot]
-  apply SEqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.matmul_shape])
   simp [matmul, bmm]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
-  apply SEqSumS.of.SEq.Eq (by simp [broadcast_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
+  apply SEqSumS.of.SEq.Eq (by simp [List.broadcast_shape])
   apply SEqMulS.of.SEq.SEq
   ·
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     rw [Repeat.eq.Cast]
-    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [List.broadcast_shape])
     apply SEqResize.of.Eq_Get (i := ⟨1, by grind⟩) (by simp)
   ·
-    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [broadcast_shape]) (by simp)
-    apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [broadcast_shape])
-    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [List.broadcast_shape]) (by simp)
+    apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [List.broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [List.broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     erw [Resize_0.eq.Cast.of.Eq_Get_0.GtLength_0 (by simp) (by grind)]
-    erw [TCast.eq.Cast_T.of.Eq (by simp [broadcast_shape])]
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    erw [TCast.eq.Cast_T.of.Eq (by simp [List.broadcast_shape])]
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     rw [Tensor.TCast.eq.Cast_T.of.Eq (by simp)]
     apply SEqCast.of.SEq.Eq (by simp)
     erw [Tensor.TCast.eq.Cast_T.of.Eq (by simp)]
@@ -73,27 +73,27 @@ private lemma ndarray
   simp [Dot.dot]
   simp [NDArray.einsum]
   simp [NDArray.tensordot]
-  apply SEqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.matmul_shape])
   simp [NDArray.matmul, NDArray.bmm]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
-  apply SEqSumS.of.SEq.Eq.ndarray (by simp [broadcast_shape])
-  apply SEq.of.SEqDataS.Eq.ndarray (by simp [broadcast_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
+  apply SEqSumS.of.SEq.Eq.ndarray (by simp [List.broadcast_shape])
+  apply SEq.of.SEqDataS.Eq.ndarray (by simp [List.broadcast_shape])
   apply SEqMulS.of.SEq.SEq.ndarray
   ·
     apply SEqDataS.of.SEq.ndarray
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     rw [Repeat.eq.Cast.ndarray]
-    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [List.broadcast_shape])
     apply SEqResize.of.Eq_Get.ndarray (i := ⟨1, by grind⟩) (by simp)
   ·
     apply SEqDataS.of.SEq.ndarray
-    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [broadcast_shape]) (by simp)
-    apply SEqRepeatS.of.SEq.Val.Eq.ndarray (by simp) (by simp [broadcast_shape])
-    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [broadcast_shape])
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [List.broadcast_shape]) (by simp)
+    apply SEqRepeatS.of.SEq.Val.Eq.ndarray (by simp) (by simp [List.broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [List.broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     erw [Resize_0.eq.Cast.of.Eq_Get_0.GtLength_0.ndarray (by simp) (by grind)]
-    erw [TCast.eq.Cast_T.of.Eq.ndarray (by simp [broadcast_shape])]
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    erw [TCast.eq.Cast_T.of.Eq.ndarray (by simp [List.broadcast_shape])]
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     rw [TCast.eq.Cast_T.of.Eq.ndarray (by simp)]
     apply SEqCast.of.SEq.Eq (by simp)
     erw [TCast.eq.Cast_T.of.Eq.ndarray (by simp)]
@@ -122,23 +122,23 @@ private lemma resize
   simp [Dot.dot]
   simp [einsum]
   simp [tensordot]
-  apply SEqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.matmul_shape])
   simp [matmul, bmm]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
-  apply SEqSumS.of.SEq.Eq (by simp [broadcast_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
+  apply SEqSumS.of.SEq.Eq (by simp [List.broadcast_shape])
   apply SEqMulS.of.SEq.SEq
   ·
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     rw [Repeat.eq.Cast]
-    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [List.broadcast_shape])
     rfl
   ·
-    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [broadcast_shape]) (by simp)
-    apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [broadcast_shape])
-    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
-    erw [TCast.eq.Cast_T.of.Eq (by simp [broadcast_shape])]
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [List.broadcast_shape]) (by simp)
+    apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [List.broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [List.broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
+    erw [TCast.eq.Cast_T.of.Eq (by simp [List.broadcast_shape])]
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     apply (SEqTS.of.SEq (ResizeCast.as.Resize.of.Eq (by simp) (B.unsqueeze 1) ⟨0, by grind⟩ (k ⊔ k'))).trans
     apply (SEqTS.of.SEq (ResizeUnsqueeze_Succ.as.UnsqueezeResize B ⟨0, by grind⟩ (k ⊔ k'))).trans
     apply TUnsqueeze_Length.as.Unsqueeze
@@ -165,26 +165,26 @@ private lemma ndarray_resize
   simp [Dot.dot]
   simp [NDArray.einsum]
   simp [NDArray.tensordot]
-  apply SEqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.matmul_shape])
   simp [NDArray.matmul, NDArray.bmm]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
-  apply SEqSumS.of.SEq.Eq.ndarray (by simp [broadcast_shape])
-  apply SEq.of.SEqDataS.Eq.ndarray (by simp [broadcast_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
+  apply SEqSumS.of.SEq.Eq.ndarray (by simp [List.broadcast_shape])
+  apply SEq.of.SEqDataS.Eq.ndarray (by simp [List.broadcast_shape])
   apply SEqMulS.of.SEq.SEq.ndarray
   ·
     apply SEqDataS.of.SEq.ndarray
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     rw [Repeat.eq.Cast.ndarray]
-    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [List.broadcast_shape])
     apply SEq.rfl
   ·
     apply SEqDataS.of.SEq.ndarray
-    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [broadcast_shape]) (by simp)
-    apply SEqRepeatS.of.SEq.Val.Eq.ndarray (by simp) (by simp [broadcast_shape])
-    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [broadcast_shape])
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
-    erw [TCast.eq.Cast_T.of.Eq.ndarray (by simp [broadcast_shape])]
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [List.broadcast_shape]) (by simp)
+    apply SEqRepeatS.of.SEq.Val.Eq.ndarray (by simp) (by simp [List.broadcast_shape])
+    apply SEqUnsqueezeS.of.SEq.Eq.ndarray _ (by simp [List.broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
+    erw [TCast.eq.Cast_T.of.Eq.ndarray (by simp [List.broadcast_shape])]
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     apply (SEqTS.of.SEq.ndarray
       (ResizeCast.as.Resize.of.Eq.ndarray (by simp) (B.unsqueeze 1) ⟨0, by grind⟩ (k ⊔ k'))).trans
     apply (SEqTS.of.SEq.ndarray

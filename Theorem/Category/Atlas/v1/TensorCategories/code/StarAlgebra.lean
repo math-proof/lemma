@@ -14,8 +14,7 @@ namespace StarAlgWithTrace
 /--
 [mul_star_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma mul_star_ne_zero
+public lemma mul_star_ne_zero
   {B : StarAlgWithTrace}
   {a : B.carrier}
 -- given
@@ -35,14 +34,13 @@ namespace StarAlgWithTrace
 /--
 [star_mul_star_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma star_mul_star_self
+public lemma star_mul_star_self
   {B : StarAlgWithTrace}
   {a : B.carrier} :
 -- imply
   star (a * star a) = a * star a := by
 -- proof
-  rw [star_mul, star_star]
+  rw [star_mul, _root_.star_star]
 
 end StarAlgWithTrace
 
@@ -51,8 +49,7 @@ namespace StarAlgWithTrace
 /--
 [star_pow_of_star_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma star_pow_of_star_self
+public lemma star_pow_of_star_self
   {B : StarAlgWithTrace}
   {a : B.carrier}
   {n : ℕ}
@@ -70,8 +67,7 @@ namespace StarAlgWithTrace
 /--
 [sq_ne_zero_of_star_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma sq_ne_zero_of_star_self
+public lemma sq_ne_zero_of_star_self
   {B : StarAlgWithTrace}
   {a : B.carrier}
 -- given
@@ -81,7 +77,7 @@ lemma sq_ne_zero_of_star_self
   a ^ 2 ≠ 0 := by
 -- proof
   rw [sq, show a * a = a * star a from by rw [hstar]]
-  exact B.mul_star_ne_zero a ha
+  exact mul_star_ne_zero (B := B) ha
 
 end StarAlgWithTrace
 
@@ -90,8 +86,7 @@ namespace StarAlgWithTrace
 /--
 [jacobson_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma jacobson_eq_bot
+public lemma jacobson_eq_bot
   {B : StarAlgWithTrace}
   [FiniteDimensional ℂ B.carrier] :
 -- imply
@@ -107,15 +102,20 @@ lemma jacobson_eq_bot
   obtain ⟨n, hn⟩ := hJ_nilp
   set c := a * star a with hc_def
   have hc_mem : c ∈ J := J.mul_mem_right (star a) ha
-  have hc_ne : c ≠ 0 := B.mul_star_ne_zero a h
-  have hc_star : star c = c := B.star_mul_star_self a
+  have hc_ne : c ≠ 0 := by
+    rw [hc_def]
+    exact mul_star_ne_zero (B := B) h
+  have hc_star : star c = c := by
+    rw [hc_def]
+    exact star_mul_star_self (B := B)
   have key : ∀ k : ℕ, c ^ (2 ^ k) ≠ 0 := by
     intro k
     induction k with
     | zero => simpa using hc_ne
     | succ k ih =>
       rw [pow_succ, pow_mul]
-      exact B.sq_ne_zero_of_star_self ih (B.star_pow_of_star_self hc_star _)
+      exact sq_ne_zero_of_star_self (B := B) ih
+        (star_pow_of_star_self (B := B) hc_star)
   have hmem : c ^ (2 ^ n) ∈ J ^ (2 ^ n) := Ideal.pow_mem_pow hc_mem _
   have hzero : J ^ (2 ^ n) = ⊥ := by
     rw [eq_bot_iff]
@@ -130,14 +130,14 @@ namespace StarAlgWithTrace
 /--
 [starAlgWithTrace_isSemisimple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma starAlgWithTrace_isSemisimple
+public lemma starAlgWithTrace_isSemisimple
   {B : StarAlgWithTrace}
   [FiniteDimensional ℂ B.carrier] :
 -- imply
   @IsSemisimpleRing B.carrier B.instRing := by
 -- proof
-  rwa [IsArtinianRing.isSemisimpleRing_iff_jacobson]
+  rw [IsArtinianRing.isSemisimpleRing_iff_jacobson]
+  exact jacobson_eq_bot (B := B)
 end StarAlgWithTrace
 
 
@@ -146,8 +146,7 @@ namespace FusionRing
 /--
 [trace_comm_grC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_comm_grC
+public lemma trace_comm_grC
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -169,8 +168,7 @@ namespace FusionRing
 /--
 [trace_star_mul_eq_sum_normSq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_star_mul_eq_sum_normSq
+public lemma trace_star_mul_eq_sum_normSq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -190,8 +188,7 @@ namespace FusionRing
 /--
 [trace_star_mul_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_star_mul_re
+public lemma trace_star_mul_re
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -209,8 +206,7 @@ namespace FusionRing
 /--
 [trace_pos_def_grC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_pos_def_grC
+public lemma trace_pos_def_grC
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -233,8 +229,7 @@ namespace FusionRing
 /--
 [Proposition_1_43_4_fusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma Proposition_1_43_4_fusion
+public lemma Proposition_1_43_4_fusion
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι} :
@@ -243,176 +238,81 @@ lemma Proposition_1_43_4_fusion
 -- proof
   exact ⟨by
     intro f; ext i; simp [grStarC, R.star_star],
-    R.trace_comm_grC,
-    R.trace_pos_def_grC⟩
-end
+    fun a b => trace_comm_grC (R := R) (a := a) (b := b),
+    fun a ha => trace_pos_def_grC (R := R) (a := a) ha⟩
+end FusionRing
 
-
-namespace MultifusionRingDef
 
 /--
 [grStarC'_invol](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma grStarC'_invol
+private lemma grStarC'_invol
   [DecidableEq ι]
   [Fintype ι]
   {R : MultifusionRingDef ι}
   {f : ι → ℂ} :
--- imply
-  R.grStarC' (R.grStarC' f) = f := by
--- proof
-  ext i; simp [grStarC', R.star_star]
-
-end MultifusionRingDef
-
-namespace MultifusionRingDef
+  R.grStarC' (R.grStarC' f) = f :=
+  MultifusionRingDef.grStarC'_invol R
 
 /--
 [grStarC'_anti_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma grStarC'_anti_mul
+private lemma grStarC'_anti_mul
   [DecidableEq ι]
   [Fintype ι]
   {R : MultifusionRingDef ι}
   {f g : ι → ℂ} :
--- imply
-  R.grStarC' (R.grMulC' f g) = R.grMulC' (R.grStarC' g) (R.grStarC' f) := by
--- proof
-  ext k
-  simp only [grStarC', grMulC']
-  rw [map_sum]
-  simp_rw [map_sum, map_mul, starRingEnd_apply, star_natCast]
-  conv_lhs =>
-    arg 2; ext i; arg 2; ext j
-    rw [R.star_anti i j (R.star k), R.star_star k]
-  rw [Finset.sum_comm]
-  conv_lhs =>
-    arg 2; ext j
-    rw [← Equiv.sum_comp R.starEquivC']
-  rw [← Equiv.sum_comp R.starEquivC']
-  simp only [starEquivC', Equiv.coe_fn_mk, R.star_star]
-  congr 1; ext i; congr 1; ext j; ring
-
-end MultifusionRingDef
-
-namespace MultifusionRingDef
+  R.grStarC' (R.grMulC' f g) = R.grMulC' (R.grStarC' g) (R.grStarC' f) :=
+  MultifusionRingDef.grStarC'_anti_mul R
 
 /--
 [trace_star_mul_eq_sum_normSq'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_star_mul_eq_sum_normSq'
+private lemma trace_star_mul_eq_sum_normSq'
   [DecidableEq ι]
   [Fintype ι]
   {R : MultifusionRingDef ι}
   {a : ι → ℂ} :
--- imply
-  R.grTraceC' (R.grMulC' a (R.grStarC' a)) = ∑ i : ι, (Complex.normSq (a i) : ℂ) := by
--- proof
-  simp only [grTraceC', grMulC', grStarC']
-  simp_rw [Finset.sum_comm (s := R.I₀)]
-  simp_rw [← Finset.mul_sum]
-  have cast_sum : ∀ i j, (∑ k ∈ R.I₀, (R.N i j k : ℂ)) =
-    ((∑ k ∈ R.I₀, R.N i j k : ℕ) : ℂ) := by
-    intros; push_cast; rfl
-  simp_rw [cast_sum, R.duality_trace, Nat.cast_ite, Nat.cast_one, Nat.cast_zero,
-    mul_ite, mul_one, mul_zero]
-  conv_lhs =>
-    arg 2; ext i
-    rw [← Equiv.sum_comp R.starEquivC']
-  simp only [starEquivC', Equiv.coe_fn_mk, R.star_star]
-  simp_rw [sum_ite_eq, mem_univ, if_true]
-  congr 1; ext i; rw [mul_conj]
-
-end MultifusionRingDef
-
-namespace MultifusionRingDef
+  R.grTraceC' (R.grMulC' a (R.grStarC' a)) = ∑ i : ι, (Complex.normSq (a i) : ℂ) :=
+  MultifusionRingDef.trace_star_mul_eq_sum_normSq' R
 
 /--
 [trace_star_mul_re'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_star_mul_re'
+private lemma trace_star_mul_re'
   [DecidableEq ι]
   [Fintype ι]
   {R : MultifusionRingDef ι}
   {a : ι → ℂ} :
--- imply
-  (R.grTraceC' (R.grMulC' a (R.grStarC' a))).re = ∑ i : ι, Complex.normSq (a i) := by
--- proof
-  rw [trace_star_mul_eq_sum_normSq']
-  simp [Complex.ofReal_re]
-
-end MultifusionRingDef
-
-namespace MultifusionRingDef
+  (R.grTraceC' (R.grMulC' a (R.grStarC' a))).re = ∑ i : ι, Complex.normSq (a i) :=
+  MultifusionRingDef.trace_star_mul_re' R
 
 /--
 [trace_comm_grC'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_comm_grC'
+private lemma trace_comm_grC'
   [DecidableEq ι]
   [Fintype ι]
   {R : MultifusionRingDef ι}
   {a b : ι → ℂ} :
--- imply
-  R.grTraceC' (R.grMulC' a b) = R.grTraceC' (R.grMulC' b a) := by
--- proof
-  simp only [grTraceC', grMulC']
-  simp_rw [Finset.sum_comm (s := R.I₀)]
-  simp_rw [← Finset.mul_sum]
-  have cast_sum : ∀ i j, (∑ k ∈ R.I₀, (R.N i j k : ℂ)) =
-    ((∑ k ∈ R.I₀, R.N i j k : ℕ) : ℂ) := by
-    intros; push_cast; rfl
-  simp_rw [cast_sum, R.duality_trace, Nat.cast_ite, Nat.cast_one, Nat.cast_zero,
-    mul_ite, mul_one, mul_zero]
-  conv_lhs =>
-    arg 2; ext i
-    rw [← Equiv.sum_comp R.starEquivC']
-  simp only [starEquivC', Equiv.coe_fn_mk, R.star_star]
-  simp_rw [sum_ite_eq, mem_univ, if_true]
-  conv_rhs =>
-    arg 2; ext i
-    rw [← Equiv.sum_comp R.starEquivC']
-  simp only [starEquivC', Equiv.coe_fn_mk, R.star_star]
-  simp_rw [sum_ite_eq, mem_univ, if_true]
-  rw [← Equiv.sum_comp R.starEquivC']
-  simp only [starEquivC', Equiv.coe_fn_mk, R.star_star]
-  congr 1; ext x; ring
-
-end MultifusionRingDef
-
-namespace MultifusionRingDef
+  R.grTraceC' (R.grMulC' a b) = R.grTraceC' (R.grMulC' b a) :=
+  MultifusionRingDef.trace_comm_grC' R
 
 /--
 [trace_pos_def_grC'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
-lemma trace_pos_def_grC'
+private lemma trace_pos_def_grC'
   [DecidableEq ι]
   [Fintype ι]
   {R : MultifusionRingDef ι}
-  {a : ι → ℂ}
--- given
-  (ha : a ≠ 0) :
--- imply
-  0 < (R.grTraceC' (R.grMulC' a (R.grStarC' a))).re := by
--- proof
-  rw [trace_star_mul_re']
-  apply (Finset.sum_pos_iff_of_nonneg (fun i _ => Complex.normSq_nonneg (a i))).mpr
-  obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
-    by_contra h; push Not at h; exact ha (funext h)
-  exact ⟨i, Finset.mem_univ i, Complex.normSq_pos.mpr hi⟩
+  {a : ι → ℂ} (ha : a ≠ 0) :
+  0 < (R.grTraceC' (R.grMulC' a (R.grStarC' a))).re :=
+  MultifusionRingDef.trace_pos_def_grC' R ha
 
-end MultifusionRingDef
 
 /--
 [Proposition_1_43_4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean)
 -/
-@[path]
 private lemma Proposition_1_43_4_eq
   [DecidableEq ι]
   [Fintype ι]

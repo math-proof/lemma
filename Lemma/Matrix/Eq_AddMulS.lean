@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Def.EllipticCurve_RubinSilverbergFamily
 open RubinSilverberg
 
@@ -7,7 +7,7 @@ open RubinSilverberg
 private lemma mul_apply_two
   [Field K]
 -- given
-  (g h : K ^ [2, 2]) (i j : Fin 2) :
+  (g h : K ^ (2 × 2)) (i j : Fin 2) :
 -- imply
   (g * h) i j = g i 0 * h 0 j + g i 1 * h 1 j := by
 -- proof
@@ -42,7 +42,7 @@ private lemma kleinVHom_zero
 
 private lemma moebDen_ne_zero
   [Field K]
-  {g : K ^ [2, 2]} {u : K}
+  {g : K ^ (2 × 2)} {u : K}
 -- given
   (h₀ : IsIcoSymmetry g)
   (h₁ : kleinV u ≠ 0) :
@@ -57,7 +57,7 @@ private lemma moebDen_ne_zero
 
 private lemma moebDen_mul_moeb
   [Field K]
-  {g : K ^ [2, 2]} {u : K}
+  {g : K ^ (2 × 2)} {u : K}
 -- given
   (h : moebDen g u ≠ 0) :
 -- imply
@@ -69,7 +69,7 @@ private lemma moebDen_mul_moeb
 
 private lemma kleinV_moeb
   [Field K]
-  {g : K ^ [2, 2]} {u : K}
+  {g : K ^ (2 × 2)} {u : K}
 -- given
   (h₀ : IsIcoSymmetry g)
   (h₁ : kleinV u ≠ 0) :
@@ -84,7 +84,7 @@ private lemma kleinV_moeb
 
 private lemma kleinV_moeb_ne_zero
   [Field K]
-  {g : K ^ [2, 2]} {u : K}
+  {g : K ^ (2 × 2)} {u : K}
 -- given
   (h₀ : IsIcoSymmetry g)
   (h₁ : kleinV u ≠ 0) :
@@ -98,7 +98,7 @@ private lemma kleinV_moeb_ne_zero
 
 private lemma moebDen_mul
   [Field K]
-  {g h : K ^ [2, 2]} {u : K}
+  {g h : K ^ (2 × 2)} {u : K}
 -- given
   (h₀ : moebDen h u ≠ 0) :
 -- imply
@@ -111,7 +111,7 @@ private lemma moebDen_mul
 
 private lemma moeb_mul
   [Field K]
-  {g h : K ^ [2, 2]} {u : K}
+  {g h : K ^ (2 × 2)} {u : K}
 -- given
   (h₀ : moebDen h u ≠ 0) :
 -- imply
@@ -131,7 +131,7 @@ private lemma moeb_mul
 
 private lemma isIcoSymmetry_mul
   [Field K]
-  {g h : K ^ [2, 2]}
+  {g h : K ^ (2 × 2)}
 -- given
   (h₀ : IsIcoSymmetry g)
   (h₁ : IsIcoSymmetry h) :
@@ -186,7 +186,7 @@ open RubinSilverberg in
 @[path]
 private lemma main
   [Field K] [CharZero K]
-  {g h : K ^ [2, 2]}
+  {g h : K ^ (2 × 2)}
 -- given
   (h₀ : IsIcoSymmetry g)
   (h₁ : IsIcoSymmetry h) :

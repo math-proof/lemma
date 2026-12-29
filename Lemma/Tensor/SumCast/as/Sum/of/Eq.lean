@@ -1,6 +1,10 @@
 import Theorem.SEq.SEq.Type
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 
 
 /--

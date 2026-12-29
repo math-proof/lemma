@@ -1,6 +1,6 @@
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.Data.Fin.Trigonometric
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
@@ -13,8 +13,8 @@ attribute generated:
 private lemma main
   [Sin α]
 -- given
-  (A : α ^ [n, s])
-  (B : α ^ [m, s]) :
+  (A : α ^ (n × s))
+  (B : α ^ (m × s)) :
 -- imply
   (Matrix.vstack A B).sin = Matrix.vstack A.sin B.sin := by
 -- proof

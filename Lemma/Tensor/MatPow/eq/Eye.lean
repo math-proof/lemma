@@ -1,4 +1,6 @@
+import Lemma.Tensor.MatProd.eq.DotMatProd
 import Instance.LinearAlgebra.Matrix.Matpow
+open Tensor
 
 
 /--
@@ -12,9 +14,9 @@ private lemma main
   {n : ℕ}
   {M : Tensor α [n, n]} :
 -- imply
-  M ^ (0 : ℤ) = Tensor.eye n := by
+  M ^ (0 : ℤ) = Tensor.eye n :=
 -- proof
-  simp [HPow.hPow, Tensor.MatPow, Tensor.matProd]
+  MatProd.eq.DotMatProd.zero (fun _ => M)
 
 @[path, subst 0]
 private lemma ndarray
@@ -22,10 +24,10 @@ private lemma ndarray
   {n : ℕ}
   {M : NDArray α [n, n]} :
 -- imply
-  M ^ (0 : ℤ) = NDArray.eye n := by
+  M ^ (0 : ℤ) = NDArray.eye n :=
 -- proof
-  simp [HPow.hPow, NDArray.MatPow, NDArray.matProd]
+  MatProd.eq.DotMatProd.zero_nd (fun _ => M)
 
 
 -- created on 2026-09-17
--- updated on 2026-12-10
+-- updated on 2026-12-29

@@ -2,9 +2,10 @@
 module
 
 public import Def.Combinatorics.Enumerative.RiordanNumber
-public import Theorem.Finset.Enumerative.RiordanNumber
+public import Lemma.Finset.Enumerative.RiordanNumber
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Tactic.NormNum
+open Finset
 
 public section
 

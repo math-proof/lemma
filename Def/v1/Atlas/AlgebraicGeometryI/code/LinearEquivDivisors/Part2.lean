@@ -15,7 +15,8 @@ public import Mathlib.RingTheory.DedekindDomain.PID
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.LinearEquivDivisors.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.LinearEquivDivisors
+public import Abbrev.LinearEquivDivisors.Type.Type
 
 @[expose] public section
 

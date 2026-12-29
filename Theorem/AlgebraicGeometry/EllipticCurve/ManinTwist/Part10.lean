@@ -44,6 +44,40 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem cubic_natDegree (W : WeierstrassCurve F) : (cubic W).natDegree = 3 := by
+  unfold cubic
+  compute_degree <;> norm_num
+
+private theorem cubic_pow_card [Finite F] (W : WeierstrassCurve F) :
+    cubic W ^ Nat.card F =
+      X ^ (3 * Nat.card F) + C W.a₂ * X ^ (2 * Nat.card F) +
+        C W.a₄ * X ^ Nat.card F + C W.a₆ := by
+  let _ : Fintype F := Fintype.ofFinite F
+  rw [Nat.card_eq_fintype_card]
+  rw [← FiniteField.Polynomial.expand_card]
+  simp only [cubic, map_add, map_mul, map_pow, Polynomial.expand_X,
+    Polynomial.expand_C]
+  ring
+
+private theorem natDegree_add_le_of_le {p q : F[X]} {n : ℕ}
+    (hp : p.natDegree ≤ n) (hq : q.natDegree ≤ n) :
+    (p + q).natDegree ≤ n :=
+  (Polynomial.natDegree_add_le p q).trans (max_le hp hq)
+
+private theorem intDegree_pow {x : RatFunc F} (hx : x ≠ 0) (n : ℕ) :
+    (x ^ n).intDegree = (n : ℤ) * x.intDegree := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, RatFunc.intDegree_mul (pow_ne_zero n hx) hx, ih]
+    push_cast
+    ring
+
+private theorem algebraMap_frobeniusPolynomial [Finite F] :
+    algebraMap F[X] (RatFunc F) (frobeniusPolynomial : F[X]) =
+      RatFunc.X ^ Nat.card F - RatFunc.X := by
+  simp [frobeniusPolynomial, RatFunc.algebraMap_X]
+
 lemma card_gt_three [Finite F] (hchar : ringChar F ≠ 2)
     (hcard : Nat.card F ≠ 3) : 3 < Nat.card F := by
   obtain ⟨k, hk⟩ := card_odd hchar
@@ -128,7 +162,7 @@ lemma minusOneNumerator_natDegree [Finite F]
             (cubic W ^ ((Nat.card F + 1) / 2)).natDegree :=
           Polynomial.natDegree_C_mul_le _ _
         _ = (Nat.card F + 1) / 2 * 3 := by
-          rw [Polynomial.natDegree_pow, cubic_natDegree]
+          rw [Polynomial.natDegree_pow, cubic_natDegree W]
         _ ≤ 2 * Nat.card F := by omega
     apply natDegree_add_le_of_le
     · simpa only [pow_one] using

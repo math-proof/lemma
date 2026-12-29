@@ -17,11 +17,11 @@ This is the complementary orientation of
 private lemma main
   {n : ℕ}
 -- given
-  (𝔐 : Bool ^ [n, n])
-  (A : ℝ ^ [n, n]) :
+  (𝔐 : Bool ^ (n × n))
+  (A : ℝ ^ (n × n)) :
 -- imply
-  (((A : ℝ* ^ [n, n]) - ((𝟙[n, n] : ℝ* ^ [n, n]) - (𝔐 : ℝ* ^ [n, n])) * ∞).exp) ≈
-    (A : ℝ* ^ [n, n]).exp ⊙ (𝔐 : ℝ* ^ [n, n]) := by
+  (((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝔐 : ℝ* ^ (n × n))) * ∞).exp) ≈
+    (A : ℝ* ^ (n × n)).exp ⊙ (𝔐 : ℝ* ^ (n × n)) := by
 -- proof
   convert XEqExpAdd_MulSub_Get1_InftyOdotExp 𝔐 A using 2
   ext i j

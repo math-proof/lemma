@@ -21,7 +21,7 @@ public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import Theorem.GroupTheory.DicksonPGL2Wild
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/DicksonPGL2Wild.lean -/
 /-

@@ -23,6 +23,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
+@[expose]
 def RowDataRepairHall
     (ends : I → Sym2 W) (m : Finset I) (j k l zero : W) : Prop :=
   ∀ S : Finset (leftRowData ends m j k l zero),

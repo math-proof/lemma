@@ -73,7 +73,7 @@ structure MergeAtSelectedPairCorrectness
     (sortSliceRangeEntries result.state.data left.base
       (left.len.toNat + right.len.toNat)).toList.Perm
         ((mergeAtLeftEntries pre left) ++ (mergeAtRightEntries pre right))
-  frame : SortSlice.EqualOutsideRange pre.data result.state.data left.base
+  frame : EqualOutsideRange pre.data result.state.data left.base
     (left.len.toNat + right.len.toNat)
 
 /-- End-to-end correctness at the public scan/collapse boundary. -/
@@ -88,7 +88,7 @@ structure MergeAtCorrectnessPost
   pendingRunsCorrect : PendingRunsCorrect lt input result.state scanned
   entrySnapshot : EntrySnapshotPermutation source result.state.data
   comparator : result.state.key_compare = occurrenceComparator lt
-  consumedFrame : SortSlice.EqualOutsideRange pre.data result.state.data
+  consumedFrame : EqualOutsideRange pre.data result.state.data
     pre.basekeys scanned
 
 /-- All semantic facts carried from the two `merge_at` gallops to either

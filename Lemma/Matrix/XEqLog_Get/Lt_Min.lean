@@ -12,12 +12,12 @@ private lemma main
   {n : ℕ}
   {i : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : Fin n → ℕ)
   (h₀ : h[i] < (n - i) ⊓ u) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + (((𝟙[n, n] : ℝ* ^ [n, n]).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   have : Fact (n - n ⊓ u + n ⊓ u = n) := ⟨Nat.sub_add_cancel inf_le_left⟩
   have : ∀ i : Fin (n ⊓ u), Fact (n ⊓ u - i + i = n ⊓ u) := fun i => ⟨Nat.sub_add_cancel (le_of_lt i.isLt)⟩
   have : ∀ i : Fin (n - n ⊓ u), Fact (Slice.length ⟨((i.val : ℕ) : ℤ), ((i.val : ℕ) : ℤ) + ((n ⊓ u : ℕ) : ℤ), 1⟩ n = n ⊓ u) := by
@@ -52,11 +52,11 @@ private lemma main
     omega
   have : ∀ i : Fin (n - n ⊓ u), Fact (i + n ⊓ u + (n - i - n ⊓ u) = n) := fun i => ⟨by have hi := i.isLt; omega⟩
   have : ∀ i : Fin (n ⊓ u), Fact (n - n ⊓ u + i + (n ⊓ u - i) = n) := fun i => ⟨by have hi := i.isLt; have hmin : n ⊓ u ≤ n := inf_le_left; omega⟩
-  let z' : ℝ* ^ [n, n ⊓ u] :=
+  let z' : ℝ* ^ (n × n ⊓ u) :=
     (Matrix.vstack
-      ([i < n - n ⊓ u] (((A : ℝ* ^ [n, n])[i]'(by have := i.isLt; omega))[i:i + n ⊓ u] : Fin (n ⊓ u) → ℝ*))
-      ([i < n ⊓ u] ((((A : ℝ* ^ [n, n])[n - n ⊓ u + i]'(by have := i.isLt; have := inf_le_left (a := n) (b := u); omega))[n - n ⊓ u + i:n] : Fin (n ⊓ u - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (n ⊓ u) → ℝ*)) :
-      ℝ* ^ [n, n ⊓ u]) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+      ([i < n - n ⊓ u] (((A : ℝ* ^ (n × n))[i]'(by have := i.isLt; omega))[i:i + n ⊓ u] : Fin (n ⊓ u) → ℝ*))
+      ([i < n ⊓ u] ((((A : ℝ* ^ (n × n))[n - n ⊓ u + i]'(by have := i.isLt; have := inf_le_left (a := n) (b := u); omega))[n - n ⊓ u + i:n] : Fin (n ⊓ u - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (n ⊓ u) → ℝ*)) :
+      ℝ* ^ (n × n ⊓ u)) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : i.val + h[i] < n := by have := h₀; omega
   have : h[i] < n ⊓ u := by have := h₀; omega
   Log.log z[i][i + h[i]] ≈ z'[i][h[i]] := by
@@ -70,7 +70,7 @@ private lemma main
     (Matrix.vstack
       ([t < n - n ⊓ u] ((0 : Fin t → ℝ*) ++ ((z'[t]'(by omega)).exp : Fin (n ⊓ u) → ℝ*) ++ (0 : Fin (n - t - n ⊓ u) → ℝ*) : Fin n → ℝ*))
       ([t < n ⊓ u] ((0 : Fin (n - n ⊓ u + t) → ℝ*) ++ ((z'[n - n ⊓ u + t]'(by omega))[:n ⊓ u - t].exp : Fin (n ⊓ u - t) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) :=
+      ℝ* ^ (n × n)) :=
     XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle (u := u) A
   have he : z i j ≈ Hyperreal.exp (z' i q) := by
     refine (hb i j).trans (XEq.of.Eq ?_)
@@ -140,7 +140,7 @@ private lemma main
          rfl)
       try rfl
   have hr : z' i q = ((A i j - Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : ℝ*) := by
-    have sub_get (M : ℝ* ^ [n, n ⊓ u]) (v : Fin n → Fin 1 → ℝ*) :
+    have sub_get (M : ℝ* ^ (n × n ⊓ u)) (v : Fin n → Fin 1 → ℝ*) :
       (M - v) i q = M i q - v i 0 := rfl
     have htr (v : Fin n → ℝ*) : (((v : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ) i 0 = v i := rfl
     unfold z'
@@ -217,12 +217,12 @@ private lemma tf
   {n : ℕ}
   {i : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : Fin n → ℕ)
   (h₀ : h[i] < (n - i) ⊓ u) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + (((𝟙[n, n] : ℝ* ^ [n, n]).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   have : Fact (n - (u ⊓ n - 1) + (u ⊓ n - 1) = n) := ⟨by omega⟩
   have : ∀ i : Fin (n - (u ⊓ n - 1)), Fact (Slice.length ⟨i.val, ↑(i.val + u ⊓ n), 1⟩ n = u ⊓ n) := by
     intro i
@@ -242,10 +242,10 @@ private lemma tf
     refine ⟨?_⟩
     rw [LengthSlice.eq.SubMin]
     omega
-  let z' : ℝ* ^ [n, u ⊓ n] :=
+  let z' : ℝ* ^ (n × u ⊓ n) :=
     (Matrix.vstack
-      ([i < n - (u ⊓ n - 1)] (((A : ℝ* ^ [n, n])[i]'(by have := i.isLt; omega))[i:(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
-      ([i < u ⊓ n - 1] ((((A : ℝ* ^ [n, n])[n - (u ⊓ n - 1) + i]'(by have := i.isLt; omega))[(n - (u ⊓ n - 1) + i : ℕ):n] : Fin (u ⊓ n - 1 - i) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ [n, u ⊓ n]) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+      ([i < n - (u ⊓ n - 1)] (((A : ℝ* ^ (n × n))[i]'(by have := i.isLt; omega))[i:(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
+      ([i < u ⊓ n - 1] ((((A : ℝ* ^ (n × n))[n - (u ⊓ n - 1) + i]'(by have := i.isLt; omega))[(n - (u ⊓ n - 1) + i : ℕ):n] : Fin (u ⊓ n - 1 - i) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : i.val + h[i] < n := by have := h₀; omega
   have : h[i] < u ⊓ n := by have := h₀; omega
   Log.log z[i][i + h[i]] ≈ z'[i][h[i]] := by
@@ -259,7 +259,7 @@ private lemma tf
     (Matrix.vstack
       ([t < n - (u ⊓ n - 1)] ((0 : Fin t → ℝ*) ++ ((z'[t]'(by omega)).exp : Fin (u ⊓ n) → ℝ*) ++ (0 : Fin (n - t - u ⊓ n) → ℝ*) : Fin n → ℝ*))
       ([t < u ⊓ n - 1] ((0 : Fin (n - (u ⊓ n - 1) + t) → ℝ*) ++ ((z'[n - (u ⊓ n - 1) + t]'(by omega))[(0 : ℕ):(u ⊓ n - 1 - t : ℕ)].exp : Fin (u ⊓ n - 1 - t) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) :=
+      ℝ* ^ (n × n)) :=
     XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle_tf (u := u) A
   have he : z i j ≈ Hyperreal.exp (z' i q) := by
     refine (hb i j).trans (XEq.of.Eq ?_)
@@ -281,7 +281,7 @@ private lemma tf
       all_goals try (erw [LengthSlice.eq.SubMin]; simp only [Nat.sub_zero]; omega)
       rfl
   have hr : z' i q = ((A i j - Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : ℝ*) := by
-    have sub_get (M : ℝ* ^ [n, u ⊓ n]) (v : Fin n → Fin 1 → ℝ*) :
+    have sub_get (M : ℝ* ^ (n × u ⊓ n)) (v : Fin n → Fin 1 → ℝ*) :
       (M - v) i q = M i q - v i 0 := rfl
     have htr (v : Fin n → ℝ*) : (((v : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ) i 0 = v i := rfl
     unfold z'

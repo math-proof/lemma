@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Select
 open Bool List
 
 
@@ -18,6 +18,23 @@ private lemma simp
   apply SEqCast.of.SEq.Eq (List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp h i.isLt)
   rfl
 
+@[path]
+private lemma ndarray_simp
+  {s : List ℕ}
+-- given
+  (h : s.length > d)
+  (X : NDArray α s)
+  (i : Fin s[d]) :
+-- imply
+  Function.SEq (X.select ⟨d, h⟩ i).data
+    (Function.flatten (Function.getSliceFin (Function.splitAt X.data (d + 1))
+      ⟨i, (s.take (d + 1)).prod, s[d]⟩)) := by
+-- proof
+  refine ⟨?_, ?_⟩
+  · exact (List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp h i.isLt).symm
+  ·
+    unfold NDArray.select
+    exact cast_heq _ _
 
 @[path]
 private lemma main
@@ -31,6 +48,20 @@ private lemma main
 -- proof
   apply simp
 
+@[path]
+private lemma ndarray
+  {s : List ℕ}
+-- given
+  (h : s.length > d)
+  (X : NDArray α s)
+  (i : Fin s[d]) :
+-- imply
+  Function.SEq (X.select ⟨d, h⟩ i).data
+    (Function.flatten (Function.getSliceFin (Function.splitAt X.data (d + 1))
+      ⟨i, (s.take (d + 1)).prod, s[d]⟩)) := by
+-- proof
+  apply ndarray_simp
+
 
 -- created on 2025-11-10
--- updated on 2026-10-26
+-- updated on 2026-12-28

@@ -3,6 +3,9 @@
 module
 
 public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
+public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety
+public import Structure.CPythonListsort.Code.Assembly.FoundNewRunSafety
+public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Def.CPythonListsort.Code.Correctness.MergeAtCorrectness.Part2
 /-!
 # Functional correctness of `found_new_run`
@@ -19,6 +22,8 @@ public section
 
 namespace CPythonListsort
 
+open FoundNewRunStableFrame
+
 universe u v
 
 variable {α : Type u} {ν : Type v}
@@ -32,7 +37,7 @@ structure FoundNewRunSemanticPost
   pendingRunsCorrect : PendingRunsCorrect lt input result.state scanned
   entrySnapshot : EntrySnapshotPermutation source result.state.data
   comparator : result.state.key_compare = occurrenceComparator lt
-  consumedFrame : SortSlice.EqualOutsideRange pre.data result.state.data
+  consumedFrame : EqualOutsideRange pre.data result.state.data
     pre.basekeys scanned
 
 /-- End-to-end functional certificate for one admitted `found_new_run` call. -/
@@ -45,7 +50,7 @@ structure FoundNewRunCorrectnessPost
   pendingRunsCorrect : PendingRunsCorrect lt input result.state scanned
   entrySnapshot : EntrySnapshotPermutation source result.state.data
   comparator : result.state.key_compare = occurrenceComparator lt
-  consumedFrame : SortSlice.EqualOutsideRange pre.data result.state.data
+  consumedFrame : EqualOutsideRange pre.data result.state.data
     pre.basekeys scanned
 
 end CPythonListsort

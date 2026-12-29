@@ -1,12 +1,12 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-定义：[旋转矩阵](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，相对：[softmax](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)，配对：[内积](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)，布局：[共轭](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)，实现：[kernel](?lemma=Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend)，加法：[群律](?lemma=Real.Mul_Rotary.eq.RotaryAdd)，正交：[单位阵](?lemma=Matrix.MulT_Rotary.eq.Eye)
+定义：[旋转矩阵](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，相对：[softmax](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)，三维 RoPE：[对半布局](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary3d) 与 [交错布局](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary%273d)，配对：[内积](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)，布局：[共轭](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)，实现：[kernel](?lemma=Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend)，加法：[群律](?lemma=Real.Mul_Rotary.eq.RotaryAdd)，正交：[单位阵](?lemma=Matrix.MulT_Rotary.eq.Eye)
 
 # 摘要
 
 旋转位置编码（RoPE）用二维平面上的旋转把 token 下标写进 query 与 key。使其有用的恒等式——kernel 求值、正交、角度相加、以及注意力化到相对偏移——本身是标准的，但通常只对 \(2\times 2\) 块或固定几何频率写出，且未经机器检验。
 
-我们在 `lemma` 库中用 Lean 4 展开一维与二维 RoPE。对任意角向量 \(\alpha\in\mathbb{R}^{d}\)（此处 \(d\) 已是半维）定义两个矩阵 \(\mathrm{R}(\alpha),\mathrm{R}'(\alpha)\in\mathbb{R}^{(d+d)\times(d+d)}\)。不带撇的是 Hugging Face Transformers 的奇偶对半布局[[3]](https://github.com/huggingface/transformers/blob/main/docs/source/en/internal/rope_utils.md)；带撇的是苏剑林等原文的交错块对角布局[[1]](https://arxiv.org/abs/2104.09864)。二者被固定的奇偶聚集 \(\boldsymbol{P}\) 共轭：\(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，且逐元 \(\mathrm{R}'(\alpha)_{i,j}=\mathrm{R}(\alpha)_{i^{\mathrm{toSplit}},j^{\mathrm{toSplit}}}\)。
+我们在 `lemma` 库中用 Lean 4 展开一维、二维与三维 RoPE。对任意角向量 \(\alpha\in\mathbb{R}^{d}\)（此处 \(d\) 已是半维）定义两个矩阵 \(\mathrm{R}(\alpha),\mathrm{R}'(\alpha)\in\mathbb{R}^{(d+d)\times(d+d)}\)。不带撇的是 Hugging Face Transformers 的奇偶对半布局[[3]](https://github.com/huggingface/transformers/blob/main/docs/source/en/internal/rope_utils.md)；带撇的是苏剑林等原文的交错块对角布局[[1]](https://arxiv.org/abs/2104.09864)。二者被固定的奇偶聚集 \(\boldsymbol{P}\) 共轭：\(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，且逐元 \(\mathrm{R}'(\alpha)_{i,j}=\mathrm{R}(\alpha)_{i^{\mathrm{toSplit}},j^{\mathrm{toSplit}}}\)。
 
 我们给出如下机器检验结果：实现公式 \(\mathrm{R}(\alpha)\,x=x\odot\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)+((-x_{1})\mathbin{+\mkern-4mu+}x_{0})\odot\sin(\alpha\mathbin{+\mkern-4mu+}\alpha)\)；正交 \(\mathrm{R}(\alpha)^{\top}\mathrm{R}(\alpha)=I_{d+d}\) 与 \(\mathrm{R}(-\alpha)=\mathrm{R}(\alpha)^{\top}\)；自由角群律 \(\mathrm{R}(\alpha)\mathrm{R}(\beta)=\mathrm{R}(\alpha+\beta)\)；RoFormer 配对 \((\mathrm{R}(\alpha)\,q)^{\top}(\mathrm{R}(\beta)\,k)=q^{\top}\mathrm{R}(\beta-\alpha)\,k\)；撇号布局上同样的转置积 \(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)；以及在线性假设 \(\theta_{i}=i\,\tau\) 下，softmax 注意力的相对形式——每个未归一化权重只依赖 \(\mathrm{R}(\theta_{k}-\theta_{i})\)，并可改写为 \(\mathrm{R}(\theta_{k-i})\) 或 \(\mathrm{R}(\theta_{i-k})^{\top}\)。交互陈述见 [lemma.cn](http://www.lemma.cn/)。
 
@@ -39,7 +39,7 @@ Transformer 需要次序的表示[[4]](https://arxiv.org/abs/1706.03762)。旋�
 
 `rotaryMatrix` 是 Hugging Face 对半矩阵，`rotaryMatrix'` 是苏剑林等的原文交错矩阵。\(\mathrm{R}\) 不内建任何频率表。几何 RoPE 角 \(\theta_{i,p}=\lambda\,i/b^{p/d}\) 只在后文出现，且只作为常频率向量 \(\tau\in\mathbb{R}^{d}\) 的特例 \(\theta_{i}=i\,\tau\)。相对下标所需的算术仅此；YaRN 式缩放及其他学得或插值频率[[9]](https://arxiv.org/abs/2309.00071) 是同一条引理换一个 \(\tau\)。
 
-**贡献。** 下列一维与二维 RoPE 事实均经机器检验。每个公开名是库中的模块路径；路径即陈述。
+**贡献。** 下列一维、二维与三维 RoPE 事实均经机器检验。每个公开名是库中的模块路径；路径即陈述。
 
 1. **两种布局。** [Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1) 是 Hugging Face 的 `rotate_half`；[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary) 是 RoFormer 矩阵。二者被奇偶聚集 \(\boldsymbol{P}=\mathrm{interleave}\,d\) 共轭：[Matrix.Rotary%27.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary) 陈述 \(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary) 陈述逐元形式。
 2. **实现。** [Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend](?lemma=Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend)：Hugging Face 矩阵上的 kernel 公式。
@@ -48,6 +48,7 @@ Transformer 需要次序的表示[[4]](https://arxiv.org/abs/1706.03762)。旋�
 5. **配对。** [DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)：自由角上的 RoFormer 配对（矩阵版）。RoFormer 布局上同样的转置积是 [Matrix.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27Sub)：\(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)。
 6. **相对注意力。** [Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)：对每个 query、key 作用 \(\mathrm{R}(\theta_{i})\) 后，未归一化权重依赖 \(\mathrm{R}(\theta_{k}-\theta_{i})\)；在 \(\theta_{i}=i\,\tau\) 下该矩阵为 \(\mathrm{R}(\theta_{k-i})\) 或 \(\mathrm{R}(\theta_{i-k})^{\top}\)。
 7. **二维网格。** 同一模块还证明了两种布局上的网格版本（定理 8.5）：位于第 \(r_{i}\) 行、第 \(c_{i}\) 列的 token 由两轴频率表拼成的块旋转作用，两 token 之间的权重只依赖行差与列差。
+8. **三维网格。** 定理 8.6 将两种布局的相对位置公式推广到三轴坐标。固定 query 和 key 后，旋转对打分的影响只取决于三个坐标差。
 
 数学并不新。这里打包的是一对形式对象——RoFormer 矩阵与 Hugging Face 矩阵——二者之间已检验的共轭、不强于下标线性的频率假设，以及从 Hugging Face 定义到 softmax 恒等式的完整链条。
 
@@ -482,12 +483,33 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 于是 token \(i,j\) 之间的权重只依赖行差 \(r_{j}-r_{i}\) 与列差 \(c_{j}-c_{i}\)，与这一对落在网格何处无关。两个差都非负时，\(\Delta_{\mathrm{R}}(i,j)\) 就是差分处的网格旋转（[Matrix.MulT_Get.eq.Get_Sub.Ge.Ge](?lemma=Matrix.MulT_Get.eq.Get_Sub.Ge.Ge)）。与定理 8.4 一样，Lean 陈述不含温度因子：应用时传入 \(Q/\sqrt{d^{r}+d^{c}}\)，把缩放吸收进 query。
 
+## 8.5 三维 RoPE
+
+对视频中的 token，可以用 \(r_i,c_i,z_i\) 分别表示行、列和帧序号。每个轴都有自己的频率向量 \(\tau^r,\tau^c,\tau^z\)，长度分别为 \(d^r,d^c,d^z\)。将三组角度依次拼接，得到
+
+\[
+\alpha_i=(r_i\tau^r)\mathbin{+\mkern-4mu+}(c_i\tau^c)\mathbin{+\mkern-4mu+}(z_i\tau^z).
+\]
+
+**定理 8.6**（三维相对 softmax，[对半布局](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary3d) 与 [交错布局](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary%273d)）。令 \(D=d^r+d^c+d^z\)，取 \(Q,K,V\in\mathbb{R}^{n\times 2D}\)。在选定的布局下，记 \(R_i=\mathrm{R}(\alpha_i)\)，查询向量已吸收缩放因子。由旋转配对恒等式，
+
+\[
+\begin{aligned}
+s_{ij}&=(R_i Q_i)^\top(R_j K_j)
+       = Q_i^\top \mathrm{R}(\alpha_j-\alpha_i)K_j,\\
+Y_i&=\frac{\sum_j e^{s_{ij}} V_j}{\sum_j e^{s_{ij}}}.
+\end{aligned}
+\]
+
+这里的角度差由 \((r_j-r_i)\tau^r\)、\((c_j-c_i)\tau^c\) 和 \((z_j-z_i)\tau^z\) 拼接而成。Lean 将相对旋转写成三个轴向旋转的乘积。每个轴按坐标差的绝对值取旋转，再按差的符号取正一次幂、单位矩阵或逆矩阵。例如，两个 token 位于同一行、同一列时，只有帧差影响相对旋转。
+
 # 9 形式化工件
 
 已完成陈述的交互可视化：
 
 - 相对 softmax：[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)
 - 二维相对 softmax：[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary2d](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary2d) 与 [rotary'2d](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary%272d)
+- 三维相对 softmax：[对半布局](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary3d) 与 [交错布局](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary%273d)
 - RoFormer 配对：[DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)
 - 共轭 \(R'=P^{\top}RP\)：[Matrix.Rotary%27.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)
 - Hugging Face 矩阵：[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)
@@ -512,11 +534,11 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 **频率。** 定义 8.2 对引理 8.3 充分，且严格弱于古典几何表。它并非必要：任何满足 \(\theta_{k}-\theta_{t}\equiv\theta_{k-t}\pmod{2\pi}\) 的 \(\theta\) 给出同一 \(\mathrm{R}\)。
 
-**二维与多模态 RoPE。** 轴向或多轴旋转嵌入在若干下标流上复用定义 4.1。加法与正交定理对每一流原样适用；相对下标引理需要每轴一条线性假设。包装留给后文。
+**多轴 RoPE。** 定理 8.5 和 8.6 分别处理二维和三维网格。每个轴都采用线性角度表，各轴可选用不同的频率和维数。
 
 # 11 结语
 
-RoPE 的代数骨架，是关于平面旋转块矩阵的少数几条恒等式，布局可以是 Hugging Face 对半，也可以是苏剑林等的交错。我们在 Lean 4 中陈述了这两种矩阵，证明它们被固定的奇偶聚集共轭，并在两种布局上证明了 kernel 求值、自由角的正交与加法群律、RoFormer 配对，以及线性频率假设下 softmax 注意力的相对偏移形式。二维网格情形按轴逐块复用同一批恒等式。引言中点名的模块即该发展的公开接口。
+RoPE 的代数骨架，是关于平面旋转块矩阵的少数几条恒等式，布局可以是 Hugging Face 对半，也可以是苏剑林等的交错。我们在 Lean 4 中陈述了这两种矩阵，证明它们被固定的奇偶聚集共轭，并在两种布局上证明了 kernel 求值、自由角的正交与加法群律、RoFormer 配对，以及线性频率假设下 softmax 注意力的相对偏移形式。二维和三维网格情形按轴逐块复用同一批恒等式。引言中点名的模块即该发展的公开接口。
 
 # 参考文献
 

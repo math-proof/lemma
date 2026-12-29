@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialCellularRibbonDuality.Part2
-public import Instance.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part2
+public import Instance.Fintype.FiniteCRSFWitness
 
 
 public section

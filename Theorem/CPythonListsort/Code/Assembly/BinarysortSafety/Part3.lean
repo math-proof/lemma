@@ -1,5 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/BinarysortSafety.lean -/
 module
+import all Theorem.CPythonListsort.Code.Assembly.BinarysortSafety.Part2
+import all Lemma.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.Binarysort.Part3
@@ -27,12 +29,99 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 
 variable {κ : Type u} {ν : Type v}
 
 namespace BinarysortTraceSafe
+
+private theorem valuesRead_safe (slice : SortSlice κ ν) (index : Int)
+    (hindex : SortSlice.IndexInBounds slice index) :
+    BinarysortTraceSafe (TraceResult.sortSliceValuesRead? slice index) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceValuesRead, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceValuesRead, AccessTrace.singletonAccess]
+  · rw [TraceResult.trace_sortSliceValuesRead]
+    simpa [AccessTrace.allAccessesInBounds, AccessTrace.singletonAccess,
+      AccessEvent.InBounds, SortSlice.IndexInBounds] using hindex
+  · simp [TraceResult.trace_sortSliceValuesRead,
+      AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+      AccessEvent.TempPayloadLive]
+
+private theorem keysWrite_safe (slice : SortSlice κ ν) (index : Int)
+    (entry : SortSliceEntry κ ν)
+    (hindex : SortSlice.IndexInBounds slice index) :
+    BinarysortTraceSafe (TraceResult.sortSliceKeysWrite? slice index entry) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceKeysWrite, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceKeysWrite, AccessTrace.singletonAccess]
+  · rw [TraceResult.trace_sortSliceKeysWrite]
+    simpa [AccessTrace.allAccessesInBounds, AccessTrace.singletonAccess,
+      AccessEvent.InBounds, SortSlice.IndexInBounds] using hindex
+  · simp [TraceResult.trace_sortSliceKeysWrite,
+      AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+      AccessEvent.TempPayloadLive]
+
+private theorem valuesWrite_safe (slice : SortSlice κ ν) (index : Int)
+    (entry : SortSliceEntry κ ν)
+    (hindex : SortSlice.IndexInBounds slice index) :
+    BinarysortTraceSafe (TraceResult.sortSliceValuesWrite? slice index entry) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceValuesWrite, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceValuesWrite, AccessTrace.singletonAccess]
+  · rw [TraceResult.trace_sortSliceValuesWrite]
+    simpa [AccessTrace.allAccessesInBounds, AccessTrace.singletonAccess,
+      AccessEvent.InBounds, SortSlice.IndexInBounds] using hindex
+  · simp [TraceResult.trace_sortSliceValuesWrite,
+      AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+      AccessEvent.TempPayloadLive]
+
+private theorem shiftSourceRange
+    (slice : SortSlice κ ν) (base : Int) (n ok position : Nat)
+    (hrange : SortSlice.RangeInBounds slice base n)
+    (hposition : position ≤ ok) (hok : ok ≤ n) :
+    SortSlice.RangeInBounds slice (base + Int.ofNat position)
+      (ok - position) := by
+  rcases hrange with ⟨hbase, hend⟩
+  constructor
+  · exact add_nonneg hbase (Int.natCast_nonneg _)
+  · have hsumNat : position + (ok - position) = ok :=
+      Nat.add_sub_of_le hposition
+    have hsumInt :
+        Int.ofNat position + Int.ofNat (ok - position) = Int.ofNat ok := by
+      simpa using congrArg Int.ofNat hsumNat
+    have hokn : Int.ofNat ok ≤ Int.ofNat n := (Int.ofNat_le).2 hok
+    calc
+      base + Int.ofNat position + Int.ofNat (ok - position) =
+          base + Int.ofNat ok := by rw [add_assoc, hsumInt]
+      _ ≤ base + Int.ofNat n := by
+        simpa [add_comm] using add_le_add_left hokn base
+      _ ≤ Int.ofNat slice.entries.size := hend
+
+private theorem shiftDestinationRange
+    (slice : SortSlice κ ν) (base : Int) (n ok position : Nat)
+    (hrange : SortSlice.RangeInBounds slice base n)
+    (hposition : position ≤ ok) (hok : ok < n) :
+    SortSlice.RangeInBounds slice (base + Int.ofNat (position + 1))
+      (ok - position) := by
+  rcases hrange with ⟨hbase, hend⟩
+  constructor
+  · exact add_nonneg hbase (Int.natCast_nonneg _)
+  · have hsumNat : position + 1 + (ok - position) = ok + 1 := by omega
+    have hsumInt :
+        Int.ofNat (position + 1) + Int.ofNat (ok - position) =
+          Int.ofNat (ok + 1) := by
+      simpa using congrArg Int.ofNat hsumNat
+    have hokn : Int.ofNat (ok + 1) ≤ Int.ofNat n :=
+      (Int.ofNat_le).2 (Nat.succ_le_iff.mpr hok)
+    calc
+      base + Int.ofNat (position + 1) + Int.ofNat (ok - position) =
+          base + Int.ofNat (ok + 1) := by rw [add_assoc, hsumInt]
+      _ ≤ base + Int.ofNat n := by
+        simpa [add_comm] using add_le_add_left hokn base
+      _ ≤ Int.ofNat slice.entries.size := hend
 
 /-- The right-to-left shift and both insertion writes are safe whenever the
 pivot and insertion position come from the current sorted prefix. -/
@@ -66,6 +155,10 @@ theorem binarysortShiftInsertTraced_safe
       SortSlice.memmoveBackward? count slice dst src = some keyShifted := by
     rw [← SortSlice.erase_memmoveBackwardKeysTraced]
     exact hkeyShift
+  have hmove : slice.memmove? dst src count = some keyShifted := by
+    rw [show slice.memmove? dst src count = SortSlice.memmoveBackward? count slice dst src by
+      simp [dst, src, SortSlice.memmove?, SortSlice.memmoveDirection]]
+    exact hkeyMove
   have hkeyShiftMode :
       SortSlice.ValuesModeInvariant valuesPresent keyShifted :=
     hmode.memmoveBackward_preserved_of_eq_some count hkeyMove
@@ -78,7 +171,7 @@ theorem binarysortShiftInsertTraced_safe
         some keyResult := by
     change (TraceResult.sortSliceKeysWrite? keyShifted insertIndex pivot).erase =
       some keyResult
-    simpa using hkeyWriteRaw
+    exact TraceResult.erase_sortSliceKeysWrite.trans hkeyWriteRaw
   have hkeyWriteSafe := keysWrite_safe keyShifted insertIndex pivot hinsertShifted
   have hkeyPhaseSafe : BinarysortTraceSafe
       ((SortSlice.memmoveBackwardKeysTraced? count slice dst src).bind
@@ -136,9 +229,11 @@ theorem binarysortShiftInsertTraced_safe
           traceSafe := by
             simpa [binarysortShiftInsertTraced?, count, dst, src, insertIndex]
               using hfalseSafe
-          exactErasure :=
-            erase_binarysortShiftInsertTraced_of_pivot false slice base ok position
-              pivot hpivot
+          exactErasure := by
+            refine Eq.trans (b := some keyResult) ?_ ?_
+            · exact hfalseResult
+            · rw [hmove]
+              exact hkeyWriteRaw.symm
           valuesMode := hkeyResultMode
           entriesSize := hkeyResultSize
           range := hkeyResultRange }
@@ -151,7 +246,7 @@ theorem binarysortShiftInsertTraced_safe
             (base + Int.ofNat ok)).result = some pivot := by
         change (TraceResult.sortSliceValuesRead? slice
           (base + Int.ofNat ok)).erase = some pivot
-        simpa using hpivot
+        exact TraceResult.erase_sortSliceValuesRead.trans hpivot
       have hvalueReadSafe := valuesRead_safe slice
         (base + Int.ofNat ok) hpivotIndex
       have hvalueShift :
@@ -174,7 +269,7 @@ theorem binarysortShiftInsertTraced_safe
         change
           (TraceResult.sortSliceValuesWrite? keyShifted insertIndex pivot).erase =
             some keyResult
-        simpa using hkeyWriteRaw
+        exact TraceResult.erase_sortSliceValuesWrite.trans hkeyWriteRaw
       have hvalueWriteSafe :=
         valuesWrite_safe keyShifted insertIndex pivot hinsertShifted
       have hvalueTailSafe : BinarysortTraceSafe
@@ -253,9 +348,11 @@ theorem binarysortShiftInsertTraced_safe
           traceSafe := by
             simpa [binarysortShiftInsertTraced?, count, dst, src, insertIndex]
               using hfullSafe
-          exactErasure :=
-            erase_binarysortShiftInsertTraced_of_pivot true slice base ok position
-              pivot hpivot
+          exactErasure := by
+            refine Eq.trans (b := some keyResult) ?_ ?_
+            · exact hfullResult
+            · rw [hmove]
+              exact hkeyWriteRaw.symm
           valuesMode := hkeyResultMode
           entriesSize := hkeyResultSize
           range := hkeyResultRange }

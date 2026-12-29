@@ -1,7 +1,7 @@
 import Def.Function.Type
 import Lemma.Matrix.BandPartGet1.eq.Stack_ToNatAnd_Dvd_AddSub
 import Lemma.Rat.LeCeil_Floor.is.Any_And_Dvd_AddSub
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix Rat Set
 
 
@@ -23,7 +23,7 @@ private lemma main
   {m l u : ℕ}
   {i : Fin m} :
 -- imply
-  0 < ((𝟙[m, n] : α ^ [m, n]).band_part l u d i).sum ↔
+  0 < ((𝟙[m, n] : α ^ (m × n)).band_part l u d i).sum ↔
     ⌈((↑(i - l) : ℤ) - ((i : ℤ) - l)) / (d : ℚ)⌉ ≤
       ⌊((↑((n - 1) ⊓ (i + u)) : ℤ) - ((i : ℤ) - l)) / (d : ℚ)⌋ := by
 -- proof

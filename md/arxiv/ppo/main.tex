@@ -55,14 +55,13 @@ HMM identity:
 \href{http://www.lemma.cn/lean/?lemma=Random.Sum_Mul_ProbCond.eq.Prob.of.IsDiscreteHMM}{$\sum_a\text{fwd}\cdot\text{bwd}$},
 \quad
 Bellman:
-\href{http://www.lemma.cn/lean/?lemma=Random.MEq_Expect.MEq_Expect.MEq_Expect.of.All_MEq_Expect.All_MEq_Expect.CondIndep_Joint.GtInftySup.All_MeasurableJoint.In_Ico}{general},
-\href{http://www.lemma.cn/lean/?lemma=Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico}{cont.\ action},
+\href{http://www.lemma.cn/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01}{Lean~4},
 \quad
 REINFORCE:
 \href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico}{Lean~4}\\[0.25em]
 Unbiased advantage estimate:
 \href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico\#advantage}{Lean~4},
-\quad
+\\[0.25em]
 generalized advantage estimate:
 \href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico}{discrete},
 \href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.Any_And_All_IntegrableMeasureAndGtInftySup.All_Differentiable_Prob.All_NeDens_0.All_Eq_JointDens.AbsContJointAS.AbsContStateMarginal.IsPolicyTrajectory.Subset_Ico}{continuous}}
@@ -86,7 +85,7 @@ For reinforcement learning we formalize a discounted Markov decision process (MD
 Sequence labeling with a linear-chain CRF~\cite{lafferty2001crf,sutton2012crf} and reinforcement learning from human feedback with PPO~\cite{schulman2017ppo,ziegler2019finetuning,ouyang2022instructgpt} are usually taught in different chapters.
 The first is supervised: an observed sentence $x$ is mapped to a tag sequence $y$ of the same length by maximizing $\log p(y\mid x)$.
 The second is a reinforcement-learning algorithm: a language model generates tokens, a scalar reward judges the finished text, and the policy is updated by a clipped policy-gradient step.
-This paper is about what they share, seen through what we have been able to prove in Lean~4~\cite{moura2021lean4} on top of mathlib~\cite{mathlib2020,mathlib}, in the \texttt{lemma} library~\cite{lemma_repo}.
+This paper is about what they share, seen through what we have been able to prove in Lean~4~\cite{moura2021lean4} on top of mathlib~\cite{mathlib2020,mathlib}, in the \texttt{lemma} library.
 
 \paragraph{Three core topics.}
 The paper is organized around three results, each with its own section and its own Lean statements.
@@ -111,7 +110,7 @@ Second, when each step factor sums to one, $\sum_a p(a)=1$ implies $\E_{a\sim p}
 \paragraph{Contributions.}
 \begin{enumerate}[leftmargin=1.6em,itemsep=0.25em]
   \item CRF propagation (Sections~\ref{sec:markov} and~\ref{sec:crf}): the log-score \lmod{crf.markov.logits}{Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log} and \lmod{crf.logits}{Tensor.Imp.of.Eq}, the forward recursion with $-\log p(y\mid x)=\log Z-\text{score}$, \lmod{CRF loss function}{Random.All_Eq_AddLogSumExpAdd.All_EqNegLogProb.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM}, the Viterbi value recursion \lmod{crf.viterbi}{Random.All_Eq_Add_MaxAdd.EqMax_ProbJoint.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM}, and the HMM identity \lmod{hmm_identity}{Random.Sum_Mul_ProbCond.eq.Prob.of.IsDiscreteHMM} for a discrete hidden Markov model.
-  \item The Bellman equation \lmod{Bellman}{Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico} on a trajectory-level MDP whose trajectory law has a proved Markov property (\lmod{joint_succ}{Random.Map}, \lmod{hist_step}{Random.Integral.of.All_LeNorm.StronglyMeasurable.history}) (Section~\ref{sec:bellman}).
+  \item The Bellman equation \lmod{Bellman}{Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01} on a trajectory-level MDP whose trajectory law has a proved Markov property (\lmod{joint_succ}{Random.Map_Fun.eq.KOTimesMap_Fun}, \lmod{hist_step}{Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable}) (Section~\ref{sec:bellman}).
   \item The policy gradient theorem by induction on the horizon, in truncated, action-value and REINFORCE form (\lmod{policy_gradient_theorem}{Tensor.Eq.Dot.Grad.Expect.of.Eq_Conditioned.GtInftySup.policy_gradient_theorem}), the unbiased advantage estimate \lmod{unbiased_advantage_estimate}{Tensor.EqDot_GradExpect.of.Eq_Conditioned.Eq_Expect.All_Differentiable_Prob.GtInftySup.unbiased_advantage_estimate} and GAE with the exact value function for all $\lambda\in[0,1]$, \lmod{generalized_advantage_estimate}{Tensor.EqDot_GradExpect.of.Eq_Conditioned.Eq_Expect.All_Differentiable_Prob.GtInftySup.generalized_advantage_estimate}, with its weighted-average form (Section~\ref{sec:pg}).
   \item Two comparison tables (Section~\ref{sec:tables}).
 \end{enumerate}
@@ -141,7 +140,7 @@ Standard references for finite MDPs are Puterman~\cite{puterman1994markov} and S
 \paragraph{Formalizations.}
 CertRL~\cite{vajjha2021certrl} formalizes convergence of value and policy iteration in Coq, and Chevallier and Fleuriot~\cite{chevallier2021isabelle} formalize finite MDPs with rewards in Isabelle/HOL, including the Bellman equation, the existence of an optimal policy for $\gamma<1$, and value and policy iteration; neither treats policy gradients.
 In Lean~4, TorchLean~\cite{torchlean} proves structural and dynamic-programming facts about MDPs and Bellman operators and contains policy-gradient and PPO training code, but no policy gradient theorem.
-Closest to Section~\ref{sec:pg} is the \texttt{PolicyGradient} module of Zhang's \texttt{rl-theory-in-lean}~\cite{zhang2026pg}, an experimental, largely machine-generated development (its commits are co-authored with an AI assistant) that was committed in March 2026 and later withdrawn from the project's main branch; it remains accessible at the cited commit.
+Closest to Section~\ref{sec:pg} is the \texttt{PolicyGradient} module of Zhang's \texttt{rl-theory-in-lean}~\cite{zhang2026pg}.
 For finite state and action spaces and a policy with finitely many real parameters it proves the occupancy-measure form
 $\grad J(\theta)=(1-\gamma)^{-1}\sum_{s,a}d^{\pi_\theta}(s)\,\pi_\theta(a\mid s)\,Q^{\pi_\theta}(s,a)\,\grad\log\pi_\theta(a\mid s)$
 via a Banach fixed point and a Neumann series, requires a strictly positive policy, and has no trajectories, returns or advantages.
@@ -177,7 +176,7 @@ The renderer of lemma.cn typesets every statement in \LaTeX{} and colours identi
 We use the same convention: $\sv_t,\av_t,\rw_t$ are red, $s_t,a_t,x,u,y$ are values, and $V_t(\ra{s}_t)$ is a function of the state evaluated along the trajectory.
 
 \paragraph{Conditioning at null events and limits.}
-Because $\mu[\,\cdot\mid B]=\mu(B)^{-1}\mu|_B$ is the zero measure when $\mu(B)=0$, a conditional expectation at an unreachable state is $0$; hypotheses on value functions are therefore restricted to \emph{reachable} values $s_t$, those with $\Prb_\theta(\sv_t=s_t)\ne0$.
+For an event $B$ with $\mu(B)=0$, the conditional measure $\mu[\,\cdot\mid B]=\mu(B)^{-1}\mu|_B$ in Lean is the zero measure, so integration against it gives zero. Conditional expectation given a random variable is unique only up to almost-sure equality. The Bellman equations in Section~\ref{sec:bellmaneq} use this latter notion.
 Infinite sums are Lean's \texttt{tsum} ($\tsum$, the sum of a summable family and $0$ otherwise), and every limit is an explicit \texttt{Filter.Tendsto} statement.
 The only limit lemma we state is the following, used for the remainder of the truncated policy gradient (Section~\ref{sec:pg}).
 
@@ -315,18 +314,18 @@ This is the MDP counterpart of the CRF score of Theorem~\ref{thm:logits}; Lean u
 
 \paragraph{The Markov property is a theorem here.}
 Here the Markov property of $\Prb_\theta$ is not assumed but proved from the construction.
-The trajectory lemmas include \lmod{joint_succ}{Random.Map}: the law of $(\omega_t,\omega_{t+1})$ is the law of $\omega_t$ composed with the kernel $K_\theta$, and \lmod{hist_step}{Random.Integral.of.All_LeNorm.StronglyMeasurable.history}: for a bounded measurable $\varphi$,
+The trajectory lemmas include \lmod{joint_succ}{Random.Map_Fun.eq.KOTimesMap_Fun}: the law of $(\omega_t,\omega_{t+1})$ is the law of $\omega_t$ composed with the kernel $K_\theta$, and \lmod{hist_step}{Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable}: for a bounded measurable $\varphi$,
 \[
 \E\bigl[\varphi(h_n,\omega_{n+1})\bigr]=\int\!\Bigl(\int\varphi(h,z)\,dK_\theta(\mathrm{last}\,h)(z)\Bigr)\,d\,\mathrm{law}(h_n)(h),
 \]
-where $h_n=(\omega_0,\dots,\omega_n)$ is the history and $\mathrm{last}\,h$ is its last stage, together with iterated versions (\lmod{hist_mul}{Random.Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable}, \lmod{hist_iter}{Random.All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable}) used below.
+where $h_n=(\omega_0,\dots,\omega_n)$ is the history and $\mathrm{last}\,h$ is its last stage, together with iterated versions (\lmod{hist_mul}{Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable}, \lmod{hist_iter}{Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable}) used below.
 The joint law of state and action factors as $\Prb(\sv_t=x,\av_t=u)=\Prb(\sv_t=x)\,\pi_\theta(u\mid x)$ (\lmod{ProbJoint.eq.Mul_Prob_Pr}{Random.ProbJoint.eq.Mul_Prob_Pr}).
 
 
 \subsection{Value functions and the Bellman equations}
 \label{sec:bellmaneq}
 For $\gamma\in[0,1)$, the discounted return from $t$ is $G_t=\tsum_k\gamma^k\rw_{t+k}$, and
-$V_t^\theta(s_t)=\E_\theta[G_t\mid\sv_t]$, $Q_t^\theta(s_t,a_t)=\E_\theta[G_t\mid\sv_t,\av_t]$.
+$V_t^\theta(\ra{s}_t)=\E_\theta[G_t\mid\sv_t]$, $Q_t^\theta(\ra{s}_t,\ra{a}_t)=\E_\theta[G_t\mid\sv_t,\av_t]$.
 The objective is $J(\theta)=\E_\theta[\tsum_t\gamma^t\rw_t]=\tsum_t\gamma^t\E_\theta[\rw_t]$.
 The trajectory lemmas show that on reachable states $V_t^\theta$ equals a time-free closed form (\lmod{V_eq}{Random.V.eq.TSum_MulPowWRc.of.Ne0Real_Preimage.In_Ico}), that $|V_t|,|Q_t|\le(1-\gamma)^{-1}R_{\max}$, and that $J$ is Fr\'echet differentiable for a differentiable policy with uniformly bounded gradient.
 We assume throughout:
@@ -335,15 +334,16 @@ Bounds on $V_t$ and $\grad V_t$ are derived, not assumed.
 
 \begin{theorem}[Bellman equations]
 \label{thm:bellman}
-Assume (D) and let $V,Q$ satisfy $V_t(s_t)=\E_\theta[G_t\mid\sv_t]$, $Q_t(s_t,a_t)=\E_\theta[G_t\mid\sv_t,\av_t]$.
-Then
+Assume (D). Let the sample space be standard Borel and the state and action spaces be arbitrary measurable spaces. Suppose that the state, action and reward are jointly measurable at each time and that rewards are uniformly bounded.
+Fix $t$. Given $\sv_{t+1}$, assume that the reward sequence $(\rw_{t+1+k})_{k\ge 0}$ is conditionally independent of $(\sv_t,\av_t)$.
+If $V$ and $Q$ satisfy the conditional expectation identities above almost surely at each time, then the following equations hold almost surely under the trajectory law:
 \begin{align*}
-V_t(s_t)&=\E_\theta\bigl[Q_t(s_t,\av_t)\bigm|\sv_t\bigr],\\
-V_t(s_t)&=\E_\theta\bigl[\rw_t+\gamma\,V_{t+1}(\ra{s}_{t+1})\bigm|\sv_t\bigr],\\
-Q_t(s_t,a_t)&=\E_\theta\bigl[\rw_t+\gamma\,V_{t+1}(\ra{s}_{t+1})\bigm|\sv_t,\av_t\bigr].
+V_t(\ra{s}_t)&=\E_\theta\bigl[Q_t(\ra{s}_t,\ra{a}_t)\bigm|\sv_t\bigr],\\
+V_t(\ra{s}_t)&=\E_\theta\bigl[\rw_t+\gamma\,V_{t+1}(\ra{s}_{t+1})\bigm|\sv_t\bigr],\\
+Q_t(\ra{s}_t,\ra{a}_t)&=\E_\theta\bigl[\rw_t+\gamma\,V_{t+1}(\ra{s}_{t+1})\bigm|\sv_t,\av_t\bigr].
 \end{align*}
 \end{theorem}
-In the Lean file the three identities are stated for every $t$ and every pair $(x,u)$ with no reachability hypothesis: at a null conditioning event both sides are $0$ (Section~\ref{sec:notation}).
+In the finite model, the first two equations hold at each state of positive probability and the third at each state--action pair of positive probability. The theorem leaves $Q_t$ unspecified at pairs of probability zero.
 Read from $t+1$ to $t$, the second identity is a \emph{backward} recursion for the value function, the same direction as the backward recursion of the CRF; Section~\ref{sec:analogy} compares the two without claiming a theorem.
 The gradient of this recursion is the first step of the policy gradient theorem (Theorem~\ref{thm:rec}).
 
@@ -360,7 +360,7 @@ These variables are used only for this comparison; the recursions themselves are
 \centering
 \footnotesize
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
 \toprule
 Recursion & One step & Direction & Aggregation & Lean \\
 \midrule
@@ -505,7 +505,7 @@ Andor et al.~\cite{andor2016global} make the same case for globally normalized n
 \subsection{The Markov assumption across models}
 Table~\ref{tab:markov} compares what is factorized, what each factor conditions on, how it is normalized, and what is in Lean.
 The rows are the models of this paper; \emph{conditioned on} is the information a factor may use.
-In every row the probability of a length-$n$ object is a product of one-step factors, which gives (i) a sum of local terms in the log, (ii) a linear-time recursion (forward, backward, Viterbi, Bellman, value iteration) and (iii) induction on $t$ as the proof technique (induction on $t$ for the CRF lemmas; \lmod{hist_step}{Random.Integral.of.All_LeNorm.StronglyMeasurable.history} and the unrolling for the MDP).
+In every row the probability of a length-$n$ object is a product of one-step factors, which gives (i) a sum of local terms in the log, (ii) a linear-time recursion (forward, backward, Viterbi, Bellman, value iteration) and (iii) induction on $t$ as the proof technique (induction on $t$ for the CRF lemmas; \lmod{hist_step}{Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable} and the unrolling for the MDP).
 
 \begin{table}[ht]
 \centering
@@ -513,14 +513,14 @@ In every row the probability of a length-$n$ object is a product of one-step fac
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
 \toprule
-Model & Factorized & Conditioned on & Normalization & Lean \\
+Model & Factorized & Conditioned on & Normal\-ization & Lean \\
 \midrule
 HMM & $p(x,y)=\prod_tp(y_t\mid y_{t-1})\,p(x_t\mid y_t)$ (generative) & previous label; emission on current label only & local, $Z=1$ & \texttt{IsHiddenMarkovPr} \\
 Linear-chain CRF & $p(y\mid x)=\frac1{Z(x)}\prod_t\psi_t(y_{t-1},y_t,x)$ (discriminative) & adjacent labels; $x$ arbitrary, fully observed & global $Z(x)$ over $k^n$ paths & HMM-conditional instance: \texttt{crf.logits}, $\log Z-$score, \texttt{crf.viterbi}; HMM identity for a discrete HMM (\texttt{hmm\_identity}); general $\psi_t$ as a model, normalized marginals and $\nabla\log Z$ not formalized \\
 MEMM & $\prod_tp(y_t\mid y_{t-1},x)$ & previous label and $x$ & local, per-step softmax & not formalized \\
-MDP / policy gradient & $\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)T(s_{t+1}\mid s_t,a_t)$ & next state and reward depend on $(s_t,a_t)$ only; policy on $s_t$ only & local, $Z=1$ & trajectory measure, \lmod{joint_succ}{Random.Map}, \lmod{hist_step}{Random.Integral.of.All_LeNorm.StronglyMeasurable.history}, Bellman, policy gradient, advantage, GAE \\
+MDP / policy gradient & $\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)T(s_{t+1}\mid s_t,a_t)$ & next state and reward depend on $(s_t,a_t)$ only; policy on $s_t$ only & local, $Z=1$ & trajectory measure, \lmod{joint_succ}{Random.Map_Fun.eq.KOTimesMap_Fun}, \lmod{hist_step}{Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable}, Bellman, policy gradient, advantage, GAE \\
 PPO (algorithm) & same trajectory law; objective $L^{\rm CLIP}$ with ratio $\rho_t$ and learned critic & as MDP & local, $Z=1$ & \textbf{none}: clipped surrogate, ratio, KL, value clipping, learned critic not formalized; only the (truncated) GAE advantage inside the policy gradient is justified (exact $V$) \\
-Autoregressive LM & $\prod_tp(y_t\mid x,y_{<t})$ & full prefix & local, per-step softmax & not formalized (only log-softmax and the two-variable chain rule); as an MDP with state $(x,y_{<t})$ the Markov property is trivial \\
+Auto\-regressive LM & $\prod_tp(y_t\mid x,y_{<t})$ & full prefix & local, per-step softmax & not formalized (only log-softmax and the two-variable chain rule); as an MDP with state $(x,y_{<t})$ the Markov property is trivial \\
 \bottomrule
 \end{tabular}
 \caption{The Markov assumption in the models of this paper. HMM versus CRF differ in normalization (local versus global) and in what is modelled ($p(x,y)$ versus $p(y\mid x)$); MDP versus PPO differ in kind (model versus algorithm).}
@@ -556,7 +556,7 @@ Gradient & $\grad\text{NLL}=\E_{\rm model}[\text{features}]-\text{empirical}$ (n
 \label{sec:artifact}
 
 \paragraph{Modules and version.}
-Each theorem links to its module in~\cite{lemma_repo} (prefix \texttt{Lemma.} omitted).
+Each theorem links to its module in the \texttt{lemma} library (prefix \texttt{Lemma.} omitted).
 
 The temporal-difference lemmas (\texttt{delta\_ae\_bdd}, \texttt{E\_delta\_psi}, \texttt{E\_sum\_delta}) are in the advantage file of the trajectory model; the bounds \texttt{V\_bdd} and \texttt{gradV\_bdd} used in place of hypotheses on $V$ and $\grad V$ are in the differentiability file.
 The project uses Lean \texttt{v4.33.1} with mathlib.

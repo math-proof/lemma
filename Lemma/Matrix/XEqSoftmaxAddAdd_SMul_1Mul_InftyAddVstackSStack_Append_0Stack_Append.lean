@@ -26,7 +26,7 @@ private lemma window_log
   [NeZero (u : ℕ)]
   [NeZero (n : ℕ)]
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (H : Fin n → ℝ)
   (i : Fin n) :
 -- imply
@@ -150,7 +150,7 @@ private lemma main
   [NeZero (u : ℕ)]
   [NeZero (n : ℕ)]
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (H : Fin n → ℝ) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
@@ -325,7 +325,7 @@ private lemma main
       rw [Nat.cast_min, Nat.cast_add]
     rw [hstart, hstop, LengthSlice.eq.SubMin]
     omega
-  let z : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
@@ -333,21 +333,21 @@ private lemma main
       (Matrix.vstack
         ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
         ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
-        ℝ* ^ [n, u ⊓ n]) :
-      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ℝ* ^ (n × u ⊓ n)) :
+      ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ (n × 1))) (0 : ℝ ^ (n × u ⊓ n - 1)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  (((A + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     ((Matrix.vstack
           ([i < l ⊓ n]
             (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
           ([i < n - l ⊓ n]
             ((0 : Fin (i + 1) → ℝ*) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ*).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-          ℝ* ^ [n, n]) + (Matrix.vstack
+          ℝ* ^ (n × n)) + (Matrix.vstack
             ([i < n - u ⊓ n]
               ((0 : Fin i → ℝ*) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
             ([i < u ⊓ n]
               ((0 : Fin (i + n - u ⊓ n) → ℝ*) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ*).exp : Fin n → ℝ*)) :
-            ℝ* ^ [n, n])) := by
+            ℝ* ^ (n × n))) := by
 -- proof
   intro _ _ _ ha _ hb₁ hc hd _ _ _ _ _ _ _ _ _ hwidth _ _
   have hl := NeZero.pos l
@@ -361,7 +361,7 @@ private lemma main
     intro j
     simp only [GetGet_Slice.eq.Get_Add.fun, Matrix.Eq_Add_Ite_Get]
     split_ifs <;> first | rfl | omega
-  let B (A : ℝ ^ [n, n]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let B (A : ℝ ^ (n × n)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -369,14 +369,14 @@ private lemma main
       (Matrix.vstack
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
-  have hcast {α : Type} {p q : ℕ} [Fact (p = q)] (M : α ^ [n, p]) :
-    (M : α ^ [n, q]) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
+        ℝ ^ (n × u ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + u ⊓ n - 1))
+  have hcast {α : Type} {p q : ℕ} [Fact (p = q)] (M : α ^ (n × p)) :
+    (M : α ^ (n × q)) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
     obtain rfl : p = q := Fact.out
     ext x y
     simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
-  have hBias : (Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) = ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) := by
+  have hBias : (Matrix.hstack (Matrix.hstack (0 : ℝ ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ (n × 1))) (0 : ℝ ^ (n × u ⊓ n - 1)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) = ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) := by
     ext i j
     dsimp only at hcast
     rw [hcast (p := l ⊓ n - 1 + 1 + (u ⊓ n - 1)) (q := l ⊓ n + u ⊓ n - 1)]
@@ -385,7 +385,7 @@ private lemma main
     have htr : ((H : Fin 1 → Fin n → ℝ)ᵀ) i 0 = H[i] := rfl
     have hi := i.isLt
     split_ifs <;> first | exact htr | rfl | omega
-  let P (A : ℝ ^ [n, n]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let P (A : ℝ ^ (n × n)) : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
@@ -393,9 +393,9 @@ private lemma main
       (Matrix.vstack
         ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
         ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
-        ℝ* ^ [n, u ⊓ n]) :
-      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1])
-  have hp (A : ℝ ^ [n, n]) (i : Fin n) (k : Fin (l ⊓ n + u ⊓ n - 1)) :
+        ℝ* ^ (n × u ⊓ n)) :
+      ℝ* ^ (n × l ⊓ n + u ⊓ n - 1))
+  have hp (A : ℝ ^ (n × n)) (i : Fin n) (k : Fin (l ⊓ n + u ⊓ n - 1)) :
     P A i k = if l ⊓ n - 1 ≤ i.val + k.val ∧ i.val + k.val < n + (l ⊓ n - 1) then
       ↑(B A i k) else -∞ := by
     have hi := i.isLt
@@ -410,7 +410,7 @@ private lemma main
       simp (disch := first | omega | simp only [LengthSlice.eq.SubMin]; omega)
         [-Int.natCast_add, GetCast.eq.Get.of.Eq.fun, GetAppend.eq.Ite_Get.fun, GetElem.getElem]
     all_goals (try split_ifs) <;> first | rfl | exact mul_one _ | omega
-  have hb : ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) + B A = B (A + H • 1) := by
+  have hb : ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) + B A = B (A + H • 1) := by
     ext i j
     have hi := i.isLt
     simp only [B, Matrix.add_apply, hcast (p := l ⊓ n - 1 + u ⊓ n) (q := l ⊓ n + u ⊓ n - 1),
@@ -455,8 +455,8 @@ private lemma main
     · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
     · exact (hd ⟨i.val - (n - u ⊓ n), by omega⟩).out
   have hb := (_root_.add_comm _ _).trans hb
-  let D := ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
-  have hpadd : P A + (D : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) = P (A + H • 1) := by
+  let D := ([i < n][j < l ⊓ n + u ⊓ n - 1] if (j : ℕ) = l ⊓ n - 1 then H[i] else 0 : ℝ ^ (n × l ⊓ n + u ⊓ n - 1))
+  have hpadd : P A + (D : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) = P (A + H • 1) := by
     ext i k
     rw [Matrix.add_apply, hp, hp, ← hb]
     split
@@ -478,7 +478,7 @@ private lemma tf
   [NeZero (u : ℕ)]
   [NeZero (n : ℕ)]
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (H : Fin n → ℝ) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
@@ -641,7 +641,7 @@ private lemma tf
       rw [Nat.cast_min, Nat.cast_add]
     rw [hstart, hstop, LengthSlice.eq.SubMin]
     omega
-  let z : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((A[i, :i] : Fin i → ℝ) : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
@@ -649,21 +649,21 @@ private lemma tf
       (Matrix.vstack
         ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
         ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
-        ℝ* ^ [n, u ⊓ n]) :
-      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ℝ* ^ (n × u ⊓ n)) :
+      ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ (n × 1))) (0 : ℝ ^ (n × u ⊓ n - 1)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  (((A + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     ((Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - (l ⊓ n - 1)]
         ((0 : Fin i → ℝ*) ++ ((z[i + l ⊓ n - 1]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ*).exp ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) + (Matrix.vstack
+      ℝ* ^ (n × n)) + (Matrix.vstack
         ([i < n - (u ⊓ n - 1)]
           ((0 : Fin i → ℝ*) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
         ([i < u ⊓ n - 1]
           ((0 : Fin (n - u ⊓ n + i + 1) → ℝ*) ++ ((z[n - u ⊓ n + i + 1]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - i - 1 : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ*).exp : Fin n → ℝ*)) :
-        ℝ* ^ [n, n])) := by
+        ℝ* ^ (n × n))) := by
 -- proof
   iterate 22 intro
   intro z i j
@@ -684,8 +684,8 @@ private lemma tf
       (Matrix.vstack
         ([i < n - u ⊓ n] ((A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ) : Fin (u ⊓ n) → ℝ*))
         ([i < u ⊓ n] (((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
-        ℝ* ^ [n, u ⊓ n]) :
-      ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ [n, 1])) (0 : ℝ ^ [n, u ⊓ n - 1]) : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ* ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ℝ* ^ (n × u ⊓ n)) :
+      ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ (n × 1))) (0 : ℝ ^ (n × u ⊓ n - 1)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         ((A[i, ((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)] + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ := rfl
   rw [← hz]
   clear_value z

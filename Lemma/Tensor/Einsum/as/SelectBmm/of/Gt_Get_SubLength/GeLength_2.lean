@@ -65,7 +65,7 @@ private lemma main
         ·
           rw [EqMax.of.Gt h_n]
   ·
-    simp [Tensor.matmul_shape]
+    simp [List.matmul_shape]
     have h_s0 : s ≠ [] := by
       intro h_empty
       rw [h_empty] at h_s
@@ -128,7 +128,7 @@ private lemma ndarray
         ·
           rw [EqMax.of.Gt h_n]
   ·
-    simp [Tensor.matmul_shape]
+    simp [List.matmul_shape]
     have h_s0 : s ≠ [] := by
       intro h_empty
       rw [h_empty] at h_s

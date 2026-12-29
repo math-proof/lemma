@@ -34,6 +34,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 def crc2_IsBoxInteriorEdge (n : ℤ) (f g : Site 2) : Prop :=
   ∃ p q : Site 2, sharedPrimalEdge f g = s(p, q) ∧ p ∈ rect 0 n 0 n ∧ q ∈ rect 0 n 0 n
 

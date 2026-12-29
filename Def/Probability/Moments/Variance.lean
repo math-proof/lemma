@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Probability.Independence.Integration
-public import Syntax.Probability.Expectation.Elab
+public import Syntax.Term.Var
+public import Theorem.Probability.JointRv.AsRV
+public import Syntax.Term.Expect_Cond_AndEqS
+public import Syntax.Term.Expect_Cond_Joint
+public import Syntax.Term.Expect_Cond_Eq
 public import Instance.Probability.Moments.Variance
 public import Instance.Probability.SymbolicProbability
 

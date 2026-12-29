@@ -19,7 +19,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
-public import Instance.AlgebraicGeometry.EllipticCurve.ManinTwist.Part4
+public import Instance.Finite.SquareFiber
 open Polynomial
 open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
@@ -43,6 +43,41 @@ noncomputable section
 universe u
 
 variable {F : Type u} [Field F]
+
+private theorem two_ne_zero_of_ringChar_ne_two (hchar : ringChar F ≠ 2) :
+    (2 : F) ≠ 0 := by
+  let _ : CharP F (ringChar F) := ringChar.charP F
+  intro htwo
+  have hdvd : ringChar F ∣ 2 :=
+    (CharP.cast_eq_zero_iff F (ringChar F) 2).mp htwo
+  obtain hone | htwoChar := (Nat.dvd_prime Nat.prime_two).mp hdvd
+  · have hcast : ((1 : ℕ) : F) = 0 :=
+      (CharP.cast_eq_zero_iff F (ringChar F) 1).mpr (by simp [hone])
+    exact (one_ne_zero : (1 : F) ≠ 0) (by simpa only [Nat.cast_one] using hcast)
+  · exact hchar htwoChar
+
+private theorem eval_frobeniusPolynomial [Finite F] (x : F) :
+    (frobeniusPolynomial : F[X]).eval x = 0 := by
+  let _ : Fintype F := Fintype.ofFinite F
+  unfold frobeniusPolynomial
+  rw [eval_sub, eval_pow, eval_X, Nat.card_eq_fintype_card,
+    FiniteField.pow_card, sub_self]
+
+private theorem eval_minusOneNumerator [Finite F]
+    (W : WeierstrassCurve F) (x : F) :
+    (minusOneNumerator W).eval x =
+      (cubic W).eval x * ((eulerPolynomial W).eval x + 1) ^ 2 := by
+  unfold minusOneNumerator
+  simp only [eval_sub, eval_mul, eval_pow, eval_add, eval_one]
+  rw [eval_frobeniusPolynomial]
+  ring
+
+private theorem eval_derivative_eq_zero_of_sq_dvd {p : F[X]} {x : F}
+    (hdiv : (X - C x) ^ 2 ∣ p) : p.derivative.eval x = 0 := by
+  obtain ⟨q, rfl⟩ := hdiv
+  simp only [derivative_mul, derivative_pow, derivative_sub, derivative_X,
+    derivative_C, eval_add, eval_mul, eval_pow, eval_sub, eval_X, eval_C]
+  ring
 
 lemma eval_eulerPolynomial [Fintype F] (hchar : ringChar F ≠ 2)
     (W : WeierstrassCurve F) (x : F) :

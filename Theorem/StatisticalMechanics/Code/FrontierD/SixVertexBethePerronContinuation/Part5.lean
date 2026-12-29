@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBetheZeroPhas
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
-public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part2
+public import Instance.DecidableRel.AdjSixVertexNoAdjacentInfinityGraph
 open Finset Filter Matrix Topology
 
 

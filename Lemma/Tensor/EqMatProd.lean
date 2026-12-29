@@ -7,13 +7,15 @@ open Tensor
 private lemma main
   [Semiring α] [CharZero α]
   {m : ℕ}
+-- given
   (a : Tensor α [m, m]) :
 -- imply
-  matProd 1 (fun _ : Fin 1 => a) = a := by
+  (Function.matProd (n := m) (α := α) (m := 1) (fun _ => a) : Tensor α [m, m]) = a := by
 -- proof
-  apply Eq.trans (MatProd.eq.DotMatProd (f := fun _ : Fin 1 => a))
-  simp only [matProd]
-  apply EqDotEye
+  refine (MatProd.eq.DotMatProd (n := 0) (f := fun _ => a)).trans ?_
+  refine Eq.trans (congrArg (fun X : Tensor α [m, m] => X ⬝ᵥ a) (MatProd.eq.DotMatProd.zero (fun _ => a))) ?_
+  exact EqDotEye a
 
 
 -- created on 2026-09-10
+-- updated on 2026-12-29

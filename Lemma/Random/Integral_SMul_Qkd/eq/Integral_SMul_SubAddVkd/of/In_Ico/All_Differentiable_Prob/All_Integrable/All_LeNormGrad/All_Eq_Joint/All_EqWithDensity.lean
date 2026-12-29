@@ -2,14 +2,14 @@ import Def.Analysis.Calculus.Gradient.Operators
 import Syntax.Order.Sup
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map_Fun.eq.KOTimesMap_Fun
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
+import Lemma.Random.MeasurableFun_Q0.All_NeReal_InterPreimageS_Brace_0.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
@@ -82,7 +82,7 @@ private lemma integral_rkd_smul
         ∫ u, M.prob θ y u • (M.rkd R y u • ψ y u) ∂ReferenceMeasure.measure := by
     intro y
     have e :=
-      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+      Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
         (M := M) hf hCb θ y
     refine e.trans (integral_congr_ae (Filter.Eventually.of_forall fun u => ?_))
     -- stage integrand at (ρ, y, u) is clip ρ • ψ y u
@@ -196,7 +196,7 @@ private lemma integral_Vkd_succ_smul
           exact mul_le_mul (hBV w.2.1) (hMs z.2.1 z.2.2) (norm_nonneg _)
             ((norm_nonneg _).trans (hBV w.2.1))
       have e :=
-        Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+        Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
           (M := M) hf' hC' θ y
       refine e.trans ?_
       have hconst : ∀ u,

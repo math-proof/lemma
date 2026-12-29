@@ -7,7 +7,6 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
 public section
 
 open CategoryTheory AlgebraicTopology TopologicalSpace SingularCohomology CechCohomology CapProduct
-open subsets `members ⊂ Opens Y` whose union is all of `Y`. The set of
 
 
 namespace CapProduct
@@ -15,12 +14,16 @@ namespace CapProduct
 /--
 [cap_product_restriction_commutes_abstract](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section34.lean)
 -/
-@[path]
 lemma cap_product_restriction_commutes_abstract
   {R : Type}
   [CommRing R]
   [TopologicalSpace X]
   {K U V : Set X}
+  (hK : IsClosed K)
+  (hU : IsOpen U)
+  (hV : IsOpen V)
+  (hKV : K ⊆ V)
+  (hVU : V ⊆ U)
   {pairU : CapProductPairingOf R U K hU (hKV.trans hVU)}
   {pairV : CapProductPairingOf R V K hV hKV}
   {ι : ProjectionFormula R pairV.toCapProductPairing pairU.toCapProductPairing}
@@ -28,11 +31,6 @@ lemma cap_product_restriction_commutes_abstract
   {b : pairU.CohomGrp}
   {x : pairU.RelHomGrpN}
 -- given
-  (hK : IsClosed K)
-  (hU : IsOpen U)
-  (hV : IsOpen V)
-  (hKV : K ⊆ V)
-  (hVU : V ⊆ U)
   (hexcN : Function.RightInverse exc.excInvN ι.pushforwardN)
   (hexcQ : Function.LeftInverse exc.excInvQ ι.pushforwardQ) :
 -- imply

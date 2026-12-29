@@ -1,5 +1,9 @@
 import Lemma.Measure.EqRnDeriv_Count
-import Syntax.Probability.Expectation.Elab
+import Syntax.Term.Var
+import Theorem.Probability.JointRv.AsRV
+import Syntax.Term.Expect_Cond_AndEqS
+import Syntax.Term.Expect_Cond_Joint
+import Syntax.Term.Expect_Cond_Eq
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory Measure
 

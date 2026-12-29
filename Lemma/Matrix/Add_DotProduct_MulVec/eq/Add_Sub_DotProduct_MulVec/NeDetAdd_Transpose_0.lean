@@ -1,12 +1,12 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open scoped Matrix
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A : ℝ ^ [n, n]}
+  {A : ℝ ^ (n × n)}
 -- given
   (x b : Fin n → ℝ)
   (c : ℝ)

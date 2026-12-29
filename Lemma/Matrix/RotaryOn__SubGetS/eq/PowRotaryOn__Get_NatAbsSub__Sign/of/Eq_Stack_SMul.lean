@@ -1,5 +1,8 @@
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.LinearAlgebra.Matrix.SignPow
@@ -27,7 +30,7 @@ private lemma main
   {n d : ℕ}
   {u v : Fin d → Fin (d + d)}
   {τ : Fin d → ℝ}
-  {θ : ℝ ^ [n, d]}
+  {θ : ℝ ^ (n × d)}
   {i j : Fin n}
   {hneg : ∀ g : Fin d → ℝ, (-g).rotaryOn u v = (g.rotaryOn u v)ᵀ}
   {hinv : ∀ g : Fin d → ℝ, (g.rotaryOn u v)⁻¹ = (g.rotaryOn u v)ᵀ}

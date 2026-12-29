@@ -85,11 +85,11 @@ private lemma body
   (B : Tensor α [l, n])
   (j : Fin n) :
 -- imply
-  (A ⬝ᵥ B).get ⟨j, by simp [matmul_shape, Tensor.length]⟩ = ∑ k < l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] := by
+  (A ⬝ᵥ B).get ⟨j, by simp [List.matmul_shape, Tensor.length]⟩ = ∑ k < l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] := by
 -- proof
   let Au : Tensor α [1, l] := A.unsqueeze 0
   have h := Dot.eq.GetDotUnsqueeze_0 A B
-  have hg := congrArg (fun t => t.get ⟨j.val, by simp [matmul_shape, Tensor.length]⟩) h
+  have hg := congrArg (fun t => t.get ⟨j.val, by simp [List.matmul_shape, Tensor.length]⟩) h
   rw [hg]
   have h' := main Au B ⟨0, by simp⟩ j
   simp only [id, GetElem.getElem] at h'
@@ -139,7 +139,7 @@ private lemma une
   (B : Tensor α [l, n])
   (j : Fin n) :
 -- imply
-  (A ⬝ᵥ B)[j]'(by simp [matmul_shape, Tensor.length]) = ∑ k < l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] :=
+  (A ⬝ᵥ B)[j]'(by simp [List.matmul_shape, Tensor.length]) = ∑ k < l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] :=
 -- proof
   body A B j
 
@@ -151,7 +151,7 @@ private lemma ndarray_une
   (B : NDArray α [l, n])
   (j : Fin n) :
 -- imply
-  (A ⬝ᵥ B)[j]'(by simp [matmul_shape, NDArray.length]) =
+  (A ⬝ᵥ B)[j]'(by simp [List.matmul_shape, NDArray.length]) =
     ([k : l] id (α := NDArray α []) A[k] * id (α := NDArray α []) B[k][j]).sum 0 :=
 -- proof
   ndarray_body A B j

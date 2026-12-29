@@ -1,5 +1,6 @@
 import Lemma.Tensor.EqData0'0
 import Lemma.Vector.Le.is.All_Le
+import Instance.LE.Tensor
 open Tensor Vector
 
 
@@ -54,4 +55,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-27
--- updated on 2026-12-13
+-- updated on 2026-12-29

@@ -1,7 +1,9 @@
 module
 public import Mathlib.Order.BooleanAlgebra.Defs
 public import Def.Analysis.MeasureTheory.Section_1_3_5.Part3
-public import Instance.Analysis.MeasureTheory.Section_1_4_1.Part2
+public import Def.Analysis.MeasureTheory.Section_1_4_1
+public import Instance.OrderTop.ConcreteBooleanAlgebra
+public import Instance.OrderBot.ConcreteBooleanAlgebra
 
 
 @[expose] public section

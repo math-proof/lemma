@@ -2,7 +2,10 @@ import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get
 import Lemma.Hyperreal.XEqMulS.of.XEq.Imp_XEqInvS
 import Lemma.Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
 import Lemma.Hyperreal.XEq.of.Eq
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open Matrix Hyperreal
 open scoped Matrix
 
@@ -19,16 +22,16 @@ private lemma main
   {d : Fin m → Fin n}
 -- given
   (h : d.Injective)
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (i : Fin n)
   (v : Fin n → ℝ) :
 -- imply
-  let Ξ : Bool ^ [n, n] := [_ < n] [j < n] decide (j ∈ Finset.univ.image d)
-  let S := ((A : ℝ* ^ [n, n]) + ((Ξ : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let Ξ : Bool ^ (n × n) := [_ < n] [j < n] decide (j ∈ Finset.univ.image d)
+  let S := ((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   ∑ j : Fin n, S[i][j] * (v[j] : ℝ*) ≈ ↑(∑ j : Fin m, (A[i] ∘ d).softmax j * v[d[j]]) := by
 -- proof
   intro Ξ S
-  let E : ℝ ^ [n, n] := A.exp ⊙ Ξ
+  let E : ℝ ^ (n × n) := A.exp ⊙ Ξ
   have hΞ (r : Fin n) : ∃ j : Fin n, Ξ[r][j] := by
     exact ⟨d[(0 : Fin m)], by simp [Ξ, GetElem.getElem]⟩
   have hS (j : Fin n) : S[i][j] ≈ ↑(E[i][j] / E[i].sum) :=

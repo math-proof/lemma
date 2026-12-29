@@ -10,8 +10,11 @@ import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Lemma.Matrix.RotaryNeg.eq.TRotary
 import Def.Matrix.Matrix
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 open Fin Matrix Real
 open scoped Matrix
@@ -32,7 +35,7 @@ private lemma main
   {n d : ℕ}
   {τ : Fin d → ℝ}
 -- given
-  (Q K V : ℝ ^ [n, d + d]) :
+  (Q K V : ℝ ^ (n × d + d)) :
 -- imply
   let R (i : Fin n) := ((i : ℝ) • τ).rotary
   (([i < n] (R[i] *ᵥ Q[i])) * ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
@@ -58,7 +61,7 @@ private lemma interleave
   {n d : ℕ}
   {τ : Fin d → ℝ}
 -- given
-  (Q K V : ℝ ^ [n, d + d]) :
+  (Q K V : ℝ ^ (n × d + d)) :
 -- imply
   let R (i : Fin n) := ((i : ℝ) • τ).rotary'
   (([i < n] (R[i] *ᵥ Q[i])) * ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
@@ -90,7 +93,7 @@ private lemma rotary2d
   {«τ^{\color{magenta} r}» : Fin «d^{\color{magenta} r}» → ℝ}
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
   {r c : Fin n → Fin n}
-  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]} :
+  {Q K V : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))} :
 -- imply
   let R (a b : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}»).rotary
@@ -124,7 +127,7 @@ private lemma rotary'2d
   {«τ^{\color{magenta} r}» : Fin «d^{\color{magenta} r}» → ℝ}
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
   {r c : Fin n → Fin n}
-  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]} :
+  {Q K V : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))} :
 -- imply
   let R (a b : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}»).rotary'
@@ -159,7 +162,7 @@ private lemma rotary3d
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
   {«τ^{\color{magenta} z}» : Fin «d^{\color{magenta} z}» → ℝ}
   {r c z : Fin n → Fin n}
-  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]} :
+  {Q K V : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))} :
 -- imply
   let R (a b c : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}» ++ (c : ℝ) • «τ^{\color{magenta} z}»).rotary
@@ -194,7 +197,7 @@ private lemma rotary'3d
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
   {«τ^{\color{magenta} z}» : Fin «d^{\color{magenta} z}» → ℝ}
   {r c z : Fin n → Fin n}
-  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]} :
+  {Q K V : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))} :
 -- imply
   let R (a b c : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}» ++ (c : ℝ) • «τ^{\color{magenta} z}»).rotary'

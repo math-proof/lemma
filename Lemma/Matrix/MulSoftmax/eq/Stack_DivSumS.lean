@@ -1,7 +1,10 @@
 import Def.Matrix.Matrix
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 open Matrix
 open scoped Matrix
@@ -10,8 +13,8 @@ open scoped Matrix
 @[path]
 private lemma main
 -- given
-  (A : ℝ ^ [m, n])
-  (V : ℝ ^ [n, d]) :
+  (A : ℝ ^ (m × n))
+  (V : ℝ ^ (n × d)) :
 -- imply
   A.softmax * V = [i < m] (∑ j : Fin n, V[j] * A[i][j].exp) / A[i].exp.sum := by
 -- proof
@@ -29,7 +32,7 @@ sum of the value rows divided by the sum of the exponential weights. -/
 @[path]
 private lemma scaled_dot_product_attention
 -- given
-  (Q K V : ℝ ^ [n, d]) :
+  (Q K V : ℝ ^ (n × d)) :
 -- imply
   (Q * Kᵀ).softmax * V =
     [i < n] (∑ j : Fin n, V[j] * (Q[i] ⬝ᵥ K[j]).exp) / (Q[i] ᵥ* Kᵀ).exp.sum :=

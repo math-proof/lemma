@@ -17,49 +17,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { lakeModuleTarget as lakeTarget, moduleHeader, moduleStem } from './prune_import.js';
 
 const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
 const LIBS = [
   'Lemma', 'Theorem', 'Def', 'Abbrev', 'Structure', 'Instance', 'Initialize',
   'Class', 'Inductive', 'Macro', 'Notation', 'Syntax',
 ];
-const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
 const USAGE = 'Usage: node scripts/blast_radius.js [--deep] [--count] [--build] <lean-file-or-module>';
 
 const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
 const relPath = (file) => path.relative(ROOT, file).split(path.sep).join('/');
-const moduleOf = (file) => relPath(file).slice(0, -'.lean'.length).replaceAll('/', '.');
+const moduleOf = file => lakeTarget(relPath(file));
 
 function parseImports(content) {
-  const imports = [];
-  let depth = 0;
-  // Read just the header. Lean block comments can nest and span lines.
-  for (const [raw] of content.matchAll(/[^\r\n]+/g)) {
-    let start = 0;
-    let code = '';
-    for (let i = raw.includes('-') ? 0 : raw.length; i < raw.length; i++) {
-      if (raw.startsWith('/-', i)) {
-        if (!depth) code += raw.slice(start, i) + ' ';
-        depth++;
-        i++;
-      } else if (depth && raw.startsWith('-/', i)) {
-        depth--;
-        start = i + 2;
-        i++;
-      } else if (!depth && raw.startsWith('--', i)) {
-        code += raw.slice(start, i);
-        start = raw.length;
-        break;
-      }
-    }
-    if (!depth) code += raw.slice(start);
-    const line = code.trim();
-    if (!line || (!imports.length && line === 'module')) continue;
-    const match = IMPORT.exec(line);
-    if (!match) break;
-    imports.push(match[1]);
-  }
-  return imports;
+  return moduleHeader(content).imports.map(entry => entry.module);
 }
 
 function listRepoLeanFiles() {
@@ -90,10 +62,10 @@ function resolveInput(raw) {
     candidates.push(path.isAbsolute(text) ? path.normalize(text) : path.resolve(process.cwd(), text));
     candidates.push(path.resolve(ROOT, text));
   } else if (LIBS.some((lib) => text === lib || text.startsWith(lib + '.'))) {
-    candidates.push(path.join(ROOT, text.replaceAll('.', '/') + '.lean'));
+    candidates.push(path.join(ROOT, moduleStem(text) + '.lean'));
   } else {
-    candidates.push(path.join(ROOT, 'Lemma', text.replaceAll('.', '/') + '.lean'));
-    candidates.push(path.join(ROOT, text.replaceAll('.', '/') + '.lean'));
+    candidates.push(path.join(ROOT, 'Lemma', moduleStem(text) + '.lean'));
+    candidates.push(path.join(ROOT, moduleStem(text) + '.lean'));
   }
 
   for (const candidate of candidates) {
@@ -204,9 +176,6 @@ function parseArgs(args) {
   return { build, deep, count, input: positional[0] };
 }
 
-function lakeTarget(file) {
-  return file.slice(0, -'.lean'.length).replaceAll('/', '.');
-}
 
 /**
  * Owner from the nearest AGENTS.md walking up from the file.

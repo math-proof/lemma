@@ -1,7 +1,6 @@
 import Lemma.Tensor.Softmax.as.Stack_Softmax.of.LtAdd_1Length
 import Lemma.Tensor.Softmax.eq.Zero.of.EqGet_0'0.GtLength_0
 open Bool Nat Tensor List
-set_option maxHeartbeats 1000000
 
 
 @[path]
@@ -25,7 +24,9 @@ private lemma main
     ·
       intro t
       rw [EqGet0_0.fin]
-      erw [EqGetStack.fin]
+      have get_stack {a : ℕ} {r : List ℕ} (f : Fin a → Tensor α r) (i : Fin a) :
+        (Stack a f).get i = f i := EqGetStack.fin f i
+      erw [get_stack]
       have hi := Lt_Sub.of.LtAdd h_d
       rw [ih (by simpa) (by simpa)]
       rfl
@@ -36,4 +37,4 @@ private lemma main
 
 
 -- created on 2025-11-30
--- updated on 2026-12-27
+-- updated on 2026-12-29

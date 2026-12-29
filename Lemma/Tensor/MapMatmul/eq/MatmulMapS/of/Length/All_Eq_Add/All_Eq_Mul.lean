@@ -78,10 +78,10 @@ private lemma main
       have hR := Matmul.as.MatmulResizeS.of.Length.GtLength_0 (s := n :: s) (s' := n' :: s') (by simp) hlen A C
       have hmat : F (Ar.matmul Cr (by simpa using hlen')) = Afr.matmul Crf (by simpa using hlen') := by
         rw [hAfr, hCrf]
-        have hshape : broadcast_shape (n ⊔ n' :: s) (n ⊔ n' :: s') ++ [m, k] = (n ⊔ n') :: (broadcast_shape s s' ++ [m, k]) := by
-          simp [broadcast_shape]; split_ifs <;> simp_all
-        let L : Tensor α ((n ⊔ n') :: (broadcast_shape s s' ++ [m, k])) := cast (congrArg (Tensor α) hshape) (Ar.matmul Cr (by simpa using hlen'))
-        let R : Tensor β ((n ⊔ n') :: (broadcast_shape s s' ++ [m, k])) := cast (congrArg (Tensor β) hshape) ((F Ar).matmul (F Cr) (by simpa using hlen'))
+        have hshape : List.broadcast_shape (n ⊔ n' :: s) (n ⊔ n' :: s') ++ [m, k] = (n ⊔ n') :: (List.broadcast_shape s s' ++ [m, k]) := by
+          simp [List.broadcast_shape]; split_ifs <;> simp_all
+        let L : Tensor α ((n ⊔ n') :: (List.broadcast_shape s s' ++ [m, k])) := cast (congrArg (Tensor α) hshape) (Ar.matmul Cr (by simpa using hlen'))
+        let R : Tensor β ((n ⊔ n') :: (List.broadcast_shape s s' ++ [m, k])) := cast (congrArg (Tensor β) hshape) ((F Ar).matmul (F Cr) (by simpa using hlen'))
         have hLR : F L = R := by
           apply Tensor.Eq.of.All_EqGetS
           intro i
@@ -189,10 +189,10 @@ private lemma ndarray
       have hR := Matmul.as.MatmulResizeS.of.Length.GtLength_0.ndarray (s := n :: s) (s' := n' :: s') (by simp) h_len A C
       have hmat : F (Ar.matmul Cr (by simpa using hlen')) = Afr.matmul Crf (by simpa using hlen') := by
         rw [hAfr, hCrf]
-        have hshape : broadcast_shape (n ⊔ n' :: s) (n ⊔ n' :: s') ++ [m, k] = n ⊔ n' :: (broadcast_shape s s' ++ [m, k]) := by
-          simp [broadcast_shape]; split_ifs <;> simp_all
-        let L : NDArray α (n ⊔ n' :: (broadcast_shape s s' ++ [m, k])) := cast (congrArg (NDArray α) hshape) (Ar.matmul Cr (by simpa using hlen'))
-        let R : NDArray β (n ⊔ n' :: (broadcast_shape s s' ++ [m, k])) := cast (congrArg (NDArray β) hshape) ((F Ar).matmul (F Cr) (by simpa using hlen'))
+        have hshape : List.broadcast_shape (n ⊔ n' :: s) (n ⊔ n' :: s') ++ [m, k] = n ⊔ n' :: (List.broadcast_shape s s' ++ [m, k]) := by
+          simp [List.broadcast_shape]; split_ifs <;> simp_all
+        let L : NDArray α (n ⊔ n' :: (List.broadcast_shape s s' ++ [m, k])) := cast (congrArg (NDArray α) hshape) (Ar.matmul Cr (by simpa using hlen'))
+        let R : NDArray β (n ⊔ n' :: (List.broadcast_shape s s' ++ [m, k])) := cast (congrArg (NDArray β) hshape) ((F Ar).matmul (F Cr) (by simpa using hlen'))
         have hLR : F L = R := by
           apply Eq.of.All_EqGetS.ndarray
           intro i

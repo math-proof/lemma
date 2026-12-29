@@ -1,6 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part7
 import Lemma.Fin.SkipTwo
 import Lemma.Finset.PermFinset

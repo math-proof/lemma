@@ -63,9 +63,9 @@ private lemma ndarray
     rw [Nat.mul_comm i.val s.prod, Nat.mul_add_div hp, Nat.div_eq_of_lt hj, Nat.add_zero]
   have hmod : (i.val * s.prod + j.val) % s.prod = j.val := by
     rw [Nat.mul_comm i.val s.prod, Nat.mul_add_mod, Nat.mod_eq_of_lt hj]
-  simp only [hdiv, hmod]
-  congr 1
+  simp [Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, hdiv, hmod]
+  rfl
 
 
 -- created on 2025-10-07
--- updated on 2026-12-07
+-- updated on 2026-12-28

@@ -1118,9 +1118,10 @@ function searchPageLang(req) {
 async function renderSearchPage(res, dict, userSegment, req) {
   try {
     const payload = await buildSearchPayload(dict, PROJECT_USER);
+    const lang = searchPageLang(req);
     let countScript = '';
     if (payload.q == null) {
-      const landing = await homeLandingHtml(searchPageLang(req));
+      const landing = await homeLandingHtml(lang);
       payload.home = landing.home;
       payload.footer = landing.footer;
       countScript = landing.countScript;
@@ -1131,6 +1132,7 @@ async function renderSearchPage(res, dict, userSegment, req) {
       res.set('Cache-Control', 'no-store');
     }
     res.render('search', {
+      lang,
       searchJson,
       userSegment,
       countScript,

@@ -16,7 +16,7 @@ private lemma main
   (X : Tensor α (s ++ [m, n]))
   (Y : Tensor α [n, k]) :
 -- imply
-  (X.tensordot Y : Tensor α (broadcast_shape s [] ++ [m, k])) ≃ X.matmul (Y.reshape (s ++ [n, k]) (by simp)) (by grind) := by
+  (X.tensordot Y : Tensor α (List.broadcast_shape s [] ++ [m, k])) ≃ X.matmul (Y.reshape (s ++ [n, k]) (by simp)) (by grind) := by
 -- proof
   have := Tensordot.as.Matmul.of.GeLengthS (by simp) X Y (s' := [])
   apply this.trans
@@ -34,7 +34,7 @@ private lemma ndarray
   (X : NDArray α (s ++ [m, n]))
   (Y : NDArray α [n, k]) :
 -- imply
-  (X.tensordot Y : NDArray α (broadcast_shape s [] ++ [m, k])) ≃ X.matmul (Y.reshape (s ++ [n, k]) (by simp)) (by grind) := by
+  (X.tensordot Y : NDArray α (List.broadcast_shape s [] ++ [m, k])) ≃ X.matmul (Y.reshape (s ++ [n, k]) (by simp)) (by grind) := by
 -- proof
   have := Tensordot.as.Matmul.of.GeLengthS.ndarray (by simp) X Y (s' := [])
   apply this.trans

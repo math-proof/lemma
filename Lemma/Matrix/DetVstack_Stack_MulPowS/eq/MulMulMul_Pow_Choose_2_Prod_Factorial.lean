@@ -10,7 +10,7 @@ private lemma main
   have : Fact (2 + n = n + 2) := ⟨Nat.add_comm 2 n⟩
   (Matrix.vstack (m := 2) (m' := n)
     ([i < 2] [j < n + 2] (j : ℝ) ^ (i : ℕ) * x₁ ^ (j : ℕ))
-    ([i < n] [j < n + 2] (j : ℝ) ^ (i : ℕ) * x₂ ^ (j : ℕ)) : ℝ ^ [n + 2, n + 2]).det =
+    ([i < n] [j < n + 2] (j : ℝ) ^ (i : ℕ) * x₂ ^ (j : ℕ)) : ℝ ^ (n + 2 × n + 2)).det =
     x₁ * x₂ ^ n.choose 2 * (x₂ - x₁) ^ (2 * n) * ∏ i < n, (i ! : ℝ) := by
 -- proof
   intro _

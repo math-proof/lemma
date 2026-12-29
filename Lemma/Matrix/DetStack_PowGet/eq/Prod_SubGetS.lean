@@ -4,7 +4,10 @@ import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 import Mathlib.Data.Nat.Notation
 import Instance.HPow.Type.Function.Function
 import Instance.HPow.Type.Fin.Type
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open scoped Matrix
 
 

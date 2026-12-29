@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Notation.Algebra.Power
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -9,7 +9,7 @@ import Syntax.Term.Pow_List
 @[path]
 private lemma main
   [CommRing R]
-  {M N : R ^ [2, 2]}
+  {M N : R ^ (2 × 2)}
   {k : ℕ}
 -- given
   (h_tr : M.trace = N.trace)
@@ -24,10 +24,10 @@ private lemma main
   else if hk1 : k = 1 then
     simpa [hk1] using h_tr
   else
-    have h_rec : ∀ (X : R ^ [2, 2]) (n : ℕ), (X ^ (n + 2)).trace =
+    have h_rec : ∀ (X : R ^ (2 × 2)) (n : ℕ), (X ^ (n + 2)).trace =
         X.trace * (X ^ (n + 1)).trace - X.det * (X ^ n).trace := by
       intro X n
-      have h_sq : X² = X.trace • X - X.det • (1 : R ^ [2, 2]) := by
+      have h_sq : X² = X.trace • X - X.det • (1 : R ^ (2 × 2)) := by
         ext i j
         simp only [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
           Matrix.det_fin_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]

@@ -1,7 +1,8 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.Tensor.Defs
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 open Tensor
 
 

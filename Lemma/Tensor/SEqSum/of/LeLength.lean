@@ -6,7 +6,11 @@ import Lemma.Vector.GetSum.eq.SumMapGet
 import Lemma.Vector.MapCast.as.Map.of.Eq
 import Lemma.Vector.SplitAt.as.VectorList.of.LeLength
 import Lemma.Vector.Sum.eq.Head.of.Eq_1
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 open Bool List Tensor Vector
 
 

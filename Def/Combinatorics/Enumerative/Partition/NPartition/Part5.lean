@@ -6,7 +6,7 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Instance.Combinatorics.Enumerative.Partition.NPartition.Part5
+public import Instance.Fintype.Brace
 
 @[expose] public section
 

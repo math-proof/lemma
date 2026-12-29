@@ -2,7 +2,8 @@ module
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelector.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2CutResummation.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain
-public import Instance.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part4
+public import Instance.LE.Shb_BackboneExplorationDomain
+public import Instance.Preorder.Shb_BackboneExplorationDomain
 open SimpleGraph Finset
 open scoped BigOperators
 set_option linter.unusedSectionVars false

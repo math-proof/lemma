@@ -1,28 +1,31 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.PrimeCounting.ResidueClassPsi
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.PrimeCounting.ResidueClassPsi
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Chebyshev
 
-
-namespace Chebyshev
 
 /--
 [psiResidueClass_of_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/ResidueClassPsi.lean)
 -/
 @[path]
-lemma psiResidueClass_of_lt_one
+private lemma main
   {q : ℕ}
   {a : ZMod q}
   {x : ℝ}
 -- given
-  (hx : x < 1) :
+  (h_x : x < 1) :
 -- imply
   psiResidueClass a x = 0 := by
 -- proof
-  simp [psiResidueClass, Nat.floor_eq_zero.mpr hx]
+  simp [psiResidueClass, Nat.floor_eq_zero.mpr h_x]
 
-end Chebyshev
+/--
+[psiResidueClass_of_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/ResidueClassPsi.lean)
+-/
+public abbrev Chebyshev.psiResidueClass_of_lt_one := @_root_.main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-29

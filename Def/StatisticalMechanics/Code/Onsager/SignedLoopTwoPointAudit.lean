@@ -24,6 +24,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 noncomputable def ons_sourceX (A : Finset V) (x : Real) : Real :=
   ∑ F ∈ G.edgeFinset.powerset.filter
       (fun F => StatMech.Sharpness.HasOddBoundary F A),

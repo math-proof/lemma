@@ -1,13 +1,13 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Def_4_7
 open Matrix Real
 
 
 public abbrev IsSpikedCovariance.posSemidef
   {d : ℕ}
-  {S : ℝ ^ [d, d]}
+  {S : ℝ ^ (d × d)}
   {θ : ℝ}
   {v : EuclideanSpace ℝ (Fin d)}
 -- given
@@ -27,7 +27,7 @@ public abbrev IsSpikedCovariance.posSemidef
 
 public abbrev IsSpikedCovariance.isHermitian
   {d : ℕ}
-  {S : ℝ ^ [d, d]}
+  {S : ℝ ^ (d × d)}
   {θ : ℝ}
   {v : EuclideanSpace ℝ (Fin d)}
 -- given
@@ -51,7 +51,7 @@ public abbrev dotProduct_self_eq_one_of_norm_eq_one
 
 public abbrev IsSpikedCovariance.mulVec_spike
   {d : ℕ}
-  {S : ℝ ^ [d, d]}
+  {S : ℝ ^ (d × d)}
   {θ : ℝ}
   {v : EuclideanSpace ℝ (Fin d)}
 -- given
@@ -112,7 +112,7 @@ public abbrev principalAngle_comm
 @[path]
 private lemma main
   {d : ℕ}
-  {S : ℝ ^ [d, d]}
+  {S : ℝ ^ (d × d)}
   {θ : ℝ}
   {v : EuclideanSpace ℝ (Fin d)}
 -- given
@@ -128,7 +128,7 @@ private lemma main
 @[path]
 private lemma isHermitian_path
   {d : ℕ}
-  {S : ℝ ^ [d, d]}
+  {S : ℝ ^ (d × d)}
   {θ : ℝ}
   {v : EuclideanSpace ℝ (Fin d)}
 -- given
@@ -158,7 +158,7 @@ private lemma dotProduct_self_eq_one_of_norm_eq_one_path
 @[path]
 private lemma mulVec_spike_path
   {d : ℕ}
-  {S : ℝ ^ [d, d]}
+  {S : ℝ ^ (d × d)}
   {θ : ℝ}
   {v : EuclideanSpace ℝ (Fin d)}
 -- given

@@ -10,7 +10,7 @@ private lemma main
   have : Fact (1 + n = n + 1) := ⟨Nat.add_comm 1 n⟩
   (Matrix.vstack (m := 1) (m' := n)
     (([j < n + 1] r ^ (j : ℕ) : Fin (n + 1) → ℝ) : Fin 1 → Fin (n + 1) → ℝ)
-    ([i < n] [j < n + 1] (j : ℝ) ^ (i : ℕ)) : ℝ ^ [n + 1, n + 1]).det =
+    ([i < n] [j < n + 1] (j : ℝ) ^ (i : ℕ)) : ℝ ^ (n + 1 × n + 1)).det =
     (1 - r) ^ n * ∏ i < n, (i ! : ℝ) := by
 -- proof
   simpa only [one_pow, mul_one, one_mul] using

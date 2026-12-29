@@ -1,5 +1,5 @@
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Notation.Analysis.Complex.Star
 open Matrix
 open scoped ComplexOrder
@@ -8,12 +8,12 @@ open scoped ComplexOrder
 @[path]
 private lemma main
   {n : ℕ}
-  {A : ℂ ^ [n, n]}
+  {A : ℂ ^ (n × n)}
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin n → ℂ, x ≠ 0 → 0 < ~x ⬝ᵥ (A *ᵥ x)) :
 -- imply
-  ∃ L : ℂ ^ [n, n], (∀ i j, i < j → L i j = 0) ∧ (∀ i, L i i > 0) ∧ A = L * Lᴴ := by
+  ∃ L : ℂ ^ (n × n), (∀ i j, i < j → L i j = 0) ∧ (∀ i, L i i > 0) ∧ A = L * Lᴴ := by
 -- proof
   have hA : A.PosDef := by
     apply Matrix.PosDef.of_dotProduct_mulVec_pos h₀

@@ -5,7 +5,7 @@ import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealizatio
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelector.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2CutResummation.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain
-public import Instance.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part5
+public import Instance.Decidable.Compatible
 open SimpleGraph Finset
 open scoped BigOperators
 set_option linter.unusedSectionVars false

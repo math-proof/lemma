@@ -25,7 +25,7 @@ private lemma main
   | cons h t ih =>
     unfold matmul
     simp
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     apply SEq.of.All_SEqGetS.Eq.GtLength_0 (by simp)
     ·
       intro j
@@ -47,7 +47,7 @@ private lemma main
           simp
           rfl
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
 
 @[path, cast]
 private lemma ndarray
@@ -65,13 +65,13 @@ private lemma ndarray
   | cons h t ih =>
     unfold NDArray.matmul
     simp
-    apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
+    apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape])
     apply SEq.of.All_SEqGetS.Eq.GtLength_0.ndarray (by simp)
     ·
       intro j
       let j' : Fin (h ⊔ h) := ⟨j.val, by simpa [NDArray.length] using j.isLt⟩
       let j₀ : Fin h := ⟨j.val, by simpa [NDArray.length] using j.isLt⟩
-      let v (i : Fin (h ⊔ h)) : NDArray α (broadcast_shape t t ++ [m, n]) :=
+      let v (i : Fin (h ⊔ h)) : NDArray α (List.broadcast_shape t t ++ [m, n]) :=
         ((X.resize ⟨0, by simp⟩ (h ⊔ h)).get (Fin.cast (by simp [NDArray.length]) i)).matmul
           ((Y.resize ⟨0, by simp⟩ (h ⊔ h)).get (Fin.cast (by simp [NDArray.length]) i)) (by simp)
       have h_of : (NDArray.OfVector v).get ⟨j'.val, by simpa [NDArray.length] using j'.isLt⟩ = v j' := by
@@ -101,7 +101,7 @@ private lemma ndarray
         (X := X) (Y := Y) (i := j₀)
       simpa [GetElem.getElem] using hbmm.symm
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
 
 
 -- created on 2026-07-10

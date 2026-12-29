@@ -31,7 +31,7 @@ private lemma main
   have h_i : i < (X.tensordot Y).length := by
     rw [Tensordot.eq.Matmul.of.Length h_len]
     rw [Length.eq.Get_0.of.GtLength_0 (by grind)]
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     grind
   have : i < s[0] := by grind
   have : i < s'[0] := by grind
@@ -40,7 +40,7 @@ private lemma main
   intros h_X h_Y X' Y' h_i
   simp only [GetElem.getElem]
   have h_tensordot := Tensordot.eq.Matmul.of.Length h_len X Y
-  rw [Get.of.Eq.GtLength_0 (by grind) h_tensordot ⟨i, by grind [broadcast_shape]⟩]
+  rw [Get.of.Eq.GtLength_0 (by grind) h_tensordot ⟨i, by grind [List.broadcast_shape]⟩]
   rw [Tensordot.eq.Matmul.of.Length (by grind)
     (X'.get ⟨i, lt_of_lt_of_le i.isLt (min_le_left _ _)⟩)
     (Y'.get ⟨i, lt_of_lt_of_le i.isLt (min_le_right _ _)⟩)]
@@ -66,7 +66,7 @@ private lemma ndarray
   have h_i : i < (X.tensordot Y).length := by
     rw [Tensordot.eq.Matmul.of.Length.ndarray h_len X Y]
     rw [Length.eq.Get_0.of.GtLength_0.ndarray (by grind)]
-    simp [broadcast_shape, h_len]
+    simp [List.broadcast_shape, h_len]
     grind
   have : i < s[0] := by grind
   have : i < s'[0] := by grind
@@ -75,7 +75,7 @@ private lemma ndarray
   intros h_X h_Y X' Y' h_i
   simp only [GetElem.getElem]
   have h_tensordot := Tensordot.eq.Matmul.of.Length.ndarray h_len X Y
-  rw [Get.of.Eq.GtLength_0.ndarray (by grind) h_tensordot ⟨i, by grind [broadcast_shape]⟩]
+  rw [Get.of.Eq.GtLength_0.ndarray (by grind) h_tensordot ⟨i, by grind [List.broadcast_shape]⟩]
   rw [Tensordot.eq.Matmul.of.Length.ndarray (by grind)
     (X'.get ⟨i, lt_of_lt_of_le i.isLt (min_le_left _ _)⟩)
     (Y'.get ⟨i, lt_of_lt_of_le i.isLt (min_le_right _ _)⟩)]

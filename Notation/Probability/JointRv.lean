@@ -10,7 +10,8 @@ public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Independence.Conditional
 public import Def.Probability.SymbolicProbability
 public import Syntax.Probability.Indep.MeasurableComponent
-public import Syntax.Probability.Indep
+public import Syntax.Term.ModCondIndepLeft
+public import Theorem.Probability.JointRv.AsRV
 
 public section
 

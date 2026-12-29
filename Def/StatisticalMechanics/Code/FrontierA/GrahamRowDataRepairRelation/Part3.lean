@@ -23,6 +23,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
+@[expose]
 noncomputable def admissibleRightRowNeighborhood
     (ends : I → Sym2 W) (m : Finset I) (j k l zero : W)
     (S : Finset (leftRowData ends m j k l zero)) :

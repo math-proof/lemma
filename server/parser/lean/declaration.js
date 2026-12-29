@@ -2,7 +2,7 @@
  * Top-level declaration keywords modeled as their own AST classes:
  * `LeanAbbrev`, `LeanStructure`, `LeanNotation`, `LeanInfixr`,
  * `LeanInfixl`, `LeanInfix`, `LeanPrefix`, `LeanPostfix`, `LeanInductive`,
- * `LeanInitialize`, `LeanMacroRules`.
+ * `LeanInitialize`, `LeanMacroRules`, `LeanElabRules`.
  *
  * `LeanSyntax` (which extends `LeanDef`), as do `LeanInfixr`, `LeanInfixl`,
  * `LeanInfix`, `LeanPrefix`, and `LeanPostfix`. The other classes in this file
@@ -16,8 +16,7 @@
  *
  * The class names are CamelCase; the base `func` getter lowercases the leading
  * letter, so single-word keywords (`abbrev`, `structure`, …) derive their
- * surface keyword for free. Only `LeanMacroRules` overrides `func`, since
- * `MacroRules` is not a capitalization of `macro_rules`.
+ * surface keyword for free. Rule declarations override `func` for snake_case.
  *
  * Base classes (the ones in `extends`) are imported from the modules that
  * define them; every other class is read from `Lean.classes` (`L.X`) at
@@ -77,6 +76,11 @@ export class LeanMacroRules extends LeanDef {
         // A bare macro_rules starts its first clause on the next line.
         const body = this.assignment;
         const bare = body instanceof L.LeanDeclarationEquations && body.args[0] instanceof L.LeanCaret;
-        return bare ? 'macro_rules%s' : 'macro_rules %s';
+        return this.func + (bare ? '%s' : ' %s');
     }
+}
+
+export class LeanElabRules extends LeanMacroRules {
+    static { this.register(); }
+    get func() { return 'elab_rules'; }
 }

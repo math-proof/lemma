@@ -1,8 +1,7 @@
 module
-
 public import Mathlib.Analysis.Calculus.Gradient.Basic
-
 public meta section
+
 
 syntax:max (name := gradSugar) "∇[" ident "] " term:67 : term
 
@@ -39,24 +38,11 @@ open Lean Elab Term Meta in
 /-- Scalar expansion unless `body` is vector-valued, then the componentwise gradient
 `fun j ↦ gradient (fun x ↦ body j) p`. Elaborate the vector expansion independently of
 the expected type so a matrix-shaped expectation cannot specialize the gradient's domain. -/
-private def elabGradBody (x : Ident) (b body p : Term) (expectedType? : Option Expr) :
-    TermElabM Expr := do
+private def elabGradBody (x : Ident) (b body p : Term) : TermElabM Expr := do
   if ← isVectorBody x b then
-    let e ← elabTerm (← `(fun j => gradient (fun $x:ident ↦ $b j) $p)) none
-    ensureHasType expectedType? e
+    elabTerm (← `(fun j => gradient (fun $x:ident ↦ $b j) $p)) none
   else
-    let stx ← `(gradient (fun $x:ident ↦ $body) $p)
-    let saved ← saveState
-    try
-      withoutErrToSorry <| elabTerm stx expectedType?
-    catch ex =>
-      if let .internal id _ := ex then
-        if id == postponeExceptionId then throw ex
-      -- A function-shaped expected type can specialize the gradient's domain instead of
-      -- its result. Retry independently only when ordinary scalar elaboration fails.
-      saved.restore
-      let e ← elabTerm stx none
-      ensureHasType expectedType? e
+    elabTerm (← `(gradient (fun $x:ident ↦ $body) $p)) none
 
 open Lean Elab Term Meta in
 /-- `∇[x] body` at `p = x`, or `∇[x = p] body` at the given `p`.
@@ -67,31 +53,26 @@ scalar `∇[x] f x` (with `x` the last explicit argument) ↦ `gradient f p`, an
 checked for a function codomain and, when vector-valued, expands to the componentwise
 gradient `fun j ↦ gradient (fun x ↦ body j) p`. Other scalar bodies use the lambda form
 `gradient (fun x ↦ body) p`. -/
-private def elabGrad (x : Ident) (body p : Term) (expectedType? : Option Expr) :
-    TermElabM Expr := do
+private def elabGrad (x : Ident) (body p : Term) : TermElabM Expr := do
   let b := stripParens body
   match b with
   | `($f $y:ident) =>
     if y.getId == x.getId && !(← isVectorBody x b) then
-      elabTerm (← `(gradient $f $p)) expectedType?
+      elabTerm (← `(gradient $f $p)) none
     else
-      elabGradBody x b body p expectedType?
+      elabGradBody x b body p
   | `($j:ident) =>
-    elabTerm (← `(gradient $j $p)) expectedType?
+    elabTerm (← `(gradient $j $p)) none
   | _ =>
-    elabGradBody x b body p expectedType?
+    elabGradBody x b body p
 
 open Lean Elab Term Meta in
-@[term_elab gradSugar]
-def elabGradSugar : TermElab := fun stx expectedType? => do
-  let `(∇[$x:ident] $body) := stx | throwUnsupportedSyntax
-  elabGrad x body ⟨x.raw⟩ expectedType?
+elab_rules : term
+  | `(∇[$x:ident] $body) => elabGrad x body ⟨x.raw⟩
 
 open Lean Elab Term Meta in
-@[term_elab gradAtSugar]
-def elabGradAtSugar : TermElab := fun stx expectedType? => do
-  let `(∇[$x:ident = $p] $body) := stx | throwUnsupportedSyntax
-  elabGrad x body p expectedType?
+elab_rules : term
+  | `(∇[$x:ident = $p] $body) => elabGrad x body p
 
 open Lean PrettyPrinter Delaborator SubExpr in
 /-- Infoview: `gradient (fun x ↦ body) p` as `∇[x] body` (or `∇[x = p] body` when the

@@ -4,13 +4,16 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Instance.v1.Atlas.TensorCategories.code.StarAlgebraCorollaries.Part3
+public import Instance.Algebra.Complex.GrRingOfC
+public import Instance.StarRing.GrRingOfC
+public import Instance.StarModule.Complex.GrRingOfC
+public import Instance.FiniteDimensional.Complex.GrRingOfC
 set_option maxHeartbeats 400000
 set_option linter.unusedSimpArgs false
 open Finset Complex
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean -/
 /-
@@ -20,7 +23,7 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-/-- Corollary 1.43.3: a nonzero idempotent in a finite-dimensional `*`-algebra with trace has
+/- Corollary 1.43.3: a nonzero idempotent in a finite-dimensional `*`-algebra with trace has
 positive real trace. -/
 namespace StarAlgWithTrace
 
@@ -57,7 +60,7 @@ def grStarAlgWithTrace : StarAlgWithTrace where
   trace := GrRingOfC.traceLinMap
   trace_comm a b := by
     show R.grTraceC (R.grMulC a.coeff b.coeff) = R.grTraceC (R.grMulC b.coeff a.coeff)
-    exact R.trace_comm_grC a.coeff b.coeff
+    exact R.trace_comm_grC (a := a.coeff) (b := b.coeff)
   trace_pos_def a ha := by
     show 0 < (R.grTraceC (R.grMulC a.coeff (R.grStarC a.coeff))).re
     apply R.trace_pos_def_grC

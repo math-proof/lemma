@@ -89,7 +89,7 @@ private lemma ndarray
       _ < (n :: s).prod := k.isLt
   have hk : k = ⟨i * s.prod + j, hk_lt⟩ := Fin.ext hij
   subst k
-  simp only [NDArray.Stack]
+  simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
   have hp : 0 < s.prod := by
     have := Nat.lt_of_le_of_lt (Nat.zero_le j.val) j.isLt
     exact this
@@ -103,4 +103,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-27
--- updated on 2026-12-12
+-- updated on 2026-12-28

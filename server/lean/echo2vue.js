@@ -8,7 +8,7 @@ import path from 'path';
 import { execFile, spawn } from 'child_process';
 import { createHash } from 'node:crypto';
 import { promisify } from 'util';
-import { guardedArgs } from './buildGuard.js';
+import { guardedArgs } from '../../scripts/buildGuard.js';
 import { REPO_ROOT } from './modulePath.js';
 import { leanEchoPath } from './fetchLemmaMysql.js';
 import { Lean, LeanModule, LeanTactic, LeanToken } from '../../server/parser/lean.js';

@@ -20,13 +20,13 @@ causal GPT attention is recovered for `l ≥ n - 1`, since then `β[i] = 0` for 
 private lemma main
   {n d_z l : ℕ}
 -- given
-  (A : ℝ ^ [n, n])
-  (V : ℝ ^ [n, d_z]) :
+  (A : ℝ ^ (n × n))
+  (V : ℝ ^ (n × d_z)) :
 -- imply
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ* V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ [n, d_z]) := by
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
+    ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ* V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ (n × d_z)) := by
 -- proof
-  rw [← BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ [n, n])]
+  rw [← BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ (n × n))]
   convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS (u := 0) A V using 1
   congr
   funext i j

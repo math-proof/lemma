@@ -10,7 +10,20 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
-public import Instance.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part5
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Algebra.FreeAlgebra
+public import Mathlib.Algebra.RingQuot
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Def.v1.Atlas.TensorCategories.code.QuantumSl2.Part2
+public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2
+public import Theorem.v1.Atlas.TensorCategories.code.QuantumSl2Concrete.Part4
+public import Instance.QuantumSl2.Type.SmallQuantumSl2Alg
 public import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2
 public import Notation.v1.Atlas.TensorCategories.code.QuantumSl2Instance
 public section

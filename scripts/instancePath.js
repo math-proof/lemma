@@ -70,6 +70,9 @@ const PATH_GLYPHS = [
   // Unicode path component but not a Lean identifier: `GrRingOf/ᵐᵒᵖ` fails
   // as a Lake module, while their semantic spelling is `Op`.
   ["ᵐᵒᵖ", "Op"],
+  // Longest glyph first: a lone `ᵐ` (left module action, `X ◁ᵐ f`) is also
+  // a modifier letter, so `Instance/IsIso/ᵐ` is not a Lake module.
+  ["ᵐ", "LeftModAct"],
 ];
 
 const VALID_PATH_COMPONENT = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;

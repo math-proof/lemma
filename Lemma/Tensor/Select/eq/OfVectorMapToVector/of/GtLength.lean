@@ -82,6 +82,7 @@ private lemma ndarray
   simp only [NDArray.select, GetElem.getElem, List.get_cons_succ, List.tail_cons]
   have h_d : d + 1 < (n :: s).length := by grind
   rw [GetCast.eq.Get.of.Eq.fun (MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp (s := n :: s) (d := d + 1) (i := i.val) h_d i.isLt)]
+  conv_rhs => dsimp only [Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
   rw [GetCast.eq.Get.of.Eq.fun (MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp (s := s) (d := d) (i := i.val) h i.isLt)]
   set t := Fin.cast (ProdEraseIdx.eq.MulLengthSlice.of.GtGet.GtLength.simp (s := n :: s) (d := d + 1) (i := i.val) h_d i.isLt) k
   let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul t.isLt
@@ -177,4 +178,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-23
--- updated on 2026-12-19
+-- updated on 2026-12-28

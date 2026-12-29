@@ -1,8 +1,8 @@
 import Lemma.Random.Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
-import Lemma.Real.FderivFun.eq.AddIntegral_SMul.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimagePreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupPropertyMeasure.All_BddAbovePropertyRange.LtSup_Integral_SSupPropertyDeriv_Infty.All_Differentiable
+import Lemma.Real.FderivFun.eq.Add_SMul_Integral_SMul_Integral_FderivFun.All_NeReal_InterPreimageS0.All_Measurable.In_Ico.All_IntegrableFun_SSupRangeFun_Measure.All_LtSup_Infty.LtSup_Integral_SSupRangeFun_DerivMeasure_Infty.All_DifferentiableFun
 import Lemma.Random.Integral_MulEqS.eq.MulRealW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.Kf.eq.Integral.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
 import Lemma.Real.StronglyMeasurable_Eq12
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Instance.Dynamics.PolicyTrajectory
@@ -30,7 +30,7 @@ private lemma integral_stageK_eq
     simp [f]
     split_ifs <;> simp
   have e :=
-    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ sₜ
   have hinner : ∀ u, ∫ ρ, f (ρ, sₜ, u) ∂(M.reward (sₜ, u)) =
     if sₜ = y then (1 : ℝ) else 0 := by
@@ -75,7 +75,7 @@ private lemma integral_trans_real_stageK
     have hle : (M.trans z.2).toMeasure.real {y} ≤ 1 := measureReal_le_one
     simp [f, Real.norm_eq_abs]
   have e :=
-    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ sₜ
   have hinner : ∀ u, ∫ ρ, f (ρ, sₜ, u) ∂(M.reward (sₜ, u)) =
     (M.trans (sₜ, u)).toMeasure.real {y} := by
@@ -198,7 +198,7 @@ private lemma RealPreimageS_succ
 Observational Bellman gradient on a reachable state (`ℙ(s[t] = x) ≠ 0`):
 `fderiv V(t, x) = ∫ (rkd + γ ∫ V0) • fderiv π ∂ref + γ • ∫ π • ∫ fderiv V(t+1) ∂T ∂ref`.
 Time-`t` form of
-[fderiv V0](?lemma=Real.FderivFun.eq.AddIntegral_SMul.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimagePreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupPropertyMeasure.All_BddAbovePropertyRange.LtSup_Integral_SSupPropertyDeriv_Infty.All_Differentiable)
+[fderiv V0](?lemma=Real.FderivFun.eq.Add_SMul_Integral_SMul_Integral_FderivFun.All_NeReal_InterPreimageS0.All_Measurable.In_Ico.All_IntegrableFun_SSupRangeFun_Measure.All_LtSup_Infty.LtSup_Integral_SSupRangeFun_DerivMeasure_Infty.All_DifferentiableFun)
 (`bellmanFderivClosed`), with the next-state derivative taken on the observational `V(t+1)`.
 -/
 @[path]

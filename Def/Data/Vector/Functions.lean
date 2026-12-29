@@ -98,3 +98,31 @@ def Function.cos [Cos α] (x : Fin n → α) : Fin n → α :=
 /-- Elementwise sigmoid on a finitely indexed function. -/
 def Function.sigmoid [Exp α] (x : Fin n → α) : Fin n → α :=
   fun j => 1 / (1 + Exp.exp (-(x j)))
+
+/-- The function view of `List.Vector.argminmax`. -/
+def Function.argminmax [NeZero n] (x : Fin n → α) (cmp : α → α → Prop) [DecidableRel cmp] : Fin n :=
+  Nat.rec
+    (motive := fun n => (n ≠ 0) → (Fin n → α) → Fin n)
+    (fun h_n _ => False.elim (h_n rfl))
+    (fun n ih _ v =>
+      if h_n : n = 0 then
+        0
+      else
+        let tail : Fin n → α := fun i => v i.succ
+        let i := ih h_n tail
+        if cmp (Function.head v) (tail i) then
+          i.succ
+        else
+          0
+    )
+    n (NeZero.ne n) x
+
+/-- The function view of `List.Vector.aminmax`. -/
+def Function.aminmax [NeZero m] (x : Fin m → Fin n → α) (cmp : α → α → Prop) [DecidableRel cmp] : Fin n → α :=
+  fun j =>
+    let v := Function.transpose x j
+    v (Function.argminmax v cmp)
+
+/-- The function view of `List.Vector.argAminmax`. -/
+def Function.argAminmax [NeZero m] (x : Fin m → Fin n → α) (cmp : α → α → Prop) [DecidableRel cmp] : Fin n → Fin m :=
+  fun j => Function.argminmax (Function.transpose x j) cmp

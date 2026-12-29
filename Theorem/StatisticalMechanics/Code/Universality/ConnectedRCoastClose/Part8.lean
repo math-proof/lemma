@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.KWGeometricDual.Part14
+import all Def.StatisticalMechanics.Code.Ising.KWGeometricDual.Part3
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part5
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part6
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part7
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.BoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7

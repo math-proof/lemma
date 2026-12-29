@@ -9,6 +9,7 @@
  */
 import '../../../client/js/py.js';
 import { LeanBinary, LeanUnary } from './abstract.js';
+import { PostUnary } from './utility.js';
 import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
@@ -720,16 +721,22 @@ export class LeanPow extends LeanArithmetic {
         return { [this.pathToken]: [lhs, rhs] };
     }
 
+    insert_left(caret, func, prevToken) {
+        // Lean's iterate token is `^[`. A spaced bracket can be a tensor
+        // shape even when its dimensions use × instead of commas.
+        const opensExponent = caret === this.rhs && caret instanceof L.LeanCaret && func === 'LeanBracket';
+        const next = super.insert_left(caret, func, prevToken);
+        if (opensExponent) this.rhs.tightLeft = prevToken === '^';
+        return next;
+    }
+
+    get isIteration() {
+        return this.rhs instanceof L.LeanBracket && this.rhs.tightLeft === true &&
+            !(this.rhs.arg instanceof L.LeanArgsCommaSeparated);
+    }
+
     strFormat() {
-        // Compact `α^[…]` is Lean `Function.iterate`. A comma list is matrix
-        // shape sugar `α ^ [m, n]` (`Syntax.LinearAlgebra.Matrix.Pow`) and must
-        // keep spaces or the echo round-trip is parsed as iterate and rejects `,`.
-        if (this.rhs instanceof L.LeanBracket) {
-            if (this.rhs.arg instanceof L.LeanArgsCommaSeparated)
-                return super.strFormat();
-            return '%s^%s';
-        }
-        return super.strFormat();
+        return this.isIteration ? '%s^%s' : super.strFormat();
     }
 
     latexArgs(syntax) {
@@ -973,16 +980,13 @@ export class LeanUnaryArithmetic extends LeanUnary {
     }
 }
 
-export class LeanUnaryArithmeticPost extends LeanUnaryArithmetic {
+export class LeanUnaryArithmeticPost extends PostUnary(LeanUnaryArithmetic) {
     static { this.register(); }
 
     static input_priority = 72;
 
     get stack_priority() {
         return 60;
-    }
-    strFormat() {
-        return `%s${this.operator}`;
     }
     latexFormat() {
         return `{%s}${this.command}`;

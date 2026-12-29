@@ -9,7 +9,7 @@
  */
 import { escapeSpecialsForLatex, leanIsInfixContinue, leanSubtreeContains } from './utility.js';
 import { LeanArgs, LeanUnary } from './abstract.js';
-import { Lean } from './base.js';
+import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
 
@@ -651,6 +651,15 @@ export class LeanTactic extends LeanTacticSyntax {
 
     is_inline_tactic_block() {
         return this.tacticName === 'repeat' || this.tacticName === 'try' || this.tacticName === 'all_goals';
+    }
+
+    // Syntax paths classify the tactic independently of its arguments and location.
+    get pathToken() {
+        return jsonHead(this.tacticName);
+    }
+
+    get fingerprint() {
+        return this.pathToken;
     }
 
     toJSON() {
@@ -2037,6 +2046,8 @@ export class LeanWith extends LeanDeclarationEquations {
     }
 
     insert_newline(caret, newline_count, indent, next) {
+        if (this.parent instanceof L.LeanMatch && caret instanceof L.LeanCaret && next === '|')
+            this.indent = caret.indent = indent;
         if (this.args.length === 1 && caret === this.args[0] && this.isStructUpdate()) {
             const brace = this.parent.parent;
             if (indent > brace.indent || (indent > this.indent && !(caret instanceof L.LeanCaret))) {

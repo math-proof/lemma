@@ -34,7 +34,7 @@ private lemma ndarray
   ((L ⬝ᵥ M) ⬝ᵥ N)[i][j] = (L[i] ⬝ᵥ M) ⬝ᵥ N.T[j] := by
 -- proof
   apply (GetDot.eq.DotGetS.ndarray (L ⬝ᵥ M) N i j).trans
-  exact congrArg (fun X : NDArray α (matmul_shape [m] [m, n]) => X ⬝ᵥ N.T[j])
+  exact congrArg (fun X : NDArray α (List.matmul_shape [m] [m, n]) => X ⬝ᵥ N.T[j])
     (GetDot.eq.DotGet.ndarray L M i)
 
 

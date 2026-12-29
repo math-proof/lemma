@@ -1,7 +1,7 @@
 module
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Lemma.Polynomial.RothPolyJetRows.sub.RothPolyJetRows.of.Le
 public import Lemma.Polynomial.RothPolyRowDerivative_RothPolyDerivativeRow.eq.RothPolyDerivativeRowAdd_1
 public import Lemma.Polynomial.RothPolyWronskianDerivativeRow0.eq.Zero
@@ -16,7 +16,7 @@ open MathlibExt.NumberTheory.RothAuxiliary Polynomial
 private lemma exists_row_det_ne_zero_of_mem_span_aux
   [CommRing K]
   {k : ℕ}
-  {A : K ^ [k, k]}
+  {A : K ^ (k × k)}
   {i : Fin k}
   {S : Set (Fin k → K)}
 -- given
@@ -63,17 +63,17 @@ private lemma exists_row_det_ne_zero_of_mem_span_aux
 private lemma exists_nonsingular_rows_of_mem_span_aux
   [CommRing K]
   {k : ℕ}
-  {A : K ^ [k, k]}
+  {A : K ^ (k × k)}
   {S : Fin k → Set (Fin k → K)}
 -- given
   (h₀ : A.det ≠ 0)
   (h : ∀ i : Fin k, A[i] ∈ Submodule.span K S[i]) :
 -- imply
-  ∃ B : K ^ [k, k], B.det ≠ 0 ∧ ∀ i : Fin k, B[i] ∈ S[i] := by
+  ∃ B : K ^ (k × k), B.det ≠ 0 ∧ ∀ i : Fin k, B[i] ∈ S[i] := by
 -- proof
   classical
   have aux : ∀ s : Finset (Fin k),
-      ∃ B : K ^ [k, k], B.det ≠ 0 ∧
+      ∃ B : K ^ (k × k), B.det ≠ 0 ∧
         (∀ i ∈ s, B[i] ∈ S[i]) ∧
           (∀ i ∉ s, B[i] = A[i]) := by
     intro s
@@ -214,7 +214,7 @@ private lemma exists_poly_adapted_matrix_aux
   [CharZero K] :
 -- imply
   ∀ {k : ℕ} (f : Fin k → K[X]), LinearIndependent K f →
-    ∃ A : K[X] ^ [k, k], A.det ≠ 0 ∧
+    ∃ A : K[X] ^ (k × k), A.det ≠ 0 ∧
       ∀ s : Fin k, A[s] ∈ Submodule.span K[X] (rothPolyJetRows f s) := by
 -- proof
   intro k
@@ -231,7 +231,7 @@ private lemma exists_poly_adapted_matrix_aux
     have hg : LinearIndependent K g :=
       LinearIndependent_J.of.LinearIndependent f hf
     obtain ⟨A, hA, hArows⟩ := ih g hg
-    let B : K[X] ^ [k + 1, k + 1] :=
+    let B : K[X] ^ (k + 1 × k + 1) :=
       Fin.cases f (fun s ↦ Fin.cons 0 A[s])
     have hBdet : B.det = f[0] * A.det := by
       rw [Matrix.det_succ_column_zero]

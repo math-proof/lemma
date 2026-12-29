@@ -1,5 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/BinarysortSafety.lean -/
 module
+import all Theorem.CPythonListsort.Code.Assembly.BinarysortSafety.Part2
+import all Lemma.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.Binarysort.Part3
@@ -27,6 +29,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 

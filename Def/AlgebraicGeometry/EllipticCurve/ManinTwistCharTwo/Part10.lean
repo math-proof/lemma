@@ -14,7 +14,8 @@ public import Mathlib.FieldTheory.RatFunc.Degree
 public import Mathlib.Tactic.ComputeDegree
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
-public import Instance.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo.Part3
+public import Instance.DecidableEq.Type
+public import Def.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo.Part9
 
 
 @[expose] public section

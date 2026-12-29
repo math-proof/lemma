@@ -32,106 +32,106 @@ private lemma main
     exact congrArg List.prod (MulShape.assoc s s' s'')
   ·
     have hn :
-      (mul_shape (mul_shape s s') s'').prod =
-          (mul_shape s (mul_shape s' s'')).prod :=
+      (List.mul_shape (List.mul_shape s s') s'').prod =
+          (List.mul_shape s (List.mul_shape s' s'')).prod :=
       congrArg List.prod (MulShape.assoc s s' s'')
     apply HEq.trans (b := cast (congrArg (List.Vector α) hn.symm) (A.mul (B.mul C)).data)
     ·
       apply heq_of_eq
       apply Subtype.ext
       rw [ValCast.eq.Val.of.Eq hn.symm]
-      if hz : (mul_shape (mul_shape s s') s'').prod = 0 then
+      if hz : (List.mul_shape (List.mul_shape s s') s'').prod = 0 then
         rw [ValDataMul.eq.Nil.of.EqProdMulShape_0 (A.mul B) C hz,
           ValDataMul.eq.Nil.of.EqProdMulShape_0 A (B.mul C)
             (by rwa [← MulShape.assoc])]
       else
-        have hz' : (mul_shape s (mul_shape s' s'')).prod ≠ 0 := by
+        have hz' : (List.mul_shape s (List.mul_shape s' s'')).prod ≠ 0 := by
           rwa [← MulShape.assoc]
-        have hAB : (mul_shape s s').prod ≠ 0 := by
+        have hAB : (List.mul_shape s s').prod ≠ 0 := by
           intro h
           exact hz ((mul_shape_prod_eq_zero_iff _ _).mpr (Or.inl h))
-        have hBC : (mul_shape s' s'').prod ≠ 0 := by
+        have hBC : (List.mul_shape s' s'').prod ≠ 0 := by
           intro h
-          exact hz' ((mul_shape_prod_eq_zero_iff s (mul_shape s' s'')).mpr (Or.inr h))
+          exact hz' ((mul_shape_prod_eq_zero_iff s (List.mul_shape s' s'')).mpr (Or.inr h))
         apply List.ext_getElem
         ·
           rw [show ((A.mul B).mul C).data.val.length =
-                (mul_shape (mul_shape s s') s'').prod
+                (List.mul_shape (List.mul_shape s s') s'').prod
               from ((A.mul B).mul C).data.property,
             show (A.mul (B.mul C)).data.val.length =
-                (mul_shape s (mul_shape s' s'')).prod
+                (List.mul_shape s (List.mul_shape s' s'')).prod
               from (A.mul (B.mul C)).data.property,
             hn]
         ·
           intro i hi₁ hi₂
-          have hi : i < (mul_shape (mul_shape s s') s'').prod := by
+          have hi : i < (List.mul_shape (List.mul_shape s s') s'').prod := by
             rwa [← ((A.mul B).mul C).data.property]
-          have hi' : i < (mul_shape s (mul_shape s' s'')).prod := by
+          have hi' : i < (List.mul_shape s (List.mul_shape s' s'')).prod := by
             rwa [← (A.mul (B.mul C)).data.property]
           rw [GetVal.eq.Get.of.Lt.Lt ((A.mul B).mul C).data hi hi₁,
             GetVal.eq.Get.of.Lt.Lt (A.mul (B.mul C)).data hi' hi₂,
             get_mul (A.mul B) C hz ⟨i, hi⟩,
             get_mul A (B.mul C) hz' ⟨i, hi'⟩]
           have jL :
-            wrapFlat
-              (pad1 (mul_shape s s')
-                ((mul_shape s s').length ⊔ s''.length))
-                (mul_shape (mul_shape s s') s'') i <
-                (mul_shape s s').prod := by
+            List.wrapFlat
+              (pad1 (List.mul_shape s s')
+                ((List.mul_shape s s').length ⊔ s''.length))
+                (List.mul_shape (List.mul_shape s s') s'') i <
+                (List.mul_shape s s').prod := by
             have := wrapFlat_lt
-              (pad1 (mul_shape s s')
-                ((mul_shape s s').length ⊔ s''.length))
-              (mul_shape (mul_shape s s') s'')
-              (by rw [pad1_length _ _ le_sup_left, mul_shape_length (mul_shape s s') s''])
+              (pad1 (List.mul_shape s s')
+                ((List.mul_shape s s').length ⊔ s''.length))
+              (List.mul_shape (List.mul_shape s s') s'')
+              (by rw [pad1_length _ _ le_sup_left, mul_shape_length (List.mul_shape s s') s''])
               (by rwa [pad1_prod]) i
             rwa [pad1_prod] at this
           have jR :
-            wrapFlat
-              (pad1 (mul_shape s' s'')
-                (s.length ⊔ (mul_shape s' s'').length))
-                (mul_shape s (mul_shape s' s'')) i <
-                (mul_shape s' s'').prod := by
+            List.wrapFlat
+              (pad1 (List.mul_shape s' s'')
+                (s.length ⊔ (List.mul_shape s' s'').length))
+                (List.mul_shape s (List.mul_shape s' s'')) i <
+                (List.mul_shape s' s'').prod := by
             have := wrapFlat_lt
-              (pad1 (mul_shape s' s'')
-                (s.length ⊔ (mul_shape s' s'').length))
-              (mul_shape s (mul_shape s' s''))
-              (by rw [pad1_length _ _ le_sup_right, mul_shape_length s (mul_shape s' s'')])
+              (pad1 (List.mul_shape s' s'')
+                (s.length ⊔ (List.mul_shape s' s'').length))
+              (List.mul_shape s (List.mul_shape s' s''))
+              (by rw [pad1_length _ _ le_sup_right, mul_shape_length s (List.mul_shape s' s'')])
               (by rwa [pad1_prod]) i
             rwa [pad1_prod] at this
           rw [get_mul A B hAB ⟨_, jL⟩, get_mul B C hBC ⟨_, jR⟩]
           rw [_root_.mul_assoc]
           have hA :
-            wrapFlat (pad1 s (s.length ⊔ s'.length)) (mul_shape s s')
-              (wrapFlat
-                (pad1 (mul_shape s s')
-                  ((mul_shape s s').length ⊔ s''.length))
-                  (mul_shape (mul_shape s s') s'') i) =
-                wrapFlat (pad1 s (s.length ⊔ (mul_shape s' s'').length))
-                (mul_shape s (mul_shape s' s'')) i := by
+            List.wrapFlat (pad1 s (s.length ⊔ s'.length)) (List.mul_shape s s')
+              (List.wrapFlat
+                (pad1 (List.mul_shape s s')
+                  ((List.mul_shape s s').length ⊔ s''.length))
+                  (List.mul_shape (List.mul_shape s s') s'') i) =
+                List.wrapFlat (pad1 s (s.length ⊔ (List.mul_shape s' s'').length))
+                (List.mul_shape s (List.mul_shape s' s'')) i := by
             rw [WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hAB hz,
               WrapFlatPad1Max_LengthMulShape.eq.WrapFlatPad1MaxMax, MulShape.assoc]
           have hB :
-            wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s')
-              (wrapFlat
-                (pad1 (mul_shape s s')
-                  ((mul_shape s s').length ⊔ s''.length))
-                  (mul_shape (mul_shape s s') s'') i) =
-                wrapFlat (pad1 s' (s'.length ⊔ s''.length)) (mul_shape s' s'')
-                (wrapFlat
-                  (pad1 (mul_shape s' s'')
-                    (s.length ⊔ (mul_shape s' s'').length))
-                  (mul_shape s (mul_shape s' s'')) i) := by
+            List.wrapFlat (pad1 s' (s.length ⊔ s'.length)) (List.mul_shape s s')
+              (List.wrapFlat
+                (pad1 (List.mul_shape s s')
+                  ((List.mul_shape s s').length ⊔ s''.length))
+                  (List.mul_shape (List.mul_shape s s') s'') i) =
+                List.wrapFlat (pad1 s' (s'.length ⊔ s''.length)) (List.mul_shape s' s'')
+                (List.wrapFlat
+                  (pad1 (List.mul_shape s' s'')
+                    (s.length ⊔ (List.mul_shape s' s'').length))
+                  (List.mul_shape s (List.mul_shape s' s'')) i) := by
             rw [WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hAB hz,
               WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hBC hz',
               MulShape.assoc]
           have hC :
-            wrapFlat (pad1 s'' ((mul_shape s s').length ⊔ s''.length))
-              (mul_shape (mul_shape s s') s'') i =
-                wrapFlat (pad1 s'' (s'.length ⊔ s''.length)) (mul_shape s' s'')
-                (wrapFlat
-                  (pad1 (mul_shape s' s'')
-                    (s.length ⊔ (mul_shape s' s'').length))
-                  (mul_shape s (mul_shape s' s'')) i) := by
+            List.wrapFlat (pad1 s'' ((List.mul_shape s s').length ⊔ s''.length))
+              (List.mul_shape (List.mul_shape s s') s'') i =
+                List.wrapFlat (pad1 s'' (s'.length ⊔ s''.length)) (List.mul_shape s' s'')
+                (List.wrapFlat
+                  (pad1 (List.mul_shape s' s'')
+                    (s.length ⊔ (List.mul_shape s' s'').length))
+                  (List.mul_shape s (List.mul_shape s' s'')) i) := by
             rw [WrapFlatPad1MaxLengthMulShape.eq.WrapFlatPad1MaxMax,
               WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hBC hz',
               MulShape.assoc]
@@ -160,8 +160,8 @@ private lemma ndarray
 -- proof
   have hshape := MulShape.assoc s s' s''
   apply SEq.of.SEqDataS.Eq.ndarray hshape
-  have hprod : (mul_shape (mul_shape s s') s'').prod =
-      (mul_shape s (mul_shape s' s'')).prod :=
+  have hprod : (List.mul_shape (List.mul_shape s s') s'').prod =
+      (List.mul_shape s (List.mul_shape s' s'')).prod :=
     congrArg List.prod hshape
   refine ⟨hprod, ?_⟩
   apply HEq.trans (b := cast (congrArg (fun k => Fin k → α) hprod.symm)
@@ -174,54 +174,54 @@ private lemma ndarray
       subst h
       rfl
     rw [hcastEval hprod]
-    if hz : (mul_shape (mul_shape s s') s'').prod = 0 then
+    if hz : (List.mul_shape (List.mul_shape s s') s'').prod = 0 then
       exact Fin.elim0 (Fin.cast hz i)
     else
-      have hz' : (mul_shape s (mul_shape s' s'')).prod ≠ 0 := by
+      have hz' : (List.mul_shape s (List.mul_shape s' s'')).prod ≠ 0 := by
         intro h
         exact hz (by rwa [hprod])
-      have hAB : (mul_shape s s').prod ≠ 0 := by
+      have hAB : (List.mul_shape s s').prod ≠ 0 := by
         intro h
         exact hz ((mul_shape_prod_eq_zero_iff _ _).mpr (Or.inl h))
-      have hBC : (mul_shape s' s'').prod ≠ 0 := by
+      have hBC : (List.mul_shape s' s'').prod ≠ 0 := by
         intro h
-        exact hz' ((mul_shape_prod_eq_zero_iff s (mul_shape s' s'')).mpr (Or.inr h))
+        exact hz' ((mul_shape_prod_eq_zero_iff s (List.mul_shape s' s'')).mpr (Or.inr h))
       have hval : (i.cast hprod).val = i.val := rfl
       simp only [NDArray.mul, hz, hz', hAB, hBC, dite_false, hval]
       set n : ℕ := i.val
       rw [_root_.mul_assoc]
       have hA :
-        wrapFlat (pad1 s (s.length ⊔ s'.length)) (mul_shape s s')
-          (wrapFlat
-            (pad1 (mul_shape s s')
-              ((mul_shape s s').length ⊔ s''.length))
-            (mul_shape (mul_shape s s') s'') n) =
-        wrapFlat (pad1 s (s.length ⊔ (mul_shape s' s'').length))
-          (mul_shape s (mul_shape s' s'')) n := by
+        List.wrapFlat (pad1 s (s.length ⊔ s'.length)) (List.mul_shape s s')
+          (List.wrapFlat
+            (pad1 (List.mul_shape s s')
+              ((List.mul_shape s s').length ⊔ s''.length))
+            (List.mul_shape (List.mul_shape s s') s'') n) =
+        List.wrapFlat (pad1 s (s.length ⊔ (List.mul_shape s' s'').length))
+          (List.mul_shape s (List.mul_shape s' s'')) n := by
         rw [WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hAB hz,
           WrapFlatPad1Max_LengthMulShape.eq.WrapFlatPad1MaxMax, MulShape.assoc]
       have hB :
-        wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s')
-          (wrapFlat
-            (pad1 (mul_shape s s')
-              ((mul_shape s s').length ⊔ s''.length))
-            (mul_shape (mul_shape s s') s'') n) =
-        wrapFlat (pad1 s' (s'.length ⊔ s''.length)) (mul_shape s' s'')
-          (wrapFlat
-            (pad1 (mul_shape s' s'')
-              (s.length ⊔ (mul_shape s' s'').length))
-            (mul_shape s (mul_shape s' s'')) n) := by
+        List.wrapFlat (pad1 s' (s.length ⊔ s'.length)) (List.mul_shape s s')
+          (List.wrapFlat
+            (pad1 (List.mul_shape s s')
+              ((List.mul_shape s s').length ⊔ s''.length))
+            (List.mul_shape (List.mul_shape s s') s'') n) =
+        List.wrapFlat (pad1 s' (s'.length ⊔ s''.length)) (List.mul_shape s' s'')
+          (List.wrapFlat
+            (pad1 (List.mul_shape s' s'')
+              (s.length ⊔ (List.mul_shape s' s'').length))
+            (List.mul_shape s (List.mul_shape s' s'')) n) := by
         rw [WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hAB hz,
           WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hBC hz',
           MulShape.assoc]
       have hC :
-        wrapFlat (pad1 s'' ((mul_shape s s').length ⊔ s''.length))
-          (mul_shape (mul_shape s s') s'') n =
-        wrapFlat (pad1 s'' (s'.length ⊔ s''.length)) (mul_shape s' s'')
-          (wrapFlat
-            (pad1 (mul_shape s' s'')
-              (s.length ⊔ (mul_shape s' s'').length))
-            (mul_shape s (mul_shape s' s'')) n) := by
+        List.wrapFlat (pad1 s'' ((List.mul_shape s s').length ⊔ s''.length))
+          (List.mul_shape (List.mul_shape s s') s'') n =
+        List.wrapFlat (pad1 s'' (s'.length ⊔ s''.length)) (List.mul_shape s' s'')
+          (List.wrapFlat
+            (pad1 (List.mul_shape s' s'')
+              (s.length ⊔ (List.mul_shape s' s'').length))
+            (List.mul_shape s (List.mul_shape s' s'')) n) := by
         rw [WrapFlatPad1MaxLengthMulShape.eq.WrapFlatPad1MaxMax,
           WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hBC hz',
           MulShape.assoc]
@@ -240,4 +240,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-06
--- updated on 2026-12-20
+-- updated on 2026-12-29

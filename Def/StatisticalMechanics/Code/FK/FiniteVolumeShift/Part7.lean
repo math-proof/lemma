@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
-public import Instance.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
+public import Instance.DecidableRel.AdjFvs_transBoxGraph
 open MeasureTheory Filter Topology SimpleGraph Set
 open scoped BigOperators
 set_option linter.unusedSectionVars false

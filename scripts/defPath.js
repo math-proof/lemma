@@ -32,6 +32,13 @@
  *
  *   <Root>/<Namespace>/<ReturnType>/<Arg0Type>/…
  *
+ * Prefer the rightmost uppercase-initial namespace component in this fallback
+ * (Matrix.col.unexpand → Matrix). Otherwise use the last component.
+ *
+ * An occupied Abbrev path that indirectly imports the source cannot absorb
+ * its upstream declaration. Append the declaration name in that case only.
+ * Direct imports remain eligible for defMove's verified consolidation.
+ *
  * Usage:
  *   node scripts/defPath.js [--json|--table] [--def <name>] <file.lean>
  *
@@ -42,6 +49,7 @@
  *   node scripts/defMove.js [--def <name>] [--dry-run|--no-build|--build-all] <file.lean>
  */
 import fs from "fs";
+import { moduleHeader } from "./prune_import.js";
 import { declarationWarnings } from "./lint/declarationAttribute.js";
 import os from "os";
 import path from "path";
@@ -49,7 +57,7 @@ import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "url";
 import { compile } from "../server/parser/lean.js";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
-import { cls, unwrapParen } from "./lemmaSection.js";
+import { cls, unwrapParen, productShape } from "./lemmaSection.js";
 import { json2dag, dag2suggession, json2pathPatterns } from "../server/parser/lean/json2regex.js";
 import { isMathVariable } from "../server/parser/lean/utility.js";
 import { binderCommand, blankLeanComments } from "./lint/scan.js";
@@ -403,7 +411,8 @@ export function defSignature(defNode) {
   const nameNode = parsedHead.nameNode;
   const binders = [...parsedHead.binders];
   const meaningfulRest = (rest || []).filter((a) => cls(a) !== "LeanLineComment");
-  let returnNode = meaningfulRest[meaningfulRest.length - 1];
+  const writtenResult = meaningfulRest.at(-1);
+  let returnNode = writtenResult;
   for (const child of meaningfulRest.slice(0, -1)) collectBinders(child, binders);
   // Equation-style `def` (`| … => …`): the signature is written as a bare arrow
   // type, so `A → B` means the same as `(x : A) : B`. Peel the leading arrows
@@ -419,6 +428,7 @@ export function defSignature(defNode) {
     name: nameText(nameNode),
     binders,
     explicit: binders.filter((b) => b.kind === "explicit"),
+    writtenResult,
     returnNode,
   };
 }
@@ -445,7 +455,6 @@ function componentsFor(namespace, signature) {
   const argClass = (binder) => classNameOfType(binder.typeNode, bound);
   const argHead = (binder) => headClassOf(binder.typeNode);
   const names = String(namespace ?? "").split(".").filter(Boolean);
-  const qualifier = names.at(-1) || "";
   // The explicit argument that is an instance of the declaration's class: the
   // innermost namespace component that names a binder head. This catches a
   // class named by an enclosing namespace, e.g. `SEq.cast.comm (h : SEq a b)`
@@ -458,6 +467,7 @@ function componentsFor(namespace, signature) {
   // source order lists Arg0Type, Arg1Type, ….
   const argClasses = (binders) => binders.map(argClass).reverse();
   if (classAt < 0) {
+    const qualifier = names.findLast(name => /^[A-Z]/.test(name)) ?? names.at(-1);
     const parts = [qualifier, returnClass, ...argClasses(explicit)].filter(Boolean);
     return { components: parts, classType: null };
   }
@@ -488,36 +498,137 @@ export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
   return { ...result, path: [root, ...result.components].join("/") + ".lean" };
 }
 
-// Global defs need one unambiguous receiver namespace. For an existing
-// fallback namespace, keep requiring a strictly shorter classification.
-function receiverNamespaceWarning(node, fullName, signature, current) {
+const leanReceiverTypes = new Set(["TSyntax", "Syntax", "Expr", "Name", "Environment", "Level", "MessageData"]);
+const resultWrappers = new Set(["MacroM", "Option", "Except", "IO", "MetaM", "TermElabM"]);
+
+// This view is advisory only. Peel the outer telescope, never an arrow
+// inside a parameter, and keep implicit domains out of receiver selection.
+function receiverSignature(signature) {
+  const explicit = [];
+  function input(binder) {
+    const domain = binder.typeNode;
+    if (["LeanBrace", "LeanBracket"].includes(cls(domain))) return;
+    explicit.push(...(bindersOf(domain) ?? [binder]));
+  }
+  signature.explicit.forEach(input);
+  let result = ungroup(signature.returnNode);
+  // Decorated arrows such as →ₗ[K] construct a linear map, not a binder.
+  while (isArrow(result) && !result.subscript && !result.modifier) {
+    input({typeNode: result.lhs});
+    result = ungroup(result.rhs);
+  }
+  return { ...signature, explicit, returnNode: result };
+}
+
+// Only descend through known type constructors and plain arrows. A type
+// family may erase its index, and an expression like Fin (g n) need not
+// determine n. Stop at dependent arrows to avoid shadowing.
+const rigidInputTypes = new Set(["Fin", "Vector", "List", "Option", "Prod", "Sum", "Array", "Matrix"]);
+
+function inferableInputWarnings(signature, warnings) {
+  const inferable = new Set();
+  const pending = new Map();
+  const bound = new Set();
+  function visit(node, witness) {
+    const type = ungroup(node);
+    if (cls(type) === "LeanToken") {
+      const name = type.text;
+      const binder = pending.get(name);
+      if (!binder) return;
+      pending.delete(name);
+      inferable.add(name);
+      warnings.push(`warning:${binder.line}: [inferable-parameter] Consider replacing \`(${name} : ${binder.type})\` with \`{${name} : ${binder.type}}\`. Lean can infer \`${name}\` from the type of \`${witness}\`. This simplifies calls and may change the canonical path.`);
+    } else if (isArrow(type) && !type.modifier && !type.subscript && !bindersOf(type.lhs)) {
+      visit(type.lhs, witness);
+      visit(type.rhs, witness);
+    } else if (cls(type) === "LeanArgsSpaceSeparated" && rigidInputTypes.has(type.args[0]?.text)
+        && !bound.has(type.args[0].text)) {
+      for (const arg of type.args.slice(1)) visit(arg, witness);
+    }
+  }
+  const seen = new Set();
+  for (const {kind, names, typeNode} of signature.binders) {
+    if (!names?.length || seen.has(typeNode)) continue;
+    seen.add(typeNode);
+    const explicit = kind === "explicit" && cls(typeNode.parent?.parent) === "LeanParenthesis";
+    if (explicit && pending.size) visit(typeNode, names[0]);
+    for (const name of names) {
+      bound.add(name);
+      pending.delete(name);
+      if (explicit) pending.set(name, {type: typeNode, line: typeNode.parent.parent.line});
+    }
+  }
+  return inferable;
+}
+
+function receiverType(typeNode, leanOpen) {
+  let type = ungroup(typeNode);
+  while (isGroup(type) || cls(type) === "LeanStatements") type = ungroup(firstMeaningful(type.args));
+  if (isArrow(type) && !type.subscript && !type.modifier) return "Function";
+  if (cls(type) === "LeanProperty") return String(type);
+  if (cls(type) !== "LeanToken") return;
+  const head = headClassOf(type);
+  return leanOpen && leanReceiverTypes.has(head) ? "Lean." + head : head;
+}
+
+function receiverEvidence(node, byName) {
+  function visit(expr) {
+    if (!expr) return;
+    const type = cls(expr);
+    const subject = type === "LeanMatch" ? firstMeaningful(expr.args) :
+      type === "LeanProperty" || type === "LeanGet" ? expr.lhs : null;
+    const candidate = subject && byName.get(ungroup(subject)?.text);
+    if (candidate) candidate.evidence |= type === "LeanMatch" ? 2 : 1;
+    for (const child of expr.args ?? []) visit(child);
+  }
+  const body = node.args.find(a => ["LeanAssign", "LeanDeclarationEquations"].includes(cls(a)));
+  for (const expr of body?.args.slice(1) ?? []) visit(expr);
+}
+
+function receiverNamespaceWarning(node, fullName, signature, current, leanOpen, inferable) {
   if (cls(node) !== "LeanDef" || !current || current.classType !== null) return;
   const globalDef = !fullName.includes(".");
   const bound = new Set(boundVarNames(signature));
-  const seen = new Set();
-  let best;
-  for (const { typeNode } of signature.explicit) {
-    const head = headClassOf(typeNode);
-    if (!head || bound.has(head) || ["Type", "Prop", "Sort"].includes(head)) continue;
-    let type = ungroup(typeNode);
-    while (isGroup(type) || cls(type) === "LeanStatements") type = ungroup(firstMeaningful(type.args));
-    // Composite fingerprint tokens need not be actual Lean namespaces.
-    if (!["LeanProperty", "LeanToken"].includes(cls(type)) && (globalDef || !isArrow(type))) continue;
-    const qualifier = cls(type) === "LeanProperty" ? String(type) : head;
+  const view = receiverSignature(signature);
+  const candidates = new Map(), byName = new Map();
+  for (const { typeNode, names } of view.explicit) {
+    const qualifier = receiverType(typeNode, leanOpen);
+    if (!qualifier || ["Type", "Prop", "Sort"].includes(qualifier)) continue;
     if (!/^[\p{L}_][\p{L}\p{N}_']*(?:\.[\p{L}_][\p{L}\p{N}_']*)*$/u.test(qualifier) ||
         bound.has(qualifier.split(".")[0])) continue;
-    if (seen.has(qualifier)) continue;
-    seen.add(qualifier);
-    if (globalDef && seen.size > 1) return;
-    const candidate = suggestedDefPath(qualifier, signature);
-    if (!candidate?.classType) continue;
-    if (!globalDef && (candidate.components.length >= current.components.length ||
-        candidate.path.length >= (best?.path ?? current.path).length)) continue;
-    best = { qualifier, path: candidate.path };
+    if (!candidates.has(qualifier)) {
+      const candidate = suggestedDefPath(qualifier, view);
+      if (!candidate?.classType) continue;
+      candidates.set(qualifier, { qualifier, path: candidate.path, evidence: 0, indexOnly: true });
+    }
+    // A namespace can supply both an inferred index and independent data.
+    if (!names?.length || names.some(name => !inferable.has(name)))
+      candidates.get(qualifier).indexOnly = false;
+    for (const name of names ?? []) byName.set(name, candidates.get(qualifier));
   }
-  if (!best) return;
+  if (!candidates.size) return;
+  if ([...candidates.values()].some(c => !c.indexOnly))
+    for (const [key, candidate] of candidates) if (candidate.indexOnly) candidates.delete(key);
+  let result = view.returnNode;
+  while (isGroup(result) && resultWrappers.has(headClassOf(result)))
+    result = ungroup(result.args.at(-1));
+  const target = receiverType(result, leanOpen);
+  if (candidates.size > 1) receiverEvidence(node, byName);
+  const ranked = [...candidates.values()].sort((a, b) =>
+    Number(b.qualifier === target) - Number(a.qualifier === target) ||
+    b.evidence - a.evidence || a.path.length - b.path.length);
+  const best = ranked[0];
+  const leaf = fullName.split(".").at(-1);
+  const peers = ranked.filter(c => c.evidence === best.evidence && best.qualifier !== target);
+  if (peers.length > 1) {
+    const choices = peers.map(c => "`def " + c.qualifier + "." + leaf + "`");
+    return `warning:${node.line}: [def-receiver-namespace] possible receiver namespaces for ${leaf}: ${choices.join(" or ")}`;
+  }
+  const actual = suggestedDefPath(best.qualifier, signature);
+  if (!actual?.classType || (!globalDef && actual.path.length >= current.path.length))
+    return `warning:${node.line}: [def-receiver-namespace] consider \`def ${best.qualifier}.${leaf}\` for the explicit input`;
   if (globalDef) {
-    return `warning:${node.line}: [def-receiver-namespace] consider \`def ${best.qualifier}.${fullName}\` to enable dot notation and group the definition under \`${best.path}\``;
+    return `warning:${node.line}: [def-receiver-namespace] consider \`def ${best.qualifier}.${fullName}\` to enable dot notation and group the definition under \`${actual.path}\``;
   }
   const name = best.qualifier + fullName.slice(fullName.lastIndexOf("."));
   return `warning:${node.line}: [shorter-def-namespace] consider \`def ${name}\` outside any enclosing namespace`;
@@ -533,12 +644,14 @@ export function isDefLike(node) {
 /**
  * Parse source for declaration discovery without changing line boundaries.
  * The parser does not yet accept `meta def` or `public meta import`; replacing
- * only that modifier with spaces preserves every source position and leaves
+ * only that modifier preserves declaration lines and leaves
  * extraction/writes to operate on the original text.
  */
 export function compileForDefPath(source) {
-  const unsupportedMeta = /^(\s*(?:(?:public|private|protected|noncomputable|unsafe|partial|nonrec)\s+)*)meta(?=\s+(?:def|theorem|lemma|abbrev|instance|structure|class|axiom|opaque|inductive|coinductive|syntax|macro|initialize|import|section)\b)/gm;
-  return compile(String(source).replace(unsupportedMeta, "$1    "));
+  const unsupportedMeta = /^([ \t]*(?:(?:public|private|protected|noncomputable|unsafe|partial|nonrec)[ \t]+)*)meta([ \t]+)((?:(?:partial|unsafe|nonrec|noncomputable)[ \t]+)*(?:def|theorem|lemma|abbrev|instance|structure|class|axiom|opaque|inductive|coinductive|syntax|macro|initialize|import|section))\b/gm;
+  // Blanking a leading meta indents the command into the preceding def.
+  // Move its padding after the keyword so names retain their columns.
+  return compile(String(source).replace(unsupportedMeta, "$1$3$2    "));
 }
 
 function isNamespaceTrivia(node) {
@@ -559,22 +672,28 @@ function isNonDeclarationCommand(node) {
 
 function walkModule(ast, visit) {
   const stack = [];
+  const leanOpens = [false];
+  const opensLean = node => cls(node) === "LeanOpen" &&
+    /^open\s+(?:[\w.]+\s+)*Lean(?:\s+in)?$/.test(String(node).split("\n")[0].trim());
   const scopes = [];
   const singleDefNamespaces = new Map();
   for (const node of ast.args || []) {
     const c = cls(node);
     if (c === "LeanNamespace") {
       const name = namespaceName(node);
+      leanOpens.push(leanOpens.at(-1) || name === "Lean" || name.startsWith("Lean."));
       stack.push(name);
       scopes.push({ kind: "namespace", name, node, items: [] });
       continue;
     }
     if (c === "LeanSection") {
+      leanOpens.push(leanOpens.at(-1));
       stack.push("");
       scopes.push({ kind: "section", items: [] });
       continue;
     }
     if (c === "LeanEnd") {
+      if (leanOpens.length > 1) leanOpens.pop();
       stack.pop();
       const scope = scopes.pop();
       if (!scope) continue;
@@ -596,7 +715,8 @@ function walkModule(ast, visit) {
       top.items.push({ kind: cls(declaration) === "LeanDef" ? "def" : "other", node: declaration });
     }
     const declaration = unwrappedCommand(node);
-    if (isDefLike(declaration)) visit(declaration, stack.filter(Boolean));
+    if (!node.local && opensLean(node)) leanOpens[leanOpens.length - 1] = true;
+    if (isDefLike(declaration)) visit(declaration, stack.filter(Boolean), leanOpens.at(-1) || opensLean(node));
   }
   return singleDefNamespaces;
 }
@@ -616,12 +736,12 @@ export function matrixNotationWarnings({ explicit, binders, returnNode }) {
     if (!node || seen.has(node)) return;
     seen.add(node);
     if (cls(node) === "LeanPow") {
-      const [base, exponent] = node.args;
-      const dims = exponent?.args?.[0];
-      if (cls(exponent) === "LeanBracket" && cls(dims) === "LeanArgsCommaSeparated" &&
-          dims.args.length === 2) {
-        const [m, n] = dims.args;
-        const expanded = `Matrix (Fin ${atom(m)}) (Fin ${atom(n)}) ${atom(base)}`;
+      const dims = productShape(node);
+      if (dims) {
+        const fin = d => `(Fin ${/^[\p{L}\p{N}_'.]+$/u.test(d) ? d : "(" + d + ")"})`;
+        const expanded = dims.length === 2
+          ? `Matrix ${dims.map(fin).join(" ")} ${atom(node.lhs)}`
+          : `NDArray ${atom(node.lhs)} [${dims.join(", ")}]`;
         warnings.push(`warning:${node.line}: [matrix-notation] Write ${expanded} instead of ${node} because notation can change the canonical path.`);
       }
     }
@@ -797,6 +917,43 @@ function inferReturnNodes(source, requests) {
   return results;
 }
 
+function localDependencies(root, module) {
+  if (/^(Lean|Mathlib)(\.|$)/.test(module)) return [];
+  try {
+    const text = fs.readFileSync(path.join(root, module.replaceAll(".", "/") + ".lean"), "utf8");
+    return moduleHeader(text).imports.map(e => e.module);
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+export function moduleDependsOn(moduleName, targetModule, root = REPO_ROOT) {
+  const seen = new Set();
+  const pending = [moduleName];
+  while (pending.length) {
+    const module = pending.pop();
+    if (module === targetModule) return true;
+    if (seen.has(module)) continue;
+    seen.add(module);
+    pending.push(...localDependencies(root, module));
+  }
+  return false;
+}
+
+function cycleSafePath(expected, actual, name, root) {
+  if (!expected?.startsWith("Abbrev/") || expected === actual || !actual.startsWith("Abbrev/")) return expected;
+  const leaf = name.split(".").at(-1);
+  if (!/^[\p{L}][\p{L}\p{N}_']*$/u.test(leaf)) return expected;
+  const asModule = file => file.slice(0, -5).replaceAll("/", ".");
+  const source = asModule(actual);
+  const imports = localDependencies(root, asModule(expected));
+  // The same indirect path remains after callers switch to the new module.
+  if (imports.some(m => m !== source && moduleDependsOn(m, source, root)))
+    return expected.slice(0, -5) + "/" + leaf + ".lean";
+  return expected;
+}
+
 /**
  * Every `def`, `abbrev`, or `theorem` of a Lean file with its prescribed and actual path.
  *
@@ -813,7 +970,8 @@ export function defPaths(filePath, options = {}) {
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const entries = [];
   let firstDefSeen = false;
-  const singleDefNamespaces = walkModule(ast, (node, enclosing) => {
+  const singleDefNamespaces = walkModule(ast, (node, enclosing, leanOpen) => {
+    if (options.theoremOnly && cls(node) !== "LeanTheorem") return;
     if (options.firstDefOnly) {
       if (firstDefSeen || cls(node) !== "LeanDef") return;
       firstDefSeen = true;
@@ -827,16 +985,28 @@ export function defPaths(filePath, options = {}) {
     // Unlike `def`, a theorem path starts with its class type and has no
     // meaningful root-namespace fallback. Fail instead of silently dropping
     // the empty namespace component and suggesting a bogus path.
-    if (!namespace && isTheorem) {
+    if (!namespace && isTheorem && !options.theoremOnly) {
       const declarationLine = node.firstToken?.()?.line ?? node.line;
       throw new Error(
         `theorem ${signature.name} must be declared inside a namespace (${actual}:${declarationLine})`,
       );
     }
     const warnings = [...matrixNotationWarnings(signature), ...laurentNotationWarnings(node)];
+    // Inspect only the written result, before any inferred types are filled in.
+    let result = ungroup(signature.writtenResult);
+    const implicit = [];
+    while (isArrow(result)) {
+      const [binder, rest] = result.args;
+      if (cls(binder) !== "LeanBrace" || !bindersOf(binder)?.length) break;
+      implicit.push(binder);
+      result = ungroup(rest);
+    }
+    if (implicit.length) warnings.push(
+      `warning:${implicit[0].line ?? node.line}: [implicit-result-binder] Move \`${implicit.join(" ")}\` before the declaration colon because it affects the canonical path. Recursive equations may need adjustment.`
+    );
     const exactWarning = defBodyExactWarning(node);
     if (exactWarning) warnings.push(`warning:${exactWarning.line}: ${exactWarning.info}`);
-    entries.push({ node, signature, fullName, namespace, isTheorem, warnings });
+    entries.push({ node, signature, fullName, namespace, isTheorem, warnings, leanOpen });
   });
   for (const entry of entries) {
     const block = singleDefNamespaces.get(entry.node);
@@ -853,11 +1023,12 @@ export function defPaths(filePath, options = {}) {
       if (returnNode) entry.signature.returnNode = returnNode;
     }
   }
-  const defs = entries.map(({ node, signature, fullName, namespace, isTheorem, warnings }) => {
+  const defs = entries.map(({ node, signature, fullName, namespace, isTheorem, warnings, leanOpen }) => {
     const suggestion = suggestedDefPath(namespace, signature, cls(node));
-    const receiverWarning = receiverNamespaceWarning(node, fullName, signature, suggestion);
+    const inferable = cls(node) === "LeanDef" && inferableInputWarnings(signature, warnings);
+    const receiverWarning = receiverNamespaceWarning(node, fullName, signature, suggestion, leanOpen, inferable);
     if (receiverWarning) warnings.push(receiverWarning);
-    const expected = suggestion?.path ?? null;
+    const expected = cycleSafePath(suggestion?.path ?? null, actual, fullName, options.root || REPO_ROOT);
     return {
       name: fullName,
       ...declarationWarnings(node, signature.name, warnings),

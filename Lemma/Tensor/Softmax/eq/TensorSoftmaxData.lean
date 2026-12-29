@@ -1,5 +1,5 @@
 import Lemma.Nat.EqMod_1'0
-import Lemma.Tensor.DataCast.eq.Cast_Data.of.Eq
+import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.Tensor.DataExp.eq.ExpData
 import Lemma.Tensor.DataSum_0.eq.SumSplitAtData
 import Lemma.Tensor.EqGetUnsqueeze_0
@@ -137,4 +137,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-11
--- updated on 2026-12-21
+-- updated on 2026-12-29

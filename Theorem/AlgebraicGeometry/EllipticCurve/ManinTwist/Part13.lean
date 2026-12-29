@@ -44,6 +44,43 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem frobeniusPolynomial_ne_zero [Finite F] :
+    (frobeniusPolynomial : F[X]) ≠ 0 := by
+  let _ : Fintype F := Fintype.ofFinite F
+  have hcount : Multiset.count (0 : F)
+      (frobeniusPolynomial : F[X]).roots = 1 := by
+    unfold frobeniusPolynomial
+    rw [Nat.card_eq_fintype_card, FiniteField.roots_X_pow_card_sub_X]
+    simp
+  intro hzero
+  rw [hzero] at hcount
+  simp at hcount
+
+private theorem natDegree_num_div (p q : F[X]) (hq : q ≠ 0) :
+    (RatFunc.num
+      (algebraMap F[X] (RatFunc F) p / algebraMap F[X] (RatFunc F) q)).natDegree =
+      (p / gcd p q).natDegree := by
+  have hg : gcd p q ≠ 0 := by
+    intro hzero
+    exact hq ((gcd_eq_zero_iff _ _).mp hzero).2
+  have hgdivq : gcd p q ∣ q := gcd_dvd_right _ _
+  have hmul :
+    gcd p q * (q / gcd p q) = q :=
+    EuclideanDomain.mul_div_cancel' hg hgdivq
+  have hquotient : q / gcd p q ≠ 0 := by
+    intro hzero
+    rw [hzero, mul_zero] at hmul
+    exact hq hmul.symm
+  rw [RatFunc.num_div, Polynomial.natDegree_C_mul]
+  exact inv_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hquotient)
+
+private theorem pointCount_eq_fiber_sum [Fintype F]
+    (W : WeierstrassCurve F) [W.IsCharNeTwoNF] [W.IsElliptic] :
+    Nat.card W.toAffine.Point =
+      (∑ x : F, Nat.card (squareFiber W x)) + 1 := by
+  rw [W.toAffine.natCard_point_eq_natCard_affineSolutions_add_one]
+  rw [Nat.card_congr (affineSolutionsEquivSquareFibers W), Nat.card_sigma]
+
 lemma minusOneQuotient_natDegree [Fintype F]
     (hchar : ringChar F ≠ 2) (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] (hcard : Nat.card F ≠ 3) :

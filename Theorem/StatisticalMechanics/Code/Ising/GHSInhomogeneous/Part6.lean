@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSVertexPartition.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part4
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part5
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GHSLebowitz.Part11
 public import Theorem.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel

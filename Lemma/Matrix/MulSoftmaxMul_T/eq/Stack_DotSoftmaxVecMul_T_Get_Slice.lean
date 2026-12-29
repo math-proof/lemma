@@ -1,7 +1,10 @@
 import Def.Matrix.Matrix
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 open scoped Matrix
 
@@ -16,7 +19,7 @@ absorbed into \(Q\), so the formula carries no explicit \(\sqrt d\).
 @[path]
 private lemma main
 -- given
-  (Q K V : ℝ ^ [n, d]) :
+  (Q K V : ℝ ^ (n × d)) :
 -- imply
   (Q * Kᵀ).softmax * V =
     [i < n][j < d]

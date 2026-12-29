@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
-import { scanImportsAndOpens, headerSpacing, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, openDottedSelection, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
+import { scanImportsAndOpens, headerSpacing, openHeader, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, openDottedSelection, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
@@ -247,7 +247,7 @@ export const RULES = {
     'tactic-intro-underscores': null,
     // not an AGENTS.md rule (user request): avoid disabling `linter.unusedTactic` via `set_option`
     'unused-tactic-option': null,
-    // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ [m, n]`
+    // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ (m × n)`
     'matrix-shape-notation': null,
     // not an AGENTS.md rule (user request): matrix entry binders use canonical row/column names `i`, `j`
     'matrix-binder-name': null,
@@ -266,6 +266,7 @@ const DATE_RULES = ['date-created-missing', 'date-created-changed', 'date-update
     'date-updated-stale', 'date-updated-backward', 'date-order', 'date-spacing'];
 const STEPS = [
     [headerSpacing, 'header-spacing'],
+    [openHeader, 'open-header'],
     [attributeHeader, 'attribute-header'],
     [openSection, 'open-section'],
     [openDuplicate, 'open-duplicate'],
@@ -388,7 +389,7 @@ function lint(source, opts, readDateDiff, readHeadSource) {
     // Build the tree for them too, so `parseSignature` can reuse it instead of
     // scanning every character of the declaration.
     const wantSigAst = steps.some(([fn]) => fn === signatureRules || fn === proofRules);
-    const wantAttributeHeader = ruleEnabled('attribute-header');
+    const wantAttributeHeader = ruleEnabled('attribute-header') || ruleEnabled('open-header');
     const tree = opts.ast !== false && (runAstRules || wantSigAst || wantAttributeHeader || DATE_RULES.some(ruleEnabled))
         ? parseAst(source, opts.filePath ?? null)
         : null;

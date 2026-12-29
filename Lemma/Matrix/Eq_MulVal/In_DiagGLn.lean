@@ -11,7 +11,7 @@ private lemma main
   {C : DVRContext} [DVRClosureGL2 C]
   {n : ℕ}
   {d : GL (Fin n) C.k}
-  {A : C.k ^ [n, n]}
+  {A : C.k ^ (n × n)}
   {i j : Fin n}
 -- given
   (h₀ : d ∈ DiagGLn C n) :
@@ -31,7 +31,7 @@ private lemma main
 private lemma mul_diag_entry
   {C : DVRContext} [DVRClosureGL2 C]
   {n : ℕ}
-  {A : C.k ^ [n, n]}
+  {A : C.k ^ (n × n)}
   {d : GL (Fin n) C.k}
   {i j : Fin n}
 -- given

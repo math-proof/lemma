@@ -44,12 +44,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
 
 /-- Fourier inversion on tempered distributions: `𝓕⁻(𝓕 u) = u`. -/
 @[simp]
-theorem fourier_inverse_left (u : 𝓢'(E, F)) : 𝓕⁻ (𝓕 u) = u :=
-  fourierInv_fourier_eq u
+theorem fourier_inverse_left (u : 𝓢'(V, E)) : 𝓕⁻ (𝓕 u) = u :=
+  FourierTransform.fourierInv_fourier_eq u
 
 /-- Fourier inversion on tempered distributions: `𝓕(𝓕⁻ u) = u`. -/
-theorem fourier_inverse_right (u : 𝓢'(E, F)) : 𝓕 (𝓕⁻ u) = u :=
-  fourier_fourierInv_eq u
+theorem fourier_inverse_right (u : 𝓢'(V, E)) : 𝓕 (𝓕⁻ u) = u :=
+  FourierTransform.fourier_fourierInv_eq u
 
 end Isomorphism
 end FourierInversion

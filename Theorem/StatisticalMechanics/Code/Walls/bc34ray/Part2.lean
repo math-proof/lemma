@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc34ray
+import all Def.StatisticalMechanics.Code.Walls.bc34ray.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Def.StatisticalMechanics.Code.Lattice.Clusters.Part7

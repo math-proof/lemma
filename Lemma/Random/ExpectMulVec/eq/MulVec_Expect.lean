@@ -1,7 +1,10 @@
 import Mathlib.Data.Matrix.Mul
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Measure.WithDensity
-import Syntax.Probability.Expectation.Elab
+import Syntax.Term.Var
+import Syntax.Term.Expect_Cond_AndEqS
+import Syntax.Term.Expect_Cond_Joint
+import Syntax.Term.Expect_Cond_Eq
 import Theorem.Probability.JointRv.AsRV
 import Theorem.Probability.SymbolicProbability
 import Initialize.Tactic.Attr.Basic

@@ -1,27 +1,30 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.RiordanNumber
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.RiordanNumber
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open scoped BigOperators
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [riordanNumber_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RiordanNumber.lean)
 -/
 @[path]
-lemma riordanNumber_eq_sum
-  {n : Nat} :
+private lemma main
+  {n : ℕ} :
 -- imply
   riordanNumber n =
       ∑ k ∈ Finset.range (n + 1),
-        (-1 : Int) ^ (n - k) * ((n.choose k : Int) * ((catalan k : Int))) :=
+        (-1 : ℤ) ^ (n - k) * ((n.choose k : ℤ) * (catalan k : ℤ)) :=
 -- proof
   rfl
 
-end MetaMathlibExt
+/--
+[riordanNumber_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RiordanNumber.lean)
+-/
+public abbrev MetaMathlibExt.riordanNumber_eq_sum := @_root_.main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-29

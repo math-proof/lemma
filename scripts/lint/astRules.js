@@ -13,7 +13,9 @@ import { json2regex } from '../../server/parser/lean/json2regex.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 import { defBodyExactWarning } from '../defPath.js';
+import { productShape } from '../lemmaSection.js';
 import { attributeRule, inlineAttribute } from './declarationAttribute.js';
+import { asciiLeRule, asciiLeMessage, isAsciiComparison } from './asciiLe.js';
 
 export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'decl-grouping', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
 AST_RULES.add('prefer-cube-root');
@@ -40,6 +42,7 @@ AST_RULES.add('matrix-veccons-vstack');
 AST_RULES.add('matrix-mulvec');
 AST_RULES.add('dot-product');
 AST_RULES.add(attributeRule);
+AST_RULES.add(asciiLeRule);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -620,21 +623,18 @@ function finGetElemProof(ctx, sink, node, scope) {
 const INTRO_TACTICS = new Set(['intro', 'intros', 'rintro', 'rintros', 'obtain', 'rcases', 'introFacts']);
 
 /**
- * Row or column index type of a `Fin`-indexed matrix binder type, or null. Accepts the `α ^ [m, n]`
+ * Row or column index type of a `Fin`-indexed matrix binder type, or null. Accepts the `α ^ (m × n)`
  * sugar (→ `Fin m`) and the explicit `Matrix (Fin m) (Fin n) α`. The shipped
  * `GetElem (Matrix m n α) m (n → α)` instance indexes rows by `m`, so only a `Fin`-headed row
  * index maps onto the Fin getElem style; `Matrix m n α` with a non-`Fin` `m` is left alone.
  */
 function finMatrixIndexType(type, axis = 0) {
-    const { LeanPow, LeanBracket, LeanArgsCommaSeparated, LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    const { LeanPow, LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
     const t = unwrapParens(type);
-    // `α ^ [m, n]` → `Matrix (Fin m) (Fin n) α`, row index `Fin m`
+    // `α ^ (m × n)` → `Matrix (Fin m) (Fin n) α`, row index `Fin m`
     if (t instanceof LeanPow) {
-        const tail = unwrapParens(t.rhs);
-        if (!(tail instanceof LeanBracket)) return null;
-        const parts = unwrapParens(tail.arg);
-        if (!(parts instanceof LeanArgsCommaSeparated) || parts.args.length !== 2) return null;
-        return `Fin ${String(unwrapParens(parts.args[axis])).trim()}`;
+        const dims = productShape(t);
+        return dims?.length === 2 ? `Fin ${dims[axis]}` : null;
     }
     // `Matrix (Fin m) (Fin n) α`, row index `Fin m`
     if (t instanceof LeanArgsSpaceSeparated && t.args.length >= 3) {
@@ -661,7 +661,7 @@ function finMatrixIndexType(type, axis = 0) {
  * (`f[(⟨i, h⟩ : Fin n)]`) and reads worse than the applied Fin literal.
  *
  * The same style applies to a `Fin`-indexed matrix binder (`A : Matrix (Fin m) (Fin n) α`,
- * written `α ^ [m, n]`), whose shipped `GetElem (Matrix m n α) m (n → α)` instance reads a row
+ * written `α ^ (m × n)`), whose shipped `GetElem (Matrix m n α) m (n → α)` instance reads a row
  * with `A[i]`. That instance lives in `Instance.LinearAlgebra.Matrix.GetElem`; without the
  * import, `A[i]` is ambiguous / `synthInstanceFailed` (`Matrix` is definitionally `m → n → α`),
  * so the message asks for it when absent. Two rewrite traps are called out: a redundant
@@ -793,14 +793,21 @@ function finGetElemApp(ctx, sink, decl) {
 
 
 
-/** `Matrix (Fin m) (Fin n) α` → `{ row, col, elt }` source texts, or null for any other type. */
-function explicitFinMatrixType(type) {
+/** Product notation for a Fin-indexed matrix or a three-axis NDArray. */
+function explicitShapeNotation(type) {
     const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
     const t = unwrapParens(type);
     // exactly the explicit Mathlib application `Matrix (Fin m) (Fin n) α`
-    if (!(t instanceof LeanArgsSpaceSeparated) || t.args.length !== 4) return null;
+    if (!(t instanceof LeanArgsSpaceSeparated)) return null;
     const head = t.args[0];
-    if (!(head instanceof LeanToken) || head.text !== 'Matrix') return null;
+    if (!(head instanceof LeanToken)) return null;
+    if (head.text === 'NDArray' && t.args.length === 3) {
+        const shape = unwrapParens(t.args[2]);
+        if (!(shape instanceof Lean.classes.LeanBracket) ||
+            !(shape.arg instanceof Lean.classes.LeanArgsCommaSeparated) || shape.arg.args.length !== 3) return null;
+        return `${t.args[1]} ^ (${shape.arg.args.join(' × ')})`;
+    }
+    if (head.text !== 'Matrix' || t.args.length !== 4) return null;
     const finIndex = (node) => {
         const a = unwrapParens(node);
         if (!(a instanceof LeanArgsSpaceSeparated) || a.args.length !== 2) return null;
@@ -811,12 +818,12 @@ function explicitFinMatrixType(type) {
     const row = finIndex(t.args[1]);
     const col = finIndex(t.args[2]);
     if (!row || !col) return null;
-    return { row, col, elt: String(t.args[3]).trim() };
+    return `${t.args[3]} ^ (${row} × ${col})`;
 }
 
 /**
  * `matrix-shape-notation`: the explicit Mathlib type `Matrix (Fin m) (Fin n) α` should be the
- * shape notation `α ^ [m, n]` from `Syntax/Term/Pow_List.lean`, which expands to
+ * shape notation `α ^ (m × n)` from `Syntax/Term/Pow_Prod.lean`, which expands to
  * exactly that application. A `-- given` binder is reported on the binder; the same type in an
  * ascription or a proof term (`(𝟙[m, n] : Matrix (Fin m) (Fin n) α)`) is reported on the
  * application. Both indices must be `Fin` and the node must be the 4-argument `Matrix`
@@ -825,32 +832,32 @@ function explicitFinMatrixType(type) {
  * that import. Warn-only, no fix.
  */
 function matrixShapeNotation(ctx, sink, decl) {
-    const hasPowImport = ctx.scan?.imports?.some(i => i.module === 'Syntax.Term.Pow_List');
+    const hasPowImport = ctx.scan?.imports?.some(i => i.module === 'Syntax.Term.Pow_Prod');
     const importHint = hasPowImport
         ? ''
-        : '; add `import Syntax.Term.Pow_List` to use the `α ^ [m, n]` shape notation';
+        : '; add `import Syntax.Term.Pow_Prod` to use product shape notation';
     const covered = new Set();
     const bs = givenBinders(decl);
     if (bs) {
         for (const b of bs) {
             if (!b.type || !b.names.length) continue;
-            const shape = explicitFinMatrixType(b.type);
+            const shape = explicitShapeNotation(b.type);
             if (!shape) continue;
             covered.add(unwrapParens(b.type));
             const names = b.names.join(' ');
             const written = `(${names} : ${String(b.type).trim()})`;
-            const sug = `(${names} : ${shape.elt} ^ [${shape.row}, ${shape.col}])`;
+            const sug = `(${names} : ${shape})`;
             sink.warnAst('matrix-shape-notation', b.node,
-                `${written} spells out the matrix type: write \`${sug}\` instead${importHint}`,
+                `${written} spells out the shape: write \`${sug}\` instead${importHint}`,
                 1);
         }
     }
     for (const n of walk(decl)) {
         if (covered.has(n)) continue;
-        const shape = explicitFinMatrixType(n);
+        const shape = explicitShapeNotation(n);
         if (!shape) continue;
-        const written = `Matrix (Fin ${shape.row}) (Fin ${shape.col}) ${shape.elt}`;
-        const sug = `${shape.elt} ^ [${shape.row}, ${shape.col}]`;
+        const written = String(n).trim();
+        const sug = shape;
         sink.warnAst('matrix-shape-notation', n,
             `\`${written}\` should be simplified to \`${sug}\`${importHint}`,
             1);
@@ -3163,15 +3170,16 @@ function ifDecide(sink, node) {
  * Not an AGENTS.md rule (user request via Tensor).
  */
 function declGrouping(sink, tree) {
-    const { LeanDef, LeanLemma, LeanAbbrev, LeanInstance, LeanClass, LeanStructure, LeanInductive, LeanMacro, LeanSyntax, LeanNotation, LeanInitialize, LeanMacroRules } = Lean.classes;
+    const { LeanDef, LeanLemma, LeanAbbrev, LeanInstance, LeanClass, LeanStructure, LeanInductive, LeanMacro, LeanSyntax, LeanNotation, LeanInitialize, LeanMacroRules, LeanElabRules } = Lean.classes;
     const kindOf = new Map([
         [LeanAbbrev, 'abbrev'], [LeanInstance, 'instance'], [LeanClass, 'class'],
         [LeanStructure, 'structure'], [LeanInductive, 'inductive'], [LeanMacro, 'macro'],
         [LeanSyntax, 'syntax'], [LeanNotation, 'notation'], [LeanInitialize, 'initialize'],
-        [LeanMacroRules, 'macro_rules'],
+        [LeanMacroRules, 'macro_rules'], [LeanElabRules, 'elab_rules'],
     ]);
     const decls = [];
-    for (const arg of tree.args ?? []) {
+    for (const command of tree.args ?? []) {
+        const arg = command.localCommand ?? command;
         if (arg instanceof LeanLemma) decls.push({ lemma: true, node: arg });
         else if (arg instanceof LeanDef) decls.push({ lemma: false, node: arg });
     }
@@ -3246,6 +3254,7 @@ export function astRules(ctx, tree) {
     };
     const checkNotation = Object.values(notation).some(Boolean);
     const singletonRow = enabled('singleton-row-coercion');
+    const asciiLe = enabled(asciiLeRule);
     const editedTerms = new Map();
     const parseEditedTerm = (text) => {
         if (!editedTerms.has(text)) editedTerms.set(text, parseTermNode(text));
@@ -3270,6 +3279,7 @@ export function astRules(ctx, tree) {
     } };
     for (const node of walk(tree)) {
         order.set(node, order.size);
+        if (asciiLe && isAsciiComparison(node)) ctx.warn(asciiLeRule, node.line, null, asciiLeMessage);
         if (singletonRow && node instanceof Lean.classes.LeanStack) {
             const bound = node.bound;
             if (bound instanceof Lean.classes.Lean_lt && bound.lhs.text === '_' && bound.rhs.text === '1') {

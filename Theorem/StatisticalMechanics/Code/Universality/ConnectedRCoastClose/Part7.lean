@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.BoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7
@@ -21,7 +22,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.CoastlineAnchorClos
 public import Theorem.StatisticalMechanics.Code.Universality.CircuitReachClose.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.BoxArcConnectsClose.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RCoastMengerClose.Part2
-public import Instance.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part2
+public import Instance.LocallyFinite.Crr_LRFaceGraph
 open Set SimpleGraph MeasureTheory ProbabilityTheory
 open scoped NNReal
 open StatMech.Lattice

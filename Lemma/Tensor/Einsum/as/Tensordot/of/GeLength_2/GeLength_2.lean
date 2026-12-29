@@ -38,7 +38,7 @@ private lemma main
     simp only [hs0, hs'0]
     split_ifs <;> grind
   ·
-    unfold Tensor.matmul_shape
+    unfold List.matmul_shape
     split_ifs <;> grind
 
 @[path, cast]
@@ -70,7 +70,7 @@ private lemma ndarray
     simp only [hs0, hs'0]
     split_ifs <;> grind
   ·
-    unfold Tensor.matmul_shape
+    unfold List.matmul_shape
     split_ifs <;> grind
 
 

@@ -16,16 +16,16 @@ private lemma main
   (A : Tensor α [m, k'])
   (B : Tensor α [k]) :
 -- imply
-  A ⬝ᵥ B = (A ⬝ᵥ (B.unsqueeze 1)).select ⟨1, by simp [matmul_shape]⟩ ⟨0, by simp [matmul_shape, broadcast_shape]⟩ := by
+  A ⬝ᵥ B = (A ⬝ᵥ (B.unsqueeze 1)).select ⟨1, by simp [List.matmul_shape]⟩ ⟨0, by simp [List.matmul_shape, List.broadcast_shape]⟩ := by
 -- proof
   simp [Dot.dot]
   simp [Tensor.einsum]
-  apply EqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply EqCast.of.SEq.Eq (by simp [List.matmul_shape])
   apply SEqSelectS.of.SEq
   simp [Tensor.tensordot]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   rw [Matmul.eq.Cast_Bmm]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape])
   apply SEqBmmS.of.SEq.SEq (by rfl)
   symm
   if h_k : k' ≤ k then
@@ -50,16 +50,16 @@ private lemma ndarray
   (A : NDArray α [m, k'])
   (B : NDArray α [k]) :
 -- imply
-  A ⬝ᵥ B = (A ⬝ᵥ (B.unsqueeze 1)).select ⟨1, by simp [matmul_shape]⟩ ⟨0, by simp [matmul_shape, broadcast_shape]⟩ := by
+  A ⬝ᵥ B = (A ⬝ᵥ (B.unsqueeze 1)).select ⟨1, by simp [List.matmul_shape]⟩ ⟨0, by simp [List.matmul_shape, List.broadcast_shape]⟩ := by
 -- proof
   simp [Dot.dot]
   simp [NDArray.einsum]
-  apply EqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply EqCast.of.SEq.Eq (by simp [List.matmul_shape])
   apply SEqSelectS.of.SEq.ndarray
   simp [NDArray.tensordot]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   rw [Matmul.eq.Cast_Bmm.ndarray]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape])
   apply SEqBmmS.of.SEq.SEq.ndarray (SEq.of.Eq rfl)
   apply SEq.symm
   if h_k : k' ≤ k then

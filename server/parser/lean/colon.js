@@ -213,7 +213,7 @@ export class LeanColon extends LeanBinary {
     }
 
     static isPrecedenceToken(text) {
-        return /^(?:\d+|max|min)$/.test(text);
+        return /^(?:\d+|max|min|lead)$/.test(text);
     }
 
     get syntaxPrecedence() {
@@ -231,10 +231,12 @@ export class LeanColon extends LeanBinary {
         const decl = this.parent;
         // Continue the grammar after the complete x:term:prec binder.
         if (decl instanceof LeanColon && decl.macroBinder && this.syntaxPrecedence) return decl;
-        if (decl?.constructor !== L.LeanSyntax && !(decl instanceof L.LeanMacro)) return token;
+        const header = decl?.constructor === L.LeanSyntax || decl instanceof L.LeanMacro;
+        if (!header && !(decl instanceof L.LeanAssign && decl.parent?.isNamedParser) &&
+            !(decl instanceof L.LeanParenthesis && L.LeanSyntax.containsAtom(decl))) return token;
         if (!this.syntaxPrecedence && !this.macroBinder) return token;
         // In `syntax:80` there is no grammar atom to annotate.
-        if (this.lhs instanceof L.LeanCaret) {
+        if (header && this.lhs instanceof L.LeanCaret) {
             const value = this.rhs.text;
             decl.priority = /^\d+$/.test(value) ? Number(value) : value;
             decl.assignment = this.lhs;
@@ -245,15 +247,18 @@ export class LeanColon extends LeanBinary {
             const seq = this.lhs;
             this.lhs = seq.args.pop();
             this.indent = this.lhs.indent;
-            decl.assignment = seq;
+            seq.parent = decl;
+            decl.replace(this, seq);
             seq.push(this);
         } else {
-            decl.assignment = new L.LeanArgsSpaceSeparated([this], this.indent, this.level);
+            decl.replace(this, new L.LeanArgsSpaceSeparated([this], this.indent, this.level));
         }
         return this;
     }
 
     strFormat() {
+        if (this.lhs instanceof L.LeanCaret && this.parent?.parent instanceof L.LeanElabRules)
+            return '%s: %s';
         if (this.macroBinder || this.syntaxPrecedence) return '%s:%s';
         const sep = this.sep();
         // An anonymous binder (`let : T := v` / `have : T := v`) has no operand

@@ -16,7 +16,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Abelian.Ext
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.Geometry.Manifold.ChartedSpace
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section34.Part2
+public import Instance.AddCommGroup.CechFamily
+public import Instance.Module.Type.CechFamily
 open CategoryTheory AlgebraicTopology TopologicalSpace SingularCohomology
 
 

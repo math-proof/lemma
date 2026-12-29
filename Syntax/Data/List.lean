@@ -1,21 +1,16 @@
 module
-
 public meta import Lean
 public import Notation.Fun
-
 public meta section
-
 open Lean
 
 
 syntax (name := closedSlice) "slice% " term:max ", " term:max : term
 
-open Elab Term Meta in
-/-- Dispatch closed slices of finite functions when their defining module is imported.
+/- Dispatch closed slices of finite functions when their defining module is imported.
 That module already imports this syntax through the list definitions. -/
-@[term_elab closedSlice]
-meta def elabClosedSlice : TermElab := fun stx expectedType? =>
-  match stx with
+open Elab Term Meta in
+elab_rules : term
   | `(slice% $x, $s) => do
     let finiteSlice := `Function.getSliceFin
     if (← getEnv).contains finiteSlice then
@@ -30,9 +25,8 @@ meta def elabClosedSlice : TermElab := fun stx expectedType? =>
         if type.isMVar then tryPostpone
         if let .forallE _ domain body _ := type then
           if !body.hasLooseBVars && (← whnfR domain).isAppOfArity ``Fin 1 then
-            return ← elabTerm (← `($(mkIdent finiteSlice) $x $s)) expectedType?
-    elabTerm (← `(($x).getSlice $s)) expectedType?
-  | _ => throwUnsupportedSyntax
+            return ← elabTerm (← `($(mkIdent finiteSlice) $x $s)) none
+    elabTerm (← `(($x).getSlice $s)) none
 
 syntax:max term noWs "[:" withoutPosition(term:60) "]" : term
 

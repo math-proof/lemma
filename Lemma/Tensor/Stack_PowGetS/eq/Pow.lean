@@ -43,7 +43,7 @@ private lemma ndarray
 -- proof
   apply ndarray_data_injective
   funext k
-  simp only [NDArray.Stack, HPow.hPow]
+  simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat, HPow.hPow]
   congr 1
   ·
     apply congrArg X.data
@@ -56,4 +56,4 @@ private lemma ndarray
 
 
 -- created on 2019-10-19
--- updated on 2026-12-21
+-- updated on 2026-12-28

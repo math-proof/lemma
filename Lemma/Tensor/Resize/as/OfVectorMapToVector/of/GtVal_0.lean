@@ -191,6 +191,7 @@ private lemma ndarray
         have hprodL := MulProd_Mul_Prod.eq.ProdSet.of.GtLength
           hi n (s := a :: s) (i := j + 1)
         rw [hcastEval hprodL]
+        conv_rhs => dsimp only [Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
         rw [hcastEval hprodR]
         let U := (s.drop (j + 1)).prod
         let V := (s.drop j).prod
@@ -219,7 +220,7 @@ private lemma ndarray
         have hqc : k.val = r.val * T + c.val := by
           have := Nat.div_add_mod k.val T
           simpa [r, c, Nat.mul_comm] using this.symm
-        have hc' : c.val < P * (n * U) := by simpa [T] using c.isLt
+        have hc' : c.val < P * (n * U) := c.isLt
         let ⟨q, u, hqu⟩ := Any_Eq_AddMul.Lt_Mul hc'
         have htake : ((a :: s).take (j + 1)).prod = a * P := by
           simp [P]
@@ -342,4 +343,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-10
--- updated on 2026-12-17
+-- updated on 2026-12-28

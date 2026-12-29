@@ -1,7 +1,7 @@
 module
 public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
 public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
-public import Lemma.Random.LimsupArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.le.AddNeg_LogIntegral_Exp_Deriv.All_Le_Integral
+public import Lemma.Random.LimsupFun_MulInv_Log_AtTop.le.AddNeg_LogIntegral_Exp_Deriv.All_Le_Integral
 public import Notation.Analysis.Real.Numbers
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
@@ -125,7 +125,7 @@ private lemma openRate_path
   have hmem : ∀ ρ ∈ U ∩ K, c ≤ ∫ x, φ x ∂(ρ : Measure α) := by
     intro ρ hρ
     exact le_of_lt hρ.1
-  refine (LimsupArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.le.AddNeg_LogIntegral_Exp_Deriv.All_Le_Integral (μ := μ) (f := φ)
+  refine (LimsupFun_MulInv_Log_AtTop.le.AddNeg_LogIntegral_Exp_Deriv.All_Le_Integral (μ := μ) (f := φ)
     (c := c) hmem).trans (EReal.coe_le_coe_iff.mpr hc)
 
 /--

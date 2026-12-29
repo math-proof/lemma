@@ -1,5 +1,8 @@
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Nat.ValSub.eq.SubValS.of.Ge
@@ -18,7 +21,7 @@ whenever \(k\ge t\).
 -/
 @[path]
 private lemma main
-  {θ : ℝ ^ [n, d]}
+  {θ : ℝ ^ (n × d)}
   {τ : Fin d → ℝ}
   {k t : Fin n}
 -- given

@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.Foundations.Strassen
-public import Instance.StatisticalMechanics.Code.Foundations.StrassenFull.Part3
+public import Instance.IsFiniteMeasure.KappaOfVec
 open MeasureTheory Finset
 open scoped RealInnerProductSpace
 set_option linter.style.longLine false

@@ -1,9 +1,10 @@
 /**
  * Declaration relocation CLI:
  *
- *   node scripts/defMove.js [--def <name>] [--dry-run|--no-build|--build-all|--force] <file.lean>
+ *   node scripts/defMove.js [--def <name>] [--to <Module.Path>] [--dry-run|--no-build|--build-all|--force] <file.lean>
  *
  * Without --def, select only the first def in source order, skipping abbrevs and theorems.
+ * --to overrides only the destination under Def, Abbrev or Theorem. The root is optional.
  *
  * This module owns source/target editing, import minimization, open-context
  * fingerprint verification, import-only source retirement, and final builds.
@@ -14,12 +15,16 @@ import { applyMoveEdits } from "./moveVerification.js";
 import path from "path";
 import { pathToFileURL } from "url";
 import { spawnSync } from "node:child_process";
-import { importEntries, minimizeImports } from "./prune_import.js";
+import { importEntries, minimizeImports, moduleHeader, lakeModuleTarget } from "./prune_import.js";
+export { lakeModuleTarget };
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { cls } from "./lemmaSection.js";
+import { theoremPaths } from "./theoremPath.js";
+import { publicSectionHeader, preambleCommand } from "./lint/scan.js";
 import {
   compileForDefPath,
   defPaths,
+  moduleDependsOn,
   namespaceName,
   unwrappedCommand,
   isDefLike,
@@ -84,7 +89,10 @@ export function moveContext(children, defIndex, source = null) {
         break;
       case "LeanSection": {
         const publicSection = PUBLIC_SECTION.test(String(node).trim());
-        scopes.push({ opens: [], variables: [], universes: [], scoped: scopes.at(-1).scoped || !publicSection });
+        // compileForDefPath masks meta, but preserves the original line numbers.
+        const header = lines?.[node.line - 1] ?? String(node);
+        const meta = /^(?:\s*@\[[^\]]*\])*\s*(?:public\s+)?meta\s+section\b/.test(header);
+        scopes.push({ opens: [], variables: [], universes: [], meta, scoped: scopes.at(-1).scoped || !publicSection });
         break;
       }
       case "LeanEnd":
@@ -107,6 +115,7 @@ export function moveContext(children, defIndex, source = null) {
   const topVariables = scopes.filter(scope => !scope.scoped).flatMap(scope => scope.variables);
   const scopedVariables = scopes.filter(scope => scope.scoped).flatMap(scope => scope.variables);
   return {
+    meta: scopes.some(scope => scope.meta),
     opens: [...topOpens, ...scopedOpens],
     topOpens,
     scopedOpens,
@@ -300,6 +309,39 @@ function canonicalGeneratedHelperKey(key) {
   return key;
 }
 
+// Recursive equation proofs retain the source span of each recursive call.
+// Decode byte-framed fields so multiline metadata and literal strings stay distinct.
+export function normalizeEquationPositions(text) {
+  if (!text.includes("_recAppPos")) return text;
+  const bytes = Buffer.from(text);
+  const rows = [text.split("\n", 1)[0]];
+  let i = bytes.indexOf(10) + 1;
+  if (!i) return text;
+  while (i < bytes.length) {
+    const space = bytes.indexOf(32, i);
+    if (space < 0) return text;
+    const tag = bytes.toString("utf8", i, space);
+    i = space + 1;
+    const fields = [];
+    while (i < bytes.length && bytes[i] !== 10) {
+      const colon = bytes.indexOf(58, i);
+      if (colon < 0) return text;
+      const length = Number(bytes.toString("utf8", i, colon));
+      if (!Number.isSafeInteger(length) || length < 0 || colon + 1 + length > bytes.length) return text;
+      i = colon + 1;
+      fields.push(bytes.toString("utf8", i, i + length));
+      i += length;
+    }
+    if (tag === "data" && fields[0]?.startsWith("[(`_recApp,") && fields[0].includes("`_recAppPos,")) {
+      fields[0] = fields[0].replace(/(byteIdx := |`_recAppPos, Lean\.DataValue\.ofNat )\d+/g,
+        (_, prefix) => prefix + "0");
+    }
+    rows.push(tag + " " + fields.map(utf8Frame).join(""));
+    i++;
+  }
+  return rows.join("\n");
+}
+
 function normalizeStructuralFingerprint(text) {
   return String(text ?? "").split("\n").map(line => {
     const space = line.indexOf(" ");
@@ -317,6 +359,8 @@ function normalizeFingerprintRow(row) {
   try {
     const parsed = JSON.parse(row);
     if (!Array.isArray(parsed) || parsed.length < 2) return row;
+    if (/^«_private\.MODULE\..+\.eq_def»$/u.test(parsed[0]))
+      parsed[1] = normalizeEquationPositions(parsed[1]);
     parsed[1] = normalizeStructuralFingerprint(parsed[1]);
     return JSON.stringify(parsed);
   } catch {
@@ -388,14 +432,53 @@ function sameFingerprintValue(before, after) {
   return before === after;
 }
 
+function* privateReferences(value, name) {
+  for (const line of (value ?? "").split("\n")) {
+    if (!line.startsWith("c ")) continue;
+    const key = parseFramedFields(line.slice(2))?.[0];
+    const owner = key && decodeFramedNameKey(key);
+    if (owner?.startsWith("_private.MODULE." + name + ".")) yield owner;
+  }
+}
+
 // Unlike shared match helpers, these declarations must travel under their
 // exact owner and name, with the original universe parameters, type and body.
 export function verifiedMovedAuxiliaries(name, sourceBefore, sourceAfter, targetBefore, targetAfter) {
   const moved = new Set();
+  // A lifted let-rec has a private name referenced by the moved body. Require
+  // its equation and compiler implementation, not just a matching name prefix.
+  const recursive = new Set();
+  for (const owner of privateReferences(sourceBefore.get(name), name)) {
+    if (["", ".eq_def", "._unsafe_rec"].every(suffix => sourceBefore.has("«" + owner + suffix + "»")))
+      recursive.add(owner);
+  }
+  // A partial def's executable body lives in ._unsafe_rec. Follow only
+  // reachable private implementation pairs, including mutually recursive ones.
+  const implementations = new Set([name + "._unsafe_rec"]);
+  const partial = new Set();
+  for (const impl of implementations) {
+    for (const ref of privateReferences(sourceBefore.get(impl), name)) {
+      if (!ref.endsWith("._unsafe_rec")) continue;
+      const decl = "«" + ref.slice(0, -"._unsafe_rec".length) + "»";
+      const body = "«" + ref + "»";
+      if (!sourceBefore.has(decl) || !sourceBefore.has(body)) continue;
+      implementations.add(body);
+      partial.add(decl);
+      partial.add(body);
+    }
+  }
   for (const [decl, value] of sourceBefore) {
-    if (!decl.startsWith(name + ".") ||
-        !/^(?:_auto_\d+|_f|_sunfold|_unsafe_rec)$/.test(decl.slice(name.length + 1))) continue;
     if (sourceAfter.has(decl)) continue;
+    const direct = decl.startsWith(name + ".") &&
+      /^(?:_auto_\d+|_f|_sunfold|_unsafe_rec)$/.test(decl.slice(name.length + 1));
+    const local = decl.startsWith("«") && decl.endsWith("»") ? decl.slice(1, -1) : "";
+    const lifted = [...recursive].some(owner => local === owner || (local.startsWith(owner + ".") &&
+      /^(?:eq_def|_unsafe_rec|_sparseCasesOn_\d+\.else_eq|match_\d+\._arg_pusher)$/.test(local.slice(owner.length + 1))));
+    // Lean can generate equations for imported matchers on demand. Without a
+    // local matcher to compare, insist on identical names AND fingerprints.
+    const external = /^_private\.MODULE\..+\.match_\d+\.(?:eq_\d+|splitter)$/.test(local) &&
+      !privateMatcherChild(decl, sourceBefore) && !privateMatcherChild(decl, targetAfter);
+    if (!direct && !lifted && !external && !partial.has(decl)) continue;
     if (targetBefore.has(decl) || !targetAfter.has(decl) ||
         !sameFingerprintValue(value, targetAfter.get(decl)))
       throw Error(`Moving ${name} changes or drops elaborated auxiliary ${decl}`);
@@ -404,7 +487,14 @@ export function verifiedMovedAuxiliaries(name, sourceBefore, sourceAfter, target
   return moved;
 }
 
-export function isGeneratedHelperName(name) {
+function privateMatcherChild(name, rows) {
+  const match = /^«(_private\.MODULE\..+\.match_\d+(?:_\d+)*)\.(eq_\d+|splitter)»$/u.exec(name);
+  if (!match || !rows?.has("«" + match[1] + "»")) return null;
+  return [rows.get("«" + match[1] + "»"), match[2]];
+}
+
+export function isGeneratedHelperName(name, rows) {
+  if (privateMatcherChild(name, rows)) return true;
   const text = String(name ?? "").replace(/^«|»$/gu, "");
   // `<decl>._proof_N` and `<decl>._simp_N` are elaborator auxiliaries
   // (numeric-literal side proofs, well-founded obligations, simp lemmas, …)
@@ -417,10 +507,14 @@ export function isGeneratedHelperName(name) {
 function generatedHelperMultiset(rows) {
   const counts = new Map();
   for (const [decl, value] of rows) {
-    if (!isGeneratedHelperName(decl)) continue;
-    const decls = counts.get(value);
+    if (!isGeneratedHelperName(decl, rows)) continue;
+    // A matcher can change owner. Its equations must travel with an equivalent
+    // matcher, retaining the equation number and full elaborated type and body.
+    const child = privateMatcherChild(decl, rows);
+    const key = child ? JSON.stringify([...child, value]) : value;
+    const decls = counts.get(key);
     if (decls) decls.push(decl);
-    else counts.set(value, [decl]);
+    else counts.set(key, [decl]);
   }
   return counts;
 }
@@ -578,7 +672,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     ));
     if (existingTarget != null) {
       const changedTargetDecls = [...targetBefore]
-        .filter(([decl, value]) => !isGeneratedHelperName(decl) &&
+        .filter(([decl, value]) => !isGeneratedHelperName(decl, targetBefore) &&
           (!targetAfter.has(decl) || !sameFingerprintValue(value, targetAfter.get(decl))))
         .map(([decl]) => decl);
       const changedTargetHelpers = uncoveredHelpers(
@@ -606,15 +700,26 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     const dependsOnTarget = text => dependsOnModule(text, targetModule);
     if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
     if (dependsOnTarget(target)) throw new Error(`The target imports itself: ${targetModule}`);
-    target = minimizeImports(target, text => !dependsOnSource(text) && !dependsOnTarget(text) &&
-      probe(targetRel, text).rows === targetRows, {
+    const beforePruning = target;
+    const pruneTarget = standalone => minimizeImports(beforePruning, text =>
+      !dependsOnSource(text) && !dependsOnTarget(text) &&
+      probe(targetRel, text).rows === targetRows && (!standalone || run(targetRel, text).status === 0), {
+      tryGroups: true,
       dependencies: entry => entry.prefix.includes("meta") ? [] :
         repoLocalImports(entry.module, { publicOnly: entry.prefix === "public import" }),
       keep: entry => entry.prefix.includes("public") && oldTargetImports.has(entry.module),
     });
+    target = pruneTarget(false);
     if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
     if (dependsOnTarget(target)) throw new Error(`The target imports itself: ${targetModule}`);
-    const built = run(targetRel, target, ["-o", artifact(targetRel)]);
+    const buildTarget = () => run(targetRel, target, ["-o", artifact(targetRel)]);
+    let built = buildTarget();
+    // Probe-only imports can accidentally supply Lean parser or elaborator names.
+    // Pay for standalone checks only when the actual pruned module failed.
+    if (built.status !== 0 && target !== beforePruning && !built.signal && !built.error) {
+      target = pruneTarget(true);
+      built = buildTarget();
+    }
     if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
     const sourceRows = requireRows(sourceRel, source);
     const sourceAfter = new Map(fingerprintRows(sourceRows));
@@ -628,11 +733,11 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     // drops that declaration's `_proof_N` / `_simp_N` auxiliaries, so helper
     // rows are compared by normalized value multisets instead of by key.
     const changedSourceDecls = [...sourceAfter]
-      .filter(([decl, value]) => !isGeneratedHelperName(decl) && sourceBefore.has(decl) &&
+      .filter(([decl, value]) => !isGeneratedHelperName(decl, sourceAfter) && sourceBefore.has(decl) &&
         !sameFingerprintValue(sourceBefore.get(decl), value))
       .map(([decl]) => decl);
     const droppedSourceDecls = [...sourceBefore]
-      .filter(([decl]) => !isGeneratedHelperName(decl) && decl !== name && !movedAux.has(decl) && !sourceAfter.has(decl))
+      .filter(([decl]) => !isGeneratedHelperName(decl, sourceBefore) && decl !== name && !movedAux.has(decl) && !sourceAfter.has(decl))
       .map(([decl]) => decl);
     const changedSourceHelpers = uncoveredHelpers(sourceHelpersAfter, sourceHelpersBefore);
     if (changedSourceDecls.length || droppedSourceDecls.length || changedSourceHelpers.length) {
@@ -640,7 +745,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
         [...changedSourceDecls, ...droppedSourceDecls, ...changedSourceHelpers].join(", "));
     }
     const introducedSourceDecls = [...sourceAfter]
-      .filter(([decl]) => !isGeneratedHelperName(decl) && !sourceBefore.has(decl))
+      .filter(([decl]) => !isGeneratedHelperName(decl, sourceAfter) && !sourceBefore.has(decl))
       .map(([decl]) => decl);
     if (introducedSourceDecls.length) {
       throw new Error("Moving the declaration introduces elaborated declarations in the source file: " +
@@ -654,7 +759,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     }
     const introducedTargetHelpers = uncoveredHelpers(targetHelpersAfter, knownHelpers);
     const introducedTargetDecls = [...targetAfter]
-      .filter(([decl]) => !isGeneratedHelperName(decl) && !targetBefore.has(decl) && decl !== name && !movedAux.has(decl))
+      .filter(([decl]) => !isGeneratedHelperName(decl, targetAfter) && !targetBefore.has(decl) && decl !== name && !movedAux.has(decl))
       .map(([decl]) => decl);
     if (introducedTargetDecls.length || introducedTargetHelpers.length) {
       throw new Error(`Moving ${name} introduces elaborated declarations: ` +
@@ -670,6 +775,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
       for (const entry of importEntries(target)) targetPublic.add(entry.module);
     }
     source = minimizeImports(source, text => probe(sourceRel, text).rows === sourceRows, {
+      tryGroups: true,
       keep: entry => (entry.prefix.includes("public") || (legacySource && !entry.prefix.includes("meta"))) &&
         (entry.module === targetModule || (!legacySource && !publicBridge) ||
           entry.prefix.includes("meta") || !targetPublic.has(entry.module)),
@@ -730,18 +836,7 @@ function openCompileSession(sourceRel, targetRel, existingTarget) {
   return { run, artifact, close: () => fs.rmSync(dir, { recursive: true, force: true }) };
 }
 
-export function moduleDependsOn(moduleName, targetModule) {
-  const seen = new Set();
-  const pending = [moduleName];
-  while (pending.length) {
-    const module = pending.pop();
-    if (module === targetModule) return true;
-    if (seen.has(module)) continue;
-    seen.add(module);
-    pending.push(...(repoLocalImports(module) ?? []));
-  }
-  return false;
-}
+export { moduleDependsOn };
 
 function dependsOnModule(text, targetModule) {
   return importEntries(text).some(entry => moduleDependsOn(entry.module, targetModule));
@@ -942,8 +1037,17 @@ export function collapseBlankRun(lines, seam) {
   return lines;
 }
 
-const PREAMBLE_CMD = /^(?:(?:public|private|meta)\s+)*import\b|^(?:open|set_option)\b/;
-const PUBLIC_SECTION = /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:noncomputable\s+)?section\b/;
+const PUBLIC_SECTION = /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:(?:noncomputable|meta)\s+)?section\b/;
+
+function inheritMeta(block, offset) {
+  const lines = block.split("\n");
+  const header = /^(\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public)\s+)?)(meta\s+)?((?:(?:noncomputable|unsafe|partial|nonrec)\s+)*(?:def|abbrev|theorem|lemma))\b/;
+  const match = header.exec(lines[offset]);
+  // Preserve unusual layouts verbatim and limit the section to this one command.
+  if (!match) return null;
+  if (!match[2]) lines[offset] = lines[offset].replace(header, "$1meta $3");
+  return lines.join("\n");
+}
 
 /** `header-spacing` as the linter enforces it: in a `module` file the `module`
  *  line, its imports, `open` / `set_option` and `@[expose] public section` form
@@ -959,12 +1063,12 @@ export function normalizeModuleHeader(source) {
   for (; i < lines.length; i++) {
     const line = lines[i];
     if (/^\s*$/.test(line)) continue;
-    if (PREAMBLE_CMD.test(line)) {
+    if (preambleCommand.test(line)) {
       preamble.push(line);
       openContinuation = /^open\b/.test(line);
       continue;
     }
-    if (PUBLIC_SECTION.test(line)) {
+    if (publicSectionHeader.test(line)) {
       preamble.push(line);
       openContinuation = false;
       continue;
@@ -992,12 +1096,12 @@ export function insertPreambleOpens(source, opens) {
     for (let i = 1; i < lines.length; i++) {
       const line = lines[i];
       if (/^\s*$/.test(line)) continue;
-      if (PREAMBLE_CMD.test(line)) {
+      if (preambleCommand.test(line)) {
         last = i;
         openContinuation = /^open\b/.test(line);
         continue;
       }
-      if (PUBLIC_SECTION.test(line)) {
+      if (publicSectionHeader.test(line)) {
         last = i;
         openContinuation = false;
         continue;
@@ -1258,9 +1362,18 @@ export function isImportOnly(source, compile = compileForDefPath) {
   return true;
 }
 
+export function expandedImportPrefix(outer, inner, legacyBridge, legacyCaller) {
+  if (legacyCaller) return "import";
+  const isPublic = outer.includes("public") && (legacyBridge || inner.includes("public"));
+  const isMeta = outer.includes("meta") || inner.includes("meta");
+  return (isPublic ? "public " : "") + (isMeta ? "meta " : "") + "import";
+}
+
 export function expandImportOnlyModule(module, bridge) {
-  const imports = importEntries(bridge);
-  const legacy = !/^\s*module\s*$/m.test(bridge);
+  const bridgeHeader = moduleHeader(bridge);
+  const imports = importEntries(bridge, bridgeHeader);
+  if (imports.length !== bridgeHeader.imports.length) return null;
+  const { legacy } = bridgeHeader;
   const result = spawnSync("git", [
     "grep", "--untracked", "-l", "-z", "-F", "-e", module, "--", "*.lean", ":(exclude)*.echo.lean",
   ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
@@ -1273,14 +1386,12 @@ export function expandImportOnlyModule(module, bridge) {
     const abs = path.join(REPO_ROOT, file);
     if (fs.lstatSync(abs).isSymbolicLink()) return null;
     const original = fs.readFileSync(abs, "utf8");
-    const entries = importEntries(original);
+    const header = moduleHeader(original);
+    const entries = importEntries(original, header);
     const affected = entries.filter(entry => entry.module === module);
     const byLine = new Map(affected.map(entry => [entry.index, entry]));
-    const mentions = original.split("\n").some((line, index) =>
-      /^\s*(?:(?:public|meta|all)\s+)*import\b/.test(line) &&
-      line.split(/\s+|(?=--)/).includes(module) && !byLine.has(index));
     // Keep the bridge when an import uses syntax this rewriter cannot preserve.
-    if (mentions) return null;
+    if (header.imports.filter(entry => entry.module === module).length !== affected.length) return null;
     if (!affected.length) continue;
 
     const key = (prefix, name) => prefix.replace(/\s+/g, " ") + " " + name;
@@ -1291,9 +1402,7 @@ export function expandImportOnlyModule(module, bridge) {
       if (!outer) return [line];
       const rows = [];
       for (const inner of imports) {
-        const isPublic = outer.prefix.includes("public") && (legacy || inner.prefix.includes("public"));
-        const isMeta = outer.prefix.includes("meta") || inner.prefix.includes("meta");
-        const importText = key(`${isPublic ? "public " : ""}${isMeta ? "meta " : ""}import`, inner.module);
+        const importText = key(expandedImportPrefix(outer.prefix, inner.prefix, legacy, header.legacy), inner.module);
         if (!present.has(importText)) {
           present.add(importText);
           rows.push(importText + (line.endsWith("\r") ? "\r" : ""));
@@ -1303,7 +1412,7 @@ export function expandImportOnlyModule(module, bridge) {
       if (comment !== -1) rows.push(line.slice(comment));
       return rows;
     }).join("\n");
-    callers.push({ abs, file, original, updated, module: file.slice(0, -5).replaceAll("/", ".") });
+    callers.push({ abs, file, original, updated, module: lakeModuleTarget(file) });
   }
   return callers;
 }
@@ -1403,7 +1512,7 @@ export function crackDownImports(seed, block) {
  *
  * @param {string} filePath
  * @param {string} [defName] Defaults to the first def in source order.
- * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean, force?: boolean }} [options]
+ * @param {{ to?: string, dryRun?: boolean, build?: boolean, buildAll?: boolean, force?: boolean }} [options]
  */
 export function moveDef(filePath, defName, options = {}) {
   const abs = path.resolve(filePath);
@@ -1419,13 +1528,14 @@ export function moveDef(filePath, defName, options = {}) {
     throw new Error(`--def must match exactly one declaration (matched ${defs.length})`);
   }
   const [info] = defs;
-  if (info.ok) return { moved: false, reason: "already at canonical path", info };
-  if (!info.expected) return { moved: false, reason: "could not classify a canonical path", info };
-
-  const targetAbs = path.join(REPO_ROOT, info.expected);
-  if (path.resolve(targetAbs) === path.resolve(abs)) {
-    return { moved: false, reason: "target equals source", info };
+  if (ast.args.some(n => cls(unwrappedCommand(n)) === "LeanTheorem" && unwrappedCommand(n).line === info.line)) {
+    if (options.force || options.build === false || options.to != null)
+      throw Error("Use theoremMove.js without overrides for a verified canonical theorem move");
+    const [checked] = theoremPaths(abs, info.name, {source, ast});
+    if (checked.errors.length) throw Error(checked.errors.join(". "));
   }
+  if (options.to == null && info.ok) return { moved: false, reason: "already at canonical path", info };
+  if (options.to == null && !info.expected) return { moved: false, reason: "could not classify a canonical path", info };
 
   const children = topChildren(ast);
   const defIndex = children.findIndex((command) => {
@@ -1435,6 +1545,19 @@ export function moveDef(filePath, defName, options = {}) {
   if (defIndex < 0) {
     return { moved: false, reason: `def ${info.name} not found at line ${info.line}`, info };
   }
+  let targetRel = info.expected;
+  if (options.to != null) {
+    const kind = cls(unwrappedCommand(children[defIndex]));
+    const root = { LeanDef: "Def", LeanAbbrev: "Abbrev", LeanTheorem: "Theorem" }[kind];
+    const parts = options.to.replace(/\.lean$/, "").split(/[./]/);
+    if (parts[0] === root) parts.shift();
+    if (!root || !parts.length || ["Def", "Abbrev", "Theorem"].includes(parts[0]) ||
+        parts.some(part => !/^[\p{L}_][\p{L}\p{M}\p{N}_']*$/u.test(part)))
+      throw Error("Invalid --to destination for " + root + ": " + options.to);
+    targetRel = [root, ...parts].join("/") + ".lean";
+  }
+  const targetAbs = path.join(REPO_ROOT, targetRel);
+  if (targetAbs === abs) return { moved: false, reason: "target equals source", info };
   const sourceLines = source.split("\n");
   const leadLine = precedingDeclLeadLine(children, defIndex, sourceLines);
   const nextLine = nextSiblingLine(children, defIndex, sourceLines);
@@ -1446,9 +1569,12 @@ export function moveDef(filePath, defName, options = {}) {
   const hoistOpens = !targetHasDeclarations && context.topOpens.length > 0;
   const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;
   const plainOpens = hoistOpens ? context.topOpens : [];
+  const declaration = context.meta ? inheritMeta(block.trimEnd(), info.line - 1 - startIdx) : block.trimEnd();
   const bodyBlock = [
+    ...(declaration == null ? ["meta section"] : []),
     ...bodyOpens.map(open => `${open} in`),
-    block.trimEnd(),
+    declaration ?? block.trimEnd(),
+    ...(declaration == null ? ["end"] : []),
   ].join("\n");
   const trimmedBlock = context.namespace
     ? [`namespace ${context.namespace}`, "", bodyBlock, "", `end ${context.namespace}`].join("\n")
@@ -1461,10 +1587,10 @@ export function moveDef(filePath, defName, options = {}) {
   );
   const newSource = newSourceLines.join("\n");
 
-  const tgtModule = info.expected.replace(/\.lean$/, "").replace(/\//g, ".");
+  const tgtModule = lakeModuleTarget(targetRel);
   const srcModule = info.actual.replace(/\.lean$/, "").replace(/\//g, ".");
   const sourceIsModule = /^\s*module\s*$/m.test(source);
-  const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*(?:def|abbrev|lemma|theorem)\b/.test(block);
+  const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial|meta)\s+)*(?:def|abbrev|lemma|theorem)\b/.test(block);
   // A public import of a non-empty target would re-export its other declarations
   // to everyone who imports the source. Keep the bridge only when the target
   // has nothing else to expose. Otherwise the source imports the target
@@ -1475,7 +1601,9 @@ export function moveDef(filePath, defName, options = {}) {
       !sourceIsModule || !isImportOnly(newSource) || incoming.length !== 1 ||
       incoming[0].prefix !== "public import" || importEntries(source).some(e => e.prefix !== "public import")))
     throw Error("Consolidation requires explicit --def, strict builds, public imports and an import-only residual source");
-  const publicBridge = sourceIsModule && !isPrivate && (!targetHasDeclarations || consolidate);
+  const alreadyPublic = importEntries(source).some(entry =>
+    entry.module === tgtModule && entry.prefix === "public import");
+  const publicBridge = sourceIsModule && !isPrivate && (!targetHasDeclarations || consolidate || alreadyPublic);
   const sourceNeedsTarget = mentionsDeclaration(newSource, info.name);
   let sourceWithImport = (publicBridge || sourceNeedsTarget)
     ? ensureImport(newSource, tgtModule, publicBridge)
@@ -1488,6 +1616,7 @@ export function moveDef(filePath, defName, options = {}) {
     targetSource = expanded.updated;
   }
   for (const entry of importEntries(source)) {
+    if (entry.module === tgtModule) continue;
     if (moduleDependsOn(entry.module, tgtModule)) continue;
     if (importEntries(targetSource).some(other =>
       other.module === entry.module && other.prefix === entry.prefix)) continue;
@@ -1524,7 +1653,7 @@ export function moveDef(filePath, defName, options = {}) {
   const sourceRel = path.relative(REPO_ROOT, abs);
   if (forced) {
     const verified = minimizeCompiled(
-      sourceWithImport, tgt, sourceRel, info.expected,
+      sourceWithImport, tgt, sourceRel, targetRel,
       { existingTarget, targetModule: tgtModule, original: source, name: info.name },
     );
     sourceWithImport = verified.source;
@@ -1535,7 +1664,7 @@ export function moveDef(filePath, defName, options = {}) {
     }
   } else if (!options.dryRun || options.verifyDryRun || consolidate) {
     const verified = verifyMove(
-      source, sourceWithImport, tgt, sourceRel, info.expected,
+      source, sourceWithImport, tgt, sourceRel, targetRel,
       info.name, existingTarget, tgtModule, consolidate,
     );
     sourceWithImport = verified.source;
@@ -1603,7 +1732,7 @@ export function moveDef(filePath, defName, options = {}) {
     } : {}),
     info,
     from: path.relative(REPO_ROOT, abs),
-    to: info.expected,
+    to: targetRel,
     block: trimmedBlock,
     ...(options.dryRun ? { target: tgt } : {}),
     build: buildResult,
@@ -1614,7 +1743,7 @@ export function moveDef(filePath, defName, options = {}) {
   };
 }
 
-function renderMove(report) {
+export function renderMove(report) {
   if (!report.moved) return `move skipped: ${report.reason}`;
   const out = [
     `${report.dryRun ? "[dry-run] " : ""}moved ${report.info.name}${report.forced ? "  (forced)" : ""}`,
@@ -1654,20 +1783,21 @@ function cli() {
       const arg = argv[i];
       if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all" || arg === "--force") {
         options.set(arg, true);
-      } else if (arg === "--def") {
+      } else if (arg === "--def" || arg === "--to") {
         const value = argv[++i];
-        if (!value || value.startsWith("-")) throw new Error("--def requires a value");
-        options.set("--def", value);
+        if (!value || value.startsWith("-")) throw new Error(arg + " requires a value");
+        options.set(arg, value);
       } else if (arg.startsWith("-") || file) throw new Error(`Unexpected argument: ${arg}`);
       else file = arg;
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/defMove.js [--def <name>] [--dry-run|--no-build|--build-all|--force] <file.lean>\nWithout --def, move only the first def in source order.",
+        "Usage: node scripts/defMove.js [--def <name>] [--to <Module.Path>] [--dry-run|--no-build|--build-all|--force] <file.lean>\nWithout --def, move only the first def in source order.",
       );
     }
     const defName = options.get("--def");
     const report = moveDef(file, defName, {
+      to: options.get("--to"),
       dryRun: options.has("--dry-run"),
       build: !options.has("--no-build"),
       buildAll: options.has("--build-all"),

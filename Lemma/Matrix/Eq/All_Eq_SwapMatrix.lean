@@ -1,12 +1,12 @@
 import Def.LinearAlgebra.Matrix.Permutation
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {w : Fin n → Fin n → ℂ ^ [n, n]}
+  {w : Fin n → Fin n → ℂ ^ (n × n)}
   {i j : Fin n}
 -- given
   (h : ∀ i j, w i j = swapMatrix i j) :

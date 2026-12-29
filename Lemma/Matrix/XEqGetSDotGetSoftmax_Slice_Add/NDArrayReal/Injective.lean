@@ -6,20 +6,22 @@ import Instance.Coe.Tensor.Function_Matrix_Fin
 import Structure.Data.Tensor.Defs
 import Instance.Coe.Tensor_PermuteCons_Cons.Tensor_Cons_Cons
 import Instance.Coe.Tensor_PermuteCons_Cons_Cons.Tensor_Cons_Cons_Cons
-import Instance.Dot.Function_Matrix_Fin.Function_Matrix_Fin.Function_Matrix_Fin
+import Lemma.Matrix.Dot.eq.Fun_MulGetS
 import Def.Data.Tensor.Tensor
 import Instance.GetElem.Tensor_Cons.Fin.Tensor.Fun_True
-import Instance.HAdd.Matrix_Fin.Function_Matrix_Fin.Function_Matrix_Fin
+import Lemma.Matrix.Add.eq.Fun_Add_Get
 import Instance.SMul.Function.Matrix
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Instance.Transpose.Matrix.Matrix
 import Notation.Transpose
 import Syntax.Data.Tensor.Stack
 import Syntax.Data.Tensor.Notation
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
-open Matrix Hyperreal
-open Vector (GetCast.eq.Get.of.Eq.fun)
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
+open Matrix Hyperreal Vector
 open scoped Matrix Transpose
 set_option maxHeartbeats 400000
 
@@ -38,12 +40,9 @@ private lemma get_stack {a : ℕ} {s : List ℕ}
 -- given
   (f : Fin a → NDArray ℝ s) (i : Fin a) :
 -- imply
-  (NDArray.Stack a f)[i] = f[i] := by
+  (NDArray.Stack a f)[i] = f[i] :=
 -- proof
-  apply ndarray_data_injective
-  funext j
-  have hj : j.val < s.prod := j.isLt
-  simp [GetElem.getElem, NDArray.get, NDArray.Stack, Nat.mul_comm i.val, Nat.mul_add_div (Nat.zero_lt_of_lt hj), Nat.div_eq_of_lt hj, Nat.mod_eq_of_lt hj]
+  Tensor.EqGetStack.ndarray f i
 
 /--
 Gathering columns and permuting the axes gives the same entries in both layouts.
@@ -52,15 +51,15 @@ The key layout places the gathered index last, and the value layout places it se
 @[path]
 private lemma gather_entries {m n r : ℕ}
 -- given
-  (X : NDArray ℝ [n, n, r]) (d : Fin m → Fin n)
+  (X : ℝ ^ (n × n × r)) (d : Fin m → Fin n)
   (i : Fin n) (j : Fin m) (k : Fin r) :
 -- imply
   let Y := [j : m] X[:, d[j]]
-  (Y.permute 0 2 : Fin n → ℝ ^ [r, m]) i k j = (X : Fin n → ℝ ^ [n, r]) i d[j] k ∧
-    (Y.permute 0 1 : Fin n → ℝ ^ [m, r]) i j k = (X : Fin n → ℝ ^ [n, r]) i d[j] k := by
+  (Y.permute 0 2 : Fin n → ℝ ^ (r × m)) i k j = (X : Fin n → ℝ ^ (n × r)) i d[j] k ∧
+    (Y.permute 0 1 : Fin n → ℝ ^ (m × r)) i j k = (X : Fin n → ℝ ^ (n × r)) i d[j] k := by
 -- proof
   intro Y
-  have hy : Y[j][i][k].item = (X : Fin n → ℝ ^ [n, r]) i d[j] k := by
+  have hy : Y[j][i][k].item = (X : Fin n → ℝ ^ (n × r)) i d[j] k := by
     unfold Y
     erw [get_stack, get_stack]
     rfl
@@ -104,31 +103,34 @@ private lemma main
   {d : Fin m → Fin n}
 -- given
   (h : d.Injective)
-  (Q K V : ℝ ^ [n, d_z])
-  (K' V' : NDArray ℝ [n, n, d_z]) :
+  (Q K V : ℝ ^ (n × d_z))
+  (K' V' : ℝ ^ (n × n × d_z)) :
 -- imply
-  ((((Q[:, _] ⬝ (Kᵀ + (K' : Fin n → ℝ ^ [n, d_z])ᵀ))[:, 0] : ℝ* ^ [n, n]) + (([j < n] Bool.toNat (j ∈ Finset.univ.image d) : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + (V' : Fin n → ℝ ^ [n, d_z]) : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
-    (↑((((Q[:, _] ⬝ (([j < m] K[d[j]] : ℝ ^ [m, d_z])ᵀ + (([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ [d_z, m])))[:, 0] : ℝ ^ [n, m]).softmax[:, _] ⬝ (([j < m] V[d[j]] : ℝ ^ [m, d_z]) + (([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ [m, d_z])))[:, 0] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z]) := by
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+    (↑((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : ℝ ^ (n × d_z × m)) + ((([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ (n × d_z × m))) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ (n × 1 × m)) ⬝ ((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z)) + ((([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
 -- proof
-  have hΞ : ([j < n] Bool.toNat (j ∈ Finset.univ.image d) : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ [n, n]) =
-      ([_ < n] [j < n] Bool.toNat (j ∈ Finset.univ.image d) : ℝ* ^ [n, n]) := by
+  have hΞ : ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) =
+      ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) := by
     ext i j
     simp [Matrix.of_apply]
     exact mul_one _
-  have hK : (([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ [d_z, m]) =
-    fun i => (Matrix.of fun k j => (K' : Fin n → ℝ ^ [n, d_z]) i d[j] k : ℝ ^ [d_z, m]) := by
+  have hK : (([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) =
+    fun i => (Matrix.of fun k j => (K' : Fin n → ℝ ^ (n × d_z)) i d[j] k : ℝ ^ (d_z × m)) := by
     funext i
     ext k j
     exact (gather_entries K' d i j k).1
-  have hV : (([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ [m, d_z]) =
-    fun i => (Matrix.of fun j k => (V' : Fin n → ℝ ^ [n, d_z]) i d[j] k : ℝ ^ [m, d_z]) := by
+  have hV : (([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) =
+    fun i => (Matrix.of fun j k => (V' : Fin n → ℝ ^ (n × d_z)) i d[j] k : ℝ ^ (m × d_z)) := by
     funext i
     ext j k
     exact (gather_entries V' d i j k).2
   rw [hΞ, hK, hV]
+  erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
+  simp only [Dot.eq.Fun_MulGetS]
+  let A : ℝ ^ (n × n) := [i < n] [j < n] ∑ k : Fin d_z, Q[i][k] * (K[j][k] + (K' : Fin n → ℝ ^ (n × d_z))[i][j][k])
   intro i a
-  exact XEqSumS_Mul_Get.Injective h (Q[:, _] ⬝ (Kᵀ + (K' : Fin n → ℝ ^ [n, d_z])ᵀ))[:, 0] i (fun j => (V + (V' : Fin n → ℝ ^ [n, d_z])[i])[j][a])
+  exact XEqSumS_Mul_Get.Injective h A i (fun j => (V + (V' : Fin n → ℝ ^ (n × d_z))[i])[j][a])
 
 
 -- created on 2022-01-11
--- updated on 2026-12-25
+-- updated on 2026-12-28

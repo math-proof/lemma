@@ -1,5 +1,6 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Notation.Algebra.Power
+import Syntax.Term.Pow_Prod
 open scoped MatrixGroups
 open Matrix Matrix.SpecialLinearGroup ModularGroup
 
@@ -17,10 +18,9 @@ private lemma mul_entry
 -- given
   (A B : SL(2, ℤ)) (i j : Fin 2) :
 -- imply
-  (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := by
+  (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j :=
 -- proof
-  show ((A * B : SL(2, ℤ)) : ℤ ^ [2, 2]) i j = _
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  Fin.sum_univ_two (fun k => A i k * B k j)
 
 private lemma inv_entries
 -- given
@@ -28,7 +28,7 @@ private lemma inv_entries
 -- imply
   A⁻¹ 0 0 = A 1 1 ∧ A⁻¹ 0 1 = -A 0 1 ∧ A⁻¹ 1 0 = -A 1 0 ∧ A⁻¹ 1 1 = A 0 0 := by
 -- proof
-  have h : ((A⁻¹ : SL(2, ℤ)) : ℤ ^ [2, 2]) =
+  have h : ((A⁻¹ : SL(2, ℤ)) : ℤ ^ (2 × 2)) =
       !![A 1 1, -A 0 1; -A 1 0, A 0 0] := by
     rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [h]
@@ -58,7 +58,7 @@ private lemma eq_T_zpow_of_col {M : SL(2, ℤ)}
 
 private lemma exists_isCoprime_fixed {γ : SL(2, ℤ)}
 -- given
-  (h₀ : (γ : ℤ ^ [2, 2]).trace = 2) (h₁ : γ 1 0 ≠ 0) :
+  (h₀ : (γ : ℤ ^ (2 × 2)).trace = 2) (h₁ : γ 1 0 ≠ 0) :
 -- imply
   ∃ p r : ℤ, IsCoprime p r ∧
     γ 0 0 * p + γ 0 1 * r = p ∧ γ 1 0 * p + γ 1 1 * r = r := by
@@ -88,7 +88,7 @@ private lemma exists_isCoprime_fixed {γ : SL(2, ℤ)}
 
 private lemma exists_conj_T_zpow_of_trace_eq_two {γ : SL(2, ℤ)}
 -- given
-  (h₀ : (γ : ℤ ^ [2, 2]).trace = 2) :
+  (h₀ : (γ : ℤ ^ (2 × 2)).trace = 2) :
 -- imply
   ∃ (δ : SL(2, ℤ)) (n : ℤ), γ = δ * ModularGroup.T ^ n * δ⁻¹ := by
 -- proof
@@ -97,7 +97,7 @@ private lemma exists_conj_T_zpow_of_trace_eq_two {γ : SL(2, ℤ)}
     have hdet := det_entries γ
     rw [hc, mul_zero, sub_zero] at hdet
     rw [Matrix.trace_fin_two] at h₀
-    have hsq : (γ 0 0 - 1) ^ 2 = 0 := by
+    have hsq : (γ 0 0 - 1)² = 0 := by
       linear_combination γ 0 0 * h₀ - hdet
     have ha : γ 0 0 = 1 := by
       have := sq_eq_zero_iff.mp hsq
@@ -127,18 +127,18 @@ private lemma exists_conj_T_zpow_of_trace_eq_two {γ : SL(2, ℤ)}
 
 private lemma classification {γ : SL(2, ℤ)}
 -- given
-  (h₀ : (γ : ℤ ^ [2, 2]).trace ^ 2 = 4) :
+  (h₀ : (γ : ℤ ^ (2 × 2)).trace² = 4) :
 -- imply
   ∃ (ε δ : SL(2, ℤ)) (n : ℤ), (ε = 1 ∨ ε = -1) ∧ γ = ε * (δ * ModularGroup.T ^ n * δ⁻¹) := by
 -- proof
-  have hsplit : ((γ : ℤ ^ [2, 2]).trace - 2) * ((γ : ℤ ^ [2, 2]).trace + 2) = 0 := by
+  have hsplit : ((γ : ℤ ^ (2 × 2)).trace - 2) * ((γ : ℤ ^ (2 × 2)).trace + 2) = 0 := by
     linear_combination h₀
   obtain h | h := mul_eq_zero.mp hsplit
   ·
     obtain ⟨δ, n, hδ⟩ := exists_conj_T_zpow_of_trace_eq_two (γ := γ) (by linarith)
     exact ⟨1, δ, n, Or.inl rfl, by rwa [one_mul]⟩
   ·
-    have htrneg : ((-γ : SL(2, ℤ)) : ℤ ^ [2, 2]).trace = 2 := by
+    have htrneg : ((-γ : SL(2, ℤ)) : ℤ ^ (2 × 2)).trace = 2 := by
       rw [Matrix.SpecialLinearGroup.coe_neg, Matrix.trace_neg]
       linarith
     obtain ⟨δ, n, hδ⟩ := exists_conj_T_zpow_of_trace_eq_two htrneg
@@ -152,7 +152,7 @@ private lemma classification {γ : SL(2, ℤ)}
 private lemma main
   {γ : SL(2, ℤ)}
 -- given
-  (h₀ : (γ : ℤ ^ [2, 2]).trace ^ 2 = 4) :
+  (h₀ : (γ : ℤ ^ (2 × 2)).trace² = 4) :
 -- imply
   ∃ (ε δ : SL(2, ℤ)) (h : ℤ), (ε = 1 ∨ ε = -1) ∧ γ = ε * (δ * ModularGroup.T ^ h * δ⁻¹) :=
 -- proof
@@ -160,4 +160,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-17
+-- updated on 2026-12-28

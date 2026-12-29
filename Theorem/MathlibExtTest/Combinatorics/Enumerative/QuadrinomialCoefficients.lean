@@ -2,7 +2,8 @@
 module
 
 public import Def.Combinatorics.Enumerative.QuadrinomialCoefficients
-public import Theorem.Finset.Enumerative.QuadrinomialCoefficients
+public import Lemma.Finset.Enumerative.QuadrinomialCoefficients
+open Finset
 
 public section
 
@@ -17,7 +18,7 @@ example : quadrinomialCoeff 2 = 3 := by decide
 example : quadrinomialCoeff 3 = 10 := by decide
 
 example (n : ℕ) : quadrinomialCoeff n = zhangVSum n 1 1 0 0 0 :=
-  quadrinomialCoeff_eq_zhangVSum n
+  quadrinomialCoeff_eq_zhangVSum (n := n)
 
 #print axioms zhangVSum
 #print axioms quadrinomialCoeff

@@ -1,15 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-open Metric
+module
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real_Analysis
 
 /--
 [uniform_continuous_on_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/UniformContinuity.lean)
 -/
 @[path]
-lemma uniform_continuous_on_iff
+private lemma main
   {f : ℝ → ℝ}
   {S : Set ℝ} :
 -- imply
@@ -17,7 +16,11 @@ lemma uniform_continuous_on_iff
 -- proof
   simp only [Metric.uniformContinuousOn_iff, Real.dist_eq]
 
-end Real_Analysis
+/--
+[uniform_continuous_on_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/UniformContinuity.lean)
+-/
+public abbrev Real_Analysis.uniform_continuous_on_iff := @_root_.main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-29

@@ -1,6 +1,6 @@
 import Lemma.Matrix.BandPart.eq.Tril.of.Ge_Sub_1
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -17,10 +17,10 @@ private lemma main
 -- given
   (h : l ≥ m - 1) :
 -- imply
-  (𝟙[m, n] : α ^ [m, n]).band_part l u =
-    (𝟙[m, n] : α ^ [m, n]).tril u :=
+  (𝟙[m, n] : α ^ (m × n)).band_part l u =
+    (𝟙[m, n] : α ^ (m × n)).tril u :=
 -- proof
-  BandPart.eq.Tril.of.Ge_Sub_1 (𝟙[m, n] : α ^ [m, n]) h
+  BandPart.eq.Tril.of.Ge_Sub_1 (𝟙[m, n] : α ^ (m × n)) h
 
 
 -- created on 2026-11-29

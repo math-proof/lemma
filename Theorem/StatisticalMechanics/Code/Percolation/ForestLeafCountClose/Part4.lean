@@ -8,7 +8,7 @@ public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeane.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.TrifurcationCount.Part6
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneClose.Part2
-public import Instance.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part4
+public import Instance.DecidableRel.AdjStarG
 open Set SimpleGraph Finset MeasureTheory
 open scoped BigOperators ENNReal NNReal
 open StatMech.Lattice StatMech.ConfigSpace

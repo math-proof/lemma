@@ -82,7 +82,7 @@ private lemma main
   | [m, k], [d] =>
     repeat rw [Dot.eq.SelectDot_Unsqueeze_1]
     have h := DotMap.eq.MapDot.of.All_EqBFn0.All_EqSumMap.All_EqMapS.matrix h_mul h_sum h₀ A (C.unsqueeze 1) B
-    refine (congrArg (fun t : Tensor α (matmul_shape [m, k] [d, 1]) => t.select ⟨1, by simp [matmul_shape]⟩ ⟨0, by simp [matmul_shape, broadcast_shape]⟩) h).trans ?_
+    refine (congrArg (fun t : Tensor α (List.matmul_shape [m, k] [d, 1]) => t.select ⟨1, by simp [List.matmul_shape]⟩ ⟨0, by simp [List.matmul_shape, List.broadcast_shape]⟩) h).trans ?_
     apply SelectBFn.eq.BFnSelect
   | [m, k], [k', n] =>
     apply DotMap.eq.MapDot.of.All_EqBFn0.All_EqSumMap.All_EqMapS.matrix h_mul h_sum h₀
@@ -185,7 +185,7 @@ private lemma ndarray
   | [m, k], [d] =>
     repeat rw [Dot.eq.SelectDot_Unsqueeze_1.ndarray]
     have h := DotMap.eq.MapDot.of.All_EqBFn0.All_EqSumMap.All_EqMapS.ndarray_matrix h_mul h_sum h₀ A (C.unsqueeze 1) B
-    refine (congrArg (fun t : NDArray α (matmul_shape [m, k] [d, 1]) => t.select ⟨1, by simp [matmul_shape]⟩ ⟨0, by simp [matmul_shape, broadcast_shape]⟩) h).trans ?_
+    refine (congrArg (fun t : NDArray α (List.matmul_shape [m, k] [d, 1]) => t.select ⟨1, by simp [List.matmul_shape]⟩ ⟨0, by simp [List.matmul_shape, List.broadcast_shape]⟩) h).trans ?_
     apply SelectBFn.eq.BFnSelect.ndarray
   | [m, k], [k', n] =>
     apply DotMap.eq.MapDot.of.All_EqBFn0.All_EqSumMap.All_EqMapS.ndarray_matrix h_mul h_sum h₀

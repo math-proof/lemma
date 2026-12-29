@@ -1,7 +1,9 @@
 module
 public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import Mathlib.Topology.Algebra.Group.Units
-public import Instance.NumberTheory.NumberField.Idele.Part4
+public import Instance.CommGroup.TopologicalIdeleGroup
+public import Instance.TopologicalSpace.TopologicalIdeleGroup
+public import Instance.IsTopologicalGroup.TopologicalIdeleGroup
 
 
 public section

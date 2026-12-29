@@ -18,7 +18,7 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
-public import Instance.GroupTheory.DicksonPGL2Wild.Part2
+public import Instance.Finite.TranslationAddSubgroup
 
 
 public section

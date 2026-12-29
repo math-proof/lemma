@@ -12,6 +12,16 @@ private lemma main
 -- proof
   not_forall.mp (fun h' => h (Eq.of.All_EqGetS h'))
 
+@[path]
+private lemma ndarray
+  {A B : NDArray α (n :: s)}
+-- given
+  (h : A ≠ B) :
+-- imply
+  ∃ i : Fin n, A[i] ≠ B[i] :=
+-- proof
+  not_forall.mp (fun h' => h (Eq.of.All_EqGetS.ndarray h'))
+
 
 -- created on 2023-05-01
--- updated on 2026-12-09
+-- updated on 2026-12-29

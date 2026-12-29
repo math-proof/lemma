@@ -11,7 +11,7 @@ set_option linter.unusedSimpArgs false
 open Finset Complex
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean -/
 /-
@@ -21,8 +21,6 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-/-- Corollary 1.43.3: a nonzero idempotent in a finite-dimensional `*`-algebra with trace has
-positive real trace. -/
 namespace StarAlgWithTrace
 
 variable (B : StarAlgWithTrace)

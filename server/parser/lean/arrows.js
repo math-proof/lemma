@@ -207,13 +207,12 @@ export class LeanRightarrow extends LeanBinary {
         if (this.parent) return this.parent.insert(this, func, type);
     }
 
+    get acceptsDo() {
+        return this.parent instanceof L.LeanMacro || this.parent instanceof L.LeanBar ||
+            this.parent instanceof L.LeanFun;
+    }
+
     insert_newline(caret, newline_count, indent, next) {
-        if (this.parent instanceof L.LeanMacro && caret === this.rhs &&
-            caret instanceof L.LeanToken && caret.text === 'do' && indent > this.indent) {
-            const first = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
-            this.rhs = new L.LeanDo(new L.LeanStatements([first], indent, caret.level), this.indent, caret.level);
-            return first;
-        }
         if (this.indent <= indent && caret === this.rhs) {
             if (caret instanceof L.LeanCaret || caret instanceof L.LeanLineComment) {
                 if (indent === this.indent) indent = this.indent + 2;

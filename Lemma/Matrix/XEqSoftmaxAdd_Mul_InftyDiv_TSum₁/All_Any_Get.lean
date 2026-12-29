@@ -18,20 +18,20 @@ with the visible exponentials divided by their row sums. -/
 @[path]
 private lemma main
   {n m : ℕ}
-  {Ξ : Bool ^ [n, m]}
+  {Ξ : Bool ^ (n × m)}
 -- given
-  (A : ℝ ^ [n, m])
+  (A : ℝ ^ (n × m))
   (h : ∀ i : Fin n, ∃ j : Fin m, Ξ[i][j]) :
 -- imply
-  let E : ℝ ^ [n, m] := A.exp ⊙ Ξ
-  ((A : ℝ* ^ [n, m]) + ((Ξ : ℝ* ^ [n, m]) - (𝟙[n, m] : ℝ* ^ [n, m])) * ∞).softmax ≈
+  let E : ℝ ^ (n × m) := A.exp ⊙ Ξ
+  ((A : ℝ* ^ (n × m)) + ((Ξ : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞).softmax ≈
     E / (E.sum₁ : Fin 1 → Fin n → ℝ)ᵀ := by
 -- proof
   intro E
   let δ : ℝ* := Exp.exp (-∞)
   let «ε» : ℝ* := δ / (1 - δ)
-  let Eε : ℝ* ^ [n, m] :=
-    (A : ℝ* ^ [n, m]).exp ⊙ ((Ξ : ℝ* ^ [n, m]) + «ε» • (𝟙[n, m] : ℝ* ^ [n, m]))
+  let Eε : ℝ* ^ (n × m) :=
+    (A : ℝ* ^ (n × m)).exp ⊙ ((Ξ : ℝ* ^ (n × m)) + «ε» • (𝟙[n, m] : ℝ* ^ (n × m)))
   have hm := SoftmaxAdd_MulSub_Get1.eq.SoftmaxLogOdotExp_Add_SMul_Get1 Ξ A
   dsimp only at hm
   rw [hm]

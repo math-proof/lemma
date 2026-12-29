@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Instance.LinearAlgebra.Matrix.FunSlice
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -22,7 +22,7 @@ private lemma main
   (K : ℕ → Fin d → α)
   (j : Fin ((stop : ℤ).toNat - (start : ℤ).toNat)) :
 -- imply
-  (Q ᵥ* ((K[start:stop] : α ^ [(stop : ℤ).toNat - (start : ℤ).toNat, d]))ᵀ) j =
+  (Q ᵥ* ((K[start:stop] : α ^ ((stop : ℤ).toNat - (start : ℤ).toNat × d)))ᵀ) j =
     Q ⬝ᵥ K (start + (j : ℕ)) := by
 -- proof
   simp only [vecMul, dotProduct, Function.getSlice, FunSlice.slice, Int.toNat_natCast,

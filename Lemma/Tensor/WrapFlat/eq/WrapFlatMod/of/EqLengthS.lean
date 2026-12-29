@@ -9,13 +9,13 @@ private lemma main
   (hlen : s.length = out.length)
   (i : ℕ) :
 -- imply
-  wrapFlat s out i = wrapFlat s out (i % out.prod) := by
+  List.wrapFlat s out i = List.wrapFlat s out (i % out.prod) := by
 -- proof
   induction s generalizing out i with
   | nil =>
     cases out with
     | nil =>
-      simp [wrapFlat]
+      simp [List.wrapFlat]
     | cons _ _ =>
       cases hlen
   | cons n s ih =>
@@ -24,7 +24,7 @@ private lemma main
       cases hlen
     | cons k tout =>
       have hlen' : s.length = tout.length := by simpa using hlen
-      simp only [wrapFlat, List.prod_cons]
+      simp only [List.wrapFlat, List.prod_cons]
       have hdiv :
           (i % (k * tout.prod)) / tout.prod = i / tout.prod % k :=
         Nat.mod_mul_left_div_self i tout.prod k
@@ -36,3 +36,4 @@ private lemma main
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-29

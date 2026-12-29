@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part3
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreCarrier
 public import Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part3

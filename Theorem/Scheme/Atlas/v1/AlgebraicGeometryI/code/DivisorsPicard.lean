@@ -1,7 +1,17 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.DivisorsPicard.Part3
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.RingTheory.DedekindDomain.PID
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Abbrev.DivisorsPicard.Type.Type.Type
 open DivisorsPicard
 open scoped nonZeroDivisors
 

@@ -84,24 +84,24 @@ private lemma sum_window
 @[path]
 private lemma main
   {l n d_z : ℕ}
-  {Z : (n : ℕ) → ℝ ^ [n, d_z]}
+  {Z : (n : ℕ) → ℝ ^ (n × d_z)}
   {Q K V : ℕ → Fin d_z → ℝ}
 -- given
   (h : ∀ n,
-    (Z n : ℝ* ^ [n, d_z]) ≈
-      (((Q[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z]) * ((K[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z])ᵀ + ((𝟙[n, n] : ℝ* ^ [n, n]).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * ((V[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z])) :
+    (Z n : ℝ* ^ (n × d_z)) ≈
+      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
 -- imply
-  (Z (n + 1) : ℝ* ^ [n + 1, d_z]) ≈
-    (Z n : ℝ* ^ [n, d_z]).vstack
-      (((Q[n] : ℝ* ^ [1, d_z]) * (Matrix.vstack
+  (Z (n + 1) : ℝ* ^ (n + 1 × d_z)) ≈
+    (Z n : ℝ* ^ (n × d_z)).vstack
+      (((Q[n] : ℝ* ^ (1 × d_z)) * (Matrix.vstack
         ((K[n - l:n] :
-              ℝ ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z]) :
-            ℝ* ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z])
-        (K[n] : ℝ* ^ [1, d_z]))ᵀ).softmax * Matrix.vstack
+              ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
+            ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
+        (K[n] : ℝ* ^ (1 × d_z)))ᵀ).softmax * Matrix.vstack
         ((V[n - l:n] :
-              ℝ ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z]) :
-            ℝ* ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z])
-        (V[n] : ℝ* ^ [1, d_z])) := by
+              ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
+            ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
+        (V[n] : ℝ* ^ (1 × d_z))) := by
 -- proof
   intro i a
   let raw (p q : ℕ) : ℝ :=
@@ -116,12 +116,12 @@ private lemma main
     ∑ j : Fin k,
       ↑(e (i : ℕ) (j : ℕ)) / ↑(D k i) * (V[(j : ℕ)][a] : ℝ*)
   have attn_ok (k : ℕ) (i : Fin k) (a : Fin d_z) :
-    (Z k : ℝ* ^ [k, d_z]) i a ≈ ideal k i a := by
-    let Qk : ℝ ^ [k, d_z] := Q[:k]
-    let Kk : ℝ ^ [k, d_z] := K[:k]
-    let Vk : ℝ ^ [k, d_z] := V[:k]
+    (Z k : ℝ* ^ (k × d_z)) i a ≈ ideal k i a := by
+    let Qk : ℝ ^ (k × d_z) := Q[:k]
+    let Kk : ℝ ^ (k × d_z) := K[:k]
+    let Vk : ℝ ^ (k × d_z) := V[:k]
     have hscoreM :
-      ((Qk : ℝ* ^ [k, d_z]) * (Kk : ℝ* ^ [k, d_z])ᵀ) =
+      ((Qk : ℝ* ^ (k × d_z)) * (Kk : ℝ* ^ (k × d_z))ᵀ) =
         ↑(Qk * Kkᵀ) := by
       ext i j
       simp only [Qk, Kk, Matrix.mul_apply, Matrix.transpose_apply,
@@ -131,10 +131,10 @@ private lemma main
       (l := l) Qk Kk Vk
     dsimp only [Qk, Kk, Vk] at ht
     have hk := h k
-    rw [show ((Q[:k] : ℝ ^ [k, d_z]) : ℝ* ^ [k, d_z]) =
-      (Qk : ℝ* ^ [k, d_z]) from rfl] at hk
-    rw [show ((K[:k] : ℝ ^ [k, d_z]) : ℝ* ^ [k, d_z]) =
-      (Kk : ℝ* ^ [k, d_z]) from rfl] at hk
+    rw [show ((Q[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) =
+      (Qk : ℝ* ^ (k × d_z)) from rfl] at hk
+    rw [show ((K[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) =
+      (Kk : ℝ* ^ (k × d_z)) from rfl] at hk
     rw [hscoreM] at hk
     refine (hk i a).trans ((ht i a).trans (XEq.of.Eq ?_))
     simp only [Matrix.of_apply]
@@ -152,7 +152,7 @@ private lemma main
       exact div_mul_eq_mul_div₀ (Exp.exp (x j)) (Vs j a) (∑ j, Exp.exp (x j))
     rw [hsoft]
     simp only [x, Vs]
-    let Eexp : ℝ ^ [k, k] := (Qk * Kkᵀ).exp
+    let Eexp : ℝ ^ (k × k) := (Qk * Kkᵀ).exp
     have hvec :
       Function.exp (Qk[i] ᵥ* Kk[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ) =
         Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] := rfl
@@ -242,17 +242,17 @@ private lemma main
   let window (X : ℕ → Fin d_z → ℝ) :=
     Matrix.vstack
       ((X[n - l:n] :
-            ℝ ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z]) :
-          ℝ* ^ [(n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat, d_z])
-      (X[n] : ℝ* ^ [1, d_z])
-  let block := ((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ).softmax * window V
+            ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
+          ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
+      (X[n] : ℝ* ^ (1 × d_z))
+  let block := ((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ).softmax * window V
   if hlt : (i : ℕ) < n then
     have hcoe :
-      (Z n : ℝ* ^ [n, d_z]) ⟨(i : ℕ), hlt⟩ a =
+      (Z n : ℝ* ^ (n × d_z)) ⟨(i : ℕ), hlt⟩ a =
         (Z n ⟨(i : ℕ), hlt⟩ a : ℝ*) := by
       rfl
     have hblock :
-      (Z n : ℝ* ^ [n, d_z]).vstack block i a =
+      (Z n : ℝ* ^ (n × d_z)).vstack block i a =
         (Z n ⟨(i : ℕ), hlt⟩ a : ℝ*) := by
       simp only [Matrix.vstack, Matrix.of_apply, dite_eq_left hlt]
     have hideal :
@@ -276,7 +276,7 @@ private lemma main
       (XEq.of.Eq (hcoe.trans hblock.symm))
   else
     have hblock :
-      (Z n : ℝ* ^ [n, d_z]).vstack block i a =
+      (Z n : ℝ* ^ (n × d_z)).vstack block i a =
         block ⟨0, by decide⟩ a := by
       rw [Matrix.vstack, Matrix.of_apply, dite_eq_right hlt]
       refine congrArg (fun j : Fin 1 => block j a) ?_
@@ -357,21 +357,21 @@ private lemma main
         refine congrArg (fun j : ℕ => (X[j][b] : ℝ*)) ?_
         omega
     have hscore (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      ((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ) ⟨0, by decide⟩ t =
+      ((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t =
         ↑(raw n (n - l + (t : ℕ))) := by
       have hq (b : Fin d_z) :
-        (Q[n] : ℝ* ^ [1, d_z]) ⟨0, by decide⟩ b =
+        (Q[n] : ℝ* ^ (1 × d_z)) ⟨0, by decide⟩ b =
           (Q[n][b] : ℝ*) := by rfl
       simp only [Matrix.mul_apply, Matrix.transpose_apply, hwindow K t, raw, hq]
       exact score_coe (fun b => Q[n][b]) (fun b => K[n - l + (t : ℕ)][b])
     have hexpScore (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      Exp.exp (((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ) ⟨0, by decide⟩ t) =
+      Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t) =
         ↑(Real.exp (raw n (n - l + (t : ℕ)))) := by
       rw [hscore t, ExpOfReal.eq.OfRealExp]
       simp [Exp.exp]
     have hsumScore :
       (∑ t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1),
-          Exp.exp (((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ) ⟨0, by decide⟩ t)) =
+          Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t)) =
         ↑(D (n + 1) i) := by
       simp_rw [hexpScore]
       have hmap :=
@@ -379,9 +379,9 @@ private lemma main
           (fun t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1) => Real.exp (raw n (n - l + (t : ℕ)))) Finset.univ).symm
       rwa [hDe]
     have hsm (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      (((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ).softmax) ⟨0, by decide⟩ t =
-        Exp.exp (((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ) ⟨0, by decide⟩ t) / ∑ t' : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1),
-            Exp.exp (((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ) ⟨0, by decide⟩ t') := by
+      (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ).softmax) ⟨0, by decide⟩ t =
+        Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t) / ∑ t' : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1),
+            Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t') := by
       unfold Matrix.softmax
       simp only [Matrix.of_apply]
       unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
@@ -401,7 +401,7 @@ private lemma main
       simp [hi]
     have hterm (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
       F ⟨n - l + (t : ℕ), by have := t.isLt; omega⟩ =
-        (((Q[n] : ℝ* ^ [1, d_z]) * (window K)ᵀ).softmax) ⟨0, by decide⟩ t * (V[n - l + (t : ℕ)][a] : ℝ*) := by
+        (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ).softmax) ⟨0, by decide⟩ t * (V[n - l + (t : ℕ)][a] : ℝ*) := by
       simp only [F]
       rw [hewin t, hsm t, hexpScore t, hsumScore]
     refine (attn_ok (n + 1) i a).trans (XEq.of.Eq (Eq.trans ?_ hblock.symm))

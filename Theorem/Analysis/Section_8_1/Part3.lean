@@ -79,4 +79,12 @@ theorem CountablyInfinite.iff_image_inj {A:Type} (X: Set A) : CountablyInfinite 
   . rintro ⟨ x, hx ⟩ ⟨ y, hy ⟩ h; grind
   intro n; use ⟨ f n, by aesop ⟩; grind
 
+/-- Proposition 8.1.4 (Well ordering principle) / Exercise 8.1.2 -/
+theorem Nat.exists_unique_min {X : Set ℕ} (hX : X.Nonempty) :
+    ∃! m ∈ X, ∀ n ∈ X, m ≤ n := by
+  classical
+  refine ⟨Nat.find hX, ⟨Nat.find_spec hX, fun _ hn => Nat.find_min' hX hn⟩, ?_⟩
+  intro m hm
+  exact le_antisymm (hm.2 _ (Nat.find_spec hX)) (Nat.find_min' hX hm.1)
+
 end Chapter8

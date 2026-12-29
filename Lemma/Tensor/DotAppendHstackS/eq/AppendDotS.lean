@@ -14,8 +14,8 @@ private lemma main
   (f : Fin (n + 1) → Tensor α [])
   (M : Tensor α [n, n]) :
 -- imply
-  ([i < n + 1] (f i)) ⬝ᵥ (M.hstack (0 : Tensor α [n, 1]) ++ (0 : Tensor α [1, n]).hstack (eye 1)) =
-    id (α := Tensor α [n]) (([i < n] (f (i.castAdd 1))) ⬝ᵥ M) ++ [_ < 1] (f (Fin.last n)) := by
+  ([i < n + 1] (f i)) ⬝ᵥ (Tensor.vstack (M.hstack (0 : Tensor α [n, 1])) ((0 : Tensor α [1, n]).hstack (eye 1))) =
+    Tensor.vstack (id (α := Tensor α [n]) (([i < n] (f (i.castAdd 1))) ⬝ᵥ M)) ([_ < 1] (f (Fin.last n))) := by
 -- proof
   let g : ℕ → Tensor α [] := fun i => if h : i < n + 1 then f ⟨i, h⟩ else (0 : Tensor α [])
   have hg1 : ∀ (i : Fin (n + 1)), g (i : ℕ) = f i := by
@@ -50,20 +50,13 @@ private lemma main
     apply Fin.ext
     simp [Fin.val_last]
   have h1 : [i < n + 1] (f i) = [i < n + 1] (g i) := by
-    apply Eq.of.All_EqGetS.fin
-    intro i
-    simp [EqGetStack.fin, hg1 i]
+    exact congrArg (Stack (n + 1)) (funext hg1).symm
   have h2 := Stack.eq.AppendStackS (n := n) (j := 1) g
   have h3 : [i < n] (g i) = [i < n] (f (i.castAdd 1)) := by
-    apply Eq.of.All_EqGetS.fin
-    intro i
-    simp [EqGetStack.fin, hg2 i]
+    exact congrArg (Stack n) (funext hg2)
   have h4 : [i < 1] (g (n + i)) = [_ < 1] (f (Fin.last n)) := by
-    apply Eq.of.All_EqGetS.fin
-    intro i
-    fin_cases i
-    simpa [EqGetStack.fin, EqGetStack.fun] using hg3 0
-  have hsplit : [i < n + 1] (f i) = [i < n] (f (i.castAdd 1)) ++ [_ < 1] (f (Fin.last n)) := by
+    exact congrArg (Stack 1) (funext hg3)
+  have hsplit : [i < n + 1] (f i) = Tensor.vstack ([i < n] (f (i.castAdd 1))) ([_ < 1] (f (Fin.last n))) := by
     rw [h1, h2, h3, h4]
   rw [hsplit]
   let x := [i < n] (f (i.castAdd 1))
@@ -80,3 +73,4 @@ private lemma main
 
 
 -- created on 2026-09-10
+-- updated on 2026-12-29

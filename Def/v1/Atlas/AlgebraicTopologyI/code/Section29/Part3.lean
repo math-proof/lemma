@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.Topology.Category.TopCat.Sphere
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.LinearAlgebra.DirectSum.Basis
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section29.Part2
+public import Instance.GMul.SingularCohomologyFamily
 open DirectSum GradedMonoid
 open CategoryTheory AlgebraicTopology Limits AlgebraicTopologyI
 

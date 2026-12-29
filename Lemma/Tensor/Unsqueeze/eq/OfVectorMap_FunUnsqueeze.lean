@@ -81,7 +81,7 @@ private lemma ndarray
 -- proof
   apply congrArg NDArray.mk
   funext k
-  simp only [NDArray.unsqueeze, NDArray.reshape, NDArray.toVector]
+  simp only [NDArray.unsqueeze, NDArray.reshape, NDArray.toVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
   if hsp : s.prod = 0 then
     simp [hsp]
     exact Fin.elim0 (Fin.cast (by simp [ProdInsertIdx.eq.Prod, hsp]) k)
@@ -100,4 +100,4 @@ private lemma ndarray
 
 
 -- created on 2025-07-13
--- updated on 2026-12-20
+-- updated on 2026-12-28

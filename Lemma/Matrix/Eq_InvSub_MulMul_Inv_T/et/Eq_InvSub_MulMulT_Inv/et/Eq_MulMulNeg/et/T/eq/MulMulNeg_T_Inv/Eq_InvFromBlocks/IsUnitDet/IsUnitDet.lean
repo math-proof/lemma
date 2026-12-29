@@ -1,14 +1,14 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
 @[path]
 private lemma main
   {n m : ℕ}
-  {L S : ℝ ^ [n, n]}
-  {M T : ℝ ^ [m, m]}
-  {E F : ℝ ^ [n, m]}
+  {L S : ℝ ^ (n × n)}
+  {M T : ℝ ^ (m × m)}
+  {E F : ℝ ^ (n × m)}
 -- given
   (h₀ : IsUnit S.det)
   (h₁ : IsUnit T.det)

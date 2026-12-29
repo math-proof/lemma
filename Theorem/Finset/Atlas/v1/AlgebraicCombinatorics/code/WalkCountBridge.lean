@@ -13,12 +13,11 @@ namespace WalkCountBridge
 /--
 [toQ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_zero
 -- imply
-  toQ (0 : YoungDiagram →₀ ℤ) = 0 := by
+  : toQ (0 : YoungDiagram →₀ ℤ) = 0 := by
 -- proof
-ext; simp
+  ext; simp
 
 end WalkCountBridge
 
@@ -27,7 +26,6 @@ namespace WalkCountBridge
 /--
 [toQ_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_add
   {f g : YoungDiagram →₀ ℤ} :
 -- imply
@@ -42,7 +40,6 @@ namespace WalkCountBridge
 /--
 [toQ_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_sub
   {f g : YoungDiagram →₀ ℤ} :
 -- imply
@@ -57,7 +54,6 @@ namespace WalkCountBridge
 /--
 [toQ_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_smul
   {c : ℤ}
   {f : YoungDiagram →₀ ℤ} :
@@ -73,7 +69,6 @@ namespace WalkCountBridge
 /--
 [toQ_liftU](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_liftU
   {f : YoungDiagram →₀ ℤ} :
 -- imply
@@ -82,7 +77,7 @@ theorem toQ_liftU
   induction f using Finsupp.induction_linear with
   | zero => simp [toQ_zero]
   | add f g hf hg => simp only [map_add, toQ_add]; rw [hf, hg]
-  | single a c => simp [toQ_smul]
+  | single a c => simp [liftU_single, toQ_smul]
 
 end WalkCountBridge
 
@@ -91,7 +86,6 @@ namespace WalkCountBridge
 /--
 [toQ_liftD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_liftD
   {f : YoungDiagram →₀ ℤ} :
 -- imply
@@ -100,7 +94,7 @@ theorem toQ_liftD
   induction f using Finsupp.induction_linear with
   | zero => simp [toQ_zero]
   | add f g hf hg => simp only [map_add, toQ_add]; rw [hf, hg]
-  | single a c => simp [toQ_smul]
+  | single a c => simp [liftD_single, toQ_smul]
 
 end WalkCountBridge
 
@@ -109,12 +103,11 @@ namespace WalkCountBridge
 /--
 [toQ_emptyBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_emptyBasis
 -- imply
-  toQ emptyBasis = emptyBasis_Q := by
+  : toQ emptyBasis = emptyBasis_Q := by
 -- proof
-simp [emptyBasis, emptyBasis_Q]
+  simp [emptyBasis, emptyBasis_Q]
 
 end WalkCountBridge
 
@@ -123,7 +116,6 @@ namespace WalkCountBridge
 /--
 [toQ_DplusU_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_DplusU_pow
   {n : ℕ}
   {f : YoungDiagram →₀ ℤ} :
@@ -148,7 +140,6 @@ namespace WalkCountBridge
 /--
 [toQ_liftU_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem toQ_liftU_pow
   {n : ℕ}
   {f : YoungDiagram →₀ ℤ} :
@@ -169,7 +160,6 @@ namespace WalkCountBridge
 /--
 [liftD_Q_comp_liftU_Q_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem liftD_Q_comp_liftU_Q_sub
   {f : YoungDiagram →₀ ℚ} :
 -- imply
@@ -179,10 +169,11 @@ theorem liftD_Q_comp_liftU_Q_sub
   | zero => simp
   | add f g hf hg => simp only [map_add]; rw [add_sub_add_comm, hf, hg]
   | single a c =>
-    have hZ := liftD_comp_liftU_sub (Finsupp.single a 1)
+    have hZ := liftD_comp_liftU_sub (f := Finsupp.single a 1)
     simp only [liftU_single, one_smul, liftD_single, one_smul] at hZ
     simp only [liftU_Q_single, liftD_Q_single, map_smul, ← smul_sub]
-    rw [← toQ_liftD (YoungDiagram.raisingOp a), ← toQ_liftU (YoungDiagram.loweringOp a)]
+    rw [← toQ_liftD (f := YoungDiagram.raisingOp a),
+      ← toQ_liftU (f := YoungDiagram.loweringOp a)]
     rw [← toQ_sub, hZ]
     simp [Finsupp.smul_single', mul_one]
 
@@ -193,14 +184,13 @@ namespace WalkCountBridge
 /--
 [liftD_Q_mul_liftU_Q_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem liftD_Q_mul_liftU_Q_sub
 -- imply
-  liftD_Q * liftU_Q - liftU_Q * liftD_Q = 1 := by
+  : liftD_Q * liftU_Q - liftU_Q * liftD_Q = 1 := by
 -- proof
   apply LinearMap.ext; intro f
   show liftD_Q (liftU_Q f) - liftU_Q (liftD_Q f) = f
-  exact liftD_Q_comp_liftU_Q_sub f
+  exact liftD_Q_comp_liftU_Q_sub (f := f)
 
 end WalkCountBridge
 
@@ -209,10 +199,9 @@ namespace WalkCountBridge
 /--
 [liftD_Q_emptyBasis_Q](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem liftD_Q_emptyBasis_Q
 -- imply
-  liftD_Q emptyBasis_Q = 0 := by
+  : liftD_Q emptyBasis_Q = 0 := by
 -- proof
   simp [emptyBasis_Q, loweringOp_bot, toQ_zero]
 
@@ -223,7 +212,6 @@ namespace WalkCountBridge
 /--
 [liftD_Q_pow_emptyBasis_Q](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem liftD_Q_pow_emptyBasis_Q
   {j : ℕ}
 -- given
@@ -245,11 +233,12 @@ namespace WalkCountBridge
 /--
 [pairsLE_filter_snd_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem pairsLE_filter_snd_zero
   {ℓ : ℕ} :
 -- imply
-  (pairsLE ℓ).filter (fun p => p.2 = 0) = (Finset.range (ℓ + 1)).map ⟨fun i => (i, 0), fun a b h => by simpa using h⟩ := by
+  (pairsLE ℓ).filter (fun p => p.2 = 0) = (Finset.range (ℓ + 1)).map ⟨fun i => (i, 0), by
+    intro a b h
+    simpa using congrArg Prod.fst h⟩ := by
 -- proof
   ext ⟨a, b⟩
   simp only [Finset.mem_filter, mem_pairsLE, Finset.mem_map, Finset.mem_range,
@@ -265,7 +254,6 @@ namespace WalkCountBridge
 /--
 [normalOrder_term_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem normalOrder_term_apply
   {c : ℚ}
   {i j : ℕ} :
@@ -283,14 +271,13 @@ namespace WalkCountBridge
 /--
 [normalOrder_emptyBasis_Q](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem normalOrder_emptyBasis_Q
   {ell : ℕ} :
 -- imply
   ((liftD_Q + liftU_Q) ^ ell) emptyBasis_Q = ∑ i ∈ Finset.range (ell + 1), normalOrderCoeff i 0 ell • ((liftU_Q ^ i) emptyBasis_Q) := by
 -- proof
-  have hNO := NormalOrderCoeff.normalOrder_expansion liftD_Q liftU_Q
-    liftD_Q_mul_liftU_Q_sub ell
+  have hNO := NormalOrderCoeff.normalOrder_expansion
+    (D := liftD_Q) (U := liftU_Q) (ℓ := ell) liftD_Q_mul_liftU_Q_sub
   have heval : ((liftD_Q + liftU_Q) ^ ell) emptyBasis_Q =
     ∑ p ∈ pairsLE ell,
       (algebraMap ℚ _ (normalOrderCoeff p.1 p.2 ell) *
@@ -316,7 +303,6 @@ namespace WalkCountBridge
 /--
 [DplusU_pow_emptyBasis_eq_sum_bijCoeff_iterU](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 theorem DplusU_pow_emptyBasis_eq_sum_bijCoeff_iterU
   {ell : ℕ}
   {lam : YoungDiagram} :
@@ -342,7 +328,6 @@ end WalkCountBridge
 /--
 [toQ_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 private theorem toQ_apply_eq
   {f : YoungDiagram →₀ ℤ}
   {a : YoungDiagram} :
@@ -354,7 +339,6 @@ private theorem toQ_apply_eq
 /--
 [toQ_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 private theorem toQ_single_eq
   {a : YoungDiagram}
   {c : ℤ} :
@@ -366,7 +350,6 @@ private theorem toQ_single_eq
 /--
 [liftU_Q_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 private theorem liftU_Q_single_eq
   {a : YoungDiagram}
   {c : ℚ} :
@@ -378,7 +361,6 @@ private theorem liftU_Q_single_eq
 /--
 [liftD_Q_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean)
 -/
-@[path]
 private theorem liftD_Q_single_eq
   {a : YoungDiagram}
   {c : ℚ} :

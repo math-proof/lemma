@@ -15,7 +15,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Abelian.Ext
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.Geometry.Manifold.ChartedSpace
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
+public import Instance.Preorder.OpenCover
 open CategoryTheory AlgebraicTopology TopologicalSpace SingularCohomology
 
 

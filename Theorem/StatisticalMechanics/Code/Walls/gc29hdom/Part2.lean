@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc29hdom
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc28ghsrigid
 public import Theorem.StatisticalMechanics.Code.Ising.TwoCurrentProbBound

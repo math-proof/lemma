@@ -1,8 +1,11 @@
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Data.Matrix.Mul
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -19,8 +22,8 @@ weights by the values is the same as taking the softmax-weighted combination of 
 @[path]
 private lemma main
   {n d : ℕ}
-  {A : ℝ ^ [n, n]}
-  {V : ℝ ^ [n, d]} :
+  {A : ℝ ^ (n × n)}
+  {V : ℝ ^ (n × d)} :
 -- imply
   (Matrix.of fun i j => Real.exp (A i j) / ∑ k, Real.exp (A i k)) * V =
     Matrix.of fun i => Matrix.vecMul (fun j => Real.exp (A i j) / ∑ k, Real.exp (A i k)) V := by

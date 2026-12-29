@@ -1,8 +1,12 @@
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Notation.Probability.HasLaw
-import Syntax.Probability.Expectation.Elab
+import Syntax.Term.Var
+import Theorem.Probability.JointRv.AsRV
+import Syntax.Term.Expect_Cond_AndEqS
+import Syntax.Term.Expect_Cond_Joint
+import Syntax.Term.Expect_Cond_Eq
 import Instance.Probability.SymbolicProbability
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open MeasureTheory ProbabilityTheory
 open scoped ProbabilityTheory
 
@@ -18,7 +22,7 @@ private lemma main
   {π : Measure Ω}
   {x : Ω → EuclideanSpace ℝ (Fin n)} [PSpace π x]
   {μ : EuclideanSpace ℝ (Fin n)}
-  {σ : ℝ ^ [n, n]}
+  {σ : ℝ ^ (n × n)}
 -- given
   (hσ : σ.PosSemidef)
   (h : x ∼[π] multivariateGaussian μ σ) :

@@ -14,7 +14,18 @@ public import Mathlib.Combinatorics.Hall.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Hall
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Tactic
-public import Abbrev.v1.Atlas.AnAlgorithmistsToolkit.code.Expanders.Part2
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
+public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.LinearAlgebra.Matrix.Gershgorin
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Expanders.Part2
+public import Abbrev.ExpanderDiameter.Nat.SimpleGraph
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Expanders
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.HallTheorem
 public section

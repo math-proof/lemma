@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Inequalities.OSSS.Part6
 public import Theorem.StatisticalMechanics.Code.Walls.oc3_vcubeprob
-public import Instance.StatisticalMechanics.Code.Walls.oc3_expectasmeasure.Part2
+public import Instance.IsProbabilityMeasure.Oc3_pwMeasure
 open scoped BigOperators ENNReal
 open Finset MeasureTheory
 open StatMech.OSSS

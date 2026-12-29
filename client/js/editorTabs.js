@@ -4,7 +4,7 @@
    list, and a search editor is an ordinary tab there — `{ kind: 'search',
    label }` — even though it has no file path. */
 
-// Both the active tab and the filename breadcrumb link to the same Lean page.
+// Clicking the active Lean editor tab opens its rendered page.
 export function leanPageHref(path) {
 	if (!path?.endsWith('.lean') || path.startsWith('/')) return '';
 	const parts = path.slice(0, -5).split('/');

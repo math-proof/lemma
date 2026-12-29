@@ -21,7 +21,7 @@ open List Tensor
 
 Mirrors [sympy.MatMul](https://github.com/sympy/sympy/blob/master/sympy/matrices/expressions/matmul.py).
 -/
-def Tensor.matmul [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, t])) (Y : Tensor α (s' ++ [t, k])) (h : s.length = s'.length) : Tensor α (broadcast_shape s s' ++ [m, k]) :=
+def Tensor.matmul [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, t])) (Y : Tensor α (s' ++ [t, k])) (h : s.length = s'.length) : Tensor α (List.broadcast_shape s s' ++ [m, k]) :=
   match s, s' with
   | [], [] =>
     bmm X Y
@@ -32,7 +32,7 @@ def Tensor.matmul [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, t])) (Y :
     cast
       (by
         congr
-        simp [broadcast_shape]
+        simp [List.broadcast_shape]
         split_ifs
         repeat simp_all
       )
@@ -42,7 +42,7 @@ def Tensor.matmul [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, t])) (Y :
 def NDArray.matmul [Mul α] [Add α] [Zero α]
     (X : NDArray α (s ++ [m, t])) (Y : NDArray α (s' ++ [t, k]))
     (h : s.length = s'.length) :
-    NDArray α (broadcast_shape s s' ++ [m, k]) :=
+    NDArray α (List.broadcast_shape s s' ++ [m, k]) :=
   match s, s' with
   | [], [] =>
     NDArray.bmm X Y
@@ -53,7 +53,7 @@ def NDArray.matmul [Mul α] [Add α] [Zero α]
     cast
       (by
         congr
-        simp [broadcast_shape]
+        simp [List.broadcast_shape]
         split_ifs
         repeat simp_all
       )
@@ -65,11 +65,11 @@ def NDArray.matmul [Mul α] [Add α] [Zero α]
 /--
 [torch.tensordot](https://docs.pytorch.org/docs/stable/generated/torch.tensordot.html)
 -/
-def Tensor.tensordot [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, n])) (Y : Tensor α (s' ++ [n, k])) : Tensor α (broadcast_shape s s' ++ [m, k]) :=
+def Tensor.tensordot [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, n])) (Y : Tensor α (s' ++ [n, k])) : Tensor α (List.broadcast_shape s s' ++ [m, k]) :=
   if h : s.length < s'.length then
     let X := X.reshape (s'.take (s'.length - s.length) ++ s ++ [m, n]) (by simp)
     cast (congrArg (Tensor α) (by
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       .
         grind
@@ -87,7 +87,7 @@ def Tensor.tensordot [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, n])) (
   else if h : s.length > s'.length then
     let Y := Y.reshape (s.take (s.length - s'.length) ++ s' ++ [n, k]) (by simp)
     cast (congrArg (Tensor α) (by
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       .
         grind
@@ -109,11 +109,11 @@ def Tensor.tensordot [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, n])) (
 def NDArray.tensordot [Mul α] [Add α] [Zero α]
     (X : NDArray α (s ++ [m, n]))
     (Y : NDArray α (s' ++ [n, k])) :
-    NDArray α (broadcast_shape s s' ++ [m, k]) :=
+    NDArray α (List.broadcast_shape s s' ++ [m, k]) :=
   if h : s.length < s'.length then
     let X := X.reshape (s'.take (s'.length - s.length) ++ s ++ [m, n]) (by simp)
     cast (congrArg (NDArray α) (by
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       .
         grind
@@ -131,7 +131,7 @@ def NDArray.tensordot [Mul α] [Add α] [Zero α]
   else if h : s.length > s'.length then
     let Y := Y.reshape (s.take (s.length - s'.length) ++ s' ++ [n, k]) (by simp)
     cast (congrArg (NDArray α) (by
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       .
         grind
@@ -161,11 +161,11 @@ if the batch dimensions are different, the shorter length is broadcasted to the 
   A.repeat 4 0 ++ (0 : Tensor α [1, 4, 5]) ⬝ᵥ B,  with shape of [9, 4, 6]
 -- instance [Mul α] [Add α] [Zero α] : MatMul (Tensor α (batch_size ++ [m, k])) (Tensor α (batch_size ++ [k, n])) (Tensor α (batch_size ++ [m, n])) := ⟨dot⟩
 -/
-def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s') : Tensor α (matmul_shape s s') :=
+def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s') : Tensor α (List.matmul_shape s s') :=
   if h_s : s.length = 0 then
-    cast (by simp_all [matmul_shape]) (X.data[0]'(by simp_all) * Y)
+    cast (by simp_all [List.matmul_shape]) (X.data[0]'(by simp_all) * Y)
   else if h_s' : s'.length = 0 then
-    cast (by simp_all [matmul_shape]) (X * Y.data[0]'(by simp_all))
+    cast (by simp_all [List.matmul_shape]) (X * Y.data[0]'(by simp_all))
   else if h_s : s.length = 1 then
     match s with
     | [n] =>
@@ -189,7 +189,7 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
         cast
           (by
             congr
-            simp [batch_size', k', matmul_shape]
+            simp [batch_size', k', List.matmul_shape]
             have h_s' : s' ≠ [] := by grind
             simp [h_s']
             rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
@@ -215,7 +215,7 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
       cast
         (by
           congr
-          simp [batch_size, k, matmul_shape]
+          simp [batch_size, k, List.matmul_shape]
           have h_s : s ≠ [] := by grind
           simp [h_s]
           have h_s : s.length ≠ 1 := by grind
@@ -247,18 +247,18 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
     cast
       (by
         congr
-        simp [batch_size, batch_size', m, k, matmul_shape, broadcast_shape]
+        simp [batch_size, batch_size', m, k, List.matmul_shape, List.broadcast_shape]
         grind
       )
       (tensordot X Y)
 
 /-- Same contraction as `Tensor.einsum`, indexed by `Fin`. -/
 def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α s) (Y : NDArray α s') :
-    NDArray α (matmul_shape s s') :=
+    NDArray α (List.matmul_shape s s') :=
   if h_s : s.length = 0 then
-    cast (by simp_all [matmul_shape]) (X.data ⟨0, by simp_all⟩ * Y)
+    cast (by simp_all [List.matmul_shape]) (X.data ⟨0, by simp_all⟩ * Y)
   else if h_s' : s'.length = 0 then
-    cast (by simp_all [matmul_shape]) (X * Y.data ⟨0, by simp_all⟩)
+    cast (by simp_all [List.matmul_shape]) (X * Y.data ⟨0, by simp_all⟩)
   else if h_s : s.length = 1 then
     match s with
     | [n] =>
@@ -282,7 +282,7 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
         cast
           (by
             congr
-            simp [batch_size', k', matmul_shape]
+            simp [batch_size', k', List.matmul_shape]
             have h_s' : s' ≠ [] := by grind
             simp [h_s']
             rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
@@ -308,7 +308,7 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
       cast
         (by
           congr
-          simp [batch_size, k, matmul_shape]
+          simp [batch_size, k, List.matmul_shape]
           have h_s : s ≠ [] := by grind
           simp [h_s]
           have h_s : s.length ≠ 1 := by grind
@@ -340,7 +340,7 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
     cast
       (by
         congr
-        simp [batch_size, batch_size', m, k, matmul_shape, broadcast_shape]
+        simp [batch_size, batch_size', m, k, List.matmul_shape, List.broadcast_shape]
         grind
       )
       (NDArray.tensordot X Y)

@@ -1,5 +1,8 @@
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.MulT_Rotary'.eq.Rotary'Sub
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
@@ -17,7 +20,7 @@ For a linear angle schedule \(\theta_i = i \tau\), transposing the interleaved r
 private lemma main
   {n d : ℕ}
   {τ : Fin d → ℝ}
-  {θ : ℝ ^ [n, d]}
+  {θ : ℝ ^ (n × d)}
   {k t : Fin n}
 -- given
   (h : k ≥ t)

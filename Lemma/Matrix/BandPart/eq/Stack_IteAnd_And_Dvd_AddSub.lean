@@ -1,7 +1,10 @@
 import Def.LinearAlgebra.Matrix.BandPart
 import Initialize.Tactic.Attr.Basic
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -13,7 +16,7 @@ private lemma main
   [Zero α]
   {m n : ℕ}
 -- given
-  (X : α ^ [m, n])
+  (X : α ^ (m × n))
   (l u d : ℕ) :
 -- imply
   X.band_part l u d = ([i < m] [j < n]

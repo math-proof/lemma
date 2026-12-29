@@ -18,8 +18,8 @@
       </button>
       <div class="search-input-wrap">
         <input class="search-input" v-model="query" @keydown.enter.prevent="runSearch()"
-               @keydown.up.prevent="historyPrev()" @keydown.down.prevent="historyNext()"
-               @input="onQueryInput()"
+               @keydown.up.prevent="moveHistory('query', 1)" @keydown.down.prevent="moveHistory('query', -1)"
+               @input="histories.query.index = -1"
                placeholder="Search (↑↓ for history)" spellcheck="false" autocomplete="off">
         <div class="search-options">
           <button class="search-opt" :class="{ active: caseSensitive }" title="Match Case (Alt+C)" @click="toggleCase()"><span class="codicon codicon-case-sensitive" aria-hidden="true"></span></button>
@@ -33,6 +33,8 @@
         <span class="replace-spacer"></span>
         <div class="search-input-wrap">
           <input class="search-input replace-input" v-model="replaceQuery"
+                 @keydown.up.prevent="moveHistory('replaceQuery', 1)" @keydown.down.prevent="moveHistory('replaceQuery', -1)"
+                 @input="histories.replaceQuery.index = -1"
                  placeholder="Replace (↑↓ for history)" spellcheck="false" autocomplete="off"
                  @keydown.enter.prevent="replaceAll()">
           <div class="search-options">
@@ -52,6 +54,8 @@
         <div class="sd-label">files to include</div>
         <div class="sd-field">
           <input class="sd-input" v-model="include" spellcheck="false" autocomplete="off"
+                 @keydown.up.prevent="moveHistory('include', 1)" @keydown.down.prevent="moveHistory('include', -1)"
+                 @input="histories.include.index = -1"
                  placeholder="e.g. *.ts, src/**/include (↑↓ for history)"
                  @keydown.enter.prevent="runSearch()">
           <button class="sd-btn" :class="{ active: onlyChangedFiles }"
@@ -64,6 +68,8 @@
         <div class="sd-label">files to exclude</div>
         <div class="sd-field">
           <input class="sd-input" v-model="exclude" spellcheck="false" autocomplete="off"
+                 @keydown.up.prevent="moveHistory('exclude', 1)" @keydown.down.prevent="moveHistory('exclude', -1)"
+                 @input="histories.exclude.index = -1"
                  placeholder="e.g. *.ts, src/**/exclude (↑↓ for history)"
                  @keydown.enter.prevent="runSearch()">
           <button class="sd-btn" :class="{ active: useExcludeSettings }"
@@ -149,9 +155,9 @@ function writeInitialState(state) {
   try { localStorage.setItem(SEARCH_SIDEBAR_KEY, JSON.stringify(state)); } catch { /* private mode */ }
 }
 
-function readSearchHistory() {
+function readSearchHistory(key) {
   try {
-    const raw = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]');
+    const raw = JSON.parse(localStorage.getItem(key) || '[]');
     if (!Array.isArray(raw)) return [];
     const seen = new Set();
     const list = [];
@@ -167,8 +173,9 @@ function readSearchHistory() {
   }
 }
 
-function writeSearchHistory(list) {
-  try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(list.slice(0, 50))); } catch { /* private mode */ }
+function fieldHistory(field) {
+  const key = field === 'query' ? SEARCH_HISTORY_KEY : SEARCH_HISTORY_KEY + '.' + field;
+  return { key, entries: readSearchHistory(key), index: -1, draft: '' };
 }
 
 const initial = readInitialState();
@@ -200,10 +207,12 @@ const self = new Vue({
       preserveCase: initialBool('preserveCase'),
       // Include/exclude details panel (Toggle Search Details).
       detailsOpen: initialBool('detailsOpen'),
-      // Query history lives in this browser.
-      history: readSearchHistory(),
-      historyIndex: -1,
-      draft: '',
+      histories: {
+        query: fieldHistory('query'),
+        replaceQuery: fieldHistory('replaceQuery'),
+        include: fieldHistory('include'),
+        exclude: fieldHistory('exclude'),
+      },
       // Path of the result row currently under the pointer; Shift+Alt+C in the
       // parent reads it through the Search ref. Cleared on mouseleave/unmount.
       searchFocusPath: '',
@@ -418,7 +427,7 @@ const self = new Vue({
     async runSearch(record = true) {
       const q = this.query.trim();
       if (!q) { this.clearResults(); return; }
-      if (record) this.rememberSearch(q);
+      if (record) this.rememberSearch();
       this.loading = true;
       try {
         const { data } = await axios.get('api/search.json', { params: {
@@ -450,6 +459,8 @@ const self = new Vue({
       if (this.$parent?.readOnly !== false) return;
       const q = this.query.trim();
       if (!q) { this.showNotice('Nothing to replace', 'err'); return; }
+      this.rememberSearch();
+      this.rememberField('replaceQuery', this.replaceQuery);
       // The server implements whole-word by wrapping the literal query in
       // `\b(?:…)\b`. A leading/trailing non-word character (e.g. the `[` and
       // `)` in `[client](../AGENTS.md)`) makes `\b` impossible there, so
@@ -520,35 +531,26 @@ const self = new Vue({
       const total = files.reduce((n, f) => n + f.matches.length, 0);
       return { ...data, files, total, fileCount: files.length };
     },
-    /* Query history: ArrowUp walks back through previous searches,
-       ArrowDown returns toward the current draft (VSCode behaviour). */
-    rememberSearch(q) {
-      const hist = (this.history || []).filter((h) => h !== q);
-      hist.unshift(q);
-      this.history = hist.slice(0, 50);
-      writeSearchHistory(this.history);
-      this.historyIndex = -1;
-      this.draft = '';
+    rememberSearch() {
+      for (const field of ['query', 'include', 'exclude'])
+        this.rememberField(field, this[field].trim());
     },
-    onQueryInput() {
-      this.historyIndex = -1;
+    rememberField(field, value) {
+      const history = this.histories[field];
+      history.index = -1;
+      history.draft = '';
+      if (!value.trim()) return;
+      history.entries = [value, ...history.entries.filter(entry => entry !== value)].slice(0, 50);
+      try { localStorage.setItem(history.key, JSON.stringify(history.entries)); } catch { /* private mode */ }
     },
-    historyPrev() {
-      const hist = this.history || [];
-      if (!hist.length) return;
-      if (this.historyIndex === -1) this.draft = this.query;
-      const next = Math.min(this.historyIndex + 1, hist.length - 1);
-      this.historyIndex = next;
-      this.query = hist[next];
-      this.runSearch(false);
-    },
-    historyNext() {
-      const hist = this.history || [];
-      if (this.historyIndex === -1) return;
-      const next = this.historyIndex - 1;
-      this.historyIndex = next;
-      this.query = next === -1 ? this.draft : hist[next];
-      this.runSearch(false);
+    moveHistory(field, step) {
+      const history = this.histories[field];
+      const next = history.index + step;
+      if (next < -1 || next >= history.entries.length) return;
+      if (history.index === -1) history.draft = this[field];
+      history.index = next;
+      this[field] = next === -1 ? history.draft : history.entries[next];
+      if (field === 'query' || (field !== 'replaceQuery' && this.query.trim())) this.runSearch(false);
     },
     toggleCase() {
       this.caseSensitive = !this.caseSensitive;
@@ -640,7 +642,7 @@ const {
   replaceOpen, replaceQuery, preserveCase,
   rows, sidebarWidth, baseName, dirName, highlightParts,
   runSearch, replaceAll, toggleOnlyChangedFiles, toggleOnlyOpenEditors,
-  toggleUseExcludeSettings, onQueryInput, historyPrev, historyNext,
+  toggleUseExcludeSettings, histories, moveHistory,
   toggleCase, toggleWholeWord, toggleRegex, clearResults,
   toggleViewAsTree, toggleFile, toggleFolder, collapseAll,
   toggleDetails, focusPath, openResult, openEditor, detailsOpen,

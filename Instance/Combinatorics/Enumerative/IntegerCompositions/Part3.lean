@@ -1,7 +1,6 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.IntegerCompositions.Part4
-public import Instance.Fintype.OfSizeIntoParts
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
 public section

@@ -173,12 +173,13 @@ export function moveStructure(filePath, selector, options = {}) {
   if (index < 0) throw new Error(`structure ${selector} not found at line ${info.line}`);
 
   const lines = source.split("\n");
-  const offset = lines.slice(0, children[index].line - 1).reduce((n, l) => n + l.length + 1, 0);
+  const firstLine = parsed.optionStarts.get(info.line) ?? children[index].line;
+  const offset = lines.slice(0, firstLine - 1).reduce((n, l) => n + l.length + 1, 0);
   const doc = docs.findLast(d => d.end + 2 <= offset);
   const docLine = doc && source[doc.start - 1] === "-" && !masked.slice(doc.end + 2, offset).trim()
     ? source.slice(0, doc.start - 3).split("\n").length : null;
   const nextLine = nextStructureLine(masked, children[index]);
-  const { startIdx, endIdx, block } = extractDefBlock(source, children[index].line, docLine, nextLine);
+  const { startIdx, endIdx, block } = extractDefBlock(source, firstLine, docLine, nextLine);
   const context = moveContext(children, index, source);
   const hoistOpens = context.topOpens.length > 0;
   const plainOpens = hoistOpens ? context.topOpens : [];

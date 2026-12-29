@@ -2,8 +2,8 @@ import Def.Analysis.Calculus.Gradient.Operators
 import Syntax.Order.Sup
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Probability.Kernel.MeasurableIntegral
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral_Kf.eq.Integral_Mul_Integral_Integral_Kf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Real.HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
 import Class.Dynamics.MarkovDecisionProcess
@@ -146,7 +146,7 @@ private lemma main
           (∫ ρ, f (ρ, sₜ, u) ∂(M.reward (sₜ, u))) ∂ReferenceMeasure.measure :=
       funext fun θ => by
         change ∫ z, f z ∂(M.stageK θ sₜ) = _
-        rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+        rw [Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
           (M := M) hf hC θ sₜ]
         simp [smul_eq_mul]
     rw [e]
@@ -175,7 +175,7 @@ private lemma main
           (∫ y, (∫ z, M.Kf θ f j z ∂(M.stageK θ y)) ∂(M.trans (sₜ, u)))
           ∂ReferenceMeasure.measure :=
       funext fun θ =>
-        Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
+        Integral_Kf.eq.Integral_Mul_Integral_Integral_Kf.All_LeNorm.StronglyMeasurable
           (M := M) hf hC θ j sₜ
     rw [e]
     have hT : ∀ θ, Measurable (fun u =>

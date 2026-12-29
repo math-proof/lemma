@@ -1,5 +1,5 @@
 import Def.Matrix.Matrix
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 open Matrix
 open scoped Matrix
@@ -13,7 +13,7 @@ additive in the angle: \(R(\varphi) R(\psi) = R(\varphi + \psi)\).
 private lemma main
   [Field α]
   {d : ℕ}
-  {ℛ : (Fin d → α) → α ^ [d + d, d + d]}
+  {ℛ : (Fin d → α) → α ^ (d + d × d + d)}
 -- given
   (hzero : ℛ 0 = 1)
   (hdot : ∀ φ ψ q k,
@@ -22,7 +22,7 @@ private lemma main
 -- imply
   ℛ φ * ℛ ψ = ℛ (φ + ψ) := by
 -- proof
-  have hmat : ∀ M N : α ^ [d + d, d + d],
+  have hmat : ∀ M N : α ^ (d + d × d + d),
       (∀ q k, q ⬝ᵥ M *ᵥ k = q ⬝ᵥ N *ᵥ k) → M = N := by
     intro M N h
     ext i j

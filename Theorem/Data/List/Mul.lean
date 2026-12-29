@@ -1,8 +1,9 @@
 module
 
 public import Mathlib.Data.Nat.GCD.Basic
-public import Def.Data.Tensor.Defs.Part4
-public import Def.Data.List.Mul
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
+public import Def.ListNat.ListNat.Nat
 
 public section
 

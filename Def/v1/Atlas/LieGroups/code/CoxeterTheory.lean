@@ -27,6 +27,16 @@ variable (C : CoxeterGroupData)
 def IsReducedWord (word : List C.W) : Prop :=
   (∀ s ∈ word, s ∈ C.simpleReflections) ∧ word.length = C.length word.prod
 
+end CoxeterGroupData
+
+open TriangularDecomposition
+
+namespace WeylGroupData
+
+variable {R : Type*} [CommRing R]
+variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
+variable {Δ : TriangularDecomposition R 𝔤}
+
 def weylLength (wg : WeylGroupData Δ) (C : CoxeterGroupData)
     (rd : PositiveRootData Δ) (compat : CoxeterWeylCompatibility C rd wg)
     (w : wg.W) : ℕ :=

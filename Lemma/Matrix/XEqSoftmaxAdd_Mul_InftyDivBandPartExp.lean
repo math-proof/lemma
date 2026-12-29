@@ -14,13 +14,13 @@ case it is `A[i][j].exp` divided by the sum of exponentials over the row slice f
 private lemma main
   {n l u : ℕ}
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (A.exp).band_part l u / (([i < n] (A[i][((i : ℕ) - l : ℕ):(n ⊓ ((i : ℕ) + u + 1) : ℕ)].exp).sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ := by
 -- proof
-  have h_pos : 0 < ((𝟙[n, n] : ℝ ^ [n, n]).band_part l u).sum₁ := by
+  have h_pos : 0 < ((𝟙[n, n] : ℝ ^ (n × n)).band_part l u).sum₁ := by
     intro i
     have : NeZero n := ⟨(Fin.pos i).ne'⟩
     exact Lt0Sum.Dvd (α := ℝ) (n := n) (l := l) (u := u) (d := 1) (by simp) i

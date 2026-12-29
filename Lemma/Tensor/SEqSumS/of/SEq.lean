@@ -1,5 +1,9 @@
 import Lemma.Vector.SEq.SEq.SEqUFnS
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 import Def.Data.Tensor.Defs
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor

@@ -1,12 +1,12 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 @[path]
 private lemma main
   [CommRing α]
   {n : ℕ}
-  {A B : α ^ [n, n]}
+  {A B : α ^ (n × n)}
 -- given
   (h : A = B) :
 -- imply

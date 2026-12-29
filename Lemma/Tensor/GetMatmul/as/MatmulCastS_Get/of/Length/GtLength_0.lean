@@ -31,7 +31,7 @@ private lemma main
     (Y'.get ⟨i, GtLength.of.GtLength_0 (by grind) Y' ⟨i, by grind⟩⟩)
   have h_i : i < (X.matmul Y h_length).length := by
     rw [Length.eq.Get_0.of.GtLength_0 (by grind)]
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     grind
   (X.matmul Y (by grind)).get ⟨i, h_i⟩ ≃ Xi.matmul Yi (by simp; grind) := by
 -- proof
@@ -70,7 +70,7 @@ private lemma ndarray
     (Y'.get ⟨i, GtLength.of.GtLength_0.ndarray (by grind) Y' ⟨i, by grind⟩⟩)
   have h_i : i < (X.matmul Y h_length).length := by
     rw [Length.eq.Get_0.of.GtLength_0.ndarray (by grind) (X.matmul Y h_length)]
-    simp [broadcast_shape, h_length]
+    simp [List.broadcast_shape, h_length]
     grind
   (X.matmul Y (by grind)).get ⟨i, h_i⟩ ≃ Xi.matmul Yi (by simp; grind) := by
 -- proof

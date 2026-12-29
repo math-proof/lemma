@@ -1,12 +1,17 @@
 import Lemma.Tensor.SEqSumS.of.SEq.Eq
 import Notation.Data.Tensor.Permute
 import Lemma.Vector.Eq.SEq.SEq
+import Lemma.List.EraseIdxPermute.eq.EraseIdx.of.Ge
 import Lemma.List.GetPermute.eq.Get.of.Ge
 import Lemma.Tensor.SEq1S.of.Eq
 import Lemma.Tensor.Softmax.as.PermuteSoftmaxPermute.of.LtAdd_1Length
 import Lemma.Tensor.SumPermute.as.PermuteSum.of.Ge
 import Lemma.Tensor.SumSoftmax.eq.One.of.Get_SubLength_1.gt.Zero.GtLength_0
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 open Bool List Nat Tensor Fin Vector
 
 
@@ -49,4 +54,4 @@ private lemma main
 
 
 -- created on 2025-10-03
--- updated on 2026-10-26
+-- updated on 2026-12-29

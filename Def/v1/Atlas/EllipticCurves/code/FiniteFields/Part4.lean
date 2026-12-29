@@ -21,7 +21,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.Data.Nat.Prime.Basic
-public import Instance.v1.Atlas.EllipticCurves.code.FiniteFields.Part2
+public import Theorem.v1.Atlas.EllipticCurves.code.FiniteFields.Part3
+public import Instance.IsCyclic.Units𝔽q
 
 @[expose] public section
 

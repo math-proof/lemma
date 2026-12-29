@@ -1,13 +1,13 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Def.LinearAlgebra.Matrix.Toeplitz
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 open MetaMathlibExt
 
 
 public abbrev MetaMathlibExt.isToeplitzMatrix_of_witness
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {A : ℝ ^ ((n + 1) × (n + 1))}
   {c : ℤ → ℝ}
 -- given
   (h : ∀ i j, A i j = c ((i.val : ℤ) - (j.val : ℤ))) :
@@ -18,7 +18,7 @@ public abbrev MetaMathlibExt.isToeplitzMatrix_of_witness
 
 public abbrev MetaMathlibExt.isSymmetricToeplitzMatrix_of_witness
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {A : ℝ ^ ((n + 1) × (n + 1))}
   {c : ℤ → ℝ}
 -- given
   (hsym : ∀ k : ℤ, c (-k) = c k)
@@ -34,7 +34,7 @@ public abbrev MetaMathlibExt.isSymmetricToeplitzMatrix_of_witness
 @[path]
 private lemma main
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {A : ℝ ^ ((n + 1) × (n + 1))}
   {c : ℤ → ℝ}
 -- given
   (h : ∀ i j, A i j = c ((i.val : ℤ) - (j.val : ℤ))) :
@@ -49,7 +49,7 @@ private lemma main
 @[path]
 private lemma isSymmetricToeplitzMatrix_of_witness
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {A : ℝ ^ ((n + 1) × (n + 1))}
   {c : ℤ → ℝ}
 -- given
   (hsym : ∀ k : ℤ, c (-k) = c k)
@@ -65,7 +65,7 @@ private lemma isSymmetricToeplitzMatrix_of_witness
 @[path]
 private lemma isToeplitz
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {A : ℝ ^ ((n + 1) × (n + 1))}
 -- given
   (h : IsSymmetricToeplitzMatrix A) :
 -- imply
@@ -80,7 +80,7 @@ private lemma isToeplitz
 @[path]
 private lemma entry_comm
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {A : ℝ ^ ((n + 1) × (n + 1))}
   {i j : Fin (n + 1)}
 -- given
   (h : IsSymmetricToeplitzMatrix A) :

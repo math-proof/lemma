@@ -4,7 +4,10 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Lemma.Matrix.MulOfPowAddOfPowNegChoose.eq.Zero
 import Lemma.Matrix.DetMulOfMulPowOfPowNegChoose.eq.MulMulPowPowSubProd
 import Lemma.Matrix.DetMulStackS_MulPow.eq.Mul_Prod_Factorial.of.Le
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.CoeDep.Matrix_Fin.Type.Matrix_Fin
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
@@ -22,7 +25,7 @@ private lemma main
   have : Fact (d + (m - d) = m) := ⟨Nat.add_sub_of_le h⟩
   (Matrix.vstack
     ([i < d] [j < m] (j : ℝ) ^ (i : ℕ) * x₁ ^ (j : ℕ))
-    ([i < m - d] [j < m] (j : ℝ) ^ (i : ℕ) * x₂ ^ (j : ℕ)) : ℝ ^ [m, m]).det =
+    ([i < m - d] [j < m] (j : ℝ) ^ (i : ℕ) * x₂ ^ (j : ℕ)) : ℝ ^ (m × m)).det =
     x₂ ^ (m - d).choose 2 * x₁ ^ d.choose 2 * (x₂ - x₁) ^ (d * (m - d)) * (∏ i < d, (i ! : ℝ)) * ∏ i < m - d, (i ! : ℝ) := by
 -- proof
   intro _

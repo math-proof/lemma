@@ -345,10 +345,10 @@ private lemma une
   have h := Dot.eq.SelectSumMul.resize X Y
   dsimp at h
   have hget := Get.of.Eq.GtLength_0
-    (s := matmul_shape [n, k] [n'])
-    (by simp [matmul_shape])
+    (s := List.matmul_shape [n, k] [n'])
+    (by simp [List.matmul_shape])
     h
-    ⟨i, by simp [matmul_shape]⟩
+    ⟨i, by simp [List.matmul_shape]⟩
   simp at hget
   rw [hget]
   apply Eq.of.SEq
@@ -398,10 +398,10 @@ private lemma ndarray_une
   have h := Dot.eq.SelectSumMul.ndarray_resize X Y
   dsimp at h
   have hget := Get.of.Eq.GtLength_0.ndarray
-    (s := matmul_shape [n, k] [n'])
-    (by simp [matmul_shape])
+    (s := List.matmul_shape [n, k] [n'])
+    (by simp [List.matmul_shape])
     h
-    ⟨i.val, by simp [matmul_shape]⟩
+    ⟨i.val, by simp [List.matmul_shape]⟩
   simp at hget
   rw [hget]
   apply Eq.of.SEq

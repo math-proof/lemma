@@ -7,11 +7,7 @@
     <template v-for="(seg, idx) in pathParts" :key="idx">
       <span v-if="idx" class="pb-sep">›</span>
       <span class="pb-file-wrap">
-        <template v-if="pageHref && idx === pathParts.length - 1">
-          <a class="pb-file" :href="pageHref" target="_blank" rel="noopener" :title="selectedPath">{{ seg }}</a>
-          <button class="pb-file" title="Select file" @click.stop="togglePathMenu(idx)"><span class="pb-caret">⌄</span></button>
-        </template>
-        <button v-else class="pb-file" :class="{ deleted: idx === pathParts.length - 1 && (selectedDeleted || missingPaths[selectedPath]), readonly: external }" :title="selectedPath" @click.stop="external ? null : togglePathMenu(idx)">{{ seg }}<span v-if="!external && idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
+        <button class="pb-file" :class="{ deleted: idx === pathParts.length - 1 && (selectedDeleted || missingPaths[selectedPath]), readonly: external }" :title="selectedPath" @click.stop="external ? null : togglePathMenu(idx)">{{ seg }}<span v-if="!external && idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
         <div v-if="!external && pathMenuIdx === idx" class="path-menu" @click.stop>
           <div v-for="row in menuRows" :key="row.kind + ':' + row.path"
                class="path-menu-item"
@@ -32,7 +28,6 @@
 
 <script setup>
 import Vue from "../js/vue.js";
-import { leanPageHref } from "../js/editorTabs.js";
 import axios from "axios";
 
 const props = defineProps({
@@ -58,10 +53,6 @@ const self = new Vue({
   },
 
   computed: {
-    pageHref() {
-      if (this.external || this.selectedDeleted || this.missingPaths[this.selectedPath]) return '';
-      return leanPageHref(this.selectedPath);
-    },
     pathParts() {
       const p = this.selectedPath || "";
       if (!this.external) return p.split("/");
@@ -171,7 +162,7 @@ const self = new Vue({
   },
 });
 
-const { pageHref, pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu, toggleMenuFolder, pickFile } = self.globals;
+const { pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu, toggleMenuFolder, pickFile } = self.globals;
 </script>
 
 <style scoped>
@@ -193,7 +184,6 @@ const { pageHref, pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu
 .pb-dir { color: #858585; }
 .pb-file-wrap { position: relative; display: inline-flex; }
 .pb-file {
-  text-decoration: none;
   display: inline-flex; align-items: center; gap: 3px;
   margin: 0; padding: 1px 4px; background: transparent; border: none;
   color: #cccccc; font: inherit; cursor: pointer; border-radius: 2px;

@@ -1,4 +1,4 @@
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
 import Lemma.Real.LeNorm_Mul1.of.All_LeNorm
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Real
 
@@ -27,7 +27,7 @@ private lemma main
     (fun z : ℝ × 𝒮 × 𝒜 => (if z.2.2 = aₜ then (1:ℝ) else 0) * g z) :=
     (Measurable.ite (measurable_snd.snd (measurableSet_singleton aₜ))
       measurable_const measurable_const).stronglyMeasurable.mul h₀
-  rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable (M := M) hm
+  rw [Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable (M := M) hm
     (LeNorm_Mul1.of.All_LeNorm (p := (fun z : ℝ × 𝒮 × 𝒜 => z.2.2 = aₜ)) h₁) θ]
   have hite : ∀ v,
       ∫ ρ, (if v = aₜ then (1:ℝ) else 0) * g (ρ, sₜ, v) ∂(M.reward (sₜ, v)) =

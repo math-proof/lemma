@@ -1,7 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4
-public import Instance.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part4
+public import Instance.LocallyFinite.triangularGraph
 open Finset Set SimpleGraph
 open MeasureTheory
 

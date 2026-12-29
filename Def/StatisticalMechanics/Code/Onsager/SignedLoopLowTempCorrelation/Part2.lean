@@ -34,6 +34,8 @@ noncomputable def ons_lowTempPathNumerator (beta : Real)
       Real.exp (-2 * beta) ^ (cutEdges G config).card
 
 
+@[expose]
+-- Sum the contour weights over all spin configurations.
 noncomputable def ons_lowTempContourDenominator (beta : Real) : Real :=
   ∑ config : ConfigSpace V,
     Real.exp (-2 * beta) ^ (cutEdges G config).card

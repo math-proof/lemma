@@ -86,7 +86,7 @@ private lemma une
   (B : Tensor α [l, n])
   (j : Fin n) :
 -- imply
-  (A ⬝ᵥ B)[j]'(by simp [matmul_shape, Tensor.length]) = ∑ k : Fin l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] := by
+  (A ⬝ᵥ B)[j]'(by simp [List.matmul_shape, Tensor.length]) = ∑ k : Fin l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] := by
 -- proof
   have h := Dot.eq.GetDotUnsqueeze_0 A B
   simp [GetElem.getElem]
@@ -106,7 +106,7 @@ private lemma ndarray_une
   (B : NDArray α [l, n])
   (j : Fin n) :
 -- imply
-  (A ⬝ᵥ B)[j]'(by simp [matmul_shape, NDArray.length]) = ∑ k : Fin l, id (α := NDArray α []) A[k] * id (α := NDArray α []) B[k][j] := by
+  (A ⬝ᵥ B)[j]'(by simp [List.matmul_shape, NDArray.length]) = ∑ k : Fin l, id (α := NDArray α []) A[k] * id (α := NDArray α []) B[k][j] := by
 -- proof
   have h := Dot.eq.GetDotUnsqueeze_0.ndarray A B
   simp [GetElem.getElem]
@@ -129,7 +129,7 @@ private lemma mv
   (B : Tensor α [l])
   (i : Fin m) :
 -- imply
-  (A ⬝ᵥ B)[i]'(by simp [matmul_shape, Tensor.length]) = ∑ k : Fin l, id (α := Tensor α []) A[i][k] * id (α := Tensor α []) B[k] := by
+  (A ⬝ᵥ B)[i]'(by simp [List.matmul_shape, Tensor.length]) = ∑ k : Fin l, id (α := Tensor α []) A[i][k] * id (α := Tensor α []) B[k] := by
 -- proof
   simp [GetElem.getElem]
   have h := GetDot.eq.DotGet.une.fin A B i
@@ -163,7 +163,7 @@ private lemma ndarray_mv
   (B : NDArray α [l])
   (i : Fin m) :
 -- imply
-  (A ⬝ᵥ B)[i]'(by simp [matmul_shape, NDArray.length]) = ∑ k : Fin l, id (α := NDArray α []) A[i][k] * id (α := NDArray α []) B[k] := by
+  (A ⬝ᵥ B)[i]'(by simp [List.matmul_shape, NDArray.length]) = ∑ k : Fin l, id (α := NDArray α []) A[i][k] * id (α := NDArray α []) B[k] := by
 -- proof
   have h := GetDot.eq.DotGet.ndarray_une A B i
   erw [h]

@@ -39,9 +39,9 @@ namespace Polynomial
 
 section SqfreeFactorization
 
-variable {k : Type*} [Field k]
+variable {k : Type*} [Field k] [Fintype k]
 
-open Classical
+open Classical _root_.Polynomial
 
 /-- A single iteration of the distinct-degree factorization loop: extract the
 product of degree-`j` irreducible factors of the current `remaining`, and append

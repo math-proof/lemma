@@ -34,9 +34,6 @@ open TensorProduct
 
 universe u_R u_g u_mod
 
-attribute [instance] LieModuleObj.instAddCommGroup LieModuleObj.instModule
-  LieModuleObj.instLieRingModule LieModuleObj.instLieModule
-
 variable {R : Type u_R} [CommRing R]
 
 variable {g : Type u_g} [LieRing g] [LieAlgebra R g]

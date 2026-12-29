@@ -24,6 +24,7 @@ export const leanRelationalTokens = Object.freeze({
     '⊃': 'Lean_supset',
     '↔': 'Lean_leftrightarrow',
     '≠': 'Lean_ne',
+    '!=': 'LeanBNe',
     '≡': 'Lean_equiv',
     '≢': 'LeanNotEquiv',
     '≍': 'Lean_asymp',
@@ -211,6 +212,15 @@ export function findInnermostOpenLeanAbsAncestor(from, caret) {
         if (caret != null && leanSubtreeContains(p.arg, caret)) return p;
     }
     return null;
+}
+
+/** Postfix spelling is independent of the operand's grammar and JSON semantics. */
+export function PostUnary(Base) {
+    return class extends Base {
+        strFormat() {
+            return `%s${this.operator}`;
+        }
+    };
 }
 
 /**

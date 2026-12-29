@@ -1,5 +1,8 @@
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Syntax.Probability.Expectation.Elab
+import Syntax.Term.Var
+import Syntax.Term.Expect_Cond_AndEqS
+import Syntax.Term.Expect_Cond_Joint
+import Syntax.Term.Expect_Cond_Eq
 import Initialize.Tactic.Attr.Basic
 import Theorem.Probability.JointRv.AsRV
 import Theorem.Probability.SymbolicProbability

@@ -1,6 +1,6 @@
 import Def.LinearAlgebra.Matrix.Permutation
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
@@ -8,7 +8,7 @@ open Matrix
 private lemma main
   {n : ℕ}
   {S : Set (Fin (n + 1) → ℂ)}
-  {w : Fin (n + 1) → Fin (n + 1) → ℂ ^ [(n + 1), (n + 1)]}
+  {w : Fin (n + 1) → Fin (n + 1) → ℂ ^ ((n + 1) × (n + 1))}
   {i j : Fin (n + 1)}
 -- given
   (h₀ : ∀ i j, w i j = swapMatrix i j)

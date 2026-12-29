@@ -1,6 +1,7 @@
 import Lemma.List.GetPermute__Neg.eq.Get_0.of.Gt
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
 import Def.Tensor.Tensor_Swap_SubLength_2Sub_1

@@ -2,7 +2,7 @@ module
 public import Lemma.Fin.RothDegreeBoundSMul
 public import Lemma.MvPolynomial.RothDegreeBound_Fun_MulCard.All_RothDegreeBound
 public import Lemma.MvPolynomial.RothDegreeBoundSum.All_RothDegreeBound
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open MathlibExt.NumberTheory.RothAuxiliary Fin MvPolynomial
 
@@ -10,7 +10,7 @@ open MathlibExt.NumberTheory.RothAuxiliary Fin MvPolynomial
 @[path]
 private lemma main
   {m k : ℕ}
-  {M : MvPolynomial (Fin m) ℤ ^ [k, k]}
+  {M : MvPolynomial (Fin m) ℤ ^ (k × k)}
   {r : Fin m → ℕ}
 -- given
   (h_M : ∀ s t, rothDegreeBound (M s t) r) :

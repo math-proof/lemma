@@ -98,7 +98,7 @@ private lemma joint_disint
       else 0 := by
     intro y
     have e :=
-      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+      Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
         (M := M) hf hCf θ y
     rw [e]
     have hρ : ∀ u', ∫ ρ, ι (ρ, y, u') * g (ρ, y, u') ∂(M.reward (y, u')) =

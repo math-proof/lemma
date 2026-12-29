@@ -3,6 +3,9 @@
 module
 
 public import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety.Part2
+public import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety
+public import Structure.CPythonListsort.Code.Assembly.MergeForceCollapseSafety
+public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Def.CPythonListsort.Code.Correctness.MergeAtCorrectness.Part2
 /-!
 # Functional correctness of `merge_force_collapse`
@@ -19,6 +22,8 @@ public section
 
 namespace CPythonListsort
 
+open MergeForceCollapseStableFrame
+
 universe u v
 
 variable {alpha : Type u} {nu : Type v}
@@ -34,7 +39,7 @@ structure MergeForceCollapseCorrectnessPost
   pendingRunsCorrect : PendingRunsCorrect lt input result.state scanned
   entrySnapshot : EntrySnapshotPermutation source result.state.data
   comparator : result.state.key_compare = occurrenceComparator lt
-  consumedFrame : SortSlice.EqualOutsideRange pre.data result.state.data
+  consumedFrame : EqualOutsideRange pre.data result.state.data
     pre.basekeys scanned
 
 structure MergeForceCollapseLoopCorrectnessPost
@@ -47,7 +52,7 @@ structure MergeForceCollapseLoopCorrectnessPost
   pendingRunsCorrect : PendingRunsCorrect lt input result.state scanned
   entrySnapshot : EntrySnapshotPermutation source result.state.data
   comparator : result.state.key_compare = occurrenceComparator lt
-  consumedFrame : SortSlice.EqualOutsideRange pre.data result.state.data
+  consumedFrame : EqualOutsideRange pre.data result.state.data
     pre.basekeys scanned
 
 end CPythonListsort

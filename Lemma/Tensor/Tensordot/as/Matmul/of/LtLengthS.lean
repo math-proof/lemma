@@ -23,7 +23,7 @@ private lemma main
   simp [h]
   apply SEqCast.of.SEq.Eq
   ·
-    simp [Tensor.broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs with h₀ h₁
     ·
       omega
@@ -56,7 +56,7 @@ private lemma ndarray
   simp [h]
   apply SEqCast.of.SEq.Eq
   ·
-    simp [Tensor.broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs with h₀ h₁
     ·
       omega

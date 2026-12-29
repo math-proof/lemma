@@ -2,7 +2,10 @@ module
 
 public import Mathlib
 public import Def.LinearAlgebra.Matrix.RealSVD
-public import Syntax.LinearAlgebra.Matrix.Notation
+public meta import Lean
+public import Theorem.LinearAlgebra.Matrix.OfFun
+public import Syntax.Term.Stack
+public import Def.Matrix.Unexpander
 open scoped Matrix
 
 public section

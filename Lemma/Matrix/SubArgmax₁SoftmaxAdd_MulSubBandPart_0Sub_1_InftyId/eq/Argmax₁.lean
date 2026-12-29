@@ -28,7 +28,7 @@ local macro "prove_window_entry" : tactic =>
 private lemma main
   [NeZero (n : ℕ)] [NeZero (u : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : n > 0 := NeZero.pos n
   have : u > 0 := NeZero.pos u
@@ -45,16 +45,16 @@ private lemma main
     rw [LengthSlice.eq.SubMin]
     exact ⟨by omega⟩
   have : NeZero (u ⊓ n) := ⟨by omega⟩
-  let z : ℝ* ^ [n, u ⊓ n] :=
+  let z : ℝ* ^ (n × u ⊓ n) :=
     (Matrix.vstack
-        ([i < n - u ⊓ n] ((A : ℝ* ^ [n, n])[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
-        ([i < u ⊓ n] (((A : ℝ* ^ [n, n])[(i + n - u ⊓ n : ℕ), (i + n - u ⊓ n : ℕ):(n : ℕ)] : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ [n, u ⊓ n]) - (([i < n] (A[i, i:n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((((A : ℝ* ^ [n, n]) + (((𝟙[n, n] : ℝ* ^ [n, n]).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+        ([i < n - u ⊓ n] ((A : ℝ* ^ (n × n))[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((A : ℝ* ^ (n × n))[(i + n - u ⊓ n : ℕ), (i + n - u ⊓ n : ℕ):(n : ℕ)] : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (A[i, i:n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+  ((((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     (z.argmax₁ : Fin n → ℤ) := by
 -- proof
   intro hn hu h0 h1 h2 h3 _ z
   rw [← sub_zero (z.argmax₁ : Fin n → ℤ)]
-  rw [← BandPart_0.eq.TriuTril (𝟙[n, n] : ℝ* ^ [n, n])]
+  rw [← BandPart_0.eq.TriuTril (𝟙[n, n] : ℝ* ^ (n × n))]
   apply SubArgmax₁SoftmaxAdd_MulSubBandPartGet1.eq.SubArgmax₁Sub.All_Eq_IteAndLe_AddValS_LtAddS.Eq_AddAdd_Min_Sub_1.Eq_Min_Sub_1 (A := A) (d := 0) _ (by omega) (by omega)
   intro i k
   rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq h0.out]
@@ -67,7 +67,7 @@ private lemma main
 private lemma tf
   [NeZero (n : ℕ)] [NeZero (u : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : n > 0 := NeZero.pos n
   have : u > 0 := NeZero.pos u
@@ -84,16 +84,16 @@ private lemma tf
     rw [LengthSlice.eq.SubMin]
     exact ⟨by omega⟩
   have : NeZero (u ⊓ n) := ⟨by omega⟩
-  let z : ℝ* ^ [n, u ⊓ n] :=
+  let z : ℝ* ^ (n × u ⊓ n) :=
     (Matrix.vstack
-        ([i < n - u ⊓ n + 1] ((A : ℝ* ^ [n, n])[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
-        ([i < u ⊓ n - 1] (((A : ℝ* ^ [n, n])[(i + n - u ⊓ n + 1 : ℕ), (i + n - u ⊓ n + 1 : ℕ):(n : ℕ)] : Fin (u ⊓ n - i - 1) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ [n, u ⊓ n]) - (([i < n] (A[i, i:n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((((A : ℝ* ^ [n, n]) + (((𝟙[n, n] : ℝ* ^ [n, n]).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+        ([i < n - u ⊓ n + 1] ((A : ℝ* ^ (n × n))[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n - 1] (((A : ℝ* ^ (n × n))[(i + n - u ⊓ n + 1 : ℕ), (i + n - u ⊓ n + 1 : ℕ):(n : ℕ)] : Fin (u ⊓ n - i - 1) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (A[i, i:n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+  ((((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     (z.argmax₁ : Fin n → ℤ) := by
 -- proof
   intro hn hu h0 h1 h2 h3 _ z
   rw [← sub_zero (z.argmax₁ : Fin n → ℤ)]
-  rw [← BandPart_0.eq.TriuTril (𝟙[n, n] : ℝ* ^ [n, n])]
+  rw [← BandPart_0.eq.TriuTril (𝟙[n, n] : ℝ* ^ (n × n))]
   apply SubArgmax₁SoftmaxAdd_MulSubBandPartGet1.eq.SubArgmax₁Sub.All_Eq_IteAndLe_AddValS_LtAddS.Eq_AddAdd_Min_Sub_1.Eq_Min_Sub_1 (A := A) (d := 0) _ (by omega) (by omega)
   intro i k
   rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq h0.out]

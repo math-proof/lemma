@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeWeightedCounterexample
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeWeightedCounterexample.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeUnitPacking.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeWeightedCounterexample.Part2
 open Finset

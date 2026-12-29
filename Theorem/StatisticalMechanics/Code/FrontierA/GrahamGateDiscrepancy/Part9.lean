@@ -14,7 +14,7 @@ public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Finset.Max
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part2
+public import Instance.Fintype.HoleState
 
 public section
 

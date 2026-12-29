@@ -1,5 +1,5 @@
 module
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Lemma.Fin.RothMvL1_Prod.le.Prod_RothMvL1
 public import Lemma.Fin.RothMvL1Neg.eq.RothMvL1
 open MathlibExt.NumberTheory.RothAuxiliary Fin
@@ -8,7 +8,7 @@ open MathlibExt.NumberTheory.RothAuxiliary Fin
 @[path]
 private lemma main
   {m k B : ℕ}
-  {M : MvPolynomial (Fin m) ℤ ^ [k, k]}
+  {M : MvPolynomial (Fin m) ℤ ^ (k × k)}
 -- given
   (h_M : ∀ s t, rothMvL1 (M s t) ≤ B) :
 -- imply

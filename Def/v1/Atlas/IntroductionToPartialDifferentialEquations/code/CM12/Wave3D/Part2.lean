@@ -23,7 +23,8 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM11.Wave1D
 public import Theorem.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM11.Wave1D
-public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM12.Wave3D.Part2
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM12.Wave3D
+public import Structure.WaveEquation3D.NullFrame.FunctionFinAdd_1Real.FunctionFinAdd_1Real.FunctionFinSub_1FunctionFin_Real.EqMinkowskiInner.EqMinkowskiInner_Lb_0.EqMinkowskiInner.All_EqMinkowskiInner.All_EqMinkowskiInner.All_EqMinkowskiInner_Lb_0.All_Eq_AddAddSMulSMulNegDiv12MinkowskiInner
 
 @[expose] public section
 

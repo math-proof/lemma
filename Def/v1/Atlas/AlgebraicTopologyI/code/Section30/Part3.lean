@@ -15,7 +15,8 @@ public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.Projection
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section30.Part2
+public import Instance.CoeSort.CompactSurface.TopCat
+public import Instance.IsManifold.ModelWithCornersSelfRealEuclideanSpace_Fin2.T0.ToTopCat
 open Matrix
 
 

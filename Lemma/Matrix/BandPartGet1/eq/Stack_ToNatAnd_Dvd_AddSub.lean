@@ -1,6 +1,9 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Syntax.LinearAlgebra.Matrix.Ones
 import Mathlib.Order.Interval.Set.Defs
 open Matrix Set

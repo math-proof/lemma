@@ -19,6 +19,11 @@ public section
 
 namespace MetaMathlibExt
 
+private theorem ff3_adjacent_comm {n : ℕ} {x y : TilingCell n} :
+    TilingCell.Adjacent x y ↔ TilingCell.Adjacent y x := by
+  simp only [TilingCell.Adjacent, eq_comm]
+  tauto
+
 /-- A valid square-or-domino tile is exactly a singleton or an adjacent pair. -/
 theorem isSquareOrDomino_iff {n : ℕ} (d : Finset (TilingCell n)) :
     IsSquareOrDomino d ↔

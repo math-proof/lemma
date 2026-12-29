@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSDuplicateVariable.Part4
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part4
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.GHSLebowitz.Part11
 public import Theorem.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel

@@ -13,7 +13,24 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.TypeStar
 public import Theorem.GetElem.EqGet.Nat.FunctionNat
 public import Def.Dynamics.PolicyTrajectory.ContinuousAction
-public import Syntax.Probability.Probability
+public import Syntax.Term.Prob_Brace
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Independence.Conditional
+public import Def.Probability.SymbolicProbability
+public meta import Syntax.Probability.Probability.LiftRV
+public import Def.Probability.JointRv
+public import Def.Macro.MacroMTerm.ArraySyntax
+public import Syntax.Term.Prob_Joint
+public import Syntax.Term.Prob_CondJointS
+public import Syntax.Term.Prob_Cond_AndEqS
+public import Syntax.Term.Prob_AndEqS
+public import Syntax.Term.Prob_CondAndSEqS
+public import Syntax.Term.Prob_CondAndEqS
 public section
 open MeasureTheory ProbabilityTheory Finset
 open scoped ENNReal ENNReal.ToRealCoe

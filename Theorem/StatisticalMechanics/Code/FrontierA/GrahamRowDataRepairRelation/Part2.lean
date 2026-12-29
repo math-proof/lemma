@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part20
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamRowDataRepairRelation.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeWeightedCounterexample.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamRowDataRepairRelation.Part2
@@ -46,7 +50,7 @@ theorem canonicalRightRowData_mem_admissibleRightRowRepairs
     fourColorMaskProfile m
       (rowDataToRightFiber ends m j k l zero
         (rightFiberToRowData ends m j k l zero ⟨q, hq⟩)).1
-  rw [rowDataToRightFiber_leftInverse]
+  rw [rowDataToRightFiber_leftInverse ends m j k l zero ⟨q, hq⟩]
   exact (fourColorMaskProfile_balancedSwap m X Y c.1).symm
 
 

@@ -79,7 +79,7 @@ private lemma main
           rw [EqMax.of.Gt h_n]
   ·
     congr
-    simp [Tensor.matmul_shape, Tensor.broadcast_shape]
+    simp [List.matmul_shape, List.broadcast_shape]
     grind
 
 @[path, cast]
@@ -151,7 +151,7 @@ private lemma ndarray
           rw [EqMax.of.Gt h_n]
   ·
     congr
-    simp [Tensor.matmul_shape, Tensor.broadcast_shape]
+    simp [List.matmul_shape, List.broadcast_shape]
     grind
 
 

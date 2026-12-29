@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Sharpness.CurrentRep.Part5
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneProps.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.TwoReplica.Part7
-public import Instance.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part2
+public import Instance.Decidable.Shb_IsBackboneOf
 open SimpleGraph Finset
 open scoped BigOperators
 set_option linter.unusedSectionVars false

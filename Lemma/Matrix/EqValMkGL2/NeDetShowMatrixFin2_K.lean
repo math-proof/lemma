@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Def.v1.Atlas.Buildings.code.Valuation.IwahoriDecomp
 open Matrix DVRContext
 
@@ -14,7 +14,7 @@ private lemma main
   {f : Fin 2 → Fin 2 → C.k}
   {i j : Fin 2}
 -- given
-  (h : (show C.k ^ [2, 2] from f).det ≠ 0) :
+  (h : (show C.k ^ (2 × 2) from f).det ≠ 0) :
 -- imply
   (mkGL2 f h).val i j = f i j := by
 -- proof
@@ -161,13 +161,13 @@ private lemma iwahori_decomp_gl2_exists
   have hd_mid_ne : d - c * a⁻¹ * β ≠ 0 :=
     DVRClosureGL2.isUnitInO_ne_zero hd_mid_unit
   let u'_f : Fin 2 → Fin 2 → C.k := ![![1, 0], ![c * a⁻¹, 1]]
-  have hu'_det : (show C.k ^ [2, 2] from u'_f).det ≠ 0 := by
+  have hu'_det : (show C.k ^ (2 × 2) from u'_f).det ≠ 0 := by
     rw [det_fin_two]; simp [u'_f]
   let m_f : Fin 2 → Fin 2 → C.k := ![![a, 0], ![0, d - c * a⁻¹ * β]]
-  have hm_det : (show C.k ^ [2, 2] from m_f).det ≠ 0 := by
+  have hm_det : (show C.k ^ (2 × 2) from m_f).det ≠ 0 := by
     rw [det_fin_two]; simp [m_f]; exact ⟨ha_ne, hd_mid_ne⟩
   let u_f : Fin 2 → Fin 2 → C.k := ![![1, a⁻¹ * β], ![0, 1]]
-  have hu_det : (show C.k ^ [2, 2] from u_f).det ≠ 0 := by
+  have hu_det : (show C.k ^ (2 × 2) from u_f).det ≠ 0 := by
     rw [det_fin_two]; simp [u_f]
   let u'_gl := mkGL2 u'_f hu'_det
   let m_gl := mkGL2 m_f hm_det

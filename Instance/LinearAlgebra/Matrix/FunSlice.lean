@@ -18,7 +18,7 @@ instance {n d : ℕ} {α : Type*} :
     (Matrix (Fin n) (Fin d) α) where
   coe := Matrix.ofFunSlicePrefix
 
-/-- Prefer the cast `(V[n:n+1] : α ^ [1, d])` for a singleton slice.
+/-- Prefer the cast `(V[n:n+1] : α ^ (1 × d))` for a singleton slice.
 `CoeOut` (not plain `Coe`) so `n` need not appear in the target `Fin 1`;
 body casts `ofFunSlice` along `funSlice_singleton_length` (no call-site wrapper). -/
 instance (priority := high) {d n : ℕ} {α : Type*} :

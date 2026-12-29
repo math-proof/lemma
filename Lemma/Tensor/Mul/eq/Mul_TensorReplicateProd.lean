@@ -1,5 +1,6 @@
 import Lemma.Tensor.DataMul.eq.MulDataS
 import Lemma.Tensor.Eq.is.EqDataS
+import Instance.HMul.Tensor.Type.Tensor
 open Tensor Vector
 
 
@@ -34,4 +35,4 @@ private lemma ndarray
 
 
 -- created on 2025-12-04
--- updated on 2026-12-13
+-- updated on 2026-12-28

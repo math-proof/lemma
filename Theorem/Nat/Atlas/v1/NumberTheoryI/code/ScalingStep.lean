@@ -212,8 +212,7 @@ set_option maxHeartbeats 300000 in
 /--
 [hensel_kurschak_scaling_step'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ScalingStep.lean)
 -/
-@[path]
-private theorem hensel_kurschak_scaling_step'
+theorem hensel_kurschak_scaling_step'
   {f : K[X]}
 -- given
   (hirr : Irreducible f)

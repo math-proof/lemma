@@ -9,14 +9,14 @@ private lemma main
 -- given
   (hi : i < s.prod) :
 -- imply
-  wrapFlat s s i = i := by
+  List.wrapFlat s s i = i := by
 -- proof
   induction s generalizing i with
   | nil =>
-    simp [wrapFlat] at hi ⊢
+    simp [List.wrapFlat] at hi ⊢
     omega
   | cons n s ih =>
-    simp only [wrapFlat, List.prod_cons] at hi ⊢
+    simp only [List.wrapFlat, List.prod_cons] at hi ⊢
     have hs : s.prod ≠ 0 := by
       intro hz
       simp [hz] at hi
@@ -29,4 +29,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-14
+-- updated on 2026-12-29

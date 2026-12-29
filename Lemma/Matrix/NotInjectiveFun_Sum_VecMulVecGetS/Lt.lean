@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -20,9 +20,9 @@ private lemma main
   {n r : ℕ}
 -- given
   (h : r < n)
-  (K : α ^ [n, r]) :
+  (K : α ^ (n × r)) :
 -- imply
-  ¬ Function.Injective (fun V : α ^ [n, p] => Kᵀ * V) := by
+  ¬ Function.Injective (fun V : α ^ (n × p) => Kᵀ * V) := by
 -- proof
   intro hinj
   change Function.Injective (mulLeftLinearMap (Fin p) α Kᵀ) at hinj

@@ -20,19 +20,19 @@ private lemma main
     ·
       rw [Length.eq.Get_0.of.GtLength_0] <;>
       ·
-        simp [matmul_shape, broadcast_shape]
+        simp [List.matmul_shape, List.broadcast_shape]
         grind
     ·
       by_cases h_n : n' < n <;>
       ·
         rw [Length.eq.Get_0.of.GtLength_0] <;>
         ·
-          simp [matmul_shape, broadcast_shape]
+          simp [List.matmul_shape, List.broadcast_shape]
           grind
   else
     rw [Length.eq.Get_0.of.GtLength_0] <;>
     ·
-      simp [matmul_shape, broadcast_shape]
+      simp [List.matmul_shape, List.broadcast_shape]
       grind
 
 @[path]

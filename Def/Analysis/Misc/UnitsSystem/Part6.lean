@@ -3,7 +3,9 @@ public import Mathlib
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Algebra.Order.Module.Defs
-public import Instance.Analysis.Misc.UnitsSystem.Part18
+public import Instance.PosSMulStrictMono.Real.Scalar
+public import Instance.SMulPosStrictMono.Real.Scalar
+public import Instance.IsStrictOrderedModule.Real.Scalar
 set_option doc.verso.suggestions false
 
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Theorem.ModularForm.HeckeOperator
 open UpperHalfPlane Matrix MatrixGroups
 open scoped ModularForm
@@ -19,8 +19,8 @@ private lemma coe_mapGL_eq_map
   (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
 -- imply
   ((Matrix.SpecialLinearGroup.mapGL ℝ γ : Matrix.GeneralLinearGroup (Fin 2) ℝ) :
-    ℝ ^ [2, 2])
-    = (γ : ℤ ^ [2, 2]).map (algebraMap ℤ ℝ) := by
+    ℝ ^ (2 × 2))
+    = (γ : ℤ ^ (2 × 2)).map (algebraMap ℤ ℝ) := by
 -- proof
   rfl
 
@@ -28,18 +28,19 @@ private lemma discriminant_slash_fricke_eq_discriminant_slash_heckeDiagMatrix
   [NeZero (p : ℕ)]
   {W : Matrix.GeneralLinearGroup (Fin 2) ℝ}
 -- given
-  (h : ((W : Matrix.GeneralLinearGroup (Fin 2) ℝ) : ℝ ^ [2, 2]) = Matrix.of (Matrix.vecCons (Matrix.vecCons 0 (Matrix.vecCons (-1) Matrix.vecEmpty)) (Matrix.vecCons (Matrix.vecCons (p : ℝ) (Matrix.vecCons 0 Matrix.vecEmpty)) Matrix.vecEmpty))) :
+  (h : ((W : Matrix.GeneralLinearGroup (Fin 2) ℝ) : ℝ ^ (2 × 2)) = !![0, -1; (p : ℝ), 0]) :
 -- imply
   SlashAction.map (12 : ℤ) W ModularForm.discriminant = SlashAction.map (12 : ℤ) (ModularForm.heckeDiagMatrix p) ModularForm.discriminant := by
 -- proof
   have hp : p ≠ 0 := NeZero.ne p
   have hS : ((Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.S :
-    Matrix.GeneralLinearGroup (Fin 2) ℝ) : ℝ ^ [2, 2]) = Matrix.of (Matrix.vecCons (Matrix.vecCons 0 (Matrix.vecCons (-1) Matrix.vecEmpty)) (Matrix.vecCons (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) Matrix.vecEmpty)) := by
+    Matrix.GeneralLinearGroup (Fin 2) ℝ) : ℝ ^ (2 × 2)) = !![0, -1; 1, 0] := by
     rw [coe_mapGL_eq_map, ModularGroup.coe_S]
     ext i j
     fin_cases i <;> fin_cases j <;> simp
   have hW1 : W = Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.S * ModularForm.heckeDiagMatrix p := by
     apply Units.ext
+    dsimp only at hS h
     rw [Units.val_mul, hS, ModularForm.val_heckeDiagMatrix hp, h]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -52,7 +53,7 @@ private lemma main
   [NeZero (p : ℕ)]
   {W : Matrix.GeneralLinearGroup (Fin 2) ℝ}
 -- given
-  (h : ((W : Matrix.GeneralLinearGroup (Fin 2) ℝ) : ℝ ^ [2, 2]) = Matrix.of (Matrix.vecCons (Matrix.vecCons 0 (Matrix.vecCons (-1) Matrix.vecEmpty)) (Matrix.vecCons (Matrix.vecCons (p : ℝ) (Matrix.vecCons 0 Matrix.vecEmpty)) Matrix.vecEmpty))) :
+  (h : ((W : Matrix.GeneralLinearGroup (Fin 2) ℝ) : ℝ ^ (2 × 2)) = !![0, -1; (p : ℝ), 0]) :
 -- imply
   SlashAction.map (12 : ℤ) W ModularForm.discriminant = SlashAction.map (12 : ℤ) (ModularForm.heckeDiagMatrix p) ModularForm.discriminant :=
 -- proof
@@ -60,3 +61,4 @@ private lemma main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-28

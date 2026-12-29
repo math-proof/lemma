@@ -32,7 +32,7 @@ local macro "prove_window_entry" : tactic =>
 private lemma main
   [NeZero (n : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : n > 0 := NeZero.pos n
   have : l > 0 := NeZero.pos l
@@ -62,15 +62,15 @@ private lemma main
     rw [LengthSlice.eq.SubMin]
     exact ⟨by omega⟩
   have : NeZero (l ⊓ n - 1 + u ⊓ n) := ⟨by omega⟩
-  let z : ℝ* ^ [n, l ⊓ n - 1 + u ⊓ n] :=
+  let z : ℝ* ^ (n × l ⊓ n - 1 + u ⊓ n) :=
     Matrix.hstack
       (Matrix.vstack
-        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((A : ℝ* ^ [n, n])[(i : ℕ), (0 : ℕ):(i : ℕ)] : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
-        ([i < n - l ⊓ n] ((A : ℝ* ^ [n, n])[(i + l ⊓ n : ℕ), (i + 1 : ℕ):(i + l ⊓ n : ℕ)] : Fin (l ⊓ n - 1) → ℝ*)) : ℝ* ^ [n, l ⊓ n - 1])
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((A : ℝ* ^ (n × n))[(i : ℕ), (0 : ℕ):(i : ℕ)] : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n - l ⊓ n] ((A : ℝ* ^ (n × n))[(i + l ⊓ n : ℕ), (i + 1 : ℕ):(i + l ⊓ n : ℕ)] : Fin (l ⊓ n - 1) → ℝ*)) : ℝ* ^ (n × l ⊓ n - 1))
       (Matrix.vstack
-        ([i < n - u ⊓ n] ((A : ℝ* ^ [n, n])[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
-        ([i < u ⊓ n] (((A : ℝ* ^ [n, n])[(i + n - u ⊓ n : ℕ), (i + n - u ⊓ n : ℕ):(n : ℕ)] : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ [n, u ⊓ n]) - (([i < n] (A[i, (i + 1 - l : ℕ):n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+        ([i < n - u ⊓ n] ((A : ℝ* ^ (n × n))[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n] (((A : ℝ* ^ (n × n))[(i + n - u ⊓ n : ℕ), (i + n - u ⊓ n : ℕ):(n : ℕ)] : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (A[i, (i + 1 - l : ℕ):n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+  ((((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     (z.argmax₁ : Fin n → ℤ) + 1 - ((l ⊓ n : ℕ) : ℤ) := by
 -- proof
   intro hn hl hu h0 h1 h2 h3 h4 h5 h6 h7 _ z
@@ -87,7 +87,7 @@ private lemma main
 private lemma tf
   [NeZero (n : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : n > 0 := NeZero.pos n
   have : l > 0 := NeZero.pos l
@@ -117,15 +117,15 @@ private lemma tf
     rw [LengthSlice.eq.SubMin]
     exact ⟨by omega⟩
   have : NeZero (l ⊓ n - 1 + u ⊓ n) := ⟨by omega⟩
-  let z : ℝ* ^ [n, l ⊓ n - 1 + u ⊓ n] :=
+  let z : ℝ* ^ (n × l ⊓ n - 1 + u ⊓ n) :=
     Matrix.hstack
       (Matrix.vstack
-        ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((A : ℝ* ^ [n, n])[(i : ℕ), (0 : ℕ):(i : ℕ)] : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
-        ([i < n + 1 - l ⊓ n] ((A : ℝ* ^ [n, n])[(i + l ⊓ n - 1 : ℕ), (i : ℕ):(i + l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ*)) : ℝ* ^ [n, l ⊓ n - 1])
+        ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((A : ℝ* ^ (n × n))[(i : ℕ), (0 : ℕ):(i : ℕ)] : Fin i → ℝ*) : Fin (l ⊓ n - 1) → ℝ*))
+        ([i < n + 1 - l ⊓ n] ((A : ℝ* ^ (n × n))[(i + l ⊓ n - 1 : ℕ), (i : ℕ):(i + l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ*)) : ℝ* ^ (n × l ⊓ n - 1))
       (Matrix.vstack
-        ([i < n - u ⊓ n + 1] ((A : ℝ* ^ [n, n])[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
-        ([i < u ⊓ n - 1] (((A : ℝ* ^ [n, n])[(i + n - u ⊓ n + 1 : ℕ), (i + n - u ⊓ n + 1 : ℕ):(n : ℕ)] : Fin (u ⊓ n - i - 1) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ [n, u ⊓ n]) - (([i < n] (A[i, (i + 1 - l : ℕ):n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+        ([i < n - u ⊓ n + 1] ((A : ℝ* ^ (n × n))[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
+        ([i < u ⊓ n - 1] (((A : ℝ* ^ (n × n))[(i + n - u ⊓ n + 1 : ℕ), (i + n - u ⊓ n + 1 : ℕ):(n : ℕ)] : Fin (u ⊓ n - i - 1) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (A[i, (i + 1 - l : ℕ):n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+  ((((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     (z.argmax₁ : Fin n → ℤ) + 1 - ((l ⊓ n : ℕ) : ℤ) := by
 -- proof
   intro hn hl hu h0 h1 h2 h3 h4 h5 h6 h7 _ z

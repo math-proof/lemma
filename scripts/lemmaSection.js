@@ -17,6 +17,7 @@ const TYPE_TO_SECTION = {
   LinearMap: "Submodule",
   Representation: "Submodule",
   Rep: "Category",
+  IsIso: "Category",
   Equiv: "Set",
   Partition: "Set",
   Valuation: "Ideal",
@@ -662,10 +663,12 @@ function signatureEvidence(root) {
   const depths = new Map();
   const boundContainers = new Set();
   const vectorNames = new Set();
-  function visit(node, w, depth) {
+  function visit(node, w, depth, input = false) {
     if (!node || typeof node !== "object") return;
     const c = cls(node);
-    if (c === "LeanParenthesis" || c === "LeanBrace") {
+    // A type ascription in the conclusion is evidence for its type, but
+    // only signature inputs receive the additional binder weight.
+    if (input && (c === "LeanParenthesis" || c === "LeanBrace")) {
       const annotation = node.args?.[0];
       if (cls(annotation) === "LeanColon" && !/^(0|1)$/.test(annotation.lhs?.text ?? "")) {
         const section = binderContainer(annotation.rhs);
@@ -708,7 +711,8 @@ function signatureEvidence(root) {
         return;
       }
     }
-    for (const a of node.args || []) visit(a, w, depth + 1);
+    for (const a of node.args || []) visit(a, w, depth + 1,
+      node === root ? a === root.lhs : input && c !== "LeanColon");
   }
   visit(root, 1, 0);
   return { tokens, weights, depths, boundContainers, vectorNames };
@@ -854,18 +858,37 @@ function isPropositionalLogicSignature(sigNode, tokens) {
   return hasNode(sigNode, (n) => cls(n) === "Lean_rightarrow");
 }
 
+// Syntax.Term.Pow_Prod uses term:36 for each axis. The JS parser binds ×
+// tighter than arithmetic, so split through arithmetic but never parentheses.
+export function productShape(node) {
+  if (cls(node) !== "LeanPow" || cls(node.rhs) !== "LeanParenthesis") return null;
+  const dims = [""];
+  function append(n) {
+    if (cls(n) === "Lean_times" && !n.subscript && !n.superscript) {
+      append(n.lhs);
+      dims.push("");
+      append(n.rhs);
+    } else if (["LeanAdd", "LeanSub", "LeanMul", "LeanDiv", "LeanMod"].includes(cls(n))) {
+      append(n.lhs);
+      dims[dims.length - 1] += ` ${n.command} `;
+      append(n.rhs);
+    } else dims[dims.length - 1] += String(n);
+  }
+  append(node.rhs.arg);
+  return dims.length === 2 || dims.length === 3 ? dims : null;
+}
+
 // Match fully applied type constructors, never namespace methods such as
-// Matrix.of. Only the two-dimensional shape syntax expands to Matrix.
+// Matrix.of. Product shapes denote matrices at rank two and tensors at rank three.
 const CONTAINER_ARITY = new Map([["Matrix", 3], ["Vector", 2], ["Tensor", 2]]);
 function containerType(node) {
   if (cls(node) === "LeanArgsSpaceSeparated") {
     const head = node.args[0];
     if (cls(head) === "LeanToken" && CONTAINER_ARITY.get(head.text) === node.args.length - 1) return head.text;
   } else if (cls(node) === "LeanPow") {
-    const tail = unwrapParen(node.rhs);
-    if (cls(tail) !== "LeanBracket") return null;
-    const parts = unwrapParen(tail.arg);
-    if (cls(parts) === "LeanArgsCommaSeparated" && parts.args.length === 2) return "Matrix";
+    const rank = productShape(node)?.length;
+    if (rank === 2) return "Matrix";
+    if (rank === 3) return "Tensor";
   }
   return null;
 }

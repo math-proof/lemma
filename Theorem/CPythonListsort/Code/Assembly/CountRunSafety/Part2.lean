@@ -1,5 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 module
+public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
@@ -25,6 +27,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 
@@ -38,7 +41,7 @@ theorem bind (current : TraceResult α) (next : α → TraceResult β)
     (hnext : CountTraceSafe (next value)) :
     CountTraceSafe (current.bind next) := by
   constructor
-  · simp [TraceResult.trace_bind, hresult, hcurrent.fuel, hnext.fuel]
+  · simp [TraceResult.trace_bind, hresult, AccessTrace.compose, hcurrent.fuel, hnext.fuel]
   · simp [TraceResult.trace_bind, hresult, AccessTrace.compose,
       hcurrent.noPushes, hnext.noPushes]
   · rw [TraceResult.trace_bind, hresult,

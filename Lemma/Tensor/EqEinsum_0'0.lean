@@ -15,7 +15,7 @@ private lemma main
   (X : Tensor α [n]) (n' : ℕ) :
 -- imply
   X.einsum (0 : Tensor α (n' :: k₀ :: t)) =
-    (0 : Tensor α (Tensor.matmul_shape [n] (n' :: k₀ :: t))) := by
+    (0 : Tensor α (List.matmul_shape [n] (n' :: k₀ :: t))) := by
 -- proof
   unfold Tensor.einsum
   rw [dite_eq_right (by simp), dite_eq_right (by simp), dite_eq_left (by simp)]
@@ -63,8 +63,8 @@ private lemma main
     simp [hlen, or]
   let i : Fin (bs' ++ [1, kk])[or] := ⟨0, hi⟩
   have hp : (bs' ++ [1, kk]).eraseIdx ((n' :: k₀ :: t).length - 2) =
-      Tensor.matmul_shape [n] (n' :: k₀ :: t) := by
-    unfold Tensor.matmul_shape
+      List.matmul_shape [n] (n' :: k₀ :: t) := by
+    unfold List.matmul_shape
     rw [dite_eq_right (by simp), dite_eq_right (by simp), dite_eq_left (by simp)]
     simp [bs', kk]
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
@@ -93,7 +93,7 @@ private lemma ndarray
   (X : NDArray α [n]) (n' : ℕ) :
 -- imply
   X.einsum (0 : NDArray α (n' :: k₀ :: t)) =
-    (0 : NDArray α (Tensor.matmul_shape [n] (n' :: k₀ :: t))) := by
+    (0 : NDArray α (List.matmul_shape [n] (n' :: k₀ :: t))) := by
 -- proof
   unfold NDArray.einsum
   rw [dite_eq_right (by simp), dite_eq_right (by simp), dite_eq_left (by simp)]
@@ -141,8 +141,8 @@ private lemma ndarray
     simp [hlen, or]
   let i : Fin (bs' ++ [1, kk])[or] := ⟨0, hi⟩
   have hp : (bs' ++ [1, kk]).eraseIdx ((n' :: k₀ :: t).length - 2) =
-      Tensor.matmul_shape [n] (n' :: k₀ :: t) := by
-    unfold Tensor.matmul_shape
+      List.matmul_shape [n] (n' :: k₀ :: t) := by
+    unfold List.matmul_shape
     rw [dite_eq_right (by simp), dite_eq_right (by simp), dite_eq_left (by simp)]
     simp [bs', kk]
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]

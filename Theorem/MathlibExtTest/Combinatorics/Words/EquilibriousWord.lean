@@ -2,8 +2,8 @@
 module
 
 public import Instance.Combinatorics.Words.EquilibriousWord
-public import Theorem.Finset.Words.EquilibriousWord
-open MetaMathlibExt
+public import Lemma.Finset.Words.EquilibriousWord
+open MetaMathlibExt Finset
 
 public section
 

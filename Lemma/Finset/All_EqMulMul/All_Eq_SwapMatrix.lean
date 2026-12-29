@@ -1,19 +1,19 @@
 import Def.LinearAlgebra.Matrix.Permutation
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {w : Fin n → Fin n → ℂ ^ [n, n]}
+  {w : Fin n → Fin n → ℂ ^ (n × n)}
   {i t : Fin n}
 -- given
   (h : ∀ i j, w i j = swapMatrix i j) :
 -- imply
   ∀ j ∈ Finset.univ \ {i, t}, w t i * w t j * w t i = w i j := by
 -- proof
-  have mul : ∀ (i j : Fin n) (M : ℂ ^ [n, n]), swapMatrix i j * M = Matrix.of fun a b => M (Equiv.swap i j a) b := by
+  have mul : ∀ (i j : Fin n) (M : ℂ ^ (n × n)), swapMatrix i j * M = Matrix.of fun a b => M (Equiv.swap i j a) b := by
     intro i j M
     ext a b
     rw [Matrix.mul_apply]

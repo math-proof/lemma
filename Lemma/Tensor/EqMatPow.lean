@@ -3,20 +3,21 @@ import Lemma.Tensor.EqMatProd
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.EqMatPow)
+- [subst 1](?lemma=Tensor.EqMatPow.of.Eq_1)
+-/
 @[path, subst 1]
 private lemma main
   [CommRing α] [CharZero α]
   {n : ℕ}
   {M : Tensor α [n, n]} :
 -- imply
-  M ^ (1 : ℤ) = M := by
+  M ^ (1 : ℤ) = M :=
 -- proof
-  simp only [HPow.hPow, Tensor.MatPow]
-  split
-  · simp only [Int.toNat]
-    exact EqMatProd M
-  · exfalso
-    simp at *
+  EqMatProd M
 
 
 -- created on 2026-09-17
+-- updated on 2026-12-29

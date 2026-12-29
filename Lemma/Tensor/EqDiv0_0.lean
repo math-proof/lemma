@@ -1,6 +1,8 @@
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData0'0
 import Lemma.Vector.EqDiv0_0
+import Instance.Div.Tensor
+import Instance.HDiv.Tensor.Type.Tensor
 open Tensor Vector Rat
 
 
@@ -66,4 +68,4 @@ private lemma ndarray_scalar
 
 
 -- created on 2025-09-04
--- updated on 2026-12-12
+-- updated on 2026-12-29

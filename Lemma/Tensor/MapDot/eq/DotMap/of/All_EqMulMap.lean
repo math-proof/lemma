@@ -24,9 +24,9 @@ private lemma main
   unfold einsum
   have h : A.map (f · B.data[0]) * C.data[0] = (A * C.data[0]).map (f · B.data[0]) :=
     h_mul A C.data[0] B.data[0]
-  refine Eq.trans (congrArg (cast (by simp [matmul_shape])) h) ?_
+  refine Eq.trans (congrArg (cast (by simp [List.matmul_shape])) h) ?_
   apply Cast_MapBFn.eq.MapCast.of.Eq
-  simp [matmul_shape]
+  simp [List.matmul_shape]
 
 @[path, comm]
 private lemma ndarray
@@ -45,9 +45,9 @@ private lemma ndarray
   have h : A.map (f · (B.data ⟨0, by simp⟩)) * C.data ⟨0, by simp⟩ =
       (A * C.data ⟨0, by simp⟩).map (f · (B.data ⟨0, by simp⟩)) :=
     h_mul A (C.data ⟨0, by simp⟩) (B.data ⟨0, by simp⟩)
-  refine Eq.trans (congrArg (cast (by simp [matmul_shape])) h) ?_
+  refine Eq.trans (congrArg (cast (by simp [List.matmul_shape])) h) ?_
   apply Cast_MapBFn.eq.MapCast.of.Eq.ndarray
-  simp [matmul_shape]
+  simp [List.matmul_shape]
 
 
 -- created on 2026-08-15

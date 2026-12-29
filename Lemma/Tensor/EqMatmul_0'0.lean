@@ -39,17 +39,17 @@ private lemma main
           (fun Xb : Tensor α (s ++ [m, t]) =>
             ih Xb (by simp at h; omega))
       have h_tail : s.length = s'.length := by simp at h; omega
-      have hp : n ⊔ n' :: (broadcast_shape s s' ++ [m, k]) =
-          broadcast_shape (n :: s) (n' :: s') ++ [m, k] := by
-        simp [broadcast_shape]
+      have hp : n ⊔ n' :: (List.broadcast_shape s s' ++ [m, k]) =
+          List.broadcast_shape (n :: s) (n' :: s') ++ [m, k] := by
+        simp [List.broadcast_shape]
         split_ifs
         · simp_all
         · simp_all
         · simp [List.zipWith_cons_cons]
       have h_after : cast (congrArg (Tensor α) hp)
         (Tensor.OfVector
-          (0 : List.Vector (Tensor α (broadcast_shape s s' ++ [m, k])) (n ⊔ n'))) =
-        (0 : Tensor α (broadcast_shape (n :: s) (n' :: s') ++ [m, k])) := by
+          (0 : List.Vector (Tensor α (List.broadcast_shape s s' ++ [m, k])) (n ⊔ n'))) =
+        (0 : Tensor α (List.broadcast_shape (n :: s) (n' :: s') ++ [m, k])) := by
         rw [OfVector0.eq.Zero _ (n ⊔ n')]
         exact Tensor.EqCast_0'0.of.Eq hp
       unfold Tensor.matmul
@@ -81,9 +81,9 @@ private lemma ndarray
       simp at h
     | cons n' s' =>
       have h_tail : s.length = s'.length := by simp at h; omega
-      have hp : n ⊔ n' :: (broadcast_shape s s' ++ [m, k]) =
-          broadcast_shape (n :: s) (n' :: s') ++ [m, k] := by
-        simp [broadcast_shape]
+      have hp : n ⊔ n' :: (List.broadcast_shape s s' ++ [m, k]) =
+          List.broadcast_shape (n :: s) (n' :: s') ++ [m, k] := by
+        simp [List.broadcast_shape]
         split_ifs
         · simp_all
         · simp_all
@@ -113,8 +113,8 @@ private lemma ndarray
         exact ih _ h_tail
       have h_after : cast (congrArg (NDArray α) hp)
         (NDArray.OfVector
-          (0 : Fin (n ⊔ n') → NDArray α (broadcast_shape s s' ++ [m, k]))) =
-        (0 : NDArray α (broadcast_shape (n :: s) (n' :: s') ++ [m, k])) := by
+          (0 : Fin (n ⊔ n') → NDArray α (List.broadcast_shape s s' ++ [m, k]))) =
+        (0 : NDArray α (List.broadcast_shape (n :: s) (n' :: s') ++ [m, k])) := by
         rw [OfVector0.eq.Zero.ndarray _ (n ⊔ n')]
         exact EqCast_0'0.of.Eq.ndarray hp
       unfold NDArray.matmul

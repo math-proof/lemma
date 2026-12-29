@@ -1,6 +1,6 @@
 import Def.Data.Vector.Basic
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -9,8 +9,8 @@ open scoped Matrix
 private lemma main
   {n d : ℕ}
 -- given
-  (Q K : ℝ ^ [n, d])
-  (W : ℝ ^ [d, d])
+  (Q K : ℝ ^ (n × d))
+  (W : ℝ ^ (d × d))
   (r : Fin n)
   (s : Slice) :
 -- imply

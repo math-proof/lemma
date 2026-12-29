@@ -10,7 +10,13 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Lemma.Random.All_EqProb_Joint.SinglePSpacePi
 import Lemma.Random.Map.eq.WithDensityProb
 import Notation.Probability.JointRv
-import Syntax.Probability.Indep
+import Syntax.Term.ModCondIndepLeft
+import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import Def.Probability.SymbolicProbability
+import Theorem.Probability.JointRv.AsRV
 import Initialize.Tactic.Attr.Basic
 open ProbabilityTheory MeasureTheory Random
 open scoped ProbabilityTheory

@@ -11,21 +11,21 @@ private lemma main
   [NeZero (n : ℕ)]
   {d_z : ℕ}
 -- given
-  (Q K V : ℝ ^ [n, d_z]) :
+  (Q K V : ℝ ^ (n × d_z)) :
 -- imply
-  (((Q * Kᵀ : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).tril - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) ≈
+  (((Q * Kᵀ : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) ≈
     ↑([i < n]
-        (Q[i] ᵥ* K[:((i : ℕ) + 1 : ℕ)]ᵀ).softmax ᵥ* V[:((i : ℕ) + 1 : ℕ)] : ℝ ^ [n, d_z]) := by
+        (Q[i] ᵥ* K[:((i : ℕ) + 1 : ℕ)]ᵀ).softmax ᵥ* V[:((i : ℕ) + 1 : ℕ)] : ℝ ^ (n × d_z)) := by
 -- proof
   have hband :
-    (𝟙[n, n] : ℝ* ^ [n, n]).tril =
-      (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 :=
+    (𝟙[n, n] : ℝ* ^ (n × n)).tril =
+      (𝟙[n, n] : ℝ* ^ (n × n)).band_part (n - 1) 0 :=
     (BandPart.of.Ge_Sub_1 (Nat.le_refl (n - 1))).symm
   rw [hband]
-  rw [BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ [n, n])]
+  rw [BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ (n × n))]
   refine (XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
     (l := n - 1) Q K V).trans (XEq.of.Eq ?_)
-  refine congrArg (fun A : ℝ ^ [n, d_z] => (A : ℝ* ^ [n, d_z])) ?_
+  refine congrArg (fun A : ℝ ^ (n × d_z) => (A : ℝ* ^ (n × d_z))) ?_
   refine congrArg Matrix.of ?_
   funext i
   have hnat : (i : ℕ) - (n - 1) = 0 := by omega

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryIdentityClose.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnFinal
 public import Def.StatisticalMechanics.Code.Universality.HexBoundaryIdentityClose.Part2
 

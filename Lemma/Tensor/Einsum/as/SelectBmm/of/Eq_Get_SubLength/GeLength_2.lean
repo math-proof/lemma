@@ -75,7 +75,7 @@ private lemma main
           ·
             rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)]
   ·
-    simp [Tensor.matmul_shape]
+    simp [List.matmul_shape]
     simp [show s ≠ [] by grind]
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
     simp [EraseIdx.eq.Append_Drop_Add_1]
@@ -143,7 +143,7 @@ private lemma ndarray
           ·
             rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)]
   ·
-    simp [Tensor.matmul_shape]
+    simp [List.matmul_shape]
     simp [show s ≠ [] by grind]
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
     simp [EraseIdx.eq.Append_Drop_Add_1]

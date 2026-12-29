@@ -1,4 +1,5 @@
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 import Lemma.Tensor.GtLength_0.of.GtLength_0
 open Tensor Nat
 

@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
 public import Theorem.StatisticalMechanics.Code.FK.DomainMarkov.Part5
 public import Theorem.StatisticalMechanics.Code.FK.WiredDominationInner.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10
-public import Instance.StatisticalMechanics.Code.FK.BoxCrossGraph.Part2
+public import Instance.DecidablePred.InnerBdry
 open scoped BigOperators
 open SimpleGraph
 set_option linter.unusedVariables false

@@ -41,6 +41,7 @@ noncomputable def rightRowDataMaskSigmaEquiv
     (rightFiberEquivRowData ends m j k l zero)
 
 
+@[expose]
 noncomputable def rowDataRepairEmbedding_of_maskFiberEmbeddings
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (f : MaskFiberEmbeddings ends m j k l zero) :
@@ -73,7 +74,7 @@ noncomputable def rowDataRepairEmbedding_of_maskFiberEmbeddings
     let sf := (Function.Embedding.refl (Finset I × Finset I)).sigmaMap f
     have hsout : sf sc = sf sq := by
       apply Sigma.subtype_ext hp
-      simpa [sf, sc, sq, fc, fq] using hright
+      exact hright
     have hsin : sc = sq := sf.injective hsout
     have hcq : c = q := congrArg
       (fun x : Sigma (leftMaskFiber ends m j k l zero) => x.2.1) hsin

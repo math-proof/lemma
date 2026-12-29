@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.UBlockFactor
 open scoped BigOperators ENNReal
 open Finset MeasureTheory

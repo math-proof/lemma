@@ -1,3 +1,4 @@
+import Def.Data.Tensor.Defs.Part3
 import Batteries.Data.List.Lemmas
 import Def.Data.Nat.Nat
 import Instance.Data.Vector.Vector
@@ -62,7 +63,7 @@ import Instance.LT.Tensor
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.EqMap0_0.of.EqUFn_0
 import Lemma.Vector.Flatten0.eq.Zero
-open Tensor Vector
+open Int List Nat Tensor Vector
 
 
 @[path]
@@ -92,4 +93,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-16
--- updated on 2026-12-13
+-- updated on 2026-12-28

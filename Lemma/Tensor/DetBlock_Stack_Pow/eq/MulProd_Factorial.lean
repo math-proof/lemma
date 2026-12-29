@@ -12,7 +12,7 @@ private lemma vandermonde_n2
   have : Fact (2 + n = n + 2) := ⟨Nat.add_comm 2 n⟩
   (Matrix.vstack (m := 2) (m' := n)
     ([i < 2] [j < n + 2] (j : ℝ) ^ (i : ℕ) * r ^ (j : ℕ))
-    ([i < n] [j < n + 2] (j : ℝ) ^ (i : ℕ)) : ℝ ^ [n + 2, n + 2]).det =
+    ([i < n] [j < n + 2] (j : ℝ) ^ (i : ℕ)) : ℝ ^ (n + 2 × n + 2)).det =
     r * (1 - r) ^ (2 * n) * ∏ j < n, (j ! : ℝ) := by
 -- proof
   simpa only [one_pow, mul_one] using

@@ -6,7 +6,10 @@ import Lemma.Nat.Delta.eq.Ite
 import Lemma.Matrix.«Get1.eq.Stack_KroneckerDelta»
 import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Syntax.Data.List
 import Def.Data.Vector.Basic
 open Nat Vector Matrix
@@ -82,7 +85,7 @@ private lemma D_equal
 -- imply
   have : Fact (n + (n * k - n) = n * k) := ⟨by have := Nat.le_mul_of_pos_right n (NeZero.pos k); omega⟩
   have : Fact ((⟨(0 : ℤ), (-(n : ℤ)), (1 : ℤ)⟩ : Slice).length (n * k) = n * k - n) := ⟨by have := len_slice (n := n) (k := k) NeZero.one_le; omega⟩
-  D[i] x = (((1 : α ^ [n, n])[i] : Fin n → α) ++ (x[:-n] : Fin (n * k - n) → α) : Fin (n * k) → α) := by
+  D[i] x = (((1 : α ^ (n × n))[i] : Fin n → α) ++ (x[:-n] : Fin (n * k - n) → α) : Fin (n * k) → α) := by
 -- proof
   rw [Matrix.«Get1.eq.Stack_KroneckerDelta» (α := α) i]
   funext j

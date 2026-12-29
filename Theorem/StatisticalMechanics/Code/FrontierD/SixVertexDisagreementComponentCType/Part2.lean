@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertex.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType
@@ -93,9 +99,9 @@ theorem two_le_card_sixVertexPositiveSeamDisagreements
     Finset.univ.filter fun i =>
       eta.vertical (i, svFinLast T.height_pos)
   have hA : A.card = n - 1 := by
-    simpa [A, sixVertexUpCount, svTorusVerticalRows] using homegaSector
+    exact homegaSector
   have hB : B.card = n + 1 := by
-    simpa [B, sixVertexUpCount, svTorusVerticalRows] using hetaSector
+    exact hetaSector
   have hpos : sixVertexPositiveSeamDisagreements T omega eta = B \ A := by
     ext i
     cases ho : omega.vertical (i, svFinLast T.height_pos) <;>

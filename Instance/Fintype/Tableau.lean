@@ -1,5 +1,5 @@
 module
-public import Instance.Combinatorics.Young.LittlewoodRichardson.Part2
+public import Instance.Fintype.Brace
 @[expose] public section
 
 

@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -9,9 +9,9 @@ import Syntax.Term.Pow_List
 private lemma w2aux_mul_self_eq
   [CommRing A]
 -- given
-  (M : A ^ [2, 2]) :
+  (M : A ^ (2 × 2)) :
 -- imply
-  M * M = M.trace • M - M.det • (1 : A ^ [2, 2]) := by
+  M * M = M.trace • M - M.det • (1 : A ^ (2 × 2)) := by
 -- proof
   rw [← Matrix.ext_iff]
   simp only [Fin.forall_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.sub_apply,
@@ -22,7 +22,7 @@ private lemma w2aux_mul_self_eq
 @[path]
 private lemma main
   [CommRing A]
-  {e : A ^ [2, 2]}
+  {e : A ^ (2 × 2)}
 -- given
   (h₀ : IsIdempotentElem e)
   (h₁ : e.trace = 1) :
@@ -31,7 +31,7 @@ private lemma main
 -- proof
   have hch := w2aux_mul_self_eq e
   rw [h₀.eq, h₁, one_smul] at hch
-  have h0 : e.det • (1 : A ^ [2, 2]) = 0 := sub_eq_self.mp hch.symm
+  have h0 : e.det • (1 : A ^ (2 × 2)) = 0 := sub_eq_self.mp hch.symm
   have h00 := congrFun (congrFun h0 0) 0
   simpa using h00
 

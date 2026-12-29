@@ -208,7 +208,8 @@ private lemma ndarray
     let idxR : Fin (bt.prod * ((m + n) * s.prod)) := Fin.cast hOut'.symm j0
     let ⟨iL, jL, h_idxL⟩ := Any_Eq_AddMul.Lt_Mul idxL.isLt
     let ⟨iR, jR, h_idxR⟩ := Any_Eq_AddMul.Lt_Mul idxR.isLt
-    simp only [HAppend.hAppend, NDArray.OfVector, Function.map₂, hA', hB', List.tail_cons]
+    simp only [HAppend.hAppend, NDArray.OfVector, hA', hB', List.tail_cons]
+    conv_rhs => simp only [Function.flatten, Function.map, Function.map₂, hA', hB', List.tail_cons, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
     rw [hcast1 hOut, hcast1 hOut']
     change Function.flatten _ idxL = Function.flatten _ idxR
     rw [flatten_at (idx := idxL) (i := iL) (j := jL) h_idxL]
@@ -259,9 +260,7 @@ private lemma ndarray
       exact GetSplitAt.eq.Get_AddMul_ProdDrop.fun v ii jj
     have toVector_data {S : List ℕ} (X : NDArray α (b0 :: S)) (r : Fin b0) (j : Fin S.prod) :
       (X.toVector r).data j = X.data ⟨r.val * S.prod + j.val,
-        by
-          rw [List.prod_cons]
-          exact AddMul.lt.Mul r j⟩ := by
+        AddMul.lt.Mul r j⟩ := by
       simp only [NDArray.toVector]
     rw [h_j_eq]
     let rowI : Fin b0 := ⟨k.val / (bt ++ (m + n) :: s).prod,
@@ -270,16 +269,12 @@ private lemma ndarray
     let B0 : NDArray α (b0 :: (bt ++ n :: s)) := B
     have hA_vec : (A0.toVector rowI).data = fun j : Fin (bt ++ m :: s).prod =>
         A0.data ⟨rowI.val * (bt ++ m :: s).prod + j.val,
-          by
-          rw [List.prod_cons]
-          exact AddMul.lt.Mul rowI j⟩ := by
+          AddMul.lt.Mul rowI j⟩ := by
       funext j
       exact toVector_data A0 rowI j
     have hB_vec : (B0.toVector rowI).data = fun j : Fin (bt ++ n :: s).prod =>
         B0.data ⟨rowI.val * (bt ++ n :: s).prod + j.val,
-          by
-          rw [List.prod_cons]
-          exact AddMul.lt.Mul rowI j⟩ := by
+          AddMul.lt.Mul rowI j⟩ := by
       funext j
       exact toVector_data B0 rowI j
     change Fin.append (cast (congrArg₂ (fun a b => Fin a → Fin b → α) hAtake hAdrop)
@@ -335,4 +330,4 @@ private lemma ndarray
 
 
 -- created on 2026-04-25
--- updated on 2026-12-20
+-- updated on 2026-12-28

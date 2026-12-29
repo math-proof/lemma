@@ -813,6 +813,11 @@ function implyUnusedRule(ctx, d, sig) {
  * or the descriptive `x_length` / `h_m` form. Hypothesis binders use the same check
  * (`h`, `h₀`, `h'`, `h_m`; not `hm` or `hn`). Instances and `_` stay unchecked.
  */
+export function binderMathNameMessage(name) {
+    if (name !== '_' && !isMathVariable(name))
+        return `local variable \`${name}\` is multi-letter variable, which does not conform with \`isMathVariable\``;
+}
+
 function binderMathNameRule(ctx, groups) {
     for (const g of groups) {
         if (!g.names.length || g.kind === 'instImplicit') continue;
@@ -834,14 +839,8 @@ function binderMathNameRule(ctx, groups) {
                     col = offset - lastNewline;
                 }
             }
-            if (name !== '_' && !isMathVariable(name)) {
-                ctx.warn(
-                    'binder-math-name',
-                    line + 1,
-                    col,
-                    `local variable \`${name}\` is multi-letter variable, which does not conform with \`isMathVariable\``,
-                );
-            }
+            const message = binderMathNameMessage(name);
+            if (message) ctx.warn('binder-math-name', line + 1, col, message);
         }
     }
 }

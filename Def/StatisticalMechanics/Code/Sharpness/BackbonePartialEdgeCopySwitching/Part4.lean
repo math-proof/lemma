@@ -1,7 +1,7 @@
 module
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationRealization.Part12
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
-public import Instance.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part3
+public import Instance.DecidablePred.Shb_oneStepCandidate
 open SimpleGraph Finset BigOperators
 open scoped symmDiff
 set_option linter.unusedSectionVars false

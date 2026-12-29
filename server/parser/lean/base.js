@@ -28,6 +28,7 @@ export function jsonHead(name) {
 /** Compound declaration keywords need a capital at each word boundary. */
 function declClassName(keyword) {
     if (keyword === 'macro_rules') return 'LeanMacroRules';
+    if (keyword === 'elab_rules') return 'LeanElabRules';
     if (keyword === 'set_option') return 'LeanSetOption';
     return capClassName(keyword);
 }
@@ -863,7 +864,7 @@ export class Lean extends IndentedNode {
     }
 
     /**
-     * `Matrix (Fin r) (Fin c) α` or sugar `α ^ [r, c]` → normalized row and column type text.
+     * Matrix application, `α ^ (r × c)` or legacy `α ^ [r, c]` → normalized axes.
      * Multiline casts are a `LeanStatements` around that application.
      * @returns {{ rows: string, cols: string } | null}
      */
@@ -882,10 +883,16 @@ export class Lean extends IndentedNode {
             break;
         }
         const norm = (x) => String(x).replace(/\s+/g, ' ').trim();
-        // `α ^ [m, n]` (Syntax.LinearAlgebra.Matrix.Pow) ≡ Matrix (Fin m) (Fin n) α
+        if (n instanceof L.LeanPow && n.rhs instanceof L.LeanParenthesis) {
+            const axes = n.rhs.arg;
+            if (!(axes instanceof L.Lean_times) || axes.superscript || axes.subscript ||
+                axes.lhs instanceof L.Lean_times || axes.rhs instanceof L.Lean_times)
+                return null;
+            return { rows: norm(axes.lhs), cols: norm(axes.rhs) };
+        }
         if (n instanceof L.LeanPow && n.rhs instanceof L.LeanBracket) {
             const br = n.rhs.arg;
-            if (br instanceof L.LeanArgsCommaSeparated && (br.args?.length ?? 0) >= 2)
+            if (br instanceof L.LeanArgsCommaSeparated && br.args?.length === 2)
                 return { rows: norm(br.args[0]), cols: norm(br.args[1]) };
             return null;
         }
@@ -1039,6 +1046,15 @@ export class Lean extends IndentedNode {
             }
         }
 
+        if (token === 'do' && this instanceof L.LeanCaret && this.parent instanceof L.LeanRightarrow &&
+            this.parent.rhs === this && this.parent.acceptsDo) {
+            let next = self.start_idx + 1;
+            while (tokens[next] === ' ') next++;
+            const arrow = this.parent;
+            arrow.rhs = new L.LeanDo(this, arrow.indent, this.level);
+            if (tokens[next] !== '\n') arrow.rhs.startInline();
+            return this;
+        }
         switch (token) {
             case '"':
                 return this.parseDoubleQuotes(token, self, false);
@@ -1059,6 +1075,7 @@ export class Lean extends IndentedNode {
             case 'inductive':
             case 'initialize':
             case 'macro_rules':
+            case 'elab_rules':
                 return this.append(declClassName(token), 'delspec');
             case 'instance':
                 // Inside @[local instance], instance is an attribute name.
@@ -1119,6 +1136,8 @@ export class Lean extends IndentedNode {
             case 'show': {
                 const asPropertyField = self.parseKeywordAsPropertyField(this, token);
                 if (asPropertyField) return asPropertyField;
+                if (token === 'let' && this.parent instanceof L.LeanIte && this.parent.if === this)
+                    return this.parent.insert_word(this, token);
                 const caret = this.append(capClassName(token), 'tactic');
                 // In `(let x := …` the keyword starts after the opening delimiter.
                 // Its column, not the line indentation, anchors the term body.
@@ -1136,6 +1155,7 @@ export class Lean extends IndentedNode {
                 if (asPropertyField) return asPropertyField;
                 return this.append(`Lean_${token}`, 'operator');
             }
+            case 'meta':
             case 'local': {
                 // A local declaration can start a command or follow `@[…]`.
                 // `local notation` still follows the ordinary word path.
@@ -1150,7 +1170,7 @@ export class Lean extends IndentedNode {
                 ) {
                     if (isDeclarationKeywordPosition(this)) {
                         self.start_idx = i;
-                        return this.push_accessibility(declClassName(decl), 'local');
+                        return this.push_accessibility(declClassName(decl), token);
                     }
                 }
                 return this.parent.insert_word(this, token);
@@ -1200,6 +1220,7 @@ export class Lean extends IndentedNode {
                     if (tokens[self.start_idx + j] !== '\n') break;
                     ++newline_count;
                 }
+                const firstIndent = indent;
                 let k = j;
                 while (
                     self.start_idx + k + 1 < count &&
@@ -1255,6 +1276,10 @@ export class Lean extends IndentedNode {
                 }
                 if (!caret)
                     caret = this.parent.insert_newline(this, newline_count, indent, tokens[self.start_idx + k]);
+                // Lookahead skips comments to determine the block's indentation.
+                // Keep the actual column of each standalone comment in a do block.
+                if (k !== j && caret instanceof L.LeanCaret && caret.parent?.parent instanceof L.LeanDo)
+                    caret.indent = firstIndent;
                 self.start_idx += j - 1;
                 console.assert(caret != null);
                 return caret;
@@ -1400,6 +1425,9 @@ export class Lean extends IndentedNode {
             case '›':
                 return this.parent.push_right('LeanSingleAngleQuotation');
             case '?':
+                if (this instanceof L.LeanParenthesis && tokens[self.start_idx - 1] === ')' &&
+                    L.LeanSyntax.containsAtom(this))
+                    return this.push_post_unary('LeanSyntaxOptional');
                 if (this instanceof L.LeanGet) {
                     const parent = this.parent;
                     const [lhs, rhs] = this.args;
@@ -1416,16 +1444,20 @@ export class Lean extends IndentedNode {
                 }
                 return this.parent.insert_word(this, token);
             case '<':
+            case '>':
                 if (this.isBracketedRelation(self)) return this.parent.insert_word(this, token);
                 if (tokens[self.start_idx + 1] === '=') {
                     self.start_idx++;
-                    return this.push_binary(L.Lean_le);
+                    const Ctor = L[token2classname[token + '=']];
+                    const caret = this.push_binary(Ctor);
+                    if (caret?.parent instanceof Ctor) caret.parent.isAscii = true;
+                    return caret;
                 }
-                if (tokens[self.start_idx + 1] === '|') {
+                if (token === '<' && tokens[self.start_idx + 1] === '|') {
                     self.start_idx++;
                     return this.push_arithmetic('<|');
                 }
-                if (self.start_idx + 2 < count && tokens[self.start_idx + 1] === ';' && tokens[self.start_idx + 2] === '>') {
+                if (token === '<' && tokens[self.start_idx + 1] === ';' && tokens[self.start_idx + 2] === '>') {
                     let p = self.start_idx - 1;
                     while (p >= 0 && tokens[p] === ' ') --p;
                     const prevToken = tokens[p];
@@ -1435,19 +1467,9 @@ export class Lean extends IndentedNode {
                     self.start_idx += 2;
                     return this.parent.insert_sequential_tactic_combinator(this, prevToken, nextToken);
                 }
-                if (tokens[self.start_idx + 1] === '<' && tokens[self.start_idx + 2] === '<') {
+                if (tokens[self.start_idx + 1] === token && tokens[self.start_idx + 2] === token) {
                     self.start_idx += 2;
-                    token = '<<<';
-                }
-                return this.push_arithmetic(token);
-            case '>':
-                if (this.isBracketedRelation(self)) return this.parent.insert_word(this, token);
-                if (tokens[self.start_idx + 1] === '=') {
-                    self.start_idx++;
-                    token += '=';
-                } else if (tokens[self.start_idx + 1] === '>' && tokens[self.start_idx + 2] === '>') {
-                    self.start_idx += 2;
-                    token = '>>>';
+                    token = token.repeat(3);
                 }
                 return this.push_arithmetic(token);
             case '≤':
@@ -1581,9 +1603,11 @@ export class Lean extends IndentedNode {
                     return caret;
                 }
             case '!':
+                if (tokens[self.start_idx + 1] === '"' && L.LeanSyntax.containsAtom(this))
+                    return this.parseDoubleQuotes(token, self, true);
                 if (tokens[self.start_idx + 1] === '=') {
                     self.start_idx++;
-                    return this.push_binary(L.Lean_ne);
+                    return this.push_arithmetic('!=');
                 }
                 {
                     // Mathlib `![a, b]` (`Matrix.vecCons`) and `!![a, b; c, d]` (matrix notation).
@@ -1603,11 +1627,20 @@ export class Lean extends IndentedNode {
                 const suffix = tokens[self.start_idx + 1];
                 if (suffix === '+' || suffix === '*') {
                     const binding = this instanceof L.LeanColon ? this : this.parent;
-                    if (binding?.macroBinder) {
-                        const Sep = suffix === '+' ? L.LeanSepBy1 : L.LeanSepBy;
-                        binding.rhs = new Sep(binding.rhs, new L.LeanToken(',', this.indent, this.level), this.indent, this.level);
+                    if (binding?.macroBinder || L.LeanSyntax.containsAtom(this)) {
+                        const {indent, level, parent} = this;
+                        const Repeat = suffix === '+' ? L.LeanSyntaxMany1 : L.LeanSyntaxMany;
+                        const sep = new Repeat(new L.LeanToken(',', indent, level), indent, level);
+                        sep.tightLeft = true;
                         self.start_idx++;
-                        return binding;
+                        // Keep both atoms inside the category of a named binder.
+                        if (binding?.macroBinder) {
+                            binding.rhs = new L.LeanArgsSpaceSeparated([binding.rhs, sep], indent, level);
+                            return binding;
+                        }
+                        if (parent instanceof L.LeanArgsSpaceSeparated) parent.push(sep);
+                        else parent.replace(this, new L.LeanArgsSpaceSeparated([this, sep], indent, level));
+                        return sep;
                     }
                 }
                 return leanInsertComma(this);
@@ -1638,8 +1671,8 @@ export class Lean extends IndentedNode {
                         return hole;
                     }
                     const hole = this.parent.insert_colon(this);
-                    if (tight &&
-                        hole?.parent instanceof L.LeanColon && hole.parent.parent instanceof L.LeanMacro &&
+                    if (tight && hole?.parent instanceof L.LeanColon &&
+                        (hole.parent.parent instanceof L.LeanMacro || (this instanceof L.LeanToken && this.text.startsWith('$'))) &&
                         !(hole.parent.lhs instanceof L.LeanCaret)) hole.parent.macroBinder = true;
                     return hole;
                 }
@@ -1659,6 +1692,8 @@ export class Lean extends IndentedNode {
                 if (this instanceof L.LeanCaret) return this.parent.insert_unary(this, 'LeanNeg');
                 return this.push_arithmetic(token);
             case '*':
+                if (tokens[self.start_idx - 1] !== ' ' && !(this instanceof L.LeanCaret) && L.LeanSyntax.containsAtom(this))
+                    return this.push_post_unary('LeanSyntaxMany');
                 if (this instanceof L.LeanCaret) return this.parent.insert_word(this, token);
                 if (this instanceof L.LeanToken && this.is_TypeStar() && (!self.start_idx || tokens[self.start_idx - 1] !== ' ')) {
                     this.text += '*';
@@ -1671,6 +1706,12 @@ export class Lean extends IndentedNode {
                 }
             case '|': {
                 const next = tokens[self.start_idx + 1];
+                // A quotation category ends in a tight bar, e.g. `(binderIdent| $id:ident).
+                if (this instanceof L.LeanToken && this.parent instanceof L.LeanParenthesis &&
+                    tokens[self.start_idx - 2] === '(' && tokens[self.start_idx - 3] === '`' && next === ' ') {
+                    this.text += '|';
+                    return this;
+                }
                 if (next === '|') {
                     self.start_idx++;
                     if (tokens[self.start_idx + 1] === '|') {
@@ -1739,7 +1780,9 @@ export class Lean extends IndentedNode {
                 if (tokens[self.start_idx + 1] === '+') {
                     self.start_idx++;
                     token += '+';
-                }
+                } else if (this instanceof L.LeanParenthesis && tokens[self.start_idx - 1] === ')' &&
+                    L.LeanSyntax.containsAtom(this))
+                    return this.push_post_unary('LeanSyntaxMany1');
                 return this.push_arithmetic(token);
             case '^':
                 if (tokens[self.start_idx + 1] === '^') {
@@ -1769,7 +1812,8 @@ export class Lean extends IndentedNode {
                         }
                         comment += tokens[self.start_idx];
                     }
-                    const ateNewline = tokens[self.start_idx + 1] === '\n';
+                    const ateNewline = tokens[self.start_idx + 1] === '\n' &&
+                        !(this.parent?.parent instanceof L.LeanDo);
                     if (ateNewline) self.start_idx++;
                     return this.push_block_comment(comment, docstring, commentLine, ateNewline);
                 }

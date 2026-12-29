@@ -1,3 +1,22 @@
+import Syntax.Term.Prob_Brace
+import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Measure.WithDensity
+import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Probability.Independence.Conditional
+import Def.Probability.SymbolicProbability
+import Syntax.Probability.Probability.LiftRV
+import Def.Probability.JointRv
+import Def.Macro.MacroMTerm.ArraySyntax
+import Syntax.Term.Prob_Joint
+import Syntax.Term.Prob_CondJointS
+import Syntax.Term.Prob_Cond_AndEqS
+import Syntax.Term.Prob_AndEqS
+import Syntax.Term.Prob_CondAndSEqS
+import Syntax.Term.Prob_CondAndEqS
 import Lemma.Random.SinglePSpace.of.IndepFun
 import Lemma.Random.Map.eq.WithDensityProb
 import Initialize.Tactic.Attr.Basic
@@ -10,14 +29,14 @@ private lemma ae_map_of_ae_ref
   {π : Measure Ω} {z : Ω → γ} [SinglePSpace π z]
   {p : γ → Prop}
 -- given
-  (hp : ∀ᵐ c ∂ReferenceMeasure.measure, p c) :
+  (h₀ : ∀ᵐ c ∂ReferenceMeasure.measure, p c) :
 -- imply
   ∀ᵐ c ∂π.map z, p c := by
 -- proof
   have : π.map z ≪ ReferenceMeasure.measure := by
     rw [Map.eq.WithDensityProb (x := z) (π := π)]
     exact withDensity_absolutelyContinuous _ _
-  exact this.ae_le hp
+  exact this.ae_le h₀
 
 /-- Independence of `x` from `z` means the joint density factors, so
 `ℙ(x | z) = ℙ(x)` almost everywhere in `x` and in `z` under `π.map z`. -/
@@ -43,9 +62,9 @@ private lemma main
   have : SigmaFinite ξ := inferInstance
   have : SFinite μ := inferInstance
   have : SFinite ξ := inferInstance
-  let px : α → ENNReal := π.prob x
-  let pz : γ → ENNReal := π.prob z
-  let pxz : α × γ → ENNReal := π.prob (x, z)
+  let px := π.prob x
+  let pz := π.prob z
+  let pxz := π.prob (x, z)
   have hpx : Measurable px := Measure.measurable_rnDeriv _ _
   have hpz : Measurable pz := Measure.measurable_rnDeriv _ _
   have hpxz : Measurable pxz := Measure.measurable_rnDeriv _ _
@@ -99,4 +118,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-11-17
+-- updated on 2026-12-29

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.BackboneResummation.Part2
+import all Def.StatisticalMechanics.Code.Ising.HdomMultiplicity.Part2
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc31surgery.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc30reroute
 public import Theorem.StatisticalMechanics.Code.Ising.BackboneResummation.Part2

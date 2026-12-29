@@ -1,12 +1,12 @@
 import Lemma.Matrix.All_Eq_0_And_All_Gt_0_And_Eq_Mul.of.IsCholeskyRec.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A L : ℝ ^ [n, n]}
+  {A L : ℝ ^ (n × n)}
 -- given
   (h₀ : Aᵀ = A)
   (h₁ : ∀ x : Fin n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x))

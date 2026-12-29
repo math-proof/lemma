@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Matrix.Basic
 
@@ -23,14 +23,14 @@ C X + D U & C Y + D V
 private lemma main
   [Mul α] [AddCommMonoid α]
 -- given
-  (A : α ^ [n, k])
-  (B : α ^ [n, l])
-  (C : α ^ [m, k])
-  (D : α ^ [m, l])
-  (X : α ^ [k, p])
-  (Y : α ^ [k, q])
-  (U : α ^ [l, p])
-  (V : α ^ [l, q]) :
+  (A : α ^ (n × k))
+  (B : α ^ (n × l))
+  (C : α ^ (m × k))
+  (D : α ^ (m × l))
+  (X : α ^ (k × p))
+  (Y : α ^ (k × q))
+  (U : α ^ (l × p))
+  (V : α ^ (l × q)) :
 -- imply
   Matrix.vstack (Matrix.hstack A B) (Matrix.hstack C D) *
       Matrix.vstack (Matrix.hstack X Y) (Matrix.hstack U V) =

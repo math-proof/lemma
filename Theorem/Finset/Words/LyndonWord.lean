@@ -13,7 +13,6 @@ namespace MetaMathlibExt
 /--
 [wittWordContent_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 theorem wittWordContent_singleton
   {r : ℕ}
   {i : Fin r} :
@@ -33,7 +32,6 @@ namespace MetaMathlibExt
 /--
 [sum_wittDegreePred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem sum_wittDegreePred {r : ℕ} (degree : Fin r → ℕ) (i : Fin r)
   (hi : 0 < degree i) :
   (∑ j, wittDegreePred degree i j) = (∑ j, degree j) - 1 := by
@@ -49,13 +47,13 @@ namespace MetaMathlibExt
 /--
 [card_wordsOfContent_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem card_wordsOfContent_eq_sum {r : ℕ} (degree : Fin r → ℕ)
   (hdegree : 0 < ∑ i, degree i) :
   Fintype.card (WordsOfContent degree) =
     ∑ i : WittPositiveLetter degree,
       Fintype.card (WordsOfContent (wittDegreePred degree i.1)) := by
-  rwa [Fintype.card_congr (wittWordsConsEquiv degree hdegree)]
+  rw [Fintype.card_congr (wittWordsConsEquiv degree hdegree)]
+  exact Fintype.card_sigma
 
 end MetaMathlibExt
 
@@ -64,7 +62,6 @@ namespace MetaMathlibExt
 /--
 [sum_wittPositiveLetter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem sum_wittPositiveLetter {r : ℕ} (degree : Fin r → ℕ) :
   (∑ i : WittPositiveLetter degree, degree i.1) = ∑ i, degree i := by
   rw [← Finset.sum_subtype (Finset.univ.filter fun i => 0 < degree i) (by simp)]
@@ -80,7 +77,6 @@ namespace MetaMathlibExt
 /--
 [prod_factorial_wittDegreePred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem prod_factorial_wittDegreePred {r : ℕ} (degree : Fin r → ℕ)
   (i : Fin r) (hi : 0 < degree i) :
   degree i * (∏ j, Nat.factorial (wittDegreePred degree i j)) =
@@ -115,7 +111,6 @@ namespace MetaMathlibExt
 /--
 [prod_factorial_mul_multinomial_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem prod_factorial_mul_multinomial_pred {r : ℕ} (degree : Fin r → ℕ)
   (i : Fin r) (hi : 0 < degree i) :
   (∏ j, Nat.factorial (degree j)) *
@@ -141,7 +136,6 @@ namespace MetaMathlibExt
 /--
 [multinomial_eq_sum_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem multinomial_eq_sum_pred {r : ℕ} (degree : Fin r → ℕ)
   (hdegree : 0 < ∑ i, degree i) :
   Nat.multinomial Finset.univ degree =
@@ -168,7 +162,6 @@ namespace MetaMathlibExt
 /--
 [card_wordsOfContent_eq_multinomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 theorem card_wordsOfContent_eq_multinomial
   {r : ℕ}
   {degree : Fin r → ℕ} :
@@ -179,9 +172,9 @@ theorem card_wordsOfContent_eq_multinomial
   | h n ih =>
     by_cases hn0 : n = 0
     · have hdegree : degree = fun _ => 0 := by
-      funext i
-      exact ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => Nat.zero_le _).mp
-        (hn.trans hn0)) i (Finset.mem_univ i)
+        funext i
+        exact ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => Nat.zero_le _).mp
+          (hn.trans hn0)) i (Finset.mem_univ i)
       subst degree
       have hcard : Fintype.card (WordsOfContent (fun _ : Fin r => 0)) = 1 := by
         apply Fintype.card_eq_one_iff.mpr
@@ -208,7 +201,6 @@ namespace MetaMathlibExt
 /--
 [card_primitiveWords_eq_mul_lyndonWords](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem card_primitiveWords_eq_mul_lyndonWords {r : ℕ}
   (degree : Fin r → ℕ) :
   Fintype.card (PrimitiveWordsOfContent degree) =
@@ -223,7 +215,6 @@ namespace MetaMathlibExt
 /--
 [card_words_eq_sum_primitive](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem card_words_eq_sum_primitive {r : ℕ} (degree : Fin r → ℕ)
   (hdegree : 0 < ∑ i, degree i) :
   Fintype.card (WordsOfContent degree) =
@@ -241,7 +232,6 @@ namespace MetaMathlibExt
 /--
 [wittGcd_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem wittGcd_div {r : ℕ} (degree : Fin r → ℕ) {k : ℕ}
   (hk : k ∣ Finset.univ.gcd degree) :
   Finset.univ.gcd (fun i => degree i / k) = Finset.univ.gcd degree / k := by
@@ -267,7 +257,6 @@ namespace MetaMathlibExt
 /--
 [wittSum_div_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem wittSum_div_pos {r : ℕ} (degree : Fin r → ℕ)
   (hdegree : 0 < ∑ i, degree i) {k : ℕ} (hk0 : 0 < k)
   (hk : ∀ i, k ∣ degree i) : 0 < ∑ i, degree i / k := by
@@ -280,7 +269,6 @@ end MetaMathlibExt
 /--
 [wittWordContent_append](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem wittWordContent_append_eq
   {r : ℕ}
   {u v : List (Fin r)} :
@@ -292,7 +280,6 @@ private theorem wittWordContent_append_eq
 /--
 [wittWordContent_cons](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem wittWordContent_cons_eq
   {r : ℕ}
   {i : Fin r}
@@ -306,7 +293,6 @@ private theorem wittWordContent_cons_eq
 /--
 [sum_wittWordContent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem sum_wittWordContent_eq
   {r : ℕ}
   {w : List (Fin r)} :
@@ -318,7 +304,6 @@ private theorem sum_wittWordContent_eq
 /--
 [isPrimitiveWord_iff_nodup_cyclicPermutations](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem isPrimitiveWord_iff_nodup_cyclicPermutations_eq
   {w : List α} :
 -- imply
@@ -329,7 +314,6 @@ private theorem isPrimitiveWord_iff_nodup_cyclicPermutations_eq
 /--
 [rotate_ne_of_isPrimitiveWord](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem rotate_ne_of_isPrimitiveWord_eq
   {w : List α}
   {k : ℕ}
@@ -345,7 +329,6 @@ private theorem rotate_ne_of_isPrimitiveWord_eq
 /--
 [isPrimitiveWord_of_isLyndonWord](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem isPrimitiveWord_of_isLyndonWord_eq
   [LinearOrder α]
   {w : List α}
@@ -359,7 +342,6 @@ private theorem isPrimitiveWord_of_isLyndonWord_eq
 /--
 [card_lyndonWordsOfContent_eq_wittMultigradedValue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean)
 -/
-@[path]
 private theorem card_lyndonWordsOfContent_eq_wittMultigradedValue_eq
   {r : ℕ}
   {degree : Fin r → ℕ}

@@ -24,18 +24,18 @@ private lemma main
   (i : Fin s[0]) :
 -- imply
   let Xi : Tensor α (s.tail ++ [m, n]) := cast (by grind) (X[i]'(GtLength.of.GtLength (by simpa) X ⟨i, by grind⟩ (j := s'.length + 2)))
-  (X.tensordot Y)[i]'(GtLength.of.GtLength (by grind [broadcast_shape]) (X.tensordot Y) ⟨i, by grind [broadcast_shape]⟩ (j := s'.length + 2)) ≃ Xi.matmul (Y.reshape (s.tail.take (s.tail.length - s'.length) ++ s' ++ [n, k]) (by simp)) (by grind) := by
+  (X.tensordot Y)[i]'(GtLength.of.GtLength (by grind [List.broadcast_shape]) (X.tensordot Y) ⟨i, by grind [List.broadcast_shape]⟩ (j := s'.length + 2)) ≃ Xi.matmul (Y.reshape (s.tail.take (s.tail.length - s'.length) ++ s' ++ [n, k]) (by simp)) (by grind) := by
 -- proof
   simp only [GetElem.getElem]
   have := Tensordot.as.Matmul.of.GtLengthS h X Y
   have := Eq_Cast.of.SEq this
   rw [this]
-  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind [broadcast_shape]⟩)]
+  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind [List.broadcast_shape]⟩)]
   ·
     simp
     apply SEqCast.of.SEq.Eq
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs
       repeat omega
       simp
@@ -72,7 +72,7 @@ private lemma main
           ·
             rfl
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs
     repeat omega
     simp
@@ -82,7 +82,7 @@ private lemma main
     apply Append.of.Eq
     simp
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
 
 @[path]
 private lemma ndarray
@@ -95,11 +95,11 @@ private lemma ndarray
   (i : Fin s[0]) :
 -- imply
   let Xi : NDArray α (s.tail ++ [m, n]) := cast (by grind) (X[i]'(GtLength.of.GtLength.ndarray (by simpa) X ⟨i, by grind⟩ (j := s'.length + 2)))
-  (X.tensordot Y)[i]'(GtLength.of.GtLength.ndarray (by grind [broadcast_shape]) (X.tensordot Y) ⟨i, by grind [broadcast_shape]⟩ (j := s'.length + 2)) ≃ Xi.matmul (Y.reshape (s.tail.take (s.tail.length - s'.length) ++ s' ++ [n, k]) (by simp)) (by grind) := by
+  (X.tensordot Y)[i]'(GtLength.of.GtLength.ndarray (by grind [List.broadcast_shape]) (X.tensordot Y) ⟨i, by grind [List.broadcast_shape]⟩ (j := s'.length + 2)) ≃ Xi.matmul (Y.reshape (s.tail.take (s.tail.length - s'.length) ++ s' ++ [n, k]) (by simp)) (by grind) := by
 -- proof
   simp only [GetElem.getElem]
   have h_tm := Tensordot.as.Matmul.of.GtLengthS.ndarray h X Y
-  have h_get_t := GtLength.of.GtLength.ndarray (by grind [broadcast_shape]) (X.tensordot Y) ⟨i, by grind [broadcast_shape]⟩ (j := s'.length + 2)
+  have h_get_t := GtLength.of.GtLength.ndarray (by grind [List.broadcast_shape]) (X.tensordot Y) ⟨i, by grind [List.broadcast_shape]⟩ (j := s'.length + 2)
   have h1 := SEqGetS.of.SEq.GtLength.ndarray h_get_t h_tm (i := i.val)
   simp only [GetElem.getElem] at h1
   apply h1.trans

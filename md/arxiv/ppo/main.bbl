@@ -76,11 +76,6 @@ Xuezhe Ma and Eduard Hovy.
 \newblock In {\em Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (ACL)}, pages 1064--1074, 2016.
 \newblock arXiv:1603.01354.
 
-\bibitem{lemma_repo}
-math proof.
-\newblock lemma: machine-checked tensor calculus.
-\newblock \url{https://github.com/math-proof/lemma}, 2026.
-
 \bibitem{mathlib}
 {Mathlib community}.
 \newblock The {Lean} mathematical library.
@@ -204,7 +199,6 @@ Sam Wiseman and Alexander~M. Rush.
 Shangtong Zhang.
 \newblock {rl-theory-in-lean}: \texttt{RLTheory/\allowbreak{}Algorithm/\allowbreak{}PolicyGradient.lean}, commit \texttt{2a9d01a}.
 \newblock GitHub, 30 March 2026, \url{https://github.com/ShangtongZhang/rl-theory-in-lean/commit/2a9d01a236961b1c9bc451a8926346364fc66e7f}, 2026.
-\newblock Experimental, largely machine-generated development (commits co-authored with an AI assistant), committed in March 2026 and later withdrawn from the project's main branch; still accessible at this commit.
 
 \bibitem{ziegler2019finetuning}
 Daniel~M. Ziegler, Nisan Stiennon, Jeffrey Wu, Tom~B. Brown, Alec Radford, Dario Amodei, Paul Christiano, and Geoffrey Irving.

@@ -124,10 +124,10 @@ private lemma main
   [NeZero (d : ℕ)]
   {n l u : ℕ}
 -- given
-  (h_pos : 0 < ((𝟙[n, n] : ℝ ^ [n, n]).band_part l u d).sum₁)
-  (A : ℝ ^ [n, n]) :
+  (h_pos : 0 < ((𝟙[n, n] : ℝ ^ (n × n)).band_part l u d).sum₁)
+  (A : ℝ ^ (n × n)) :
 -- imply
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     A.exp.band_part l u d / (([i < n] A[i][((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d:(n ⊓ ((i : ℕ) + u + 1) : ℕ):d].exp.sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ := by
 -- proof
@@ -229,13 +229,13 @@ private lemma main
       omega
     ·
       exact Int.dvd_of_emod_eq_zero (hbound2 i)
-  let Ξ : Bool ^ [n, n] := Matrix.of fun p q =>
+  let Ξ : Bool ^ (n × n) := Matrix.of fun p q =>
     decide (-(l : ℤ) ≤ (q : ℤ) - p ∧ (q : ℤ) - p ≤ u ∧ (d : ℤ) ∣ (q : ℤ) - p + l)
   have hΞ : ∀ p : Fin n, ∃ q : Fin n, Ξ[p][q] := by
     intro p
     obtain ⟨q, hq⟩ := hne p
     exact ⟨q, decide_eq_true hq⟩
-  have hM : (𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d = (Ξ : ℝ* ^ [n, n]) := by
+  have hM : (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d = (Ξ : ℝ* ^ (n × n)) := by
     ext p q
     simp only [Ξ, BandPart.eq.Stack_IteAnd_And_Dvd_AddSub, Matrix.of_apply]
     split
@@ -249,7 +249,7 @@ private lemma main
       simp
   rw [hM]
   refine (XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get A hΞ i j).trans (XEq.of.Eq ?_)
-  let E : ℝ ^ [n, n] := Matrix.of fun (p : Fin n) (q : Fin n) =>
+  let E : ℝ ^ (n × n) := Matrix.of fun (p : Fin n) (q : Fin n) =>
     if -(l : ℤ) ≤ (q : ℤ) - (p : ℤ) ∧
         (q : ℤ) - (p : ℤ) ≤ (u : ℤ) ∧
         (d : ℤ) ∣ (q : ℤ) - (p : ℤ) + (l : ℤ) then

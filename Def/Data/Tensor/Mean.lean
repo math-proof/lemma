@@ -1,6 +1,10 @@
 module
 
-public import Def.Data.Tensor.Sum
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
+public import Def.Data.Vector.Basic.Part2
+public import Init.Data.List.Nat.Prod
+public import Def.Tensor.Tensor_EraseIdx.Nat
 public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
 public import Instance.Data.Vector.Vector

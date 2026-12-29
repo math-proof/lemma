@@ -35,7 +35,7 @@ variable (R : Type) [CommRing R]
 /-- The continuous inclusion `A ↪ X` of a subset `A ⊆ X` as a morphism in `TopCat`,
 given by the subtype valuation map. -/
 def subtypeIncl (X : TopCat.{0}) (A : Set X) : TopCat.of A ⟶ X :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
 
 /-- The chain map `S_*(A; R) → S_*(X; R)` induced by the inclusion of a
 subspace `A ⊆ X` into `X`. -/

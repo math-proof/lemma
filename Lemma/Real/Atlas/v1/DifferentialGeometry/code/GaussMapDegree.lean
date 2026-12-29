@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Notation.Algebra.Power
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part2
@@ -229,8 +229,8 @@ public abbrev GaussMapDegree.det_jacobian_formula_geometric_target
 @[path]
 private lemma main
   {n : ℕ}
-  {H : ℝ ^ [n, n]}
-  {A : ℝ ^ [(n + 1), n]}
+  {H : ℝ ^ (n × n)}
+  {A : ℝ ^ ((n + 1) × n)}
   {ν : Fin (n + 1) → ℝ} :
 -- imply
   (augmentedMatrix (A * H) ν).det = H.det * (augmentedMatrix A ν).det :=
@@ -243,9 +243,9 @@ private lemma main
 @[path]
 private lemma det_jacobian_formula_path
   {n : ℕ}
-  {D_f D_φf : ℝ ^ [(n + 1), n]}
+  {D_f D_φf : ℝ ^ ((n + 1) × n)}
   {ν_tilde : Fin (n + 1) → ℝ}
-  {H : ℝ ^ [n, n]}
+  {H : ℝ ^ (n × n)}
 -- given
   (h_chain : D_f * H = D_φf)
   (h_Gpos : 0 < (augmentedMatrix D_f ν_tilde).det)
@@ -277,7 +277,7 @@ private lemma chain_rule_matrices_path
 @[path]
 private lemma det_augmented_sq_of_orthonormal_last_col_path
   {n : ℕ}
-  {A : ℝ ^ [(n + 1), n]}
+  {A : ℝ ^ ((n + 1) × n)}
   {ν : Fin (n + 1) → ℝ}
 -- given
   (h_orth : ∀ j : Fin n, ∑ i : Fin (n + 1), A i j * ν[i] = 0)

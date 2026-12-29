@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Nullstellensatz
-public import Instance.v1.Atlas.ArithmeticGeometry.code.AffineVarieties.Part2
+public import Instance.CommRing.AffineCoordinateRing
+public import Instance.CommRing.AffineCoordinateRingBar
 
 
 public section

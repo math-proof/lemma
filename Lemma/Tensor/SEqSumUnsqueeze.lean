@@ -9,7 +9,9 @@ import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.GetSum.eq.SumMapGet
 import Lemma.Vector.SplitAt.eq.UnflattenCast
 import Lemma.Vector.Sum.eq.Head.of.Eq_1
-open List Nat Tensor Vector
+import Lemma.Set.In_CartesianProduct.is.EqLengthS.All_LtGetS
+import Lemma.Tensor.EqData0'0
+open List Nat Set Tensor Vector
 
 
 @[path]
@@ -137,4 +139,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-22
--- updated on 2026-12-19
+-- updated on 2026-12-28

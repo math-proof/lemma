@@ -1,15 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.EllipticCurves.code.ComplexTorus
+module
+public import Def.v1.Atlas.EllipticCurves.code.ComplexTorus
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Complex ComplexLattice ComplexTorus
 
-
-namespace ComplexTorus
 
 /--
 [proj_eq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ComplexTorus.lean)
 -/
-lemma proj_eq_iff
+@[path]
+private lemma main
   {L : ComplexLattice}
   {z w : ℂ} :
 -- imply
@@ -17,8 +17,11 @@ lemma proj_eq_iff
 -- proof
   QuotientAddGroup.mk'_eq_mk' L.toAddSubgroup
 
-end ComplexTorus
+/--
+[proj_eq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ComplexTorus.lean)
+-/
+public abbrev ComplexTorus.proj_eq_iff := @_root_.main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-23
+-- updated on 2026-12-29

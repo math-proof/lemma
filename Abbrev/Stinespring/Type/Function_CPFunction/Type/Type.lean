@@ -1,5 +1,16 @@
 module
-public import Instance.Analysis.CStarAlgebra.Stinespring.Part2
+public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Abbrev.Analysis.CStarAlgebra.Stinespring
+public import Instance.SeminormedAddCommGroup.StinespringPre
+public import Instance.InnerProductSpace.Complex.StinespringPre
 @[expose] public section
 
 

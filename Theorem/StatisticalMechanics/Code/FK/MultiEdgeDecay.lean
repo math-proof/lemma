@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part3
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreCarrier
 public import Def.StatisticalMechanics.Code.FK.MultiEdgeDecay
@@ -31,7 +34,7 @@ variable {d : ℕ}
 
 
 theorem med_boxMultiOpenEvent_eq (N : ℕ) (t : Finset (Sym2 (boxVerts d N))) :
-    cdc_boxMultiOpenEvent N t = med_genericMultiOpenEvent t := rfl
+    cdc_boxMultiOpenEvent N t = med_genericMultiOpenEvent t := by rfl
 
 
 theorem med_genericMultiOpenEvent_increasing {V : Type*} (t : Finset (Sym2 V)) :

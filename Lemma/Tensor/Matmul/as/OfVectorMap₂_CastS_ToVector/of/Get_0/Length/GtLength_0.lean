@@ -33,7 +33,7 @@ private lemma main
     simp
     apply SEqCast.of.SEq.Eq
     ·
-      simp [Tensor.broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h1 h2
       ·
         simp
@@ -108,14 +108,14 @@ private lemma ndarray
     subst s'₀
     let Xs : Fin s₀ → NDArray α (s ++ [m, n]) := X.toVector
     let Ys : Fin s₀ → NDArray α (s' ++ [n, k]) := Y.toVector
-    let f (X : NDArray α (s ++ [m, n])) (Y : NDArray α (s' ++ [n, k])) : NDArray α (broadcast_shape s s' ++ [m, k]) :=
+    let f (X : NDArray α (s ++ [m, n])) (Y : NDArray α (s' ++ [n, k])) : NDArray α (List.broadcast_shape s s' ++ [m, k]) :=
       NDArray.matmul X Y (by simpa using h_length)
     change (X.matmul Y (by grind)) ≃ NDArray.OfVector (Function.map₂ Xs f Ys)
     conv_lhs => unfold NDArray.matmul
     simp (config := { zeta := false })
     apply SEqCast.of.SEq.Eq
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h1 h2
       ·
         simp
@@ -152,7 +152,7 @@ private lemma ndarray
       apply SEq.of.All_SEqGetS.Eq.GtLength_0.ndarray (h_s := by simp) (h := by simp)
       intro t
       apply Bool.SEq.of.Eq
-      let v (i : Fin (s₀ ⊔ s₀)) : NDArray α (broadcast_shape s s' ++ [m, k]) :=
+      let v (i : Fin (s₀ ⊔ s₀)) : NDArray α (List.broadcast_shape s s' ++ [m, k]) :=
         (X_1.get (Fin.cast (by simp [NDArray.length]) i)).matmul
           (Y_1.get (Fin.cast (by simp [NDArray.length]) i)) (by simpa using h_length)
       have hgA := GetOfVector.eq.Get.ndarray (v := v) (i := ⟨t.val, by simpa using t.isLt⟩)

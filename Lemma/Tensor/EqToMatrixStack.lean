@@ -40,7 +40,7 @@ private lemma ndarray
     rw [Nat.add_comm, Nat.mul_comm i.val n, Nat.add_mul_mod_self_left j.val n i.val,
       Nat.mod_eq_of_lt hj]
   simp only [NDArray.toMatrix]
-  simp only [NDArray.Stack]
+  simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
   simp only [List.prod_cons, List.prod_nil, mul_one, Nat.mod_one, Nat.div_one]
   simp only [hdiv, hmod]
   fin_cases k
@@ -48,4 +48,4 @@ private lemma ndarray
 
 
 -- created on 2019-10-16
--- updated on 2026-12-14
+-- updated on 2026-12-28

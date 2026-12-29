@@ -1,5 +1,5 @@
 module
-public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
+public import Lemma.Measure.Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum
 public import Notation.Analysis.Real.Numbers
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open scoped ENNReal

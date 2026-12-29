@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerPairWitnessClose.Part4
 public import Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close
 open Finset MeasureTheory
@@ -24,7 +25,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma swapGlue_apply (S : α → Bool) (ω τ : ConfigSpace α) (a : α) :
-    swapGlue S ω τ a = if S a then τ a else ω a := rfl
+    swapGlue S ω τ a = if S a then τ a else ω a := by rfl
 
 omit [DecidableEq α] in
 

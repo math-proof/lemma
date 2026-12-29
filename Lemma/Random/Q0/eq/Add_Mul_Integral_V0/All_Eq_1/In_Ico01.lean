@@ -1,7 +1,7 @@
 import Theorem.Probability.CondExpectation
 import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
@@ -31,7 +31,7 @@ private lemma avg_Kf_clip
   induction j generalizing sₜ with
   | zero =>
     have e :=
-      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+      Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ sₜ
     simpa [clipf, Model.Kf, Model.Wkd, Model.rkd, smul_eq_mul] using e
   | succ j ih =>
@@ -69,7 +69,7 @@ private lemma avg_Kf_clip
       funext z
       exact hpt z
     rw [hfun]
-    refine (Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    refine (Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M) hfw hCw θ sₜ).trans ?_
     simp only [Model.Wkd, smul_eq_mul]
     congr 1
@@ -161,7 +161,7 @@ private lemma joint_disint
       else 0 := by
     intro y
     have e :=
-      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+      Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
         (M := M) hf hCf θ y
     rw [e]
     have hρ : ∀ u', ∫ ρ, ι (ρ, y, u') * g (ρ, y, u') ∂(M.reward (y, u')) =

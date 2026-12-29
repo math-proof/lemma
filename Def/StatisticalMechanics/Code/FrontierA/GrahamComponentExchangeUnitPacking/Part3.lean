@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeSupportTag.Part2
-public import Instance.StatisticalMechanics.Code.FrontierA.GrahamComponentExchangeUnitPacking.Part2
+public import Instance.Fintype.RightRowDataIndexFiber
 open Finset
 
 

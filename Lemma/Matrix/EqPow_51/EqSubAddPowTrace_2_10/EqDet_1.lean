@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Notation.Algebra.Power
 open Polynomial
 
@@ -10,7 +10,7 @@ open Polynomial
 
 private lemma pow_five_aux
   [CommRing R]
-  {g : R ^ [2, 2]}
+  {g : R ^ (2 × 2)}
 -- given
   (h_det : g.det = 1)
   (h_t : g.trace² + g.trace - 1 = 0) :
@@ -39,7 +39,7 @@ private lemma pow_five_aux
 @[path]
 private lemma main
   [CommRing R]
-  {g : R ^ [2, 2]}
+  {g : R ^ (2 × 2)}
 -- given
   (h_det : g.det = 1)
   (h_t : g.trace² + g.trace - 1 = 0) :

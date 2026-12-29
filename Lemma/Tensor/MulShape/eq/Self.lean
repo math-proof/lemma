@@ -7,9 +7,9 @@ private lemma main
 -- given
   (s : List ℕ) :
 -- imply
-  mul_shape s s = s := by
+  List.mul_shape s s = s := by
 -- proof
-  simp [mul_shape, Pad1Length.eq.Self]
+  simp [List.mul_shape, Pad1Length.eq.Self]
 
 
 -- created on 2026-10-07

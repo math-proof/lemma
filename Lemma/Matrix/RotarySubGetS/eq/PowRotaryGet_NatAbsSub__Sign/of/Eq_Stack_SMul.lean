@@ -17,7 +17,7 @@ The interleaved counterpart is
 private lemma main
   {n d : ℕ}
   {τ : Fin d → ℝ}
-  {θ : ℝ ^ [n, d]}
+  {θ : ℝ ^ (n × d)}
   {i j : Fin n}
 -- given
   (hθ : θ = [i < n] ((i : ℝ) • τ)) :

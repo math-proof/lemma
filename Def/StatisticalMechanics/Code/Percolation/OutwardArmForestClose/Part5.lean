@@ -10,7 +10,8 @@ public import Theorem.StatisticalMechanics.Code.Percolation.DisjointArmEndsProve
 public import Theorem.StatisticalMechanics.Code.Percolation.SpanningTreeArmClose.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.BKForestLib.Part6
 public import Theorem.StatisticalMechanics.Code.Percolation.ForestLeafDisjointClose.Part2
-public import Instance.StatisticalMechanics.Code.Percolation.OutwardArmForestClose.Part2
+public import Instance.DecidableRel.Adj
+public import Instance.DecidableRel.AdjOaf_cutGraph_0
 open Set SimpleGraph Finset
 open scoped BigOperators
 open StatMech.Lattice StatMech.ConfigSpace

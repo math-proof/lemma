@@ -23,6 +23,8 @@ export class LeanIte extends LeanArgs {
     }
 
     get stack_priority() {
+        // Keep the pattern assignment inside the condition of `if let … := … then`.
+        if (!this.then && this.if?.firstToken()?.text === 'let') return L.LeanAssign.input_priority - 1;
         return 23;
     }
 
@@ -139,6 +141,13 @@ export class LeanIte extends LeanArgs {
 
     insert_newline(caret, newline_count, indent, next) {
         if (caret === this.then) {
+            if (caret instanceof L.LeanCaret && this.if instanceof L.LeanAssign && indent > this.indent) {
+                caret.indent = indent;
+                caret.stampFollowingLine(newline_count - 1);
+                this.then = new L.LeanStatements([caret], indent, caret.level);
+                this.not_inline();
+                return caret;
+            }
             if (indent <= this.indent && next !== 'else' && !(caret instanceof L.LeanCaret))
                 return super.insert_newline(caret, newline_count, indent, next);
             if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.LeanLet || next === 'else')

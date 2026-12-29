@@ -15,7 +15,6 @@ namespace WalkCountFormula
 /--
 [liftU_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftU_single
   {lam : YoungDiagram}
   {c : ℤ} :
@@ -31,7 +30,6 @@ namespace WalkCountFormula
 /--
 [liftD_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftD_single
   {lam : YoungDiagram}
   {c : ℤ} :
@@ -47,13 +45,12 @@ namespace WalkCountFormula
 /--
 [liftU_single_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftU_single_one
   {lam : YoungDiagram} :
 -- imply
   liftU (Finsupp.single lam 1) = YoungDiagram.raisingOp lam := by
 -- proof
-  simp
+  simpa using (liftU_single (lam := lam) (c := 1))
 
 end WalkCountFormula
 
@@ -62,13 +59,12 @@ namespace WalkCountFormula
 /--
 [liftD_single_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftD_single_one
   {lam : YoungDiagram} :
 -- imply
   liftD (Finsupp.single lam 1) = YoungDiagram.loweringOp lam := by
 -- proof
-  simp
+  simpa using (liftD_single (lam := lam) (c := 1))
 
 end WalkCountFormula
 
@@ -77,8 +73,7 @@ namespace WalkCountFormula
 /--
 [bot_colLen_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
-public theorem bot_colLen_zero
+public theorem bot_colLen_zero :
 -- imply
   (⊥ : YoungDiagram).colLen 0 = 0 := by
 -- proof
@@ -95,8 +90,7 @@ namespace WalkCountFormula
 /--
 [removableRows_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
-public theorem removableRows_bot
+public theorem removableRows_bot :
 -- imply
   YoungDiagram.removableRows ⊥ = ∅ := by
 -- proof
@@ -109,8 +103,7 @@ namespace WalkCountFormula
 /--
 [coversDown_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
-public theorem coversDown_bot
+public theorem coversDown_bot :
 -- imply
   YoungDiagram.coversDown ⊥ = ∅ := by
 -- proof
@@ -123,8 +116,7 @@ namespace WalkCountFormula
 /--
 [loweringOp_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
-public theorem loweringOp_bot
+public theorem loweringOp_bot :
 -- imply
   YoungDiagram.loweringOp ⊥ = 0 := by
 -- proof
@@ -137,8 +129,7 @@ namespace WalkCountFormula
 /--
 [liftD_emptyBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
-public theorem liftD_emptyBasis
+public theorem liftD_emptyBasis :
 -- imply
   liftD emptyBasis = 0 := by
 -- proof
@@ -151,8 +142,7 @@ namespace WalkCountFormula
 /--
 [iterU_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
-public theorem iterU_zero
+public theorem iterU_zero :
 -- imply
   iterU 0 = LinearMap.id := by
 -- proof
@@ -167,7 +157,6 @@ namespace WalkCountFormula
 /--
 [iterU_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem iterU_succ
   {n : ℕ} :
 -- imply
@@ -183,7 +172,6 @@ namespace WalkCountFormula
 /--
 [raisingOp_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem raisingOp_apply
   {ν mu : YoungDiagram} :
 -- imply
@@ -201,7 +189,6 @@ namespace WalkCountFormula
 /--
 [loweringOp_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem loweringOp_apply
   {σ mu : YoungDiagram} :
 -- imply
@@ -219,7 +206,6 @@ namespace WalkCountFormula
 /--
 [liftD_raisingOp_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftD_raisingOp_apply
   {lam mu : YoungDiagram} :
 -- imply
@@ -235,7 +221,6 @@ namespace WalkCountFormula
 /--
 [liftU_loweringOp_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftU_loweringOp_apply
   {lam mu : YoungDiagram} :
 -- imply
@@ -251,7 +236,6 @@ namespace WalkCountFormula
 /--
 [DU_apply_eq_DUCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem DU_apply_eq_DUCoeff
   {lam mu : YoungDiagram} :
 -- imply
@@ -268,7 +252,6 @@ namespace WalkCountFormula
 /--
 [UD_apply_eq_UDCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem UD_apply_eq_UDCoeff
   {lam mu : YoungDiagram} :
 -- imply
@@ -285,7 +268,6 @@ namespace WalkCountFormula
 /--
 [liftD_comp_liftU_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftD_comp_liftU_sub
   {f : YoungDiagram →₀ ℤ} :
 -- imply
@@ -306,7 +288,8 @@ public theorem liftD_comp_liftU_sub
     simp only [Finsupp.sub_apply, Finsupp.single_apply]
     rw [liftD_raisingOp_apply, liftU_loweringOp_apply,
       DU_apply_eq_DUCoeff, UD_apply_eq_UDCoeff]
-    have h := YoungDiagram.young_commutation_coeff a mu
+    have h := YoungDiagram.YoungDiagram.YoungDiagram.young_commutation_coeff
+      (lam := a) (mu := mu)
     split_ifs with heq
     · subst heq; simp only [ite_true] at h; linarith
     · rw [if_neg heq] at h; linarith
@@ -318,7 +301,6 @@ namespace WalkCountFormula
 /--
 [iterU_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem iterU_succ'
   {n : ℕ} :
 -- imply
@@ -334,13 +316,12 @@ namespace WalkCountFormula
 /--
 [liftD_liftU_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftD_liftU_eq
   {f : YoungDiagram →₀ ℤ} :
 -- imply
   liftD (liftU f) = liftU (liftD f) + f := by
 -- proof
-  have h := liftD_comp_liftU_sub f
+  have h := liftD_comp_liftU_sub (f := f)
   rw [sub_eq_iff_eq_add] at h
   rwa [add_comm] at h
 
@@ -351,7 +332,6 @@ namespace WalkCountFormula
 /--
 [liftD_iterU_emptyBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountOps.lean)
 -/
-@[path]
 public theorem liftD_iterU_emptyBasis
   {k : ℕ} :
 -- imply

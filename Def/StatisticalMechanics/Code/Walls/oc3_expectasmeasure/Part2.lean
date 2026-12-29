@@ -10,7 +10,7 @@ set_option linter.style.longLine false
 set_option linter.unusedSectionVars false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Walls/oc3_expectasmeasure.lean -/
 /-

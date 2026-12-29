@@ -4,7 +4,10 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.SeparableClosure
-public import Instance.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part5
+public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part3
+public import Instance.Zero.ContCrossedHom
+public import Instance.Add.ContCrossedHom
+public import Instance.Neg.ContCrossedHom
 open groupCohomology
 
 

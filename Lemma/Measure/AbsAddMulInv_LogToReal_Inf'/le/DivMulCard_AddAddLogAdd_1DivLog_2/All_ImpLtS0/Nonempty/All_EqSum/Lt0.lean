@@ -1,5 +1,5 @@
 module
-public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
+public import Lemma.Measure.Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum
 public import Lemma.Finset.AbsAddMulInv_LogSum_MulMultinomialUniv_Prod_Pow.le.DivMulCard_AddAddLogAdd_1DivLog_2.All_ImpLtS0.Nonempty.All_EqSum.Lt0
 open ENNReal Fin Finset MeasureTheory Real Measure
 
@@ -56,7 +56,7 @@ private lemma measure_union
   rw [measure_biUnion_finset (pairwise_empiricalSet n s) (fun c _ => (empiricalSet n c).measurableSet)]
   refine sum_congr rfl fun c hc => ?_
   rw [empiricalSet_eq n c]
-  apply ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum (h_s c hc) μ
+  apply Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum (h_s c hc) μ
 
 private lemma mass_ne_top
   [Fintype α] [DecidableEq α]

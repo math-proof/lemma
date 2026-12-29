@@ -1,7 +1,8 @@
+import Lemma.Tensor.EqToMatrixStack
 import Lemma.Tensor.Det.eq.DetToMatrix
 import Lemma.Tensor.EqGetStack
 import Lemma.Tensor.Pow.eq.TensorListPow
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Tensor
 
 
@@ -33,19 +34,19 @@ private lemma det_ite
       intro hx
       exact False.elim (hx (Finset.mem_univ (0 : Fin 1)))
   have hM : (fun i j : Fin n => if i = j then (0 : γ) else 1) =
-      J - (1 : γ ^ [n, n]) := by
+      J - (1 : γ ^ (n × n)) := by
     ext i j
     rw [Matrix.sub_apply, hJ i j, Matrix.one_apply]
     split_ifs <;> simp
   rw [hM]
-  have hneg : J - (1 : γ ^ [n, n]) =
-      - ((1 : γ ^ [n, n]) - J) := by
+  have hneg : J - (1 : γ ^ (n × n)) =
+      - ((1 : γ ^ (n × n)) - J) := by
     ext i j
     simp only [Matrix.sub_apply, Matrix.neg_apply, Matrix.one_apply, hJ i j]
     ring
   rw [hneg, Matrix.det_neg]
   rw [Matrix.det_one_sub_mul_comm (A := Matrix.replicateCol (Fin 1) u) (B := Matrix.replicateRow (Fin 1) u)]
-  have h1 : Matrix.det ((1 : γ ^ [1, 1]) - Matrix.replicateRow (Fin 1) u * Matrix.replicateCol (Fin 1) u) =
+  have h1 : Matrix.det ((1 : γ ^ (1 × 1)) - Matrix.replicateRow (Fin 1) u * Matrix.replicateCol (Fin 1) u) =
       1 - (n : γ) := by
     simp [Matrix.replicateRow_mul_replicateCol_apply, dotProduct, u, Finset.sum_const]
   rw [h1]
@@ -110,23 +111,7 @@ private lemma ndarray
   let X : NDArray β [n, n] :=
     [i : n] [j : n] (if i = j then (0 : β) else 1 : NDArray β [])
   have hM : X.toMatrix = fun i j : Fin n => if i = j then (0 : NDArray β []) else 1 := by
-    funext i j
-    apply ndarray_data_injective
-    funext k
-    simp only [NDArray.toMatrix]
-    have hn : n > 0 := h
-    have hi : i.val < n := i.isLt
-    have hj : j.val < n := j.isLt
-    have hdiv : (i.val * n + j.val) / n = i.val := by
-      rw [Nat.add_comm, Nat.mul_comm i.val n, Nat.add_mul_div_left j.val i.val hn,
-        Nat.div_eq_of_lt hj, Nat.zero_add]
-    have hmod : (i.val * n + j.val) % n = j.val := by
-      rw [Nat.add_comm, Nat.mul_comm i.val n, Nat.add_mul_mod_self_left j.val n i.val,
-        Nat.mod_eq_of_lt hj]
-    dsimp only [X, NDArray.Stack]
-    simp only [List.prod_cons, List.prod_nil, mul_one, Nat.mod_one, Nat.div_one]
-    simp only [hdiv, hmod]
-    split_ifs <;> rfl
+    exact Tensor.EqToMatrixStack.ndarray (fun i j : Fin n => if i = j then (0 : NDArray β []) else 1)
   have hdet := det_ite (γ := NDArray β []) (n := n) (h := h)
   rw [Det.eq.DetToMatrix.ndarray X, hM, hdet]
   have hneg1 : (-1 : NDArray β []) = ↑(-1 : β) := by
@@ -144,4 +129,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-12
--- updated on 2026-12-14
+-- updated on 2026-12-28

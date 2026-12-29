@@ -15,7 +15,7 @@ private lemma main
   (p : Fin n → Fin n → Bool)
   (i j : Fin n) :
 -- imply
-  let mask : Tensor α [n, n] := [i < n] [j < n] (Bool.toNat (p i j))
+  let mask : Tensor α [n, n] := [i < n] [j < n] ((p i j).toNat)
   ((mask - 1).get i).get j = if p i j then
     0
   else -1 := by
@@ -46,14 +46,14 @@ private lemma ndarray
   (p : Fin n → Fin n → Bool)
   (i j : Fin n) :
 -- imply
-  let mask : NDArray α [n, n] := [i : n] [j : n] (Bool.toNat (p i j))
+  let mask : NDArray α [n, n] := [i : n] [j : n] ((p i j).toNat)
   ((mask - 1).get i).get j = if p i j then
     0
   else -1 := by
 -- proof
   intro mask
   subst mask
-  change (((([i : n] [j : n] (Bool.toNat (p i j)) : NDArray α [n, n]) - (1 : NDArray α [n, n])).get i).get j =
+  change (((([i : n] [j : n] ((p i j).toNat) : NDArray α [n, n]) - (1 : NDArray α [n, n])).get i).get j =
     if p i j then (0 : NDArray α []) else -1)
   have hsub (s : List ℕ) (A B : NDArray α s) : (A - B).data = fun k => A.data k - B.data k := rfl
   have hone : (1 : NDArray α [n, n]).data = fun _ => (1 : α) := rfl
@@ -74,7 +74,7 @@ private lemma ndarray
       apply Fin.ext
       exact Nat.lt_one_iff.mp (by simpa [List.tail_cons] using k.isLt)
     subst k
-    simp [hsub, NDArray.get, NDArray.Stack, List.tail_cons, List.prod_cons,
+    simp [hsub, NDArray.get, NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, List.tail_cons, List.prod_cons,
       List.prod_nil, hdiv, Nat.mod_eq_of_lt j.isLt, hone, hcast, h]
   ·
     apply congrArg NDArray.mk
@@ -83,9 +83,9 @@ private lemma ndarray
       apply Fin.ext
       exact Nat.lt_one_iff.mp (by simpa [List.tail_cons] using k.isLt)
     subst k
-    simp [hsub, NDArray.get, NDArray.Stack, List.tail_cons, List.prod_cons,
+    simp [hsub, NDArray.get, NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, List.tail_cons, List.prod_cons,
       List.prod_nil, hdiv, Nat.mod_eq_of_lt j.isLt, hone, hone0, hcast, h]
 
 
 -- created on 2025-12-23
--- updated on 2026-12-22
+-- updated on 2026-12-28

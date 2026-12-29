@@ -1,4 +1,4 @@
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Finset
 
 
@@ -27,7 +27,7 @@ private lemma main
       ‖G p.1 * g p.2‖ ≤ C₀ * C := fun p => by
     rw [norm_mul]
     exact mul_le_mul (h₁ _) (h₃ _) (norm_nonneg _) ((norm_nonneg _).trans (h₁ p.1))
-  rw [Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable (M := M)
+  rw [Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable (M := M)
     ((h₀.comp_measurable measurable_fst).mul (h₂.comp_measurable measurable_snd)) (n := n)
     (φ := fun p => G p.1 * g p.2) hbound (C := C₀ * C) θ]
   simp_rw [integral_const_mul]

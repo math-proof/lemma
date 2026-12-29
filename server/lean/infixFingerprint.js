@@ -262,6 +262,9 @@ function infix(json) {
     return { text: `${group(lhs)} ${op} ${rhs.prec === prec ? rhs.text : group(rhs)}`, prec };
   }
   const infixOp = binderProduct ? undefined : INFIX[head];
+  // Lean_times flattens right-associated products, including NDArray axes.
+  if (head === 'Prod' && infixOp && children.length > 2)
+    return children.reduceRight((right, left) => chain(infixOp, [left, right]));
   if (infixOp && children.length >= 2) return chain(infixOp, children);
   const prefix = PREFIX[head];
   if (prefix && children.length === 1) {

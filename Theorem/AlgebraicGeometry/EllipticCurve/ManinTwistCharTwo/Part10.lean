@@ -43,6 +43,45 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem eval_frobeniusTail (h k : F[X]) (x : F) (e : ℕ) :
+    (frobeniusTail h k e).eval x =
+      frobeniusValue (h.eval x) (k.eval x) e := by
+  induction e with
+  | zero => simp [frobeniusTail, frobeniusValue]
+  | succ e ih => simp [frobeniusTail, frobeniusValue, ih]
+
+private theorem eval_ordinaryU [Finite F] (W : WeierstrassCurve F) (x : F) :
+    (ordinaryU W).eval x =
+      x * frobeniusValue ((ordinaryH W).eval x) x
+        (charTwoExponent (F := F)) := by
+  simp only [ordinaryU, eval_mul, eval_X, eval_frobeniusTail]
+
+private theorem eval_ordinaryMinusOneNumerator [Finite F] [CharP F 2]
+    (W : WeierstrassCurve F) (x : F) :
+    (ordinaryMinusOneNumerator W).eval x =
+      x ^ 2 + x * frobeniusValue ((ordinaryH W).eval x) x
+        (charTwoExponent (F := F)) := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  have hxq : x ^ Nat.card F = x := by
+    rw [@Nat.card_eq_fintype_card F fintypeF]
+    exact FiniteField.pow_card x
+  have hx2q1 : x ^ (2 * Nat.card F + 1) = x ^ 3 := by
+    calc
+      x ^ (2 * Nat.card F + 1) = x ^ (2 * Nat.card F) * x := pow_succ _ _
+      _ = (x ^ Nat.card F) ^ 2 * x := by
+        rw [show 2 * Nat.card F = Nat.card F * 2 by omega, pow_mul]
+      _ = x ^ 3 := by rw [hxq]; ring
+  have hxq2 : x ^ (Nat.card F + 2) = x ^ 3 := by
+    rw [pow_add, hxq]
+    ring
+  have hxq1 : x ^ (Nat.card F + 1) = x ^ 2 := by
+    rw [pow_add, hxq]
+    ring
+  simp only [ordinaryMinusOneNumerator, eval_add, eval_pow, eval_X,
+    eval_ordinaryU, hx2q1, hxq2, hxq1]
+  have hcancel : x ^ 3 + x ^ 3 = 0 := CharTwo.add_self_eq_zero _
+  linear_combination hcancel
+
 lemma ordinaryMinusOneNumerator_ne_zero [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) : ordinaryMinusOneNumerator W ≠ 0 := by
   intro hzero

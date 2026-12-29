@@ -42,6 +42,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 noncomputable def crr_boxRColour (omega : ConfigSpace (Sym2 (Site 2))) (n : Int) :
     (crr_boxPlanar n).V → Bool := by
   classical

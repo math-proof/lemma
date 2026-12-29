@@ -1,4 +1,5 @@
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 import Def.Data.Tensor.Utils
 import Theorem.Data.Tensor.Functions
 

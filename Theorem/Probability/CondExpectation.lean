@@ -1,6 +1,9 @@
 module
 
-public import Syntax.Probability.Expectation.Elab
+public import Syntax.Term.Var
+public import Syntax.Term.Expect_Cond_AndEqS
+public import Syntax.Term.Expect_Cond_Joint
+public import Syntax.Term.Expect_Cond_Eq
 public import Theorem.Probability.JointRv.AsRV
 public import Theorem.Probability.SymbolicProbability
 open MeasureTheory ProbabilityTheory

@@ -1732,6 +1732,41 @@ export class LeanArgsNewLineSeparated extends LeanArgs {
 export class LeanArgsIndented extends LeanBinary {
     static { this.register(); }
 
+    // Rejoin continuation lines before assigning leaves or entering binders.
+    // Only copy the affected spine: constructors with existing children would
+    // reparent them and change subsequent reprinting and line accounting.
+    static joinTerms(left, right) {
+        const copy = (node, ...args) => {
+            const view = node.clone();
+            view.args = args;
+            return view;
+        };
+        const infix = n => n instanceof L.LeanBinaryBoolean || n instanceof L.LeanArithmetic ||
+            n instanceof L.LeanSetOperator;
+        if (left instanceof L.LeanCaret) return right;
+        if (left instanceof L.LeanFun && !left.is_match_lambda) {
+            const arrow = left.args[0];
+            if (arrow instanceof L.LeanRightarrow)
+                return copy(left, copy(arrow, arrow.lhs, LeanArgsIndented.joinTerms(arrow.rhs, right)));
+        }
+        // Application binds tighter than infix operators on either line.
+        // A trailing operator can also have an empty right operand.
+        if (infix(left) && (!infix(right) || left.stack_priority < right.constructor.input_priority))
+            return copy(left, left.lhs, LeanArgsIndented.joinTerms(left.rhs, right));
+        if (infix(right))
+            return copy(right, LeanArgsIndented.joinTerms(left, right.lhs), right.rhs);
+        const parts = n => n instanceof LeanArgsSpaceSeparated ? n.args : [n];
+        const application = new LeanArgsSpaceSeparated([], left.indent, left.level);
+        application.args = [...parts(left), ...parts(right)];
+        return application;
+    }
+
+    toJSON(ctx = { leaves: new Map() }) {
+        const lines = this.rhs instanceof LeanArgsNewLineSeparated ? this.rhs.args : [this.rhs];
+        const terms = lines.filter(n => !(n instanceof L.LeanCaret) && !n.is_comment());
+        return terms.reduce(LeanArgsIndented.joinTerms, this.lhs).toJSON(ctx);
+    }
+
     /**
      * Built while `currentLine` is still the line before the break
      * (`(\n  body`, `f\n  arg`). An empty left hole does not render, so the
@@ -1773,7 +1808,10 @@ export class LeanArgsIndented extends LeanBinary {
             this.rhs = new LeanArgsNewLineSeparated([caret], indent, caret.level);
             return this.rhs.push_newlines(newline_count);
         }
-        if (this.parent instanceof L.LeanAssign) {
+        // A dedent closes the continuation even when a low-precedence
+        // operator such as <| sits between it and the assignment.
+        if (this.parent instanceof L.LeanAssign ||
+            (this.rhs instanceof LeanArgsNewLineSeparated && indent < this.rhs.indent)) {
             return super.insert_newline(caret, newline_count, indent, next);
         }
         if ((this.parent instanceof L.LeanTactic || this.parent instanceof L.LeanShow) && !leanIsInfixContinue(next)) {
@@ -2105,6 +2143,20 @@ export class LeanArgsCommaSeparated extends LeanArgs {
 
     toJSON(ctx = { leaves: new Map() }) {
         const mapped = this.args.map((arg) => (arg == null ? arg : arg.toJSON(ctx)));
+        const scope = this.parent;
+        if (scope instanceof L.LeanParenthesis && scope.parent instanceof L.LeanProb &&
+            scope.parent.scope === scope && mapped.length > 1) {
+            // The comma parser sees x, (y | z), w. In ℙ the bar separates
+            // two lists of random variables, with singletons left unwrapped.
+            const joint = parts => parts.length === 1 ? parts[0] : { Joint: parts };
+            const i = this.args.findIndex(arg => arg instanceof L.LeanCond);
+            if (i < 0) return joint(mapped);
+            const [left, right] = mapped[i].Cond;
+            return { Cond: [
+                joint([...mapped.slice(0, i), left]),
+                joint([right, ...mapped.slice(i + 1)]),
+            ] };
+        }
         const trim = (items) => {
             let first = 0;
             let last = items.length;
@@ -2112,7 +2164,8 @@ export class LeanArgsCommaSeparated extends LeanArgs {
             while (last > first && items[last - 1] === '') last--;
             return first === 0 && last === items.length ? items : items.slice(first, last);
         };
-        if (!this.hasNewline) return trim(mapped);
+        // A break between constructor fields in ⟨value, proof⟩ is not a row boundary.
+        if (!this.hasNewline || this.parent instanceof L.LeanAngleBracket) return trim(mapped);
         const rows = [[]];
         for (let i = 0; i < mapped.length; i++) {
             rows[rows.length - 1].push(mapped[i]);

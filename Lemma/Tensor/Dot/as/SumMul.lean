@@ -25,13 +25,13 @@ private lemma main
 -- proof
   simp [Dot.dot]
   rw [Einsum.eq.Cast_Tensordot.of.Get_SubLength.GeLength_2.GeLength_2 (by grind) (by grind) (by grind)]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   simp [tensordot]
   rw [Matmul.eq.Cast_Bmm.of.Eq (by simp)]
   simp
   unfold bmm
   simp
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, EraseIdxAppend.eq.Append_EraseIdx])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, EraseIdxAppend.eq.Append_EraseIdx])
   apply SEqSumS.of.SEq.Eq (by simp)
   apply SEqMulS.of.SEq.SEq
   ·
@@ -92,14 +92,14 @@ private lemma ndarray
   simp [Dot.dot]
   rw [Einsum.eq.Cast_Tensordot.of.Get_SubLength.GeLength_2.GeLength_2.ndarray
     (by grind) (by grind) (by grind)]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   simp [NDArray.tensordot]
   rw [Matmul.eq.Cast_Bmm.of.Eq.ndarray (by simp)]
   simp
   unfold NDArray.bmm
   simp
   apply SEqCast.of.SEq.Eq
-    (by simp [broadcast_shape, EraseIdxAppend.eq.Append_EraseIdx])
+    (by simp [List.broadcast_shape, EraseIdxAppend.eq.Append_EraseIdx])
   apply SEqSumS.of.SEq.Eq.ndarray (by simp)
   apply SEq.of.SEqDataS.Eq.ndarray (by simp)
   apply SEqMulS.of.SEq.SEq.ndarray

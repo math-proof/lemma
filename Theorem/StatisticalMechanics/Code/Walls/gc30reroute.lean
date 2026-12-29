@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.HdomMultiplicity
+import all Def.StatisticalMechanics.Code.Ising.HdomNativeWeight.Part2
+import all Def.StatisticalMechanics.Code.Ising.TwoReplica
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent
+import all Def.StatisticalMechanics.Code.Sharpness.Switching
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc29hdom.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.BackboneResummation.Part2

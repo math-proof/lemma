@@ -1,5 +1,5 @@
 import Theorem.Probability.CondExpectation
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
@@ -66,7 +66,7 @@ private lemma integral_stageK_indClip
   have hf := stronglyMeasurable_indClip (M := M) R sₜ aₜ
   have hC := leNorm_indClip (M := M) R sₜ aₜ
   have e :=
-    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M)
       (f := fun z : ℝ × 𝒮 × 𝒜 =>
         (if z.2 = (sₜ, aₜ) then (1 : ℝ) else 0) * clip z.1 (-R) R)
@@ -126,7 +126,7 @@ private lemma integral_stageK_ind
     else
       simp [h]
   have e :=
-    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M) (f := fun z : ℝ × 𝒮 × 𝒜 => (if z.2 = (sₜ, aₜ) then (1 : ℝ) else 0))
       (C := (1 : ℝ)) hf hC θ y
   refine e.trans ?_

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Def.LinearAlgebra.Matrix.GaussPivot.Part2
 set_option backward.privateInPublic true
@@ -58,7 +58,7 @@ private lemma main
 private lemma gaussPivot_isRowEchelon_of_zeroFirstColumn_path
   [Zero K]
   {p q : ℕ}
-  {A : K ^ [p, (q + 1)]}
+  {A : K ^ (p × (q + 1))}
 -- given
   (h_zero : ∀ i, A i 0 = 0) (h_tail : (A.submatrix id Fin.succ).IsRowEchelon) :
 -- imply
@@ -78,7 +78,7 @@ private lemma gaussPivot_isRowEchelon_of_zeroFirstColumn_path
 private lemma gaussPivot_isRowEchelon_of_pivot_path
   [Zero K]
   {p q : ℕ}
-  {A : K ^ [(p + 1), (q + 1)]}
+  {A : K ^ ((p + 1) × (q + 1))}
 -- given
   (h_pivot : A 0 0 ≠ 0) (h_zero : ∀ i : Fin p, A i.succ 0 = 0)
   (h_tail : (A.submatrix Fin.succ Fin.succ).IsRowEchelon) :
@@ -112,7 +112,7 @@ private lemma gaussPivot_isRowEchelon_of_pivot_path
 private lemma gaussPivot_hasDecomposition_of_zeroFirstColumn_path
   [Field K]
   {p q : ℕ}
-  {A : K ^ [p, (q + 1)]}
+  {A : K ^ (p × (q + 1))}
 -- given
   (h_zero : ∀ i, A i 0 = 0)
   (h_tail : gaussPivotHasDecomposition (A.submatrix id Fin.succ)) :
@@ -140,7 +140,7 @@ private lemma gaussPivotBorderLower_isLowerTriangular_path
   [Zero K] [One K]
   {p : ℕ}
   {d : Fin p → K}
-  {L₀ : K ^ [p, p]}
+  {L₀ : K ^ (p × p)}
 -- given
   (h_L₀ : L₀.IsLowerTriangular) :
 -- imply
@@ -164,7 +164,7 @@ private lemma gaussPivotBorderLower_diag_path
   [Zero K] [One K]
   {p : ℕ}
   {d : Fin p → K}
-  {L₀ : K ^ [p, p]}
+  {L₀ : K ^ (p × p)}
 -- given
   (h_diag : ∀ i, L₀.diag i = 1) :
 -- imply
@@ -183,7 +183,7 @@ private lemma gaussPivotBorderLower_mul_zero_path
   {p : ℕ}
 -- given
   (d : Fin p → K)
-  (L₀ : K ^ [p, p])
+  (L₀ : K ^ (p × p))
   (B : Matrix (Fin (p + 1)) n K) (j : n) :
 -- imply
   (gaussPivotBorderLower d L₀ * B) 0 j = B 0 j := by
@@ -199,14 +199,13 @@ private lemma gaussPivotBorderLower_mul_succ_path
   {p : ℕ}
 -- given
   (d : Fin p → K)
-  (L₀ : K ^ [p, p])
+  (L₀ : K ^ (p × p))
   (B : Matrix (Fin (p + 1)) n K) (i : Fin p) (j : n) :
 -- imply
   (gaussPivotBorderLower d L₀ * B) i.succ j =
     d[i] * B 0 j + ∑ k, L₀ i k * B k.succ j := by
 -- proof
   rw [Matrix.mul_apply, Fin.sum_univ_succ]
-  simp [gaussPivotBorderLower]
   rfl
 /--
 [gaussPivot_hasDecomposition_of_pivot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/GaussPivot.lean)
@@ -215,11 +214,11 @@ private lemma gaussPivotBorderLower_mul_succ_path
 private lemma gaussPivot_hasDecomposition_of_pivot_path
   [Field K]
   {p q : ℕ}
-  {A : K ^ [(p + 1), (q + 1)]}
+  {A : K ^ ((p + 1) × (q + 1))}
   {i₀ : Fin (p + 1)}
 -- given
   (h_i₀ : A i₀ 0 ≠ 0)
-  (h_ind : ∀ D : K ^ [p, q], gaussPivotHasDecomposition D) :
+  (h_ind : ∀ D : K ^ (p × q), gaussPivotHasDecomposition D) :
 -- imply
   gaussPivotHasDecomposition A := by
 -- proof
@@ -227,7 +226,7 @@ private lemma gaussPivot_hasDecomposition_of_pivot_path
   have h_pivot : A' 0 0 ≠ 0 := by
     simpa [A'] using h_i₀
   let c (i : Fin p) : K := A' i.succ 0 / A' 0 0
-  let D : K ^ [p, q] := fun i j =>
+  let D : K ^ (p × q) := fun i j =>
     A' i.succ j.succ - c i * A' 0 j.succ
   obtain ⟨L₀, τ, h_L₀, hdiag₀, hechelon₀⟩ := h_ind D
   let d (i : Fin p) : K := -∑ k, L₀ i k * c (τ k)
@@ -277,7 +276,7 @@ private lemma gaussPivot_finHasDecomposition_path
   [Field K]
   {p q : ℕ}
 -- given
-  (A : K ^ [p, q]) :
+  (A : K ^ (p × q)) :
 -- imply
   gaussPivotHasDecomposition A := by
 -- proof
@@ -574,4 +573,4 @@ public abbrev Matrix_exists_unitLowerTriangular_mul_submatrix_isRowEchelon_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-12-21
+-- updated on 2026-12-28

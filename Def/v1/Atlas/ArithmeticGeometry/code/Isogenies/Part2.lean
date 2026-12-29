@@ -15,7 +15,8 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.PadicElliptic
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeierstrassValBound
-public import Instance.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part3
+public import Structure.v1.Atlas.ArithmeticGeometry.code.Isogenies
+public import Instance.IsEllipticBaseChange_Getℚ
 open WeierstrassCurve
 
 

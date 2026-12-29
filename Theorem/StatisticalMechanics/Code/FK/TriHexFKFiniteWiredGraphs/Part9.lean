@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part9
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part10
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part15
 public import Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part10

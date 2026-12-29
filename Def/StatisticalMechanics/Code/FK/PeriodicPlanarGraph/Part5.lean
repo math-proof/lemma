@@ -1,7 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4
-public import Instance.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part3
+public import Instance.DecidablePred.OrbitBoundary
 open Finset Set SimpleGraph
 open MeasureTheory
 

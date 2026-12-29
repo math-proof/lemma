@@ -1,4 +1,7 @@
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Def.Matrix_Fin.Matrix_Fin.Int
 import Lemma.Matrix.Sum_VecMulVecGetS.eq.MulT
 import Mathlib.Algebra.BigOperators.Intervals
@@ -30,16 +33,16 @@ private lemma main
   [NeZero (l : ℕ)]
   {α : Type u} [Field α]
   {n r p : ℕ}
-  {A : (n : ℕ) → α ^ [n, n]}
-  {Y : (n : ℕ) → α ^ [n, p]}
+  {A : (n : ℕ) → α ^ (n × n)}
+  {Y : (n : ℕ) → α ^ (n × p)}
   {Q K Z : ℕ → Fin r → α}
   {V : ℕ → Fin p → α}
-  {S : ℕ → α ^ [r, p]}
+  {S : ℕ → α ^ (r × p)}
 -- given
-  (h₀ : ∀ n, A n = ((Q[:n] : α ^ [n, r]) * (K[:n] : α ^ [n, r])ᵀ).tril.triu (1 - (l : ℤ)))
-  (h₁ : ∀ n, Y n = A n / ((A n).sum₁ : Fin 1 → Fin n → α)ᵀ * (V[:n] : α ^ [n, p]))
-  (h₂ : ∀ n, S n = (K[(n - l : ℕ):n] : α ^ [_, r])ᵀ * (V[(n - l : ℕ):n] : α ^ [_, p]))
-  (h₃ : ∀ n, Z n = (K[(n - l : ℕ):n] : α ^ [_, r]).sum) :
+  (h₀ : ∀ n, A n = ((Q[:n] : α ^ (n × r)) * (K[:n] : α ^ (n × r))ᵀ).tril.triu (1 - (l : ℤ)))
+  (h₁ : ∀ n, Y n = A n / ((A n).sum₁ : Fin 1 → Fin n → α)ᵀ * (V[:n] : α ^ (n × p)))
+  (h₂ : ∀ n, S n = (K[(n - l : ℕ):n] : α ^ (_ × r))ᵀ * (V[(n - l : ℕ):n] : α ^ (_ × p)))
+  (h₃ : ∀ n, Z n = (K[(n - l : ℕ):n] : α ^ (_ × r)).sum) :
 -- imply
   S (n + 1) = S n + K[n] ᵥ*ᵥ V[n] - K[n - l] ᵥ*ᵥ V[n - l] * ((l ≤ n : Bool).toNat : α) ∧
   Z (n + 1) = Z n + K[n] - K[n - l] * ((l ≤ n : Bool).toNat : α) ∧
@@ -72,7 +75,7 @@ private lemma main
       simp [hl, a, Nat.sub_eq_zero_of_le (show n + 1 ≤ l by omega), Nat.sub_eq_zero_of_le (show n ≤ l by omega)]
   refine ⟨?_, ?_, ?_⟩
   ·
-    have hm (X : α ^ [r, p]) : X * ((l ≤ n : Bool).toNat : α) = if l ≤ n then X else 0 := by
+    have hm (X : α ^ (r × p)) : X * ((l ≤ n : Bool).toNat : α) = if l ≤ n then X else 0 := by
       ext i j
       change X i j * ((l ≤ n : Bool).toNat : α) = _
       by_cases hlt : l ≤ n <;> simp [hlt]

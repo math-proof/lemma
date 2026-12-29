@@ -1,7 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.LinearAlgebra.Matrix.ZagierMatrixInverse
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open scoped Matrix
 open scoped BigOperators
 open MetaMathlibExt

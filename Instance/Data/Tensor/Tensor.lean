@@ -54,6 +54,13 @@ public import Def.Data.Tensor.Tensor
 open Bool Nat Int List Tensor
 
 
+theorem ndarray_data_injective : Function.Injective (NDArray.data : NDArray α s → Fin s.prod → α) := by
+  intro A B h
+  cases A
+  cases B
+  cases h
+  rfl
+
 instance : GetElem (Tensor α s) ℕ (Tensor α s.tail) fun X i => i < X.length where
   getElem := fun X i h => X.get ⟨i, h⟩
 
@@ -141,6 +148,10 @@ instance [AddCommMonoid α] : AddCommMonoid (Tensor α s) where
   nsmul_zero := AddMonoid.nsmul_zero
   nsmul_succ := AddMonoid.nsmul_succ
 
+instance [AddCommMonoid α] : AddCommMonoid (NDArray α s) :=
+  Function.Injective.addCommMonoid NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ _ => rfl)
+
 instance [Mul α] [Add α] [LeftDistribClass α]: LeftDistribClass (Tensor α n) where
   left_distrib A B C := by
     apply Eq.of.EqDataS
@@ -167,19 +178,35 @@ instance [NonUnitalNonAssocSemiring α] : NonUnitalNonAssocSemiring (Tensor α s
   left_distrib
   right_distrib
 
+instance [NonUnitalNonAssocSemiring α] : NonUnitalNonAssocSemiring (NDArray α s) :=
+  Function.Injective.nonUnitalNonAssocSemiring NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+
 instance [Semigroup α] : Semigroup (Tensor α s) where
   mul_assoc A B C := by
     apply Eq.of.EqDataS
     simp [DataMul.eq.MulDataS]
     apply mul_assoc
 
+instance [Semigroup α] : Semigroup (NDArray α s) :=
+  Function.Injective.semigroup NDArray.data ndarray_data_injective
+    (fun _ _ => rfl)
+
 instance [SemigroupWithZero α] : SemigroupWithZero (Tensor α s) where
   mul_assoc
   zero_mul
   mul_zero
 
+instance [SemigroupWithZero α] : SemigroupWithZero (NDArray α s) :=
+  Function.Injective.semigroupWithZero NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl)
+
 instance [NonUnitalSemiring α] : NonUnitalSemiring (Tensor α s) where
   mul_assoc
+
+instance [NonUnitalSemiring α] : NonUnitalSemiring (NDArray α s) :=
+  Function.Injective.nonUnitalSemiring NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
 
 instance [MulOneClass α] : MulOneClass (Tensor α s) where
   one_mul a := by
@@ -191,11 +218,19 @@ instance [MulOneClass α] : MulOneClass (Tensor α s) where
     rw [DataMul.eq.MulDataS]
     apply mul_one
 
+instance [MulOneClass α] : MulOneClass (NDArray α s) :=
+  Function.Injective.mulOneClass NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl)
+
 instance [MulZeroOneClass α] : MulZeroOneClass (Tensor α s) where
   one_mul
   mul_one
   zero_mul
   mul_zero
+
+instance [MulZeroOneClass α] : MulZeroOneClass (NDArray α s) :=
+  Function.Injective.mulZeroOneClass NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl)
 
 instance [NatCast α] : NatCast (Tensor α n) where
   natCast a := ⟨NatCast.natCast a⟩
@@ -215,7 +250,14 @@ instance [AddMonoidWithOne α] : AddMonoidWithOne (Tensor α s) where
     rw [DataAdd.eq.AddDataS]
     apply AddMonoidWithOne.natCast_succ
 
+instance [AddMonoidWithOne α] : AddMonoidWithOne (NDArray α s) :=
+  Function.Injective.addMonoidWithOne NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
+
 instance [AddCommMonoidWithOne α] : AddCommMonoidWithOne (Tensor α s) where
+  add_comm
+
+instance [AddCommMonoidWithOne α] : AddCommMonoidWithOne (NDArray α s) where
   add_comm
 
 instance [NonAssocSemiring α] : NonAssocSemiring (Tensor α s) where
@@ -228,11 +270,19 @@ instance [NonAssocSemiring α] : NonAssocSemiring (Tensor α s) where
   natCast_zero := AddMonoidWithOne.natCast_zero
   natCast_succ := AddMonoidWithOne.natCast_succ
 
+instance [NonAssocSemiring α] : NonAssocSemiring (NDArray α s) :=
+  Function.Injective.nonAssocSemiring NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
+
 instance [MonoidWithZero α] : MonoidWithZero (Tensor α s) where
   one_mul
   mul_one
   zero_mul
   mul_zero
+
+instance [MonoidWithZero α] : MonoidWithZero (NDArray α s) :=
+  Function.Injective.monoidWithZero NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl)
 
 instance [Semiring α] : Semiring (Tensor α s) where
   one_mul
@@ -240,9 +290,17 @@ instance [Semiring α] : Semiring (Tensor α s) where
   natCast_zero := AddMonoidWithOne.natCast_zero
   natCast_succ := AddMonoidWithOne.natCast_succ
 
+instance [Semiring α] : Semiring (NDArray α s) :=
+  Function.Injective.semiring NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
+
 instance [Monoid α] : Monoid (Tensor α s) where
   one_mul
   mul_one
+
+instance [Monoid α] : Monoid (NDArray α s) :=
+  Function.Injective.monoid NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ _ => rfl)
 
 instance [SubNegMonoid α] : SubNegMonoid (Tensor α s) where
   zsmul n v := ⟨n • v.data⟩
@@ -276,13 +334,6 @@ instance [DivInvMonoid α] : DivInvMonoid (Tensor α s) where
     rw [DataInv.eq.InvData]
     rw [DivInvMonoid.div_eq_mul_inv]
 
-theorem ndarray_data_injective : Function.Injective (NDArray.data : NDArray α s → Fin s.prod → α) := by
-  intro A B h
-  cases A
-  cases B
-  cases h
-  rfl
-
 instance [DivInvMonoid α] : DivInvMonoid (NDArray α s) :=
   Function.Injective.divInvMonoid NDArray.data ndarray_data_injective
     rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
@@ -313,6 +364,10 @@ instance [CommMonoid α] : CommMonoid (NDArray α s) :=
 instance [CommSemiring α] : CommSemiring (Tensor α s) where
   mul_comm := mul_comm
 
+instance [CommSemiring α] : CommSemiring (NDArray α s) :=
+  Function.Injective.commSemiring NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl)
+
 instance [AddCommGroup α] : AddCommGroup (Tensor α s) where
   add_comm := add_comm
 
@@ -323,10 +378,6 @@ instance [AddCommGroup α] : AddCommGroup (NDArray α s) :=
 instance [AddGroup α] : AddGroup (NDArray α s) :=
   Function.Injective.addGroup NDArray.data ndarray_data_injective
     rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-
-instance [AddCommMonoid α] : AddCommMonoid (NDArray α s) :=
-  Function.Injective.addCommMonoid NDArray.data ndarray_data_injective
-    rfl (fun _ _ => rfl) (fun _ _ => rfl)
 
 instance [AddGroupWithOne α] : AddGroupWithOne (Tensor α s) where
 

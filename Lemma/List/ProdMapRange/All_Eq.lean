@@ -1,11 +1,11 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 @[path]
 private lemma main
   {n m : ℕ}
-  {f g : ℕ → ℂ ^ [m, m]}
+  {f g : ℕ → ℂ ^ (m × m)}
 -- given
   (h : ∀ i < n, f i = g i) :
 -- imply

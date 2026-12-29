@@ -3,8 +3,12 @@
  *   [--dry-run] Syntax/Source.lean
  * node scripts/syntaxMove.js [--dry-run] Macro/Source.lean
  *
- * Redirect callers and retire an import-only source. Move only top-level
- * productions with a self-contained header and unambiguous macro ownership.
+ * Without a selector, move all productions sharing a canonical destination.
+ * Keep the source order of their rules, scoped commands and unexpanders.
+ * Retire import-only sources and propagate their imports to direct callers.
+ * Trailing app_unexpander, app_delab and delab definitions stay in the
+ * source for defMove. Use --to to group a flat block with mixed paths.
+ * Macro destinations retain their imports for name resolution in quotations.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,48 +18,51 @@ import { parseArgs } from 'node:util';
 import { compile } from '../server/parser/lean.js';
 import { REPO_ROOT } from '../server/lean/modulePath.js';
 import { cls } from './lemmaSection.js';
-import { syntaxPath } from './syntaxPath.js';
-import { precedingDocLine, nextSiblingLine, extractDefBlock, expandImportOnlyModule, isImportOnly } from './defMove.js';
+import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind } from './syntaxPath.js';
+import { unwrappedCommand } from './defPath.js';
+import { precedingDocLine, nextSiblingLine, extractDefBlock, expandImportOnlyModule, isImportOnly, normalizeModuleHeader, lakeModuleTarget } from './defMove.js';
 import { applyExtraction } from './lemmaMove.js';
-import { minimizeImportsCompiled, importEntries } from './prune_import.js';
-
-function nameOf(node) {
-  for (const arg of node.production?.lhs?.args ?? []) {
-    if (cls(arg) !== 'LeanParenthesis') break;
-    if (arg.arg?.lhs?.text === 'name') return String(arg.arg.rhs);
-  }
-}
+import { minimizeImportsCompiled, importEntries, moduleHeader } from './prune_import.js';
 
 // Match only the quotation on the left of =>. An auxiliary rule can wrap
 // the production inside an ascription or another pattern.
+// Anti-quotations represent grammar holes. A literal "_" is a different
+// token even when the classifier renders both productions as _[:, _].
+const rulePattern = decl => termGrammar(decl, '$')?.expression.replace(/\s/g, '');
+const isRule = node => ['LeanMacroRules', 'LeanElabRules'].includes(cls(node));
+
 function containsPattern(node, pattern) {
   if (!node) return false;
-  if (String(node).replace(/\$[\p{L}_][\p{L}\p{N}_'₀-₉]*/gu, '_').replace(/\s/g, '') === pattern)
+  if (String(node).replace(/\$[\p{L}_][\p{L}\p{N}_'₀-₉]*(?:\s*:\s*(?:binderIdent|ident|term|str)\b)?/gu, '$').replace(/\s/g, '') === pattern)
     return true;
   return node.args?.some(child => containsPattern(child, pattern)) ?? false;
 }
 
 function belongs(rule, name, pattern) {
   const equations = rule.args.find(n => cls(n) === 'LeanDeclarationEquations');
-  const kind = equations?.args.find(n => n?.arg?.lhs?.text === 'kind');
-  if (kind) return String(kind.arg.rhs) === name;
+  const kind = ruleKind(equations);
+  if (kind) return kind === name;
   const arms = equations?.args.filter(n => cls(n) === 'LeanBar') ?? [];
-  if (!pattern || pattern === '_' || !arms.length) throw new Error('Cannot associate macro_rules at line ' + rule.line);
+  if (!pattern || pattern === '$' || !arms.length) throw new Error('Cannot associate ' + rule.func + ' at line ' + rule.line);
   const matches = arms.map(arm => containsPattern(arm.arg?.lhs, pattern));
   if (matches.some(Boolean) && !matches.every(Boolean))
-    throw new Error('Mixed macro_rules at line ' + rule.line);
+    throw new Error('Mixed ' + rule.func + ' at line ' + rule.line);
   return matches.every(Boolean);
 }
 
 const trivia = new Set(['LeanCaret', 'LeanDocString', 'LeanLineComment', 'LeanBlockComment']);
 const isProduction = node => ['LeanSyntax', 'LeanMacro'].includes(cls(node));
 
+const isPrinter = node => cls(node) === 'LeanDef' && /^@\[(?:app_unexpander|app_delab|delab)\s/.test(String(node.attribute));
+
 export function planSyntaxMove(source, { syntax, to } = {}) {
   const { args } = compile(source);
   const lines = source.split('\n');
   const declarations = args.filter(isProduction);
   const selected = declarations.filter(n => !syntax || syntax === nameOf(n) || syntax === '@' + n.line);
-  if (selected.length !== 1) throw new Error('Select exactly one syntax or macro with --syntax name or @line');
+  if (!selected.length || (syntax && selected.length !== 1))
+    throw new Error('Select exactly one syntax or macro with --syntax name or @line');
+  const grouped = selected.length > 1;
   const decl = selected[0];
   const macro = cls(decl) === 'LeanMacro';
   const root = macro ? 'Macro' : 'Syntax';
@@ -64,19 +71,123 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   if (name && declarations.some(n => n !== decl && nameOf(n) === name))
     throw new Error('Duplicate syntax name: ' + name);
   const info = syntaxPath(decl);
+  const splitPrinters = !syntax && args.some(command =>
+    command.line > selected.at(-1).line && isPrinter(unwrappedCommand(command)));
+  if (splitPrinters && selected.some(n => cls(n) !== 'LeanSyntax' || n.isNamedParser))
+    throw new Error('Separating pretty-printers requires ordinary syntax declarations');
+  if (grouped && !(splitPrinters && to)) {
+    const paths = selected.map(n => syntaxPath(n)?.expected);
+    if (!paths[0] || paths.some(p => p !== paths[0])) {
+      const choices = selected.map((n,i) => `${nameOf(n) ?? '@' + n.line} → ${paths[i] ?? 'unknown'}`);
+      throw new Error('Mixed or unknown canonical destinations: ' + choices.join(', ') +
+        '. Select exactly one syntax or macro with --syntax name or @line');
+    }
+  }
   const target = to ?? info?.expected;
   if (!target) throw new Error(`No canonical path for this grammar. Supply --to ${root}/Term/Name.lean`);
   if (!target.startsWith(root + '/') || !/^(?:[\p{L}_][\p{L}\p{N}_']*\/)+[\p{L}_][\p{L}\p{N}_']*\.lean$/u.test(target))
     throw new Error(`Invalid ${root} destination`);
   const module = target.slice(0, -5).replaceAll('/', '.');
-  const pattern = info?.expression.replace(/\s/g, '');
+  if (splitPrinters) {
+    let headerEnd = 0;
+    const macroLines = [], elabLines = [], unexpanderLines = [];
+    let end;
+    // A deep do block can terminate the parser before the next local open.
+    // Validate any unconsumed suffix separately before accepting the split.
+    function* commands() {
+      let offset = 0, nodes = args;
+      while (offset < lines.length) {
+        let next = offset;
+        for (const command of nodes) {
+          yield {command, offset};
+          next = Math.max(next, offset + command.line - 1 + command.height);
+        }
+        if (next <= offset) throw new Error('Incomplete syntax parse at line ' + (offset + 1));
+        offset = next;
+        const rest = lines.slice(offset).join('\n');
+        if (!rest.trim()) break;
+        if (!unexpanderLines.length) throw new Error('Incomplete syntax block at line ' + (offset + 1));
+        nodes = compile(rest).args;
+      }
+    }
+    for (const {command, offset} of commands()) {
+      const node = unwrappedCommand(command);
+      const kind = cls(node);
+      if (trivia.has(kind)) continue;
+      if (offset + command.line < decl.line) {
+        if ((['LeanImport', 'LeanOpen'].includes(cls(command)) && !command.localCommand) ||
+            (kind === 'LeanToken' && node.text === 'module') ||
+            (kind === 'LeanSection' && /^public (?:meta )?section$/.test(String(node)))) {
+          headerEnd = command.line - 1 + command.height;
+          continue;
+        }
+      } else if (isPrinter(node)) {
+        unexpanderLines.push(offset + node.line);
+        continue;
+      } else if (!unexpanderLines.length) {
+        if (selected.includes(command)) continue;
+        if (isRule(node)) {
+          (kind === 'LeanMacroRules' ? macroLines : elabLines).push(node.line);
+          end = command.line - 1 + command.height;
+          continue;
+        }
+      }
+      throw new Error(`Cannot separate command at line ${offset + command.line} (${kind}) safely`);
+    }
+    if (!unexpanderLines.length || !end || end < selected.at(-1).line || end >= unexpanderLines[0])
+      throw new Error('Expected a syntax and rule block followed by pretty-printer definitions');
+    const header = lines.slice(0, headerEnd);
+    const { insertAt, legacy } = moduleHeader(source);
+    const afterImports = insertAt ? source.slice(0, insertAt).split('\n').length : 0;
+    header.splice(afterImports, 0, (legacy ? '' : 'public ') + 'import ' + module);
+    return { target, module, declarations: selected.map(n => ({name:nameOf(n), line:n.line})),
+      macroLines, elabLines, unexpanderLines,
+      targetSource: normalizeModuleHeader(lines.slice(0, end).join('\n') + '\n'),
+      updated: normalizeModuleHeader(header.join('\n')).trimEnd() + '\n\n\n' + lines.slice(end).join('\n').trimStart() };
+  }
+  if (grouped) {
+    // No extraction is necessary. Preserve even shared rules and unexpanders
+    // in place, and reject unrelated declarations instead of relocating them.
+    const macroLines = [], elabLines = [];
+    for (const command of args) {
+      const node = unwrappedCommand(command);
+      const kind = cls(node);
+      if (isRule(node)) (kind === 'LeanMacroRules' ? macroLines : elabLines).push(node.line);
+      else if (!trivia.has(kind) && !isProduction(node) &&
+          !['LeanImport','LeanSection','LeanOpen','LeanNamespace','LeanEnd'].includes(kind) &&
+          !(kind === 'LeanToken' && node.text === 'module') &&
+          !(kind === 'LeanDef' && /@\[app_unexpander\b/.test(String(node))))
+        throw new Error(`Review dependent command at line ${node.line} (${kind}) before moving`);
+    }
+    const prefix = args.some(n => cls(n) === 'LeanToken' && n.text === 'module') ? 'module\npublic ' : '';
+    return { target, module, declarations: selected.map(n => ({name:nameOf(n), line:n.line})),
+      macroLines, elabLines, targetSource:normalizeModuleHeader(source), updated:prefix + 'import ' + module + '\n' };
+  }
+  const pattern = rulePattern(decl);
   const header = [];
   const ranges = [];
   const macroLines = [];
-  for (const [i, node] of args.entries()) {
+  const elabLines = [];
+  const namespaces = [];
+  let closed = 0, retained = false;
+  for (const [i, command] of args.entries()) {
+    const node = unwrappedCommand(command);
     const kind = cls(node);
     if (trivia.has(kind)) continue;
     const line = lines[node.line - 1]?.trim();
+    if (kind === 'LeanNamespace' && !ranges.length && !args.slice(0,i).some(isProduction)) {
+      namespaces.push(line.slice('namespace '.length).trim());
+      continue;
+    }
+    if (kind === 'LeanEnd' && ranges.length && closed < namespaces.length) {
+      closed++;
+      continue;
+    }
+    if (closed) throw new Error('Additional commands after namespace end require review');
+    if (isPrinter(node)) {
+      retained = true;
+      continue;
+    }
     if (kind === 'LeanImport' || line === 'module' || kind === 'LeanSection' ||
         /^open\s/.test(line)) {
       if (node.line < decl.line) header.push(node);
@@ -84,26 +195,32 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
       continue;
     }
     if (isProduction(node) && node !== decl) continue;
-    if (kind === 'LeanMacroRules') {
+    if (isRule(node)) {
       if (!belongs(node, name, pattern)) continue;
       if (node.line < decl.line) throw new Error('Rule precedes declaration');
-      macroLines.push(node.line);
+      (kind === 'LeanMacroRules' ? macroLines : elabLines).push(node.line);
     } else if (node !== decl) {
       throw new Error(`Review dependent command at line ${node.line} (${kind}) before moving`);
     }
-    ranges.push(extractDefBlock(source, node.line, precedingDocLine(args, i), nextSiblingLine(args, i, lines)));
+    const range = extractDefBlock(source, command.line, precedingDocLine(args, i), nextSiblingLine(args, i, lines));
+    if (isRule(node)) {
+      while (range.startIdx > 0 && /^\s*--/.test(lines[range.startIdx - 1])) range.startIdx--;
+      range.block = lines.slice(range.startIdx, range.endIdx).join('\n');
+    }
+    ranges.push(range);
   }
-  if (!macro && !macroLines.length && args.some(n => cls(n) === 'LeanMacroRules'))
-    throw new Error('No matching macro_rules found');
+  const ruleCount = args.filter(n => isRule(unwrappedCommand(n))).length;
+  const matched = macroLines.length + elabLines.length;
+  if (!macro && !matched && ruleCount) throw new Error('No matching macro_rules or elab_rules found');
   const imports = header.filter(n => cls(n) === 'LeanImport');
   const isModule = header.some(n => lines[n.line - 1].trim() === 'module');
   const afterImports = imports.at(-1)?.line ?? (isModule ? header.find(n => lines[n.line - 1].trim() === 'module').line : 0);
-  if (pattern && declarations.some(n => n !== decl && syntaxPath(n)?.expression.replace(/\s/g, '') === pattern))
+  if (pattern && declarations.some(n => n !== decl && rulePattern(n) === pattern))
     throw new Error('Ambiguous syntax production');
   const remaining = [...lines];
   for (const { startIdx, endIdx } of [...ranges].reverse()) remaining.splice(startIdx, endIdx - startIdx);
-  const onlyFamily = declarations.length === 1 && macroLines.length === args.filter(n => cls(n) === 'LeanMacroRules').length;
-  const first = args.find(n => isProduction(n) || cls(n) === 'LeanMacroRules');
+  const onlyFamily = !retained && declarations.length === 1 && matched === ruleCount;
+  const first = args.find(n => isProduction(n) || isRule(unwrappedCommand(n)));
   const preambleEnd = precedingDocLine(args, args.indexOf(first)) ?? first.line;
   const preamble = lines.slice(0, preambleEnd - 1).join('\n').trimEnd();
   let body = ranges[0].block;
@@ -111,13 +228,22 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
     const gap = lines.slice(ranges[i - 1].endIdx, ranges[i].startIdx);
     body += (gap.every(line => !line.trim()) ? '\n'.repeat(gap.length + 1) : '\n\n') + ranges[i].block;
   }
-  const targetSource = onlyFamily ? source : [preamble, body].filter(Boolean).join('\n\n') + '\n';
+  const ends = namespaces.reverse().map(name => 'end ' + name).join('\n');
+  const targetSource = normalizeModuleHeader(onlyFamily ? source : [preamble, body, ends].filter(Boolean).join('\n\n') + '\n');
   const bridge = (isModule ? 'public ' : '') + 'import ' + module;
   remaining.splice(afterImports, 0, bridge);
   const updated = onlyFamily
     ? (isModule ? 'module\n' : '') + bridge + '\n'
     : remaining.join('\n');
-  return { target, module, name, line: decl.line, macroLines, targetSource, updated };
+  return { target, module, name, line:decl.line, macroLines, elabLines, targetSource, updated };
+}
+
+export function syntaxDestination(source, { module, macroLines }) {
+  // A quotation can compile with an unresolved identifier. Only expanding it
+  // in a caller exposes the lost binding, so a compile probe cannot safely
+  // remove imports from either inline macros or macro_rules.
+  if (macroLines.length || module.startsWith('Macro.')) return normalizeModuleHeader(source);
+  return normalizeModuleHeader(minimizeImportsCompiled(source, { module }).source);
 }
 
 export function moveSyntax(file, options = {}) {
@@ -125,7 +251,7 @@ export function moveSyntax(file, options = {}) {
   const rel = path.relative(REPO_ROOT, abs).split(path.sep).join('/');
   if (!/^(Syntax|Macro)\/.*\.lean$/.test(rel)) throw new Error('Expected a Syntax/ or Macro/ Lean source');
   const source = fs.readFileSync(abs, 'utf8');
-  const oldModule = rel.slice(0, -5).replaceAll('/', '.');
+  const oldModule = lakeModuleTarget(rel);
   // Allow the same command to finish a previous move that left a re-export.
   const bridge = !options.syntax && !options.to && /^\s*module\s+public import ((?:Syntax|Macro)\.[\p{L}\p{N}_']+(?:\.[\p{L}\p{N}_']+)*)\s*$/u.exec(source);
   const { targetSource, updated, ...report } = bridge
@@ -137,7 +263,7 @@ export function moveSyntax(file, options = {}) {
       throw new Error('Missing or circular re-export: ' + report.target);
   } else if (fs.existsSync(dest)) throw new Error('Destination already exists: ' + report.target);
   const retire = isImportOnly(updated);
-  const destination = bridge ? null : minimizeImportsCompiled(targetSource, { module: report.module }).source;
+  const destination = bridge ? null : syntaxDestination(targetSource, report);
   // When the entire family moves, the old bridge must still expose imports
   // dropped from the destination to callers of the original module.
   const retained = new Set(importEntries(destination ?? '').map(e => e.line));
@@ -161,7 +287,7 @@ export function moveSyntax(file, options = {}) {
     changes.set(abs, updated);
     applyExtraction(changes, () => {
       if (retire) fs.unlinkSync(abs);
-      const result = spawnSync('lake', ['build', report.module, ...(retire ? [] : [oldModule])], {
+      const result = spawnSync('lake', ['build', report.module, ...(retire ? callers.map(c => c.module) : [oldModule])], {
         cwd: REPO_ROOT, stdio: 'inherit', env: { ...process.env, LEAN_NUM_THREADS: '2' },
       });
       if (result.error || result.status !== 0) throw result.error ?? new Error('Build failed, restored sources');

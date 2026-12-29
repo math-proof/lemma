@@ -9,7 +9,15 @@ public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Expanders
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.HallTheorem
 public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.LovaszSimonovits
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.CanonicalPaths
-public import Abbrev.v1.Atlas.AnAlgorithmistsToolkit.code.Expanders.Part2
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.LinearAlgebra.Matrix.Gershgorin
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Expanders.Part2
+public import Abbrev.ExpanderDiameter.Nat.SimpleGraph
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.HallTheorem.Part2
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LovaszSimonovits
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.CanonicalPaths

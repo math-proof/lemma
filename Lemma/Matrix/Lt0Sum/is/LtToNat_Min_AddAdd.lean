@@ -22,7 +22,7 @@ private lemma main
   {m l u : ℕ}
   {i : Fin m} :
 -- imply
-  0 < ((𝟙[m, n] : α ^ [m, n]).band_part l u d i).sum ↔
+  0 < ((𝟙[m, n] : α ^ (m × n)).band_part l u d i).sum ↔
     (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d).toNat < n ⊓ ((i : ℕ) + u + 1) := by
 -- proof
   apply Iff.trans Lt0Sum.is.LeCeil_FloorDivSubMin_Add

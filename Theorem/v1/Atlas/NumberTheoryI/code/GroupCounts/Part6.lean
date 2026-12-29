@@ -8,6 +8,7 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Def.v1.Atlas.NumberTheoryI.code.GroupCounts.Part6
+public meta import Def.v1.Atlas.NumberTheoryI.code.GroupCounts.Part6
 open scoped Classical
 
 
@@ -24,6 +25,11 @@ LICENSE file in the root directory of this source tree.
 namespace GroupCounts
 
 section Z4Z3
+
+private lemma subgroupToFinset₄₃_mem (H : Subgroup G₄₃) (g : G₄₃) :
+    g ∈ subgroupToFinset₄₃ H ↔ g ∈ H := by
+  unfold subgroupToFinset₄₃
+  simp [Finset.mem_filter]
 
 theorem surjKernelsMul_card : surjKernelsMul.card = 28 := by
   native_decide

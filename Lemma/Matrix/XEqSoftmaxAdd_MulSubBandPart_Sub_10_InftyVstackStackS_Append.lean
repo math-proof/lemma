@@ -28,7 +28,7 @@ private lemma main
   [NeZero (n : ℕ)]
   [NeZero (l : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : ∀ i : Fin (l ⊓ n), Fact ((i : ℕ) < n) := fun i => ⟨Nat.lt_of_lt_of_le i.isLt inf_le_right⟩
@@ -81,19 +81,19 @@ private lemma main
     omega
   have : ∀ i : Fin (l ⊓ n), Fact ((i : ℕ) + 1 + (n - 1 - i) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos n; omega⟩
   have : ∀ i : Fin (n - l ⊓ n), Fact ((i : ℕ) + 1 + l ⊓ n + (n - 1 - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos l; have := NeZero.pos n; omega⟩
-  let z : ℝ ^ [n, l ⊓ n] :=
+  let z : ℝ ^ (n × l ⊓ n) :=
     (Matrix.vstack
       ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ ((A[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:i + 1].exp : Fin (i + 1) → ℝ) : Fin (l ⊓ n) → ℝ))
       ([i < n - l ⊓ n] ((A[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1].exp : Fin (l ⊓ n) → ℝ)) :
-      ℝ ^ [n, l ⊓ n]) / (([i < n] A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum : Fin n → ℝ) :
+      ℝ ^ (n × l ⊓ n)) / (([i < n] A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     ↑(Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ) ++ (0 : Fin (n - 1 - i) → ℝ) : Fin n → ℝ))
       ([i < n - l ⊓ n]
         ((0 : Fin (i + 1) → ℝ) ++ (z[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) := by
+      ℝ ^ (n × n)) := by
 -- proof
   intro hFrows hFn hFpref hFpad hFrow hFwin hFden hFslice hFleft hFright z i j
   have hL : l ⊓ n ≤ n := inf_le_right
@@ -116,7 +116,7 @@ private lemma main
       congr 1
     simp only [GetElem.getElem]
     rw [hs]
-  have div_get (M : ℝ ^ [n, l ⊓ n]) (v : Fin n → ℝ) (r : Fin n) (c : Fin (l ⊓ n)) :
+  have div_get (M : ℝ ^ (n × l ⊓ n)) (v : Fin n → ℝ) (r : Fin n) (c : Fin (l ⊓ n)) :
     (M / (v : Fin 1 → Fin n → ℝ)ᵀ) r c = M r c / v r := rfl
   have hz (r : Fin n) (c : Fin (l ⊓ n)) :
     z r c =
@@ -340,7 +340,7 @@ private lemma main
     have hi := i.isLt
     have := inf_le_right (a := (1 : ℕ)) (b := n)
     omega
-  let zG : ℝ ^ [n, l ⊓ n + 1 ⊓ n - 1] :=
+  let zG : ℝ ^ (n × l ⊓ n + 1 ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i].exp : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -348,8 +348,8 @@ private lemma main
       (Matrix.vstack
         ([i < n - 1 ⊓ n] (A[i, i:i + 1 ⊓ n].exp : Fin (1 ⊓ n) → ℝ))
         ([i < 1 ⊓ n] ((A[i + n - 1 ⊓ n, i + n - 1 ⊓ n:n].exp : Fin (1 ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (1 ⊓ n) → ℝ)) :
-        ℝ ^ [n, 1 ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + 1 ⊓ n - 1]) / (([i < n] A[i, (i + 1 - l : ℕ): n ⊓ (i + 1)].exp.sum : Fin n → ℝ) :
+        ℝ ^ (n × 1 ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + 1 ⊓ n - 1)) / (([i < n] A[i, (i + 1 - l : ℕ): n ⊓ (i + 1)].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
   have hcols : l ⊓ n - 1 + 1 ⊓ n = l ⊓ n + 1 ⊓ n - 1 := by
     have := h1n
@@ -368,7 +368,7 @@ private lemma main
           Real.exp (A r ⟨r.val + 1 - l ⊓ n + c.val, by have := c.isLt; have := r.isLt; have := hL; have := h1n; omega⟩)
       else
         Real.exp (A r r)) / A[r, (r + 1 - l : ℕ): n ⊓ (r + 1)].exp.sum := by
-    have div_get (M : ℝ ^ [n, l ⊓ n + 1 ⊓ n - 1]) (v : Fin n → ℝ) :
+    have div_get (M : ℝ ^ (n × l ⊓ n + 1 ⊓ n - 1)) (v : Fin n → ℝ) :
       (M / (v : Fin 1 → Fin n → ℝ)ᵀ) r c = M r c / v r := rfl
     unfold zG
     rw [div_get]
@@ -546,7 +546,7 @@ private lemma main
         (((z[t]'(by have := t.isLt; have := hL; omega))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ) ++ (0 : Fin (n - 1 - t) → ℝ) : Fin n → ℝ))
       ([t < n - l ⊓ n]
         ((0 : Fin (t + 1) → ℝ) ++ (z[t + l ⊓ n]'(by have := t.isLt; omega) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - 1 - t - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) i j =
+      ℝ ^ (n × n)) i j =
       if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
         z i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩
       else
@@ -683,7 +683,7 @@ private lemma tf
   [NeZero (n : ℕ)]
   [NeZero (l : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : Fact (l ⊓ n - 1 + (n - l ⊓ n + 1) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (l ⊓ n - 1), Fact ((i : ℕ) < n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
@@ -741,19 +741,19 @@ private lemma tf
     omega
   have : ∀ i : Fin (l ⊓ n - 1), Fact ((i : ℕ) + 1 + (n - i - 1) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (n - l ⊓ n + 1), Fact ((i : ℕ) + l ⊓ n + (n - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
-  let z : ℝ ^ [n, l ⊓ n] :=
+  let z : ℝ ^ (n × l ⊓ n) :=
     (Matrix.vstack
       ([i < l ⊓ n - 1] ((0 : Fin (l ⊓ n - i - 1) → ℝ) ++ ((A[i]'(Fin.LtVal i))[:i + 1].exp : Fin (i + 1) → ℝ) : Fin (l ⊓ n) → ℝ))
       ([i < n - l ⊓ n + 1] ((A[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:i + l ⊓ n].exp : Fin (l ⊓ n) → ℝ)) :
-      ℝ ^ [n, l ⊓ n]) / (([i < n] A[i, (i + 1 - l ⊓ n : ℕ): n ⊓ (i + 1)].exp.sum : Fin n → ℝ) :
+      ℝ ^ (n × l ⊓ n)) / (([i < n] A[i, (i + 1 - l ⊓ n : ℕ): n ⊓ (i + 1)].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     ↑(Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ) ++ (0 : Fin (n - i - 1) → ℝ) : Fin n → ℝ))
       ([i < n - l ⊓ n + 1]
         ((0 : Fin i → ℝ) ++ (z[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) := by
+      ℝ ^ (n × n)) := by
 -- proof
   intro hFrows hFn hFpref hFpad hFrow hFwin hFden hFslice hFleft hFright z i j
   have hL : l ⊓ n ≤ n := inf_le_right
@@ -775,7 +775,7 @@ private lemma tf
         else Real.exp (A r ⟨c.val - (l ⊓ n - r.val - 1), by have := c.isLt; have := hL; omega⟩)
       else
         Real.exp (A r ⟨r.val + 1 - l ⊓ n + c.val, by have := c.isLt; have := r.isLt; have := hL; omega⟩)) / A[r, (r + 1 - l ⊓ n : ℕ): n ⊓ (r + 1)].exp.sum := by
-    have div_get (M : ℝ ^ [n, l ⊓ n]) (v : Fin n → ℝ) :
+    have div_get (M : ℝ ^ (n × l ⊓ n)) (v : Fin n → ℝ) :
       (M / (v : Fin 1 → Fin n → ℝ)ᵀ) r c = M r c / v r := rfl
     unfold z
     rw [div_get, CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hrows]
@@ -905,7 +905,7 @@ private lemma tf
     have hi := i.isLt
     rw [Nat.sub_add_cancel]
     omega
-  let zG : ℝ ^ [n, l ⊓ n + 1 ⊓ n - 1] :=
+  let zG : ℝ ^ (n × l ⊓ n + 1 ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i].exp : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -913,8 +913,8 @@ private lemma tf
       (Matrix.vstack
         ([i < n - 1 ⊓ n] (A[i, i:i + 1 ⊓ n].exp : Fin (1 ⊓ n) → ℝ))
         ([i < 1 ⊓ n] ((A[i + n - 1 ⊓ n, i + n - 1 ⊓ n:n].exp : Fin (1 ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (1 ⊓ n) → ℝ)) :
-        ℝ ^ [n, 1 ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + 1 ⊓ n - 1]) / (([i < n] A[i, (i + 1 - l : ℕ): n ⊓ (i + 1)].exp.sum : Fin n → ℝ) :
+        ℝ ^ (n × 1 ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + 1 ⊓ n - 1)) / (([i < n] A[i, (i + 1 - l : ℕ): n ⊓ (i + 1)].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
   have hcols : l ⊓ n - 1 + 1 ⊓ n = l ⊓ n + 1 ⊓ n - 1 := by
     have := h1n
@@ -933,7 +933,7 @@ private lemma tf
           Real.exp (A r ⟨r.val + 1 - l ⊓ n + c.val, by have := c.isLt; have := r.isLt; have := hL; have := h1n; omega⟩)
       else
         Real.exp (A r r)) / A[r, (r + 1 - l : ℕ): n ⊓ (r + 1)].exp.sum := by
-    have div_get (M : ℝ ^ [n, l ⊓ n + 1 ⊓ n - 1]) (v : Fin n → ℝ) :
+    have div_get (M : ℝ ^ (n × l ⊓ n + 1 ⊓ n - 1)) (v : Fin n → ℝ) :
       (M / (v : Fin 1 → Fin n → ℝ)ᵀ) r c = M r c / v r := rfl
     unfold zG
     rw [div_get]
@@ -1149,7 +1149,7 @@ private lemma tf
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ) ++ (0 : Fin (n - i - 1) → ℝ) : Fin n → ℝ))
       ([i < n - l ⊓ n + 1]
         ((0 : Fin i → ℝ) ++ (z[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) i j =
+      ℝ ^ (n × n)) i j =
       if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
         z i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩
       else
@@ -1227,7 +1227,7 @@ private lemma sub_column_apply
   [Sub α]
   {n m : ℕ}
 -- given
-  (M : α ^ [n, m]) (v : Fin n → Fin 1 → α) (r : Fin n) (c : Fin m) :
+  (M : α ^ (n × m)) (v : Fin n → Fin 1 → α) (r : Fin n) (c : Fin m) :
 -- imply
   (M - v) r c = M r c - v r 0 :=
 -- proof
@@ -1245,7 +1245,7 @@ private lemma lower_triangle
   [NeZero (n : ℕ)]
   [NeZero (l : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : ∀ i : Fin (l ⊓ n), Fact ((i : ℕ) < n) := fun i => ⟨Nat.lt_of_lt_of_le i.isLt inf_le_right⟩
@@ -1298,26 +1298,26 @@ private lemma lower_triangle
     omega
   have : ∀ i : Fin (l ⊓ n), Fact ((i : ℕ) + 1 + (n - 1 - i) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos n; omega⟩
   have : ∀ i : Fin (n - l ⊓ n), Fact ((i : ℕ) + 1 + l ⊓ n + (n - 1 - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos l; have := NeZero.pos n; omega⟩
-  let z : ℝ* ^ [n, l ⊓ n] :=
+  let z : ℝ* ^ (n × l ⊓ n) :=
     (Matrix.vstack
-      ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ (((A : ℝ* ^ [n, n])[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:i + 1] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([i < n - l ⊓ n] (((A : ℝ* ^ [n, n])[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n] (A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
+      ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ (((A : ℝ* ^ (n × n))[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:i + 1] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([i < n - l ⊓ n] (((A : ℝ* ^ (n × n))[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([i < n] (A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - l ⊓ n]
         ((0 : Fin (i + 1) → ℝ*) ++ (z[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) := by
+      ℝ* ^ (n × n)) := by
 -- proof
   intro hFrows hFn hFpref hFpad hFrow hFwin hFden hFslice hFleft hFright zS
-  let z : ℝ ^ [n, l ⊓ n] :=
+  let z : ℝ ^ (n × l ⊓ n) :=
     (Matrix.vstack
       ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ ((A[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:i + 1] : Fin (i + 1) → ℝ) : Fin (l ⊓ n) → ℝ))
       ([i < n - l ⊓ n] ((A[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ)) :
-      ℝ ^ [n, l ⊓ n]) - (([i < n] A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum.log : Fin n → ℝ) :
+      ℝ ^ (n × l ⊓ n)) - (([i < n] A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum.log : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
   have hL : l ⊓ n ≤ n := inf_le_right
   have hrows : l ⊓ n + (n - l ⊓ n) = n := Nat.add_sub_of_le inf_le_right
@@ -1446,19 +1446,19 @@ private lemma lower_triangle
         simp only [hidx, GetElem.getElem]
         have hrow' : (⟨r.val, r.isLt⟩ : Fin n) = r := Fin.ext rfl
         rw [hrow']
-        apply congrArg (fun k => ((A : ℝ* ^ [n, n])[r] k))
+        apply congrArg (fun k => ((A : ℝ* ^ (n × n))[r] k))
         apply Fin.ext
         simp
         have := Nat.le_of_not_gt hr
         all_goals try exact (hFwin ⟨r.val - l ⊓ n, by have := r.isLt; have := Nat.le_of_not_gt hr; omega⟩).out
         omega
-  let zD : ℝ ^ [n, l ⊓ n] :=
+  let zD : ℝ ^ (n × l ⊓ n) :=
     (Matrix.vstack
       ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ ((A[i]'(by have := i.isLt; have := hL; omega))[:i + 1].exp : Fin (i + 1) → ℝ) : Fin (l ⊓ n) → ℝ))
       ([i < n - l ⊓ n] ((A[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1].exp : Fin (l ⊓ n) → ℝ)) :
-      ℝ ^ [n, l ⊓ n]) / (([i < n] A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum : Fin n → ℝ) :
+      ℝ ^ (n × l ⊓ n)) / (([i < n] A[i, (i + 1 - l : ℕ):(i : ℤ) + 1].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
-  have div_get (M : ℝ ^ [n, l ⊓ n]) (v : Fin n → ℝ) (r : Fin n) (c : Fin (l ⊓ n)) :
+  have div_get (M : ℝ ^ (n × l ⊓ n)) (v : Fin n → ℝ) (r : Fin n) (c : Fin (l ⊓ n)) :
     (M / (v : Fin 1 → Fin n → ℝ)ᵀ) r c = M r c / v r := rfl
   have hzD (r : Fin n) (c : Fin (l ⊓ n)) :
     zD r c =
@@ -1565,13 +1565,13 @@ private lemma lower_triangle
         (((zS[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - l ⊓ n]
         ((0 : Fin (i + 1) → ℝ*) ++ (zS[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) =
+      ℝ* ^ (n × n)) =
     ↑(Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ).exp ++ (0 : Fin (n - 1 - i) → ℝ) : Fin n → ℝ))
       ([i < n - l ⊓ n]
         ((0 : Fin (i + 1) → ℝ) ++ (z[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ).exp ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) := by
+      ℝ ^ (n × n)) := by
     ext i j
     rw [Matrix.of_apply]
     have hscat_bound
@@ -1590,7 +1590,7 @@ private lemma lower_triangle
           (((zS[t]'(by have := t.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - t) → ℝ*) : Fin n → ℝ*))
         ([t < n - l ⊓ n]
           ((0 : Fin (t + 1) → ℝ*) ++ (zS[t + l ⊓ n]'(by have := t.isLt; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - 1 - t - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-        ℝ* ^ [n, n]) i j =
+        ℝ* ^ (n × n)) i j =
         if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
           (zS i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩).exp
         else
@@ -1713,7 +1713,7 @@ private lemma lower_triangle
           (((z[t]'(by have := t.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ).exp ++ (0 : Fin (n - 1 - t) → ℝ) : Fin n → ℝ))
         ([t < n - l ⊓ n]
           ((0 : Fin (t + 1) → ℝ) ++ (z[t + l ⊓ n]'(by have := t.isLt; omega) : Fin (l ⊓ n) → ℝ).exp ++ (0 : Fin (n - 1 - t - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-        ℝ ^ [n, n]) i j =
+        ℝ ^ (n × n)) i j =
         if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
           (z i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩).exp
         else
@@ -1921,7 +1921,7 @@ private lemma lower_triangle_tf
   [NeZero (n : ℕ)]
   [NeZero (l : ℕ)]
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : Fact (l ⊓ n - 1 + (n + 1 - l ⊓ n) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (l ⊓ n - 1), Fact ((i : ℕ) < n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
@@ -1962,19 +1962,19 @@ private lemma lower_triangle_tf
     omega
   have : ∀ i : Fin (l ⊓ n - 1), Fact ((i : ℕ) + 1 + (n - i - 1) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (n + 1 - l ⊓ n), Fact ((i : ℕ) + l ⊓ n + (n - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
-  let z : ℝ* ^ [n, l ⊓ n] :=
+  let z : ℝ* ^ (n × l ⊓ n) :=
     (Matrix.vstack
-      ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ (((A : ℝ* ^ [n, n])[(i : ℕ)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([i < n + 1 - l ⊓ n] (((A : ℝ* ^ [n, n])[(i : ℕ) + l ⊓ n - 1]'(by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n] (A[i, (i + 1 - l ⊓ n : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
+      ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ (((A : ℝ* ^ (n × n))[(i : ℕ)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([i < n + 1 - l ⊓ n] (((A : ℝ* ^ (n × n))[(i : ℕ) + l ⊓ n - 1]'(by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([i < n] (A[i, (i + 1 - l ⊓ n : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - i - 1) → ℝ*) : Fin n → ℝ*))
       ([i < n + 1 - l ⊓ n]
         ((0 : Fin i → ℝ*) ++ (z[(i : ℕ) + l ⊓ n - 1]'(by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) := by
+      ℝ* ^ (n × n)) := by
 -- proof
   intro hFrows hFn hFpref hFpad hFrow hFwin hFden hFslice hFleft hFright z
   have hFprefOld : ∀ t : Fin (l ⊓ n - 1), Fact (Slice.length ⟨((0 : ℕ) : ℤ), ((t : ℕ) : ℤ) + 1, 1⟩ n = t + 1) := by
@@ -2084,11 +2084,11 @@ private lemma lower_triangle_tf
           have := hL
           omega)
   have hrowsFact : Fact (l ⊓ n - 1 + (n - l ⊓ n + 1) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
-  let zD : ℝ ^ [n, l ⊓ n] :=
+  let zD : ℝ ^ (n × l ⊓ n) :=
     (Matrix.vstack
       ([t < l ⊓ n - 1] ((0 : Fin (l ⊓ n - t - 1) → ℝ) ++ ((A[t]'(Fin.LtVal t))[:t + 1].exp : Fin (t + 1) → ℝ) : Fin (l ⊓ n) → ℝ))
       ([t < n - l ⊓ n + 1] ((A[t + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t))[t:t + l ⊓ n].exp : Fin (l ⊓ n) → ℝ)) :
-      ℝ ^ [n, l ⊓ n]) / (([t < n] A[t, (t + 1 - l ⊓ n : ℕ): n ⊓ (t + 1)].exp.sum : Fin n → ℝ) :
+      ℝ ^ (n × l ⊓ n)) / (([t < n] A[t, (t + 1 - l ⊓ n : ℕ): n ⊓ (t + 1)].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
   have hzD (r : Fin n) (c : Fin (l ⊓ n)) :
     zD r c =
@@ -2102,7 +2102,7 @@ private lemma lower_triangle_tf
       have := hL
       have := NeZero.pos n
       omega
-    have div_get (M : ℝ ^ [n, l ⊓ n]) (v : Fin n → ℝ) :
+    have div_get (M : ℝ ^ (n × l ⊓ n)) (v : Fin n → ℝ) :
       (M / (v : Fin 1 → Fin n → ℝ)ᵀ) r c = M r c / v r := rfl
     unfold zD
     rw [div_get, CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hrows']
@@ -2224,7 +2224,7 @@ private lemma lower_triangle_tf
         (((z[t]'(Fin.LtVal t))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ*).exp ++ (0 : Fin (n - t - 1) → ℝ*) : Fin n → ℝ*))
       ([t < n + 1 - l ⊓ n]
         ((0 : Fin t → ℝ*) ++ (z[(t : ℕ) + l ⊓ n - 1]'(by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - t - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) i j =
+      ℝ* ^ (n × n)) i j =
       if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
         (z i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩).exp
       else
@@ -2366,7 +2366,7 @@ private lemma lower_triangle_tf
         (((zD[t]'(Fin.LtVal t))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ) ++ (0 : Fin (n - t - 1) → ℝ) : Fin n → ℝ))
       ([t < n - l ⊓ n + 1]
         ((0 : Fin t → ℝ) ++ (zD[t + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t) : Fin (l ⊓ n) → ℝ) ++ (0 : Fin (n - t - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) i j =
+      ℝ ^ (n × n)) i j =
       if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
         zD i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩
       else
@@ -2445,7 +2445,7 @@ private lemma biased_lower_triangle
   [NeZero (n : ℕ)]
   [NeZero (l : ℕ)]
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (H : Fin n → ℝ) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
@@ -2493,37 +2493,37 @@ private lemma biased_lower_triangle
     omega
   have : ∀ i : Fin (l ⊓ n), Fact ((i : ℕ) + 1 + (n - 1 - i) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos n; omega⟩
   have : ∀ i : Fin (n - l ⊓ n), Fact ((i : ℕ) + 1 + l ⊓ n + (n - 1 - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos l; have := NeZero.pos n; omega⟩
-  let z : ℝ* ^ [n, l ⊓ n] :=
-    (Matrix.hstack (0 : ℝ* ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) : ℝ* ^ [n, l ⊓ n]) + (Matrix.vstack
-      ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ (((A : ℝ* ^ [n, n])[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:i + 1] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([i < n - l ⊓ n] (((A : ℝ* ^ [n, n])[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n]
+  let z : ℝ* ^ (n × l ⊓ n) :=
+    (Matrix.hstack (0 : ℝ* ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ (n × 1)) : ℝ* ^ (n × l ⊓ n)) + (Matrix.vstack
+      ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ (((A : ℝ* ^ (n × n))[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:i + 1] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([i < n - l ⊓ n] (((A : ℝ* ^ (n × n))[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([i < n]
         ((A[i, (i + 1 - l : ℕ):(i : ℤ) + 1] + ((0 : Fin (i.val ⊓ (l - 1)) → ℝ) ++ ![H[i]] : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  (((A + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - l ⊓ n]
         ((0 : Fin (i + 1) → ℝ*) ++ (z[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) := by
+      ℝ* ^ (n × n)) := by
 -- proof
   intro hrows hwidth hFn hFpref hFpad hFrow hFwin hFden hFslice hFleft hFright zS i j
   have hL : l ⊓ n ≤ n := inf_le_right
-  let AH : ℝ ^ [n, n] := A + H • 1
-  let zLT : ℝ* ^ [n, l ⊓ n] :=
+  let AH : ℝ ^ (n × n) := A + H • 1
+  let zLT : ℝ* ^ (n × l ⊓ n) :=
     (Matrix.vstack
-      ([t < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - t) → ℝ*) ++ (((AH : ℝ* ^ [n, n])[t]'(by have := t.isLt; have := hL; omega))[:t + 1] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([t < n - l ⊓ n] (((AH : ℝ* ^ [n, n])[t + l ⊓ n]'(by have := t.isLt; omega))[t + 1:t + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([t < n] (AH[t, (t + 1 - l : ℕ):(t : ℤ) + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
+      ([t < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - t) → ℝ*) ++ (((AH : ℝ* ^ (n × n))[t]'(by have := t.isLt; have := hL; omega))[:t + 1] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([t < n - l ⊓ n] (((AH : ℝ* ^ (n × n))[t + l ⊓ n]'(by have := t.isLt; omega))[t + 1:t + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([t < n] (AH[t, (t + 1 - l : ℕ):(t : ℤ) + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  have hcast {p q : ℕ} [Fact (p = q)] (M : ℝ* ^ [n, p]) :
-    (M : ℝ* ^ [n, q]) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
+  have hcast {p q : ℕ} [Fact (p = q)] (M : ℝ* ^ (n × p)) :
+    (M : ℝ* ^ (n × q)) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
     obtain rfl : p = q := Fact.out
     ext x y
     simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
   have hH (r : Fin n) (c : Fin (l ⊓ n)):
-    (Matrix.hstack (0 : ℝ* ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) : ℝ* ^ [n, l ⊓ n]) r c =
+    (Matrix.hstack (0 : ℝ* ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ (n × 1)) : ℝ* ^ (n × l ⊓ n)) r c =
       if (c : ℕ) = l ⊓ n - 1 then (H[r] : ℝ*) else 0 := by
     rw [hcast (p := l ⊓ n - 1 + 1) (q := l ⊓ n)]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.of_apply,
@@ -2539,11 +2539,11 @@ private lemma biased_lower_triangle
       have hlt : (c : ℕ) < l ⊓ n - 1 := by have := c.isLt; omega
       rw [dite_eq_left hlt]
       simp [hc]
-  have hstack (M : ℝ ^ [n, n]) (r : Fin n) (c : Fin (l ⊓ n)) :
+  have hstack (M : ℝ ^ (n × n)) (r : Fin n) (c : Fin (l ⊓ n)) :
     (Matrix.vstack
-      ([t < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - t) → ℝ*) ++ (((M : ℝ* ^ [n, n])[t]'(by have := t.isLt; have := hL; omega))[:t + 1] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([t < n - l ⊓ n] (((M : ℝ* ^ [n, n])[t + l ⊓ n]'(by have := t.isLt; omega))[t + 1:t + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) r c =
+      ([t < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - t) → ℝ*) ++ (((M : ℝ* ^ (n × n))[t]'(by have := t.isLt; have := hL; omega))[:t + 1] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([t < n - l ⊓ n] (((M : ℝ* ^ (n × n))[t + l ⊓ n]'(by have := t.isLt; omega))[t + 1:t + l ⊓ n + 1] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) r c =
       if h : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n then
         ((M r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       else (-∞ : ℝ*) := by
@@ -2573,7 +2573,7 @@ private lemma biased_lower_triangle
         simp only [Nat.zero_add]
         have hcond : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n := by omega
         rw [dite_eq_left hcond]
-        apply congrArg (fun k => ((M : ℝ* ^ [n, n])[r] k))
+        apply congrArg (fun k => ((M : ℝ* ^ (n × n))[r] k))
         apply Fin.ext
         simp
         all_goals try first | exact (hFpref ⟨r.val, hr⟩).out | exact (hFpad ⟨r.val, hr⟩).out
@@ -2595,7 +2595,7 @@ private lemma biased_lower_triangle
       rw [hrow']
       have hcond : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n := by have := Nat.le_of_not_gt hr; omega
       rw [dite_eq_left hcond]
-      apply congrArg (fun k => ((M : ℝ* ^ [n, n])[r] k))
+      apply congrArg (fun k => ((M : ℝ* ^ (n × n))[r] k))
       apply Fin.ext
       simp
       have := Nat.le_of_not_gt hr
@@ -2604,7 +2604,7 @@ private lemma biased_lower_triangle
   have hbias (r : Fin n) :
     ((0 : Fin (r.val ⊓ (l - 1)) → ℝ) ++ ![H[r]] :
       Fin (Slice.length ⟨(r + 1 - l : ℕ), (r : ℤ) + 1, 1⟩ n) → ℝ) =
-      (H • 1 : ℝ ^ [n, n])[r, (r + 1 - l : ℕ):(r : ℤ) + 1] := by
+      (H • 1 : ℝ ^ (n × n))[r, (r + 1 - l : ℕ):(r : ℤ) + 1] := by
     funext t
     have := NeZero.pos l
     have ht := Nat.lt_of_lt_of_eq t.isLt (hFden r).out.symm
@@ -2617,12 +2617,12 @@ private lemma biased_lower_triangle
     split
     ·
       have hk : r ≠ k := by intro he; have heq := congrArg Fin.val he; dsimp [k] at heq; omega
-      change 0 = H[k] * (1 : ℝ ^ [n, n]) r k
+      change 0 = H[k] * (1 : ℝ ^ (n × n)) r k
       simp [hk]
     ·
       have hk : r = k := by ext; dsimp [k]; omega
       rw [Matrix.cons_val_fin_one]
-      change H[r] = H[k] * (1 : ℝ ^ [n, n]) r k
+      change H[r] = H[k] * (1 : ℝ ^ (n × n)) r k
       simp [hk]
   dsimp only at hH hstack
   have hzS (r : Fin n) (c : Fin (l ⊓ n)) :
@@ -2631,7 +2631,7 @@ private lemma biased_lower_triangle
         ((AH r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       else (-∞ : ℝ*)) -
       (AH[r, (r + 1 - l : ℕ):(r : ℤ) + 1].exp.sum.log : ℝ*) := by
-    have add_get (M N : ℝ* ^ [n, l ⊓ n]) : (M + N) r c = M r c + N r c := rfl
+    have add_get (M N : ℝ* ^ (n × l ⊓ n)) : (M + N) r c = M r c + N r c := rfl
     unfold zS
     simp_rw [hbias]
     rw [sub_column_apply, add_get, hH, hstack A r c]
@@ -2686,7 +2686,7 @@ private lemma biased_lower_triangle_tf
   [NeZero (n : ℕ)]
   [NeZero (l : ℕ)]
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (H : Fin n → ℝ) :
 -- imply
   have : Fact (l ⊓ n - 1 + (n - l ⊓ n + 1) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
@@ -2737,25 +2737,25 @@ private lemma biased_lower_triangle_tf
     omega
   have : ∀ i : Fin (l ⊓ n - 1), Fact ((i : ℕ) + 1 + (n - i - 1) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (n - l ⊓ n + 1), Fact ((i : ℕ) + l ⊓ n + (n - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
-  let z : ℝ* ^ [n, l ⊓ n] :=
-    (Matrix.hstack (0 : ℝ* ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) : ℝ* ^ [n, l ⊓ n]) + (Matrix.vstack
-      ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ (((A : ℝ* ^ [n, n])[(i : ℕ)]'(Fin.LtVal i))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([i < n - l ⊓ n + 1] (((A : ℝ* ^ [n, n])[(i : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n]
+  let z : ℝ* ^ (n × l ⊓ n) :=
+    (Matrix.hstack (0 : ℝ* ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ (n × 1)) : ℝ* ^ (n × l ⊓ n)) + (Matrix.vstack
+      ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ (((A : ℝ* ^ (n × n))[(i : ℕ)]'(Fin.LtVal i))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([i < n - l ⊓ n + 1] (((A : ℝ* ^ (n × n))[(i : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([i < n]
         ((A[i, ((i + 1 - l ⊓ n : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + 1)] + ((0 : Fin (i.val ⊓ (l - 1)) → ℝ) ++ ![H[i]] : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  (((A + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - i - 1) → ℝ*) : Fin n → ℝ*))
       ([i < n - l ⊓ n + 1]
         ((0 : Fin i → ℝ*) ++ (z[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) := by
+      ℝ* ^ (n × n)) := by
 -- proof
   intro hrows hwidth hFn hFpref hFsplit hFbotrow hFbot hFwin hFscattop hFleft hFright zPub i j
   have hL : l ⊓ n ≤ n := inf_le_right
   have hWpos : 0 < l ⊓ n := lt_min (NeZero.pos l) (NeZero.pos n)
-  let AH : ℝ ^ [n, n] := A + H • 1
+  let AH : ℝ ^ (n × n) := A + H • 1
   have : Fact (l ⊓ n - 1 + (n + 1 - l ⊓ n) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ t : Fin (l ⊓ n - 1), Fact (Slice.length ⟨((0 : ℕ) : ℤ), ((t.val + 1 : ℕ) : ℤ), 1⟩ n = t + 1) := by
     intro t
@@ -2777,19 +2777,19 @@ private lemma biased_lower_triangle_tf
     omega
   have : ∀ t : Fin (l ⊓ n - 1), Fact (l ⊓ n - t - 1 + (t + 1) = l ⊓ n) := fun t =>
     ⟨by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega⟩
-  let zS : ℝ* ^ [n, l ⊓ n] :=
+  let zS : ℝ* ^ (n × l ⊓ n) :=
     (Matrix.vstack
-      ([t < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - t - 1) → ℝ*) ++ (((AH : ℝ* ^ [n, n])[(t : ℕ)]'(by have := t.isLt; have := inf_le_right (a := l) (b := n); omega))[:(t + 1 : ℕ)] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([t < n + 1 - l ⊓ n] (((AH : ℝ* ^ [n, n])[(t : ℕ) + l ⊓ n - 1]'(by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[t:(t + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([r < n] (AH[r, (r + 1 - l ⊓ n : ℕ):r + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
+      ([t < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - t - 1) → ℝ*) ++ (((AH : ℝ* ^ (n × n))[(t : ℕ)]'(by have := t.isLt; have := inf_le_right (a := l) (b := n); omega))[:(t + 1 : ℕ)] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([t < n + 1 - l ⊓ n] (((AH : ℝ* ^ (n × n))[(t : ℕ) + l ⊓ n - 1]'(by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[t:(t + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([r < n] (AH[r, (r + 1 - l ⊓ n : ℕ):r + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  have hcast {p q : ℕ} [Fact (p = q)] (M : ℝ* ^ [n, p]) :
-    (M : ℝ* ^ [n, q]) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
+  have hcast {p q : ℕ} [Fact (p = q)] (M : ℝ* ^ (n × p)) :
+    (M : ℝ* ^ (n × q)) = Matrix.reindex (Equiv.refl (Fin n)) (finCongr (Fact.out : p = q)) M := by
     obtain rfl : p = q := Fact.out
     ext x y
     simp [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_refl]
   have hH (r : Fin n) (c : Fin (l ⊓ n)):
-    (Matrix.hstack (0 : ℝ* ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) : ℝ* ^ [n, l ⊓ n]) r c =
+    (Matrix.hstack (0 : ℝ* ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ (n × 1)) : ℝ* ^ (n × l ⊓ n)) r c =
       if (c : ℕ) = l ⊓ n - 1 then (H[r] : ℝ*) else 0 := by
     rw [hcast (p := l ⊓ n - 1 + 1) (q := l ⊓ n)]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.of_apply,
@@ -2805,11 +2805,11 @@ private lemma biased_lower_triangle_tf
       have hlt : (c : ℕ) < l ⊓ n - 1 := by have := c.isLt; omega
       rw [dite_eq_left hlt]
       simp [hc]
-  have hstack (M : ℝ ^ [n, n]) (r : Fin n) (c : Fin (l ⊓ n)) :
+  have hstack (M : ℝ ^ (n × n)) (r : Fin n) (c : Fin (l ⊓ n)) :
     (Matrix.vstack
-      ([t < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - t - 1) → ℝ*) ++ (((M : ℝ* ^ [n, n])[(t : ℕ)]'(Fin.LtVal t))[:(t + 1 : ℕ)] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([t < n - l ⊓ n + 1] (((M : ℝ* ^ [n, n])[(t : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t))[t:(t + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) r c =
+      ([t < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - t - 1) → ℝ*) ++ (((M : ℝ* ^ (n × n))[(t : ℕ)]'(Fin.LtVal t))[:(t + 1 : ℕ)] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([t < n - l ⊓ n + 1] (((M : ℝ* ^ (n × n))[(t : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t))[t:(t + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) r c =
       if h : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n then
         ((M r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       else (-∞ : ℝ*) := by
@@ -2836,7 +2836,7 @@ private lemma biased_lower_triangle_tf
         simp only [Nat.zero_add]
         have hcond : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n := by omega
         rw [dite_eq_left hcond]
-        apply congrArg (fun k => ((M : ℝ* ^ [n, n])[r] k))
+        apply congrArg (fun k => ((M : ℝ* ^ (n × n))[r] k))
         apply Fin.ext
         simp
         all_goals try first | exact (hFsplit ⟨r.val, hr⟩).out | exact (hFpref ⟨r.val, hr⟩).out
@@ -2862,7 +2862,7 @@ private lemma biased_lower_triangle_tf
         have := Nat.le_of_not_gt hr
         omega
       rw [dite_eq_left hcond]
-      change ((M : ℝ* ^ [n, n]) ⟨r.val - (l ⊓ n - 1) + l ⊓ n - 1, by have := r.isLt; have := hL; omega⟩
+      change ((M : ℝ* ^ (n × n)) ⟨r.val - (l ⊓ n - 1) + l ⊓ n - 1, by have := r.isLt; have := hL; omega⟩
           ⟨r.val - (l ⊓ n - 1) + c.val, by have := c.isLt; have := r.isLt; have := hL; omega⟩) =
         ((M r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       have hrowFin : (⟨r.val - (l ⊓ n - 1) + l ⊓ n - 1, by have := r.isLt; have := hL; omega⟩ : Fin n) =
@@ -2878,11 +2878,11 @@ private lemma biased_lower_triangle_tf
       rw [hrowFin, hcolFin]
       all_goals try exact (hFbot ⟨r.val - (l ⊓ n - 1), ht⟩).out
       rfl
-  have hstackS (M : ℝ ^ [n, n]) (r : Fin n) (c : Fin (l ⊓ n)) :
+  have hstackS (M : ℝ ^ (n × n)) (r : Fin n) (c : Fin (l ⊓ n)) :
     (Matrix.vstack
-      ([t < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - t - 1) → ℝ*) ++ (((M : ℝ* ^ [n, n])[(t : ℕ)]'(by have := t.isLt; have := inf_le_right (a := l) (b := n); omega))[:(t + 1 : ℕ)] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([t < n + 1 - l ⊓ n] (((M : ℝ* ^ [n, n])[(t : ℕ) + l ⊓ n - 1]'(by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[t:(t + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) r c =
+      ([t < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - t - 1) → ℝ*) ++ (((M : ℝ* ^ (n × n))[(t : ℕ)]'(by have := t.isLt; have := inf_le_right (a := l) (b := n); omega))[:(t + 1 : ℕ)] : Fin (t + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([t < n + 1 - l ⊓ n] (((M : ℝ* ^ (n × n))[(t : ℕ) + l ⊓ n - 1]'(by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[t:(t + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) r c =
       if h : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n then
         ((M r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       else (-∞ : ℝ*) := by
@@ -2914,7 +2914,7 @@ private lemma biased_lower_triangle_tf
         simp only [Nat.zero_add]
         have hcond : (c : ℕ) + (r : ℕ) + 1 ≥ l ⊓ n := by omega
         rw [dite_eq_left hcond]
-        apply congrArg (fun k => ((M : ℝ* ^ [n, n])[r] k))
+        apply congrArg (fun k => ((M : ℝ* ^ (n × n))[r] k))
         apply Fin.ext
         simp
         all_goals try first | exact (hFsplit ⟨r.val, hr⟩).out | exact (hFpref ⟨r.val, hr⟩).out
@@ -2940,7 +2940,7 @@ private lemma biased_lower_triangle_tf
         have := Nat.le_of_not_gt hr
         omega
       rw [dite_eq_left hcond]
-      change ((M : ℝ* ^ [n, n]) ⟨r.val - (l ⊓ n - 1) + l ⊓ n - 1, by have := r.isLt; have := hL; omega⟩
+      change ((M : ℝ* ^ (n × n)) ⟨r.val - (l ⊓ n - 1) + l ⊓ n - 1, by have := r.isLt; have := hL; omega⟩
           ⟨r.val - (l ⊓ n - 1) + c.val, by have := c.isLt; have := r.isLt; have := hL; omega⟩) =
         ((M r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       have hrowFin : (⟨r.val - (l ⊓ n - 1) + l ⊓ n - 1, by have := r.isLt; have := hL; omega⟩ : Fin n) =
@@ -3042,7 +3042,7 @@ private lemma biased_lower_triangle_tf
         ((AH r ⟨(c : ℕ) + (r : ℕ) + 1 - l ⊓ n, by have := c.isLt; have := r.isLt; omega⟩ : ℝ) : ℝ*)
       else (-∞ : ℝ*)) -
       (AH[r, (r + 1 - l ⊓ n : ℕ):r + 1].exp.sum.log : ℝ*) := by
-    have add_get (M N : ℝ* ^ [n, l ⊓ n]) : (M + N) r c = M r c + N r c := rfl
+    have add_get (M N : ℝ* ^ (n × l ⊓ n)) : (M + N) r c = M r c + N r c := rfl
     unfold zPub
     rw [sub_column_apply, add_get, hH, hstack A r c, hdenEq r, ← hlog r]
     congr 1
@@ -3106,7 +3106,7 @@ private lemma biased_lower_triangle_tf
         (((zS[t]'(Fin.LtVal t))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ*).exp ++ (0 : Fin (n - t - 1) → ℝ*) : Fin n → ℝ*))
       ([t < n + 1 - l ⊓ n]
         ((0 : Fin t → ℝ*) ++ (zS[(t : ℕ) + l ⊓ n - 1]'(by have := t.isLt; have := NeZero.pos l; have := NeZero.pos n; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - t - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) i j =
+      ℝ* ^ (n × n)) i j =
       if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
         (zS i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩).exp
       else
@@ -3249,7 +3249,7 @@ private lemma biased_lower_triangle_tf
         (((zPub[t]'(Fin.LtVal t))[(l ⊓ n - t - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (t + 1) → ℝ*).exp ++ (0 : Fin (n - t - 1) → ℝ*) : Fin n → ℝ*))
       ([t < n - l ⊓ n + 1]
         ((0 : Fin t → ℝ*) ++ (zPub[t + l ⊓ n - 1]'(Fin.LtSubAddVal_Min t) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - t - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) i j =
+      ℝ* ^ (n × n)) i j =
       if hj : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + 1) then
         (zPub i ⟨l ⊓ n + j.val - i - 1, hscat_bound hj⟩).exp
       else
@@ -3386,8 +3386,8 @@ private lemma bilinear_matrix_attention_biased_lower_triangle
   [NeZero (l : ℕ)]
   {d : ℕ}
 -- given
-  (Q K : ℝ ^ [n, d])
-  (W : ℝ ^ [d, d])
+  (Q K : ℝ ^ (n × d))
+  (W : ℝ ^ (d × d))
   (H : Fin n → ℝ) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
@@ -3435,20 +3435,20 @@ private lemma bilinear_matrix_attention_biased_lower_triangle
     omega
   have : ∀ i : Fin (l ⊓ n), Fact ((i : ℕ) + 1 + (n - 1 - i) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos n; omega⟩
   have : ∀ i : Fin (n - l ⊓ n), Fact ((i : ℕ) + 1 + l ⊓ n + (n - 1 - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := inf_le_right (a := l) (b := n); have := NeZero.pos l; have := NeZero.pos n; omega⟩
-  let z : ℝ* ^ [n, l ⊓ n] :=
-    (Matrix.hstack (0 : ℝ* ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) : ℝ* ^ [n, l ⊓ n]) + (Matrix.vstack
+  let z : ℝ* ^ (n × l ⊓ n) :=
+    (Matrix.hstack (0 : ℝ* ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ (n × 1)) : ℝ* ^ (n × l ⊓ n)) + (Matrix.vstack
       ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - 1 - i) → ℝ*) ++ ((Q[i]'(by have := i.isLt; exact Nat.lt_of_lt_of_le this (inf_le_right (a := l) (b := n))) ᵥ* W ᵥ* (K[:i + 1] : Fin (i + 1) → Fin d → ℝ)ᵀ : Fin (i + 1) → ℝ) : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
       ([i < n - l ⊓ n] ((Q[i + l ⊓ n]'(by have := i.isLt; omega) ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ : Fin (l ⊓ n) → ℝ) : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n]
+      ℝ* ^ (n × l ⊓ n)) - (([i < n]
         ((Q[i] ᵥ* W ᵥ* K[(i + 1 - l : ℕ):(i : ℤ) + 1]ᵀ + ((0 : Fin (i.val ⊓ (l - 1)) → ℝ) ++ ![H[i]] : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  (((Q * W * Kᵀ + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  (((Q * W * Kᵀ + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - i) → ℝ*) : Fin n → ℝ*))
       ([i < n - l ⊓ n]
         ((0 : Fin (i + 1) → ℝ*) ++ (z[i + l ⊓ n]'(by have := i.isLt; omega) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - 1 - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) := by
+      ℝ* ^ (n × n)) := by
 -- proof
   intro _ _ _ _ _ _ _ _ _ _ _ z
   have hb1 (i : Fin (l ⊓ n)) :
@@ -3467,7 +3467,7 @@ private lemma bilinear_matrix_attention_biased_lower_triangle
   have hb1' (i : Fin (l ⊓ n)) :
     ((Q[i]'(by have := i.isLt; exact Nat.lt_of_lt_of_le this (inf_le_right (a := l) (b := n)))
         ᵥ* W ᵥ* (K[:i + 1] : Fin (i + 1) → Fin d → ℝ)ᵀ : Fin (i + 1) → ℝ) : Fin (i + 1) → ℝ*) =
-      ((((Q * W * Kᵀ : ℝ ^ [n, n]) : ℝ* ^ [n, n])[i]'(by have := i.isLt; exact Nat.lt_of_lt_of_le this (inf_le_right (a := l) (b := n))))[:i + 1] :
+      ((((Q * W * Kᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n))[i]'(by have := i.isLt; exact Nat.lt_of_lt_of_le this (inf_le_right (a := l) (b := n))))[:i + 1] :
         Fin (i + 1) → ℝ*) := by
     rw [hb1]
     funext k
@@ -3477,7 +3477,7 @@ private lemma bilinear_matrix_attention_biased_lower_triangle
   have hb2' (i : Fin (n - l ⊓ n)) :
     ((Q[i + l ⊓ n]'(by have := i.isLt; omega)
         ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ : Fin (l ⊓ n) → ℝ) : Fin (l ⊓ n) → ℝ*) =
-      ((((Q * W * Kᵀ : ℝ ^ [n, n]) : ℝ* ^ [n, n])[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] :
+      ((((Q * W * Kᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n))[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] :
         Fin (l ⊓ n) → ℝ*) := by
     rw [hb2]
     funext k
@@ -3489,9 +3489,9 @@ private lemma bilinear_matrix_attention_biased_lower_triangle
   have hbot :
     ([i < n - l ⊓ n] ((Q[i + l ⊓ n]'(by have := i.isLt; omega)
         ᵥ* W ᵥ* (K[i + 1:i + l ⊓ n + 1] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ : Fin (l ⊓ n) → ℝ) : Fin (l ⊓ n) → ℝ*) :
-      ℝ* ^ [n - l ⊓ n, l ⊓ n]) =
-    ([i < n - l ⊓ n] ((((Q * W * Kᵀ : ℝ ^ [n, n]) : ℝ* ^ [n, n])[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] :
-      Fin (l ⊓ n) → ℝ*) : ℝ* ^ [n - l ⊓ n, l ⊓ n]) := by
+      ℝ* ^ (n - l ⊓ n × l ⊓ n)) =
+    ([i < n - l ⊓ n] ((((Q * W * Kᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n))[i + l ⊓ n]'(by have := i.isLt; omega))[i + 1:i + l ⊓ n + 1] :
+      Fin (l ⊓ n) → ℝ*) : ℝ* ^ (n - l ⊓ n × l ⊓ n)) := by
     ext i k
     exact congrFun (hb2' i) k
   dsimp only at hbot
@@ -3509,8 +3509,8 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
   [NeZero (l : ℕ)]
   {d : ℕ}
 -- given
-  (Q K : ℝ ^ [n, d])
-  (W : ℝ ^ [d, d])
+  (Q K : ℝ ^ (n × d))
+  (W : ℝ ^ (d × d))
   (H : Fin n → ℝ) :
 -- imply
   have : Fact (l ⊓ n - 1 + (n - l ⊓ n + 1) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
@@ -3561,20 +3561,20 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
     omega
   have : ∀ i : Fin (l ⊓ n - 1), Fact ((i : ℕ) + 1 + (n - i - 1) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (n - l ⊓ n + 1), Fact ((i : ℕ) + l ⊓ n + (n - i - l ⊓ n) = n) := fun i => ⟨by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
-  let z : ℝ* ^ [n, l ⊓ n] :=
-    (Matrix.hstack (0 : ℝ* ^ [n, l ⊓ n - 1]) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ [n, 1]) : ℝ* ^ [n, l ⊓ n]) + (Matrix.vstack
+  let z : ℝ* ^ (n × l ⊓ n) :=
+    (Matrix.hstack (0 : ℝ* ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ* ^ (n × 1)) : ℝ* ^ (n × l ⊓ n)) + (Matrix.vstack
       ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((Q[i]'(Fin.LtVal i) ᵥ* W ᵥ* (K[:(i + 1 : ℕ)] : Fin (i + 1) → Fin d → ℝ)ᵀ : Fin (i + 1) → ℝ) : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
       ([i < n - l ⊓ n + 1] ((Q[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i) ᵥ* W ᵥ* (K[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ : Fin (l ⊓ n) → ℝ) : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n]
+      ℝ* ^ (n × l ⊓ n)) - (([i < n]
         ((Q[i] ᵥ* W ᵥ* K[((i + 1 - l ⊓ n : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + 1)]ᵀ + ((0 : Fin (i.val ⊓ (l - 1)) → ℝ) ++ ![H[i]] : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  (((Q * W * Kᵀ + H • 1 : ℝ ^ [n, n]) : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+  (((Q * W * Kᵀ + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - i - 1) → ℝ*) : Fin n → ℝ*))
       ([i < n - l ⊓ n + 1]
         ((0 : Fin i → ℝ*) ++ (z[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i) : Fin (l ⊓ n) → ℝ*).exp ++ (0 : Fin (n - i - l ⊓ n) → ℝ*) : Fin n → ℝ*)) :
-      ℝ* ^ [n, n]) := by
+      ℝ* ^ (n × n)) := by
 -- proof
   intro _ _ _ _ _ _ _ _ _ _ _ z
   have hb1 (i : Fin (l ⊓ n - 1)) :
@@ -3594,7 +3594,7 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
     VecMul_TGetSliceFin.eq.GetSliceFinGetMulMul Q K W i ⟨((i + 1 - l ⊓ n : ℕ) : ℤ), (n : ℤ) ⊓ ((i : ℤ) + 1), 1⟩
   have hb1' (i : Fin (l ⊓ n - 1)) :
     ((Q[i]'(Fin.LtVal i) ᵥ* W ᵥ* (K[:(i + 1 : ℕ)] : Fin (i + 1) → Fin d → ℝ)ᵀ : Fin (i + 1) → ℝ) : Fin (i + 1) → ℝ*) =
-      ((((Q * W * Kᵀ : ℝ ^ [n, n]) : ℝ* ^ [n, n])[(i : ℕ)]'(Fin.LtVal i))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) := by
+      ((((Q * W * Kᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n))[(i : ℕ)]'(Fin.LtVal i))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) := by
     rw [hb1]
     funext k
     simp only [GetElem.getElem]
@@ -3602,7 +3602,7 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
     all_goals first | exact Fact.out | dsimp [Function.getSliceFin]
   have hb2' (i : Fin (n - l ⊓ n + 1)) :
     ((Q[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i) ᵥ* W ᵥ* (K[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ : Fin (l ⊓ n) → ℝ) : Fin (l ⊓ n) → ℝ*) =
-      ((((Q * W * Kᵀ : ℝ ^ [n, n]) : ℝ* ^ [n, n])[(i : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:(i + l ⊓ n : ℕ)] :
+      ((((Q * W * Kᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n))[(i : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:(i + l ⊓ n : ℕ)] :
         Fin (l ⊓ n) → ℝ*) := by
     rw [hb2]
     funext k
@@ -3614,9 +3614,9 @@ private lemma bilinear_matrix_attention_biased_lower_triangle_tf
   have hbot :
     ([i < n - l ⊓ n + 1] ((Q[i + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i)
         ᵥ* W ᵥ* (K[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ : Fin (l ⊓ n) → ℝ) : Fin (l ⊓ n) → ℝ*) :
-      ℝ* ^ [n - l ⊓ n + 1, l ⊓ n]) =
-    ([i < n - l ⊓ n + 1] ((((Q * W * Kᵀ : ℝ ^ [n, n]) : ℝ* ^ [n, n])[(i : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:(i + l ⊓ n : ℕ)] :
-      Fin (l ⊓ n) → ℝ*) : ℝ* ^ [n - l ⊓ n + 1, l ⊓ n]) := by
+      ℝ* ^ (n - l ⊓ n + 1 × l ⊓ n)) =
+    ([i < n - l ⊓ n + 1] ((((Q * W * Kᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n))[(i : ℕ) + l ⊓ n - 1]'(Fin.LtSubAddVal_Min i))[i:(i + l ⊓ n : ℕ)] :
+      Fin (l ⊓ n) → ℝ*) : ℝ* ^ (n - l ⊓ n + 1 × l ⊓ n)) := by
     ext i k
     exact congrFun (hb2' i) k
   dsimp only at hbot

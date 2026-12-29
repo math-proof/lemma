@@ -1,7 +1,10 @@
 import Def.Matrix.Matrix
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 open Matrix
 open scoped Matrix
@@ -14,14 +17,14 @@ row-wise exponentials. The usual factor \(1/\sqrt d\) is absorbed into \(Q\).
 @[path]
 private lemma main
 -- given
-  (Q K V : ℝ ^ [n, d]) :
+  (Q K V : ℝ ^ (n × d)) :
 -- imply
   (Q * Kᵀ).softmax * V =
     [i < n][j < d]
       ((∑ k : Fin n, V[k][j] * (Q[i] ⬝ᵥ K[k]).exp) / ∑ k : Fin n, (Q[i] ⬝ᵥ K[k]).exp) := by
 -- proof
   ext i j
-  let S : ℝ ^ [n, n] := Q * Kᵀ
+  let S : ℝ ^ (n × n) := Q * Kᵀ
   have hsm (k : Fin n) :
     (S.softmax) i k = (S i k).exp / ∑ k' : Fin n, (S i k').exp := by
     unfold Matrix.softmax

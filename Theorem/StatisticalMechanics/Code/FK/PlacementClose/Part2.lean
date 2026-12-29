@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part4
+import all Def.StatisticalMechanics.Code.FK.PlacementClose
 public import Theorem.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part4
 public import Def.StatisticalMechanics.Code.FK.PlacementClose
 open MeasureTheory Filter Topology SimpleGraph Set

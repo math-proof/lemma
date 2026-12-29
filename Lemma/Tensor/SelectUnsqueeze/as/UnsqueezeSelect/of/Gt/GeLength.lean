@@ -1,5 +1,6 @@
 import Lemma.List.EraseIdxInsertIdx.eq.InsertIdxEraseIdx.of.Gt.GtLength
 import Lemma.List.GetInsertIdx.eq.Get.of.Gt.GeLength
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Nat.EqValCast.of.Lt.Eq
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
@@ -234,4 +235,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-26
--- updated on 2026-12-20
+-- updated on 2026-12-29

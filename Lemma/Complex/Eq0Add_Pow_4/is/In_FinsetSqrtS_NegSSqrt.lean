@@ -1,4 +1,4 @@
-import Lemma.Complex.ArgsIndentedIffEqAdd_Mul_Square_0Let.Ne_0
+import Lemma.Complex.EqAdd_Mul_Square_0.is.In_BraceDivS_Mul2.Ne_0
 import Lemma.Set.In_Insert.is.Eq.ou.In
 open Complex Set
 
@@ -23,7 +23,7 @@ private lemma main
     x ∈ ({√((√Δ - α) / 2), √((-√Δ - α) / 2), -√((√Δ - α) / 2), -√((-√Δ - α) / 2)} : Set ℂ) := by
 -- proof
   extract_lets Δ
-  rw [(by ring : γ + α * x² + x⁴ = γ + α * x² + 1 * (x²)²), ArgsIndentedIffEqAdd_Mul_Square_0Let.Ne_0 (x := x²) one_ne_zero]
+  rw [(by ring : γ + α * x² + x⁴ = γ + α * x² + 1 * (x²)²), EqAdd_Mul_Square_0.is.In_BraceDivS_Mul2.Ne_0 (x := x²) one_ne_zero]
   extract_lets Δq
   rw [(by grind : Δq = Δ)]
   rw [(by ring : (-α + √Δ) / (2 * (1 : ℂ)) = (√Δ - α) / 2)]

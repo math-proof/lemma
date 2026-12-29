@@ -1,5 +1,5 @@
 module
-public import Instance.Combinatorics.Enumerative.Partition.NPartition.Part5
+public import Instance.Fintype.Brace
 @[expose] public section
 
 

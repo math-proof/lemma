@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Def.Order.PosetMatrix
 open MetaMathlibExt
 
@@ -11,7 +11,7 @@ open MetaMathlibExt
 @[path]
 private lemma main
   {n : ℕ}
-  {M : Bool ^ [n, n]}
+  {M : Bool ^ (n × n)}
 -- given
   (h : IsPosetMatrix n M) :
 -- imply
@@ -25,7 +25,7 @@ private lemma main
 @[path]
 private lemma diagonal
   {n : ℕ}
-  {M : Bool ^ [n, n]}
+  {M : Bool ^ (n × n)}
 -- given
   (h : IsPosetMatrix n M) :
 -- imply
@@ -39,7 +39,7 @@ private lemma diagonal
 @[path]
 private lemma transitive
   {n : ℕ}
-  {M : Bool ^ [n, n]}
+  {M : Bool ^ (n × n)}
 -- given
   (h : IsPosetMatrix n M) :
 -- imply
@@ -53,7 +53,7 @@ private lemma transitive
 @[path]
 private lemma rel_refl
   {n : ℕ}
-  {M : Bool ^ [n, n]}
+  {M : Bool ^ (n × n)}
   {i : Fin n}
 -- given
   (h : IsPosetMatrix n M) :
@@ -68,7 +68,7 @@ private lemma rel_refl
 @[path]
 private lemma rel_trans
   {n : ℕ}
-  {M : Bool ^ [n, n]}
+  {M : Bool ^ (n × n)}
   {i j k : Fin n}
 -- given
   (h : IsPosetMatrix n M)

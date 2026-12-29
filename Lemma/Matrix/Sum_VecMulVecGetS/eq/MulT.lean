@@ -1,6 +1,6 @@
 import Instance.OuterProduct.Function.Function.Matrix
 import Notation.Infixl.OuterProduct
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 open Matrix
 open scoped Matrix
@@ -18,8 +18,8 @@ private lemma main
   [Mul α]
   {n r p : ℕ}
 -- given
-  (K : α ^ [n, r])
-  (V : α ^ [n, p]) :
+  (K : α ^ (n × r))
+  (V : α ^ (n × p)) :
 -- imply
   (∑ j : Fin n, K[j] ᵥ*ᵥ V[j]) = Kᵀ * V := by
 -- proof

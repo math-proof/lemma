@@ -48,6 +48,7 @@ def topologicalCechCohomologyLinearEquiv
     (hcompat : ∀ U V (h : U ≤ V) x, g V (ρ U V h x) = g U x)
     (hreg : TopologicalRegularNeighborhoodCondition g) :
     Module.DirectLimit H ρ ≃ₗ[R] P :=
+  -- Bundle the bijective direct limit map as a linear equivalence.
   LinearEquiv.ofBijective
     (Module.DirectLimit.lift R (OpenNeighborhoods K) H ρ g hcompat)
     (topological_cech_cohomology_iso _hK g hcompat hreg)

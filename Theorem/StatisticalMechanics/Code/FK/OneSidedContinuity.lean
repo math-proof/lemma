@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.SecantClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPrimitives
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessClose2

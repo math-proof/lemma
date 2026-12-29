@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part3
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part2
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreCarrier
 public import Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part2
@@ -43,7 +46,7 @@ theorem med_centred_mass_eq (m : ℕ) (t : Finset (Sym2 (boxVerts d m))) {p : �
   have hmeas : MeasurableSet (boxRestrict d m ⁻¹' (cdc_boxMultiOpenEvent m t)) :=
     (continuous_boxRestrict d m).measurable (MeasurableSet.of_discrete)
   rw [wiredFiniteMeasure_real_boxRestrictEvent m hp hp1 (cdc_boxMultiOpenEvent m t) hmeas]
-  rfl
+  simp only [med_multiMassProb, med_boxMultiOpenEvent_eq]
 
 
 theorem med_free_centred_mass_eq (m : ℕ) (t : Finset (Sym2 (boxVerts d m))) {p : ℝ}
@@ -57,7 +60,7 @@ theorem med_free_centred_mass_eq (m : ℕ) (t : Finset (Sym2 (boxVerts d m))) {p
     (continuous_boxRestrict d m).measurable (MeasurableSet.of_discrete)
   rw [freeFiniteMeasure_real_boxRestrictEvent m hp hp1 (by norm_num) (cdc_boxMultiOpenEvent m t)
     hmeas]
-  rfl
+  simp only [med_multiMassProb, med_boxMultiOpenEvent_eq]
 
 
 theorem med_centred_eq_translated_wired (m : ℕ) (v : Site d) (t : Finset (Sym2 (boxVerts d m)))

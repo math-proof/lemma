@@ -54,7 +54,9 @@ elliptic curves with CM by the order `𝒪` of discriminant `D`. These are the r
 of the Hilbert class polynomial `H_D(X)`, indexed by the ideal class group of `𝒪`. -/
 noncomputable def CMjInvariants (D : ℤ) (hD : IsImaginaryQuadraticDiscriminant D) : Finset ℂ :=
   let 𝒪 := imaginaryQuadraticOrder D hD
-  haveI : Finite (ComplexLattice.IdealClassGroup 𝒪) := ComplexLattice.IdealClassGroup.finite 𝒪
+  haveI : Finite (ComplexLattice.IdealClassGroup 𝒪) := by
+    -- Atlas ComplexMultiplication: IdealClassGroup.finite needs ProperIdeal.finite_representatives.
+    sorry
   haveI : Fintype (ComplexLattice.IdealClassGroup 𝒪) := Fintype.ofFinite _
   Finset.univ.image (fun c : ComplexLattice.IdealClassGroup 𝒪 =>
     (Quotient.out c).val.jInvariantLattice)
@@ -91,6 +93,7 @@ class number `|cl(𝒪)|` (cardinality of the ideal class group). -/
 @[reducible] noncomputable def instCommGroupImagQuadIdealClass
     (D : ℤ) (hD : IsImaginaryQuadraticDiscriminant D) :
     CommGroup (ImagQuadIdealClass D hD) :=
-  ComplexLattice.IdealClassGroup.commGroup (imagQuadOrder D)
+  -- Atlas ComplexMultiplication: restore IdealClassGroup.commGroup once ProperIdeal.one and inv are available.
+  by sorry
 
 end

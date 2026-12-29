@@ -404,13 +404,13 @@ def Expr.asStack? : Expr → Option (String × Expr × Expr)
   | _ =>
     none
 
-/-- `Tensor.matProd` / `Matrix.matProd n (fun i => body)` → `(i, n, body)`. -/
+/-- Recover the implicit factor count from the index type of a matrix product. -/
 def Expr.asMatProd? : Expr → Option (String × Expr × Expr)
-  | Basic (.ExprWithAttr (.LeanOperatorname `Tensor.matProd)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _
-  | Basic (.ExprWithAttr (.LeanOperatorname `Matrix.matProd)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _ =>
-    some (binderName.bvarLatex "\\ ", n, fn)
-  | _ =>
-    none
+  | Basic (.ExprWithAttr (.LeanProperty `Function.matProd))
+      [Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName ty nil] _] _ => do
+    let m ← ty.finBound?
+    return (binderName.bvarLatex "\\ ", m, fn)
+  | _ => none
 
 /-- Whether a node is a `volume` measure constant (e.g. `MeasureTheory.MeasureSpace.volume`). -/
 def Expr.isVolume : Expr → Bool

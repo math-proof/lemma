@@ -2,7 +2,8 @@ module
 
 public meta import Lean
 public import Instance.Data.Tensor.Tensor
-public import Def.Data.Tensor.Stack
+public import Def.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
+public import Def.Tensor.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
 
 public meta section
 
@@ -19,7 +20,7 @@ Tensor stack sugar.
 
 Unscoped so Tensor lemmas get it by importing this module (transitively).
 Matrix one-index row sugar uses the same surface form under `open scoped Matrix`
-(`Syntax.LinearAlgebra.Matrix.Notation`); keep those scopes apart in one file.
+(`Syntax.Term.Stack`). Keep those scopes apart in one file.
 -/
 
 syntax "[" binderIdent "<" term "]" term:67 : term

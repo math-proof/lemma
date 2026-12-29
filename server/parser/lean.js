@@ -44,6 +44,7 @@ export {
     token2classname,
     leanInfixContinue,
     LeanProp,
+    PostUnary,
     LeanGetElemBase,
     LeanGetElemBaseBinary,
 } from './lean/utility.js';
@@ -147,8 +148,10 @@ export {
     LeanClass,
     LeanInstance,
     LeanMacro,
-    LeanSepBy,
-    LeanSepBy1,
+    LeanSyntaxPost,
+    LeanSyntaxMany,
+    LeanSyntaxMany1,
+    LeanSyntaxOptional,
     LeanDo,
     LeanSyntax,
     LeanLemma,
@@ -168,6 +171,7 @@ export {
     LeanInductive,
     LeanInitialize,
     LeanMacroRules,
+    LeanElabRules,
 } from './lean/declaration.js';
 export { LeanDoubleQuotes, LeanParenthesis } from './lean/paired.js';
 export {

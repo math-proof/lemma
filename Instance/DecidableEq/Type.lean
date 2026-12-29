@@ -28,3 +28,16 @@ instance : DecidableEq K[X] := Classical.decEq K[X]
 
 end
 end EllipticCurve.ManinProjectiveDegree
+
+namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo
+
+noncomputable section
+
+universe u
+
+variable {F : Type u} [Field F]
+
+instance : DecidableEq F := Classical.decEq F
+
+end
+end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo

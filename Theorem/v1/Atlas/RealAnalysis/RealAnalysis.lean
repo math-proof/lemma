@@ -25,7 +25,7 @@ public import Theorem.Real.Atlas.v1.RealAnalysis.code.Sequences.Subsequences
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Series.Basic
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.SetTheory.Cardinality
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.ContinuousFunctions.IVT
-public import Theorem.Real.Atlas.v1.RealAnalysis.code.ContinuousFunctions.UniformContinuity
+public import Lemma.Real.Atlas.v1.RealAnalysis.code.ContinuousFunctions.UniformContinuity
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Derivatives.Basic
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.Derivatives.MVT
 public import Theorem.Real.Atlas.v1.RealAnalysis.code.FunctionSequences.InterchangeLimits

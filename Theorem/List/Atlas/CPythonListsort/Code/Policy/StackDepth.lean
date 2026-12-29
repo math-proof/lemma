@@ -1,4 +1,5 @@
 module
+import all Def.CPythonListsort.Code.Transcription.ListSortImpl
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
@@ -14,7 +15,6 @@ namespace CPythonListsort
 /--
 [increasingPowers_length_le_powerBound](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/StackDepth.lean)
 -/
-@[path]
 theorem increasingPowers_length_le_powerBound
   {powers : List Nat}
 -- given
@@ -38,7 +38,6 @@ namespace CPythonListsort
 /--
 [IncreasingPendingPowers.length_le_powerBound](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/StackDepth.lean)
 -/
-@[path]
 theorem IncreasingPendingPowers.length_le_powerBound
   {runs : List PendingRun}
 -- given
@@ -46,7 +45,9 @@ theorem IncreasingPendingPowers.length_le_powerBound
 -- imply
   runs.length ≤ POWER_BOUND := by
 -- proof
-  obtain ⟨powers, hlength, hrange, hstrict⟩ := h.length_eq
+  obtain ⟨powers, hpowers, hrange, hstrict⟩ := h
+  have hlength : powers.length = runs.length := by
+    simpa using (congrArg List.length hpowers).symm
   have hrange' : ∀ power ∈ powers, 1 ≤ power ∧ power ≤ POWER_BOUND := by
     simpa [POWER_BOUND] using hrange
   rw [← hlength]
@@ -59,7 +60,6 @@ namespace CPythonListsort
 /--
 [ReadyToPush.current_depth_le_sixty](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/StackDepth.lean)
 -/
-@[path]
 theorem ReadyToPush.current_depth_le_sixty
   {state : MergeState κ ν}
   {scanned : Nat}
@@ -69,7 +69,7 @@ theorem ReadyToPush.current_depth_le_sixty
 -- imply
   state.pending.size ≤ 60 := by
 -- proof
-  have hbound := hready.current_powers.length_le_powerBound
+  have hbound := IncreasingPendingPowers.length_le_powerBound hready.2.1
   simpa [POWER_BOUND] using hbound
 
 end CPythonListsort
@@ -79,7 +79,6 @@ namespace CPythonListsort
 /--
 [readyToPush_stack_depth_bound](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/StackDepth.lean)
 -/
-@[path]
 theorem readyToPush_stack_depth_bound
   {state : MergeState κ ν}
   {scanned : Nat}
@@ -91,7 +90,8 @@ theorem readyToPush_stack_depth_bound
 -- proof
   have hcurrent : state.pending.size ≤ 60 :=
     hready.current_depth_le_sixty
-  have hexact := pushPendingRun_size state newRun
+  have hexact : (pushPendingRun state newRun).pending.size = state.pending.size + 1 := by
+    simp [pushPendingRun]
   refine ⟨hcurrent, hexact, ?_, ?_⟩
   · omega
   · rw [hexact]

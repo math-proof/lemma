@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Complex Matrix
 
 
@@ -50,7 +50,7 @@ private lemma conj_ofReal_mul_exp
   congr 2; ring
 
 private lemma helper_main
-  {k : ℂ ^ [2, 2]}
+  {k : ℂ ^ (2 × 2)}
 -- given
   (h_k : k ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) :
 -- imply
@@ -117,7 +117,7 @@ private lemma helper_main
   · simpa using h11.symm
 @[path]
 private lemma main
-  {k : ℂ ^ [2, 2]}
+  {k : ℂ ^ (2 × 2)}
 -- given
   (h_k : k ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) :
 -- imply

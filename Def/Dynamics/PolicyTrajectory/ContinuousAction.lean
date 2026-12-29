@@ -7,7 +7,11 @@ public import Mathlib.Probability.Kernel.WithDensity
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 public import Instance.Data.Vector.Basic.Dot
 public import Instance.Probability.SymbolicProbability
-public import Syntax.Probability.Expectation.Elab
+public import Syntax.Term.Var
+public import Theorem.Probability.JointRv.AsRV
+public import Syntax.Term.Expect_Cond_AndEqS
+public import Syntax.Term.Expect_Cond_Joint
+public import Syntax.Term.Expect_Cond_Eq
 public import Def.Order.Miscellaneous
 
 @[expose] public section

@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.Matching.GaleShapley.Part4
 public import Mathlib.Data.Fintype.Card
 public import Instance.Order.StrictTotalOrder
 public import Lemma.Set.StrictTotalOrder
@@ -25,10 +26,10 @@ lemma dostep_preserves {M W : Type*} [DecidableEq M] [DecidableEq W]
   obtain ⟨h0, h1, h2, h3, h4⟩ := hinv
   have hp : ∀ m', (dostep mp wp s m0 w0).prop m' =
       (if m' = m0 then insert w0 (s.prop m0) else s.prop m') :=
-    fun m' => dostep_prop mp wp s m0 w0 m'
+    fun _ => rfl
   have hh : ∀ w', (dostep mp wp s m0 w0).hold w' =
       (if w' = w0 then some (womanChoice (wp w0) (s.hold w0) m0) else s.hold w') :=
-    fun w' => dostep_hold mp wp s m0 w0 w'
+    fun _ => rfl
   have inv0 : (∀ w m', w ∈ (dostep mp wp s m0 w0).prop m' →
       ∃ m, (dostep mp wp s m0 w0).hold w = some m) := by
     intro w m' hm'

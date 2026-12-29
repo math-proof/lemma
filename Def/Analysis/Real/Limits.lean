@@ -5,7 +5,7 @@ public import Mathlib.Topology.Defs.Filter
 public import Syntax.Analysis.Real.Limits
 public import Def.Analysis.Real.Limits.Basic
 
-@[expose] public section
+@[expose] public meta section
 
 open Lean
 open scoped Topology

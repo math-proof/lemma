@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.Foundations.Strassen
-public import Instance.StatisticalMechanics.Code.Foundations.StrassenFull.Part2
+public import Instance.DecidableRel.Le
 open MeasureTheory Finset
 open scoped RealInnerProductSpace
 set_option linter.style.longLine false

@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Instance.v1.Atlas.NumberTheoryI.code.GroupCounts
+public import Instance.Decidable.IsSurjTriple
 open scoped Classical
 
 

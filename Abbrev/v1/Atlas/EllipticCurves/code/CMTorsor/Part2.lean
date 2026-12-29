@@ -34,17 +34,10 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace FieldNormTrace
-
-section Quadratic
-
-variable {D : ℤ}
+open scoped nonZeroDivisors
 
 /-- Convenient abbreviation `FractionalOIdeal R K` for the type of fractional `R`-ideals
 in the fraction field `K`. -/
 abbrev FractionalOIdeal (R : Type*) [CommRing R] [IsDomain R] (K : Type*) [Field K]
     [Algebra R K] [IsFractionRing R K] :=
   FractionalIdeal R⁰ K
-
-end Quadratic
-end FieldNormTrace

@@ -35,6 +35,7 @@ def HomEquivariant
   smul_mem' := fun c {f} hf x m => by
     simp only [LinearMap.smul_apply]; rw [hf x m, lie_smul]
 
+@[expose]
 def ueaActionFromLieModule
     (M : Type*) [AddCommGroup M] [Module R M] [LieRingModule 𝔤 M] [LieModule R 𝔤 M] :
     UniversalEnvelopingAlgebra R 𝔤 →ₐ[R] Module.End R M :=

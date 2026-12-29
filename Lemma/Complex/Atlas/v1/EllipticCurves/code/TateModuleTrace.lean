@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.EllipticCurves.code.TateModuleTrace
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 open WeierstrassCurve.Affine
@@ -27,9 +27,9 @@ private lemma main
 @[path]
 private lemma cayleyHamilton_fin_two_path
   {n : ℕ}
-  {M : ZMod n ^ [2, 2]} :
+  {M : ZMod n ^ (2 × 2)} :
 -- imply
-  M * M - M.trace • M + M.det • (1 : ZMod n ^ [2, 2]) = 0 := by
+  M * M - M.trace • M + M.det • (1 : ZMod n ^ (2 × 2)) = 0 := by
 -- proof
   have htr : M.trace = M 0 0 + M 1 1 := by
     simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
@@ -46,24 +46,24 @@ private lemma cayleyHamilton_fin_two_path
 @[path]
 private lemma constraint_from_two_char_polys_path
   {n : ℕ}
-  {M : ZMod n ^ [2, 2]}
+  {M : ZMod n ^ (2 × 2)}
   {t d : ZMod n}
 -- given
-  (h : M * M - t • M + d • (1 : ZMod n ^ [2, 2]) = 0)
-  (h' : M * M - M.trace • M + M.det • (1 : ZMod n ^ [2, 2]) = 0) :
+  (h : M * M - t • M + d • (1 : ZMod n ^ (2 × 2)) = 0)
+  (h' : M * M - M.trace • M + M.det • (1 : ZMod n ^ (2 × 2)) = 0) :
 -- imply
-  (M.trace - t) • M + (d - M.det) • (1 : ZMod n ^ [2, 2]) = 0 := by
+  (M.trace - t) • M + (d - M.det) • (1 : ZMod n ^ (2 × 2)) = 0 := by
 -- proof
   have key : M * M - M.trace • M + M.det • 1 - (M * M - t • M + d • 1) =
-    (t - M.trace) • M + (M.det - d) • (1 : ZMod n ^ [2, 2]) := by
+    (t - M.trace) • M + (M.det - d) • (1 : ZMod n ^ (2 × 2)) := by
     ext i j
     simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply,
       Matrix.mul_apply, Matrix.one_apply, smul_eq_mul, Fin.sum_univ_two]
     ring
-  have h_eq : (t - M.trace) • M + (M.det - d) • (1 : ZMod n ^ [2, 2]) = 0 := by
+  have h_eq : (t - M.trace) • M + (M.det - d) • (1 : ZMod n ^ (2 × 2)) = 0 := by
     rw [← key, h', h, sub_zero]
-  have hneg : (M.trace - t) • M + (d - M.det) • (1 : ZMod n ^ [2, 2]) =
-    -((t - M.trace) • M + (M.det - d) • (1 : ZMod n ^ [2, 2])) := by
+  have hneg : (M.trace - t) • M + (d - M.det) • (1 : ZMod n ^ (2 × 2)) =
+    -((t - M.trace) • M + (M.det - d) • (1 : ZMod n ^ (2 × 2))) := by
     ext i j
     simp only [Matrix.neg_apply, Matrix.smul_apply, Matrix.add_apply,
       Matrix.one_apply, smul_eq_mul]
@@ -89,9 +89,9 @@ public abbrev Isogeny.restrictTorsion_coe
 -/
 public abbrev Matrix.cayleyHamilton_fin_two
   {n : ℕ}
-  {M : ZMod n ^ [2, 2]} :
+  {M : ZMod n ^ (2 × 2)} :
 -- imply
-  M * M - M.trace • M + M.det • (1 : ZMod n ^ [2, 2]) = 0 :=
+  M * M - M.trace • M + M.det • (1 : ZMod n ^ (2 × 2)) = 0 :=
 -- proof
   cayleyHamilton_fin_two_path
 
@@ -100,13 +100,13 @@ public abbrev Matrix.cayleyHamilton_fin_two
 -/
 public abbrev Matrix.constraint_from_two_char_polys
   {n : ℕ}
-  {M : ZMod n ^ [2, 2]}
+  {M : ZMod n ^ (2 × 2)}
   {t d : ZMod n}
 -- given
-  (h : M * M - t • M + d • (1 : ZMod n ^ [2, 2]) = 0)
-  (h' : M * M - M.trace • M + M.det • (1 : ZMod n ^ [2, 2]) = 0) :
+  (h : M * M - t • M + d • (1 : ZMod n ^ (2 × 2)) = 0)
+  (h' : M * M - M.trace • M + M.det • (1 : ZMod n ^ (2 × 2)) = 0) :
 -- imply
-  (M.trace - t) • M + (d - M.det) • (1 : ZMod n ^ [2, 2]) = 0 :=
+  (M.trace - t) • M + (d - M.det) • (1 : ZMod n ^ (2 × 2)) = 0 :=
 -- proof
   constraint_from_two_char_polys_path h h'
 

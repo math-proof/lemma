@@ -30,6 +30,58 @@ namespace MfGrRingOfC
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι] {R : MultifusionRingDef ι}
 
+private lemma mfGrMulC_scalar_left' (R : MultifusionRingDef ι) (c : ℂ) (f : ι → ℂ) :
+    R.mfGrMulC (fun k => if k ∈ R.I₀ then c else 0) f =
+      fun k => c * R.mfGrMulC (fun k => if k ∈ R.I₀ then 1 else 0) f k := by
+  funext l; unfold MultifusionRingDef.mfGrMulC
+  simp only [ite_mul, one_mul, zero_mul]
+  rw [Finset.mul_sum]
+  congr 1; ext i; rw [Finset.mul_sum]; congr 1; ext j
+  split <;> ring
+
+private lemma mfGrMulC_scalar_right' (R : MultifusionRingDef ι) (c : ℂ) (f : ι → ℂ) :
+    R.mfGrMulC f (fun k => if k ∈ R.I₀ then c else 0) =
+      fun k => c * R.mfGrMulC f (fun k => if k ∈ R.I₀ then 1 else 0) k := by
+  funext l; unfold MultifusionRingDef.mfGrMulC
+  simp only [mul_ite, mul_one, mul_zero, ite_mul, zero_mul]
+  rw [Finset.mul_sum]
+  congr 1; ext i; rw [Finset.mul_sum]; congr 1; ext j
+  split <;> ring
+
+private lemma sum_ite_mem_eq' (S : Finset ι) (g : ι → ℂ) :
+    (∑ i : ι, if i ∈ S then g i else 0) = ∑ i ∈ S, g i := by
+  rw [← Finset.sum_filter]; congr 1; ext x; simp
+
+private lemma mfGrMulC_one_left' (R : MultifusionRingDef ι) (f : ι → ℂ) :
+    R.mfGrMulC (fun k => if k ∈ R.I₀ then 1 else 0) f = f := by
+  funext k; unfold MultifusionRingDef.mfGrMulC
+  simp_rw [ite_mul, one_mul, zero_mul]
+  conv_lhs =>
+    arg 2; ext i
+    rw [show (∑ j, (if i ∈ R.I₀ then f j * (R.N i j k : ℂ) else 0)) =
+      if i ∈ R.I₀ then ∑ j, f j * (R.N i j k : ℂ) else 0
+      from by split_ifs <;> simp_all]
+  rw [sum_ite_mem_eq' R.I₀]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum]
+  have hleft : ∀ j : ι, (∑ s ∈ R.I₀, (R.N s j k : ℂ)) = if j = k then 1 else 0 := by
+    intro j; exact_mod_cast R.sum_I₀_mul_left j k
+  simp_rw [hleft, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+private lemma mfGrMulC_one_right' (R : MultifusionRingDef ι) (f : ι → ℂ) :
+    R.mfGrMulC f (fun k => if k ∈ R.I₀ then 1 else 0) = f := by
+  funext k; unfold MultifusionRingDef.mfGrMulC
+  simp_rw [mul_ite, mul_one, mul_zero, ite_mul, zero_mul]
+  conv_lhs =>
+    arg 2; ext i; arg 2; ext j
+    rw [show (if j ∈ R.I₀ then f i * (R.N i j k : ℂ) else 0) =
+      f i * (if j ∈ R.I₀ then (R.N i j k : ℂ) else 0)
+      from by split_ifs <;> simp]
+  simp_rw [← Finset.mul_sum, sum_ite_mem_eq' R.I₀]
+  have hright : ∀ i : ι, (∑ s ∈ R.I₀, (R.N i s k : ℂ)) = if i = k then 1 else 0 := by
+    intro i; exact_mod_cast R.sum_I₀_mul_right i k
+  simp_rw [hright, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
 /-- The complexified Grothendieck ring of a multifusion ring is a `ℂ`-algebra. -/
 noncomputable instance instAlgebra : Algebra ℂ (MfGrRingOfC R) where
   smul c a := ⟨fun k => c * a.coeff k⟩
@@ -38,13 +90,13 @@ noncomputable instance instAlgebra : Algebra ℂ (MfGrRingOfC R) where
     ext k
     change (R.mfGrMulC (fun k => if k ∈ R.I₀ then c else 0) a.coeff) k =
          (R.mfGrMulC a.coeff (fun k => if k ∈ R.I₀ then c else 0)) k
-    rw [R.mfGrMulC_scalar_left, R.mfGrMulC_one_left,
-        R.mfGrMulC_scalar_right, R.mfGrMulC_one_right]
+    rw [mfGrMulC_scalar_left' R, mfGrMulC_one_left' R,
+        mfGrMulC_scalar_right' R, mfGrMulC_one_right' R]
   smul_def' c a := by
     ext k
     change c * a.coeff k =
          (R.mfGrMulC (fun k => if k ∈ R.I₀ then c else 0) a.coeff) k
-    rw [R.mfGrMulC_scalar_left, R.mfGrMulC_one_left]
+    rw [mfGrMulC_scalar_left' R, mfGrMulC_one_left' R]
 
 /-- Star-ring structure on the complexified Grothendieck ring: the anti-involution
 given by complex conjugation composed with duality. -/
@@ -67,7 +119,7 @@ noncomputable instance instStarRing : StarRing (MfGrRingOfC R) where
     simp only [MultifusionRingDef.mfStarEquiv, Equiv.coe_fn_mk, R.star_star]
     conv_rhs =>
       arg 2; ext j; arg 2; ext i
-      rw [show R.N (R.star j) (R.star i) k = R.N i j (R.star k) from R.mf_N_star_reverse i j k]
+      rw [show R.N (R.star j) (R.star i) k = R.N i j (R.star k) from by rw [R.star_anti (R.star j) (R.star i) k, R.star_star, R.star_star]]
     rw [Finset.sum_comm]
     congr 1; ext i; congr 1; ext j; ring
   star_add a b := by

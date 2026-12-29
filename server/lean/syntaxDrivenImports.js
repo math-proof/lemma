@@ -78,7 +78,7 @@ export async function mergeSyntaxDrivenImports(imports, leanSource) {
         break;
       case 'Tensor':
         if (!has('Instance.Data.Tensor.Tensor') && !has('Syntax.Data.Tensor.Stack')) {
-          await maybeUnshift('Def.Data.Tensor.Defs.Part4');
+          await maybeUnshift('Def.Data.Tensor.Defs.Part3');
         }
         break;
       case 'IntegerRing':

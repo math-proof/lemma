@@ -15,7 +15,7 @@ set_option maxHeartbeats 800000
 open Finset Complex
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebra.lean -/
 /-
@@ -30,9 +30,9 @@ attribute [instance] StarAlgWithTrace.instRing StarAlgWithTrace.instAlgebra
   StarAlgWithTrace.instStarRing StarAlgWithTrace.instStarModule
 
 
-namespace StarAlgWithTrace
+namespace FusionRing
 
-variable (B : StarAlgWithTrace)
+variable {ι : Type*} [DecidableEq ι] [Fintype ι] (R : FusionRing ι)
 
 /-- The duality map `star : ι → ι` packaged as an `Equiv` using its involutivity. -/
 def starEquivC : ι ≃ ι where
@@ -55,6 +55,13 @@ def grStarC (f : ι → ℂ) : ι → ℂ :=
 
 /-- The trace on `ι → ℂ`: take the coefficient at the unit basis vector. -/
 def grTraceC (f : ι → ℂ) : ℂ := f R.unit
+
+end
+end FusionRing
+
+namespace MultifusionRingDef
+
+variable {ι : Type*} [DecidableEq ι] [Fintype ι] (R : MultifusionRingDef ι)
 
 /-- The duality map on indices of a multifusion ring, packaged as an `Equiv`. -/
 def starEquivC' : ι ≃ ι where
@@ -80,5 +87,11 @@ def grTraceC' (f : ι → ℂ) : ℂ :=
   ∑ k ∈ R.I₀, f k
 
 end
-end
+end MultifusionRingDef
+
+namespace StarAlgWithTrace
+
+export FusionRing (starEquivC grMulC grStarC grTraceC)
+export MultifusionRingDef (starEquivC' grMulC' grStarC' grTraceC')
+
 end StarAlgWithTrace

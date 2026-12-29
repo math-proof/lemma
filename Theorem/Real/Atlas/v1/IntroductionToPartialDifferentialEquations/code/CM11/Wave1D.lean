@@ -13,7 +13,7 @@ namespace WaveEquation1D
 /--
 [contDiff_antideriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem contDiff_antideriv
+theorem contDiff_antideriv
   {g₀ : ℝ → ℝ}
 -- given
   (hg₀ : ContDiff ℝ 1 g₀) :
@@ -28,7 +28,7 @@ public theorem contDiff_antideriv
       exact (hg_cont.integral_hasStrictDerivAt 0 x).hasDerivAt.differentiableAt
     · intro h; simp at h
     · have hderiv : deriv (fun z => ∫ y in (0 : ℝ)..z, g₀ y) = g₀ := by
-      ext z; exact (hg_cont.integral_hasStrictDerivAt 0 z).hasDerivAt.deriv
+        ext z; exact (hg_cont.integral_hasStrictDerivAt 0 z).hasDerivAt.deriv
       rw [hderiv]; exact hg₀
   exact_mod_cast key
 
@@ -39,7 +39,7 @@ namespace WaveEquation1D
 /--
 [hasDerivAt_comp_add_right'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem hasDerivAt_comp_add_right'
+theorem hasDerivAt_comp_add_right'
   {h : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -58,7 +58,7 @@ namespace WaveEquation1D
 /--
 [hasDerivAt_comp_sub_right'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem hasDerivAt_comp_sub_right'
+theorem hasDerivAt_comp_sub_right'
   {h : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -70,7 +70,7 @@ public theorem hasDerivAt_comp_sub_right'
     have := (hasDerivAt_id b).const_sub a
     simp at this; exact this
   have h2 := hd.hasDerivAt.comp b h1
-  convert h2 using 1; ring
+  convert! h2 using 1; ring
 
 end WaveEquation1D
 
@@ -79,7 +79,7 @@ namespace WaveEquation1D
 /--
 [hasDerivAt_comp_add_left'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem hasDerivAt_comp_add_left'
+theorem hasDerivAt_comp_add_left'
   {h : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -98,7 +98,7 @@ namespace WaveEquation1D
 /--
 [hasDerivAt_comp_sub_left'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem hasDerivAt_comp_sub_left'
+theorem hasDerivAt_comp_sub_left'
   {h : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -117,7 +117,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_regularity_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_regularity_proof
+theorem dAlembert_regularity_proof
   {f g : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
@@ -126,7 +126,7 @@ public theorem dAlembert_regularity_proof
   ContDiff ℝ 2 (fun p : ℝ × ℝ => dAlembertSolution f g p.1 p.2) := by
 -- proof
   set G := fun z => ∫ y in (0 : ℝ)..z, g y
-  have hG : ContDiff ℝ 2 G := contDiff_antideriv g hg
+  have hG : ContDiff ℝ 2 G := @contDiff_antideriv g hg
   have hg_cont : Continuous g := hg.continuous
   have hG_deriv : ∀ z, HasDerivAt G (g z) z := by
     intro z; exact (hg_cont.integral_hasStrictDerivAt 0 z).hasDerivAt
@@ -139,7 +139,7 @@ public theorem dAlembert_regularity_proof
     exact intervalIntegral.integral_eq_sub_of_hasDerivAt
       (fun z _ => hG_deriv z) (hg_cont.intervalIntegrable _ _)
   have h_eq : (fun p : ℝ × ℝ => dAlembertSolution f g p.1 p.2) =
-    fun p : ℝ × ℝ => Fp (p.2 + p.1) + Fm (p.2 - p.1) := by
+      fun p : ℝ × ℝ => Fp (p.2 + p.1) + Fm (p.2 - p.1) := by
     ext ⟨t, x⟩
     simp only [dAlembertSolution, Fp, Fm, integral_eq]
     ring
@@ -154,7 +154,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_regularity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_regularity
+theorem dAlembert_regularity
   {f g : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
@@ -162,7 +162,7 @@ public theorem dAlembert_regularity
 -- imply
   ContDiff ℝ 2 (fun p : ℝ × ℝ => dAlembertSolution f g p.1 p.2) :=
 -- proof
-  dAlembert_regularity_proof f g hf hg
+  @dAlembert_regularity_proof f g hf hg
 
 end WaveEquation1D
 
@@ -171,7 +171,7 @@ namespace WaveEquation1D
 /--
 [general_solution_satisfies_wave_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem general_solution_satisfies_wave_eq
+theorem general_solution_satisfies_wave_eq
   {F G : ℝ → ℝ}
   {t x : ℝ}
 -- given
@@ -185,31 +185,31 @@ public theorem general_solution_satisfies_wave_eq
   have hFd' : Differentiable ℝ (deriv F) := hF.differentiable_deriv_two
   have hGd' : Differentiable ℝ (deriv G) := hG.differentiable_deriv_two
   have hdt : ∀ t', HasDerivAt (fun t'' => F (x + t'') + G (x - t''))
-    (deriv F (x + t') - deriv G (x - t')) t' := by
+      (deriv F (x + t') - deriv G (x - t')) t' := by
     intro t'
-    convert (hasDerivAt_comp_add_right' (hFd.differentiableAt (x := x + t'))).add
+    convert! (hasDerivAt_comp_add_right' (hFd.differentiableAt (x := x + t'))).add
       (hasDerivAt_comp_sub_right' (hGd.differentiableAt (x := x - t'))) using 1
   have hdt_eq : (fun t' => deriv (fun t'' => F (x + t'') + G (x - t'')) t') =
-    fun t' => deriv F (x + t') - deriv G (x - t') := by
+      fun t' => deriv F (x + t') - deriv G (x - t') := by
     ext t'; exact (hdt t').deriv
   have hdtt : HasDerivAt (fun t' => deriv F (x + t') - deriv G (x - t'))
-    (deriv (deriv F) (x + t) + deriv (deriv G) (x - t)) t := by
-    convert (hasDerivAt_comp_add_right' (hFd'.differentiableAt (x := x + t))).sub
+      (deriv (deriv F) (x + t) + deriv (deriv G) (x - t)) t := by
+    convert! (hasDerivAt_comp_add_right' (hFd'.differentiableAt (x := x + t))).sub
       (hasDerivAt_comp_sub_right' (hGd'.differentiableAt (x := x - t))) using 1; ring
   have hdx : ∀ x', HasDerivAt (fun x'' => F (x'' + t) + G (x'' - t))
-    (deriv F (x' + t) + deriv G (x' - t)) x' := by
+      (deriv F (x' + t) + deriv G (x' - t)) x' := by
     intro x'
     exact (hasDerivAt_comp_add_left' (hFd.differentiableAt (x := x' + t))).add
       (hasDerivAt_comp_sub_left' (hGd.differentiableAt (x := x' - t)))
   have hdx_eq : (fun x' => deriv (fun x'' => F (x'' + t) + G (x'' - t)) x') =
-    fun x' => deriv F (x' + t) + deriv G (x' - t) := by
+      fun x' => deriv F (x' + t) + deriv G (x' - t) := by
     ext x'; exact (hdx x').deriv
   have hdxx : HasDerivAt (fun x' => deriv F (x' + t) + deriv G (x' - t))
-    (deriv (deriv F) (x + t) + deriv (deriv G) (x - t)) x :=
+      (deriv (deriv F) (x + t) + deriv (deriv G) (x - t)) x :=
     (hasDerivAt_comp_add_left' (hFd'.differentiableAt (x := x + t))).add
-      (hasDerivAt_comp_sub_left' (hGd'.differentiableAt (x := x - t)))
+     (hasDerivAt_comp_sub_left' (hGd'.differentiableAt (x := x - t)))
   rw [hdt_eq, hdtt.deriv, hdx_eq, hdxx.deriv]
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 900000
 
 end WaveEquation1D
 
@@ -218,13 +218,13 @@ namespace WaveEquation1D
 /--
 [zero_wave_is_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem zero_wave_is_zero
+theorem zero_wave_is_zero
   {w : ℝ → ℝ → ℝ}
 -- given
   (h_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => w p.1 p.2))
   (h_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => w t'' x) t') t = deriv (fun x' => deriv (fun x'' => w t x'') x') x)
-  (h_pos : ∀ x, w 0 x = 0)
-  (h_vel : ∀ x, deriv (fun t => w t x) 0 = 0) :
+    (h_pos : ∀ x, w 0 x = 0)
+    (h_vel : ∀ x, deriv (fun t => w t x) 0 = 0) :
 -- imply
   ∀ t x, w t x = 0 := by
 -- proof
@@ -233,10 +233,10 @@ public theorem zero_wave_is_zero
   have hdDW : Differentiable ℝ (fderiv ℝ W) :=
     (h_reg.fderiv_right (m := 1) le_rfl).differentiable one_ne_zero
   have wave_fderiv : ∀ p : ℝ × ℝ, (fderiv ℝ (fderiv ℝ W) p (1, 0)) (1, 0) =
-    (fderiv ℝ (fderiv ℝ W) p (0, 1)) (0, 1) := by
+                                     (fderiv ℝ (fderiv ℝ W) p (0, 1)) (0, 1) := by
     intro ⟨t, x⟩
     have lhs : (fderiv ℝ (fderiv ℝ W) (t, x) (1, 0)) (1, 0) =
-      deriv (fun t' => deriv (fun t'' => w t'' x) t') t := by
+        deriv (fun t' => deriv (fun t'' => w t'' x) t') t := by
       set γ := fun s : ℝ => ((s : ℝ), (x : ℝ))
       have hγ' : ∀ s, HasDerivAt γ (1, 0) s :=
         fun s => (hasDerivAt_id s).prodMk (hasDerivAt_const s x)
@@ -247,11 +247,11 @@ public theorem zero_wave_is_zero
       have heval :=
         (ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : ℝ))).hasFDerivAt.comp_hasDerivAt t hdW_γ
       have hfun : (fun t' => deriv (fun t'' => w t'' x) t') =
-        (fun s => fderiv ℝ W (γ s) (1, 0)) :=
+          (fun s => fderiv ℝ W (γ s) (1, 0)) :=
         funext fun s => (hd1 s).deriv
       rw [hfun]; exact heval.deriv.symm
     have rhs : (fderiv ℝ (fderiv ℝ W) (t, x) (0, 1)) (0, 1) =
-      deriv (fun x' => deriv (fun x'' => w t x'') x') x := by
+        deriv (fun x' => deriv (fun x'' => w t x'') x') x := by
       set γ := fun s : ℝ => ((t : ℝ), s)
       have hγ' : ∀ s, HasDerivAt γ (0, 1) s :=
         fun s => (hasDerivAt_const s t).prodMk (hasDerivAt_id s)
@@ -262,30 +262,30 @@ public theorem zero_wave_is_zero
       have heval :=
         (ContinuousLinearMap.apply ℝ ℝ ((0 : ℝ), (1 : ℝ))).hasFDerivAt.comp_hasDerivAt x hdW_γ
       have hfun : (fun x' => deriv (fun x'' => w t x'') x') =
-        (fun s => fderiv ℝ W (γ s) (0, 1)) :=
+          (fun s => fderiv ℝ W (γ s) (0, 1)) :=
         funext fun s => (hd1 s).deriv
       rw [hfun]; exact heval.deriv.symm
     rw [lhs, rhs]; exact h_wave t x
   have schwarz : ∀ p : ℝ × ℝ, (fderiv ℝ (fderiv ℝ W) p (1, 0)) (0, 1) =
-    (fderiv ℝ (fderiv ℝ W) p (0, 1)) (1, 0) :=
+      (fderiv ℝ (fderiv ℝ W) p (0, 1)) (1, 0) :=
     fun p => (ContDiffAt.isSymmSndFDerivAt (h_reg.contDiffAt (x := p)) (by simp)).eq (1, 0) (0, 1)
   have vanish_11 : ∀ p, (fderiv ℝ (fderiv ℝ W) p (1, -1)) (1, 1) = 0 := by
     intro p
     rw [show ((1:ℝ), (-1:ℝ)) = ((1:ℝ), (0:ℝ)) - ((0:ℝ), (1:ℝ)) from by ext <;> simp,
-      show ((1:ℝ), (1:ℝ)) = ((1:ℝ), (0:ℝ)) + ((0:ℝ), (1:ℝ)) from by ext <;> simp]
+        show ((1:ℝ), (1:ℝ)) = ((1:ℝ), (0:ℝ)) + ((0:ℝ), (1:ℝ)) from by ext <;> simp]
     simp only [map_sub, map_add, sub_apply]
     linarith [wave_fderiv p, schwarz p]
   have vanish_1m1 : ∀ p, (fderiv ℝ (fderiv ℝ W) p (1, 1)) (1, -1) = 0 := by
     intro p
     rw [show ((1:ℝ), (1:ℝ)) = ((1:ℝ), (0:ℝ)) + ((0:ℝ), (1:ℝ)) from by ext <;> simp,
-      show ((1:ℝ), (-1:ℝ)) = ((1:ℝ), (0:ℝ)) - ((0:ℝ), (1:ℝ)) from by ext <;> simp]
+        show ((1:ℝ), (-1:ℝ)) = ((1:ℝ), (0:ℝ)) - ((0:ℝ), (1:ℝ)) from by ext <;> simp]
     simp only [map_add, map_sub, add_apply]
     linarith [wave_fderiv p, schwarz p]
   have chain_fderiv : ∀ (p v u : ℝ × ℝ),
-    fderiv ℝ (fun q => fderiv ℝ W q v) p u = (fderiv ℝ (fderiv ℝ W) p u) v := by
+      fderiv ℝ (fun q => fderiv ℝ W q v) p u = (fderiv ℝ (fderiv ℝ W) p u) v := by
     intro p v u
     have hkey : fderiv ℝ (fun q => fderiv ℝ W q v) p =
-      ((ContinuousLinearMap.apply ℝ ℝ v).comp (fderiv ℝ (fderiv ℝ W) p)) :=
+        ((ContinuousLinearMap.apply ℝ ℝ v).comp (fderiv ℝ (fderiv ℝ W) p)) :=
       ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt (x := fderiv ℝ W p)).comp p
         hdDW.differentiableAt.hasFDerivAt |>.fderiv
     rw [hkey]; simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply]
@@ -305,9 +305,9 @@ public theorem zero_wave_is_zero
       have : W ∘ Prod.mk (0 : ℝ) = fun _ => (0 : ℝ) := by ext x'; simp [W, h_pos]
       rw [this]; exact deriv_const a 0
     apply ContinuousLinearMap.ext; intro ⟨v₁, v₂⟩
-    simp only [ContinuousLinearMap.zero_apply]
+    simp only [zero_apply]
     rw [show (v₁, v₂) = v₁ • ((1:ℝ), (0:ℝ)) + v₂ • ((0:ℝ), (1:ℝ)) from by ext <;> simp,
-      map_add, map_smul, map_smul, ht, hx, smul_zero, smul_zero, add_zero]
+        map_add, map_smul, map_smul, ht, hx, smul_zero, smul_zero, add_zero]
   have hR11 : Differentiable ℝ (fun q => fderiv ℝ W q (1, 1)) :=
     (ContinuousLinearMap.apply ℝ ℝ ((1:ℝ),(1:ℝ))).differentiable.comp hdDW
   have hR1m1 : Differentiable ℝ (fun q => fderiv ℝ W q (1, -1)) :=
@@ -315,9 +315,9 @@ public theorem zero_wave_is_zero
   have prop_11 : ∀ t x, fderiv ℝ W (t, x) (1, 1) = 0 := by
     intro t x; set a := x + t; set γ := fun s : ℝ => (s, a - s)
     have hγ' : ∀ s, HasDerivAt γ (1, -1) s := fun s =>
-      (hasDerivAt_id s).prodMk (by simpa using (hasDerivAt_const s a).sub (hasDerivAt_id s))
+      (hasDerivAt_id s).prodMk (by simpa using! (hasDerivAt_const s a).sub (hasDerivAt_id s))
     have hRγ_zero : ∀ s, HasDerivAt (fun s => fderiv ℝ W (γ s) (1, 1)) 0 s := by
-      intro s; convert hR11.differentiableAt.hasFDerivAt.comp_hasDerivAt s (hγ' s) using 1
+      intro s; convert! hR11.differentiableAt.hasFDerivAt.comp_hasDerivAt s (hγ' s) using 1
       exact (vanish_11' (γ s)).symm
     have hRγ_diff : Differentiable ℝ (fun s => fderiv ℝ W (γ s) (1, 1)) :=
       hR11.comp (fun s => (hγ' s).differentiableAt)
@@ -327,9 +327,9 @@ public theorem zero_wave_is_zero
   have prop_1m1 : ∀ t x, fderiv ℝ W (t, x) (1, -1) = 0 := by
     intro t x; set b := x - t; set γ := fun s : ℝ => (s, b + s)
     have hγ' : ∀ s, HasDerivAt γ (1, 1) s := fun s =>
-      (hasDerivAt_id s).prodMk (by simpa using (hasDerivAt_const s b).add (hasDerivAt_id s))
+      (hasDerivAt_id s).prodMk (by simpa using! (hasDerivAt_const s b).add (hasDerivAt_id s))
     have hRγ_zero : ∀ s, HasDerivAt (fun s => fderiv ℝ W (γ s) (1, -1)) 0 s := by
-      intro s; convert hR1m1.differentiableAt.hasFDerivAt.comp_hasDerivAt s (hγ' s) using 1
+      intro s; convert! hR1m1.differentiableAt.hasFDerivAt.comp_hasDerivAt s (hγ' s) using 1
       exact (vanish_1m1' (γ s)).symm
     have hRγ_diff : Differentiable ℝ (fun s => fderiv ℝ W (γ s) (1, -1)) :=
       hR1m1.comp (fun s => (hγ' s).differentiableAt)
@@ -338,11 +338,11 @@ public theorem zero_wave_is_zero
     rw [this]; simp [init_zero]
   have fderiv_zero : ∀ p, fderiv ℝ W p = 0 := by
     intro ⟨t, x⟩; apply ContinuousLinearMap.ext; intro ⟨v₁, v₂⟩
-    simp only [ContinuousLinearMap.zero_apply]
+    simp only [zero_apply]
     rw [show (v₁, v₂) = ((v₁ + v₂) / 2) • ((1:ℝ), (1:ℝ)) +
-      ((v₁ - v₂) / 2) • ((1:ℝ), (-1:ℝ)) from by ext <;> simp <;> ring,
-      map_add, map_smul, map_smul, prop_11 t x, prop_1m1 t x,
-      smul_zero, smul_zero, add_zero]
+        ((v₁ - v₂) / 2) • ((1:ℝ), (-1:ℝ)) from by ext <;> simp <;> ring,
+        map_add, map_smul, map_smul, prop_11 t x, prop_1m1 t x,
+        smul_zero, smul_zero, add_zero]
   intro t x
   have := is_const_of_fderiv_eq_zero hdW fderiv_zero (t, x) (0, 0)
   simp [W, h_pos] at this; exact this
@@ -354,11 +354,11 @@ namespace WaveEquation1D
 /--
 [wave_eq_of_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem wave_eq_of_sub
+theorem wave_eq_of_sub
   {u₁ u₂ : ℝ → ℝ → ℝ}
 -- given
-  (h₁_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₁ p.1 p.2))
-  (h₂_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₂ p.1 p.2))
+    (h₁_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₁ p.1 p.2))
+    (h₂_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₂ p.1 p.2))
   (h₁_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => u₁ t'' x) t') t = deriv (fun x' => deriv (fun x'' => u₁ t x'') x') x)
   (h₂_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => u₂ t'' x) t') t = deriv (fun x' => deriv (fun x'' => u₂ t x'') x') x) :
 -- imply
@@ -398,32 +398,32 @@ public theorem wave_eq_of_sub
     have := (hc₂x t).differentiable_iteratedDeriv 1 (by norm_cast)
     rwa [iteratedDeriv_one] at this
   have inner_t : ∀ t', deriv (fun t'' => u₁ t'' x - u₂ t'' x) t' =
-    deriv (fun t'' => u₁ t'' x) t' - deriv (fun t'' => u₂ t'' x) t' := by
+      deriv (fun t'' => u₁ t'' x) t' - deriv (fun t'' => u₂ t'' x) t' := by
     intro t'
     exact deriv_sub (hd₁t x).differentiableAt (hd₂t x).differentiableAt
   have lhs_eq : deriv (fun t' => deriv (fun t'' => u₁ t'' x - u₂ t'' x) t') t =
-    deriv (fun t' => deriv (fun t'' => u₁ t'' x) t' - deriv (fun t'' => u₂ t'' x) t') t := by
+      deriv (fun t' => deriv (fun t'' => u₁ t'' x) t' - deriv (fun t'' => u₂ t'' x) t') t := by
     congr 1; ext t'; exact inner_t t'
   rw [lhs_eq]
   have outer_t : deriv (fun t' => deriv (fun t'' => u₁ t'' x) t' -
-    deriv (fun t'' => u₂ t'' x) t') t =
-    deriv (fun t' => deriv (fun t'' => u₁ t'' x) t') t -
-    deriv (fun t' => deriv (fun t'' => u₂ t'' x) t') t :=
+      deriv (fun t'' => u₂ t'' x) t') t =
+      deriv (fun t' => deriv (fun t'' => u₁ t'' x) t') t -
+      deriv (fun t' => deriv (fun t'' => u₂ t'' x) t') t :=
     deriv_sub (hdd₁t x).differentiableAt (hdd₂t x).differentiableAt
   rw [outer_t]
   have inner_x : ∀ x', deriv (fun x'' => u₁ t x'' - u₂ t x'') x' =
-    deriv (fun x'' => u₁ t x'') x' - deriv (fun x'' => u₂ t x'') x' := by
+      deriv (fun x'' => u₁ t x'') x' - deriv (fun x'' => u₂ t x'') x' := by
     intro x'
     exact deriv_sub (hd₁x t).differentiableAt (hd₂x t).differentiableAt
   have rhs_eq : deriv (fun x' => deriv (fun x'' => u₁ t x'' - u₂ t x'') x') x =
-    deriv (fun x' => deriv (fun x'' => u₁ t x'') x' -
-    deriv (fun x'' => u₂ t x'') x') x := by
+      deriv (fun x' => deriv (fun x'' => u₁ t x'') x' -
+      deriv (fun x'' => u₂ t x'') x') x := by
     congr 1; ext x'; exact inner_x x'
   rw [rhs_eq]
   have outer_x : deriv (fun x' => deriv (fun x'' => u₁ t x'') x' -
-    deriv (fun x'' => u₂ t x'') x') x =
-    deriv (fun x' => deriv (fun x'' => u₁ t x'') x') x -
-    deriv (fun x' => deriv (fun x'' => u₂ t x'') x') x :=
+      deriv (fun x'' => u₂ t x'') x') x =
+      deriv (fun x' => deriv (fun x'' => u₁ t x'') x') x -
+      deriv (fun x' => deriv (fun x'' => u₂ t x'') x') x :=
     deriv_sub (hdd₁x t).differentiableAt (hdd₂x t).differentiableAt
   rw [outer_x]
   rw [h₁_wave t x, h₂_wave t x]
@@ -435,12 +435,12 @@ namespace WaveEquation1D
 /--
 [deriv_sub_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem deriv_sub_zero
+theorem deriv_sub_zero
   {u₁ u₂ : ℝ → ℝ → ℝ}
 -- given
-  (h₁_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₁ p.1 p.2))
-  (h₂_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₂ p.1 p.2))
-  (h_vel : ∀ x, deriv (fun t => u₁ t x) 0 = deriv (fun t => u₂ t x) 0) :
+    (h₁_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₁ p.1 p.2))
+    (h₂_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₂ p.1 p.2))
+    (h_vel : ∀ x, deriv (fun t => u₁ t x) 0 = deriv (fun t => u₂ t x) 0) :
 -- imply
   ∀ x, deriv (fun t => u₁ t x - u₂ t x) 0 = 0 := by
 -- proof
@@ -462,24 +462,24 @@ namespace WaveEquation1D
 /--
 [wave_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem wave_uniqueness
+theorem wave_uniqueness
   {u₁ u₂ : ℝ → ℝ → ℝ}
 -- given
   (h₁_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₁ p.1 p.2))
   (h₁_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => u₁ t'' x) t') t = deriv (fun x' => deriv (fun x'' => u₁ t x'') x') x)
   (h₂_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₂ p.1 p.2))
   (h₂_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => u₂ t'' x) t') t = deriv (fun x' => deriv (fun x'' => u₂ t x'') x') x)
-  (h_pos : ∀ x, u₁ 0 x = u₂ 0 x)
-  (h_vel : ∀ x, deriv (fun t => u₁ t x) 0 = deriv (fun t => u₂ t x) 0) :
+    (h_pos : ∀ x, u₁ 0 x = u₂ 0 x)
+    (h_vel : ∀ x, deriv (fun t => u₁ t x) 0 = deriv (fun t => u₂ t x) 0) :
 -- imply
   ∀ t x, u₁ t x = u₂ t x := by
 -- proof
   intro t x
-  have h := zero_wave_is_zero (fun t x => u₁ t x - u₂ t x)
+  have h := @zero_wave_is_zero (fun t x => u₁ t x - u₂ t x)
     (h₁_reg.sub h₂_reg)
-    (wave_eq_of_sub u₁ u₂ h₁_reg h₂_reg h₁_wave h₂_wave)
+    (@wave_eq_of_sub u₁ u₂ h₁_reg h₂_reg h₁_wave h₂_wave)
     (fun x => by simp [h_pos x])
-    (deriv_sub_zero u₁ u₂ h₁_reg h₂_reg h_vel)
+    (@deriv_sub_zero u₁ u₂ h₁_reg h₂_reg h_vel)
     t x
   linarith
 
@@ -490,7 +490,7 @@ namespace WaveEquation1D
 /--
 [wave_null_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem wave_null_decomposition
+theorem wave_null_decomposition
   {u : ℝ → ℝ → ℝ}
 -- given
   (hu_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u p.1 p.2))
@@ -508,13 +508,13 @@ public theorem wave_null_decomposition
     have key : g₀ = fun x => fderiv ℝ U (0, x) (1, 0) := funext fun x =>
       (((hU_diff (0, x)).hasFDerivAt.comp (0 : ℝ)
         ((hasFDerivAt_id 0).prodMk (hasFDerivAt_const x 0))).hasDerivAt
-        |> fun h => (by convert h using 1 : HasDerivAt (fun t => u t x) _ 0)).deriv
+        |> fun h => (by convert! h using 1 : HasDerivAt (fun t => u t x) _ 0)).deriv
     rw [key]
     exact ((hu_reg.fderiv_right (show (1 : WithTop ℕ∞) + 1 ≤ 2 by norm_num)).comp
       (contDiff_prodMk_right 0)).clm_apply contDiff_const
   have hg₀_cont : Continuous g₀ := hg₀_C1.continuous
   set G_int : ℝ → ℝ := fun z => ∫ y in (0 : ℝ)..z, g₀ y
-  have hG_int_C2 : ContDiff ℝ 2 G_int := contDiff_antideriv g₀ hg₀_C1
+  have hG_int_C2 : ContDiff ℝ 2 G_int := @contDiff_antideriv g₀ hg₀_C1
   have hG_int_deriv : ∀ z, HasDerivAt G_int (g₀ z) z :=
     fun z => (hg₀_cont.integral_hasStrictDerivAt 0 z).hasDerivAt
   set F : ℝ → ℝ := fun z => f₀ z / 2 + G_int z / 2
@@ -528,8 +528,8 @@ public theorem wave_null_decomposition
   have hv_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => v p.1 p.2) :=
     (hF_C2.comp (contDiff_snd.add contDiff_fst)).add (hG_C2.comp (contDiff_snd.sub contDiff_fst))
   have hv_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => v t'' x) t') t =
-    deriv (fun x' => deriv (fun x'' => v t x'') x') x :=
-    general_solution_satisfies_wave_eq F G_fun hF_C2 hG_C2
+      deriv (fun x' => deriv (fun x'' => v t x'') x') x :=
+    fun t x => general_solution_satisfies_wave_eq (t := t) (x := x) hF_C2 hG_C2
   have h_pos : ∀ x, u 0 x = v 0 x := by
     intro x; show f₀ x = F (x + 0) + G_fun (x - 0)
     simp only [add_zero, sub_zero]
@@ -544,7 +544,7 @@ public theorem wave_null_decomposition
       simp only [sub_zero] at this; exact this
     have hv_deriv : HasDerivAt (fun t => v t x) (deriv F x - deriv G_fun x) 0 := by
       show HasDerivAt (fun t => F (x + t) + G_fun (x - t)) _ 0
-      convert hF_at.add hG_at using 1
+      convert! hF_at.add hG_at using 1
     rw [hv_deriv.deriv]
     have hf₀d : Differentiable ℝ f₀ := hf₀_C2.differentiable (by norm_num)
     have hF_hd : HasDerivAt F (deriv f₀ x / 2 + g₀ x / 2) x :=
@@ -552,7 +552,7 @@ public theorem wave_null_decomposition
     have hG_hd : HasDerivAt G_fun (deriv f₀ x / 2 - g₀ x / 2) x :=
       ((hf₀d x).hasDerivAt.div_const 2).sub ((hG_int_deriv x).div_const 2)
     rw [hF_hd.deriv, hG_hd.deriv]; ring
-  exact wave_uniqueness u v hu_reg hu_wave hv_reg hv_wave h_pos h_vel
+  exact @wave_uniqueness u v hu_reg hu_wave hv_reg hv_wave h_pos h_vel
 
 end WaveEquation1D
 
@@ -561,14 +561,14 @@ namespace WaveEquation1D
 /--
 [hasDerivAt_F_of_null_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem hasDerivAt_F_of_null_decomp
+theorem hasDerivAt_F_of_null_decomp
   {f g F G : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
   (_hg : ContDiff ℝ 1 g)
-  (hFd : Differentiable ℝ F)
-  (hFG_init_pos : ∀ x, F x + G x = f x)
-  (hFG_init_vel : ∀ x, HasDerivAt (fun t => F (x + t) + G (x - t)) (g x) 0) :
+    (hFd : Differentiable ℝ F)
+    (hFG_init_pos : ∀ x, F x + G x = f x)
+    (hFG_init_vel : ∀ x, HasDerivAt (fun t => F (x + t) + G (x - t)) (g x) 0) :
 -- imply
   ∀ x, HasDerivAt F ((deriv f x + g x) / 2) x := by
 -- proof
@@ -579,12 +579,12 @@ public theorem hasDerivAt_F_of_null_decomp
   have hFxt : HasDerivAt (fun t => F (x + t)) (deriv F x) 0 := by
     have h1 : HasDerivAt (fun t : ℝ => x + t) 1 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).const_add x
-    convert (show HasDerivAt F (deriv F x) (x + 0) by
+    convert! (show HasDerivAt F (deriv F x) (x + 0) by
       rw [add_zero]; exact (hFd x).hasDerivAt).comp 0 h1 using 1; ring
   have hGxt : HasDerivAt (fun t => G (x - t)) (-deriv G x) 0 := by
     have h1 : HasDerivAt (fun t : ℝ => x - t) (-1) 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).const_sub x
-    convert (show HasDerivAt G (deriv G x) (x - 0) by
+    convert! (show HasDerivAt G (deriv G x) (x - 0) by
       rw [sub_zero]; exact (hGd x).hasDerivAt).comp 0 h1 using 1; ring
   have hcomb : HasDerivAt (fun t => F (x + t) + G (x - t)) (deriv F x + -deriv G x) 0 :=
     hFxt.add hGxt
@@ -605,29 +605,29 @@ namespace WaveEquation1D
 /--
 [null_decomposition_determines_dalembert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem null_decomposition_determines_dalembert
+theorem null_decomposition_determines_dalembert
   {f g : ℝ → ℝ}
   {F G : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
   (hg : ContDiff ℝ 1 g)
-  (hFd : Differentiable ℝ F)
-  (hFG_init_pos : ∀ x, F x + G x = f x)
-  (hFG_init_vel : ∀ x, HasDerivAt (fun t => F (x + t) + G (x - t)) (g x) 0) :
+    (hFd : Differentiable ℝ F)
+    (hFG_init_pos : ∀ x, F x + G x = f x)
+    (hFG_init_vel : ∀ x, HasDerivAt (fun t => F (x + t) + G (x - t)) (g x) 0) :
 -- imply
   ∀ t x, F (x + t) + G (x - t) = dAlembertSolution f g t x := by
 -- proof
-  have hF_hasderiv := hasDerivAt_F_of_null_decomp f g F G hf hg hFd hFG_init_pos hFG_init_vel
+  have hF_hasderiv := @hasDerivAt_F_of_null_decomp f g F G hf hg hFd hFG_init_pos hFG_init_vel
   intro t x
   have hG : ∀ y, G y = f y - F y := fun y => by linarith [hFG_init_pos y]
   rw [hG (x - t)]
   suffices h : F (x + t) - F (x - t) =
-    (f (x + t) - f (x - t)) / 2 + (∫ y in (x - t)..(x + t), g y) / 2 by
+      (f (x + t) - f (x - t)) / 2 + (∫ y in (x - t)..(x + t), g y) / 2 by
     simp only [dAlembertSolution]; linarith
   have hf_diff : Differentiable ℝ f := hf.differentiable (by norm_num)
   have hg_cont : Continuous g := hg.continuous
   have ftc_F : ∫ y in (x - t)..(x + t), (fun y => (deriv f y + g y) / 2) y =
-    F (x + t) - F (x - t) :=
+      F (x + t) - F (x - t) :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun y _ => hF_hasderiv y)
       ((((hf.continuous_deriv (by norm_num)).add hg_cont).div_const _).intervalIntegrable _ _)
   have ftc_f : ∫ y in (x - t)..(x + t), deriv f y = f (x + t) - f (x - t) :=
@@ -639,12 +639,12 @@ public theorem null_decomposition_determines_dalembert
   have hint_g : IntervalIntegrable g volume (x - t) (x + t) :=
     hg_cont.intervalIntegrable _ _
   have h_split : ∫ y in (x - t)..(x + t), (deriv f y + g y) / 2 =
-    (∫ y in (x - t)..(x + t), deriv f y) / 2 +
-    (∫ y in (x - t)..(x + t), g y) / 2 := by
+      (∫ y in (x - t)..(x + t), deriv f y) / 2 +
+      (∫ y in (x - t)..(x + t), g y) / 2 := by
     have : (fun y => (deriv f y + g y) / 2) =
-      fun y => (1/2 : ℝ) * deriv f y + (1/2 : ℝ) * g y := by ext y; ring
+        fun y => (1/2 : ℝ) * deriv f y + (1/2 : ℝ) * g y := by ext y; ring
     rw [this, intervalIntegral.integral_add (hint_df.const_mul _) (hint_g.const_mul _),
-      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+        intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
     ring
   rw [h_split, ftc_f]
 
@@ -655,7 +655,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_uniqueness
+theorem dAlembert_uniqueness
   {f g : ℝ → ℝ}
   {u : ℝ → ℝ → ℝ}
 -- given
@@ -663,12 +663,12 @@ public theorem dAlembert_uniqueness
   (hg : ContDiff ℝ 1 g)
   (hu_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u p.1 p.2))
   (hu_wave : ∀ t x, deriv (fun t' => deriv (fun t'' => u t'' x) t') t = deriv (fun x' => deriv (fun x'' => u t x'') x') x)
-  (hu_init_pos : ∀ x, u 0 x = f x)
-  (hu_init_vel : ∀ x, HasDerivAt (fun t => u t x) (g x) 0) :
+    (hu_init_pos : ∀ x, u 0 x = f x)
+    (hu_init_vel : ∀ x, HasDerivAt (fun t => u t x) (g x) 0) :
 -- imply
   ∀ t x, u t x = dAlembertSolution f g t x := by
 -- proof
-  obtain ⟨F, G, hFG, hFd, _hGd⟩ := wave_null_decomposition u hu_reg hu_wave
+  obtain ⟨F, G, hFG, hFd, _hGd⟩ := @wave_null_decomposition u hu_reg hu_wave
   have h_init_pos : ∀ x, F x + G x = f x := by
     intro x
     have h := hFG 0 x
@@ -679,7 +679,7 @@ public theorem dAlembert_uniqueness
     have heq : (fun t => u t x) = (fun t => F (x + t) + G (x - t)) := by
       ext t; linarith [hFG t x]
     exact heq ▸ hu_init_vel x
-  have h_dalembert := null_decomposition_determines_dalembert f g F G hf hg hFd h_init_pos h_init_vel
+  have h_dalembert := @null_decomposition_determines_dalembert f g F G hf hg hFd h_init_pos h_init_vel
   intro t x
   rw [hFG t x]
   exact h_dalembert t x
@@ -691,7 +691,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_neg
+theorem oddExtension_neg
   {f : ℝ → ℝ}
   {y : ℝ}
 -- given
@@ -718,7 +718,7 @@ namespace WaveEquation1D
 /--
 [integral_odd_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem integral_odd_symmetric
+theorem integral_odd_symmetric
   {h : ℝ → ℝ}
   {t : ℝ}
 -- given
@@ -747,7 +747,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_continuous
+theorem oddExtension_continuous
   {g : ℝ → ℝ}
 -- given
   (hg_cont : Continuous g)
@@ -771,7 +771,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_continuous_of_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_continuous_of_continuousOn
+theorem oddExtension_continuous_of_continuousOn
   {g : ℝ → ℝ}
 -- given
   (hg_cont : ContinuousOn g (Set.Ici 0))
@@ -796,7 +796,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_hasDerivAt_of_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_hasDerivAt_of_contDiffOn
+theorem oddExtension_hasDerivAt_of_contDiffOn
   {g : ℝ → ℝ}
   {x : ℝ}
 -- given
@@ -825,7 +825,7 @@ public theorem oddExtension_hasDerivAt_of_contDiffOn
           ⟨Set.Iio 0, isOpen_Iio.mem_nhds hxn,
             fun y hy => by simp only [oddExtension, not_le.mpr (Set.mem_Iio.mp hy), ite_false]⟩
       have h_deriv : HasDerivAt (fun y => -(g (-y))) (deriv g (-x)) x := by
-        convert ((hg_diff.differentiableAt hIci_nhds_mx).hasDerivAt.comp x (hasDerivAt_neg x)).neg
+        convert! ((hg_diff.differentiableAt hIci_nhds_mx).hasDerivAt.comp x (hasDerivAt_neg x)).neg
           using 1
         ring
       exact h_deriv.congr_of_eventuallyEq h_eq
@@ -835,7 +835,7 @@ public theorem oddExtension_hasDerivAt_of_contDiffOn
       have hg_dwa : HasDerivWithinAt g (derivWithin g (Set.Ici 0) 0) (Set.Ici 0) 0 :=
         (hg_diff 0 h0_mem).hasDerivWithinAt
       have hoe_right : HasDerivWithinAt (oddExtension g) (derivWithin g (Set.Ici 0) 0)
-        (Set.Ici 0) 0 :=
+          (Set.Ici 0) 0 :=
         hg_dwa.congr (fun y hy => by simp [oddExtension, Set.mem_Ici.mp hy])
           (by simp [oddExtension])
       have hoe_eq_neg_on_Iic : ∀ y ∈ Set.Iic (0:ℝ), oddExtension g y = -(g (-y)) := by
@@ -847,15 +847,15 @@ public theorem oddExtension_hasDerivAt_of_contDiffOn
       have hneg_maps : Set.MapsTo Neg.neg (Set.Iic (0:ℝ)) (Set.Ici (0:ℝ)) := by
         intro y hy; simp only [Set.mem_Ici, Set.mem_Iic] at *; linarith
       have hcomp : HasDerivWithinAt (g ∘ Neg.neg) (derivWithin g (Set.Ici 0) 0 * (-1))
-        (Set.Iic 0) 0 :=
+          (Set.Iic 0) 0 :=
         (show HasDerivWithinAt g (derivWithin g (Set.Ici 0) 0) (Set.Ici 0) (Neg.neg (0:ℝ)) by
           simp only [neg_zero]; exact hg_dwa).comp 0
           (hasDerivAt_neg (0:ℝ)).hasDerivWithinAt hneg_maps
       have hng_dwa : HasDerivWithinAt (fun y => -(g (-y))) (derivWithin g (Set.Ici 0) 0)
-        (Set.Iic 0) 0 := by
-        convert hcomp.neg using 1; ring
+          (Set.Iic 0) 0 := by
+        convert! hcomp.neg using 1; ring
       have hoe_left : HasDerivWithinAt (oddExtension g) (derivWithin g (Set.Ici 0) 0)
-        (Set.Iic 0) 0 :=
+          (Set.Iic 0) 0 :=
         hng_dwa.congr hoe_eq_neg_on_Iic (by simp [oddExtension, hg0])
       have hunion := hoe_left.union hoe_right
       rw [Set.Iic_union_Ici] at hunion
@@ -868,7 +868,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_contDiff_one_of_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_contDiff_one_of_contDiffOn
+theorem oddExtension_contDiff_one_of_contDiffOn
   {g : ℝ → ℝ}
 -- given
   (hg : ContDiffOn ℝ 1 g (Set.Ici 0))
@@ -877,9 +877,9 @@ public theorem oddExtension_contDiff_one_of_contDiffOn
   ContDiff ℝ 1 (oddExtension g) := by
 -- proof
   rw [contDiff_one_iff_deriv]
-  refine ⟨fun x => (oddExtension_hasDerivAt_of_contDiffOn g hg hg0 x).differentiableAt, ?_⟩
+  refine ⟨fun x => (oddExtension_hasDerivAt_of_contDiffOn (x := x) hg hg0).differentiableAt, ?_⟩
   have h_deriv_eq : deriv (oddExtension g) = fun x => derivWithin g (Set.Ici 0) |x| := by
-    ext x; exact (oddExtension_hasDerivAt_of_contDiffOn g hg hg0 x).deriv
+    ext x; exact (oddExtension_hasDerivAt_of_contDiffOn (x := x) hg hg0).deriv
   rw [h_deriv_eq]
   exact (hg.continuousOn_derivWithin (uniqueDiffOn_Ici 0) le_rfl).comp_continuous
     continuous_abs (fun x => Set.mem_Ici.mpr (abs_nonneg x))
@@ -891,7 +891,7 @@ namespace WaveEquation1D
 /--
 [evenExtension_hasDerivAt_of_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem evenExtension_hasDerivAt_of_contDiffOn
+theorem evenExtension_hasDerivAt_of_contDiffOn
   {x : ℝ}
 -- given
   (h : ℝ → ℝ)
@@ -903,9 +903,9 @@ public theorem evenExtension_hasDerivAt_of_contDiffOn
   have hh_diff : DifferentiableOn ℝ h (Set.Ici 0) := hh.differentiableOn (by norm_num)
   by_cases hxp : 0 < x
   · have h_eq : (fun y => h |y|) =ᶠ[nhds x] h :=
-    Filter.eventuallyEq_iff_exists_mem.mpr
-      ⟨Set.Ioi 0, IsOpen.mem_nhds isOpen_Ioi hxp, fun y hy => by
-        simp [abs_of_pos (Set.mem_Ioi.mp hy)]⟩
+      Filter.eventuallyEq_iff_exists_mem.mpr
+        ⟨Set.Ioi 0, IsOpen.mem_nhds isOpen_Ioi hxp, fun y hy => by
+          simp [abs_of_pos (Set.mem_Ioi.mp hy)]⟩
     rw [show oddExtension (derivWithin h (Set.Ici 0)) x = derivWithin h (Set.Ici 0) x from
       by simp [oddExtension, le_of_lt hxp]]
     have hIci_nhds : Set.Ici (0:ℝ) ∈ nhds x :=
@@ -914,11 +914,11 @@ public theorem evenExtension_hasDerivAt_of_contDiffOn
       hIci_nhds).congr_of_eventuallyEq h_eq
   · by_cases hxn : x < 0
     · have h_eq : (fun y => h |y|) =ᶠ[nhds x] (fun y => h (-y)) :=
-      Filter.eventuallyEq_iff_exists_mem.mpr
-        ⟨Set.Iio 0, IsOpen.mem_nhds isOpen_Iio hxn, fun y hy => by
-          simp [abs_of_neg (Set.mem_Iio.mp hy)]⟩
+        Filter.eventuallyEq_iff_exists_mem.mpr
+          ⟨Set.Iio 0, IsOpen.mem_nhds isOpen_Iio hxn, fun y hy => by
+            simp [abs_of_neg (Set.mem_Iio.mp hy)]⟩
       rw [show oddExtension (derivWithin h (Set.Ici 0)) x =
-        -(derivWithin h (Set.Ici 0) (-x)) from
+          -(derivWithin h (Set.Ici 0) (-x)) from
         by simp only [oddExtension, show ¬(0 ≤ x) from by linarith, ite_false]]
       have hmx_pos : 0 < -x := by linarith
       have hIci_nhds_mx : Set.Ici (0:ℝ) ∈ nhds (-x) :=
@@ -926,7 +926,7 @@ public theorem evenExtension_hasDerivAt_of_contDiffOn
       have hda_mx := (hh_diff (-x) (Set.mem_Ici.mpr (le_of_lt hmx_pos))).hasDerivWithinAt.hasDerivAt
         hIci_nhds_mx
       exact (show HasDerivAt (fun y => h (-y)) (-(derivWithin h (Set.Ici 0) (-x))) x from by
-        convert hda_mx.comp x (hasDerivAt_neg x) using 1; ring).congr_of_eventuallyEq h_eq
+        convert! hda_mx.comp x (hasDerivAt_neg x) using 1; ring).congr_of_eventuallyEq h_eq
     · have hx0 : x = 0 := by linarith
       subst hx0
       rw [show oddExtension (derivWithin h (Set.Ici 0)) 0 = 0 from
@@ -944,9 +944,9 @@ public theorem evenExtension_hasDerivAt_of_contDiffOn
           (eventually_nhdsWithin_of_forall (fun y (hy : y ∈ Set.Ici 0) => by
             simp [abs_of_nonneg (Set.mem_Ici.mp hy)])) Filter.EventuallyEq.rfl
       · have hneg_maps : Set.MapsTo Neg.neg (Set.Iic (0:ℝ)) (Set.Ici (0:ℝ)) := by
-        intro y hy; simp only [Set.mem_Ici, Set.mem_Iic] at *; linarith
+          intro y hy; simp only [Set.mem_Ici, Set.mem_Iic] at *; linarith
         have hda_neg : HasDerivWithinAt (fun y => h (-y)) 0 (Set.Iic 0) 0 := by
-          convert (show HasDerivWithinAt h 0 (Set.Ici 0) (Neg.neg (0:ℝ)) from by
+          convert! (show HasDerivWithinAt h 0 (Set.Ici 0) (Neg.neg (0:ℝ)) from by
             simp only [neg_zero]; exact hda).comp 0
             (hasDerivAt_neg (0:ℝ)).hasDerivWithinAt hneg_maps using 1; ring
         have hda_neg_o := hda_neg.isLittleO
@@ -962,7 +962,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_contDiff_two_of_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_contDiff_two_of_contDiffOn
+theorem oddExtension_contDiff_two_of_contDiffOn
   {f : ℝ → ℝ}
 -- given
   (hf : ContDiffOn ℝ 2 f (Set.Ici 0))
@@ -972,7 +972,7 @@ public theorem oddExtension_contDiff_two_of_contDiffOn
   ContDiff ℝ 2 (oddExtension f) := by
 -- proof
   have hf1 : ContDiffOn ℝ 1 f (Set.Ici 0) := hf.of_le (by norm_num)
-  have hda := oddExtension_hasDerivAt_of_contDiffOn f hf1 hf0
+  have hda := fun x => oddExtension_hasDerivAt_of_contDiffOn (x := x) hf1 hf0
   have hf'_C1 : ContDiffOn ℝ 1 (derivWithin f (Set.Ici 0)) (Set.Ici 0) :=
     hf.derivWithin (uniqueDiffOn_Ici 0) (by norm_num)
   have hf''0' : derivWithin (derivWithin f (Set.Ici 0)) (Set.Ici 0) 0 = 0 := by
@@ -980,7 +980,7 @@ public theorem oddExtension_contDiff_two_of_contDiffOn
       derivWithin (derivWithin f (Set.Ici 0)) (Set.Ici 0) 0 := by
       simp [iteratedDerivWithin_succ]
     linarith
-  have hevda := evenExtension_hasDerivAt_of_contDiffOn
+  have hevda := fun x => evenExtension_hasDerivAt_of_contDiffOn (x := x)
     (derivWithin f (Set.Ici 0)) hf'_C1 hf''0'
   have key : ContDiff ℝ (1 + 1) (oddExtension f) := by
     rw [contDiff_succ_iff_deriv]
@@ -992,10 +992,10 @@ public theorem oddExtension_contDiff_two_of_contDiffOn
       rw [contDiff_succ_iff_deriv]
       refine ⟨fun x => (hevda x).differentiableAt, fun h => by simp at h, ?_⟩
       have h_deriv_eq2 : deriv (fun x => derivWithin f (Set.Ici 0) |x|) =
-        oddExtension (derivWithin (derivWithin f (Set.Ici 0)) (Set.Ici 0)) := by
+          oddExtension (derivWithin (derivWithin f (Set.Ici 0)) (Set.Ici 0)) := by
         ext x; exact (hevda x).deriv
       rw [h_deriv_eq2]
-      exact contDiff_zero.mpr (oddExtension_continuous_of_continuousOn
+      exact contDiff_zero.mpr (@oddExtension_continuous_of_continuousOn
         (derivWithin (derivWithin f (Set.Ici 0)) (Set.Ici 0))
         (hf'_C1.continuousOn_derivWithin (uniqueDiffOn_Ici 0) le_rfl) hf''0')
     exact_mod_cast key2
@@ -1008,7 +1008,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_hasDerivAt
+theorem oddExtension_hasDerivAt
   {g : ℝ → ℝ}
   {x : ℝ}
 -- given
@@ -1020,21 +1020,21 @@ public theorem oddExtension_hasDerivAt
   have hg_diff : Differentiable ℝ g := hg.differentiable (by norm_num)
   by_cases hxp : 0 < x
   · have h_eq : oddExtension g =ᶠ[nhds x] g :=
-    Filter.eventuallyEq_iff_exists_mem.mpr
-      ⟨Set.Ioi 0, IsOpen.mem_nhds isOpen_Ioi hxp, fun y hy =>
-        by simp [oddExtension, le_of_lt (Set.mem_Ioi.mp hy)]⟩
+      Filter.eventuallyEq_iff_exists_mem.mpr
+        ⟨Set.Ioi 0, IsOpen.mem_nhds isOpen_Ioi hxp, fun y hy =>
+          by simp [oddExtension, le_of_lt (Set.mem_Ioi.mp hy)]⟩
     rw [abs_of_pos hxp]
     exact ((hg_diff x).hasDerivAt).congr_of_eventuallyEq h_eq
   · by_cases hxn : x < 0
     · have h_eq : oddExtension g =ᶠ[nhds x] (fun y => -(g (-y))) :=
-      Filter.eventuallyEq_iff_exists_mem.mpr
-        ⟨Set.Iio 0, IsOpen.mem_nhds isOpen_Iio hxn, fun y hy => by
-          simp only [oddExtension, not_le.mpr (Set.mem_Iio.mp hy), ite_false]⟩
+        Filter.eventuallyEq_iff_exists_mem.mpr
+          ⟨Set.Iio 0, IsOpen.mem_nhds isOpen_Iio hxn, fun y hy => by
+            simp only [oddExtension, not_le.mpr (Set.mem_Iio.mp hy), ite_false]⟩
       rw [abs_of_neg hxn]
       have h1 : HasDerivAt (fun y => -y) (-1 : ℝ) x := hasDerivAt_neg x
       have h2 : HasDerivAt g (deriv g (-x)) (-x) := (hg_diff (-x)).hasDerivAt
       have h4 : HasDerivAt (fun y => -(g (-y))) (deriv g (-x)) x := by
-        have h3 := (h2.comp x h1).neg; convert h3 using 1; ring
+        have h3 := (h2.comp x h1).neg; convert! h3 using 1; ring
       exact h4.congr_of_eventuallyEq h_eq
     ·
       have hx0 : x = 0 := by linarith
@@ -1043,7 +1043,7 @@ public theorem oddExtension_hasDerivAt
       have hng : HasDerivAt (fun y => -(g (-y))) (deriv g 0) 0 := by
         have h1 : HasDerivAt (fun y => -y) (-1 : ℝ) (0 : ℝ) := hasDerivAt_neg 0
         have h2 : HasDerivAt g (deriv g 0) (-(0 : ℝ)) := by rw [neg_zero]; exact hg_at
-        have h3 := (h2.comp 0 h1).neg; convert h3 using 1; ring
+        have h3 := (h2.comp 0 h1).neg; convert! h3 using 1; ring
       rw [hasDerivAt_iff_isLittleO_nhds_zero]
       have h0 : oddExtension g 0 = g 0 := by simp [oddExtension]
       simp only [zero_add, h0, hg0, sub_zero]
@@ -1073,7 +1073,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_contDiff_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_contDiff_one
+theorem oddExtension_contDiff_one
   {g : ℝ → ℝ}
 -- given
   (hg : ContDiff ℝ 1 g)
@@ -1081,7 +1081,7 @@ public theorem oddExtension_contDiff_one
 -- imply
   ContDiff ℝ 1 (oddExtension g) := by
 -- proof
-  have hda := oddExtension_hasDerivAt g hg hg0
+  have hda := fun x => oddExtension_hasDerivAt (x := x) hg hg0
   have key : ContDiff ℝ (0 + 1) (oddExtension g) := by
     rw [contDiff_succ_iff_deriv]
     refine ⟨fun x => (hda x).differentiableAt, fun h => by simp at h, ?_⟩
@@ -1098,7 +1098,7 @@ namespace WaveEquation1D
 /--
 [evenExtension_deriv_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem evenExtension_deriv_hasDerivAt
+theorem evenExtension_deriv_hasDerivAt
   {x : ℝ}
 -- given
   (h : ℝ → ℝ)
@@ -1110,23 +1110,23 @@ public theorem evenExtension_deriv_hasDerivAt
   have hh_diff : Differentiable ℝ h := hh.differentiable (by norm_num)
   by_cases hxp : 0 < x
   · have h_eq : (fun y => h |y|) =ᶠ[nhds x] h :=
-    Filter.eventuallyEq_iff_exists_mem.mpr
-      ⟨Set.Ioi 0, IsOpen.mem_nhds isOpen_Ioi hxp, fun y hy => by
-        simp [abs_of_pos (Set.mem_Ioi.mp hy)]⟩
+      Filter.eventuallyEq_iff_exists_mem.mpr
+        ⟨Set.Ioi 0, IsOpen.mem_nhds isOpen_Ioi hxp, fun y hy => by
+          simp [abs_of_pos (Set.mem_Ioi.mp hy)]⟩
     have : oddExtension (deriv h) x = deriv h x := by
       simp [oddExtension, le_of_lt hxp]
     rw [this]
     exact (hh_diff x).hasDerivAt.congr_of_eventuallyEq h_eq
   · by_cases hxn : x < 0
     · have h_eq : (fun y => h |y|) =ᶠ[nhds x] (fun y => h (-y)) :=
-      Filter.eventuallyEq_iff_exists_mem.mpr
-        ⟨Set.Iio 0, IsOpen.mem_nhds isOpen_Iio hxn, fun y hy => by
-          simp [abs_of_neg (Set.mem_Iio.mp hy)]⟩
+        Filter.eventuallyEq_iff_exists_mem.mpr
+          ⟨Set.Iio 0, IsOpen.mem_nhds isOpen_Iio hxn, fun y hy => by
+            simp [abs_of_neg (Set.mem_Iio.mp hy)]⟩
       have : oddExtension (deriv h) x = -(deriv h (-x)) := by
         simp only [oddExtension, show ¬(0 ≤ x) from by linarith, ite_false]
       rw [this]
       have hd : HasDerivAt (fun y => h (-y)) (-(deriv h (-x))) x := by
-        convert (hh_diff (-x)).hasDerivAt.comp x (hasDerivAt_neg x) using 1; ring
+        convert! (hh_diff (-x)).hasDerivAt.comp x (hasDerivAt_neg x) using 1; ring
       exact hd.congr_of_eventuallyEq h_eq
     · have hx0 : x = 0 := by linarith
       subst hx0
@@ -1141,11 +1141,11 @@ public theorem evenExtension_deriv_hasDerivAt
       rw [← nhdsGE_sup_nhdsLE (0 : ℝ), Asymptotics.isLittleO_sup]
       constructor
       · exact (hda_o.mono nhdsWithin_le_nhds).congr'
-        (eventually_nhdsWithin_of_forall (fun y (hy : y ∈ Set.Ici 0) => by
-          simp [abs_of_nonneg (Set.mem_Ici.mp hy)])) Filter.EventuallyEq.rfl
+          (eventually_nhdsWithin_of_forall (fun y (hy : y ∈ Set.Ici 0) => by
+            simp [abs_of_nonneg (Set.mem_Ici.mp hy)])) Filter.EventuallyEq.rfl
       · have hda_neg : HasDerivAt (fun y => h (-y)) 0 0 := by
-        have : HasDerivAt h 0 (-(0 : ℝ)) := by rw [neg_zero]; exact hda
-        convert this.comp 0 (hasDerivAt_neg 0) using 1; ring
+          have : HasDerivAt h 0 (-(0 : ℝ)) := by rw [neg_zero]; exact hda
+          convert! this.comp 0 (hasDerivAt_neg 0) using 1; ring
         have hda_neg_o := hda_neg.isLittleO
         simp only [smul_zero, sub_zero, neg_zero] at hda_neg_o
         exact (hda_neg_o.mono nhdsWithin_le_nhds).congr'
@@ -1159,7 +1159,7 @@ namespace WaveEquation1D
 /--
 [oddExtension_contDiff_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem oddExtension_contDiff_two
+theorem oddExtension_contDiff_two
   {f : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
@@ -1169,12 +1169,12 @@ public theorem oddExtension_contDiff_two
   ContDiff ℝ 2 (oddExtension f) := by
 -- proof
   have hf1 : ContDiff ℝ 1 f := hf.of_le (by norm_num)
-  have hda := oddExtension_hasDerivAt f hf1 hf0
+  have hda := fun x => oddExtension_hasDerivAt (x := x) hf1 hf0
   have hf' : ContDiff ℝ 1 (deriv f) := by
     have : ContDiff ℝ ((1 : ℕ∞) + 1) f := by exact_mod_cast hf
     exact this.deriv'
   have hf'_cont : Continuous (deriv (deriv f)) := hf'.continuous_deriv (by norm_num)
-  have hevda := evenExtension_deriv_hasDerivAt (deriv f) hf' hf''0
+  have hevda := fun x => evenExtension_deriv_hasDerivAt (x := x) (deriv f) hf' hf''0
   have key : ContDiff ℝ (1 + 1) (oddExtension f) := by
     rw [contDiff_succ_iff_deriv]
     refine ⟨fun x => (hda x).differentiableAt, fun h => by simp at h, ?_⟩
@@ -1185,10 +1185,10 @@ public theorem oddExtension_contDiff_two
       rw [contDiff_succ_iff_deriv]
       refine ⟨fun x => (hevda x).differentiableAt, fun h => by simp at h, ?_⟩
       have h_deriv_eq2 : deriv (fun x => deriv f |x|) =
-        oddExtension (deriv (deriv f)) := by
+          oddExtension (deriv (deriv f)) := by
         ext x; exact (hevda x).deriv
       rw [h_deriv_eq2]
-      exact contDiff_zero.mpr (oddExtension_continuous _ hf'_cont hf''0)
+      exact contDiff_zero.mpr (@oddExtension_continuous _ hf'_cont hf''0)
     exact_mod_cast key2
   exact_mod_cast key
 
@@ -1199,7 +1199,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_halfline_formula_txle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_halfline_formula_txle
+theorem dAlembert_halfline_formula_txle
   {f g : ℝ → ℝ}
   {t x : ℝ}
 -- given
@@ -1220,7 +1220,7 @@ public theorem dAlembert_halfline_formula_txle
   have hf2 : oddExtension f (x - t) = f (x - t) := by simp [oddExtension, hxmt_pos]
   have hg_cont : ContinuousOn g (Set.Ici 0) := hg.continuousOn
   have _hg_odd_ext_cont : Continuous (oddExtension g) :=
-    oddExtension_continuous_of_continuousOn g hg_cont hg0
+    @oddExtension_continuous_of_continuousOn g hg_cont hg0
   have key_integral : ∫ y in (x - t)..(x + t), oddExtension g y = ∫ z in (x - t)..(x + t), g z := by
     apply intervalIntegral.integral_congr
     intro y hy
@@ -1235,7 +1235,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_halfline_formula_xtle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_halfline_formula_xtle
+theorem dAlembert_halfline_formula_xtle
   {f g : ℝ → ℝ}
   {t x : ℝ}
 -- given
@@ -1260,7 +1260,7 @@ public theorem dAlembert_halfline_formula_xtle
       ring_nf
   have hg_cont : ContinuousOn g (Set.Ici 0) := hg.continuousOn
   have hg_odd_ext_cont : Continuous (oddExtension g) :=
-    oddExtension_continuous_of_continuousOn g hg_cont hg0
+    @oddExtension_continuous_of_continuousOn g hg_cont hg0
   have key_integral : ∫ y in (x - t)..(x + t), oddExtension g y = ∫ z in (t - x)..(x + t), g z := by
     have hint1 : IntervalIntegrable (oddExtension g) volume (x - t) (t - x) :=
       hg_odd_ext_cont.intervalIntegrable _ _
@@ -1270,7 +1270,7 @@ public theorem dAlembert_halfline_formula_xtle
     have h_sym : ∫ y in (x - t)..(t - x), oddExtension g y = 0 := by
       have heq : x - t = -(t - x) := by ring
       rw [heq]
-      exact integral_odd_symmetric (oddExtension_neg g hg0) (oddExtension_continuous_of_continuousOn g hg_cont hg0) (t - x)
+      exact integral_odd_symmetric (fun y => oddExtension_neg (y := y) hg0) (oddExtension_continuous_of_continuousOn hg_cont hg0)
     have h_pos_int : ∫ y in (t - x)..(x + t), oddExtension g y = ∫ y in (t - x)..(x + t), g y := by
       apply intervalIntegral.integral_congr
       intro y hy
@@ -1287,7 +1287,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_halfline_regularity_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_halfline_regularity_proof
+theorem dAlembert_halfline_regularity_proof
   {f g : ℝ → ℝ}
 -- given
   (_hf : ContDiffOn ℝ 2 f (Set.Ici 0))
@@ -1299,11 +1299,11 @@ public theorem dAlembert_halfline_regularity_proof
   ContDiffOn ℝ 2 (fun p : ℝ × ℝ => dAlembertHalfLine f g p.1 p.2) (Set.Ici 0 ×ˢ Set.Ici 0) := by
 -- proof
   have hf_odd_C2 : ContDiff ℝ 2 (oddExtension f) :=
-    oddExtension_contDiff_two_of_contDiffOn f _hf _hf0 hcompat
+    @oddExtension_contDiff_two_of_contDiffOn f _hf _hf0 hcompat
   have hg_odd_C1 : ContDiff ℝ 1 (oddExtension g) :=
-    oddExtension_contDiff_one_of_contDiffOn g _hg _hg0
+    @oddExtension_contDiff_one_of_contDiffOn g _hg _hg0
   have h_full : ContDiff ℝ 2 (fun p : ℝ × ℝ => dAlembertSolution (oddExtension f) (oddExtension g) p.1 p.2) :=
-    dAlembert_regularity (oddExtension f) (oddExtension g) hf_odd_C2 hg_odd_C1
+    @dAlembert_regularity (oddExtension f) (oddExtension g) hf_odd_C2 hg_odd_C1
   exact h_full.contDiffOn
 
 end WaveEquation1D
@@ -1313,7 +1313,7 @@ namespace WaveEquation1D
 /--
 [dAlembert_halfline_regularity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem dAlembert_halfline_regularity
+theorem dAlembert_halfline_regularity
   {f g : ℝ → ℝ}
 -- given
   (hf : ContDiffOn ℝ 2 f (Set.Ici 0))
@@ -1324,7 +1324,7 @@ public theorem dAlembert_halfline_regularity
 -- imply
   ContDiffOn ℝ 2 (fun p : ℝ × ℝ => dAlembertHalfLine f g p.1 p.2) (Set.Ici 0 ×ˢ Set.Ici 0) :=
 -- proof
-  dAlembert_halfline_regularity_proof f g hf hg hf0 hg0 hcompat
+  @dAlembert_halfline_regularity_proof f g hf hg hf0 hg0 hcompat
 
 end WaveEquation1D
 
@@ -1333,7 +1333,7 @@ namespace WaveEquation1D
 /--
 [deriv_zero_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem deriv_zero_of_even
+theorem deriv_zero_of_even
   {g : ℝ → ℝ}
 -- given
   (heven : ∀ x, g (-x) = g x) :
@@ -1353,7 +1353,7 @@ namespace WaveEquation1D
 /--
 [deriv_even_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem deriv_even_of_odd
+theorem deriv_even_of_odd
   {x : ℝ}
 -- given
   (h : ℝ → ℝ)
@@ -1375,7 +1375,7 @@ namespace WaveEquation1D
 /--
 [odd_extension_second_spatial_deriv_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM11/Wave1D.lean)
 -/
-public theorem odd_extension_second_spatial_deriv_zero
+theorem odd_extension_second_spatial_deriv_zero
   {u : ℝ → ℝ → ℝ}
   {t : ℝ}
 -- given
@@ -1399,8 +1399,8 @@ public theorem odd_extension_second_spatial_deriv_zero
     · have hx_neg : x < 0 := not_le.mp hx
       have hle : 0 ≤ -x := by linarith
       simp [hx, hle]
-  have dh_even : ∀ x, deriv h (-x) = deriv h x := deriv_even_of_odd h h_odd
-  exact deriv_zero_of_even (deriv h) dh_even
+  have dh_even : ∀ x, deriv h (-x) = deriv h x := fun x => deriv_even_of_odd (x := x) h h_odd
+  exact @deriv_zero_of_even (deriv h) dh_even
 -- $C^2$ regularity of the joint odd extension in $x$: if $u$ is $C^2$ on
 -- $[0, \infty) \times [0, \infty)$ with $u(t, 0) = 0$ and the second spatial derivative vanishing
 -- at the boundary, then the extension $(t, x) \mapsto u(t, x)$ for $x \ge 0$ and $-u(t, -x)$ for

@@ -48,9 +48,10 @@ noncomputable def maskFiberEmbeddings_of_related_injection
       _ = p := c.2
   · intro c d hcd
     apply Subtype.ext
-    apply (leftFiberEquivRowData ends m j k l zero).injective
-    change leftFiberToRowData ends m j k l zero c.1 =
-      leftFiberToRowData ends m j k l zero d.1
+    have hinj : Function.LeftInverse (rowDataToLeftFiber ends m j k l zero)
+        (leftFiberToRowData ends m j k l zero) :=
+      rowDataToLeftFiber_leftInverse ends m j k l zero
+    apply hinj.injective
     apply hg
     apply rowDataToRightFiber_injective ends m j k l zero
     have hq := congrArg (fun q => q.1.1) hcd

@@ -1,6 +1,6 @@
 import Lemma.Nat.EqMod_1'0
 import Lemma.Tensor.Div.eq.Div_GetData_0
-import Lemma.Tensor.DataCast.eq.Cast_Data.of.Eq
+import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.Tensor.EqGetUnsqueeze_0
 import Lemma.Tensor.GetData.eq.GetDataGet.of.Lt
 import Lemma.Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0
@@ -91,4 +91,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-25
--- updated on 2026-12-20
+-- updated on 2026-12-29

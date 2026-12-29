@@ -1,11 +1,16 @@
+import Instance.Coe.Function_Matrix_Fin.Tensor
+import Lemma.Matrix.Sum_0.eq.Sum_MulGetS
 import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
 import Mathlib.Logic.Equiv.Fin.Basic
 import Instance.Coe.Tensor.Function_Matrix_Fin
 import Def.Matrix.Matrix
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 open Matrix
 open scoped Matrix
@@ -17,24 +22,27 @@ X contains n token representations of width d, one per row. These can be input
 embeddings with positional information or hidden states from a previous layer.
 Each head has its own query, key and value projections. The query projection absorbs
 the inverse square root of the key width. Column j selects head j / p and channel j % p.
-Projecting the concatenated heads equals summing their separate output projections.
+Multiplying H by the output weights projects each head separately. Summing over
+axis zero gives the same result as projecting the concatenated heads.
 -/
 @[path]
 private lemma main
   [ExpField α]
   {n h d r p : ℕ}
 -- given
-  (X : α ^ [n, d])
-  («W^q» «W^k» : NDArray α [h, d, r])
-  («W^v» : NDArray α [h, d, p])
-  («W^o» : NDArray α [h, p, d]) :
+  (X : α ^ (n × d))
+  («W^q» «W^k» : α ^ (h × d × r))
+  («W^v» : α ^ (h × d × p))
+  («W^o» : α ^ (h × p × d)) :
 -- imply
-  let H (i : Fin h) := (X * («W^q» : Fin h → α ^ [d, r])[i] * (X * («W^k» : Fin h → α ^ [d, r])[i])ᵀ).softmax * (X * («W^v» : Fin h → α ^ [d, p])[i])
-  ([i < n] [j < h * p] (H[j / p]'(j.divNat.isLt))[i][j % p]'(j.modNat.isLt) : α ^ [n, h * p]) * ([j < h * p] ((«W^o» : Fin h → α ^ [p, d])[j / p]'(j.divNat.isLt))[j % p]'(j.modNat.isLt) : α ^ [h * p, d]) =
-    ∑ i : Fin h, H i * («W^o» : Fin h → α ^ [p, d])[i] := by
+  let H : α ^ (h × n × p) := fun i : Fin h => (X * («W^q» : Fin h → α ^ (d × r))[i] * (X * («W^k» : Fin h → α ^ (d × r))[i])ᵀ).softmax * (X * («W^v» : Fin h → α ^ (d × p))[i])
+  ([i < n] [j < h * p] ((H : Fin h → α ^ (n × p))[j / p]'(j.divNat.isLt))[i][j % p]'(j.modNat.isLt) : α ^ (n × h * p)) * ([j < h * p] ((«W^o» : Fin h → α ^ (p × d))[j / p]'(j.divNat.isLt))[j % p]'(j.modNat.isLt) : α ^ (h * p × d)) =
+    ((H ⬝ «W^o»).sum 0 : α ^ (n × d)) := by
 -- proof
   intro H
-  generalize («W^o» : Fin h → α ^ [p, d]) = W
+  rw [Sum_0.eq.Sum_MulGetS]
+  generalize (H : Fin h → α ^ (n × p)) = B
+  generalize («W^o» : Fin h → α ^ (p × d)) = W
   ext t j
   rw [Matrix.sum_apply, Matrix.mul_apply, ← Equiv.sum_comp (finProdFinEquiv (m := h) (n := p)), Fintype.sum_prod_type]
   have hi (i : Fin h) (k : Fin p) : (finProdFinEquiv (i, k)).divNat = i :=
@@ -46,3 +54,4 @@ private lemma main
 
 
 -- created on 2026-12-27
+-- updated on 2026-12-29

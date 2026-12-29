@@ -1,7 +1,7 @@
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Notation.Probability.HasLaw
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Initialize.Tactic.Attr.Basic
 open Finset Matrix MeasureTheory ProbabilityTheory
@@ -21,10 +21,10 @@ private lemma main
   {n m : ℕ}
   {x : Ω → EuclideanSpace ℝ (Fin n)}
   {y : Ω → EuclideanSpace ℝ (Fin m)}
-  {S_x : ℝ ^ [n, n]}
-  {S_y : ℝ ^ [m, m]}
-  {S_xy : ℝ ^ [n, m]}
-  {S : ℝ ^ [(n + m), (n + m)]}
+  {S_x : ℝ ^ (n × n)}
+  {S_y : ℝ ^ (m × m)}
+  {S_xy : ℝ ^ (n × m)}
+  {S : ℝ ^ ((n + m) × (n + m))}
 -- given
   (h₀ : x ∼[π] multivariateGaussian 0 S_x)
   (h₁ : y ∼[π] multivariateGaussian 0 S_y)

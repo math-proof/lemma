@@ -1,5 +1,9 @@
 import Lemma.Random.Map.eq.WithDensityProb
-import Syntax.Probability.Expectation.Elab
+import Syntax.Term.Var
+import Theorem.Probability.JointRv.AsRV
+import Syntax.Term.Expect_Cond_AndEqS
+import Syntax.Term.Expect_Cond_Joint
+import Syntax.Term.Expect_Cond_Eq
 import Instance.Analysis.Real.Numbers
 import Theorem.Probability.SymbolicProbability
 open MeasureTheory ProbabilityTheory Random

@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -9,9 +9,9 @@ import Syntax.Term.Pow_List
 @[path]
 private lemma main
   {p n : ℕ} [Fact p.Prime]
-  {P : ℤ_[p] ^ [n, n]}
+  {P : ℤ_[p] ^ (n × n)}
 -- given
-  (h : ∀ i j, 1 > ‖P i j - (1 : ℤ_[p] ^ [n, n]) i j‖) :
+  (h : ∀ i j, 1 > ‖P i j - (1 : ℤ_[p] ^ (n × n)) i j‖) :
 -- imply
   IsUnit P.det := by
 -- proof
@@ -21,7 +21,7 @@ private lemma main
     rw [map_mul, show ((p : ℤ_[p]) = ((p:ℕ) : ℤ_[p])) from rfl, map_natCast,
         ZMod.natCast_self, zero_mul]
   have hmapeq : (PadicInt.toZMod : ℤ_[p] →+* ZMod p).mapMatrix P =
-      (PadicInt.toZMod : ℤ_[p] →+* ZMod p).mapMatrix (1 : ℤ_[p] ^ [n, n]) := by
+      (PadicInt.toZMod : ℤ_[p] →+* ZMod p).mapMatrix (1 : ℤ_[p] ^ (n × n)) := by
     ext i j
     simp only [RingHom.mapMatrix_apply, Matrix.map_apply]
     rw [← sub_eq_zero, ← map_sub]

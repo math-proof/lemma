@@ -1,12 +1,12 @@
 import Lemma.Matrix.Lt_Sum_SquareNorm.et.All_Eq_Sum_Mul_Star.of.All_And.All_Eq_Div.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A L : ℝ ^ [n, n]}
+  {A L : ℝ ^ (n × n)}
   {t : Fin n}
 -- given
   (h₀ : Aᵀ = A)

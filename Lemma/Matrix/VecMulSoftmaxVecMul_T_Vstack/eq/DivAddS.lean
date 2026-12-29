@@ -17,15 +17,15 @@ private lemma main
 -- given
   (q k : Fin r → α)
   (v : Fin p → α)
-  (K : α ^ [n, r])
-  (V : α ^ [n, p]) :
+  (K : α ^ (n × r))
+  (V : α ^ (n × p)) :
 -- imply
   (q ᵥ* (K.vstack (k : Fin 1 → Fin r → α))ᵀ).softmax ᵥ* V.vstack (v : Fin 1 → Fin p → α) =
     ((q ᵥ* Kᵀ).exp ᵥ* V + Exp.exp (q ⬝ᵥ k) • v) / ((q ᵥ* Kᵀ).exp.sum + Exp.exp (q ⬝ᵥ k)) := by
 -- proof
   rw [vecMul_eq_sum (q ᵥ* Kᵀ).exp V, Function.sum, finsum_eq_sum_of_fintype]
   refine Eq.trans ?_ (SMulInv_Sum_SMul_Get.eq.SMulInv_AddSum_SMul_Get (fun a b => Exp.exp (a ⬝ᵥ b)) q k v K V)
-  have hs (X : α ^ [n + 1, r]) (j : Fin (n + 1)) : (q ᵥ* Xᵀ).softmax j =
+  have hs (X : α ^ (n + 1 × r)) (j : Fin (n + 1)) : (q ᵥ* Xᵀ).softmax j =
     Exp.exp (q ⬝ᵥ X[j]) / ∑ t : Fin (n + 1), Exp.exp (q ⬝ᵥ X[t]) := by
     unfold Function.softmax Function.sum
     rw [finsum_eq_sum_of_fintype]

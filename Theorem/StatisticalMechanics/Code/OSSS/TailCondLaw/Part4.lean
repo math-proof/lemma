@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.TailCondLaw.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2.Part2
+import all Def.StatisticalMechanics.Code.OSSS.TailCondLaw.Part3
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptCondReduction
 public import Def.StatisticalMechanics.Code.OSSS.TailCondLaw.Part3
 open scoped BigOperators ENNReal

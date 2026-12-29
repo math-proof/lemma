@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -19,8 +19,8 @@ Transposing a vertical stack gives the horizontal stack of the transposes:
 private lemma main
 -- given
   {n m d : ℕ}
-  (A : α ^ [n, d])
-  (B : α ^ [m, d]) :
+  (A : α ^ (n × d))
+  (B : α ^ (m × d)) :
 -- imply
   (Matrix.vstack A B)ᵀ = Matrix.hstack Aᵀ Bᵀ := by
 -- proof

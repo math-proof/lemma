@@ -6,8 +6,11 @@ import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetGet_Slice.eq.Get_Add
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 open Int List Vector
 open scoped Matrix
 
@@ -18,8 +21,8 @@ private lemma get_shifted
   {j : Fin l}
   {r : Fin n → ℤ}
   {w : Fin (2 * k + 1) → α}
-  {V : α ^ [n, n]}
-  {V' : α ^ [n, l]}
+  {V : α ^ (n × n)}
+  {V' : α ^ (n × l)}
 -- given
   (h_V : V = [i < n] [j < n]
     w[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))
@@ -45,8 +48,8 @@ private lemma main
   {n k : ℕ}
   {r : Fin n → ℤ}
   {w : Fin (2 * k + 1) → α}
-  {V : α ^ [n, n]}
-  {V' : α ^ [n, l]}
+  {V : α ^ (n × n)}
+  {V' : α ^ (n × l)}
 -- given
   (h_V : V = [i < n] [j < n]
     w[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))
@@ -74,8 +77,8 @@ private lemma tf
   {n k : ℕ}
   {r : Fin n → ℤ}
   {w : Fin (2 * k + 1) → α}
-  {V : α ^ [n, n]}
-  {V' : α ^ [n, l]}
+  {V : α ^ (n × n)}
+  {V' : α ^ (n × l)}
 -- given
   (h_V : V = [i < n] [j < n]
     w[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))
@@ -109,8 +112,8 @@ private lemma upper_part
   {n u k : ℕ}
   {r : Fin n → ℤ}
   {w : Fin (2 * k + 1) → α}
-  {V : α ^ [n, n]}
-  {V' : α ^ [n, u ⊓ n]}
+  {V : α ^ (n × n)}
+  {V' : α ^ (n × u ⊓ n)}
 -- given
   (h_V : V = [i < n] [j < n]
     w[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _))

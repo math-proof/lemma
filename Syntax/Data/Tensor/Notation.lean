@@ -1,18 +1,16 @@
 module
-
 public meta import Lean
-public import Syntax.LinearAlgebra.Matrix.Notation
+public import Theorem.LinearAlgebra.Matrix.OfFun
+public import Syntax.Term.Stack
+public import Def.Matrix.Unexpander
 public import Syntax.Data.Tensor.Stack
 public import Instance.GetElem.Tensor_Cons.Fin.Tensor.Fun_True
-
 public meta section
-
 open Lean Elab Term Meta
 
+
 /-- Select the second axis of an NDArray while retaining its first axis and trailing shape. -/
-@[term_elab Matrix.matrixCol]
-meta def elabNDArrayCol : TermElab := fun stx expectedType? => do
-  match stx with
+elab_rules : term
   | `($x[:, $j]) => do
     let saved ← saveState
     let type? ← try
@@ -32,5 +30,4 @@ meta def elabNDArrayCol : TermElab := fun stx expectedType? => do
     let n := tail.getAppArgs[1]!
     withFreshMacroScope do
       elabTerm (← `(NDArray.Stack $(← exprToSyntax m) fun p =>
-        $x[p][($j : Fin $(← exprToSyntax n))])) expectedType?
-  | _ => throwUnsupportedSyntax
+        $x[p][($j : Fin $(← exprToSyntax n))])) none

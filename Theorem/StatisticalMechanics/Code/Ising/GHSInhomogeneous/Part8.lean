@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GHSLebowitz.Part11
 public import Theorem.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel
@@ -43,8 +47,8 @@ theorem ghsi_hasDerivAt_wJ_fieldLine (K : Sym2 V → ℝ)
     rw [hfun]
     apply HasDerivAt.sum
     intro x _
-    convert (((hasDerivAt_const t (hf x)).add
-      ((hasDerivAt_id t).mul_const (dir x))).mul_const (spin s x)) using 1 <;> ring
+    simpa only [zero_add, one_mul, Pi.add_apply, id_eq] using (((hasDerivAt_const t (hf x)).add
+      ((hasDerivAt_id t).mul_const (dir x))).mul_const (spin s x))
   have hexp := ((hasDerivAt_const t
     (∑ e ∈ G.edgeFinset, K e * bond s e)).add hfield).exp
   simpa only [Pi.add_apply, zero_add, mul_comm] using hexp

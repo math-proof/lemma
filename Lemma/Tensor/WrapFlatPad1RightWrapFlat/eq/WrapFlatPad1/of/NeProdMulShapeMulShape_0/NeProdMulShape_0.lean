@@ -14,27 +14,27 @@ private lemma main
   {s s' s'' : List ℕ}
 -- given
   (i : ℕ)
-  (h₀ : (mul_shape s s').prod ≠ 0)
-  (h₁ : (mul_shape (mul_shape s s') s'').prod ≠ 0) :
+  (h₀ : (List.mul_shape s s').prod ≠ 0)
+  (h₁ : (List.mul_shape (List.mul_shape s s') s'').prod ≠ 0) :
 -- imply
-  wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s')
-    (wrapFlat
-      (pad1 (mul_shape s s')
-        ((mul_shape s s').length ⊔ s''.length))
-      (mul_shape (mul_shape s s') s'') i) =
-    wrapFlat (pad1 s' (s.length ⊔ s'.length ⊔ s''.length))
-      (mul_shape (mul_shape s s') s'') i := by
+  List.wrapFlat (pad1 s' (s.length ⊔ s'.length)) (List.mul_shape s s')
+    (List.wrapFlat
+      (pad1 (List.mul_shape s s')
+        ((List.mul_shape s s').length ⊔ s''.length))
+      (List.mul_shape (List.mul_shape s s') s'') i) =
+    List.wrapFlat (pad1 s' (s.length ⊔ s'.length ⊔ s''.length))
+      (List.mul_shape (List.mul_shape s s') s'') i := by
 -- proof
   have := h₁
   clear this
   let r := s.length ⊔ s'.length ⊔ s''.length
   let n := s.length ⊔ s'.length
   have hn : n ≤ r := le_sup_left
-  have hABlen : (mul_shape s s').length = n := mul_shape_length s s'
-  have hpadn : (mul_shape s s').length ⊔ s''.length = r := by
+  have hABlen : (List.mul_shape s s').length = n := mul_shape_length s s'
+  have hpadn : (List.mul_shape s s').length ⊔ s''.length = r := by
     rw [hABlen]
   have hmid :
-    pad1 (mul_shape s s') r =
+    pad1 (List.mul_shape s s') r =
       (pad1 s r).zipWith Nat.lcm (pad1 s' r) := by
     rw [mul_shape_eq]
     exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength (n := n) (m := r) le_rfl hn
@@ -45,9 +45,9 @@ private lemma main
   have hmo :
     List.Forall₂ (fun a b => a ∣ b)
       ((pad1 s r).zipWith Nat.lcm (pad1 s' r))
-      (mul_shape (mul_shape s s') s'') := by
-    have : mul_shape (mul_shape s s') s'' =
-        (pad1 (mul_shape s s') r).zipWith Nat.lcm (pad1 s'' r) := by
+      (List.mul_shape (List.mul_shape s s') s'') := by
+    have : List.mul_shape (List.mul_shape s s') s'' =
+        (pad1 (List.mul_shape s s') r).zipWith Nat.lcm (pad1 s'' r) := by
       rw [mul_shape_eq, hpadn]
     rw [this, hmid]
     exact Forall₂DvdLeft_ZipWithLcm.of.EqLengthS _ _ (by rw [LengthZipWithLcm.eq.Length.of.EqLengthS _ _ (by rw [pad1_length s r (by simp [r]), pad1_length s' r (by simp [r])]), pad1_length s r (by simp [r]), pad1_length s'' r (by simp [r])])
@@ -55,15 +55,15 @@ private lemma main
     simpa only [← hmid, pad1_prod] using h₀
   have hcomp :=
     WrapFlatWrapFlat.eq.WrapFlat.of.NeProd_0.Forall₂Dvd.Forall₂Dvd (s := pad1 s' r) (u := (pad1 s r).zipWith Nat.lcm (pad1 s' r))
-      (o := mul_shape (mul_shape s s') s'') i hsm hmo hmid_ne
+      (o := List.mul_shape (List.mul_shape s s') s'') i hsm hmo hmid_ne
   have hpad :=
-    WrapFlatPad1Pad1.eq.WrapFlatPad1.of.EqLength.Le.Le_Length (s := s') (o := mul_shape s s') le_sup_right hn hABlen
-      (wrapFlat (pad1 (mul_shape s s')
-        ((mul_shape s s').length ⊔ s''.length))
-        (mul_shape (mul_shape s s') s'') i)
+    WrapFlatPad1Pad1.eq.WrapFlatPad1.of.EqLength.Le.Le_Length (s := s') (o := List.mul_shape s s') le_sup_right hn hABlen
+      (List.wrapFlat (pad1 (List.mul_shape s s')
+        ((List.mul_shape s s').length ⊔ s''.length))
+        (List.mul_shape (List.mul_shape s s') s'') i)
   rw [hpadn] at hpad ⊢
   rwa [← hpad, hmid]
 
 
 -- created on 2026-10-07
--- updated on 2026-12-15
+-- updated on 2026-12-29

@@ -6,8 +6,8 @@ open Bool Fin
 /--
 attribute generated:
 - [path](?lemma=Tensor.DataAppend.as.AppendDataS)
-- [comm](?lemma=Tensor.DataAppend.as.AppendDataS)
-- [cast](?lemma=Tensor.DataAppend.as.AppendDataS)
+- [comm](?lemma=Tensor.AppendDataS.as.DataAppend)
+- [cast](?lemma=Tensor.DataAppend.eq.Cast_AppendDataS)
 -/
 @[path, comm, cast]
 private lemma main
@@ -23,7 +23,7 @@ private lemma main
   .
     grind
 
-@[path]
+@[path, comm, cast]
 private lemma ndarray
 -- given
   (A : NDArray α (m :: s))

@@ -1,15 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.BooleanFunctions.code.UGCHardness
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.BooleanFunctions.code.UGCHardness
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+open UGCHardness
 
-
-namespace UGCHardness
 
 /--
 [corollary_1_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Corollary12Lec11.lean)
 -/
 @[path]
-lemma corollary_1_2
+private lemma main
 -- given
   (hUGC : UGC) :
 -- imply
@@ -17,7 +19,11 @@ lemma corollary_1_2
 -- proof
   goemansWilliamson_optimal_assuming_ugc hUGC
 
-end UGCHardness
+/--
+[corollary_1_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Corollary12Lec11.lean)
+-/
+public abbrev UGCHardness.corollary_1_2 := @_root_.main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-29

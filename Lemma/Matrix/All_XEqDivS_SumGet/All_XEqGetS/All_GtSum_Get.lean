@@ -1,5 +1,5 @@
 import Def.Function.Type
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
 import Lemma.Hyperreal.XEqDivS.of.XEq.XEq.NotInfinitesimal
@@ -13,8 +13,8 @@ sums are positive. -/
 @[path]
 private lemma main
   {n m : ℕ}
-  {E : ℝ ^ [n, m]}
-  {F : ℝ* ^ [n, m]}
+  {E : ℝ ^ (n × m)}
+  {F : ℝ* ^ (n × m)}
 -- given
   (h_pos : ∀ i : Fin n, ∑ j : Fin m, E[i][j] > 0)
   (h_F : ∀ (i : Fin n) (j : Fin m), F[i][j] ≈ ↑E[i][j]) :

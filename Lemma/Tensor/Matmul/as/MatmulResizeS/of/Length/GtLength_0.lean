@@ -38,7 +38,7 @@ private lemma main
     simp
     apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h h
       ·
         simp
@@ -49,7 +49,7 @@ private lemma main
       ·
         simp
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h h
       ·
         simp
@@ -112,7 +112,7 @@ private lemma ndarray
     simp
     apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h h
       ·
         simp
@@ -123,7 +123,7 @@ private lemma ndarray
       ·
         simp
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h h
       ·
         simp

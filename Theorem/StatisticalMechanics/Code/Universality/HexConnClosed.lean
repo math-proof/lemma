@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexConnClosed
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexInjections.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnFinal
 public import Theorem.StatisticalMechanics.Code.Universality.HexInjections.Part7

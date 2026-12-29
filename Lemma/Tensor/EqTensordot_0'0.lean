@@ -20,9 +20,9 @@ private lemma main
       rw [List.length_append, List.length_take]
       omega
     rw [Tensor.EqMatmul_0'0 _ hlen]
-    have hp : broadcast_shape (s'.take (s'.length - s.length) ++ s) s' ++ [m, k] =
-        broadcast_shape s s' ++ [m, k] := by
-      simp [broadcast_shape]
+    have hp : List.broadcast_shape (s'.take (s'.length - s.length) ++ s) s' ++ [m, k] =
+        List.broadcast_shape s s' ++ [m, k] := by
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       ·
         grind
@@ -43,9 +43,9 @@ private lemma main
       rw [List.length_append, List.length_take]
       omega
     rw [Tensor.EqMatmul_0'0 _ hlen]
-    have hp : broadcast_shape s (s.take (s.length - s'.length) ++ s') ++ [m, k] =
-        broadcast_shape s s' ++ [m, k] := by
-      simp [broadcast_shape]
+    have hp : List.broadcast_shape s (s.take (s.length - s'.length) ++ s') ++ [m, k] =
+        List.broadcast_shape s s' ++ [m, k] := by
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       ·
         grind
@@ -79,9 +79,9 @@ private lemma ndarray
       rw [List.length_append, List.length_take]
       omega
     rw [Tensor.EqMatmul_0'0.ndarray _ hlen]
-    have hp : broadcast_shape (s'.take (s'.length - s.length) ++ s) s' ++ [m, k] =
-        broadcast_shape s s' ++ [m, k] := by
-      simp [broadcast_shape]
+    have hp : List.broadcast_shape (s'.take (s'.length - s.length) ++ s) s' ++ [m, k] =
+        List.broadcast_shape s s' ++ [m, k] := by
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       ·
         grind
@@ -102,9 +102,9 @@ private lemma ndarray
       rw [List.length_append, List.length_take]
       omega
     rw [Tensor.EqMatmul_0'0.ndarray _ hlen]
-    have hp : broadcast_shape s (s.take (s.length - s'.length) ++ s') ++ [m, k] =
-        broadcast_shape s s' ++ [m, k] := by
-      simp [broadcast_shape]
+    have hp : List.broadcast_shape s (s.take (s.length - s'.length) ++ s') ++ [m, k] =
+        List.broadcast_shape s s' ++ [m, k] := by
+      simp [List.broadcast_shape]
       split_ifs with h_l h_u
       ·
         grind

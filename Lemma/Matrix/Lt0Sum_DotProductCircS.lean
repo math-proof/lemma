@@ -1,4 +1,4 @@
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Real.GtAddElu_10
 open Real
@@ -16,7 +16,7 @@ private lemma main
 -- given
   (i : Fin n)
   (q : Fin r → ℝ)
-  (K : ℝ ^ [n, r]) :
+  (K : ℝ ^ (n × r)) :
 -- imply
   let φ := fun x : ℝ => x.elu + 1
   0 < ∑ j ∈ Finset.Iic i, (φ ∘ q) ⬝ᵥ (φ ∘ K[j]) := by

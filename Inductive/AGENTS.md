@@ -11,4 +11,4 @@ If the requested work requires relocation, move one declaration at a time. Repla
 
 1. Preview the move with `node scripts/inductiveMove.js --inductive <name|@line> --dry-run <file.lean>`. Check the destination and proposed caller import changes.
 2. Apply the reviewed move with `node scripts/inductiveMove.js --inductive <name|@line> <file.lean>`.
-3. Rerun `node scripts/inductivePath.js <file.lean>` on the destination and any remaining source. Verify that callers import the correct modules. With `LEAN_NUM_THREADS=2` exported, run `lake build <Module.Name>` for the affected modules and callers, including callers of a retired source.
+3. Rerun `node scripts/inductivePath.js <file.lean>` on the destination and any remaining source. Verify that callers import the correct modules. Run `lake build <Module.Name>` for the affected modules and callers, including callers of a retired source.

@@ -26,13 +26,13 @@ private lemma main
   {n d_z l u : ℕ}
 -- given
   (h_dl : (d : ℤ) ∣ (l : ℤ))
-  (A : ℝ ^ [n, n])
-  (V : ℝ ^ [n, d_z]) :
+  (A : ℝ ^ (n × n))
+  (V : ℝ ^ (n × d_z)) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ [n, d_z]) := by
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
+    ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ (n × d_z)) := by
 -- proof
   intro β ζ
   if hn : n = 0 then

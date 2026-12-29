@@ -3,8 +3,11 @@ import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.MulT_Rotary.eq.RotarySub
 import Mathlib.Logic.Equiv.Fin.Basic
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 open Fin Matrix Real
 open scoped Matrix
 
@@ -25,9 +28,9 @@ private lemma main
   R[i'][j']ᵀ * R[i][j] = R[i - i'][j - j'] := by
 -- proof
   intro R
-  let «θ^{\color{magenta} r}» : ℝ ^ [n, «d^{\color{magenta} r}»] :=
+  let «θ^{\color{magenta} r}» : ℝ ^ (n × «d^{\color{magenta} r}») :=
     [a < n] ((a : ℝ) • «τ^{\color{magenta} r}»)
-  let «θ^{\color{magenta} c}» : ℝ ^ [n, «d^{\color{magenta} c}»] :=
+  let «θ^{\color{magenta} c}» : ℝ ^ (n × «d^{\color{magenta} c}») :=
     [b < n] ((b : ℝ) • «τ^{\color{magenta} c}»)
   let φ (a b : Fin n) : Fin («d^{\color{magenta} r}» + «d^{\color{magenta} c}») → ℝ :=
     Fin.append «θ^{\color{magenta} r}»[a] «θ^{\color{magenta} c}»[b]

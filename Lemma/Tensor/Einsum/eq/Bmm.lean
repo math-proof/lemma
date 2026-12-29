@@ -24,7 +24,7 @@ private lemma main
   ·
     repeat apply SEqCast.of.SEq.Eq (by simp)
     apply SEqCast.of.Eq
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
 
 @[path]
 private lemma ndarray
@@ -46,7 +46,7 @@ private lemma ndarray
   ·
     repeat apply SEqCast.of.SEq.Eq (by simp)
     apply SEqCast.of.Eq
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
 
 
 -- created on 2026-07-15

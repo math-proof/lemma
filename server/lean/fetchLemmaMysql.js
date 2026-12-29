@@ -81,12 +81,6 @@ export function getMysqlConfig() {
   return cfg;
 }
 
-/**
- * The OS user name is not always a MySQL account (e.g. WSL user `cosmos`, while the DB has
- * `prod` / `Administrator`), which made every query fail with "Access denied" and the lemma
- * page fall back to re-rendering from source. Same candidates as `scripts/render.js`.
- * @type {{ user: string, password: string } | null}
- */
 let probedLogin = null;
 
 async function probeMysqlLogin() {

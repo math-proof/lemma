@@ -1,5 +1,6 @@
 import Def.Data.Tensor.MaskedFill
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 
 
 @[path]

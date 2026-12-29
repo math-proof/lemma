@@ -10,7 +10,7 @@ private lemma main
   have : Fact (1 + (n - 1) = n) := ⟨Nat.add_sub_of_le (NeZero.one_le (n := n))⟩
   (Matrix.vstack (m := 1) (m' := n - 1)
     (([j < n] (1 - r ^ ((j : ℕ) + 1)) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)
-    ([i < n - 1] [j < n] ((j : ℝ) + 1) ^ ((i : ℕ) + 1)) : ℝ ^ [n, n]).det =
+    ([i < n - 1] [j < n] ((j : ℝ) + 1) ^ ((i : ℕ) + 1)) : ℝ ^ (n × n)).det =
     (1 - r) ^ n * ∏ i < n, (i ! : ℝ) := by
 -- proof
   intro _
@@ -31,7 +31,7 @@ private lemma main
       · simp [hV, hw, Matrix.vstack]
     rw [Matrix.det_updateRow_add, Matrix.det_updateRow_smul, Matrix.updateRow_eq_self]
     have : Fact (1 + (k + 1) = k + 1 + 1) := ⟨Nat.add_comm 1 (k + 1)⟩
-    let N : ℝ ^ [k + 1 + 1, k + 1 + 1] := Matrix.vstack (m := 1) (m' := k + 1)
+    let N : ℝ ^ (k + 1 + 1 × k + 1 + 1) := Matrix.vstack (m := 1) (m' := k + 1)
       (([j < k + 1 + 1] r ^ (j : ℕ) : Fin (k + 1 + 1) → ℝ) : Fin 1 → Fin (k + 1 + 1) → ℝ)
       ([i < k + 1] [j < k + 1 + 1] (j : ℝ) ^ (i : ℕ))
     have hN : N.det = (1 - r) ^ (k + 1) * ∏ i < k + 1, (i ! : ℝ) := by

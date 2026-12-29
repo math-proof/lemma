@@ -1,11 +1,11 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A B : ℝ ^ [n, n]}
+  {A B : ℝ ^ (n × n)}
 -- given
   (h₀ : A.det ≠ 0)
   (h₁ : B.det ≠ 0)

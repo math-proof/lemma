@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Data.Matrix.Basic
-public import Syntax.Data.Tensor.Stack
+public meta import Lean
+public import Instance.Data.Tensor.Tensor
+public import Def.FunctionFin_Tensor.Tensor_Cons
+public import Def.Stack.Unexpander
+public import Def.Tensor.Unexpander
 public import Def.Data.Tensor.Tensor
 public import Def.Data.Tensor.Item
 public import Batteries.Data.List.Lemmas

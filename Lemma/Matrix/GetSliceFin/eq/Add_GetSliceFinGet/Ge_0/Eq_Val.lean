@@ -11,7 +11,7 @@ private lemma main
   {a b : ℤ}
   {i : Fin n}
 -- given
-  (A : α ^ [n, n])
+  (A : α ^ (n × n))
   (H : Fin n → α)
   (j : Fin (Slice.length ⟨a, b, 1⟩ n))
   (h_a : a = i.val)

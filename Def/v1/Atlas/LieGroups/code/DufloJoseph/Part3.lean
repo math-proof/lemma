@@ -24,6 +24,7 @@ variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
+@[expose]
 def HomFinBimodule [Module.Finite R 𝔤]
     (M N : Type*) [AddCommGroup M] [Module R M] [LieRingModule 𝔤 M] [LieModule R 𝔤 M]
     [AddCommGroup N] [Module R N] [LieRingModule 𝔤 N] [LieModule R 𝔤 N] :

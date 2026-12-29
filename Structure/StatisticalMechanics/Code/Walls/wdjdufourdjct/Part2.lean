@@ -20,29 +20,15 @@ public import Theorem.StatisticalMechanics.Code.Walls.welenterleave.Part2
 public import Def.StatisticalMechanics.Code.Walls.wdjdufourdjct
 public section
 
-open Finset Set SimpleGraph
-open scoped BigOperators
-
-
 namespace StatMech
 
 namespace Lattice
 
-open StatMech.Walls
-
-
-attribute [instance] wdj_Hypermap.finD wdj_Hypermap.decD
-
 structure wdj_HypermapCounts where
-  
   nd : ℤ
-  
   ne : ℤ
-  
   nv : ℤ
-  
   nf : ℤ
-  
   nc : ℤ
 
 end Lattice

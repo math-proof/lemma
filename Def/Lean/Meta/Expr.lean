@@ -496,7 +496,7 @@ def Lean.Expr.getElem2get : Expr → Expr
             n
           | _ =>
             match s with
-            | app (app (const `Tensor.matmul_shape _) _) _ =>
+            | app (app (const `List.matmul_shape _) _) _ =>
               n
             | app (app (app (const `List.cons _) (const `Nat _)) n') _ =>
               if n == n' then

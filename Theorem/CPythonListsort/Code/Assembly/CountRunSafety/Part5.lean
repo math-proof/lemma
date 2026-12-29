@@ -1,5 +1,6 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 module
+import all Theorem.CPythonListsort.Code.Assembly.CountRunSafety.Part3
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
@@ -25,6 +26,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace ReverseSlicePhase
 
 universe u v
 

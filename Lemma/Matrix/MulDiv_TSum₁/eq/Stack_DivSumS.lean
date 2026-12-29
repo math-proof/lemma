@@ -1,8 +1,11 @@
 import Instance.HDiv.Function.Type.Function
 import Mathlib.Order.Interval.Finset.Fin
 import Def.Function.Type
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 import Def.Matrix.Function
 import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
@@ -25,10 +28,10 @@ private lemma main
   {n r p : ℕ}
 -- given
   (σ : (Fin r → α) → (Fin r → α) → α)
-  (Q K : α ^ [n, r])
-  (V : α ^ [n, p]) :
+  (Q K : α ^ (n × r))
+  (V : α ^ (n × p)) :
 -- imply
-  let A : α ^ [n, n] := ([i < n] [j < n] σ Q[i] K[j]).tril
+  let A : α ^ (n × n) := ([i < n] [j < n] σ Q[i] K[j]).tril
   A / (A.sum₁ : Fin 1 → Fin n → α)ᵀ * V = [i < n]
     (∑ j ∈ Iic i, σ Q[i] K[j] • V[j]) / (∑ j ∈ Iic i, σ Q[i] K[j]) := by
 -- proof

@@ -12,7 +12,6 @@ namespace FusionRing
 /--
 [grStarC_basisVecC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grStarC_basisVecC
   [DecidableEq ι]
   [Fintype ι]
@@ -34,7 +33,6 @@ namespace FusionRing
 /--
 [basisVecC_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem basisVecC_ne_zero
   [DecidableEq ι]
   [Fintype ι]
@@ -55,7 +53,6 @@ namespace FusionRing
 /--
 [grMulC_basisVecC_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grMulC_basisVecC_eq
   [DecidableEq ι]
   [Fintype ι]
@@ -75,7 +72,6 @@ namespace FusionRing
 /--
 [grTraceC_basisVecC_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grTraceC_basisVecC_mul
   [DecidableEq ι]
   [Fintype ι]
@@ -85,7 +81,7 @@ theorem grTraceC_basisVecC_mul
   R.grTraceC (R.grMulC (basisVecC i) (basisVecC j)) = (R.N i j R.unit : ℂ) := by
 -- proof
   unfold grTraceC
-  exact R.grMulC_basisVecC_eq i j R.unit
+  exact grMulC_basisVecC_eq (R := R) (i := i) (j := j) (k := R.unit)
 
 end FusionRing
 
@@ -94,7 +90,6 @@ namespace FusionRing
 /--
 [N_self_star_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem N_self_star_unit
   [DecidableEq ι]
   [Fintype ι]
@@ -112,7 +107,6 @@ namespace FusionRing
 /--
 [grMulC_basisVecC_dual_trace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grMulC_basisVecC_dual_trace
   [DecidableEq ι]
   [Fintype ι]
@@ -130,7 +124,6 @@ namespace FusionRing
 /--
 [grTraceC_basisVecC_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grTraceC_basisVecC_val
   [DecidableEq ι]
   [Fintype ι]
@@ -151,7 +144,6 @@ namespace FusionRing
 /--
 [grTraceC_basisVecC_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grTraceC_basisVecC_unit
   [DecidableEq ι]
   [Fintype ι]
@@ -168,7 +160,6 @@ namespace FusionRing
 /--
 [grPowC_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grPowC_zero
   [DecidableEq ι]
   [Fintype ι]
@@ -187,7 +178,6 @@ namespace FusionRing
 /--
 [grPowC_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grPowC_succ
   [DecidableEq ι]
   [Fintype ι]
@@ -204,34 +194,8 @@ end FusionRing
 namespace FusionRing
 
 /--
-[grMulC_one_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grMulC_one_left
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {f : ι → ℂ} :
--- imply
-  R.grMulC (fun k => if k = R.unit then 1 else 0) f = f := by
--- proof
-  funext k; unfold grMulC
-  simp_rw [ite_mul, one_mul, zero_mul]
-  conv_lhs => arg 2; ext i; rw [show (∑ j, (if i = R.unit then f j * (R.N i j k : ℂ)
-    else 0)) = if i = R.unit then ∑ j, f j * (R.N i j k : ℂ) else 0
-    from by split <;> simp_all]
-  simp_rw [sum_ite_eq', mem_univ, if_true]
-  simp_rw [R.unit_mul, Nat.cast_ite, Nat.cast_one, Nat.cast_zero,
-    mul_ite, mul_one, mul_zero, sum_ite_eq', mem_univ, if_true]
-
-end FusionRing
-
-namespace FusionRing
-
-/--
 [grPowC_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grPowC_one
   [DecidableEq ι]
   [Fintype ι]
@@ -241,7 +205,7 @@ theorem grPowC_one
   grPowC R f 1 = f := by
 -- proof
   show R.grMulC (fun k => if k = R.unit then 1 else 0) f = f
-  exact R.grMulC_one_left f
+  exact grMulC_one_left (R := R) (f := f)
 
 end FusionRing
 
@@ -250,7 +214,6 @@ namespace FusionRing
 /--
 [exists_pos_trace_power_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem exists_pos_trace_power_unit
   [DecidableEq ι]
   [Fintype ι]
@@ -270,7 +233,6 @@ namespace FusionRing
 /--
 [exists_pos_trace_power_selfdual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem exists_pos_trace_power_selfdual
   [DecidableEq ι]
   [Fintype ι]
@@ -284,7 +246,7 @@ theorem exists_pos_trace_power_selfdual
   refine ⟨2, by omega, ?_⟩
   show 0 < (R.grTraceC (R.grMulC (R.grMulC (fun k => if k = R.unit then 1 else 0)
     (basisVecC i)) (basisVecC i))).re
-  rw [R.grMulC_one_left]
+  rw [grMulC_one_left (R := R)]
   rw [R.grTraceC_basisVecC_mul, R.duality, hsd, if_pos rfl]
   norm_num
 
@@ -295,7 +257,6 @@ namespace FusionRing
 /--
 [trace_basis_product_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem trace_basis_product_pos
   [DecidableEq ι]
   [Fintype ι]
@@ -314,7 +275,6 @@ namespace FusionRing
 /--
 [exists_pos_trace_power](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem exists_pos_trace_power
   [DecidableEq ι]
   [Fintype ι]
@@ -327,7 +287,7 @@ theorem exists_pos_trace_power
 -- proof
   obtain rfl | hsd := hi
   · exact R.exists_pos_trace_power_unit
-  · exact R.exists_pos_trace_power_selfdual i hsd
+  · exact exists_pos_trace_power_selfdual (R := R) (i := i) hsd
 
 end FusionRing
 
@@ -336,7 +296,6 @@ namespace FusionRing
 /--
 [grTraceC_grPowC_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grTraceC_grPowC_succ
   [DecidableEq ι]
   [Fintype ι]
@@ -372,7 +331,6 @@ namespace FusionRing
 /--
 [grPowC_basisVecC_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grPowC_basisVecC_nonneg
   [DecidableEq ι]
   [Fintype ι]
@@ -398,7 +356,7 @@ theorem grPowC_basisVecC_nonneg
     have : ∀ j, ∃ mj : ℕ, grPowC R (fun l => if l = i then 1 else 0) n j *
       (R.N j i k : ℂ) = (mj : ℂ) := by
       intro j
-      obtain ⟨c, hc⟩ := ih j
+      obtain ⟨c, hc⟩ := ih (k := j)
       exact ⟨c * R.N j i k, by push_cast; unfold basisVecC at hc; rw [hc]⟩
     choose mj hmj using this
     exact ⟨∑ j : ι, mj j, by push_cast; exact Finset.sum_congr rfl (fun j _ => hmj j)⟩
@@ -410,7 +368,6 @@ namespace FusionRing
 /--
 [grPowC_basisVecC_succ_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grPowC_basisVecC_succ_ne_zero
   [DecidableEq ι]
   [Fintype ι]
@@ -439,7 +396,7 @@ theorem grPowC_basisVecC_succ_ne_zero
     exact Nat.cast_pos.mpr (by omega)
   ·
     apply mul_nonneg
-    · obtain ⟨c, hc⟩ := R.grPowC_basisVecC_nonneg i n l
+    · obtain ⟨c, hc⟩ := grPowC_basisVecC_nonneg (R := R) (i := i) (n := n) (k := l)
       unfold basisVecC at hc
       rw [hc]; simp [Nat.cast_nonneg]
     · exact Nat.cast_nonneg _
@@ -451,7 +408,6 @@ namespace FusionRing
 /--
 [grPowC_basisVecC_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grPowC_basisVecC_ne_zero
   [DecidableEq ι]
   [Fintype ι]
@@ -473,7 +429,7 @@ theorem grPowC_basisVecC_ne_zero
       unfold basisVecC
       simp
     | succ m =>
-      exact R.grPowC_basisVecC_succ_ne_zero i (m + 1) (ih (by omega))
+      exact grPowC_basisVecC_succ_ne_zero (R := R) (i := i) (n := m + 1) (ih (by omega))
 
 end FusionRing
 
@@ -482,7 +438,6 @@ namespace FusionRing
 /--
 [sum_ite_const_zeroC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem sum_ite_const_zeroC
   [DecidableEq ι]
   [Fintype ι]
@@ -502,210 +457,8 @@ end FusionRing
 namespace FusionRing
 
 /--
-[assoc_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem assoc_complex
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {i j k l : ι} :
--- imply
-  (univ.sum fun m => (R.N i j m : ℂ) * (R.N m k l : ℂ)) = (univ.sum fun m => (R.N j k m : ℂ) * (R.N i m l : ℂ)) := by
--- proof
-  exact_mod_cast R.assoc i j k l
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[unit_mul_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem unit_mul_complex
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {j k : ι} :
--- imply
-  (R.N R.unit j k : ℂ) = if j = k then 1 else 0 := by
--- proof
-  rw [R.unit_mul]; split <;> simp
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[mul_unit_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem mul_unit_complex
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {i k : ι} :
--- imply
-  (R.N i R.unit k : ℂ) = if i = k then 1 else 0 := by
--- proof
-  rw [R.mul_unit]; split <;> simp
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[grMulC_one_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grMulC_one_right
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {f : ι → ℂ} :
--- imply
-  R.grMulC f (fun k => if k = R.unit then 1 else 0) = f := by
--- proof
-  funext k; unfold grMulC
-  simp_rw [mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
-    sum_ite_eq', mem_univ, if_true, R.mul_unit_complex,
-    mul_ite, mul_one, mul_zero, sum_ite_eq', mem_univ, if_true]
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[inner_sum_eqC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem inner_sum_eqC
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {a b c : ι → ℂ}
-  {l i j k : ι} :
--- imply
-  (∑ m : ι, a i * (b j * (c k * ((R.N i j m : ℂ) * (R.N m k l : ℂ))))) = (∑ q : ι, a i * (b j * (c k * ((R.N j k q : ℂ) * (R.N i q l : ℂ))))) := by
--- proof
-  simp_rw [← Finset.mul_sum]
-  congr 3
-  exact R.assoc_complex i j k l
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[grMulC_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grMulC_assoc
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {a b c : ι → ℂ} :
--- imply
-  R.grMulC (R.grMulC a b) c = R.grMulC a (R.grMulC b c) := by
--- proof
-  funext l; simp only [grMulC]
-  simp_rw [mul_assoc, Finset.sum_mul, Finset.mul_sum, mul_assoc]
-  trans (∑ i : ι, ∑ j, ∑ k, ∑ m,
-    a i * (b j * (c k * ((R.N i j m : ℂ) * (R.N m k l : ℂ)))))
-  · rw [Finset.sum_comm]
-    conv_lhs => arg 2; ext _; rw [Finset.sum_comm]
-    conv_lhs => arg 2; ext _; arg 2; ext _; rw [Finset.sum_comm]
-    rw [Finset.sum_comm]
-    conv_lhs => arg 2; ext _; rw [Finset.sum_comm]
-    congr 1; ext i; congr 1; ext j; congr 1; ext k; congr 1; ext m; ring
-  · conv_rhs => arg 2; ext _; rw [Finset.sum_comm]
-    conv_rhs => arg 2; ext _; arg 2; ext _; rw [Finset.sum_comm]
-    congr 1; ext i; congr 1; ext j; congr 1; ext k
-    exact R.inner_sum_eqC a b c l i j k
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[grMulC_left_distrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grMulC_left_distrib
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {a b c : ι → ℂ} :
--- imply
-  R.grMulC a (fun k => b k + c k) = fun k => R.grMulC a b k + R.grMulC a c k := by
--- proof
-  funext l; simp only [grMulC]
-  simp_rw [mul_add, add_mul, Finset.sum_add_distrib]
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[grMulC_right_distrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grMulC_right_distrib
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {a b c : ι → ℂ} :
--- imply
-  R.grMulC (fun k => a k + b k) c = fun k => R.grMulC a c k + R.grMulC b c k := by
--- proof
-  funext l; simp only [grMulC]
-  simp_rw [add_mul, Finset.sum_add_distrib]
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[grMulC_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grMulC_zero
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {a : ι → ℂ} :
--- imply
-  R.grMulC a (fun _ => 0) = fun _ => 0 := by
--- proof
-  funext l; simp only [grMulC]; simp
-
-end FusionRing
-
-namespace FusionRing
-
-/--
-[grZeroC_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
--/
-@[path]
-theorem grZeroC_mul
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
-  {a : ι → ℂ} :
--- imply
-  R.grMulC (fun _ => 0) a = fun _ => 0 := by
--- proof
-  funext l; simp only [grMulC]; simp
-
-end FusionRing
-
-namespace FusionRing
-
-/--
 [grMulC_smul_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grMulC_smul_left
   [DecidableEq ι]
   [Fintype ι]
@@ -725,7 +478,6 @@ namespace FusionRing
 /--
 [N_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem N_cyclic
   [DecidableEq ι]
   [Fintype ι]
@@ -749,7 +501,6 @@ namespace FusionRing
 /--
 [N_star_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem N_star_reverse
   [DecidableEq ι]
   [Fintype ι]
@@ -759,7 +510,7 @@ theorem N_star_reverse
   R.N (R.star j) (R.star i) k = R.N i j (R.star k) := by
 -- proof
   rw [R.N_star_transpose (R.star j) (R.star i) k, R.star_star]
-  rw [R.N_cyclic i j k]
+  rw [N_cyclic (R := R) (i := i) (j := j) (k := k)]
 
 end FusionRing
 
@@ -768,7 +519,6 @@ namespace FusionRing
 /--
 [grMulC_scalar_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grMulC_scalar_left
   [DecidableEq ι]
   [Fintype ι]
@@ -791,7 +541,6 @@ namespace FusionRing
 /--
 [grMulC_scalar_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem grMulC_scalar_right
   [DecidableEq ι]
   [Fintype ι]
@@ -814,7 +563,6 @@ namespace FusionRing
 /--
 [complexified_grothendieck_ring_semisimple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem complexified_grothendieck_ring_semisimple
   [DecidableEq ι]
   [Fintype ι]
@@ -832,7 +580,6 @@ namespace FusionRing
 /--
 [GrRingOfC_pow_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem GrRingOfC_pow_coeff
   [DecidableEq ι]
   [Fintype ι]
@@ -857,7 +604,6 @@ namespace FusionRing
 /--
 [GrRingOfC_traceLinMap_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem GrRingOfC_traceLinMap_pow
   [DecidableEq ι]
   [Fintype ι]
@@ -878,7 +624,6 @@ namespace FusionRing
 /--
 [trace_aeval_eq_sum_GrRingOfC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem trace_aeval_eq_sum_GrRingOfC
   [DecidableEq ι]
   [Fintype ι]
@@ -903,7 +648,6 @@ namespace FusionRing
 /--
 [trace_aeval_zero_of_zero_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem trace_aeval_zero_of_zero_const
   [DecidableEq ι]
   [Fintype ι]
@@ -931,7 +675,6 @@ namespace FusionRing
 /--
 [exists_nonzero_idempotent_poly_of_not_nilpotent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem exists_nonzero_idempotent_poly_of_not_nilpotent
   [DecidableEq ι]
   [Fintype ι]
@@ -972,7 +715,7 @@ theorem exists_nonzero_idempotent_poly_of_not_nilpotent
       rw [Polynomial.coeff_mul]
       apply Finset.sum_eq_zero
       intro ⟨i, j⟩ hij
-      simp only [Finset.mem_antidiagonal] at hij
+      rw [HasAntidiagonal.mem_antidiagonal] at hij
       have hi : i = 0 := (Nat.eq_zero_of_add_eq_zero hij).1
       have hj : j = 0 := (Nat.eq_zero_of_add_eq_zero hij).2
       subst hi; subst hj
@@ -1022,16 +765,15 @@ theorem exists_nonzero_idempotent_poly_of_not_nilpotent
       apply hx
       have : Subsingleton A := subsingleton_of_zero_eq_one (h1eq0.symm)
       exact ⟨1, Subsingleton.elim _ _⟩
-/-- Corollary 1.43.6: for any basis element `i` of a fusion ring, some positive power has
+/- Corollary 1.43.6: for any basis element `i` of a fusion ring, some positive power has
 positive real trace. Combine the idempotent-polynomial construction with positive definiteness
 of the trace on `GrRingOfC R`. -/
-end
+end FusionRing
 
 
 /--
 [corollary_1_43_5_fusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 theorem corollary_1_43_5_fusion
   [DecidableEq ι]
   [Fintype ι]
@@ -1044,80 +786,70 @@ theorem corollary_1_43_5_fusion
 /--
 [coeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 private theorem coeff_zero_eq
   [DecidableEq ι]
   [Fintype ι]
-  {R : FusionRing ι}
   {R : FusionRing ι}
   {k : ι} :
 -- imply
   (0 : GrRingOfC R).coeff k = 0 := by
 -- proof
-  apply FusionRing.GrRingOfC.coeff_zero R k
+  apply FusionRing.GrRingOfC.coeff_zero (R := R) k
 
 /--
 [coeff_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 private theorem coeff_one_eq
   [DecidableEq ι]
   [Fintype ι]
-  {R : FusionRing ι}
   {R : FusionRing ι}
   {k : ι} :
 -- imply
   (1 : GrRingOfC R).coeff k = if k = R.unit then 1 else 0 := by
 -- proof
-  apply FusionRing.GrRingOfC.coeff_one R k
+  apply FusionRing.GrRingOfC.coeff_one (R := R) k
 
 /--
 [coeff_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 private theorem coeff_add_eq
   [DecidableEq ι]
   [Fintype ι]
-  {R : FusionRing ι}
   {R : FusionRing ι}
   {a b : GrRingOfC R}
   {k : ι} :
 -- imply
   (a + b).coeff k = a.coeff k + b.coeff k := by
 -- proof
-  apply FusionRing.GrRingOfC.coeff_add R a b k
+  apply FusionRing.GrRingOfC.coeff_add (R := R) a b k
 
 /--
 [coeff_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 private theorem coeff_neg_eq
   [DecidableEq ι]
   [Fintype ι]
-  {R : FusionRing ι}
   {R : FusionRing ι}
   {a : GrRingOfC R}
   {k : ι} :
 -- imply
   (-a).coeff k = -a.coeff k := by
 -- proof
-  apply FusionRing.GrRingOfC.coeff_neg R a k
+  apply FusionRing.GrRingOfC.coeff_neg (R := R) a k
 
 /--
 [coeff_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/StarAlgebraCorollaries.lean)
 -/
-@[path]
 private theorem coeff_sub_eq
   [DecidableEq ι]
   [Fintype ι]
-  {R : FusionRing ι}
   {R : FusionRing ι}
   {a b : GrRingOfC R}
   {k : ι} :
 -- imply
   (a - b).coeff k = a.coeff k - b.coeff k := by
 -- proof
-  apply FusionRing.GrRingOfC.coeff_sub R a b k
+  apply FusionRing.GrRingOfC.coeff_sub (R := R) a b k
 
 
 -- created on 2026-10-23

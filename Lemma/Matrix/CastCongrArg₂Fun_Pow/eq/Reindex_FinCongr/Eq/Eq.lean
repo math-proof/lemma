@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Mathlib.LinearAlgebra.Matrix.Defs
 open Matrix
 
@@ -11,9 +11,9 @@ private lemma main
 -- given
   (h_m : m = m')
   (h_n : n = n')
-  (A : α ^ [m, n]) :
+  (A : α ^ (m × n)) :
 -- imply
-  cast (congrArg₂ (fun a b => α ^ [a, b]) h_m h_n) A =
+  cast (congrArg₂ (fun a b => α ^ (a × b)) h_m h_n) A =
     Matrix.reindex (finCongr h_m) (finCongr h_n) A := by
 -- proof
   subst h_m

@@ -34,7 +34,9 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.Tactic.CategoryTheory.Slice
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Instance.v1.Atlas.TensorCategories.code.UnitSemisimplicity.MonoidalBiexact.Part2
+public import Class.v1.Atlas.TensorCategories.code.UnitSemisimplicity.MonoidalBiexact
+public import Instance.PreservesZeroMorphismsTensorRight
+public import Instance.PreservesZeroMorphismsTensorLeft
 set_option maxHeartbeats 800000
 
 open CategoryTheory MonoidalCategory Category CategoryTheory.Limits

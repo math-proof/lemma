@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 `Matrix.signPow A s` is the integer power of `A : Matrix (Fin n) (Fin n) α` over a commutative
 ring `α`: `1` for `s = 0`, `A * ⋯ * A` (`s` factors) for `s > 0`, and `A⁻¹ * ⋯ * A⁻¹` (`-s`
 factors) for `s < 0`. This is the matrix analogue of `Tensor.MatPow`
-(`Def/LinearAlgebra/Matrix/Matpow.lean`), which writes the product out with `Tensor.matProd`; for
+(`Def/LinearAlgebra/Matrix/Matpow.lean`), which writes the product out with `Function.matProd`; for
 matrices the monoid power `A ^ n` is that same product.
 
 The instance is scoped and activates only under `open scoped Matrix`. Mathlib's

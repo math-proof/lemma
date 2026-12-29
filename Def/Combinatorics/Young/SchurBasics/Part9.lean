@@ -5,7 +5,8 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution
 public import Theorem.MvPolynomial.LittlewoodRichardson
-public import Structure.Combinatorics.Young.SchurBasics.Part4
+public import Def.Combinatorics.Young.SchurBasics.Part8
+public import Structure.SkewSSYT.SkewYoungTableauLamMu.All_ImpIn_SkewYoungDiagramLamMuImp_Imp_LeEntryS.All_ImpIn_SkewYoungDiagramLamMuImp_ImpLtS
 
 
 public section

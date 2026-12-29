@@ -4,7 +4,11 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fintype.Pi
-public import Syntax.Probability.Expectation.Elab
+public import Syntax.Term.Var
+public import Theorem.Probability.JointRv.AsRV
+public import Syntax.Term.Expect_Cond_AndEqS
+public import Syntax.Term.Expect_Cond_Joint
+public import Syntax.Term.Expect_Cond_Eq
 public import Def.Data.List.List.Basic
 public import Instance.Analysis.Real.Numbers
 public import Notation.Fun

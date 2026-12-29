@@ -45,7 +45,7 @@ private lemma main
     ·
       simp at h
   ·
-    simp [Tensor.matmul_shape]
+    simp [List.matmul_shape]
     simp [show s ≠ [] by grind]
     simp [show s.length ≠ 1 by grind]
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
@@ -88,7 +88,7 @@ private lemma ndarray
     ·
       simp at h
   ·
-    simp [Tensor.matmul_shape]
+    simp [List.matmul_shape]
     simp [show s ≠ [] by grind]
     simp [show s.length ≠ 1 by grind]
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]

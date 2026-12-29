@@ -1,7 +1,12 @@
 module
 
 public import Instance.LinearAlgebra.Matrix.Dense
-public import Syntax.Data.Tensor.Stack
+public meta import Lean
+public import Instance.Data.Tensor.Tensor
+public import Def.Data.Tensor.Defs.Part3
+public import Def.FunctionFin_Tensor.Tensor_Cons
+public import Def.Stack.Unexpander
+public import Def.Tensor.Unexpander
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section

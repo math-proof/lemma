@@ -6,7 +6,8 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Tactic
-public import Instance.Combinatorics.SimpleGraph.KneserLovasz.Part2
+public import Def.Combinatorics.SimpleGraph.KneserLovasz.Part4
+public import Instance.DecidableRel.AdjKnG
 
 
 public section

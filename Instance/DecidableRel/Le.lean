@@ -1,13 +1,36 @@
 module
-public import Mathlib
-public import Abbrev.Analysis.Section_2_1
-public import Abbrev.Analysis.Section_2_1_api
-public import Def.Analysis.Section_2_2
-public import Instance.LE.Nat
-@[expose] public section
+public import Theorem.StatisticalMechanics.Code.Foundations.Strassen
+public import Theorem.StatisticalMechanics.Code.Foundations.StrassenFull.Part4
+open MeasureTheory Finset
+open scoped RealInnerProductSpace
+set_option linter.style.longLine false
+set_option linter.unusedSectionVars false
+set_option linter.unusedFintypeInType false
 
-namespace Chapter2
 
-instance Nat.decidableRel : DecidableRel (· ≤ · : Nat → Nat → Prop) := Nat.decLe
+public section
+noncomputable section
 
-end Chapter2
+/- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Foundations/StrassenFull.lean -/
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
+namespace StatMech
+
+section ConfigSpace
+
+variable {E : Type*} [Fintype E] [DecidableEq E]
+
+open ConfigSpace Transport
+
+
+
+instance : DecidableRel ((· ≤ ·) : ConfigSpace E → ConfigSpace E → Prop) :=
+  fun _ _ => Fintype.decidableForallFintype
+
+end ConfigSpace
+end StatMech

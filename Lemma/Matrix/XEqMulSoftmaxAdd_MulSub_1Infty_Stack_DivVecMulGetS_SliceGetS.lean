@@ -24,14 +24,14 @@ plus the query itself). For the usual causal sliding window (`u = 0`) this reads
 private lemma main
   {n d_z l u : ℕ}
 -- given
-  (A : ℝ ^ [n, n])
-  (V : ℝ ^ [n, d_z]) :
+  (A : ℝ ^ (n × n))
+  (V : ℝ ^ (n × d_z)) :
 -- imply
   let β (i : Fin n) : ℕ := (i : ℕ) - l
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
-    (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A[i][β[i]:ζ[i]].softmax ᵥ* V[β[i]:ζ[i]]) : ℝ ^ [n, d_z]) := by
+  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax *
+    (V : ℝ* ^ (n × d_z)) ≈
+    ↑([i < n] (A[i][β[i]:ζ[i]].softmax ᵥ* V[β[i]:ζ[i]]) : ℝ ^ (n × d_z)) := by
 -- proof
   intro β ζ
   have hβ (i : Fin n) :

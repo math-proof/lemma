@@ -14,4 +14,4 @@ node scripts/defMove.js --def <qualified-name> --dry-run <file.lean>
 node scripts/defMove.js --def <qualified-name> <file.lean>
 ```
 
-After the move, rerun `node scripts/defPath.js` on the destination and on the source if it remains. Check affected callers with `node scripts/blast_radius.js <file.lean>` and verify the affected modules and callers with `LEAN_NUM_THREADS=2 lake build <module> ...`. Follow the parent scope and authorization rules throughout.
+After the move, rerun `node scripts/defPath.js` on the destination and on the source if it remains. Check affected callers with `node scripts/blast_radius.js <file.lean>` and verify the affected modules and callers with `lake build <module> ...`. Follow the parent scope and authorization rules throughout.

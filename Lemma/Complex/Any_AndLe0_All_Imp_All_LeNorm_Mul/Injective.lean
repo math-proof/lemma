@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -17,12 +17,12 @@ private lemma main
       (∀ t : Fin L, ‖∑ m : Fin L, x[t] ^ (m : ℕ) • v[m]‖ ≤ B) → ∀ m : Fin L, ‖v[m]‖ ≤ C * B := by
 -- proof
   classical
-  set V : ℂ ^ [L, L] := Matrix.vandermonde x with hV
+  set V : ℂ ^ (L × L) := Matrix.vandermonde x with hV
   have hdet : V.det ≠ 0 := by
     have h_inj := h₀
     rwa [hV, Matrix.det_vandermonde_ne_zero_iff]
   have hunit : IsUnit V.det := isUnit_iff_ne_zero.2 hdet
-  set W : ℂ ^ [L, L] := V⁻¹ with hW
+  set W : ℂ ^ (L × L) := V⁻¹ with hW
   have hWV : W * V = 1 := by rw [hW]; exact V.nonsing_inv_mul hunit
   refine ⟨∑ m : Fin L, ∑ t : Fin L, ‖W m t‖, by positivity, ?_⟩
   intro E _ _ v B hB m

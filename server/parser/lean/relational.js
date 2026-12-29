@@ -140,6 +140,8 @@ function LeanFilterRelational(Base) {
 export class Lean_ge extends LeanFilterRelational(LeanRelational) {
     static { this.register(); }
 
+    isAscii = false;
+
     get operator() {
         return '≥';
     }
@@ -156,7 +158,12 @@ export class Lean_lt extends LeanRelational {
 export class Lean_le extends LeanFilterRelational(LeanRelational) {
     static { this.register(); }
 
+    // Source spelling, independent of the normalized operator used for printing.
+    isAscii = false;
+
     get operator() {
+        if (this.parent instanceof L.LeanColon && this.parent.parent?.parent instanceof L.LeanElabRules)
+            return '<=';
         return '≤';
     }
 
@@ -227,9 +234,10 @@ export class LeanEq extends LeanRelational {
         return false;
     }
 
-    /** @param {{leaves: Map<string, number>, binders: string[]}} [ctx] */
+    /** @param {{leaves: Map<string, number>, binders?: string[], syntaxFingerprint?: boolean}} [ctx] */
     toJSON(ctx = { leaves: new Map() }) {
-        if (this.inProbEvent()) return this.rhs.toJSON(ctx);
+        // Syntax paths distinguish an explicit equality from a bare observation.
+        if (ctx.syntaxFingerprint !== true && this.inProbEvent()) return this.rhs.toJSON(ctx);
         // Almost-everywhere equality `=ᵐ[μ]`. The measure is not a JSON child.
         if (this.superscript === 'ᵐ')
             return { MEq: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
@@ -387,6 +395,8 @@ export class LeanBEq extends LeanRelational {
 export class LeanBNe extends LeanRelational {
     static { this.register(); }
 
+    isAscii = true;
+
     // Keep the existing fingerprint spelling independent of the class name.
     get func() { return 'bne'; }
 
@@ -400,6 +410,9 @@ export class LeanBNe extends LeanRelational {
 }
 export class Lean_ne extends LeanRelational {
     static { this.register(); }
+
+    // Propositional inequality has no ASCII alias. `!=` is Boolean LeanBNe.
+    isAscii = false;
 
     get operator() {
         return '≠';

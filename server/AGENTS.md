@@ -1,5 +1,7 @@
 # server
 
+The command-line guard in `scripts/buildGuard.js` queues new builds at 16 GiB of shared cgroup usage and resumes only below 14 GiB. Check `tmp/lean-build-guard.log` for queue and resume events. Running builds continue.
+
 - Owns the Node.js toolchain:
   - `app.js` — HTTP server rendering `?lemma=` and `?module=` pages: resolve the namespace → Lean file → `.echo.lean` → Vue payload via `server/lean` → `server/views/lemma.ejs`. PM2 serves it as the `lemma` app (`./scripts/start.sh`).
   - `lean/` — the lean.js parser, `render2vue`, and the lint rules behind `scripts/lint.js` style warnings.

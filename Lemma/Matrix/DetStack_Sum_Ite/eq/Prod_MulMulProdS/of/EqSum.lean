@@ -11,7 +11,10 @@ import Lemma.Matrix.DetStack_Mul_Sum_Mul_Pow_Sub.eq.PowSub__Mul
 import Lemma.Matrix.DetMulStackS_MulPow.eq.Mul_Prod_Factorial.of.Le
 import Lemma.Matrix.MulOfMulPowOfPowNegChoose.eq.MulOfChooseSumOf
 import Lemma.Matrix.MulOfPowAddOfPowNegChoose.eq.Zero
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open scoped Matrix
 open Matrix Finset Nat
 set_option maxHeartbeats 999999

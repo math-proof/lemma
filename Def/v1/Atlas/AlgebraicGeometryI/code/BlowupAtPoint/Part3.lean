@@ -13,7 +13,7 @@ module
 public import Mathlib.RingTheory.ReesAlgebra
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import Mathlib.RingTheory.GradedAlgebra.Basic
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.BlowupAtPoint.Part2
+public import Instance.GradedRing.ReesGrading
 
 @[expose] public section
 

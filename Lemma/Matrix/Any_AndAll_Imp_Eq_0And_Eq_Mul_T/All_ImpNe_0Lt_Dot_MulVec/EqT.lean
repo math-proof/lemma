@@ -1,17 +1,17 @@
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A : ℝ ^ [n, n]}
+  {A : ℝ ^ (n × n)}
 -- given
   (h₀ : Aᵀ = A)
   (h₁ : ∀ x : Fin n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x)) :
 -- imply
-  ∃ L : ℝ ^ [n, n], (∀ i j, i < j → L i j = 0) ∧ (∀ i, L i i > 0) ∧ A = L * Lᵀ := by
+  ∃ L : ℝ ^ (n × n), (∀ i j, i < j → L i j = 0) ∧ (∀ i, L i i > 0) ∧ A = L * Lᵀ := by
 -- proof
   have hA : A.PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos ?_ (fun x hx => ?_)

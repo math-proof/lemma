@@ -1,7 +1,7 @@
 import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_MulEqS.eq.MulRealPreimageSIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral_Kf.eq.Integral_Mul_Integral_Integral_Kf.All_LeNorm.StronglyMeasurable
 import Lemma.Real.Norm.le.Sum_Norm
 import Lemma.Real.Norm_1.le.One
 import Lemma.Real.StronglyMeasurable_Eq12
@@ -73,7 +73,7 @@ private lemma main
     h₀ (M := M) hK.1 hK.2 θ t sₜ).trans ?_
   congr 1
   show ∫ z, M.Kf θ (fun z => f z.2.1) (0 + 1) z ∂(M.stageK θ sₜ) = _
-  rw [Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
+  rw [Integral_Kf.eq.Integral_Mul_Integral_Integral_Kf.All_LeNorm.StronglyMeasurable
     (M := M) hf hC θ 0 sₜ]
   congr 1
   funext u

@@ -9,8 +9,8 @@ private lemma main
   {n d m : ℕ}
   {s : Slice}
 -- given
-  (Q K : ℝ ^ [n, d])
-  (W : ℝ ^ [d, d])
+  (Q K : ℝ ^ (n × d))
+  (W : ℝ ^ (d × d))
   (r : Fin n)
   (h : s.length n = m) :
 -- imply

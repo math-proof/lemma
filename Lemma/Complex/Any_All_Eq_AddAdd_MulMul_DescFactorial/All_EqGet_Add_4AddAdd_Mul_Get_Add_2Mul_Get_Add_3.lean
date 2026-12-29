@@ -2,7 +2,7 @@ import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Initialize.Tactic.Attr.Basic
 import Notation.Algebra.Power
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Polynomial
 set_option maxHeartbeats 800000
 
@@ -28,7 +28,7 @@ private lemma main
 -- proof
   let vec4 (a b c d : ℂ) : Fin 4 → ℂ :=
     Matrix.vecCons a (Matrix.vecCons b (Matrix.vecCons c (Matrix.vecCons d Matrix.vecEmpty)))
-  let mat4 (r0 r1 r2 r3 : Fin 4 → ℂ) : ℂ ^ [4, 4] :=
+  let mat4 (r0 r1 r2 r3 : Fin 4 → ℂ) : ℂ ^ (4 × 4) :=
     Matrix.of (Matrix.vecCons r0 (Matrix.vecCons r1 (Matrix.vecCons r2 (Matrix.vecCons r3 Matrix.vecEmpty))))
   let p : ℂ[X] := X ⁴ - C c₃ * X ³ - C c₂ * X ² - C c₁ * X - C c₀
   have hle : p.natDegree ≤ 4 := by
@@ -271,7 +271,7 @@ private lemma main
       (hdet : IsUnit (Matrix.of fun i j : Fin 4 =>
         vec4 (s0 (i : ℕ)) (s1 (i : ℕ)) (s2 (i : ℕ)) (s3 (i : ℕ)) j).det) :
       ∃ A B C D : ℂ, ∀ n, h[n] = s0 n * A + s1 n * B + s2 n * C + s3 n * D := by
-    let M : ℂ ^ [4, 4] :=
+    let M : ℂ ^ (4 × 4) :=
       Matrix.of fun i j : Fin 4 =>
         vec4 (s0 (i : ℕ)) (s1 (i : ℕ)) (s2 (i : ℕ)) (s3 (i : ℕ)) j
     let b : Fin 4 → ℂ := vec4 h[0] h[1] h[2] h[3]
@@ -698,7 +698,7 @@ private lemma main
     have hs1 := hgeom β hβeq
     have hs2 := hgeom γ hγeq
     have hs3 := hgeom δ hδeq
-    let M : ℂ ^ [4, 4] := (Matrix.vandermonde v).transpose
+    let M : ℂ ^ (4 × 4) := (Matrix.vandermonde v).transpose
     have hdet : IsUnit (Matrix.of fun i j : Fin 4 =>
         vec4 (s0 (i : ℕ)) (s1 (i : ℕ)) (s2 (i : ℕ)) (s3 (i : ℕ)) j).det := by
       have hM : Matrix.of (fun i j : Fin 4 =>

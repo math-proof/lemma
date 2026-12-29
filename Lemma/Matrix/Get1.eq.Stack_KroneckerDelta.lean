@@ -1,5 +1,8 @@
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Nat.Delta.eq.Ite
 open Nat
@@ -13,7 +16,7 @@ private lemma main
 -- given
   (i : Fin n) :
 -- imply
-  (1 : α ^ [n, n])[i] = [j < n] (Bool.toNat ((j : ℕ) = (i : ℕ)) : α) := by
+  (1 : α ^ (n × n))[i] = [j < n] (Bool.toNat ((j : ℕ) = (i : ℕ)) : α) := by
 -- proof
   funext j
   rw [Delta.eq.Ite]

@@ -5,7 +5,8 @@ import Theorem.SEq.Eq_CastCongrArg_SymmLeft
 import Theorem.SEq.EqCastCongrArg_Left
 import Theorem.NotSEq.NotSEq
 import Theorem.NotHEq.NotHEq
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 
 
 /--

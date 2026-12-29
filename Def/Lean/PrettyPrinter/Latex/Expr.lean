@@ -763,15 +763,6 @@ def Expr.latexFormat : Expr → String
         | `Finset.Ioi
         | `Set.Ioi => "\\left(%s, \\infty\\right)"
         | `Tensor.eye => "\\mathbb{I}"
-        | `Tensor.matProd
-        | `Matrix.matProd =>
-          match Expr.asMatProd? e with
-          | some _ =>
-            "\\prod\\limits_{%s < %s} {%s}"
-          | none =>
-            let args := args.map fun arg =>
-              level.toColor ((arg.priority > func.priority || arg.is_Div || arg.is_BlockMatrix) && !arg.is_JointRandomSymbol)
-            opStr ++ "\\ " ++ "\\ ".intercalate args
         | `intervalIntegral =>
           match Expr.asIntervalIntegral? e with
           | some (_, _, _, _, μ) =>
@@ -973,7 +964,9 @@ def Expr.latexFormat : Expr → String
         s!"{opStr}\\ {args}"
       | .LeanProperty name =>
         let attr := name.getLast.toString
-        if name.getLast == `toFun then
+        if e.asMatProd?.isSome then
+          "\\prod\\limits_{%s < %s} {%s}"
+        else if name.getLast == `toFun then
           let (base, indices) := e.collectToFunChain
           if !indices.isEmpty then
             let baseFmt := level.toColor (base.priority > func.priority || base.is_EnclosedGroup || base.is_LeanProperty || base.is_Eye)
@@ -1503,13 +1496,6 @@ where
             i.bvarLatex "\\ " :: map [n, fn]
           else
             map args
-        | .LeanOperatorname `Tensor.matProd
-        | .LeanOperatorname `Matrix.matProd =>
-          match Expr.asMatProd? e with
-          | some (i, n, fn) =>
-            i :: map [n, fn]
-          | none =>
-            map args
         | .LeanOperatorname `intervalIntegral =>
           match Expr.asIntervalIntegral? e with
           | some (i, a, b, fn, μ) =>
@@ -1627,7 +1613,9 @@ where
         | .LeanOperatorname `Tensor.eye =>
           []
         | .LeanProperty name =>
-          if name.getLast == `toFun then
+          if let some (i, n, fn) := e.asMatProd? then
+            i :: map [n, fn]
+          else if name.getLast == `toFun then
             let (base, indices) := e.collectToFunChain
             if indices.isEmpty then map args
             else map (base :: indices)

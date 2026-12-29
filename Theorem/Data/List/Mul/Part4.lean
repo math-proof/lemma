@@ -1,7 +1,8 @@
 module
 public import Mathlib.Data.Nat.GCD.Basic
-public import Def.Data.Tensor.Defs.Part4
-public import Def.Data.List.Mul.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
+public import Def.Tensor.Tensor_Mul_shape.Tensor
 
 
 public section
@@ -9,12 +10,12 @@ public section
 namespace Tensor
 
 theorem get_mul [Mul α] (A : Tensor α s) (B : Tensor α s')
-    (h : (mul_shape s s').prod ≠ 0)
-    (i : Fin (mul_shape s s').prod) :
+    (h : (List.mul_shape s s').prod ≠ 0)
+    (i : Fin (List.mul_shape s s').prod) :
     (A.mul B).data.get i =
-      A.data.get ⟨wrapFlat (pad1 s (s.length ⊔ s'.length)) (mul_shape s s') i.val,
+      A.data.get ⟨List.wrapFlat (pad1 s (s.length ⊔ s'.length)) (List.mul_shape s s') i.val,
         wrapFlat_lt_src s s' i.val h⟩ *
-      B.data.get ⟨wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s') i.val,
+      B.data.get ⟨List.wrapFlat (pad1 s' (s.length ⊔ s'.length)) (List.mul_shape s s') i.val,
         wrapFlat_lt_src' s s' i.val h⟩ := by
   unfold mul
   rw [dite_eq_right h]

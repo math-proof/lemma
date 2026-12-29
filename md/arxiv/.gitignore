@@ -1,0 +1,10 @@
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.blg
+
+# Submission archives and Zhihu exports
+*.zip
+*.md.zhihu

@@ -7,7 +7,7 @@ private lemma main
 -- given
   (s s' s'' : List ℕ) :
 -- imply
-  s.length ⊔ (mul_shape s' s'').length =
+  s.length ⊔ (List.mul_shape s' s'').length =
       s.length ⊔ s'.length ⊔ s''.length := by
 -- proof
   rw [mul_shape_length]

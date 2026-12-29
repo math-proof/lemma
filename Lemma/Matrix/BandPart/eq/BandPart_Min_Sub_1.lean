@@ -1,7 +1,7 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Data.Matrix.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -15,7 +15,7 @@ private lemma main
   [Zero α]
   {m n : ℕ}
 -- given
-  (X : α ^ [m, n])
+  (X : α ^ (m × n))
   (l u : ℕ) :
 -- imply
   X.band_part l u = X.band_part (min l (m - 1)) u := by

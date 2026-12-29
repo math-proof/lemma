@@ -1,6 +1,7 @@
 module
 
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 public import Def.Data.Vector.Basic.Part2
 public import Lemma.Nat.EqMulDiv.of.Dvd
 

@@ -22,7 +22,7 @@ set_option linter.unusedSimpArgs false
 
 open Finset Complex
 
-/-- Corollary 1.43.3: a nonzero idempotent in a finite-dimensional `*`-algebra with trace has
+/- Corollary 1.43.3: a nonzero idempotent in a finite-dimensional `*`-algebra with trace has
 positive real trace. -/
 
 

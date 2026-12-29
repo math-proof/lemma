@@ -103,7 +103,7 @@ private lemma ndarray
   funext k
   change (X.sum (d + 1)).data k = (NDArray.OfVector (fun j : Fin n => (X.toVector j).sum d)).data k
   rw [NDArray.sum.eq_1]
-  simp only [NDArray.OfVector]
+  simp only [NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
   if hd : d < s.length then
     rw [dite_eq_left (by simp [hd] : d + 1 < (n :: s).length)]
     rw [NDArray.sum.eq_1]
@@ -126,7 +126,7 @@ private lemma ndarray
       have hS : ((n :: s).drop (d + 1 + 1)).prod = (s.drop (d + 1)).prod := rfl
       have hS' : ((n :: s).tail.drop (d + 1)).prod = (s.drop (d + 1)).prod := rfl
       have hAeq : (n :: s)[d + 1]'hlen = (n :: s).tail[d] := rfl
-      rw [hM, hS, hS', ← hAeq]
+      simp only [hM, hS, hS', ← hAeq]
       have hSpos : 0 < (s.drop (d + 1)).prod := Nat.pos_of_ne_zero (by simpa [List.tail_cons] using hs)
       have hM_eq : (s.eraseIdx d).prod = (s.take d).prod * (s.drop (d + 1)).prod :=
         ProdEraseIdx.eq.MulProdS s d
@@ -138,11 +138,11 @@ private lemma ndarray
       set r : ℕ := (k : ℕ) % (s.eraseIdx d).prod
       set p : ℕ := r / (s.drop (d + 1)).prod
       set suf : ℕ := r % (s.drop (d + 1)).prod
-      have hsuf_lt : suf < (s.drop (d + 1)).prod := Nat.mod_lt r hSpos
+      have hsuf_lt : suf < (s.drop (d + 1)).prod := r.mod_lt hSpos
       have h1 : (s.eraseIdx d).prod * q + r = (k : ℕ) :=
-        Nat.div_add_mod (k : ℕ) (s.eraseIdx d).prod
+        (k : ℕ).div_add_mod (s.eraseIdx d).prod
       have h2 : (s.drop (d + 1)).prod * p + suf = r :=
-        Nat.div_add_mod r (s.drop (d + 1)).prod
+        r.div_add_mod (s.drop (d + 1)).prod
       have hk_eq : (k : ℕ) =
           (q * (s.take d).prod + p) * (s.drop (d + 1)).prod + suf :=
         calc
@@ -180,10 +180,10 @@ private lemma ndarray
       apply congrArg X.data
       apply Fin.ext
       simp only [Fin.val_cast]
-      have h := Nat.div_add_mod (k : ℕ) s.prod
+      have h := (k : ℕ).div_add_mod s.prod
       rw [Nat.mul_comm] at h
       omega
 
 
 -- created on 2025-06-27
--- updated on 2026-12-20
+-- updated on 2026-12-28

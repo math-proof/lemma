@@ -9,7 +9,8 @@ public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon_
-public import Instance.v1.Atlas.TensorCategories.code.DualCategory.Part2
+public import Def.v1.Atlas.TensorCategories.code.DualCategory.Part6
+public import Instance.MonoidalCategoryStruct.DualCatObj
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 800000
 

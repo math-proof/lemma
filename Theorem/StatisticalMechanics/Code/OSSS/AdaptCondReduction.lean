@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part4
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor.Part2
+import all Def.StatisticalMechanics.Code.Probability.ContinuousFKGAdapter
 public import Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2.Part2
 open scoped BigOperators ENNReal
 open Finset MeasureTheory
@@ -41,7 +48,7 @@ lemma otc_factor_step (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n ≃ E)
     (hh₀m := acp_measurable_truncHead μ σ f t)
     (hh₀C := acp_truncHead_le_one μ σ f t)
     (hFm := hGm) (hFC := hGC)
-  convert this using 1
+  simpa only [acp_join] using this
 
 
 lemma otc_truncHead_nonneg (μ : ConfigSpace E → ℝ) {n : ℕ} (σ : Fin n ≃ E)

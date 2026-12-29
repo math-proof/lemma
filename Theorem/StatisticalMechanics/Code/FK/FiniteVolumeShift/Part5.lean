@@ -5,7 +5,7 @@ import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
 import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
-public import Instance.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part3
+public import Instance.DecidablePred.Fvs_transBoxBoundary
 open MeasureTheory Filter Topology SimpleGraph Set
 open scoped BigOperators
 set_option linter.unusedSectionVars false

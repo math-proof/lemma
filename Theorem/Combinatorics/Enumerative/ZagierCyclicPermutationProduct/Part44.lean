@@ -1,7 +1,6 @@
 module
 import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part44
 import all Theorem.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part42
-import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part10
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -9,6 +8,7 @@ public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
 public import Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part44
+public import Abbrev.MetaMathlibExt.Type.Nat.Nat
 
 
 public section

@@ -1,6 +1,10 @@
 import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Initialize.Tactic.Attr.Basic
-import Syntax.Probability.Expectation.Elab
+import Syntax.Term.Var
+import Theorem.Probability.JointRv.AsRV
+import Syntax.Term.Expect_Cond_AndEqS
+import Syntax.Term.Expect_Cond_Joint
+import Syntax.Term.Expect_Cond_Eq
 open MeasureTheory Random
 
 

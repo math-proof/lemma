@@ -37,4 +37,14 @@ theorem EqualCard.iff {X Y : Type} : EqualCard X Y ↔ Nonempty (X ≃ Y) := by
 theorem EqualCard.iff' {X Y : Type} : EqualCard X Y ↔ Cardinal.mk X = Cardinal.mk Y := by
   simp [Cardinal.eq, iff]
 
+theorem EqualCard.refl (X : Type) : EqualCard X X :=
+  EqualCard.iff'.mpr rfl
+
+theorem EqualCard.symm {X Y : Type} (hXY : EqualCard X Y) : EqualCard Y X :=
+  EqualCard.iff'.mpr (EqualCard.iff'.mp hXY).symm
+
+theorem EqualCard.trans {X Y Z : Type} (hXY : EqualCard X Y) (hYZ : EqualCard Y Z) :
+    EqualCard X Z :=
+  EqualCard.iff'.mpr ((EqualCard.iff'.mp hXY).trans (EqualCard.iff'.mp hYZ))
+
 end Chapter8

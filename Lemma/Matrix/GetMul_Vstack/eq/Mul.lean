@@ -29,23 +29,23 @@ row uses the same scores, row sum and values before and after the extension.
 private lemma main
   [Semifield α]
   {n m r p : ℕ}
-  {Q K : α ^ [n, r]}
-  {V : α ^ [n, p]}
-  {Q' K' : α ^ [m, r]}
-  {V' : α ^ [m, p]}
+  {Q K : α ^ (n × r)}
+  {V : α ^ (n × p)}
+  {Q' K' : α ^ (m × r)}
+  {V' : α ^ (m × p)}
   {σ : (Fin r → α) → (Fin r → α) → α} :
 -- imply
-  let A {s : ℕ} (X Y : α ^ [s, r]) : α ^ [s, s] :=
+  let A {s : ℕ} (X Y : α ^ (s × r)) : α ^ (s × s) :=
     ([i < s] [j < s] σ X[i] Y[j]).tril
-  let B {s : ℕ} (X Y : α ^ [s, r]) : α ^ [s, s] :=
+  let B {s : ℕ} (X Y : α ^ (s × r)) : α ^ (s × s) :=
     A X Y / ((A X Y).sum₁ : Fin 1 → Fin s → α)ᵀ
   have : Fact (Slice.length ⟨0, (n : ℤ), 1⟩ (n + m) = n) :=
     ⟨by simpa using LengthSlice.eq.SubMin n (n + m) 0⟩
-  ((B (Matrix.vstack Q Q') (Matrix.vstack K K') * Matrix.vstack V V')[:n] : α ^ [n, p]) = B Q K * V := by
+  ((B (Matrix.vstack Q Q') (Matrix.vstack K K') * Matrix.vstack V V')[:n] : α ^ (n × p)) = B Q K * V := by
 -- proof
   intro A B _
   have h : n ≤ n + m := Nat.le_add_right n m
-  have hv {d : ℕ} (X : α ^ [n, d]) (Y : α ^ [m, d]) (j : Fin n) :
+  have hv {d : ℕ} (X : α ^ (n × d)) (Y : α ^ (m × d)) (j : Fin n) :
     (Matrix.vstack X Y)[j.castLE h] = X[j] := by
     funext a
     simp [Matrix.vstack, GetElem.getElem, j.isLt]

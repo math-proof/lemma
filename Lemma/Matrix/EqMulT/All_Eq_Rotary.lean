@@ -8,7 +8,7 @@ open scoped Matrix Real
 @[path]
 private lemma main
   {i' j' i j : ℤ}
-  {R : ℤ → ℤ → ℝ ^ [4, 4]}
+  {R : ℤ → ℤ → ℝ ^ (4 × 4)}
 -- given
   (h₀ : ∀ i j, R i j = (![(i : ℝ), (j : ℝ)]).rotary) :
 -- imply

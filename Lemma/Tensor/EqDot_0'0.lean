@@ -19,7 +19,7 @@ private lemma main
     unfold Tensor.einsum
     rw [dite_eq_left (by simp)]
     rw [Tensor.EqMul_0'0.left _]
-    exact Tensor.EqCast_0'0.of.Eq (by simp [Tensor.matmul_shape])
+    exact Tensor.EqCast_0'0.of.Eq (by simp [List.matmul_shape])
   | cons n s₁ =>
     cases s₁ with
     | nil =>
@@ -33,7 +33,7 @@ private lemma main
           rw [Tensor.EqData0'0, Vector.EqGet0_0]
           exact Tensor.EqMul_0'0.right X
         refine Eq.trans (congrArg (fun t => cast _ t) hdata) ?_
-        exact Tensor.EqCast_0'0.of.Eq (by simp [Tensor.matmul_shape])
+        exact Tensor.EqCast_0'0.of.Eq (by simp [List.matmul_shape])
       | cons n' s₂ =>
         cases s₂ with
         | nil =>
@@ -60,8 +60,8 @@ private lemma main
         have hdata : X * (0 : Tensor α []).data[i] = 0 := by
           rw [Tensor.EqData0'0, Vector.EqGet0_0]
           exact Tensor.EqMul_0'0.right X
-        have hs : (n :: a :: b) = Tensor.matmul_shape (n :: a :: b) [] := by
-          unfold Tensor.matmul_shape
+        have hs : (n :: a :: b) = List.matmul_shape (n :: a :: b) [] := by
+          unfold List.matmul_shape
           rw [dite_eq_right (by omega), dite_eq_left (by simp)]
         refine Eq.trans (congrArg (fun t => cast _ t) hdata) ?_
         exact Tensor.EqCast_0'0.of.Eq hs
@@ -108,8 +108,8 @@ private lemma main
             simp [h]
           let i : Fin (bs ++ [k, 1])[or] := ⟨0, hi⟩
           have hp : (bs ++ [k, 1]).eraseIdx (s.length - 1) =
-              Tensor.matmul_shape s [n'] := by
-            unfold Tensor.matmul_shape
+              List.matmul_shape s [n'] := by
+            unfold List.matmul_shape
             rw [dite_eq_right (by simp [s]), dite_eq_right (by simp), dite_eq_right (by simp [s]),
               dite_eq_left (by simp)]
             simp [bs, k]
@@ -189,7 +189,7 @@ private lemma ndarray
     unfold NDArray.einsum
     rw [dite_eq_left (by simp)]
     rw [Tensor.EqMul_0'0.ndarray_left _]
-    exact Tensor.EqCast_0'0.of.Eq.ndarray (by simp [Tensor.matmul_shape])
+    exact Tensor.EqCast_0'0.of.Eq.ndarray (by simp [List.matmul_shape])
   | cons n s₁ =>
     cases s₁ with
     | nil =>
@@ -203,7 +203,7 @@ private lemma ndarray
           change X * (0 : α) = 0
           exact Tensor.EqMul_0'0.ndarray_right X
         refine Eq.trans (congrArg (fun t => cast _ t) hdata) ?_
-        exact Tensor.EqCast_0'0.of.Eq.ndarray (by simp [Tensor.matmul_shape])
+        exact Tensor.EqCast_0'0.of.Eq.ndarray (by simp [List.matmul_shape])
       | cons n' s₂ =>
         cases s₂ with
         | nil =>
@@ -234,8 +234,8 @@ private lemma ndarray
         have hdata : X * (0 : NDArray α []).data[i] = 0 := by
           change X * (0 : α) = 0
           exact Tensor.EqMul_0'0.ndarray_right X
-        have hs : (n :: a :: b) = Tensor.matmul_shape (n :: a :: b) [] := by
-          unfold Tensor.matmul_shape
+        have hs : (n :: a :: b) = List.matmul_shape (n :: a :: b) [] := by
+          unfold List.matmul_shape
           rw [dite_eq_right (by omega), dite_eq_left (by simp)]
         refine Eq.trans (congrArg (fun t => cast _ t) hdata) ?_
         exact Tensor.EqCast_0'0.of.Eq.ndarray hs
@@ -282,8 +282,8 @@ private lemma ndarray
             simp [h]
           let i : Fin (bs ++ [k, 1])[or] := ⟨0, hi⟩
           have hp : (bs ++ [k, 1]).eraseIdx (s.length - 1) =
-              Tensor.matmul_shape s [n'] := by
-            unfold Tensor.matmul_shape
+              List.matmul_shape s [n'] := by
+            unfold List.matmul_shape
             rw [dite_eq_right (by simp [s]), dite_eq_right (by simp), dite_eq_right (by simp [s]),
               dite_eq_left (by simp)]
             simp [bs, k]

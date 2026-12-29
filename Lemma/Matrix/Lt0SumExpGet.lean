@@ -1,5 +1,5 @@
 import Def.Function.Function
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Instance.Analysis.SpecialFunctions.Exponential
 import Lemma.List.LengthSlice.eq.SubMin
@@ -14,7 +14,7 @@ private lemma main
   [NeZero (u : ℕ)]
   {n : ℕ}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (i : Fin n) :
 -- imply
   0 < A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum := by

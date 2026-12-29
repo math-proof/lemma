@@ -88,6 +88,13 @@ export class LeanAssign extends LeanBinary {
             this.parent instanceof L.LeanLet && this.parent.letColumn === indent &&
             this.parent.args.length === 1 && next !== ')')
             return this.parent.startTermBody(indent, newline_count);
+        // `P ↔\n  let x := v\n  body` — the value is complete, and the next line
+        // at the `let` column is the term body.
+        if (caret === this.rhs && !(caret instanceof L.LeanCaret) &&
+            this.parent instanceof L.LeanLet && this.parent.is_term() &&
+            this.parent.args.length === 1 && indent >= this.parent.indent &&
+            next !== ')' && next !== ':=')
+            return this.parent.startTermBody(indent, newline_count);
         // `lemma … :=\nby` with `by` back at the declaration column.
         // `lemma … :=\n-- proof\nvariational` — the lookahead skips the comment,
         // so `next` is the proof term. Keep the hole; a new declaration does not.

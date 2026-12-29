@@ -26,31 +26,9 @@ public import Def.v1.Atlas.LieGroups.code.TranslationFunctors.Part3
 
 public noncomputable section
 
-open scoped TensorProduct
-
-universe uM
-
 variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
-
-variable (Δ : TriangularDecomposition R 𝔤)
-
-variable (rd : PositiveRootData Δ)
-
-variable (wg : WeylGroupData Δ)
-
-local notation "𝔥*" => (Δ.𝔥 →ₗ[R] R)
-
-attribute [instance] TranslationFunctorData.V_addCommGroup
-  TranslationFunctorData.V_module TranslationFunctorData.V_lieRingModule
-  TranslationFunctorData.V_lieModule TranslationFunctorData.V_finiteDim
-  TranslationFunctorData.V_irreducible
-
-attribute [instance] TranslationFunctorData.ApplyResult.instAddCommGroup
-  TranslationFunctorData.ApplyResult.instModule
-  TranslationFunctorData.ApplyResult.instLieRingModule
-  TranslationFunctorData.ApplyResult.instLieModule
 
 structure IsContragredientLieModule
     (V : Type*) [AddCommGroup V] [Module R V]

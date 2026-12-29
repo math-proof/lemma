@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.MultiplicativeConvolution
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.MultiplicativeConvolution
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Nat Finset
 
-
-namespace MultiplicativeConvolution
 
 /--
 [mulConv_eq_arithmeticFunction_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultiplicativeConvolution.lean)
 -/
 @[path]
-lemma mulConv_eq_arithmeticFunction_mul
+private lemma main
   {f g : ArithmeticFunction ℂ}
   {n : ℕ} :
 -- imply
@@ -18,7 +18,11 @@ lemma mulConv_eq_arithmeticFunction_mul
 -- proof
   simp [mulConv, ArithmeticFunction.mul_apply]
 
-end MultiplicativeConvolution
+/--
+[mulConv_eq_arithmeticFunction_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultiplicativeConvolution.lean)
+-/
+public abbrev MultiplicativeConvolution.mulConv_eq_arithmeticFunction_mul := @_root_.main
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-29

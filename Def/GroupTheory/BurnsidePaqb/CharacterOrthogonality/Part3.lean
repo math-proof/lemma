@@ -12,7 +12,8 @@ public import Mathlib.Data.Complex.Basic
 public import Mathlib.RepresentationTheory.FinGroupCharZero
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-public import Instance.GroupTheory.BurnsidePaqb.CharacterOrthogonality.Part2
+public import Theorem.GroupTheory.BurnsidePaqb.CharacterOrthogonality.Part3
+public import Instance.IsIrreducibleTrivialComplex
 open CategoryTheory
 
 

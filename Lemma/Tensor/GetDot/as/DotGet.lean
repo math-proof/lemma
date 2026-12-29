@@ -15,8 +15,8 @@ private lemma cast_tail
   (batch : List ℕ)
   (m k' : ℕ)
   (hbatch : 0 < batch.length) :
-  broadcast_shape batch.tail batch.tail ++ [m, k'] = (broadcast_shape batch [] ++ [m, k']).tail := by
-  simp [broadcast_shape, hbatch]
+  List.broadcast_shape batch.tail batch.tail ++ [m, k'] = (List.broadcast_shape batch [] ++ [m, k']).tail := by
+  simp [List.broadcast_shape, hbatch]
   rw [List.tail_append_of_ne_nil (by
     intro h
     simp [h] at hbatch)]
@@ -144,7 +144,7 @@ private lemma tail
   let Xib : Tensor α (batchi ++ [mi, lasti]) :=
     cast (congrArg (Tensor α) (Eq.symm (EqAppendTake__ListGet.of.GeLength_2 (by simp [sXi])))) Xi
   let Xir : Tensor α (batchi ++ [mi, v]) := cast (by simp) (Xib.resize ⟨batchi.length + 1, by simp⟩ v)
-  (Tensor.tensordot (s := batch) (s' := []) (m := m) (n := v) (k := k') Xr Yr).get ⟨i, by grind [broadcast_shape, Tensor.length]⟩
+  (Tensor.tensordot (s := batch) (s' := []) (m := m) (n := v) (k := k') Xr Yr).get ⟨i, by grind [List.broadcast_shape, Tensor.length]⟩
     ≃
   Tensor.tensordot (s := batchi) (s' := []) (m := mi) (n := v) (k := k') Xir Yr := by
 -- proof
@@ -157,7 +157,7 @@ private lemma tail
   ·
     exact cast_tail batch m k' hbatch
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs
     repeat simp_all
   ·
@@ -203,7 +203,7 @@ private lemma ndarray_tail
   let Xib : NDArray α (batchi ++ [mi, lasti]) :=
     cast (congrArg (NDArray α) (Eq.symm (EqAppendTake__ListGet.of.GeLength_2 (by simp [sXi])))) Xi
   let Xir : NDArray α (batchi ++ [mi, v]) := cast (by simp) (Xib.resize ⟨batchi.length + 1, by simp⟩ v)
-  (NDArray.tensordot (s := batch) (s' := []) (m := m) (n := v) (k := k') Xr Yr).get ⟨i, by grind [broadcast_shape, NDArray.length]⟩
+  (NDArray.tensordot (s := batch) (s' := []) (m := m) (n := v) (k := k') Xr Yr).get ⟨i, by grind [List.broadcast_shape, NDArray.length]⟩
     ≃
   NDArray.tensordot (s := batchi) (s' := []) (m := mi) (n := v) (k := k') Xir Yr := by
 -- proof
@@ -216,7 +216,7 @@ private lemma ndarray_tail
   ·
     exact cast_tail batch m k' hbatch
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs
     repeat simp_all
   ·
@@ -237,10 +237,10 @@ private lemma ndarray_tail
 private lemma shape_eq
   (s₀ k n' k' : ℕ)
   (s : List ℕ) :
-  broadcast_shape ((s₀ :: (s ++ [k])).take ((s ++ [k]).length + 1 - 2)) [] ++
+  List.broadcast_shape ((s₀ :: (s ++ [k])).take ((s ++ [k]).length + 1 - 2)) [] ++
       [(s₀ :: (s ++ [k]))[(s ++ [k]).length + 1 - 2]'(by simp), k'] =
-    matmul_shape (s₀ :: (s ++ [k])) [n', k'] := by
-  simp [matmul_shape, broadcast_shape]
+    List.matmul_shape (s₀ :: (s ++ [k])) [n', k'] := by
+  simp [List.matmul_shape, List.broadcast_shape]
 
 
 /--
@@ -267,7 +267,7 @@ private lemma main
     have h_min_length : s.length ⊓ (s.length + 1 + 1) = s.length := by omega
     dsimp only [Dot.dot]
     have := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp) X Y
-    erw [Get.of.Eq.GtLength_0 (by simp [matmul_shape]) this ⟨i, by simp [matmul_shape, broadcast_shape]⟩]
+    erw [Get.of.Eq.GtLength_0 (by simp [List.matmul_shape]) this ⟨i, by simp [List.matmul_shape, List.broadcast_shape]⟩]
     conv_rhs => erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp)]
     simp
     clear this
@@ -292,7 +292,7 @@ private lemma ndarray
     have h_min_length : s.length ⊓ (s.length + 1 + 1) = s.length := by omega
     dsimp only [Dot.dot]
     have := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp) X Y
-    erw [Get.of.Eq.GtLength_0.ndarray (by simp [matmul_shape]) this ⟨i, by simp [matmul_shape, broadcast_shape]⟩]
+    erw [Get.of.Eq.GtLength_0.ndarray (by simp [List.matmul_shape]) this ⟨i, by simp [List.matmul_shape, List.broadcast_shape]⟩]
     conv_rhs => erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp)]
     simp
     clear this
@@ -321,7 +321,7 @@ private lemma une
     simp
     apply SEq_Cast.of.SEq.Eq
     ·
-      simp [matmul_shape]
+      simp [List.matmul_shape]
       simp [EraseIdx.eq.Append_Drop_Add_1, AppendTake_Length.eq.Cons_Append_List]
     ·
       conv_lhs => rw [show i = ⟨i, by simp⟩ by grind]
@@ -330,7 +330,7 @@ private lemma une
         apply SEqCast.of.SEq.Eq
         ·
           simp [AppendTake_Length.eq.Cons_Append_List]
-          simp [matmul_shape]
+          simp [List.matmul_shape]
           grind
         ·
           rw [GetSelect.eq.Cast_SelectGet.of.GtGet_0.GtGet_Add_1.LtAdd_1Length]
@@ -378,9 +378,9 @@ private lemma une
           ·
             simp [AppendTake_Length.eq.Cons_Append_List]
       ·
-        simp [matmul_shape]
+        simp [List.matmul_shape]
       ·
-        simp [matmul_shape]
+        simp [List.matmul_shape]
         simp [EraseIdx.eq.Append_Drop_Add_1, AppendTake_Length.eq.Cons_Append_List]
 
 @[path]
@@ -404,7 +404,7 @@ private lemma ndarray_une
     simp
     apply SEq_Cast.of.SEq.Eq
     ·
-      simp [matmul_shape]
+      simp [List.matmul_shape]
       simp [EraseIdx.eq.Append_Drop_Add_1, AppendTake_Length.eq.Cons_Append_List]
     ·
       conv_lhs => rw [show i = ⟨i, by simp⟩ by grind]
@@ -413,7 +413,7 @@ private lemma ndarray_une
         apply SEqCast.of.SEq.Eq
         ·
           simp [AppendTake_Length.eq.Cons_Append_List]
-          simp [matmul_shape]
+          simp [List.matmul_shape]
           grind
         ·
           rw [GetSelect.eq.Cast_SelectGet.of.GtGet_0.GtGet_Add_1.LtAdd_1Length.ndarray]
@@ -461,9 +461,9 @@ private lemma ndarray_une
           ·
             simp [AppendTake_Length.eq.Cons_Append_List]
       ·
-        simp [matmul_shape]
+        simp [List.matmul_shape]
       ·
-        simp [matmul_shape]
+        simp [List.matmul_shape]
         simp [EraseIdx.eq.Append_Drop_Add_1, AppendTake_Length.eq.Cons_Append_List]
 
 

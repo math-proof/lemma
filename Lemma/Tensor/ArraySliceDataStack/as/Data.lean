@@ -39,7 +39,7 @@ private lemma ndarray_fin
     funext j
     rw [hcast hmin]
     simp only [Function.array_slice, Fin.val_cast]
-    simp only [NDArray.Stack, List.prod_cons]
+    simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat, List.prod_cons]
     have hp : 0 < s.prod := by
       have := Nat.lt_of_le_of_lt (Nat.zero_le j.val) j.isLt
       exact this
@@ -74,4 +74,4 @@ private lemma ndarray
 
 
 -- created on 2025-05-23
--- updated on 2026-12-12
+-- updated on 2026-12-28

@@ -3,15 +3,17 @@ module
 
 public import Mathlib.NumberTheory.Chebyshev
 public import Def.NumberTheory.PrimeCounting.ResidueClassPsi
-public import Theorem.Nat.PrimeCounting.ResidueClassPsi
+public import Lemma.Nat.PrimeCounting.ResidueClassPsi
+
+open Nat
 
 public section
 
 example {q : ℕ} (a : ZMod q) : Chebyshev.psiResidueClass a 0 = 0 := by
-  exact Chebyshev.psiResidueClass_of_lt_one a zero_lt_one
+  exact Chebyshev.psiResidueClass_of_lt_one (a := a) zero_lt_one
 
 example {q : ℕ} (a : ZMod q) : Chebyshev.psiResidueClass a (-3) = 0 := by
-  exact Chebyshev.psiResidueClass_of_lt_one a (by norm_num)
+  exact Chebyshev.psiResidueClass_of_lt_one (a := a) (by norm_num)
 
 example (x : ℝ) : Chebyshev.psiResidueClass (0 : ZMod 1) x = Chebyshev.psi x := by
   unfold Chebyshev.psiResidueClass Chebyshev.psi

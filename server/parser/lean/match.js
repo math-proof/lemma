@@ -49,7 +49,7 @@ export class LeanMatch extends LeanArgs {
     }
 
     is_indented() {
-        return true;
+        return !(this.parent instanceof L.Lean_leftarrow);
     }
 
     strFormat() {

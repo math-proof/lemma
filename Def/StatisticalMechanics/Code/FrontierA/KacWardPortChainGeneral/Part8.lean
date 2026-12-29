@@ -38,6 +38,7 @@ noncomputable def kwOrderedExternalSplitDartEquiv
       simpa using hmatch.symm
 
 
+@[expose]
 def KWOrderedInternalSplitDart
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (order : KWPortOrder G) :=

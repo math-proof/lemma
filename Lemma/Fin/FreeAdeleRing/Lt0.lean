@@ -1,5 +1,5 @@
 import Mathlib
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 open NumberField Matrix Filter IsDedekindDomain
 open scoped RestrictedProduct
@@ -11,24 +11,24 @@ private abbrev SplitsIdem
   Prop :=
   ∀ N m n : ℕ,
     n > 0 →
-      ∀ ε : R ^ [N, N],
+      ∀ ε : R ^ (N × N),
         ∀ A' : Matrix (Fin (m * n)) (Fin N × Fin n) R,
         ∀ B' : Matrix (Fin N × Fin n) (Fin (m * n)) R,
         ε * ε = ε →
           A' * B' = 1 →
             B' * A' = Matrix.blockDiagonal (fun _ : Fin n => ε) →
-              ∃ A : R ^ [m, N], ∃ B : R ^ [N, m],
+              ∃ A : R ^ (m × N), ∃ B : R ^ (N × m),
                 A * B = 1 ∧ B * A = ε
 
 private lemma exists_splitting_of_isLocalRing
   [CommRing R]
   [IsLocalRing R]
   {N : ℕ}
-  {ε : R ^ [N, N]}
+  {ε : R ^ (N × N)}
 -- given
   (h : ε * ε = ε) :
 -- imply
-  ∃ r : ℕ, ∃ A : R ^ [r, N], ∃ B : R ^ [N, r],
+  ∃ r : ℕ, ∃ A : R ^ (r × N), ∃ B : R ^ (N × r),
     A * B = 1 ∧ B * A = ε := by
 -- proof
   classical
@@ -108,7 +108,7 @@ private lemma splitsIdem_of_isLocalRing
 private lemma hyps_map
   [CommRing R]
   [CommRing S]
-  {N m n : ℕ} {ε : R ^ [N, N]}
+  {N m n : ℕ} {ε : R ^ (N × N)}
   {A' : Matrix (Fin (m * n)) (Fin N × Fin n) R} {B' : Matrix (Fin N × Fin n) (Fin (m * n)) R}
 -- given
   (φ : R →+* S)
@@ -141,7 +141,7 @@ private lemma splitsIdem_pi
   SplitsIdem (∀ i, R i) := by
 -- proof
   intro N m n hn ε A' B' hε hA'B' hB'A'
-  have H : ∀ i, ∃ A : R i ^ [m, N], ∃ B : R i ^ [N, m],
+  have H : ∀ i, ∃ A : R i ^ (m × N), ∃ B : R i ^ (N × m),
       A * B = 1 ∧ B * A = ε.map (Pi.evalRingHom R i) := by
     intro i
     obtain ⟨h1, h2, h3⟩ := hyps_map (Pi.evalRingHom R i) hε hA'B' hB'A'
@@ -241,7 +241,7 @@ private lemma splitsIdem_restrictedProduct
         (Filter.eventually_all.2 fun a => Filter.eventually_all.2 fun b => (A' a b).2)
         (Filter.eventually_all.2 fun a => Filter.eventually_all.2 fun b => (B' a b).2))
   let φ : ∀ i, (Πʳ i, [R i, B i]) →+* R i := fun i => RestrictedProduct.evalRingHom R i
-  have H : ∀ i, ∃ A : R i ^ [m, N], ∃ Bm : R i ^ [N, m],
+  have H : ∀ i, ∃ A : R i ^ (m × N), ∃ Bm : R i ^ (N × m),
       A * Bm = 1 ∧ Bm * A = ε.map (φ i) ∧
         (good i → (∀ a : Fin m, ∀ b : Fin N, A[a][b] ∈ B i) ∧
           (∀ a : Fin N, ∀ b : Fin m, Bm[a][b] ∈ B i)) := by
@@ -256,10 +256,10 @@ private lemma splitsIdem_restrictedProduct
       obtain ⟨B₀, hB₀⟩ :=
         exists_map_subtype_eq (B := B) (i := i) (M := B'.map (φ i)) (fun a b => hgB a b)
       have hinj : Function.Injective
-        (fun M : B i ^ [N, N] => M.map (SubringClass.subtype (B i))) :=
+        (fun M : B i ^ (N × N) => M.map (SubringClass.subtype (B i))) :=
         fun _ _ h => Matrix.map_injective Subtype.val_injective h
       have hinj₁ : Function.Injective
-        (fun M : B i ^ [(m * n), (m * n)] =>
+        (fun M : B i ^ ((m * n) × (m * n)) =>
           M.map (SubringClass.subtype (B i))) :=
         fun _ _ h => Matrix.map_injective Subtype.val_injective h
       have hinj₂ : Function.Injective
@@ -278,16 +278,16 @@ private lemma splitsIdem_restrictedProduct
       obtain ⟨A, Bm, hAB, hBA⟩ := h₀ i N m n hn _ _ _ h1 h2 h3
       exact ⟨A, Bm, hAB, hBA, fun hg' => absurd hg' hg⟩
   choose A Bm hAB hBA hint using H
-  let Ag : (Πʳ i, [R i, B i]) ^ [m, N] := Matrix.of fun a b =>
+  let Ag : (Πʳ i, [R i, B i]) ^ (m × N) := Matrix.of fun a b =>
     RestrictedProduct.mk (fun i => A i a b) (hgood.mono fun i hi => (hint i hi).1 a b)
-  let Bg : (Πʳ i, [R i, B i]) ^ [N, m] := Matrix.of fun a b =>
+  let Bg : (Πʳ i, [R i, B i]) ^ (N × m) := Matrix.of fun a b =>
     RestrictedProduct.mk (fun i => Bm i a b) (hgood.mono fun i hi => (hint i hi).2 a b)
   have hA : ∀ i, Ag.map (φ i) = A i := fun i => by ext a b; rfl
   have hBg : ∀ i, Bg.map (φ i) = Bm i := fun i => by ext a b; rfl
   refine ⟨Ag, Bg, ?_, ?_⟩
   ·
     refine matrix_eq_of_map_evalRingHom_eq fun i => ?_
-    change (Ag * Bg).map (φ i) = (1 : _ ^ [m, m]).map (φ i)
+    change (Ag * Bg).map (φ i) = (1 : _ ^ (m × m)).map (φ i)
     rw [Matrix.map_mul, hA, hBg, hAB, Matrix.map_one _ (map_zero _) (map_one _)]
   ·
     refine matrix_eq_of_map_evalRingHom_eq fun i => ?_
@@ -315,7 +315,7 @@ private lemma free_of_splitsIdem
   have hps : ∀ x, p (s x) = x := fun x => by simp [p, s, π, ι, i0]
   let e : (Fin (m * n) → R) →ₗ[R] (Fin (m * n) → R) := s.comp p
   have he : ∀ y, e y = s (p y) := fun y => rfl
-  let ε : R ^ [(m * n), (m * n)] := LinearMap.toMatrix' e
+  let ε : R ^ ((m * n) × (m * n)) := LinearMap.toMatrix' e
   have hεe : ε.toLin' = e := Matrix.toLin'_toMatrix' e
   have hε : ε * ε = ε := by
     change LinearMap.toMatrix' e * LinearMap.toMatrix' e = LinearMap.toMatrix' e

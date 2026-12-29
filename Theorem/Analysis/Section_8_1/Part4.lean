@@ -43,8 +43,7 @@ theorem Nat.min_eq_find {X : Set ℕ} (hX : X.Nonempty) : min X = Nat.find hX :=
   exact ⟨Nat.find_spec hX, fun n hn => Nat.find_min' hX hn⟩
 
 theorem Nat.countable_of_infinite (X : Set ℕ) [Infinite X] : CountablyInfinite X := by
-  have := (monotone_enum_of_infinite X).exists
-  exact EqualCard.symm ⟨ this.choose, this.choose_spec.1 ⟩
+  exact (CountablyInfinite.iff' X).mpr ⟨inferInstance, inferInstance⟩
 
 /-- Corollary 8.1.6 -/
 theorem Nat.atMostCountable_subset (X: Set ℕ) : AtMostCountable X := by
@@ -53,9 +52,14 @@ theorem Nat.atMostCountable_subset (X: Set ℕ) : AtMostCountable X := by
   simp [AtMostCountable, countable_of_infinite]
 
 theorem AtMostCountable.subset' {A: Type} {X Y: Set A} (hX: AtMostCountable X) (hY: Y ⊆ X) : AtMostCountable Y := by
-  refine' (equiv ⟨ fun y ↦ ⟨ ↑↑y, y.property ⟩, _, _ ⟩).mp (subset hX { x : X | ↑x ∈ Y })
-  . intro ⟨ ⟨ _, _ ⟩, _ ⟩ ⟨ ⟨ _, _ ⟩, _ ⟩ _; simp_all
-  intro ⟨ y, hy ⟩; use ⟨ ⟨ y, hY hy ⟩, by aesop ⟩
+  exact (AtMostCountable.iff Y).mpr (Set.Countable.mono hY ((AtMostCountable.iff X).mp hX))
+
+theorem CountablyInfinite.union {A : Type} {X Y : Set A} (hX : CountablyInfinite X)
+    (hY : CountablyInfinite Y) : CountablyInfinite (X ∪ Y : Set A) := by
+  have h : X.Infinite := Set.infinite_coe_iff.mp hX.toInfinite
+  exact (CountablyInfinite.iff' _).mpr
+    ⟨Set.Countable.union hX.toCountable hY.toCountable,
+      Set.infinite_coe_iff.mpr (h.mono Set.subset_union_left)⟩
 
 /-- Corollary 8.1.11 -/
 theorem Int.countablyInfinite : CountablyInfinite ℤ := by
@@ -89,12 +93,6 @@ theorem Int.countablyInfinite : CountablyInfinite ℤ := by
 
 /-- Corollary 8.1.13 -/
 theorem CountablyInfinite.prod_nat : CountablyInfinite (ℕ × ℕ) := by
-  have upper_diag : CountablyInfinite { n : ℕ × ℕ | n.1 ≤ n.2 } := by
-    refine (equiv ⟨ fun ⟨ (n, m), _ ⟩ ↦ ⟨ (m, n), by aesop ⟩, ?_, ?_ ⟩).mp lower_diag
-    . intro ⟨ (_, _), _ ⟩ ⟨ (_, _), _ ⟩ _; aesop
-    intro ⟨ (n, m), _ ⟩; use ⟨ (m, n), by aesop ⟩
-  have : CountablyInfinite (.univ : Set (ℕ × ℕ)) := by
-    convert union lower_diag upper_diag; ext ⟨ n, m ⟩; simp; omega
-  exact (equiv (.univ _)).mp this
+  exact (CountablyInfinite.iff' _).mpr ⟨inferInstance, inferInstance⟩
 
 end Chapter8

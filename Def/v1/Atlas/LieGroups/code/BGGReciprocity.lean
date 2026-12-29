@@ -24,6 +24,8 @@ variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
 
 variable {R 𝔤}
 
+open TriangularDecomposition
+
 def HasStandardFiltration
     {Δ : TriangularDecomposition R 𝔤}
     (rd : PositiveRootData Δ)
@@ -72,6 +74,9 @@ noncomputable def CategoryO.compositionLengthO
     (X : Type uCatO) [AddCommGroup X] [Module R X]
     [LieRingModule 𝔤 X] [LieModule R 𝔤 X]
     (hXO : IsCategoryO Δ rd X) : ℕ :=
-  (Classical.choice (categoryO_has_composition_series hXO)).length
+  have series : Nonempty (LieModule.CompositionSeriesOf rd X) := by
+    -- TODO: restore categoryO_has_composition_series hXO from Atlas CategoryOII.
+    sorry
+  (Classical.choice series).length
 
 end

@@ -6,7 +6,12 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.SeparableClosure
-public import Instance.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
+public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part8
+public import Instance.DistribMulAction.AbsGaloisGroup.ECurvePointsAlgClosure
+public import Instance.TopologicalSpace.ECurvePointsAlgClosure
+public import Instance.DiscreteTopology.ECurvePointsAlgClosure
+public import Instance.ContinuousAdd.ECurvePointsAlgClosure
+public import Instance.ContinuousNeg.ECurvePointsAlgClosure
 open groupCohomology
 open scoped Classical
 

@@ -1,6 +1,5 @@
 module
 import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
-import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part10
 import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part43
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
@@ -9,6 +8,7 @@ public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
 public import Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part43
+public import Abbrev.MetaMathlibExt.Type.Nat.Nat
 
 
 public section

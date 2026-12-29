@@ -6,8 +6,8 @@ import Mathlib.Tactic.TypeStar
 import Instance.Coe.FunctionFin.FunctionFin
 import Instance.CoeOut.FunctionFinS.FunctionFin_Int
 import Instance.Dot.FunctionFin.FunctionFin_Function.FunctionFin
-import Instance.Dot.Function_Matrix_Fin.Function_Matrix_Fin.Function_Matrix_Fin
-import Instance.HAdd.Matrix_Fin.Function_Matrix_Fin.Function_Matrix_Fin
+import Lemma.Matrix.Dot.eq.Fun_MulGetS
+import Lemma.Matrix.Add.eq.Fun_Add_Get
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
 import Lemma.Matrix.All_EqLengthS.Lt0Sum₁BandPart_Sub_1
@@ -38,18 +38,21 @@ set_option maxHeartbeats 999999
 private lemma direct_slice
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z : ℕ}
-  {Q K V : ℝ ^ [n, d_z]}
-  {K' V' : Fin n → ℝ ^ [n, d_z]}
+  {Q K V : ℝ ^ (n × d_z)}
+  {K' V' : Fin n → ℝ ^ (n × d_z)}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
-  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
-    (↑([i < n] ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + K'[i][β[i]:ζ[i]:d]ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + V'[i][β[i]:ζ[i]:d]))) : ℝ* ^ [n, d_z]) := by
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+    (↑([i < n] ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + K'[i][β[i]:ζ[i]:d]ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + V'[i][β[i]:ζ[i]:d]))) : ℝ* ^ (n × d_z)) := by
 -- proof
-  intro β ζ i s
-  let A : ℝ ^ [n, n] := Matrix.of fun p q => ∑ t, Q p t * (K q t + K' p q t)
+  intro β ζ
+  erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
+  simp only [Dot.eq.Fun_MulGetS]
+  intro i s
+  let A : ℝ ^ (n × n) := Matrix.of fun p q => ∑ t, Q p t * (K q t + K' p q t)
   have hl : ((l - 1 : ℕ) : ℤ) = (l : ℤ) - 1 := by
     rw [Nat.cast_sub (Nat.succ_le_of_lt (NeZero.pos l))]
     norm_num
@@ -81,16 +84,16 @@ private lemma direct_slice
 private lemma slice_reindex_apply
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z z : ℕ}
-  {F : Fin n → ℝ ^ [n, d_z]}
+  {F : Fin n → ℝ ^ (n × d_z)}
   {b : ℤ}
 -- given
   (h_b : b ≥ 0)
-  (h_len : Slice.length (⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) =
-    Slice.length (⟨b, (z : ℤ), (d : ℤ)⟩ : Slice) n)
+  (h_len : (⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice).length (n ⊓ (l + u - 1)) =
+    (⟨b, (z : ℤ), (d : ℤ)⟩ : Slice).length n)
   (i : Fin n) (r : Fin (Slice.length ⟨b, (z : ℤ), (d : ℤ)⟩ n)) (a : Fin d_z) :
 -- imply
-  let F'' : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
-    Matrix.of fun (j : Fin (n ⊓ (l + u - 1))) (t : Fin d_z) =>
+  let F'' : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
+    [j < (n ⊓ (l + u - 1))] [t < d_z]
       F[i] ⟨(n - 1) ⊓ ((j : ℕ) + b.toNat), by omega⟩ t
   (Matrix.reindex (finCongr h_len) (Equiv.refl (Fin d_z))
       (Matrix.of (Function.getSliceFin F'' ⟨0, (z : ℤ) - b, (d : ℤ)⟩))) r a =
@@ -101,11 +104,11 @@ private lemma slice_reindex_apply
     Function.getSliceFin, Equiv.refl_symm, Equiv.refl_apply]
   dsimp only [F'', Matrix.of_apply]
   have hd : 0 < d := NeZero.pos d
-  set j' : Fin (Slice.length (⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1))) :=
+  set j' : Fin ((⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice).length (n ⊓ (l + u - 1))) :=
     (finCongr h_len).symm r with hj'def
   have hj'val : (j' : ℕ) = (r : ℕ) := by
     simp [hj'def, finCongr_symm, finCongr_apply, Fin.val_cast]
-  have h_idx0 : (Slice.indices (⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice)
+  have h_idx0 : ((⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice).indices
       (n ⊓ (l + u - 1)) j' : ℕ) = d * (j' : ℕ) := by
     have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun
       (a := (0 : ℤ)) (b := (z : ℤ) - b) (N := n ⊓ (l + u - 1)) (d := d) hd j'
@@ -115,7 +118,7 @@ private lemma slice_reindex_apply
       rw [h0, Int.toNat_natCast]
     rw [hA0, Nat.zero_add] at h
     exact_mod_cast h
-  have h_idxβ : (Slice.indices (⟨b, (z : ℤ), (d : ℤ)⟩ : Slice) n r : ℕ) =
+  have h_idxβ : ((⟨b, (z : ℤ), (d : ℤ)⟩ : Slice).indices n r : ℕ) =
       b.toNat + d * (r : ℕ) := by
     have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun
       (a := b) (b := (z : ℤ)) (N := n) (d := d) hd r
@@ -127,12 +130,12 @@ private lemma slice_reindex_apply
     exact_mod_cast h
   have hq_lt : b.toNat + d * (r : ℕ) < n := by
     rw [← h_idxβ]
-    exact (Slice.indices (⟨b, (z : ℤ), (d : ℤ)⟩ : Slice) n r).isLt
+    exact ((⟨b, (z : ℤ), (d : ℤ)⟩ : Slice).indices n r).isLt
   refine congrArg (fun z' : Fin n => F[i] z' a) ?_
   apply Fin.ext
-  change (n - 1) ⊓ ((Slice.indices (⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice)
+  change (n - 1) ⊓ (((⟨0, (z : ℤ) - b, (d : ℤ)⟩ : Slice).indices
     (n ⊓ (l + u - 1)) j' : ℕ) + b.toNat) =
-    (Slice.indices (⟨b, (z : ℤ), (d : ℤ)⟩ : Slice) n r : ℕ)
+    ((⟨b, (z : ℤ), (d : ℤ)⟩ : Slice).indices n r : ℕ)
   rw [h_idx0, hj'val]
   have hmin : (n - 1) ⊓ (d * (r : ℕ) + b.toNat) = b.toNat + d * (r : ℕ) := by
     have hle : d * (r : ℕ) + b.toNat ≤ n - 1 := by omega
@@ -156,24 +159,24 @@ Self-Attention with Relative Position Representations
 private lemma main
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z : ℕ}
-  {Q K V : ℝ ^ [n, d_z]}
-  {K' V' : Fin n → ℝ ^ [n, d_z]}
+  {Q K V : ℝ ^ (n × d_z)}
+  {K' V' : Fin n → ℝ ^ (n × d_z)}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
-  let K'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let K'' (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       K'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
-  let V'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let V'' (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       V'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
   have := All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) h_sum
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro β ζ K'' V'' hlen i s
   have hu := Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum₁BandPart_Sub_1.direct_slice
@@ -232,8 +235,8 @@ private lemma compact_prefix_length
   (h_n : ζ ≤ n)
   (h_w : ζ - b ≤ m) :
 -- imply
-  Slice.length (⟨0, ⌈((ζ : ℚ) - b) / d⌉, 1⟩ : Slice) ((m + d - 1) / d) =
-    Slice.length (⟨(b : ℤ), (ζ : ℤ), (d : ℤ)⟩ : Slice) n := by
+  (⟨0, ⌈((ζ : ℚ) - b) / d⌉, 1⟩ : Slice).length ((m + d - 1) / d) =
+    (⟨(b : ℤ), (ζ : ℤ), (d : ℤ)⟩ : Slice).length n := by
 -- proof
   have h_d : d > 0 := NeZero.pos d
   have h_c : (ζ - b + d - 1) / d ≤ (m + d - 1) / d :=
@@ -257,7 +260,7 @@ private lemma window_facts
   {β : Fin n → ℤ}
   {ζ : Fin n → ℕ}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁)
   (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
   (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
   (i : Fin n) :
@@ -299,13 +302,13 @@ private lemma compact_len
   {β : Fin n → ℤ}
   {ζ : Fin n → ℕ}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁)
   (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
   (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
   (i : Fin n) :
 -- imply
-  Slice.length (⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩ : Slice) (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) =
-    Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n := by
+  (⟨0, ⌈((ζ[i] : ℚ) - β[i]) / d⌉, 1⟩ : Slice).length (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) =
+    (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice).length n := by
 -- proof
   obtain ⟨h_β0, h_βζ, h_n, h_w⟩ := window_facts h_sum h_β h_ζ i
   have h_len0 := compact_prefix_length (d := d) (n := n) (m := n ⊓ (l + u - 1)) (ζ := ζ[i]) (b := β[i].toNat) (Nat.le_of_lt h_βζ) h_n h_w
@@ -325,19 +328,19 @@ private lemma compact_len
 private lemma clipped_slice_eq
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z k : ℕ}
-  {w : ℝ ^ [2 * k + 1, d_z]}
+  {w : ℝ ^ (2 * k + 1 × d_z)}
   {β : Fin n → ℤ}
   {ζ : Fin n → ℕ}
   {i : Fin n}
 -- given
   (h_b : β[i] ≥ 0)
-  (h_len : Slice.length (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) =
-    Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n) :
+  (h_len : (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice).length (n ⊓ (l + u - 1)) =
+    (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice).length n) :
 -- imply
-  let K'' : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let K'' : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       w[(((k : ℤ) + clip ((j : ℤ) - i + β[i]) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i + β[i])).isLt)
-  let K' : ℝ ^ [n, d_z] :=
+  let K' : ℝ ^ (n × d_z) :=
     [j < n]
       w[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt)
   cast (congrArg (fun m => Fin m → Fin d_z → ℝ) h_len)
@@ -357,11 +360,11 @@ private lemma clipped_slice_eq
     Matrix.reindex (finCongr h_len) (Equiv.refl _) (Matrix.of (Function.getSliceFin K'' ⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩)) from h_cast]
   simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
     Equiv.refl_symm, Equiv.refl_apply, Function.getSliceFin]
-  set j' : Fin (Slice.length (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1))) :=
+  set j' : Fin ((⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice).length (n ⊓ (l + u - 1))) :=
     (finCongr h_len).symm r with hj'def
   have hj'val : (j' : ℕ) = (r : ℕ) := by
     simp [hj'def, finCongr_symm, finCongr_apply, Fin.val_cast]
-  have h_idx0 : (Slice.indices (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice)
+  have h_idx0 : ((⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice).indices
       (n ⊓ (l + u - 1)) j' : ℕ) = d * (j' : ℕ) := by
     have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun
       (a := (0 : ℤ)) (b := (ζ[i] : ℤ) - β[i]) (N := n ⊓ (l + u - 1)) (d := d) hd j'
@@ -371,7 +374,7 @@ private lemma clipped_slice_eq
       rw [h0, Int.toNat_natCast]
     rw [hA0, Nat.zero_add] at h
     exact_mod_cast h
-  have h_idxβ : (Slice.indices (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n r : ℕ) =
+  have h_idxβ : ((⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice).indices n r : ℕ) =
       β[i].toNat + d * (r : ℕ) := by
     have h := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun
       (a := β[i]) (b := (ζ[i] : ℤ)) (N := n) (d := d) hd r
@@ -381,12 +384,12 @@ private lemma clipped_slice_eq
       exact n.EqAdd_Mul_DivSub1Sign_2 β[i].toNat
     rw [hstart, Int.toNat_natCast] at h
     exact_mod_cast h
-  have h_arg : ((Slice.indices (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice)
+  have h_arg : (((⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice).indices
       (n ⊓ (l + u - 1)) j' : ℤ) - i + β[i]) =
-      ((Slice.indices (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n r : ℕ) : ℤ) - i := by
-    rw [show (Slice.indices (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice)
+      (((⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice).indices n r : ℕ) : ℤ) - i := by
+    rw [show ((⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice).indices
         (n ⊓ (l + u - 1)) j' : ℤ) = (d * (j' : ℕ) : ℕ) by exact_mod_cast h_idx0]
-    rw [show (Slice.indices (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n r : ℕ) = β[i].toNat + d * (r : ℕ) from h_idxβ]
+    rw [show ((⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice).indices n r : ℕ) = β[i].toNat + d * (r : ℕ) from h_idxβ]
     have hβ : (β[i].toNat : ℤ) = β[i] := Int.toNat_of_nonneg h_b
     rw [hj'val]
     omega
@@ -399,27 +402,27 @@ private lemma shift_len
   {β : Fin n → ℤ}
   {ζ : Fin n → ℕ}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁)
   (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
   (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
   (i : Fin n) :
 -- imply
-  Slice.length (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice) (n ⊓ (l + u - 1)) =
-    Slice.length (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice) n := by
+  (⟨0, (ζ[i] : ℤ) - β[i], (d : ℤ)⟩ : Slice).length (n ⊓ (l + u - 1)) =
+    (⟨β[i], (ζ[i] : ℤ), (d : ℤ)⟩ : Slice).length n := by
 -- proof
   simpa [h_β i, h_ζ i] using All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) (n := n) h_sum i
 
 private lemma compact_entry
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z k r : ℕ}
-  {K' : Fin n → ℝ ^ [n, d_z]}
+  {K' : Fin n → ℝ ^ (n × d_z)}
   {β : Fin n → ℤ}
   {ζ : Fin n → ℕ}
-  {w : ℝ ^ [2 * k + 1, d_z]}
-  {K'' : Fin n → ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z]}
+  {w : ℝ ^ (2 * k + 1 × d_z)}
+  {K'' : Fin n → ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z)}
   {i : Fin n}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁)
   (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
   (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
   (h_K : ∀ (i : Fin n) (j : Fin n) (t : Fin d_z), K'[i][j][t] = (w[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt))[t])
@@ -434,7 +437,7 @@ private lemma compact_entry
       K'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))])[(⟨d * r, h_dr⟩ : Fin (n ⊓ (l + u - 1)))][a] := by
 -- proof
   let c : ℕ := (ζ[i] - β[i].toNat + d - 1) / d
-  let K_nc : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let K_nc : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       K'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
   have h_len := compact_len (d := d) (l := l) (u := u) h_sum h_β h_ζ i
@@ -523,14 +526,14 @@ private lemma compact_slice_of_entries
 private lemma compact_slice
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z k : ℕ}
-  {A' : Fin n → ℝ ^ [n, d_z]}
+  {A' : Fin n → ℝ ^ (n × d_z)}
   {β : Fin n → ℤ}
   {ζ : Fin n → ℕ}
-  {w : ℝ ^ [2 * k + 1, d_z]}
-  {A'' : Fin n → ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z]}
+  {w : ℝ ^ (2 * k + 1 × d_z)}
+  {A'' : Fin n → ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z)}
   {i : Fin n}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁)
   (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
   (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
   (h_A : ∀ (i : Fin n) (j : Fin n) (t : Fin d_z), A'[i][j][t] = (w[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt))[t])
@@ -563,30 +566,30 @@ private lemma stepped_slice
   [NeZero (l : ℕ)]
   [NeZero (u : ℕ)]
   {n d_z k : ℕ}
-  {Q K V : ℝ ^ [n, d_z]}
-  {«w^K» «w^V» : ℝ ^ [2 * k + 1, d_z]}
+  {Q K V : ℝ ^ (n × d_z)}
+  {«w^K» «w^V» : ℝ ^ (2 * k + 1 × d_z)}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
-  let K' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let K' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^K»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt)
-  let V' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^V»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt)
-  let K'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let K'' (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       «w^K»[(((k : ℤ) + clip ((j : ℤ) - i + β[i]) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i + β[i])).isLt)
-  let V'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let V'' (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       «w^V»[(((k : ℤ) + clip ((j : ℤ) - i + β[i]) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i + β[i])).isLt)
   have := All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) h_sum
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro β ζ K' V' K'' V'' hlen i s
   have hu := main
@@ -633,30 +636,30 @@ Self-Attention with Relative Position Representations
 private lemma ceiling
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n d_z k : ℕ}
-  {Q K V : ℝ ^ [n, d_z]}
-  {«w^K» «w^V» : ℝ ^ [2 * k + 1, d_z]}
+  {Q K V : ℝ ^ (n × d_z)}
+  {«w^K» «w^V» : ℝ ^ (2 * k + 1 × d_z)}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
-  let K' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let K' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^K»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt)
-  let V' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^V»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) - i)).isLt)
-  let K'' (i : Fin n) : ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z] :=
+  let K'' (i : Fin n) : ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z) :=
     [j < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)]
       «w^K»[(((k : ℤ) + clip ((j : ℤ) * d + β[i] - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) * d + β[i] - i)).isLt)
-  let V'' (i : Fin n) : ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z] :=
+  let V'' (i : Fin n) : ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z) :=
     [j < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)]
       «w^V»[(((k : ℤ) + clip ((j : ℤ) * d + β[i] - i) (-k) k : ℤ) : ℕ)]'((clipped_index k ((j : ℤ) * d + β[i] - i)).isLt)
   have := compact_len (d := d) (l := l) (u := u) (n := n) (β := β) (ζ := ζ) h_sum (fun _ => rfl) (fun _ => rfl)
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro β ζ K' V' K'' V'' h_len i s
   have h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d := fun _ => rfl
@@ -673,10 +676,10 @@ private lemma ceiling
     have : β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % (d : ℤ) := rfl
     rw [this]
     exact (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne d)).trans (le_max_right _ _)
-  let K_nc : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let K_nc : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       K'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
-  let V_nc : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let V_nc : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       V'[i][(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]
   have h_leni := h_len i
@@ -709,19 +712,18 @@ private lemma ceiling
     dsimp only at h
     rwa [← CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq] at h
   erw [hKmat, hVmat, h_Kslice, h_Vslice, ← hR_K, ← hR_V]
-  rfl
 
 private lemma indexed_compact_slice
   [NeZero (n : ℕ)] [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {d_z k : ℕ}
   {r β : Fin n → ℤ}
-  {w : ℝ ^ [2 * k + 1, d_z]}
+  {w : ℝ ^ (2 * k + 1 × d_z)}
   {ζ : Fin n → ℕ}
-  {A : Fin n → ℝ ^ [n ⊓ (l + u - 1), d_z]}
-  {K'' : Fin n → ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z]}
+  {A : Fin n → ℝ ^ (n ⊓ (l + u - 1) × d_z)}
+  {K'' : Fin n → ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z)}
   {i : Fin n}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁)
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁)
   (h_β : ∀ i : Fin n, β[i] = ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d)
   (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u))
   (h_A : ∀ (i : Fin n) (j : Fin (n ⊓ (l + u - 1))) (t : Fin d_z),
@@ -756,29 +758,29 @@ private lemma indexed
   {d_z k : ℕ}
   {r : Fin n → ℤ}
 -- given
-  (Q K V : ℝ ^ [n, d_z])
-  («w^K» «w^V» : ℝ ^ [2 * k + 1, d_z])
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (Q K V : ℝ ^ (n × d_z))
+  («w^K» «w^V» : ℝ ^ (2 * k + 1 × d_z))
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
-  let K' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let K' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let V' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let K'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let K'' (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       «w^K»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let V'' (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let V'' (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       «w^V»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   have := All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) h_sum
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][0:ζ[i]-β[i]:d] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro β ζ K' V' K'' V'' hlen i s
   have hM :=
@@ -801,35 +803,35 @@ private lemma compact
   {d_z k : ℕ}
   {r : Fin n → ℤ}
 -- given
-  (Q K V : ℝ ^ [n, d_z])
-  («w^K» «w^V» : ℝ ^ [2 * k + 1, d_z])
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (Q K V : ℝ ^ (n × d_z))
+  («w^K» «w^V» : ℝ ^ (2 * k + 1 × d_z))
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)
-  let K' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let K' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let V' (i : Fin n) : ℝ ^ [n, d_z] :=
+  let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n]
       «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let K'' (i : Fin n) : ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z] :=
+  let K'' (i : Fin n) : ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z) :=
     [j < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)]
       «w^K»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((β[i] : ℕ) + d * (j : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let V'' (i : Fin n) : ℝ ^ [(⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ), d_z] :=
+  let V'' (i : Fin n) : ℝ ^ ((⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ) × d_z) :=
     [j < (⌈((n ⊓ (l + u - 1) : ℕ) : ℚ) / d⌉ : ℕ)]
       «w^V»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((β[i] : ℕ) + d * (j : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   have := compact_len (d := d) (l := l) (u := u) (n := n) (β := β) (ζ := ζ) h_sum (fun _ => rfl) (fun _ => rfl)
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((Q[:, _] ⬝ (Kᵀ + K'ᵀ))[:, 0] : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax[:, _] ⬝ (V + V' : Fin n → ℝ* ^ [n, d_z]))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
-      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ [n, d_z]) := by
+      ((Q[i] ⬝ (K[β[i]:ζ[i]:d]ᵀ + (K''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]:d] + (V''[i][:⌈((ζ[i] : ℚ) - β[i]) / d⌉] : Fin (Slice.length ⟨β[i], ζ[i], d⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro β ζ K' V' K'' V'' hlen i s
-  let A (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let A (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       «w^K»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  let B (i : Fin n) : ℝ ^ [n ⊓ (l + u - 1), d_z] :=
+  let B (i : Fin n) : ℝ ^ (n ⊓ (l + u - 1) × d_z) :=
     [j < (n ⊓ (l + u - 1))]
       «w^V»[(((k : ℤ) + clip (r[(n - 1) ⊓ ((j : ℕ) + (β[i] : ℕ))]'(Nat.lt_of_le_of_lt inf_le_left (Nat.sub_lt (NeZero.pos n) Nat.one_pos)) - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   have hlenS := All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (d := d) (l := l) (u := u) (n := n) h_sum
@@ -857,4 +859,4 @@ private lemma compact
 
 
 -- created on 2021-12-26
--- updated on 2026-12-24
+-- updated on 2026-12-28

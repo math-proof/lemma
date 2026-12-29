@@ -21,7 +21,7 @@ private lemma main
 -- given
   (h_dl : (d : ℤ) ∣ (l : ℤ)) :
 -- imply
-  0 < ((𝟙[n, n] : α ^ [n, n]).band_part l u d).sum₁ := by
+  0 < ((𝟙[n, n] : α ^ (n × n)).band_part l u d).sum₁ := by
 -- proof
   intro i
   apply Lt0Sum.of.LtToNat_Min_AddAdd (i := i)

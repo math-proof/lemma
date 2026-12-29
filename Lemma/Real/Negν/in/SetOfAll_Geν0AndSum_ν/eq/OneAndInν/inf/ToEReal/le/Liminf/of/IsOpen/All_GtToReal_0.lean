@@ -3,7 +3,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
+public import Lemma.Measure.Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum
 public import Lemma.Real.Any_And_AbsSub.le.DivCard.of.EqSum_1.All_Ge_0.Gt_0
 public import Lemma.Real.NegIn_SetOfAll_Ge_0AndSum.eq.OneAndIn.inf.ToEReal.le.Liminf.of.IsOpen.All_GtToReal_0
 public import Initialize.Tactic.Attr.Basic
@@ -51,7 +51,7 @@ private lemma liminf_ennreal [Fintype α] [DecidableEq α] [MeasurableSpace α] 
           intro a _
           exact pow_ne_zero _ ((ENNReal.toReal_pos_iff.mp (hμ a)).1).ne'
       refine lt_of_lt_of_le hmass ?_
-      simpa [← ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum hsumc μ] using measure_mono hsub
+      simpa [← Eq_MulMultinomialUniv_Prod_Pow.PMF.EqSum hsumc μ] using measure_mono hsub
     have heq : ∀ᶠ n in atTop, realRate n = ennRate n := by
       filter_upwards [eventually_gt_atTop 0, hpos] with n hn hP
       have htop : (Measure.pi fun _ : Fin n => μ.toMeasure) {ω : Fin n → α | (fun a => (countVec ω a : ℝ) / n) ∈ U} ≠ ⊤ := by

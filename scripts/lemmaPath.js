@@ -724,10 +724,28 @@ function pathNodeCount(regex) {
   return count;
 }
 
+// In an integral, Lean's postfix measure can wrap a compound integrand
+// as [body, {Deriv: [measure]}]. A generic application array is a path
+// hole, but here the named body still distinguishes e.g. ∫ ∫ from ∫ f * ∫.
+function integralPathShape(value) {
+  if (!value || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map(integralPathShape);
+  const entries = Object.entries(value);
+  if (entries.length !== 1) return value;
+  const [[key, args]] = entries;
+  if (!Array.isArray(args)) return value;
+  const children = args.map(integralPathShape);
+  const body = children[1];
+  if (key === "Integral" && Array.isArray(body) && body.length === 2 &&
+      body[0] && typeof body[0] === "object" && !Array.isArray(body[0]) &&
+      Array.isArray(body[1]?.Deriv)) children[1] = body[0];
+  return { [key]: children };
+}
+
 function expressionPathPart(node) {
   const expr = unwrapParen(node);
   const relation = expressionRelation(expr);
-  const fingerprint = expr.toJSON();
+  const fingerprint = integralPathShape(expr.toJSON());
   const json = relation === "ae" && fingerprint.Eq ? { MEq: fingerprint.Eq } : fingerprint;
   const patterns = json2pathPatterns(json);
   const named = patterns.filter((pattern) => validModuleComponentBasic(pattern.token));

@@ -11,7 +11,7 @@ private lemma main
   have : Fact (3 + n = n + 3) := ⟨Nat.add_comm 3 n⟩
   (Matrix.vstack (m := 3) (m' := n)
     ([i < 3] [j < n + 3] (j : ℝ) ^ (i : ℕ) * r ^ (j : ℕ))
-    ([i < n] [j < n + 3] (j : ℝ) ^ (i : ℕ)) : ℝ ^ [n + 3, n + 3]).det =
+    ([i < n] [j < n + 3] (j : ℝ) ^ (i : ℕ)) : ℝ ^ (n + 3 × n + 3)).det =
     2 * r³ * (1 - r) ^ (3 * n) * ∏ i < n, (i ! : ℝ) := by
 -- proof
   intro _

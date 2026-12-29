@@ -18,7 +18,7 @@ private lemma band_keep
   {n : ℕ}
   {i j : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ))) :
 -- imply
   (A.band_part (l - 1) (u - 1)) i j = A i j := by
@@ -41,12 +41,12 @@ private lemma main
   {n : ℕ}
   {i : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : Fin n → ℤ)
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) (((n - i) ⊓ u : ℕ) : ℤ)) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
   have : Fact (l ⊓ n - 1 + u ⊓ n = l ⊓ n + u ⊓ n - 1) := by
@@ -109,7 +109,7 @@ private lemma main
     have hi := i.isLt
     rw [Nat.sub_add_cancel]
     omega
-  let z' : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z' : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -117,8 +117,8 @@ private lemma main
       (Matrix.vstack
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ℝ ^ (n × u ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by
     rw [Set.mem_Ico] at h₀
@@ -171,7 +171,7 @@ private lemma main
     ((XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := u - 1) A i j).trans
       (XEq.of.Eq (congrArg Hyperreal.ofReal hr)))
   have hval : z' i q = A i j - A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log := by
-    let B : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+    let B : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
       (Matrix.hstack (m := n) (n := l ⊓ n - 1)
         (Matrix.vstack
           ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -179,11 +179,11 @@ private lemma main
         (Matrix.vstack
           ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
           ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-          ℝ ^ [n, u ⊓ n]) :
-        ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
+          ℝ ^ (n × u ⊓ n)) :
+        ℝ ^ (n × l ⊓ n + u ⊓ n - 1))
     have hz' : z' = B - (([t < n]
         (A[t, (t + 1 - l : ℕ): n ⊓ (t + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ := rfl
-    let I (M : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ ^ [n, n] :=
+    let I (M : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ ^ (n × n) :=
       [r < n] [c < n]
         if hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)) then
           M[r][l ⊓ n + (c : ℕ) - (r : ℕ) - 1]'(by simp only [Set.mem_Ioo] at hb; grind)
@@ -202,7 +202,7 @@ private lemma main
       rw [BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append (l := l) (u := u) A]
       dsimp only [I]
       exact AddVstackSStack_Append_0Stack_Append.eq.Stack_IteIn_Ioo_Add (l := l) (u := u) (z := B)
-    rw [← hIB, ← congrArg (fun M : ℝ ^ [n, n] => M i j) hband, band_keep (l := l) (u := u) A h₂]
+    rw [← hIB, ← congrArg (fun M : ℝ ^ (n × n) => M i j) hband, band_keep (l := l) (u := u) A h₂]
   dsimp only [z]
   simpa [hval, Real.log_exp] using hlog
 
@@ -217,12 +217,12 @@ private lemma tf
   {n : ℕ}
   {i : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : Fin n → ℤ)
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) (((n - i) ⊓ u : ℕ) : ℤ)) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
   have : Fact (l ⊓ n - 1 + u ⊓ n = l ⊓ n + u ⊓ n - 1) := by
@@ -285,7 +285,7 @@ private lemma tf
     have hi := i.isLt
     rw [Nat.sub_add_cancel]
     omega
-  let z' : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z' : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -293,8 +293,8 @@ private lemma tf
       (Matrix.vstack
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        ℝ ^ (n × u ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by
     rw [Set.mem_Ico] at h₀

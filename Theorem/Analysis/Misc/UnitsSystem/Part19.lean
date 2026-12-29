@@ -3,7 +3,7 @@ public import Mathlib
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Algebra.Order.Module.Defs
-public import Instance.Analysis.Misc.UnitsSystem.Part16
+public import Instance.LE.Scalar
 set_option doc.verso.suggestions false
 
 

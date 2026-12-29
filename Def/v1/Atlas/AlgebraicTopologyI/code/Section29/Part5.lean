@@ -1,5 +1,5 @@
 module
-import all Instance.v1.Atlas.AlgebraicTopologyI.code.Section29.Part2
+import all Instance.GMul.SingularCohomologyFamily
 import all Instance.GOne.SingularCohomologyFamily
 import all Def.v1.Atlas.AlgebraicTopologyI.code.Section29.Part2
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part24

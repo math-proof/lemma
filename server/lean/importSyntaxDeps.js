@@ -148,7 +148,7 @@ const PRUNABLE_SYNTAX_IMPORTS = [
   'Theorem.Data.Set.Sets',
   'Macro.Logic.Quantifier.Part4',
   'Syntax.Data.Tensor.Stack',
-  'Def.Data.Tensor.Defs.Part4',
+  'Def.Data.Tensor.Defs.Part3',
   'Instance.Data.Int.Integers',
   'Def.Analysis.SpecialFunctions.TensorFunctions',
   'Def.Data.Tensor.BandPart',

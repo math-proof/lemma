@@ -31,16 +31,13 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Def.v1.Atlas.EllipticCurves.code.ModularForms
+public import Abbrev.Type.Int.Nat
 open scoped CongruenceSubgroup MatrixGroups ModularForm Topology Manifold
 
 
 @[expose] public noncomputable section
 
 section CongruenceSubgroups
-
-/-- Modular forms of weight `k` for the congruence subgroup `Γ₀(N) ≤ SL(2, ℤ)`. -/
-abbrev ModularFormGamma0 (N : ℕ) (k : ℤ) :=
-  ModularForm (CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) k
 
 /-- Weak modular forms of weight `k` for `Γ₀(N)` (holomorphic and slash-invariant,
 without cuspidal growth condition). -/

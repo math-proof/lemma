@@ -21,7 +21,7 @@ private lemma main
   intro i
   have hrow := EqGetStack.fin (f := fun k : Fin n =>
     [j < n] if (j : ℤ) - (k : ℤ) < d then (0 : Tensor α []) else
-      (Tensor.get (1 : Tensor α [n, n]) ⟨k, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) i
+      ((1 : Tensor α [n, n]).get ⟨k, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) i
   have hrow' := EqGetStack.fin (f := fun k : Fin n =>
     [j < n] ((decide (d ≤ (j : ℤ) - (k : ℤ))).toNat : Tensor α [])) i
   refine hrow.trans ?_
@@ -30,7 +30,7 @@ private lemma main
   intro j
   have hcol := EqGetStack.fin (f := fun k : Fin n =>
     if (k : ℤ) - (i : ℤ) < d then (0 : Tensor α []) else
-      (Tensor.get (1 : Tensor α [n, n]) ⟨i, by simp [Tensor.length]⟩).get ⟨k, by simp [Tensor.length]⟩) j
+      ((1 : Tensor α [n, n]).get ⟨i, by simp [Tensor.length]⟩).get ⟨k, by simp [Tensor.length]⟩) j
   have hcol' := EqGetStack.fin (f := fun k : Fin n =>
     ((decide (d ≤ (k : ℤ) - (i : ℤ))).toNat : Tensor α [])) j
   refine hcol.trans ?_
@@ -64,7 +64,7 @@ private lemma ndarray
   unfold NDArray.masked_fill
   apply congrArg NDArray.mk
   funext k
-  simp only [NDArray.Stack, List.length_cons, List.length_nil, lt_self_iff_false, ↓reduceIte,
+  simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat, List.length_cons, List.length_nil, lt_self_iff_false, ↓reduceIte,
     List.prod_cons, List.prod_nil, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
     List.headD_eq_head?_getD, List.head?_cons, Option.getD_some, List.drop_succ_cons, List.drop_zero,
     decide_eq_true_eq, Nat.div_one, mul_one, Nat.mod_one]
@@ -93,4 +93,4 @@ private lemma ndarray
 
 
 -- created on 2026-01-03
--- updated on 2026-12-20
+-- updated on 2026-12-28

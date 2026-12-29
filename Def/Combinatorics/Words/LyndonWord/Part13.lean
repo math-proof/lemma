@@ -10,7 +10,7 @@ public import Abbrev.Combinatorics.Words.LyndonWord.Part2
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/LyndonWord.lean -/
 /-

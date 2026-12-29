@@ -42,6 +42,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 def crr_LRFaceGraph (omega : ConfigSpace (Sym2 (Site 2))) (n : Int) :
     SimpleGraph (Site 2) where
   Adj f g := (faceBoundaryGraph (bac_rightComplement omega n)).Adj f g ∧

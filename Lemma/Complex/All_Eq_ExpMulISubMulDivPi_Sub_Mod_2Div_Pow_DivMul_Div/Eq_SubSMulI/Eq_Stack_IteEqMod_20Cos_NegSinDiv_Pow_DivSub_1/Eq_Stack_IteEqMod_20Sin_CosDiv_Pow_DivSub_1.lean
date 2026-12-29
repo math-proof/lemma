@@ -1,7 +1,10 @@
 import Syntax.Data.List
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 open Complex (I)
 open Matrix
 open scoped Matrix Real
@@ -10,7 +13,7 @@ open scoped Matrix Real
 @[path]
 private lemma main
   {n d b : ℕ}
-  {P P' Z : ℂ ^ [n, d]}
+  {P P' Z : ℂ ^ (n × d)}
 -- given
   (h₀ : P = [i < n] [j < d]
     if (j : ℕ) % 2 = 0 then

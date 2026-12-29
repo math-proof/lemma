@@ -677,7 +677,8 @@ private lemma ndarray
     ⟨fun j => X.data ⟨↑q * s.prod + ↑j, hYj j⟩⟩
   change (X.softmax (d + 1)).data t =
     (NDArray.OfVector (fun i : Fin n => (X.toVector i).softmax d)).data t
-  simp only [NDArray.OfVector, List.tail_cons, hdiv, hmod, NDArray.toVector]
+  simp only [NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm,
+    Equiv.coe_fn_mk, Fin.divNat, Fin.modNat, List.tail_cons, hdiv, hmod, NDArray.toVector]
   change (X.softmax (d + 1)).data t = (Y.softmax d).data r
   unfold NDArray.softmax
   rw [DataDiv.eq.DivDataS.ndarray, DataDiv.eq.DivDataS.ndarray]

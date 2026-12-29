@@ -1,5 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 module
+import all Theorem.CPythonListsort.Code.Assembly.CountRunSafety.Part3
+import Theorem.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part4
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
@@ -25,6 +27,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace ReverseSlicePhase
 
 universe u v
 
@@ -50,7 +53,7 @@ theorem reverseLastEqualTraced_safe
         traceSafe := by
           simpa [reverseLastEqualTraced?, hzero, result] using
             (CountTraceSafe.pure result)
-        exactErasure := erase_reverseLastEqualTraced _ _ _ _ _
+        exactErasure := erase_reverseLastEqualTraced
         valuesMode := hMode
         sizeEq := rfl }
   · let count := neq + 1
@@ -86,8 +89,8 @@ theorem reverseLastEqualTraced_safe
         traceSafe := by
           simp only [reverseLastEqualTraced?, hzero, if_false]
           exact CountTraceSafe.map _ _
-            (countTraceSafe_of_reverse _ _ _ _ _ hreverse)
-        exactErasure := erase_reverseLastEqualTraced _ _ _ _ _
+            ⟨hreverse.traceFuel, hreverse.noPushes, hreverse.accessesInBounds, hreverse.tempAccessesLive⟩
+        exactErasure := erase_reverseLastEqualTraced
         valuesMode := hreverse.valuesMode
         sizeEq := hreverse.sizeEq }
 

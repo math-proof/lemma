@@ -4,7 +4,7 @@ import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 import Lemma.Random.Limsup_MulInvERealLog.le.NegIn.inf.KlDivMeasure.of.IsCompact
 import Lemma.Random.LowerSemicontinuous_KlDivMeasure
 import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
-import Lemma.Random.NegInf_KlDiv.le.LiminfArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.IsOpen
+import Lemma.Random.NegInf_KlDiv.le.LiminfFun_MulInv_Log_AtTop.IsOpen
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -560,7 +560,7 @@ private lemma main
     (fun ν : ProbabilityMeasure α => klDiv (ν : Measure α) μ) := by
 -- proof
   refine ⟨⟨LowerSemicontinuous_KlDivMeasure (μ := μ)⟩,
-    fun U hU => NegInf_KlDiv.le.LiminfArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.IsOpen (μ := μ) hU,
+    fun U hU => NegInf_KlDiv.le.LiminfFun_MulInv_Log_AtTop.IsOpen (μ := μ) hU,
     fun F hF => closedBound (μ := μ) hF⟩
 
 

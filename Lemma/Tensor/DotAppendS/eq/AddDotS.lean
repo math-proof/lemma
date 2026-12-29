@@ -1,4 +1,8 @@
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 import Def.Data.Tensor.VStack
 import Lemma.Tensor.Dot.eq.TensorDotDataS
 import Lemma.Tensor.DotHstack.eq.AddDotS
@@ -54,8 +58,8 @@ private lemma vm
     apply (GetDot.eq.Sum_MulGetS.une _ _ j).trans
     rw [Fin.sum_univ_add]
     have h1 : (∑ i : Fin n, (Tensor.vstack x y)[Fin.castAdd m i] * id (α := Tensor α []) (Tensor.vstack P Q)[Fin.castAdd m i][j]) = ∑ i : Fin n, x[i] * id (α := Tensor α []) P[i][j] := by
-      apply Vector.Sum.All_Eq
-      intro i
+      apply Finset.sum_congr rfl
+      intro i _
       apply congrArg₂ (fun (a b : Tensor α []) => id (α := Tensor α []) a * b)
       ·
         simpa [GetElem.getElem, Fin.castAdd] using GetAppend.eq.Get.of.Lt (A := x) (B := y) i.isLt
@@ -63,8 +67,8 @@ private lemma vm
         apply congrArg (fun t : Tensor α [k] => (t[j] : Tensor α []))
         simpa [GetElem.getElem, Fin.castAdd] using GetAppend.eq.Get.of.Lt (A := P) (B := Q) i.isLt
     have h2 : (∑ i : Fin m, (Tensor.vstack x y)[Fin.natAdd n i] * id (α := Tensor α []) (Tensor.vstack P Q)[Fin.natAdd n i][j]) = ∑ i : Fin m, y[i] * id (α := Tensor α []) Q[i][j] := by
-      apply Vector.Sum.All_Eq
-      intro i
+      apply Finset.sum_congr rfl
+      intro i _
       apply congrArg₂ (fun (a b : Tensor α []) => id (α := Tensor α []) a * b)
       ·
         simpa [GetElem.getElem, Fin.natAdd, Nat.add_sub_cancel_left] using GetAppend.eq.Get_Sub.of.GtAdd.Ge (A := x) (B := y) (Nat.le_add_right n (i : ℕ)) (Nat.add_lt_add_left i.isLt n)
@@ -79,4 +83,4 @@ private lemma vm
 
 
 -- created on 2026-08-23
--- updated on 2026-10-26
+-- updated on 2026-12-29

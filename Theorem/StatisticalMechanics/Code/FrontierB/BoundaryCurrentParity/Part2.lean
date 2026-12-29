@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditional
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part6
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentParity
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentParity.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteBoundaryCurrentLaw
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParity
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParityLift
 public import Theorem.StatisticalMechanics.Code.FrontierB.FiniteCurrentConditionalPMF.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail.Part2
 public import Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentParity.Part2

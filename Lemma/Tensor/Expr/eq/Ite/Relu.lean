@@ -1,4 +1,5 @@
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 import Def.Type.Type
 import Def.Tensor.Tensor
 

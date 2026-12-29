@@ -29,19 +29,19 @@ private lemma gt_case
     omega
   have h_min_length : sₜ.length ⊓ (sₜ.length + 1 + 1) = sₜ.length := by omega
   have := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp) X Y
-  erw [Get.of.Eq.GtLength_0 (by simp [matmul_shape]) this ⟨i, by
-    rw [← Length.eq.Get_0.of.GtLength_0 (by simp [matmul_shape])]
+  erw [Get.of.Eq.GtLength_0 (by simp [List.matmul_shape]) this ⟨i, by
+    rw [← Length.eq.Get_0.of.GtLength_0 (by simp [List.matmul_shape])]
     exact GtLengthDot.of.GeLengthS (by grind) X Y i⟩]
   conv_rhs => erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp)]
   simp
-  apply SEq_Cast.of.SEq.Eq (by simp [matmul_shape, broadcast_shape])
-  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by simp [broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [broadcast_shape, matmul_shape])]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.matmul_shape, List.broadcast_shape])
+  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by simp [List.broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [List.broadcast_shape, List.matmul_shape])]
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   simp
   erw [GetTensordot.eq.Cast_MatmulGet.of.GtLengthS.fin (by simp; grind) _ _ ⟨i, by simp⟩]
   apply SEqCast.of.SEq.Eq
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs with h h h h h h h h
     ·
       omega
@@ -80,7 +80,7 @@ private lemma gt_case
     rw [Tensordot.eq.Cast_Matmul.of.GtLengthS]
     apply SEq_Cast.of.SEq.Eq
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h h h h h h h h
       ·
         omega
@@ -154,17 +154,17 @@ private lemma ndarray_gt_case
     omega
   have h_min_length : sₜ.length ⊓ (sₜ.length + 1 + 1) = sₜ.length := by omega
   have := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp) X Y
-  erw [Get.of.Eq.GtLength_0.ndarray (by simp [matmul_shape]) this ⟨i, by rw [← Length.eq.Get_0.of.GtLength_0.ndarray (by simp [matmul_shape])]; exact GtLengthDot.of.GeLengthS.ndarray (by grind) X Y i⟩]
+  erw [Get.of.Eq.GtLength_0.ndarray (by simp [List.matmul_shape]) this ⟨i, by rw [← Length.eq.Get_0.of.GtLength_0.ndarray (by simp [List.matmul_shape])]; exact GtLengthDot.of.GeLengthS.ndarray (by grind) X Y i⟩]
   conv_rhs => erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp)]
   simp
-  apply SEq_Cast.of.SEq.Eq (by simp [matmul_shape, broadcast_shape])
-  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by simp [broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [broadcast_shape, matmul_shape])]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.matmul_shape, List.broadcast_shape])
+  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by simp [List.broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [List.broadcast_shape, List.matmul_shape])]
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   simp
   erw [GetTensordot.eq.Cast_MatmulGet.of.GtLengthS.fin.ndarray (by simp; grind) _ _ ⟨i, by simp⟩]
   apply SEqCast.of.SEq.Eq
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs with h h h h h h h h
     ·
       omega
@@ -203,7 +203,7 @@ private lemma ndarray_gt_case
     rw [Tensordot.eq.Cast_Matmul.of.GtLengthS.ndarray]
     apply SEq_Cast.of.SEq.Eq
     ·
-      simp [broadcast_shape]
+      simp [List.broadcast_shape]
       split_ifs with h h h h h h h h
       ·
         omega
@@ -272,20 +272,20 @@ private lemma eq_case
     omega
   have h_min_length : sₜ.length ⊓ (sₜ.length + 1 + 1) = sₜ.length := by omega
   have := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp) X Y
-  erw [Get.of.Eq.GtLength_0 (by simp [matmul_shape]) this ⟨i, by
-    rw [← Length.eq.Get_0.of.GtLength_0 (by simp [matmul_shape])]
+  erw [Get.of.Eq.GtLength_0 (by simp [List.matmul_shape]) this ⟨i, by
+    rw [← Length.eq.Get_0.of.GtLength_0 (by simp [List.matmul_shape])]
     exact GtLengthDot.of.GeLengthS (by grind) X Y i⟩]
   conv_rhs => erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by simp) (by simp)]
   simp
-  apply SEq_Cast.of.SEq.Eq (by simp [matmul_shape, broadcast_shape])
-  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by simp [broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [broadcast_shape, matmul_shape])]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.matmul_shape, List.broadcast_shape])
+  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by simp [List.broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [List.broadcast_shape, List.matmul_shape])]
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   simp
   have h_s : sₜ.length = s'ₜ.length + 1 := h_eq
   erw [GetTensordot.eq.Cast_MatmulGet.of.GtLengthS.fin (by simp; grind) _ _ ⟨i, by simp⟩]
   apply SEqCast.of.SEq.Eq
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs with h h h h h h h h
     ·
       omega
@@ -358,18 +358,18 @@ private lemma ndarray_eq_case
     omega
   have h_min_length : sₜ.length ⊓ (sₜ.length + 1 + 1) = sₜ.length := by omega
   have := Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp) X Y
-  erw [Get.of.Eq.GtLength_0.ndarray (by simp [matmul_shape]) this ⟨i, by rw [← Length.eq.Get_0.of.GtLength_0.ndarray (by simp [matmul_shape])]; exact GtLengthDot.of.GeLengthS.ndarray (by grind) X Y i⟩]
+  erw [Get.of.Eq.GtLength_0.ndarray (by simp [List.matmul_shape]) this ⟨i, by rw [← Length.eq.Get_0.of.GtLength_0.ndarray (by simp [List.matmul_shape])]; exact GtLengthDot.of.GeLengthS.ndarray (by grind) X Y i⟩]
   conv_rhs => erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2.ndarray (by simp) (by simp)]
   simp
-  apply SEq_Cast.of.SEq.Eq (by simp [matmul_shape, broadcast_shape])
-  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by simp [broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [broadcast_shape, matmul_shape])]
-  apply SEqCast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.matmul_shape, List.broadcast_shape])
+  rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by simp [List.broadcast_shape]; split_ifs <;> simp_all⟩) (by simp) (by simp [List.broadcast_shape, List.matmul_shape])]
+  apply SEqCast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   simp
   have h_s : sₜ.length = s'ₜ.length + 1 := h_eq
   erw [GetTensordot.eq.Cast_MatmulGet.of.GtLengthS.fin.ndarray (by simp; grind) _ _ ⟨i, by simp⟩]
   apply SEqCast.of.SEq.Eq
   ·
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     split_ifs with h h h h h h h h
     ·
       omega

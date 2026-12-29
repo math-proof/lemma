@@ -17,7 +17,6 @@ namespace CPythonListsort
 /--
 [PendingRunsCover.singleton_geometry](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeForceCollapsePreservation.lean)
 -/
-@[path]
 public lemma PendingRunsCover.singleton_geometry
   {cursor limit : Nat}
   {run : PendingRun}
@@ -41,7 +40,6 @@ an initially nonempty stack therefore stops with exactly one run.
 The lemma makes no claim that a successful, non-fuel-exhausted result
 exists.
 -/
-@[path]
 private theorem mergeForceCollapseLoop_preserves_pendingLayout
   (fuel : Nat) (state : MergeState κ ν) (scanned : Nat)
   (result : MergeForceCollapseResult κ ν)
@@ -135,7 +133,6 @@ namespace CPythonListsort
 /--
 [mergeForceCollapse_preserves_pendingLayout](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/MergeForceCollapsePreservation.lean)
 -/
-@[path]
 public lemma mergeForceCollapse_preserves_pendingLayout
   {κ : Type u}
   {ν : Type v}

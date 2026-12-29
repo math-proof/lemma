@@ -1,2 +1,5 @@
 # Local append-only rename map from scripts/lemmaMove.js
 lemmaMove.tsv
+
+# Local Node.js tests
+*.test.js

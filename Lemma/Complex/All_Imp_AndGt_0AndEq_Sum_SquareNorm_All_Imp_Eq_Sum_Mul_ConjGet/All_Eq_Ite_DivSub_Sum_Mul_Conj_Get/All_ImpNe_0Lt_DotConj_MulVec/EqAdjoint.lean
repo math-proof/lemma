@@ -2,7 +2,7 @@ import Lemma.Matrix.All_Eq_0_And_All_Gt_0_And_Eq_Mul.of.IsCholeskyRec.PosDef
 import Mathlib.Analysis.RCLike.Sqrt
 import Notation.Algebra.Power
 import Notation.Analysis.Complex.Star
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped ComplexOrder
 
@@ -10,7 +10,7 @@ open scoped ComplexOrder
 @[path]
 private lemma main
   {n t : ℕ}
-  {A L : ℂ ^ [n, n]}
+  {A L : ℂ ^ (n × n)}
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin n → ℂ, x ≠ 0 → 0 < ~x ⬝ᵥ A *ᵥ x)

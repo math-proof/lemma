@@ -25,6 +25,8 @@ Note that as the Chapter 3 set theory has been deprecated, we will not re-use re
 
 namespace Chapter8
 
-instance EqualCard.instSetoid : Setoid Type := ⟨ EqualCard, ⟨ refl, symm, trans ⟩ ⟩
+instance EqualCard.instSetoid : Setoid Type where
+  r := EqualCard
+  iseqv := ⟨EqualCard.refl, EqualCard.symm, EqualCard.trans⟩
 
 end Chapter8

@@ -1,5 +1,8 @@
 module
 
+public import Def.ListNat.Type
+public import Structure.Torch.Tensor.FunctionSize
+public import Structure.Tensor.FunctionFinProd
 public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
 public import Instance.Data.Vector.Vector
@@ -63,7 +66,3 @@ print(X)
 -/
 structure Tensor (α : Type _) (shape : List ℕ) where
   data : List.Vector α shape.prod
-
-structure NDArray (α : Type _) (shape : List ℕ) where
-  data : Fin shape.prod → α
-

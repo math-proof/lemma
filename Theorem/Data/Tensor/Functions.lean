@@ -9,7 +9,9 @@ public import Instance.Data.Tensor.Log
 public import Def.Data.Tensor.Utils
 public import Instance.Data.Tensor.Tensor
 public import Def.Data.Tensor.Shape
-public import Def.Data.Tensor.Sum
+public import Def.Data.Vector.Basic.Part2
+public import Init.Data.List.Nat.Prod
+public import Def.Tensor.Tensor_EraseIdx.Nat
 public import Def.Data.Tensor.Mean
 public import Def.Data.Tensor.Bmm
 public import Def.Data.Tensor.Prod
@@ -26,7 +28,8 @@ public import Def.Data.Tensor.Inv
 public import Def.Data.Tensor.Det
 public import Def.Data.Tensor.Softmax
 public import Def.Data.Tensor.Sigmoid
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 public import Def.Type.Type
 public import Def.Tensor.Tensor
 public import Def.Data.Tensor.Select
@@ -34,8 +37,7 @@ public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.Aminmax
 public import Def.Data.Tensor.Min
 public import Def.Data.Tensor.Max
-public import Def.Data.Tensor.Argmin
-public import Def.Data.Tensor.Argmax
+public import Def.Tensor.TensorFin_EraseIdx.FinLength
 public import Instance.Data.Tensor.IsClose
 
 

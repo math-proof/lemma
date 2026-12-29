@@ -20,7 +20,7 @@ private lemma main
   (i : Fin s[0]) :
 -- imply
   let Xi : Tensor α (s.tail ++ [m, n]) := cast (by grind) (X[i]'(GtLength.of.GtLength (by simpa) X ⟨i, by grind⟩ (j := 2)))
-  have h_i := GtLength.of.GtLength (by grind [broadcast_shape]) (X.tensordot Y (s' := [])) ⟨i, by grind [broadcast_shape]⟩ (j := 2)
+  have h_i := GtLength.of.GtLength (by grind [List.broadcast_shape]) (X.tensordot Y (s' := [])) ⟨i, by grind [List.broadcast_shape]⟩ (j := 2)
   (X.tensordot Y)[i] ≃ Xi.matmul (Y.reshape (s.tail ++ [n, k]) (by simp)) (by grind) := by
 -- proof
   intro Xi
@@ -51,7 +51,7 @@ private lemma ndarray
   (i : Fin s[0]) :
 -- imply
   let Xi : NDArray α (s.tail ++ [m, n]) := cast (by grind) (X[i]'(GtLength.of.GtLength.ndarray (by simpa) X ⟨i, by grind⟩ (j := 2)))
-  have := GtLength.of.GtLength.ndarray (by grind [broadcast_shape]) (X.tensordot Y (s' := [])) ⟨i, by grind [broadcast_shape]⟩ (j := 2)
+  have := GtLength.of.GtLength.ndarray (by grind [List.broadcast_shape]) (X.tensordot Y (s' := [])) ⟨i, by grind [List.broadcast_shape]⟩ (j := 2)
   (X.tensordot Y)[i] ≃ Xi.matmul (Y.reshape (s.tail ++ [n, k]) (by simp)) (by grind) := by
 -- proof
   intro Xi

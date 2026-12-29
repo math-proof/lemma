@@ -1,16 +1,16 @@
 import Mathlib
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 open scoped InnerProductSpace
 open InnerProductSpace
 
 
 private lemma helper_main
-  {n : ℕ} {A : ℝ ^ [n, n]}
+  {n : ℕ} {A : ℝ ^ (n × n)}
 -- given
   (h₀ : A.det ≠ 0) :
 -- imply
-  ∃ b o : ℝ ^ [n, n],
+  ∃ b o : ℝ ^ (n × n),
     (∀ i j : Fin n, j < i → b i j = 0) ∧ (∀ i : Fin n, b i i > 0) ∧
     (∀ i j : Fin n, ∑ a : Fin n, o a i * o a j = if i = j then 1 else 0) ∧ A = b * o := by
 -- proof
@@ -30,8 +30,8 @@ private lemma helper_main
     have := gramSchmidtNormed_unit_length (𝕜 := ℝ) i hli
     rw [h0, norm_zero] at this
     exact zero_ne_one this
-  let o : ℝ ^ [n, n] := fun j c => U (Fin.rev j) c
-  let b : ℝ ^ [n, n] := fun i j => ⟪f (Fin.rev i), U (Fin.rev j)⟫_ℝ
+  let o : ℝ ^ (n × n) := fun j c => U (Fin.rev j) c
+  let b : ℝ ^ (n × n) := fun i j => ⟪f (Fin.rev i), U (Fin.rev j)⟫_ℝ
   have hinner : ∀ x y : EuclideanSpace ℝ (Fin n), ⟪x, y⟫_ℝ = ∑ c, x c * y c := fun x y => by
     rw [PiLp.inner_apply]
     exact Finset.sum_congr rfl fun c _ => by simp [mul_comm]
@@ -87,11 +87,11 @@ private lemma helper_main
 @[path]
 private lemma main
   {n : ℕ}
-  {A : ℝ ^ [n, n]}
+  {A : ℝ ^ (n × n)}
 -- given
   (h₀ : A.det ≠ 0) :
 -- imply
-  ∃ b o : ℝ ^ [n, n],
+  ∃ b o : ℝ ^ (n × n),
       (∀ i j : Fin n, j < i → b i j = 0) ∧ (∀ i : Fin n, b i i > 0) ∧
       (∀ i j : Fin n, ∑ a : Fin n, o a i * o a j = if i = j then 1 else 0) ∧ A = b * o :=
 -- proof

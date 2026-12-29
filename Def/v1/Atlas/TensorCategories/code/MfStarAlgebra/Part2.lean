@@ -10,7 +10,7 @@ set_option linter.unusedSimpArgs false
 open Finset Complex
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MfStarAlgebra.lean -/
 /-
@@ -39,8 +39,24 @@ noncomputable def algebraMapRingHom : ℂ →+* MfGrRingOfC R where
     change (if k ∈ R.I₀ then x * y else 0) =
          (R.mfGrMulC (fun k => if k ∈ R.I₀ then x else 0)
                    (fun k => if k ∈ R.I₀ then y else 0)) k
-    rw [R.mfGrMulC_scalar_left, R.mfGrMulC_one_left]
-    split <;> simp_all
+    unfold mfGrMulC
+    dsimp only
+    have hsum : ∀ j : ι, (∑ i ∈ R.I₀, (R.N i j k : ℂ)) = if j = k then 1 else 0 := by
+      intro j
+      exact_mod_cast R.sum_I₀_mul_left j k
+    have hterm : ∀ i j : ι,
+        (if i ∈ R.I₀ then x else 0) * (if j ∈ R.I₀ then y else 0) * (R.N i j k : ℂ) =
+          if j ∈ R.I₀ then if i ∈ R.I₀ then (x * y) * (R.N i j k : ℂ) else 0 else 0 := by
+      intro i j
+      by_cases hi : i ∈ R.I₀ <;> by_cases hj : j ∈ R.I₀ <;>
+        simp [hi, hj, mul_assoc, mul_comm, mul_left_comm]
+    simp_rw [hterm]
+    simp_rw [Finset.sum_ite_mem_eq R.I₀]
+    rw [Finset.sum_comm]
+    simp_rw [Finset.sum_ite_mem_eq R.I₀]
+    simp_rw [← Finset.mul_sum]
+    simp_rw [hsum]
+    by_cases hk : k ∈ R.I₀ <;> simp [hk]
   map_zero' := by ext k; simp
   map_add' x y := by
     ext k; change (if k ∈ R.I₀ then x + y else 0) =

@@ -42,7 +42,7 @@ private lemma main
   [NeZero (d : ℕ)] [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n : ℕ}
 -- given
-  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) d).sum₁) :
+  (h_sum : 0 < ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d).sum₁) :
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l + 1) ⊔ ((i : ℤ) - l + 1) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u)

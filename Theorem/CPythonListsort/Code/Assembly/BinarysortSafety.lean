@@ -1,5 +1,8 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/BinarysortSafety.lean -/
 module
+import all Lemma.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
+public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.Binarysort.Part3
@@ -27,6 +30,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 
@@ -49,13 +53,57 @@ theorem bind (current : TraceResult α) (next : α → TraceResult β)
   | some value =>
       have hfollowing := hnext value
       constructor
-      · simp [TraceResult.trace_bind, hresult, hcurrent.fuel,
+      · simp [TraceResult.trace_bind, hresult, AccessTrace.compose, hcurrent.fuel,
           hfollowing.fuel]
       · simp [TraceResult.trace_bind, hresult, AccessTrace.compose,
           hcurrent.noPushes, hfollowing.noPushes]
       · rw [TraceResult.trace_bind, hresult,
           AccessTrace.tempPayloadAccessesLive_compose]
         exact ⟨hcurrent.tempLive, hfollowing.tempLive⟩
+
+private lemma pure (value : α) :
+  BinarysortTraceMetadata (TraceResult.pure value) :=
+⟨rfl, rfl, AccessTrace.tempPayloadAccessesLive_empty⟩
+
+private lemma keysRead (slice : SortSlice κ ν) (index : Int) :
+  BinarysortTraceMetadata (TraceResult.sortSliceKeysRead? slice index) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceKeysRead, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceKeysRead, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceKeysRead,
+    AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+    AccessEvent.TempPayloadLive]
+
+private lemma valuesRead (slice : SortSlice κ ν) (index : Int) :
+  BinarysortTraceMetadata (TraceResult.sortSliceValuesRead? slice index) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceValuesRead, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceValuesRead, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceValuesRead,
+    AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+    AccessEvent.TempPayloadLive]
+
+private lemma keysWrite (slice : SortSlice κ ν) (index : Int)
+  (entry : SortSliceEntry κ ν) :
+  BinarysortTraceMetadata
+    (TraceResult.sortSliceKeysWrite? slice index entry) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceKeysWrite, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceKeysWrite, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceKeysWrite,
+    AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+    AccessEvent.TempPayloadLive]
+
+private lemma valuesWrite (slice : SortSlice κ ν) (index : Int)
+  (entry : SortSliceEntry κ ν) :
+  BinarysortTraceMetadata
+    (TraceResult.sortSliceValuesWrite? slice index entry) := by
+  constructor
+  · simp [TraceResult.trace_sortSliceValuesWrite, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceValuesWrite, AccessTrace.singletonAccess]
+  · simp [TraceResult.trace_sortSliceValuesWrite,
+    AccessTrace.tempPayloadAccessesLive, AccessTrace.singletonAccess,
+    AccessEvent.TempPayloadLive]
 
 theorem copyKeys (destination source : SortSlice κ ν)
     (dst src : Int) :

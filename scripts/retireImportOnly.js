@@ -2,7 +2,7 @@
  * each direct importer sequentially, rolling back the edit on failure.
  * --allow-existing-errors applies with strict source and baseline caller checks.
  * --no-build applies the same checked edits without invoking Lake.
- * node scripts/retireImportOnly.js [--dry-run|--build|--no-build|--allow-existing-errors|--batch-baseline] (Class|Abbrev|Structure)/path/File.lean
+ * node scripts/retireImportOnly.js [--dry-run|--build|--no-build|--allow-existing-errors|--batch-baseline] (Class|Abbrev|Structure|Syntax)/path/File.lean
  */
 import { baselineCheck, batchBaselineCheck, applyMoveEdits } from './moveVerification.js';
 import fs from 'node:fs';
@@ -25,8 +25,8 @@ export function retireImportOnly(file, { build = false, noBuild = false, allowEx
   if (build && noBuild) throw Error('Choose either --build or --no-build');
   const abs = fs.realpathSync(file);
   const rel = path.relative(REPO_ROOT, abs).split(path.sep).join('/');
-  if (!/^(?:Class|Abbrev|Structure)\/[^.]+\.lean$/u.test(rel) || abs !== path.resolve(file))
-    throw Error('Expected a Class/, Abbrev/ or Structure/ Lean source inside the repository');
+  if (!/^(?:Class|Abbrev|Structure|Syntax)\/[^.]+\.lean$/u.test(rel) || abs !== path.resolve(file))
+    throw Error('Expected a Class/, Abbrev/, Structure/ or Syntax/ Lean source inside the repository');
   const source = fs.readFileSync(abs, 'utf8');
   const module = rel.slice(0, -5).replaceAll('/', '.');
   const edits = planImportOnly(module, source);
@@ -54,7 +54,7 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
     const files = args.filter(s => !s.startsWith('--'));
     const batchBaseline = args.includes('--batch-baseline');
     if (files.length !== 1 || args.length > 2 || args.some(s => s.startsWith('--') && !['--build', '--dry-run', '--no-build', '--allow-existing-errors', '--batch-baseline'].includes(s)))
-      throw Error('Usage: node scripts/retireImportOnly.js [--dry-run|--build|--no-build|--allow-existing-errors|--batch-baseline] (Class|Abbrev|Structure)/path/File.lean');
+      throw Error('Usage: node scripts/retireImportOnly.js [--dry-run|--build|--no-build|--allow-existing-errors|--batch-baseline] (Class|Abbrev|Structure|Syntax)/path/File.lean');
     const allowExistingErrors = args.includes('--allow-existing-errors');
     const build = batchBaseline || allowExistingErrors || args.includes('--build');
     const noBuild = args.includes('--no-build');

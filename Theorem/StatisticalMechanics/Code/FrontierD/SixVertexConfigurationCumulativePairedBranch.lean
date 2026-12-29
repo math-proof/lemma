@@ -1,7 +1,7 @@
 module
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationCumulativePairedBranch
 public import Theorem.StatisticalMechanics.Code.FrontierD.FiniteBidegreeCumulativeHall.Part4
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationCumulativePairedBranch.Part2
+public import Abbrev.FrontierD.Type.LtVal_Width.Lt0Val.FinAddWidth_1.EvenTorus
 
 
 public section

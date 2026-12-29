@@ -29,14 +29,3 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-noncomputable section
-
-namespace PoincareDualityCompact
-
-open CategoryTheory
-
-theorem) asserts that this map is an *isomorphism*; here we record only
-its definition. -/
-
-end PoincareDualityCompact
-end

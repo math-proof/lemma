@@ -2,7 +2,7 @@ module
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part5
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10
-public import Instance.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part2
+public import Instance.DecidablePred.TriHexPlanarFiniteBoundary
 open Finset
 
 

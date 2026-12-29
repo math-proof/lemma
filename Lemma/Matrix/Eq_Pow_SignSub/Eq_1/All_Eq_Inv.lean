@@ -1,5 +1,8 @@
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Theorem.Matrix.EqGet.Type
 import Instance.LinearAlgebra.Matrix.SignPow
 open Matrix
@@ -10,7 +13,7 @@ open scoped Matrix
 private lemma theta_apply
   [CommRing α]
   {n d : ℕ}
-  {θ : α ^ [n, d]}
+  {θ : α ^ (n × d)}
   {τ : Fin d → α}
 -- given
   (hθ : θ = [i < n] ((i : α) • τ))
@@ -33,7 +36,7 @@ private lemma main
   [CommRing α]
   {n d : ℕ}
   {τ : Fin d → α}
-  {ℛ : (Fin d → α) → α ^ [d + d, d + d]}
+  {ℛ : (Fin d → α) → α ^ (d + d × d + d)}
 -- given
   (h : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
   (hzero : ℛ 0 = 1)
@@ -73,7 +76,7 @@ private lemma main
       have hsub : (k : ℤ) - (i : ℤ) = 0 := by omega
       simp [hsub]
     rw [hsign]
-    change _ = (1 : α ^ [d + d, d + d])
+    change _ = (1 : α ^ (d + d × d + d))
     rw [← hzero]
     apply congrArg
     funext t

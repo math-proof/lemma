@@ -8,7 +8,13 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.LocalityPrinciple
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section10.Part2
+public import Instance.PreservesMonomorphisms
+public import Instance.Mono.SubspaceChainInclusion
+public import Instance.Mono.SmallChainInclusionA
+public import Instance.Mono.FTopSES
+public import Instance.Mono.FBottomSES
+public import Instance.Epi.GTopSES
+public import Instance.Epi.GBottomSES
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 

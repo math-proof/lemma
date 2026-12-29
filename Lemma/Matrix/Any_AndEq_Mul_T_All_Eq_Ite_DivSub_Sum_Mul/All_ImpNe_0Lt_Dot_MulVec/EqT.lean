@@ -1,18 +1,18 @@
 import Lemma.Matrix.IsCholeskyRec_Mul_L.of.All_Gt_0.All_All_Eq_0
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  {A : ℝ ^ [n, n]}
+  {A : ℝ ^ (n × n)}
 -- given
   (h₀ : Aᵀ = A)
   (h₁ : ∀ x : Fin n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x)) :
 -- imply
-  ∃ L : ℝ ^ [n, n], A = L * Lᵀ ∧ ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * L j k) / L j j else if j = i then √(A i i - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) else 0 := by
+  ∃ L : ℝ ^ (n × n), A = L * Lᵀ ∧ ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * L j k) / L j j else if j = i then √(A i i - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) else 0 := by
 -- proof
   have hA : A.PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos ?_ (fun x hx => ?_)

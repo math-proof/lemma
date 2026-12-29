@@ -30,7 +30,7 @@ private lemma main
   let Y' := cast (congrArg (Tensor α) h_Y) Y
   have h_i : i < (X.matmul Y h_len).length := by
     rw [Length.eq.Get_0.of.GtLength_0 (by grind)]
-    simp [broadcast_shape]
+    simp [List.broadcast_shape]
     grind
   have : i < s[0] := by grind
   have : i < s'[0] := by grind
@@ -81,7 +81,7 @@ private lemma ndarray
   let Y' := cast (congrArg (NDArray α) h_Y) Y
   have h_i : i < (X.matmul Y h_len).length := by
     rw [Length.eq.Get_0.of.GtLength_0.ndarray (by grind) (X.matmul Y h_len)]
-    simp [broadcast_shape, h_len]
+    simp [List.broadcast_shape, h_len]
     grind
   have : i < s[0] := by grind
   have : i < s'[0] := by grind

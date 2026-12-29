@@ -1,5 +1,5 @@
 import Lemma.Measure.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.NormClip.le.Abs_R
@@ -23,7 +23,7 @@ private lemma stage_clip
   have hC : ∀ w : ℝ × 𝒮 × 𝒜, ‖clip w.1 (-R) R‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
   have e :=
-    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ y
   refine e.trans ?_
   simp only [Model.Wkd, Model.rkd, smul_eq_mul]
@@ -45,7 +45,7 @@ private lemma stage_Vkd
   have hC : ∀ w : ℝ × 𝒮 × 𝒜, ‖M.V0 R θ γ w.2.1‖ ≤ (1 - γ)⁻¹ * |R| :=
     fun w => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
   have e :=
-    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+    Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ y
   refine e.trans ?_
   change ∫ u, M.prob θ y u •
@@ -165,7 +165,7 @@ private lemma main
         (Filter.Eventually.of_forall fun y' =>
           NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y')).trans_eq (by simp)
     have e :=
-      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
+      Integral.eq.Integral_SMulProb.All_LeNorm.StronglyMeasurable
         (M := M) hTsm hTC θ y
     have e0 :
       ∫ w, M.Kf θ f 1 w ∂(M.stageK θ y) =

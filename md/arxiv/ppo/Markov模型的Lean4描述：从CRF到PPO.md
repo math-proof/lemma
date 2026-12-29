@@ -1,6 +1,6 @@
 项目工件：[math-proof/lemma](https://github.com/math-proof/lemma)
 
-CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_FunctionLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMMPi)，维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)，隐马尔可夫模型恒等式：[HMM identity](/lean/?lemma=Random.Sum_MulProbS.eq.Prob_Get_Slice.IsDiscreteHMMPi)
+CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_ImpLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMM)，维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)，隐马尔可夫模型恒等式：[HMM identity](/lean/?lemma=Random.Sum_MulProbS.eq.Prob_Get_Slice.IsDiscreteHMMPi)
 
 期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)，策略梯度定理：[REINFORCE](/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)
 
@@ -14,7 +14,7 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 # 1 引言
 
-用线性链 CRF [10][28] 做序列标注，与用 PPO [25][32][19] 做基于人类反馈的强化学习（RLHF），通常被放在不同的章节里讲。前者是监督学习：已观测的句子 \(x\) 被映射成同样长度的标签序列 \(y\)，目标是最大化 \(\log p(y\mid x)\)。后者是强化学习算法：语言模型逐个生成词元，标量奖励评判整段文本，策略用裁剪的策略梯度步更新。本文讨论两者共有什么，依据是我们在 `lemma` 库 [15] 里，用 Lean 4 [6] 和 [mathlib](https://leanprover-community.github.io/mathlib4_docs/) [16][17] 已经证明了什么。
+用线性链 CRF [10][27] 做序列标注，与用 PPO [24][31][18] 做基于人类反馈的强化学习（RLHF），通常被放在不同的章节里讲。前者是监督学习：已观测的句子 \(x\) 被映射成同样长度的标签序列 \(y\)，目标是最大化 \(\log p(y\mid x)\)。后者是强化学习算法：语言模型逐个生成词元，标量奖励评判整段文本，策略用裁剪的策略梯度步更新。本文讨论两者共有什么，依据是我们在 `lemma` 库 里，用 Lean 4 [6] 和 [mathlib](https://leanprover-community.github.io/mathlib4_docs/) [15][16] 已经证明了什么。
 
 **三个核心主题** 本文围绕三个结果组织，每个都有自己的一节和自己的 Lean 陈述。
 
@@ -28,8 +28,8 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 **贡献**
 
-1. CRF 传播（第 4、5 节）：马尔可夫分解的对数递推：[Markov logits](/lean/?lemma=Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log.crf.markov.logits) 与 隐马尔可夫模型的对数得分：[CRF logits](/lean/?lemma=Tensor.Imp.of.Eq.crf.logits)，满足 \(-\log p(y\mid x)=\log Z-\text{score}\) 的前向递推 CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_FunctionLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMMPi)，维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)，以及隐马尔可夫模型恒等式：[HMM identity](/lean/?lemma=Random.Sum_MulProbS.eq.Prob_Get_Slice.IsDiscreteHMMPi)，针对离散隐马尔可夫模型。
-2. 期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)适用于一般状态空间和动作空间。结论是轨迹测度下的几乎处处等式，马尔可夫性用条件独立表述。轨迹构造的相关引理包括相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)、历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable)（第 6 节）。
+1. CRF 传播（第 4、5 节）：马尔可夫分解的对数递推：[Markov logits](/lean/?lemma=Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log.crf.markov.logits) 与 隐马尔可夫模型的对数得分：[CRF logits](/lean/?lemma=Tensor.Imp.of.Eq.crf.logits)，满足 \(-\log p(y\mid x)=\log Z-\text{score}\) 的前向递推 CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_ImpLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMM)，维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)，以及隐马尔可夫模型恒等式：[HMM identity](/lean/?lemma=Random.Sum_MulProbS.eq.Prob_Get_Slice.IsDiscreteHMMPi)，针对离散隐马尔可夫模型。
+2. 期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)适用于一般状态空间和动作空间。结论是轨迹测度下的几乎处处等式，马尔可夫性用条件独立表述。轨迹构造的相关引理包括相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)、历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable)（第 6 节）。
 3. 对时间跨度归纳证明的策略梯度定理，截断、动作价值与 REINFORCE 三种形式（策略梯度定理：[REINFORCE](/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)）；无偏优势估计：[Unbiased advantage estimate](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob.All_DifferentiableRealFun_Prob.IsConditionalProbability.In_Ico01)；以及对精确价值函数、所有 \(\lambda\in[0,1]\) 的语言模型的GAE：[GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Get.All_Eq.LtSup_NormInfty.All_BddAbovePropertySetRangeFun.LtSup_Sum_SSupPropertySetRangeInfty.All_Differentiable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico) 及其加权平均形式（第 7 节）。
 4. 两张对比表（第 9 节）。
 
@@ -37,19 +37,19 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 # 2 相关工作
 
-**HMM、MEMM 与 CRF** 隐马尔可夫模型（HMM）[21] 是生成式的：它对联合分布 \(p(x,y)=\prod_tp(y_t\mid y_{t-1})\,p(x_t\mid y_t)\) 建模，各因子局部归一化。最大熵马尔可夫模型（MEMM）[18] 是判别式的，但仍是局部归一化，\(\prod_tp(y_t\mid y_{t-1},x)\)，并有 label bias 问题；条件随机场 [10] 用一个对整条标签序列的配分函数 \(Z(x)\) 做全局归一化，去掉了这个问题。Sutton 与 McCallum [28] 给出了标准的教程式处理，包括前向、后向与 Viterbi 递推。神经 CRF 把神经网络放在一元得分之下：Collobert 等人 [5] 用带转移得分的句子级似然训练，Huang 等人 [8]、Lample 等人 [11] 与 Ma 与 Hovy [14] 在 BiLSTM 编码器上加 CRF 层，Andor 等人 [1] 主张全局归一化的基于转移的神经网络。苏剑林在“科学空间”的博客文章给出了简明的中文推导：CRF 损失及其递归的归一化项 [27]；面向 NER 的、可替代 CRF 的基于片段的方法是 GlobalPointer [29]；更多与 CRF 相关的文章列在站点的[搜索页](https://spaces.ac.cn/search/CRF/) [30]。
+**HMM、MEMM 与 CRF** 隐马尔可夫模型（HMM）[20] 是生成式的：它对联合分布 \(p(x,y)=\prod_tp(y_t\mid y_{t-1})\,p(x_t\mid y_t)\) 建模，各因子局部归一化。最大熵马尔可夫模型（MEMM）[17] 是判别式的，但仍是局部归一化，\(\prod_tp(y_t\mid y_{t-1},x)\)，并有 label bias 问题；条件随机场 [10] 用一个对整条标签序列的配分函数 \(Z(x)\) 做全局归一化，去掉了这个问题。Sutton 与 McCallum [27] 给出了标准的教程式处理，包括前向、后向与 Viterbi 递推。神经 CRF 把神经网络放在一元得分之下：Collobert 等人 [5] 用带转移得分的句子级似然训练，Huang 等人 [8]、Lample 等人 [11] 与 Ma 与 Hovy [14] 在 BiLSTM 编码器上加 CRF 层，Andor 等人 [1] 主张全局归一化的基于转移的神经网络。苏剑林在“科学空间”的博客文章给出了简明的中文推导：CRF 损失及其递归的归一化项 [26]；面向 NER 的、可替代 CRF 的基于片段的方法是 GlobalPointer [28]；更多与 CRF 相关的文章列在站点的[搜索页](https://spaces.ac.cn/search/CRF/) [29]。
 
-**序列到序列模型与 exposure bias** 神经序列到序列模型 [31][2][36] 把 \(p(y\mid x)=\prod_tp(y_t\mid x,y_{<t})\) 分解开，训练时用真实前缀（教师强制），解码时却用自己生成的前缀；这个不匹配叫 exposure bias，对策有 scheduled sampling [3]、序列级训练 [22] 与 beam-search 优化 [38]。
+**序列到序列模型与 exposure bias** 神经序列到序列模型 [30][2][35] 把 \(p(y\mid x)=\prod_tp(y_t\mid x,y_{<t})\) 分解开，训练时用真实前缀（教师强制），解码时却用自己生成的前缀；这个不匹配叫 exposure bias，对策有 scheduled sampling [3]、序列级训练 [21] 与 beam-search 优化 [37]。
 
-**策略梯度、GAE 与 PPO** 策略梯度定理出自 Sutton 等人 [33]，似然比估计与强化基线来自 Williams [37]；Greensmith、Bartlett、Baxter [7] 把基线当作方差缩减手段做了分析。Schulman 等人 [23] 提出 GAE，当时与信赖域策略优化（TRPO）[24] 配合使用；TRPO 早于 GAE，并没有定义它。PPO [25] 用裁剪的替代目标取代信赖域约束，并用截断（有限视野）的 GAE 计算优势，即其公式 (10)–(11)。语言模型的 RLHF [32][19] 在词元上运行 PPO，使用奖励模型得分和对参考模型的 KL 惩罚，GRPO [26] 是去掉学习得到的 critic 的 PPO 变体。有限 MDP 的标准参考文献是 Puterman [20] 以及 Sutton 与 Barto [34]。
+**策略梯度、GAE 与 PPO** 策略梯度定理出自 Sutton 等人 [32]，似然比估计与强化基线来自 Williams [36]；Greensmith、Bartlett、Baxter [7] 把基线当作方差缩减手段做了分析。Schulman 等人 [22] 提出 GAE，当时与信赖域策略优化（TRPO）[23] 配合使用；TRPO 早于 GAE，并没有定义它。PPO [24] 用裁剪的替代目标取代信赖域约束，并用截断（有限视野）的 GAE 计算优势，即其公式 (10)–(11)。语言模型的 RLHF [31][18] 在词元上运行 PPO，使用奖励模型得分和对参考模型的 KL 惩罚，GRPO [25] 是去掉学习得到的 critic 的 PPO 变体。有限 MDP 的标准参考文献是 Puterman [19] 以及 Sutton 与 Barto [33]。
 
-**形式化方面** CertRL [35] 在 Coq 里形式化了值迭代与策略迭代的收敛，[Chevallier 与 Fleuriot](https://arxiv.org/abs/2112.05996) [4] 在 Isabelle/HOL 里形式化了带奖励的有限 MDP，包括 Bellman 方程、\(\gamma<1\) 时最优策略的存在性，以及值迭代与策略迭代；两者都没有涉及策略梯度。在 Lean 4 里，[TorchLean](https://github.com/lean-dojo/TorchLean) [13] 证明了关于 MDP 与 Bellman 算子的结构性和动态规划性质，并含有策略梯度与 PPO 的训练代码，但没有策略梯度定理。与第 7 节最接近的是 Zhang 的 `rl-theory-in-lean` 中的 `PolicyGradient` 模块 [rl-theory-in-lean](https://github.com/ShangtongZhang/rl-theory-in-lean/commit/2a9d01a236961b1c9bc451a8926346364fc66e7f) [39]，这是一套实验性的、主要由机器生成的开发（其提交与 AI 助手共同署名），2026 年 3 月提交，后来从该项目的 main 分支撤回，在所引用的提交处仍可访问。对有限的状态和动作空间、带有限个实参数的策略，它证明了占用测度形式
+**形式化方面** CertRL [34] 在 Coq 里形式化了值迭代与策略迭代的收敛，[Chevallier 与 Fleuriot](https://arxiv.org/abs/2112.05996) [4] 在 Isabelle/HOL 里形式化了带奖励的有限 MDP，包括 Bellman 方程、\(\gamma<1\) 时最优策略的存在性，以及值迭代与策略迭代；两者都没有涉及策略梯度。在 Lean 4 里，[TorchLean](https://github.com/lean-dojo/TorchLean) [13] 证明了关于 MDP 与 Bellman 算子的结构性和动态规划性质，并含有策略梯度与 PPO 的训练代码，但没有策略梯度定理。与第 7 节最接近的是 Zhang 的 `rl-theory-in-lean` 中的 `PolicyGradient` 模块 [rl-theory-in-lean](https://github.com/ShangtongZhang/rl-theory-in-lean/commit/2a9d01a236961b1c9bc451a8926346364fc66e7f) [38]。对有限的状态和动作空间、带有限个实参数的策略，它证明了占用测度形式
 
 \[
 \nabla_\theta J(\theta)=(1-\gamma)^{-1}\sum_{s,a}d^{\pi_\theta}(s)\,\pi_\theta(a\mid s)\,Q^{\pi_\theta}(s,a)\,\nabla_\theta\log\pi_\theta(a\mid s),
 \]
 
-方法是 Banach 不动点加 Neumann 级数，要求策略严格为正，没有轨迹、回报或优势。我们的在轨迹层面：轨迹律是 mathlib 的 `Kernel.trajMeasure` [16]（Ionescu-Tulcea 定理的实现 [9]），价值函数是条件期望，并且先沿教科书推导 [40, 第 13.2 节] 用归纳法证出精确的有限视野恒等式，再取极限。据我们所知（基于对 GitHub、arXiv 与网络的搜索），这是第一个沿教科书推导路线的 Lean 4 证明；两者只共享教科书的起点（[33] 的一步递推与对数导数技巧），我们的证明是独立完成的。我们不知道此前有关于 CRF 前向或后向递推的 Lean 4 形式化。
+方法是 Banach 不动点加 Neumann 级数，要求策略严格为正，没有轨迹、回报或优势。我们的在轨迹层面：轨迹律是 mathlib 的 `Kernel.trajMeasure` [15]（Ionescu-Tulcea 定理的实现 [9]），价值函数是条件期望，并且先沿教科书推导 [40, 第 13.2 节] 用归纳法证出精确的有限视野恒等式，再取极限。据我们所知（基于对 GitHub、arXiv 与网络的搜索），这是第一个沿教科书推导路线的 Lean 4 证明；两者只共享教科书的起点（[32] 的一步递推与对数导数技巧），我们的证明是独立完成的。我们不知道此前有关于 CRF 前向或后向递推的 Lean 4 形式化。
 
 # 3 Lean 记号简述
 
@@ -67,7 +67,7 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 **颜色** lemma.cn 的渲染器把每条陈述排成 LaTeX，并按概率角色给标识符上色：{\color{red}红色}是随机变量（样本空间上的函数、\(\mathbb E\) 绑定式里被积掉的变量、\(\mathbb P\) 事件里 `=` 左边的变量），{\color{magenta}品红}是随机自变量（作为函数自变量的随机变量，使整个表达式本身是随机的），黑色是观测值。我们沿用这一约定：\({\color{red}s}_t,{\color{red}a}_t,{\color{red}r}_t\) 是红色，\(s_t,a_t,x,u,y\) 是取值。
 
-**零概率事件与极限** 由于 \(\mu[\,\cdot\mid B]=\mu(B)^{-1}\mu|_B\) 在 \(\mu(B)=0\) 时是零测度，在不可达状态上的条件期望是 \(0\)；因此关于价值函数的假设限制在**可达**取值 \(s_t\)，即 \(\mathbb P_\theta({\color{red}s}_t=s_t)\ne0\) 的那些。无穷和是 Lean 的 `tsum`（可和族的和，否则为 \(0\)），每个极限都是显式的 `Filter.Tendsto` 陈述。我们陈述的唯一极限引理如下，用于截断策略梯度的余项（第 7 节）。
+**零概率事件与极限** 对事件 \(B\)，若 \(\mu(B)=0\)，则 Lean 中的条件测度 \(\mu[\,\cdot\mid B]=\mu(B)^{-1}\mu|_B\) 是零测度，对它积分得到 \(0\)。给定随机变量的条件期望则只在几乎处处相等的意义下唯一。第 6 节的 Bellman 方程采用后一种表述。无穷和是 Lean 的 `tsum`（可和族的和，否则为 \(0\)），每个极限都是显式的 `Filter.Tendsto` 陈述。我们陈述的唯一极限引理如下，用于截断策略梯度的余项（第 7 节）。
 
 **引理 3.1（有界序列的折扣极限：[Discounted limit](/lean/?lemma=Real.Eq_0.Lim.of.LtAbs.GtInftySup)）** 设 \(\gamma\in\mathbb R\)，\(x:\mathbb N\to\mathbb R\)，\(|\gamma|<1\) 且 \(\{|x_n|:n\in\mathbb N\}\) 有上界。则
 
@@ -87,7 +87,7 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 - 联合独立推出条件独立：[Joint independence implies conditional independence](/lean/?lemma=Random.CondIndep.Indep_Joint.Measurable.Measurable.Measurable)：若 \(x\perp(y,z)\)，则 \(x\perp y\mid z\)。
 - 条件独立与独立推出联合独立：[Conditional independence and independence imply joint independence](/lean/?lemma=Random.Indep_Joint.Indep.CondIndep.Measurable.Measurable.Measurable)：若 \(z\perp x\mid y\) 且 \(z\perp y\)，则 \(z\perp(x,y)\)。
-- 条件独立下的条件概率等式：[Conditional probability under conditional independence](/lean/?lemma=Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable)：若 \(x\perp y\mid z\)，则在参考测度几乎处处，只要 \(\mathbb P(y,z)\ne0\)，就有 \(\mathbb P(x\mid y,z)=\mathbb P(x\mid z)\)；这就是条件形式的马尔可夫性。
+- 条件独立下的条件概率等式：[Conditional probability under conditional independence](/lean/?lemma=Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable)：若 \(x\perp y\mid z\)，则在参考测度几乎处处，只要 \(\mathbb P(y,z)\ne0\)，就有 \(\mathbb P(x\mid y,z)=\mathbb P(x\mid z)\)；这就是条件形式的马尔可夫性。
 
 把联合概率逐个变量分解的链式法则，是离散引理 条件概率链式法则：[Conditional probability chain rule](/lean/?lemma=Random.ProbCond.eq.Mul.ProbCond)：对值域可数、参考测度为计数测度的变量，\(\mathbb P(x\wedge y\mid z)=\mathbb P(x\mid z)\,\mathbb P(y\mid x\wedge z)\)。它是两变量、逐点的，并化归为条件独立的测度形式 条件独立的测度乘积等式：[Conditional independence product identity](/lean/?lemma=Random.Mul.CondIndep.Measurable.Measurable.Measurable)，\(\mathbb P(x{=}u,y{=}v,z{=}w)\,\mathbb P(z{=}w)=\mathbb P(x{=}u,z{=}w)\,\mathbb P(y{=}v,z{=}w)\)（由上面第三条引理得到，无需非零假设），以及把 \(\mathbb P(x\mid y)\) 等同于测度之比的 条件概率的测度比值：[Conditional probability as a measure ratio](/lean/?lemma=Random.Prob_Cond.eq.Div.SinglePSpacePi)。
 
@@ -114,13 +114,13 @@ s_t(ys)&=\log\mathbb P(y_0=ys_0)+\sum_{i=1}^{t}G(ys_i,ys_{i-1})+\sum_{i=0}^{t}e_
 \end{aligned}
 \]
 
-第二行就是教科书上线性链 CRF 的得分：一元（发射）项与二元（转移）项之和。它恰是第 4 节的**马尔可夫乘积的对数是逐步项之和**这一性质；神经 CRF [8][11][14] 把 \(e_t\) 换成网络输出、把 \(G\) 当作自由矩阵，苏剑林的推导 [27][27] 也从同一个加性形式出发。
+第二行就是教科书上线性链 CRF 的得分：一元（发射）项与二元（转移）项之和。它恰是第 4 节的**马尔可夫乘积的对数是逐步项之和**这一性质；神经 CRF [8][11][14] 把 \(e_t\) 换成网络输出、把 \(G\) 当作自由矩阵，苏剑林的推导 [26][26] 也从同一个加性形式出发。
 
 ## 5.2 CRF 损失函数
 
 设 \(\mathcal Y\) 有限、含 \(k\) 个元素，固定长度 \(m+1\)，令 \(z_t(a)=\sum_{ys\in\mathcal Y^{t+1},\;ys_t=a}e^{s_t(ys)}\)，\(\alpha_t(a)=\log z_t(a)\)。
 
-**定理 5.3（CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_FunctionLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMMPi)）** 在定理 5.2 的假设下（前缀概率为正），
+**定理 5.3（CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_ImpLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMM)）** 在定理 5.2 的假设下（前缀概率为正），
 
 \[
 \alpha_{t+1}(a)=\log\sum_{b\in\mathcal Y}\exp\bigl(\alpha_t(b)+G(a,b)\bigr)+e_{t+1}(a),
@@ -145,11 +145,11 @@ v_{t+1}(a)&=e_{t+1}(a)+\max_{b\in\mathcal Y}\bigl(v_t(b)+G(a,b)\bigr),\\
 \end{aligned}
 \]
 
-只算出了最大**值**；没有 argmax 也没有回溯指针，所以解码出的序列本身没有形式化。苏剑林 [27] 读出了同样的两个递推，分别用于训练与预测。
+只算出了最大**值**；没有 argmax 也没有回溯指针，所以解码出的序列本身没有形式化。苏剑林 [26] 读出了同样的两个递推，分别用于训练与预测。
 
 ## 5.4 HMM 对 CRF：陈述说了什么、没说什么
 
-**HMM** 隐马尔可夫模型 [21] 是**生成式**、**局部归一化**的：
+**HMM** 隐马尔可夫模型 [20] 是**生成式**、**局部归一化**的：
 
 \[
 p(x,y)=\prod_{t}p(y_t\mid y_{t-1})\,p(x_t\mid y_t),\qquad Z=1,
@@ -157,7 +157,7 @@ p(x,y)=\prod_{t}p(y_t\mid y_{t-1})\,p(x_t\mid y_t),\qquad Z=1,
 
 每个因子在自己的变量上都是概率分布。
 
-**线性链 CRF** 线性链 CRF [10][28] 是**判别式**、**全局归一化**的：
+**线性链 CRF** 线性链 CRF [10][27] 是**判别式**、**全局归一化**的：
 
 \[
 p(y\mid x)=\frac1{Z(x)}\prod_{t}\psi_t(y_{t-1},y_t,x),\qquad Z(x)=\sum_{y'\in\mathcal Y^{n}}\prod_t\psi_t(y'_{t-1},y'_t,x),
@@ -177,31 +177,31 @@ p(y\mid x)=\frac1{Z(x)}\prod_{t}\psi_t(y_{t-1},y_t,x),\qquad Z(x)=\sum_{y'\in\ma
 
 有限维边缘分布具有马尔可夫乘积的形状 \(\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)\,T(s_{t+1}\mid s_t,a_t)\,R(\cdot\mid s_t,a_t)\)。它的对数是逐步项之和，而转移与奖励因子不依赖于 \(\theta\)，所以**轨迹的得分是各个动作得分之和**，\(\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\)。这是定理 5.2 中 CRF 得分在 MDP 里的对应物；Lean 只通过下面的期望引理 `E_score` 用到它。
 
-**这里马尔可夫性是定理** \(\mathbb P_\theta\) 的马尔可夫性不是假设，而是由构造证出来的。轨迹引理包括 相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)：\((\omega_t,\omega_{t+1})\) 的分布是 \(\omega_t\) 的分布与核 \(K_\theta\) 的复合；以及 历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable)：对有界可测的 \(\varphi\)，
+**这里马尔可夫性是定理** \(\mathbb P_\theta\) 的马尔可夫性不是假设，而是由构造证出来的。轨迹引理包括 相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)：\((\omega_t,\omega_{t+1})\) 的分布是 \(\omega_t\) 的分布与核 \(K_\theta\) 的复合；以及 历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable)：对有界可测的 \(\varphi\)，
 
 \[
 \mathbb E\bigl[\varphi(h_n,\omega_{n+1})\bigr]=\int\Bigl(\int\varphi(h,z)\,dK_\theta(\mathrm{last}\,h)(z)\Bigr)\,d\,\mathrm{law}(h_n)(h),
 \]
 
-其中 \(h_n=(\omega_0,\dots,\omega_n)\) 是历史，\(\mathrm{last}\,h\) 是它的最后一个阶段；下面还用到它们的迭代版本（历史乘积期望的单步公式：[One-step history expectation](/lean/?lemma=Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable)、历史乘积期望的迭代公式：[Iterated history expectation](/lean/?lemma=Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable)）。状态与动作的联合律分解为 \(\mathbb P(s_t=x,a_t=u)=\mathbb P(s_t=x)\,\pi_\theta(u\mid x)\)（联合概率分解：[Joint probability factorization](/lean/?lemma=Random.ProbJoint.eq.Mul_Prob_Pr)）。
+其中 \(h_n=(\omega_0,\dots,\omega_n)\) 是历史，\(\mathrm{last}\,h\) 是它的最后一个阶段；下面还用到它们的迭代版本（历史乘积期望的单步公式：[One-step history expectation](/lean/?lemma=Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable)、历史乘积期望的迭代公式：[Iterated history expectation](/lean/?lemma=Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable)）。状态与动作的联合律分解为 \(\mathbb P(s_t=x,a_t=u)=\mathbb P(s_t=x)\,\pi_\theta(u\mid x)\)（联合概率分解：[Joint probability factorization](/lean/?lemma=Random.ProbJoint.eq.Mul_Prob_Pr)）。
 
 ## 6.2 价值函数与 Bellman 方程
 
-对 \(\gamma\in[0,1)\)，从 \(t\) 起的折扣回报是 \(G_t=\sum_k{}'\,\gamma^k{\color{red}r}_{t+k}\)，\(V_t^\theta(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)，\(Q_t^\theta(s_t,a_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。目标函数是 \(J(\theta)=\mathbb E_\theta[\sum_t{}'\,\gamma^t{\color{red}r}_t]=\sum_t{}'\,\gamma^t\mathbb E_\theta[{\color{red}r}_t]\)。轨迹引理证明了：在可达状态上 \(V_t^\theta\) 等于一个与时间无关的闭式（价值函数的折扣级数：[Discounted value series](/lean/?lemma=Random.V.eq.TSum_MulPowWRc.of.Ne0Real_Preimage.In_Ico)），\(|V_t|,|Q_t|\le(1-\gamma)^{-1}R_{\max}\)，并且对可微且梯度一致有界的策略，\(J\) 是 Fréchet 可微的。我们始终假设：(D) \(\gamma\in[0,1)\)；(P1) \(\theta\mapsto\pi_\theta(u\mid x)\) 可微；(P2) \(\sup_{\theta,x,u}\|\nabla_\theta\pi_\theta(u\mid x)\|<\infty\)。对 \(V_t\) 与 \(\nabla V_t\) 的界是推出来的，不是假设。
+对 \(\gamma\in[0,1)\)，从 \(t\) 起的折扣回报是 \(G_t=\sum_k{}'\,\gamma^k{\color{red}r}_{t+k}\)，\(V_t^\theta({\color{magenta}s}_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)，\(Q_t^\theta({\color{magenta}s}_t,{\color{magenta}a}_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。目标函数是 \(J(\theta)=\mathbb E_\theta[\sum_t{}'\,\gamma^t{\color{red}r}_t]=\sum_t{}'\,\gamma^t\mathbb E_\theta[{\color{red}r}_t]\)。轨迹引理证明了：在可达状态上 \(V_t^\theta\) 等于一个与时间无关的闭式（价值函数的折扣级数：[Discounted value series](/lean/?lemma=Random.V.eq.TSum_MulPowWRc.of.Ne0Real_Preimage.In_Ico)），\(|V_t|,|Q_t|\le(1-\gamma)^{-1}R_{\max}\)，并且对可微且梯度一致有界的策略，\(J\) 是 Fréchet 可微的。我们始终假设：(D) \(\gamma\in[0,1)\)；(P1) \(\theta\mapsto\pi_\theta(u\mid x)\) 可微；(P2) \(\sup_{\theta,x,u}\|\nabla_\theta\pi_\theta(u\mid x)\|<\infty\)。对 \(V_t\) 与 \(\nabla V_t\) 的界是推出来的，不是假设。
 
-**定理 6.2（期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)）** 设 (D) 成立，\(V\)、\(Q\) 满足 \(V_t(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)、\(Q_t(s_t,a_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。则
+**定理 6.2（期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)）** 设折扣因子 \(\gamma\in[0,1)\)，样本空间为标准 Borel 空间，状态空间和动作空间为一般可测空间。各时刻的状态、动作和奖励联合可测，奖励一致有界。固定时刻 \(t\)。给定下一状态 \({\color{red}s}_{t+1}\)，假设从 \(t+1\) 起的奖励序列与当前状态和动作 \(({\color{red}s}_t,{\color{red}a}_t)\) 条件独立。若 \(V\) 和 \(Q\) 在各时刻都满足上面的条件期望定义（几乎处处），则以下三个等式在轨迹测度下几乎处处成立。
 
 \[
 \begin{aligned}
-V_t(s_t)&=\mathbb E_\theta\bigl[Q_t(s_t,{\color{red}a}_t)\bigm|{\color{red}s}_t\bigr],\\
-V_t(s_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{magenta}s}_{t+1})\bigm|{\color{red}s}_t\bigr],\\
-Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{magenta}s}_{t+1})\bigm|{\color{red}s}_t,\ {\color{red}a}_t\bigr].
+V_t({\color{magenta}s}_t)&=\mathbb E_\theta\bigl[Q_t({\color{magenta}s}_t,{\color{magenta}a}_t)\bigm|{\color{red}s}_t\bigr],\\
+V_t({\color{magenta}s}_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{magenta}s}_{t+1})\bigm|{\color{red}s}_t\bigr],\\
+Q_t({\color{magenta}s}_t,{\color{magenta}a}_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{magenta}s}_{t+1})\bigm|{\color{red}s}_t,\ {\color{red}a}_t\bigr].
 \end{aligned}
 \]
 
-该定理适用于一般可测状态空间和动作空间，包括离散和连续情形。结论在轨迹测度下几乎处处成立，马尔可夫性以给定下一状态时的条件独立表述。
+在有限模型中，前两个等式对每个具有正概率的状态成立，第三个等式对每个具有正概率的状态与动作组合成立。对于概率为零的组合，定理没有规定 \(Q_t\) 的取值。
 
-在 Lean 文件里，三个恒等式对每个 \(t\) 与每一对 \((x,u)\) 都成立，没有可达性假设：在零概率的条件事件上两边都是 \(0\)（第 3 节）。从 \(t+1\) 到 \(t\) 读，第二个恒等式是价值函数的**后向**递推，方向与 CRF 的后向递推相同；第 6.3 节比较两者，但不声称有定理。这个递推的梯度是策略梯度定理的第一步（定理 7.1）。
+从 \(t+1\) 到 \(t\) 读，第二个恒等式是价值函数的**后向**递推，方向与 CRF 的后向递推相同；第 6.3 节比较两者，但不声称有定理。这个递推的梯度是策略梯度定理的第一步（定理 7.1）。
 
 ## 6.3 前向、后向与 Bellman 递推并排（类比）
 
@@ -272,7 +272,7 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 \nabla_\theta\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t{\color{red}r}_t\Bigr]=\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t\,\hat A^{\lambda}_t\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\Bigr].
 \]
 
-对 \(\lambda\in[0,1)\)，[Schulman 等人](https://arxiv.org/abs/1506.02438) [23] 的加权平均形式 \(\hat A^{\lambda}_t=(1-\lambda)\sum_{k\ge0}\lambda^k\sum_{i\le k}\gamma^i\delta_{t+i}\) 给出同一个恒等式 加权平均形式的广义优势估计：[Weighted-average GAE](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulMul_Dot_Fun_DotPow_Range_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob_CondGetS_0Infty.All_DifferentiableRealFun_Prob_CondGetS_0.IsConditionalProbability.Subset_Ico01)；其密度形式推广（All_Integrable / All_LeNormGrad / All_EqWithDensity）见 密度形式的加权广义优势估计：[Density-based weighted GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco)，经由级数恒等式 广义优势估计的级数恒等式：[GAE series identity](/lean/?lemma=Real.MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice.eq.DotPow__Get_Slice.of.Lt.SubsetBrace__Ico01)。这些陈述针对精确价值函数：用近似的 critic 时，\(k\ge1\) 的项不一定零均值，\(\lambda<1\) 是有偏的 [23]；这一点没有形式化。GAE 是 PPO [25] 所用的优势估计器，PPO 用的是它的截断（有限视野）形式（其公式 (10)–(11)）；PPO 的其余部分（裁剪替代目标、重要性比、KL 惩罚、学习得到的 critic）没有形式化。
+对 \(\lambda\in[0,1)\)，[Schulman 等人](https://arxiv.org/abs/1506.02438) [22] 的加权平均形式 \(\hat A^{\lambda}_t=(1-\lambda)\sum_{k\ge0}\lambda^k\sum_{i\le k}\gamma^i\delta_{t+i}\) 给出同一个恒等式 加权平均形式的广义优势估计：[Weighted-average GAE](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulMul_Dot_Fun_DotPow_Range_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob_CondGetS_0Infty.All_DifferentiableRealFun_Prob_CondGetS_0.IsConditionalProbability.Subset_Ico01)；其密度形式推广（All_Integrable / All_LeNormGrad / All_EqWithDensity）见 密度形式的加权广义优势估计：[Density-based weighted GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco)，经由级数恒等式 广义优势估计的级数恒等式：[GAE series identity](/lean/?lemma=Real.MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice.eq.DotPow__Get_Slice.of.Lt.SubsetBrace__Ico01)。这些陈述针对精确价值函数：用近似的 critic 时，\(k\ge1\) 的项不一定零均值，\(\lambda<1\) 是有偏的 [22]；这一点没有形式化。GAE 是 PPO [24] 所用的优势估计器，PPO 用的是它的截断（有限视野）形式（其公式 (10)–(11)）；PPO 的其余部分（裁剪替代目标、重要性比、KL 惩罚、学习得到的 critic）没有形式化。
 
 ## 7.4 基于重要性采样的广义优势估计（GAE）
 
@@ -288,7 +288,7 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 -\log p(y\mid x)=\sum_t\Bigl(\log\sum_ve^{f_t(v)}-f_t(y_t)\Bigr)=\sum_t\bigl(\log Z_t-f_t(y_t)\bigr).
 \]
 
-每个加项正是 Lean 中的对数软最大值恒等式：[Log-softmax identity](/lean/?lemma=Tensor.Log.Softmax.eq.Add.LogSumExp)；乘积变求和这一步，是同一个“马尔可夫乘积的对数是逐步项之和”的性质。两种模型有同一个分子，只差分母：一个 \(Z(x)\) 对一串逐步归一化项的乘积。MEMM [18] 是 CRF 的局部归一化的同类，其 label bias 问题（出边少的状态不管观测如何都把全部质量传下去）对应于序列到序列模型的 exposure bias。Andor 等人 [1] 为全局归一化的神经句法分析器提出了同样的主张。
+每个加项正是 Lean 中的对数软最大值恒等式：[Log-softmax identity](/lean/?lemma=Tensor.Log.Softmax.eq.Add.LogSumExp)；乘积变求和这一步，是同一个“马尔可夫乘积的对数是逐步项之和”的性质。两种模型有同一个分子，只差分母：一个 \(Z(x)\) 对一串逐步归一化项的乘积。MEMM [17] 是 CRF 的局部归一化的同类，其 label bias 问题（出边少的状态不管观测如何都把全部质量传下去）对应于序列到序列模型的 exposure bias。Andor 等人 [1] 为全局归一化的神经句法分析器提出了同样的主张。
 
 **从标注到生成，什么变了**
 
@@ -302,14 +302,14 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 
 ## 9.1 各模型中的马尔可夫假设
 
-表 2 比较各个模型分解的是什么、每个因子以什么为条件、如何归一化、Lean 里有什么。每一行里，长度为 \(n\) 的对象的概率都是单步因子的乘积，由此得到：（i）对数中是局部项之和；（ii）线性时间的递推（前向、后向、Viterbi、Bellman、值迭代）；（iii）以对 \(t\) 归纳作为证明技术（CRF 引理对 \(t\) 归纳；MDP 用 历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable) 与展开）。
+表 2 比较各个模型分解的是什么、每个因子以什么为条件、如何归一化、Lean 里有什么。每一行里，长度为 \(n\) 的对象的概率都是单步因子的乘积，由此得到：（i）对数中是局部项之和；（ii）线性时间的递推（前向、后向、Viterbi、Bellman、值迭代）；（iii）以对 \(t\) 归纳作为证明技术（CRF 引理对 \(t\) 归纳；MDP 用 历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable) 与展开）。
 
 | 模型 | 分解 | 条件于 | 归一化 | Lean |
 |---|---|---|---|---|
 | HMM | \(p(x,y)=\prod_tp(y_t\mid y_{t-1})\,p(x_t\mid y_t)\)（生成式） | 前一个标签；发射只依赖当前标签 | 局部，\(Z=1\) | `IsHiddenMarkovPr`，`crf.markov`（由条件独立推出） |
 | 线性链 CRF | \(p(y\mid x)=\frac1{Z(x)}\prod_t\psi_t(y_{t-1},y_t,x)\)（判别式） | 相邻标签；\(x\) 任意、完全可见 | 全局 \(Z(x)\)，对 \(k^n\) 条路径 | HMM-条件特例：`crf.logits`、\(\log Z-\)score、`crf.viterbi`；离散 HMM 的HMM 恒等式（`hmm_identity`）；一般 \(\psi_t\) 作为模型、归一化边缘与 \(\nabla\log Z\) 未形式化 |
 | MEMM | \(\prod_tp(y_t\mid y_{t-1},x)\) | 前一个标签与 \(x\) | 局部，逐步 softmax | 未形式化 |
-| MDP / 策略梯度 | \(\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)T(s_{t+1}\mid s_t,a_t)\) | 下一状态与奖励只依赖 \((s_t,a_t)\)；策略只依赖 \(s_t\) | 局部，\(Z=1\) | 轨迹测度、相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)、历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable)、Bellman、策略梯度、优势、GAE |
+| MDP / 策略梯度 | \(\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)T(s_{t+1}\mid s_t,a_t)\) | 下一状态与奖励只依赖 \((s_t,a_t)\)；策略只依赖 \(s_t\) | 局部，\(Z=1\) | 轨迹测度、相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)、历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_Integral.All_LeNorm.StronglyMeasurable)、Bellman、策略梯度、优势、GAE |
 | PPO（算法） | 同样的轨迹律；目标 \(L^{\rm CLIP}\)，带比值 \(\rho_t\) 与学习得到的 critic | 同 MDP | 局部，\(Z=1\) | **无**：裁剪替代目标、比值、KL、价值裁剪、学习得到的 critic 都未形式化；只有策略梯度之内的（截断）GAE 优势得到论证（精确 \(V\)） |
 | 自回归语言模型 | \(\prod_tp(y_t\mid x,y_{<t})\) | 整个前缀 | 局部，逐步 softmax | 未形式化（只有 log-softmax 与两变量链式法则）；作为状态为 \((x,y_{<t})\) 的 MDP，马尔可夫性是平凡的 |
 
@@ -333,13 +333,13 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 
 # 10 形式化工件
 
-**模块与版本** 每条定理都链接到 [math-proof/lemma](https://github.com/math-proof/lemma) [15] 中对应的模块（省略前缀 `Lemma.`）。时序差分引理（`delta_ae_bdd`、`E_delta_psi`、`E_sum_delta`）在轨迹模型的优势文件里；取代对 \(V\) 与 \(\nabla V\) 之假设的界 `V_bdd` 与 `gradV_bdd` 在可微性文件里。项目使用 Lean `v4.33.1` 与 mathlib。
+**模块与版本** 每条定理都链接到 [math-proof/lemma](https://github.com/math-proof/lemma) 中对应的模块（省略前缀 `Lemma.`）。时序差分引理（`delta_ae_bdd`、`E_delta_psi`、`E_sum_delta`）在轨迹模型的优势文件里；取代对 \(V\) 与 \(\nabla V\) 之假设的界 `V_bdd` 与 `gradV_bdd` 在可微性文件里。项目使用 Lean `v4.33.1` 与 mathlib。
 
 **检查** 所引用的模块中都没有 `sorry`、`admit` 或新增 `axiom`。`#print axioms` 对定理 5.1–5.4 的声明、第 4 节至第 7.2 节的 log-softmax、条件独立、链式法则与零得分引理，以及定理 6.2–7.6 和辅助引理，给出的公理都只有 `propext`、`Classical.choice`、`Quot.sound`。
 
 # 致谢
 
-[mathlib](https://leanprover-community.github.io/mathlib4_docs/) [16][17] 提供了本文每条定理所依赖的测度论与分析。苏剑林在“科学空间”的文章是我们理解 CRF 与 exposure bias 材料的向导 [27][30]。本文引用的各模块的交互式陈述见 [lemma.cn](http://www.lemma.cn/)。
+[mathlib](https://leanprover-community.github.io/mathlib4_docs/) [15][16] 提供了本文每条定理所依赖的测度论与分析。苏剑林在“科学空间”的文章是我们理解 CRF 与 exposure bias 材料的向导 [26][29]。本文引用的各模块的交互式陈述见 [lemma.cn](http://www.lemma.cn/)。
 
 # 参考文献
 
@@ -371,52 +371,50 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 
 [14] Xuezhe Ma, Eduard Hovy. End-to-end Sequence Labeling via Bi-directional LSTM-CNNs-CRF. ACL, pp. 1064–1074, 2016. [arXiv:1603.01354](https://arxiv.org/abs/1603.01354).
 
-[15] math-proof. lemma: machine-checked tensor calculus. 2026. [math-proof/lemma](https://github.com/math-proof/lemma)
+[15] Mathlib community. The Lean mathematical library. 2026. [mathlib4_docs](https://leanprover-community.github.io/mathlib4_docs/)
 
-[16] Mathlib community. The Lean mathematical library. 2026. [mathlib4_docs](https://leanprover-community.github.io/mathlib4_docs/)
+[16] The mathlib Community. The Lean Mathematical Library. CPP, pp. 367–381, ACM, 2020.
 
-[17] The mathlib Community. The Lean Mathematical Library. CPP, pp. 367–381, ACM, 2020.
+[17] Andrew McCallum, Dayne Freitag, Fernando C. N. Pereira. Maximum Entropy Markov Models for Information Extraction and Segmentation. ICML, pp. 591–598, 2000.
 
-[18] Andrew McCallum, Dayne Freitag, Fernando C. N. Pereira. Maximum Entropy Markov Models for Information Extraction and Segmentation. ICML, pp. 591–598, 2000.
+[18] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano, Jan Leike, Ryan Lowe. Training Language Models to Follow Instructions with Human Feedback. NeurIPS 35, 2022. [arXiv:2203.02155](https://arxiv.org/abs/2203.02155).
 
-[19] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano, Jan Leike, Ryan Lowe. Training Language Models to Follow Instructions with Human Feedback. NeurIPS 35, 2022. [arXiv:2203.02155](https://arxiv.org/abs/2203.02155).
+[19] Martin L. Puterman. *Markov Decision Processes: Discrete Stochastic Dynamic Programming*. Wiley, 1994.
 
-[20] Martin L. Puterman. *Markov Decision Processes: Discrete Stochastic Dynamic Programming*. Wiley, 1994.
+[20] Lawrence R. Rabiner. A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. *Proceedings of the IEEE* 77(2):257–286, 1989.
 
-[21] Lawrence R. Rabiner. A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. *Proceedings of the IEEE* 77(2):257–286, 1989.
+[21] Marc'Aurelio Ranzato, Sumit Chopra, Michael Auli, Wojciech Zaremba. Sequence Level Training with Recurrent Neural Networks. ICLR, 2016. [arXiv:1511.06732](https://arxiv.org/abs/1511.06732).
 
-[22] Marc'Aurelio Ranzato, Sumit Chopra, Michael Auli, Wojciech Zaremba. Sequence Level Training with Recurrent Neural Networks. ICLR, 2016. [arXiv:1511.06732](https://arxiv.org/abs/1511.06732).
+[22] John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, Pieter Abbeel. High-Dimensional Continuous Control Using Generalized Advantage Estimation. ICLR, 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438).
 
-[23] John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, Pieter Abbeel. High-Dimensional Continuous Control Using Generalized Advantage Estimation. ICLR, 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438).
+[23] John Schulman, Sergey Levine, Philipp Moritz, Michael Jordan, Pieter Abbeel. Trust Region Policy Optimization. ICML, 2015. [arXiv:1502.05477](https://arxiv.org/abs/1502.05477).
 
-[24] John Schulman, Sergey Levine, Philipp Moritz, Michael Jordan, Pieter Abbeel. Trust Region Policy Optimization. ICML, 2015. [arXiv:1502.05477](https://arxiv.org/abs/1502.05477).
+[24] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov. Proximal Policy Optimization Algorithms. 2017. [arXiv:1707.06347](https://arxiv.org/abs/1707.06347).
 
-[25] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov. Proximal Policy Optimization Algorithms. 2017. [arXiv:1707.06347](https://arxiv.org/abs/1707.06347).
+[25] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, Daya Guo. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. 2024. [arXiv:2402.03300](https://arxiv.org/abs/2402.03300).
 
-[26] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, Daya Guo. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. 2024. [arXiv:2402.03300](https://arxiv.org/abs/2402.03300).
+[26] 苏剑林. 果壳中的条件随机场(CRF In A Nutshell). 科学空间, 2017. [spaces.ac.cn/archives/4695](https://spaces.ac.cn/archives/4695)
 
-[27] 苏剑林. 果壳中的条件随机场(CRF In A Nutshell). 科学空间, 2017. [spaces.ac.cn/archives/4695](https://spaces.ac.cn/archives/4695)
+[27] Charles Sutton, Andrew McCallum. An Introduction to Conditional Random Fields. *Foundations and Trends in Machine Learning* 4(4):267–373, 2012. [arXiv:1011.4088](https://arxiv.org/abs/1011.4088).
 
-[28] Charles Sutton, Andrew McCallum. An Introduction to Conditional Random Fields. *Foundations and Trends in Machine Learning* 4(4):267–373, 2012. [arXiv:1011.4088](https://arxiv.org/abs/1011.4088).
+[28] Jianlin Su, Ahmed Murtadha, Shengfeng Pan, Jing Hou, Jun Sun, Wanwei Huang, Bo Wen, Yunfeng Liu. Global Pointer: Novel Efficient Span-based Approach for Named Entity Recognition. 2022. [arXiv:2208.03054](https://arxiv.org/abs/2208.03054).
 
-[29] Jianlin Su, Ahmed Murtadha, Shengfeng Pan, Jing Hou, Jun Sun, Wanwei Huang, Bo Wen, Yunfeng Liu. Global Pointer: Novel Efficient Span-based Approach for Named Entity Recognition. 2022. [arXiv:2208.03054](https://arxiv.org/abs/2208.03054).
+[29] 苏剑林. 科学空间：“CRF”搜索结果. 2026. [spaces.ac.cn/search/CRF](https://spaces.ac.cn/search/CRF/)
 
-[30] 苏剑林. 科学空间：“CRF”搜索结果. 2026. [spaces.ac.cn/search/CRF](https://spaces.ac.cn/search/CRF/)
+[30] Ilya Sutskever, Oriol Vinyals, Quoc V. Le. Sequence to Sequence Learning with Neural Networks. NeurIPS 27, 2014. [arXiv:1409.3215](https://arxiv.org/abs/1409.3215).
 
-[31] Ilya Sutskever, Oriol Vinyals, Quoc V. Le. Sequence to Sequence Learning with Neural Networks. NeurIPS 27, 2014. [arXiv:1409.3215](https://arxiv.org/abs/1409.3215).
+[31] Daniel M. Ziegler, Nisan Stiennon, Jeffrey Wu, Tom B. Brown, Alec Radford, Dario Amodei, Paul Christiano, Geoffrey Irving. Fine-Tuning Language Models from Human Preferences. 2019. [arXiv:1909.08593](https://arxiv.org/abs/1909.08593).
 
-[32] Daniel M. Ziegler, Nisan Stiennon, Jeffrey Wu, Tom B. Brown, Alec Radford, Dario Amodei, Paul Christiano, Geoffrey Irving. Fine-Tuning Language Models from Human Preferences. 2019. [arXiv:1909.08593](https://arxiv.org/abs/1909.08593).
+[32] Richard S. Sutton, David McAllester, Satinder Singh, Yishay Mansour. Policy Gradient Methods for Reinforcement Learning with Function Approximation. NeurIPS 12, pp. 1057–1063, MIT Press, 2000.
 
-[33] Richard S. Sutton, David McAllester, Satinder Singh, Yishay Mansour. Policy Gradient Methods for Reinforcement Learning with Function Approximation. NeurIPS 12, pp. 1057–1063, MIT Press, 2000.
+[33] Richard S. Sutton, Andrew G. Barto. *Reinforcement Learning: An Introduction*. 2nd ed., MIT Press, 2018.
 
-[34] Richard S. Sutton, Andrew G. Barto. *Reinforcement Learning: An Introduction*. 2nd ed., MIT Press, 2018.
+[34] Koundinya Vajjha, Avraham Shinnar, Barry Trager, Vasily Pestun, Nathan Fulton. CertRL: Formalizing Convergence Proofs for Value and Policy Iteration in Coq. CPP, pp. 18–31, ACM, 2021. arXiv:2009.11403.
 
-[35] Koundinya Vajjha, Avraham Shinnar, Barry Trager, Vasily Pestun, Nathan Fulton. CertRL: Formalizing Convergence Proofs for Value and Policy Iteration in Coq. CPP, pp. 18–31, ACM, 2021. arXiv:2009.11403.
+[35] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin. Attention Is All You Need. NeurIPS 30, 2017. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
 
-[36] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin. Attention Is All You Need. NeurIPS 30, 2017. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
+[36] Ronald J. Williams. Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning. *Machine Learning* 8(3–4):229–256, 1992.
 
-[37] Ronald J. Williams. Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning. *Machine Learning* 8(3–4):229–256, 1992.
+[37] Sam Wiseman, Alexander M. Rush. Sequence-to-Sequence Learning as Beam-Search Optimization. EMNLP, 2016. [arXiv:1606.02960](https://arxiv.org/abs/1606.02960).
 
-[38] Sam Wiseman, Alexander M. Rush. Sequence-to-Sequence Learning as Beam-Search Optimization. EMNLP, 2016. [arXiv:1606.02960](https://arxiv.org/abs/1606.02960).
-
-[39] Shangtong Zhang. rl-theory-in-lean: RLTheory/Algorithm/PolicyGradient.lean, commit 2a9d01a. GitHub, 2026-03-30. [commit 2a9d01a](https://github.com/ShangtongZhang/rl-theory-in-lean/commit/2a9d01a236961b1c9bc451a8926346364fc66e7f)（实验性的、主要由机器生成的开发，其提交与 AI 助手共同署名，后从项目 main 分支撤回，在该提交处仍可访问）
+[38] Shangtong Zhang. rl-theory-in-lean: RLTheory/Algorithm/PolicyGradient.lean, commit 2a9d01a. GitHub, 2026-03-30. [commit 2a9d01a](https://github.com/ShangtongZhang/rl-theory-in-lean/commit/2a9d01a236961b1c9bc451a8926346364fc66e7f)

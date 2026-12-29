@@ -8,6 +8,7 @@ public import Lemma.Set.StrictTotalOrder
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Instance.Combinatorics.Matching.GaleShapley
+public import Abbrev.GaleShapley.TypeMax.Type.Type
 @[expose] public section
 
 /-! # Gale–Shapley stable marriage existence
@@ -17,9 +18,6 @@ Stable perfect matchings for two equal finite sides with strict total preference
 
 
 namespace MathlibExt.Combinatorics.Matching.GaleShapley
-
-/-- Preferences of `M` over `W`. -/
-abbrev MPrefs (M W : Type*) := M → StrictTotalOrder W
 
 /-- Preferences of `W` over `M`. -/
 abbrev WPrefs (M W : Type*) := W → StrictTotalOrder M

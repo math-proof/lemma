@@ -50,6 +50,9 @@ def hs_mapX {R : Type u} [CommRing R] {L L' : Type v}
 
 section hs_char
 
+variable {R : Type u} [CommRing R] {N : Type v}
+  [AddCommGroup N] [Module R[X] N] [Module R N] [IsScalarTower R R[X] N]
+
 /-- Multiply by `X` as an `R`-linear endomorphism. -/
 def hs_xAct : N →ₗ[R] N :=
   ((Polynomial.X : R[X]) • (LinearMap.id : N →ₗ[R[X]] N)).restrictScalars R

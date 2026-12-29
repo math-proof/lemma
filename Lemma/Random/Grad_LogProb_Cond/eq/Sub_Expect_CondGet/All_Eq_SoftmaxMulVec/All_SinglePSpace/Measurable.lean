@@ -2,8 +2,11 @@ import Lemma.Random.MeasurableJoint.is.Measurable.Measurable
 import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Lemma.Real.Grad_Add_Dot.simp
 import Theorem.Probability.CondExpectation
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Syntax.Analysis.Calculus.Gradient.Operators
 import Def.Function.Function
 import Instance.Analysis.InnerProductSpace.EuclideanVec
@@ -29,7 +32,7 @@ private lemma main
   [CountableMeasure S] [Countable S] [MeasurableSingletonClass S]
   {a : Ω → Fin m} {s : Ω → S}
   {π : EuclideanSpace ℝ (Fin n) → Measure Ω}
-  {φ : S → ℝ ^ [m, n]}
+  {φ : S → ℝ ^ (m × n)}
   {θ : EuclideanSpace ℝ (Fin n)}
 -- given
   (h_as : Measurable (a, s))

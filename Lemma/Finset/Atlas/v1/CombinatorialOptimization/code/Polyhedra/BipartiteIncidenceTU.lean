@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
@@ -41,7 +41,7 @@ private lemma main
 @[path]
 private lemma det_eq_zero_of_row_combination_aux
   {k : ℕ}
-  {M : ℤ ^ [k, k]}
+  {M : ℤ ^ (k × k)}
   {c : Fin k → ℤ}
 -- given
   (h : c ≠ 0)

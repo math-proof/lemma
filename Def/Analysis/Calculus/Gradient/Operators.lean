@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Syntax.Analysis.Calculus.Gradient.Operators
+public import Def.GradSugar.TermElabMExpr.Term.Term.Ident
+public import Def.Delab
 
 
 @[expose] public section

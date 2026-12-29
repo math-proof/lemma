@@ -6,7 +6,7 @@ public import Def.v1.Atlas.AlgebraicCombinatorics.code.WalkCountOps
 public import Theorem.v1.Atlas.AlgebraicCombinatorics.code.WalkCountBridge
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/WalkCountBridge.lean -/
 /-

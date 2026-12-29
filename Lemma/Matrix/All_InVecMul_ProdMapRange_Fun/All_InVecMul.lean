@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
@@ -7,7 +7,7 @@ open Matrix
 private lemma main
   {n m : ℕ}
   {S : Set (Fin n → ℤ)}
-  {w : ℕ → Fin n → ℤ ^ [n, n]}
+  {w : ℕ → Fin n → ℤ ^ (n × n)}
   {b : ℕ → Fin n}
 -- given
   (h : ∀ x ∈ S, ∀ i j, x ᵥ* w i j ∈ S) :

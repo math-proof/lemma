@@ -15,8 +15,8 @@ set_option maxHeartbeats 950000
 private lemma main
   [NeZero (n : ℕ)] [NeZero (m : ℕ)]
   {l u d : ℕ}
-  {A : ℝ ^ [n, n]}
-  {B : ℝ* ^ [n, m]}
+  {A : ℝ ^ (n × n)}
+  {B : ℝ* ^ (n × m)}
 -- given
   (v : Fin n → Fin 1 → ℝ*)
   (h_d : d = l ⊓ (n - 1))
@@ -26,11 +26,11 @@ private lemma main
       ↑(A i ⟨i.val + k.val - d, by omega⟩)
     else -∞) :
 -- imply
-  ((((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+  ((((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     ((B - v).argmax₁ : Fin n → ℤ) - (d : ℤ) := by
 -- proof
   funext i
-  let x := ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞) i
+  let x := ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) i
   let y := (B - v) i
   let j := x.softmax.Argmax
   let k := y.Argmax

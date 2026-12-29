@@ -1,6 +1,7 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_3_3.Part2
-public import Instance.Analysis.MeasureTheory.Section_1_3_4.Part2
+public import Instance.SeminormedAddCommGroup.PreL1
+public import Instance.NormedSpace.Complex.PreL1
 
 
 public section

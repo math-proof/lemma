@@ -8,7 +8,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CMFieldOfDefinition
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CMTorsor
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexAnalysis
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexMultiplication
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexTorus
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.ComplexTorus
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.CurveMorphism
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.CyclicSublattices
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.DiscreteValuation

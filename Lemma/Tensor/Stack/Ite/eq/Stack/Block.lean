@@ -1,5 +1,4 @@
-import Lemma.Tensor.StackIte.eq.Fun
-open Tensor
+import Lemma.Matrix.Stack_Ite_Get.eq.Hstack
 
 
 /-- The two-block stack is the concatenation of its two input functions. -/

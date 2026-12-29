@@ -1,7 +1,11 @@
 module
 
 public import Instance.Data.Tensor.Exp
-public import Def.Data.Tensor.Sum
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
+public import Def.Data.Vector.Basic.Part2
+public import Init.Data.List.Nat.Prod
+public import Def.Tensor.Tensor_EraseIdx.Nat
 public import Def.Data.Tensor.Utils
 
 @[expose] public section

@@ -42,7 +42,8 @@ namespace StatMech
 
 namespace Universality
 
-@[reducible] noncomputable def crr_boxPlanar (n : Int) : PlanarZ2Subgraph where
+@[expose, reducible]
+noncomputable def crr_boxPlanar (n : Int) : PlanarZ2Subgraph where
   V := rect 0 n 0 n
   finV := (rect_finite 0 n 0 n).to_subtype
   decV := Classical.decEq _

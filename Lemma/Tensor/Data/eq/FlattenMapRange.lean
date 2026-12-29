@@ -1,4 +1,5 @@
-import Def.Data.Tensor.Stack
+import Def.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
+import Def.Tensor.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
 import Instance.Data.Tensor.Tensor
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Nat.Eq_0.of.Le_0
@@ -40,7 +41,7 @@ private lemma ndarray
   X.data = (NDArray.Stack s₀ fun i => X[i]).data := by
 -- proof
   funext j
-  simp only [NDArray.Stack, List.tail_cons]
+  simp only [NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat, List.tail_cons]
   congr 1
   simp only [Fin.ext_iff]
   rw [Nat.mul_comm (j.val / s.prod) s.prod, Nat.add_comm]
@@ -48,4 +49,4 @@ private lemma ndarray
 
 
 -- created on 2025-05-06
--- updated on 2026-12-15
+-- updated on 2026-12-28

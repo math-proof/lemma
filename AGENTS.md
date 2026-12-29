@@ -18,8 +18,8 @@ If $Assigner wants to edit files beyond his scoped folder, how does he determine
 
 ## Inter-session Protocol
 Inter-session communication should forward necessary context to avoid misunderstanding. Check if the session-messaging tool is enabled:
-- √. Coding agents like Codex, Qoder, CodeBuddy and Grok Bot deliver messages themselves, so the programmer is not a courier.
-- ×. Coding agents like Trae and Cursor can't deliver messages between task agents, either
+- √. If Coding agents deliver messages themselves, the programmer is not a courier.
+- ×. If Coding agents can't deliver messages themselves, either
   - spawn sub coding agents who will take charge of the target folder and abide by its AGENTS.md within it, or
   - tell the programmer as a courier to paste the prompt prepared by the assigner agent to the assignee agent
 
@@ -56,16 +56,18 @@ To: $Assigner
 report the results of $Assignee's task as inputs to $Assigner's subsequent work.
 ```
 
-## Operation Privilege
+## Operation Guidelines
+- Prefer generalized field notation `x.method ...` over `ClassName.method x ...` whenever Lean can infer the receiver, even if no automated warning is issued.
 - When migrating open-source projects, consult read-only Lean projects under `/mnt/e/github/` for missing definitions. Leave `sorry` if a proof is too difficult to complete.
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
 - Stay on `main`. Do not switch to any other branch; merge changes into `main` instead.
 - Keep ignored files out of the Git index. Never run `git add -f -N` or use any equivalent forced intent-to-add operation, including reordered, combined (`-fN`), or long options (`--force --intent-to-add`).
 - Never edit lean-toolchain, lakefile.toml, .lake/ manually.
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
-- Compile within `~/github/lean` using `export LEAN_NUM_THREADS=2`.
-  - Use `lake build $leanModule`, `lake lean $leanPath` or `lake env lean -j 2 $leanPath`.
-  - If queued or killed, check `tmp/lean-build-guard.log`. Wait for queued builds. Report the cause of termination, if known, before retrying.
+- Build modules with `lake build <module>` or check files with `lake lean <file>`, `lake env lean <file>` or `lean <file>`. If `lake` or `lean` is queued or killed, please check `tmp/lean-build-guard.log`. 
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
   - coordinate with the agent that owns that scope (via inter-session protocol above), or
   - run a prebuilt `scripts/` tool that applies the change algorithmically.
+- If an IDE agent runs on Windows and can't edit WSL files, test its native Read and Edit tools with these exact UNC paths.
+  - **Read test** — Open `\\wsl.localhost\Ubuntu-22.04\home\cosmos\github\lean\AGENTS.md`.
+  - **Write test** — Create `\\wsl.localhost\Ubuntu-22.04\home\cosmos\github\lean\tmp\test.txt` with `hello`, replace it with `world`, then read it back. If the file already exists, use a unique filename in the same folder. Delete only the file you created.

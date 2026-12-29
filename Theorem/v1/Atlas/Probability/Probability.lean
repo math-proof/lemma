@@ -61,7 +61,7 @@ public import Lemma.Measure.Atlas.v1.Probability.code.ProbMeasuresRd
 public import Theorem.Measure.Atlas.v1.Probability.code.RandomWalkDichotomy
 public import Theorem.Measure.Atlas.v1.Probability.code.RandomWalkTailMeasurability
 public import Theorem.Measure.Atlas.v1.Probability.code.RegularConditionalDistribution
-public import Theorem.Measure.Atlas.v1.Probability.code.StableConstruction
+public import Lemma.Measure.Atlas.v1.Probability.code.StableConstruction
 public import Theorem.Measure.Atlas.v1.Probability.code.StrongMarkovBMGoal98
 public import Theorem.Measure.Atlas.v1.Probability.code.StrongMarkovChain
 public import Theorem.Measure.Atlas.v1.Probability.code.StrongMarkovIID

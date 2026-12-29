@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part2

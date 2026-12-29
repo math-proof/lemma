@@ -3,10 +3,20 @@ import Lemma.Tensor.LengthSum.eq.Get_0.of.GtLength_0
 import Lemma.Tensor.Sum.eq.SumStack_Select
 import Lemma.Tensor.Sum_0.eq.SumStack_Get
 import Lemma.Tensor.Sum_Sum
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 open Bool Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Sum_Sum_0'0.as.Sum_Sum_1'0)
+- [cast](?lemma=Tensor.Sum_Sum_0'0.eq.Cast_Sum_Sum_1'0)
+- [comm](?lemma=Tensor.Sum_Sum_1'0.as.Sum_Sum_0'0)
+-/
 @[path, cast, comm]
 private lemma main
   [AddCommMonoid α]
@@ -18,34 +28,34 @@ private lemma main
 -- proof
   match s with
   | [] =>
-    contradiction
+    simp at h
   | [m] =>
-    contradiction
+    simp at h
   | m :: n :: s =>
     rw [Sum_0.eq.SumStack_Get]
     erw [Sum_0.eq.SumStack_Get]
     conv_rhs => erw [Sum_0.eq.SumStack_Get]
     erw [Sum.eq.SumStack_Select X ⟨1, by grind⟩]
     simp only [GetElem.getElem]
-    have h_all : ∀ j : Fin m, (∑ k < (m :: n :: s)[1], X.select ⟨1, by grind⟩ k : Tensor α ((m :: n :: s).eraseIdx 1)).get ⟨j, by grind⟩ = ∑ k < (m :: n :: s)[1], (X.select ⟨1, by grind⟩ k).get ⟨j, by grind⟩ := by
-      intro j
-      apply GetSumStack.eq.SumStack_Get.of.GtLength_0 (by grind)
-    have h_sum := SumStack.of.All_Eq h_all
+    have sum_congr {r : ℕ} {f g : Fin r → Tensor α s} (hfg : ∀ i, f i = g i) :
+      ∑ i < r, f i = ∑ i < r, g i := congrArg (fun u : Fin r → Tensor α s => ∑ i < r, u i) (funext hfg)
+    have h_all (j : Fin m) := GetSumStack.eq.SumStack_Get.of.GtLength_0 (s := m :: s) (by simp)
+      (fun k : Fin n => X.select ⟨1, by simp⟩ k) j
+    have h_sum := sum_congr h_all
     have h_sum := SEq.of.Eq h_sum
     symm
     apply h_sum.trans
-    have h_all : ∀ j : Fin n, (∑ i < m, X.get ⟨i, by grind⟩ : Tensor α (m :: n :: s).tail).get ⟨j, by rw [LengthSum.eq.Get_0.of.GtLength_0 (by grind)]; simp⟩ = ∑ i < m, (X.get ⟨i, by grind⟩).get ⟨j, by grind⟩ := by
-      intro j
-      apply GetSumStack.eq.SumStack_Get.of.GtLength_0 (by grind)
-    have h_sum := SumStack.of.All_Eq h_all
+    have h_all (j : Fin n) := GetSumStack.eq.SumStack_Get.of.GtLength_0 (s := n :: s) (by simp)
+      (fun i : Fin m => X.get i) j
+    have h_sum := sum_congr h_all
     have h_sum := SEq.of.Eq h_sum
     symm
     apply h_sum.trans
     erw [@Tensor.Sum_Sum.comm]
     apply SEq.of.Eq
-    apply SumStack.of.All_Eq
+    apply sum_congr
     intro i
-    apply SumStack.of.All_Eq
+    apply sum_congr
     intro j
     erw [GetSelect_1.eq.Cast_Get.of.Lt.GtGet_0.GtLength_0 (by grind) (by grind) (by grind)]
     apply Eq_Cast.of.SEq
@@ -53,4 +63,4 @@ private lemma main
 
 
 -- created on 2026-07-22
--- updated on 2026-10-26
+-- updated on 2026-12-29

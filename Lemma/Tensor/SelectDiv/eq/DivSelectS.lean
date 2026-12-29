@@ -1,8 +1,12 @@
+import Instance.Div.Tensor
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.Nat.Any_Eq_AddMul
 import Lemma.Nat.Ne_0
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.GetCast.eq.Get.of.Eq
+import Lemma.Vector.GetDiv.eq.DivGetS
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetGetSlice.eq.Get.of.GtGet.GtLength
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
@@ -22,7 +26,7 @@ private lemma main
 -- proof
   simp [HDiv.hDiv]
   apply Eq.of.EqDataS
-  rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
+  rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
   have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
   apply EqCast.of.SEq.Eq (by simp [h_length_slice])
   simp [Div.div]
@@ -38,10 +42,10 @@ private lemma main
   rw [GetGetSlice.eq.Get.of.GtGet.GtLength d.isLt i.isLt]
   rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
   repeat rw [GetDiv.eq.DivGetS.fin]
-  rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
+  rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
   conv_rhs =>
     arg 2
-    rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
+    rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
   repeat rw [GetCast.eq.Get.of.Eq.fin (by simp [h_length_slice])]
   simp
   repeat rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
@@ -70,8 +74,8 @@ private lemma ndarray
     rfl
   rw [← hcast _ _ _ j]
   rfl
-  simpa [h_length_slice] using h_length_slice
+  simp [h_length_slice]
 
 
 -- created on 2025-11-17
--- updated on 2026-12-15
+-- updated on 2026-12-29

@@ -1,5 +1,8 @@
 import { Lean } from '../../server/parser/lean.js';
 
+export const publicSectionHeader = /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:(?:noncomputable|meta)\s+)*section\b/;
+export const preambleCommand = /^(?:(?:public|private|meta)\s+)*import\b|^(?:open|set_option|attribute)\b/;
+
 /** File-level binder commands on a comment- and string-blanked line. */
 export function binderCommand(line) {
     return /^(variables?|universe)(?=\s|$|[({\[⦃])/.exec(line)?.[1] ?? null;

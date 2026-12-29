@@ -17,11 +17,11 @@ private lemma main
   match s, s' with
   | [], []
   | _ :: _, [] =>
-    rw [Length.eq.Get_0.of.GtLength_0 (by simp [matmul_shape])]
-    simp [matmul_shape, broadcast_shape]
+    rw [Length.eq.Get_0.of.GtLength_0 (by simp [List.matmul_shape])]
+    simp [List.matmul_shape, List.broadcast_shape]
   | sₐ :: sₜ, s'ₐ :: s'ₜ =>
-    rw [Length.eq.Get_0.of.GtLength_0 (by simp [matmul_shape, broadcast_shape])]
-    simp [matmul_shape, broadcast_shape]
+    rw [Length.eq.Get_0.of.GtLength_0 (by simp [List.matmul_shape, List.broadcast_shape])]
+    simp [List.matmul_shape, List.broadcast_shape]
     grind
 
 @[path]

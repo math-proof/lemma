@@ -12,9 +12,30 @@ import Instance.Probability.Rv
 import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
 import Syntax.Data.List
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
-import Syntax.Probability.Probability
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
+import Syntax.Term.Prob_Brace
+import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Measure.WithDensity
+import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Probability.Independence.Conditional
+import Def.Probability.SymbolicProbability
+import Syntax.Probability.Probability.LiftRV
+import Def.Probability.JointRv
+import Def.Macro.MacroMTerm.ArraySyntax
+import Syntax.Term.Prob_Joint
+import Syntax.Term.Prob_CondJointS
+import Syntax.Term.Prob_Cond_AndEqS
+import Syntax.Term.Prob_AndEqS
+import Syntax.Term.Prob_CondAndSEqS
+import Syntax.Term.Prob_CondAndEqS
 open Matrix List MeasureTheory
 open scoped Matrix ENNReal.ToRealCoe
 
@@ -135,16 +156,16 @@ private lemma main
   {K V D_L : ℕ} [CountableMeasure (Fin V)]
   {π : Measure Ω} {x : ℕ → Ω → Fin V} [IsProbabilityMeasure π] [∀ t : ℕ, SinglePSpace π (x[t], x[:t])]
   {«\sf{x}» : ℕ → Fin V}
-  {«E^{global-embed}» : ℝ ^ [V, D_G]}
-  {«E^{pos}» «h^{embed}» : ℝ ^ [T, D_G]}
+  {«E^{global-embed}» : ℝ ^ (V × D_G)}
+  {«E^{pos}» «h^{embed}» : ℝ ^ (T × D_G)}
   {«E^{global-pad}» : Fin (P * D_G) → ℝ}
-  {«E^{local-embed}» : ℝ ^ [V, D_L]}
+  {«E^{local-embed}» : ℝ ^ (V × D_L)}
   {«E^{local-pad}» : Fin D_L → ℝ}
-  {«w^{GL}» : ℝ ^ [D_G, D_L]}
-  {«h^{global-in}» «h^{global-out}» : ℝ ^ [K, P * D_G]}
-  {«h^{local-in}» «h^{local-out}» : Fin K → ℝ ^ [P, D_L]}
-  {«transformer^{global}» : ℝ ^ [K, P * D_G] → ℝ ^ [K, P * D_G]}
-  {«transformer^{local}» : ℝ ^ [P, D_L] → ℝ ^ [P, D_L]}
+  {«w^{GL}» : ℝ ^ (D_G × D_L)}
+  {«h^{global-in}» «h^{global-out}» : ℝ ^ (K × P * D_G)}
+  {«h^{local-in}» «h^{local-out}» : Fin K → ℝ ^ (P × D_L)}
+  {«transformer^{global}» : ℝ ^ (K × P * D_G) → ℝ ^ (K × P * D_G)}
+  {«transformer^{local}» : ℝ ^ (P × D_L) → ℝ ^ (P × D_L)}
 -- given
   (h_K : K = (T + P - 1) / P)
   (h_e : ∀ t : Fin T, «h^{embed}»[t] = «E^{global-embed}»[«\sf{x}»[(t : ℕ)]] + «E^{pos}»[t])
@@ -166,12 +187,12 @@ private lemma main
   («h^{global-in}» =
     (Matrix.vstack («E^{global-pad}» : Fin 1 → Fin (P * D_G) → ℝ)
       ([k < K - 1] [i < P * D_G]
-        («h^{embed}»[k * P + (i : ℕ) / D_G]'(prev_patch_lt h_K k i))[(i : ℕ) % D_G]'(Nat.mod_lt _ (NeZero.pos _))) : ℝ ^ [K, P * D_G])) ∧
+        («h^{embed}»[k * P + (i : ℕ) / D_G]'(prev_patch_lt h_K k i))[(i : ℕ) % D_G]'(Nat.mod_lt _ (NeZero.pos _))) : ℝ ^ (K × P * D_G))) ∧
   (∀ k : Fin K,
     «h^{local-in}»[k] =
-      ([p < P] («h^{global-out}»[k][(p * D_G : ℕ):(p * D_G + D_G : ℕ)] : Fin D_G → ℝ) : ℝ ^ [P, D_G]) * «w^{GL}» +
+      ([p < P] («h^{global-out}»[k][(p * D_G : ℕ):(p * D_G + D_G : ℕ)] : Fin D_G → ℝ) : ℝ ^ (P × D_G)) * «w^{GL}» +
       (Matrix.vstack («E^{local-pad}» : Fin 1 → Fin D_L → ℝ)
-        ([p < P - 1] «E^{local-embed}»[«\sf{x}»[(k : ℕ) * P + p]]) : ℝ ^ [P, D_L])) ∧
+        ([p < P - 1] «E^{local-embed}»[«\sf{x}»[(k : ℕ) * P + p]]) : ℝ ^ (P × D_L))) ∧
   (∀ t : Fin T,
     (ℙ[π](x[(t : ℕ)] = «\sf{x}»[(t : ℕ)] | x[:(t : ℕ)] = «\sf{x}»[:(t : ℕ)]) : ℝ) =
       («E^{local-embed}» *ᵥ («h^{local-out}»[(t : ℕ) / P]'(div_lt_ceil h_K t))[(t : ℕ) % P]'(Nat.mod_lt _ (NeZero.pos _))).softmax[«\sf{x}»[(t : ℕ)]]) := by

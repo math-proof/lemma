@@ -26,12 +26,12 @@ recurrence with a window covering the full prefix, so no token is evicted.
 private lemma main
   {α : Type u} [Semifield α]
   {n r p : ℕ}
-  {K : α ^ [n, r]}
-  {V : α ^ [n, p]}
-  {S : Fin (n + 1) → α ^ [r, p]}
+  {K : α ^ (n × r)}
+  {V : α ^ (n × p)}
+  {S : Fin (n + 1) → α ^ (r × p)}
   {Z : Fin (n + 1) → Fin r → α}
 -- given
-  (Q : α ^ [n, r])
+  (Q : α ^ (n × r))
   (h₀ : S[0] = 0)
   (h₁ : Z[0] = 0)
   (h₂ : ∀ i : Fin n, S[(i : ℕ) + 1] = S[(i : ℕ)] + K[i] ᵥ*ᵥ V[i])

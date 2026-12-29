@@ -1,4 +1,6 @@
 module
+import all Def.CPythonListsort.Code.Transcription.ListSortImpl
+import all Def.CPythonListsort.Code.Policy.PendingLayout
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part9
 public import Theorem.List.Atlas.CPythonListsort.Code.Policy.StackDepth
 
@@ -23,6 +25,33 @@ namespace CPythonListsort
 
 universe u v
 
+private theorem appendSingleton
+  {cursor limit : Nat}
+  {runs : List PendingRun}
+  {newRun : PendingRun}
+-- given
+  (hcover : PendingRunsCover cursor limit runs)
+  (hbase : newRun.base = limit)
+  (hnonnegative : newRun.len.Nonnegative)
+  (hpositive : 0 < newRun.len.toNat) :
+-- imply
+  PendingRunsCover cursor (limit + newRun.len.toNat) (runs ++ [newRun]) := by
+-- proof
+  induction runs generalizing cursor with
+  | nil =>
+    simp only [PendingRunsCover] at hcover
+    subst cursor
+    simp [PendingRunsCover, PendingRun.endIndex, hbase, hnonnegative,
+      hpositive]
+  | cons run runs ih =>
+    simp only [List.cons_append, PendingRunsCover] at hcover ⊢
+    rcases hcover with
+      ⟨hrunBase, hrunNonnegative, hrunPositive, hrunEnd, hrest⟩
+    refine
+      ⟨hrunBase, hrunNonnegative, hrunPositive, ?_,
+        ih hrest⟩
+    omega
+
 /-- The unconditional source push extends the valid pending tiling by exactly
 the newly discovered adjacent run. -/
 theorem pushPendingRun_preserves_pendingLayout
@@ -30,15 +59,15 @@ theorem pushPendingRun_preserves_pendingLayout
     (hready : ReadyToPush state scanned newRun) :
     PendingLayout (pushPendingRun state newRun)
       (scanned + newRun.len.toNat) := by
-  rcases hready.layout with
+  obtain ⟨hlayout, _, _, hadj, hnewNonnegative, hnewPositive, hwithin, _⟩ := hready
+  rcases hlayout with
     ⟨hlistNonnegative, hdataBound, hscanned, hcover⟩
-  rcases hready.new_run_nonempty with ⟨hnewNonnegative, hnewPositive⟩
-  have hcover' := hcover.appendSingleton hready.new_run_adjacent
+  have hcover' := appendSingleton hcover hadj
     hnewNonnegative hnewPositive
   refine ⟨?_, ?_, ?_, ?_⟩
   · simpa [pushPendingRun] using hlistNonnegative
   · simpa [pushPendingRun] using hdataBound
-  · simpa [pushPendingRun] using hready.new_run_within_input
+  · simpa [pushPendingRun] using hwithin
   · simpa [pushPendingRun, Nat.add_assoc] using hcover'
 
 end CPythonListsort

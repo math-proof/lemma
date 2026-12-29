@@ -5,7 +5,11 @@ import Lemma.Tensor.EqData0'0
 import Lemma.Vector.EqSplitAt0_0
 import Lemma.Vector.EqSum_0
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Def.Data.Tensor.Sum
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Def.Tensor.Tensor_EraseIdx.Nat
 open Bool List Tensor Vector
 
 

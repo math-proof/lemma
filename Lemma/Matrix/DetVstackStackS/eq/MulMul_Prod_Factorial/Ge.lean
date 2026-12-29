@@ -12,7 +12,7 @@ private lemma main
   have : Fact (d + (m - d) = m) := ⟨Nat.add_sub_of_le h⟩
   (Matrix.vstack
     ([i < d] [j < m] (j : ℝ) ^ (i : ℕ) * r ^ (j : ℕ))
-    ([i < m - d] [j < m] (j : ℝ) ^ (i : ℕ)) : ℝ ^ [m, m]).det =
+    ([i < m - d] [j < m] (j : ℝ) ^ (i : ℕ)) : ℝ ^ (m × m)).det =
     r ^ d.choose 2 * (1 - r) ^ (d * (m - d)) * (∏ i < d, (i ! : ℝ)) * ∏ i < m - d, (i ! : ℝ) := by
 -- proof
   simpa only [one_pow, mul_one, one_mul] using

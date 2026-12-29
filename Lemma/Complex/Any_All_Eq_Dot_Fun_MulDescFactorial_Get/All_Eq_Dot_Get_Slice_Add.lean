@@ -3,7 +3,7 @@ import Lemma.Polynomial.Any_Eq_Prod_SubXC.of.EqNatDegree.Monic
 import Lemma.Finset.RootMultiplicityProd_SubXC.eq.CardSetOfEq
 import Mathlib.Algebra.LinearRecurrence
 import Theorem.Data.Fin.Dot.Part2
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Polynomial Matrix Finset
 set_option maxHeartbeats 999999
 
@@ -136,7 +136,7 @@ private lemma main
   let root (i : Fin n) : ℂ := x (block i)
   let basis (i : Fin n) (t : ℕ) : ℂ :=
     t.descFactorial (ex i) * root i ^ (t - ex i)
-  let M : ℂ ^ [n, n] := Matrix.of fun t i => basis i t
+  let M : ℂ ^ (n × n) := Matrix.of fun t i => basis i t
   have hM : M.det ≠ 0 := by
     have hEq : M =
         Matrix.of fun t i : Fin n =>
@@ -196,12 +196,12 @@ private lemma main
       omega
     have hzero : (Nat.iterate derivative e (X ^ m * p)).eval ρ = 0 := by
       simpa [IsRoot] using isRoot_iterate_derivative_of_lt_rootMultiplicity hmult
-    have hpX : p = X ^ n - ∑ i : Fin n, C c[i] * X ^ (i : ℕ) := by
+    have hpX : p = X ^ n - ∑ i : Fin n, Polynomial.C (c i) * X ^ (i : ℕ) := by
       simp only [p, LinearRecurrence.charPoly, E]
       simp_rw [← C_mul_X_pow_eq_monomial]
       simp
     have hq : X ^ m * p =
-        X ^ (m + n) - ∑ i : Fin n, C c[i] * X ^ (m + i) := by
+        X ^ (m + n) - ∑ i : Fin n, Polynomial.C (c i) * X ^ (m + i) := by
       rw [hpX, mul_sub, Finset.mul_sum]
       congr 1
       · rw [← pow_add]
@@ -209,7 +209,7 @@ private lemma main
         refine Finset.sum_congr rfl fun i _ => ?_
         ring
     have hderiv : Nat.iterate derivative e (X ^ m * p) =
-        C ((m + n).descFactorial e : ℂ) * X ^ (m + n - e) - ∑ i : Fin n, C c[i] * (C ((m + i).descFactorial e : ℂ) * X ^ (m + i - e)) := by
+        C ((m + n).descFactorial e : ℂ) * X ^ (m + n - e) - ∑ i : Fin n, Polynomial.C (c i) * (C ((m + i).descFactorial e : ℂ) * X ^ (m + i - e)) := by
       rw [hq, iterate_derivative_sub, iterate_derivative_sum]
       simp_rw [iterate_derivative_C_mul, iterate_derivative_X_pow_eq_C_mul]
     rw [hderiv, eval_sub] at hzero

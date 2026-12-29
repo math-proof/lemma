@@ -4,7 +4,9 @@ public import Mathlib
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Algebra.Order.Module.Defs
-public import Instance.Analysis.Misc.UnitsSystem.Part15
+public import Instance.HDiv.Scalar.Real.Scalar
+public import Instance.HDiv.Scalar.Nat.Scalar
+public import Instance.HDiv.Scalar.Int.Scalar
 
 @[expose] public section
 

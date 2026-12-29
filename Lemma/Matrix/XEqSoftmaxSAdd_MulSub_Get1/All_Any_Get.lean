@@ -11,16 +11,16 @@ the additive mask changes the softmax probabilities by at most an infinitesimal.
 @[path]
 private lemma main
   {n m : ℕ}
-  {Ξ : Bool ^ [n, m]}
+  {Ξ : Bool ^ (n × m)}
 -- given
-  (A : ℝ ^ [n, m])
+  (A : ℝ ^ (n × m))
   (h : ∀ i : Fin n, ∃ j : Fin m, Ξ[i][j]) :
 -- imply
-  ((A : ℝ* ^ [n, m]) + ((Ξ : ℝ* ^ [n, m]) - (𝟙[n, m] : ℝ* ^ [n, m])) * ∞).softmax ≈
-    ((A : ℝ* ^ [n, m]) ⊙ (Ξ : ℝ* ^ [n, m]) + ((Ξ : ℝ* ^ [n, m]) - (𝟙[n, m] : ℝ* ^ [n, m])) * ∞).softmax := by
+  ((A : ℝ* ^ (n × m)) + ((Ξ : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞).softmax ≈
+    ((A : ℝ* ^ (n × m)) ⊙ (Ξ : ℝ* ^ (n × m)) + ((Ξ : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞).softmax := by
 -- proof
-  let B : ℝ ^ [n, m] := A ⊙ Ξ
-  have hB : (A : ℝ* ^ [n, m]) ⊙ (Ξ : ℝ* ^ [n, m]) = (B : ℝ* ^ [n, m]) := by
+  let B : ℝ ^ (n × m) := A ⊙ Ξ
+  have hB : (A : ℝ* ^ (n × m)) ⊙ (Ξ : ℝ* ^ (n × m)) = (B : ℝ* ^ (n × m)) := by
     ext i j
     simp only [B, Matrix.hadamard_apply, Matrix.of_apply]
     cases Ξ i j <;> simp

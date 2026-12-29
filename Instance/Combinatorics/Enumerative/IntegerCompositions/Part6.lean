@@ -1,11 +1,11 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.IntegerCompositions.Part9
+public import Instance.Fintype.OfSizeIntoParts'
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
-
-
 public section
+
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -69,10 +69,6 @@ namespace AlgebraicCombinatorics
 namespace WeakComposition
 
 namespace ofSizeIntoParts'
-
-/-- Fintype instance via the equivalence with `Sym`. -/
-instance fintype (n k : ℕ) : Fintype (ofSizeIntoParts' n k) :=
-  Fintype.ofEquiv _ (equivSym n k).symm
 
 end ofSizeIntoParts'
 end WeakComposition

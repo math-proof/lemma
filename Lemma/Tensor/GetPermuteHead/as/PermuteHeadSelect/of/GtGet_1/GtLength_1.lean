@@ -1,5 +1,5 @@
 import Lemma.Tensor.Select.as.OfVectorMapToVector.of.GtVal_0
-import Lemma.Tensor.DataCast.eq.Cast_Data.of.Eq
+import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.List.GetRotate.eq.Ite.of.GeLength.GtLength
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EraseIdxTail.eq.Drop_2
@@ -700,4 +700,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-02
--- updated on 2026-12-20
+-- updated on 2026-12-29

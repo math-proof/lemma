@@ -27,14 +27,23 @@ function replaceFile(file, text) {
   fs.renameSync(tmp, file);
 }
 const log = console.log;
-const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
-const source = name => path.join(ROOT, name.replaceAll('.', '/') + '.lean');
+export function lakeModuleTarget(file) {
+  return file.slice(0, -5).split('/').map(part => /[.\s-]/.test(part) ? '«' + part + '»' : part).join('.');
+}
+
+export function moduleStem(name) {
+  return name.replace(/«([^»/\\]+)»|\./gu, (_, part) => {
+    if (part === '.' || part === '..') throw Error('Invalid module component');
+    return part ?? '/';
+  });
+}
+const source = name => path.join(ROOT, moduleStem(name) + '.lean');
 const isFile = file => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
 let packageRoots;
 // Repo files live at the root. Mathlib and the other lake packages live under
 // `.lake/packages/<pkg>/<Module>.lean`.
 function moduleFile(name) {
-  const rel = name.replaceAll('.', '/') + '.lean';
+  const rel = moduleStem(name) + '.lean';
   const local = path.join(ROOT, rel);
   if (isFile(local)) return local;
   if (!packageRoots) {
@@ -56,18 +65,16 @@ const render = (prefix, imports, rest) => prefix + imports.map(([, line]) => lin
 export function parseImports(content) {
   const lines = content.match(/[^\n\v\f\x1c-\x1e\x85\u2028\u2029]*(?:[\n\v\f\x1c-\x1e\x85\u2028\u2029]|$)/gu)
     .filter(Boolean);
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i].trim();
-    if (line && line !== 'module' && !line.startsWith('--')) break;
-    i++;
+  const entries = importEntries(content);
+  let i = entries[0]?.index ?? 0;
+  if (!entries.length) {
+    while (i < lines.length && /^(?:module|--.*)?$/.test(lines[i].trim())) i++;
   }
   const prefix = lines.slice(0, i).join('');
   const imports = [];
-  while (i < lines.length) {
-    const match = IMPORT.exec(lines[i]);
-    if (!match) break;
-    imports.push([match[1], lines[i++]]);
+  for (const entry of entries) {
+    if (entry.index !== i) break;
+    imports.push([entry.module, lines[i++]]);
   }
   return { prefix, imports, rest: lines.slice(i).join('') };
 }
@@ -231,13 +238,7 @@ function fileDirect(module) {
   if (!fileImports.has(module)) {
     const deps = [];
     const file = source(module);
-    if (isFile(file)) {
-      for (const line of read(file).split('\n')) {
-        const match = IMPORT.exec(line);
-        if (match) deps.push(match[1]);
-        else if (!['', 'module'].includes(line.trim()) && !line.startsWith('--')) break;
-      }
-    }
+    if (isFile(file)) for (const entry of moduleHeader(read(file)).imports) deps.push(entry.module);
     fileImports.set(module, deps);
   }
   return fileImports.get(module);
@@ -266,13 +267,17 @@ async function syncPrune(module, imports) {
   return true;
 }
 
+const modulePart = /(?:[\p{L}\p{N}_'₀-₉]+|«[^»\r\n]+»)/u.source;
+const moduleName = modulePart + '(?:\\.' + modulePart + ')*';
+const headerToken = new RegExp(/[ \t\r\n]+|--[^\n]*|\/-|(?:module|prelude)\b|(?:(?:public|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?/u.source + '(' + moduleName + ')', 'uy');
+
 // Read dependencies from the header, including comments between import commands.
-function moduleHeader(text) {
+export function moduleHeader(text) {
   const imports = [];
   let legacy = true;
   let end = 0;
   let insertAt = 0;
-  const token = /[ \t\r\n]+|--[^\n]*|\/-|(?:module|prelude)\b|(?:(?:public|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?[\p{L}\p{N}_.'₀-₉]+/uy;
+  const token = headerToken;
   for (;;) {
     token.lastIndex = end;
     const match = token.exec(text);
@@ -294,10 +299,12 @@ function moduleHeader(text) {
       insertAt = end;
     } else if (command === 'prelude') {
       insertAt = end;
-    } else if (!command.startsWith('--') && /\bimport\b/.test(command)) {
-      const words = command.split(/\s+/);
+    } else if (match[1]) {
+      const words = command.slice(0, -match[1].length).split(/\s+/);
       imports.push({
-        module: words.at(-1),
+        start: match.index,
+        command,
+        module: match[1],
         public: words.includes('public'),
         special: words.includes('meta') || words.includes('all'),
       });
@@ -363,7 +370,7 @@ function directCallers(module) {
     '--', '*.lean', ':(exclude)*.echo.lean']);
   if (![0, 1].includes(listed.status)) throw new Error(listed.stderr.trim());
   return listed.stdout.split('\0').filter(Boolean)
-    .map(file => file.slice(0, -5).replaceAll('/', '.'))
+    .map(lakeModuleTarget)
     .filter(name => name !== module && isFile(source(name)) &&
       moduleHeader(read(source(name))).imports.some(entry => entry.module === module))
     .sort();
@@ -410,7 +417,7 @@ function planCallerFixes(module, original, current, dir, direct) {
   const affected = [module, ...callers];
   const overlay = path.join(dir, 'artifacts');
   overlayBuild(path.join(ROOT, '.lake', 'build', 'lib', 'lean'), overlay,
-    affected.map(name => name.replaceAll('.', '/')));
+    affected.map(moduleStem));
   const context = checkedCommand('lake', ['env', 'printenv', 'LEAN_PATH']);
   if (context.status !== 0) throw new Error(context.stderr.trim());
   const env = { ...process.env, LEAN_PATH: overlay + path.delimiter + context.stdout.trim() };
@@ -420,7 +427,7 @@ function planCallerFixes(module, original, current, dir, direct) {
     return errors.join('\n') || (result.stderr || result.stdout).trim();
   };
   const compile = (name, text) => {
-    const relative = name.replaceAll('.', '/');
+    const relative = moduleStem(name);
     const input = path.join(dir, relative + '.lean');
     const artifact = path.join(overlay, relative + '.olean');
     fs.mkdirSync(path.dirname(input), { recursive: true });
@@ -440,7 +447,7 @@ function planCallerFixes(module, original, current, dir, direct) {
         prerequisiteFailures.set(missing, failure);
         return failure;
       }
-      const relative = missing.replaceAll('.', '/');
+      const relative = moduleStem(missing);
       const buildStem = path.join(ROOT, '.lake', 'build', 'lib', 'lean', relative);
       const overlayStem = path.join(overlay, relative);
       const stem = path.basename(buildStem);
@@ -513,7 +520,7 @@ function planCallerFixes(module, original, current, dir, direct) {
       recordFailure(caller, final);
       // A successful trial may have emitted artifacts earlier. Do not let a
       // downstream check use those artifacts for a caller whose edits failed.
-      const stem = path.join(overlay, caller.replaceAll('.', '/'));
+      const stem = path.join(overlay, moduleStem(caller));
       for (const suffix of ['.olean', '.olean.private', '.olean.server', '.ir']) {
         fs.rmSync(stem + suffix, { force: true });
       }
@@ -527,24 +534,10 @@ function planCallerFixes(module, original, current, dir, direct) {
   return { edits, failures, preexisting };
 }
 
-// Header imports, skipping the copyright comment that precedes `module` in
-// Mathlib files. `parseImports` stops at that comment and would see no imports.
+// Include imports separated by header comments, even across multiple blocks.
 function headerImports(content) {
-  const stripped = content.replace(/\/-[\s\S]*?-\//g, '');
-  const lines = stripped.split('\n');
-  const imports = [];
-  let started = false;
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!started) {
-      if (trimmed === '' || trimmed.startsWith('--') || /^module\b/.test(trimmed)) continue;
-      started = true;
-    } else if (trimmed === '' || trimmed.startsWith('--')) continue;
-    const match = IMPORT.exec(line);
-    if (!match) break;
-    imports.push([match[1], line]);
-  }
-  return { imports, isModule: /^\s*module\b/m.test(stripped) };
+  const header = moduleHeader(content);
+  return { imports: header.imports.map(e => [e.module, e.command]), isModule: !header.legacy };
 }
 
 const MATHLIB_PACKAGE = path.join(ROOT, '.lake', 'packages', 'mathlib') + path.sep;
@@ -570,6 +563,8 @@ function narrowerImports(candidate, line, { pruneMathlib = false } = {}) {
   // `ℕ` is introduced by Notation, which Init already imports. Do not open Init.
   if (candidate === 'Mathlib.Data.Nat.Init') return [];
   const { imports, isModule } = headerImports(read(file));
+  // Expansion cannot preserve the extra visibility of an import all command.
+  if (imports.some(([, command]) => /\bimport[ \t]+all[ \t]+/.test(command))) return [];
   const modifiers = line.slice(0, line.indexOf('import'));
   if (/\bmeta\b/.test(modifiers) && !/\bpublic\b/.test(modifiers)) return [];
   const publicOnly = /\bpublic\b/.test(modifiers) && isModule;
@@ -584,13 +579,28 @@ function narrowerImports(candidate, line, { pruneMathlib = false } = {}) {
     .map(([child]) => child === 'Mathlib.Data.Nat.Notation' ? 'Mathlib.Data.Nat.Init' : child);
 }
 
-const importLine = /^(\s*)((?:(?:public|meta)[ \t]+)*import)[ \t]+([\p{L}\p{N}_.'₀-₉]+)(?:[ \t]*--.*)?[ \t]*\r?$/u;
+const importLine = new RegExp(/^(\s*)((?:(?:public|meta)[ \t]+)*import)[ \t]+/u.source +
+  '(' + moduleName + ')' + /(?:[ \t]*--.*)?[ \t]*\r?$/u.source, 'u');
 
-export function importEntries(source) {
-  return source.split("\n").flatMap((line, index) => {
+export function importEntries(source, header = moduleHeader(source)) {
+  // Only whole-line commands are safe to replace. Keep original offsets and
+  // line endings even when nested header comments contain import examples.
+  const entries = [];
+  let index = 0, start = 0;
+  for (const entry of header.imports) {
+    while (start < entry.start) {
+      const next = source.indexOf('\n', start);
+      if (next < 0 || next >= entry.start) break;
+      start = next + 1;
+      index++;
+    }
+    const end = source.indexOf('\n', entry.start);
+    const line = source.slice(start, end < 0 ? source.length : end);
     const match = importLine.exec(line);
-    return match ? [{ index, prefix: match[2], module: match[3], line }] : [];
-  });
+    if (match && match[3] === entry.module)
+      entries.push({ index, prefix: match[2], module: match[3], line });
+  }
+  return entries;
 }
 
 /** Stable identity of one import statement, ignoring indentation and a trailing comment. */
@@ -616,8 +626,26 @@ export function minimizeImports(source, accepts, {
   processed = null,
   onAccept = null,
   onSettled = null,
+  tryGroups = false,
 } = {}) {
   const done = processed instanceof Set ? processed : null;
+  // Stateless moves can discard redundant imports together before the usual
+  // fixed-point pass. Keep the trial count bounded even if every import matters.
+  const deletionsFirst = tryGroups && !done && !onAccept;
+  if (deletionsFirst) {
+    const candidates = importEntries(source).filter(entry => !keep(entry));
+    if (candidates.length >= 6) {
+      const mid = Math.ceil(candidates.length / 2);
+      for (const group of [candidates, candidates.slice(0, mid), candidates.slice(mid)]) {
+        const indices = new Set(group.map(entry => entry.index));
+        const trial = source.split("\n").filter((_, i) => !indices.has(i)).join("\n");
+        if (accepts(trial)) {
+          source = trial;
+          break;
+        }
+      }
+    }
+  }
   const settle = entry => {
     if (!done) return;
     const key = importKey(entry);
@@ -627,6 +655,26 @@ export function minimizeImports(source, accepts, {
   };
   for (;;) {
     const imports = importEntries(source);
+    // Finish cheap deletions before trying any umbrella's children. A later
+    // deletion can make an earlier trial succeed, so repeat to a fixed point.
+    // An accepted expansion below also restarts this pass.
+    if (deletionsFirst) {
+      const lines = source.split("\n");
+      let removed = 0;
+      for (const entry of imports) {
+        if (keep(entry)) continue;
+        const index = entry.index - removed;
+        const [line] = lines.splice(index, 1);
+        const trial = lines.join("\n");
+        if (accepts(trial)) {
+          source = trial;
+          removed++;
+        } else {
+          lines.splice(index, 0, line);
+        }
+      }
+      if (removed) continue;
+    }
     let changed = false;
     for (const entry of imports) {
       if (keep(entry)) continue;
@@ -640,7 +688,7 @@ export function minimizeImports(source, accepts, {
         onAccept?.(source, entry);
         return true;
       };
-      if (replace([])) {
+      if (!deletionsFirst && replace([])) {
         changed = true;
         break;
       }
@@ -662,7 +710,7 @@ export function minimizeImports(source, accepts, {
           break;
         }
       }
-      if (!narrowed) narrowed = replace(replacement);
+      if (!narrowed && replacement.length > 1) narrowed = replace(replacement);
       if (narrowed) {
         changed = true;
         break;
@@ -926,7 +974,7 @@ async function processFile(file, options) {
   }
   const rel = relative.split(path.sep).join('/');
   if (!rel.endsWith('.lean')) throw new UsageError('expected a .lean file: ' + rel);
-  const module = rel.slice(0, -'.lean'.length).replaceAll('/', '.');
+  const module = lakeModuleTarget(rel);
   fs.mkdirSync(lockDir, { recursive: true });
   for (;;) {
     const direct = directCallers(module);

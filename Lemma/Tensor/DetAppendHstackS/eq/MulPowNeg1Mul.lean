@@ -36,9 +36,9 @@ private lemma main
   (Tensor.vstack (C.hstack A) (B.hstack (0 : Tensor α [n, m]))).det =
     (-1) ^ (m * n) * id (α := Tensor α []) A.det * id (α := Tensor α []) B.det := by
 -- proof
-  let X := C.hstack A ++ B.hstack (0 : Tensor α [n, m])
-  let P := (0 : Tensor α [n, m]).hstack (Tensor.eye n) ++ (Tensor.eye m).hstack (0 : Tensor α [m, n])
-  let T := A.hstack C ++ (0 : Tensor α [n, m]).hstack B
+  let X := Tensor.vstack (C.hstack A) (B.hstack (0 : Tensor α [n, m]))
+  let P := Tensor.vstack ((0 : Tensor α [n, m]).hstack (Tensor.eye n)) ((Tensor.eye m).hstack (0 : Tensor α [m, n]))
+  let T := Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B)
   have hC0 : id (α := Tensor α [m, m]) (C ⬝ᵥ (0 : Tensor α [n, m])) = 0 := EqDot_0'0 C
   have hAI : id (α := Tensor α [m, m]) (A ⬝ᵥ Tensor.eye (α := α) m) = A := by
     simp [id, EqDot_Eye]
@@ -92,11 +92,8 @@ private lemma main
     _ = (-1 : Tensor α []) ^ (m * n) * (-1 : Tensor α []) ^ (m * n) *
         id (α := Tensor α []) X.det := by
       let a := (-1 : Tensor α []) ^ (m * n)
-      have hmul_eq :
-        @HMul.hMul (Tensor α []) (Tensor α []) (Tensor α []) instHMul a a =
-        @HMul.hMul (Tensor α []) (Tensor α []) (Tensor α []) instHMulTensorNilNatOfMul_instance a a :=
-        (Tensor.Mul a a).symm
-      rw [pow_add, hmul_eq]
+      exact congrArg (fun t : Tensor α [] => t * id (α := Tensor α []) X.det)
+        ((pow_add (-1 : Tensor α []) (m * n) (m * n)).trans (Tensor.Mul a a).symm)
     _ = (-1 : Tensor α []) ^ (m * n) *
         ((-1 : Tensor α []) ^ (m * n) * id (α := Tensor α []) X.det) :=
       MulMul.eq.Mul_Mul _ _ _
@@ -110,4 +107,4 @@ private lemma main
 
 
 -- created on 2020-08-19
--- updated on 2026-11-13
+-- updated on 2026-12-29

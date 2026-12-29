@@ -4,7 +4,7 @@ import Class.Analysis.SpecialFunctions.Exponential
 import Instance.Analysis.SpecialFunctions.Logarithm
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Instance.Data.Nat.Nat
 import Instance.LinearAlgebra.Matrix.IsClose
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
@@ -22,18 +22,18 @@ cancels in softmax. -/
 private lemma main
   {n m : ℕ}
 -- given
-  (Ξ : Bool ^ [n, m])
-  (A : ℝ ^ [n, m]) :
+  (Ξ : Bool ^ (n × m))
+  (A : ℝ ^ (n × m)) :
 -- imply
   let «ε» : ℝ* := Exp.exp (-∞) / (1 - Exp.exp (-∞))
-  ((A : ℝ* ^ [n, m]) + ((Ξ : ℝ* ^ [n, m]) - (𝟙[n, m] : ℝ* ^ [n, m])) * ∞).softmax =
-    ((A : ℝ* ^ [n, m]).exp ⊙
-      ((Ξ : ℝ* ^ [n, m]) + «ε» • (𝟙[n, m] : ℝ* ^ [n, m]))).log.softmax := by
+  ((A : ℝ* ^ (n × m)) + ((Ξ : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞).softmax =
+    ((A : ℝ* ^ (n × m)).exp ⊙
+      ((Ξ : ℝ* ^ (n × m)) + «ε» • (𝟙[n, m] : ℝ* ^ (n × m)))).log.softmax := by
 -- proof
   intro «ε»
   let δ : ℝ* := Exp.exp (-∞)
-  let E : ℝ* ^ [n, m] :=
-    (A : ℝ* ^ [n, m]).exp ⊙ ((Ξ : ℝ* ^ [n, m]) + «ε» • (𝟙[n, m] : ℝ* ^ [n, m]))
+  let E : ℝ* ^ (n × m) :=
+    (A : ℝ* ^ (n × m)).exp ⊙ ((Ξ : ℝ* ^ (n × m)) + «ε» • (𝟙[n, m] : ℝ* ^ (n × m)))
   have hδpos : 0 < δ := ExpPos.exp_pos _
   have hδlt : δ < 1 := by
     have h : (-∞ : ℝ*) < 0 := ((InfiniteNeg.is.Infinite.Lt_0 (-∞)).mp (by simpa using GtInfty0)).2
@@ -47,8 +47,8 @@ private lemma main
     rw [he]
     field_simp
     ring
-  let y : ℝ* ^ [n, m] :=
-    (A : ℝ* ^ [n, m]) + ((Ξ : ℝ* ^ [n, m]) - (𝟙[n, m] : ℝ* ^ [n, m])) * ∞
+  let y : ℝ* ^ (n × m) :=
+    (A : ℝ* ^ (n × m)) + ((Ξ : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞
   let c : ℝ* := (1 - δ)⁻¹
   have hE (i : Fin n) (j : Fin m) : E i j = c * Exp.exp (y i j) := by
     cases hb : Ξ i j

@@ -3,8 +3,11 @@ import Instance.CoeDep.FunctionFin_Function.Type.Matrix_Fin
 import Instance.CoeDep.Matrix_Fin.Type.Matrix_Fin
 import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.Term.Pow_List
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
+import Syntax.Term.Pow_Prod
 import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
 import Lemma.Vector.GetAppend.eq.Ite_Get
@@ -27,7 +30,7 @@ private lemma main
   {d : Fin m → Fin n}
 -- given
   (h : StrictMono d)
-  (A : ℝ ^ [n, m]) :
+  (A : ℝ ^ (n × m)) :
 -- imply
   have : ∀ r : ℕ, Fact (Slice.length ⟨0, r, 1⟩ m + (m - r) = m) := by
     intro r
@@ -42,11 +45,11 @@ private lemma main
     rw [LengthSlice.eq.SubMin]
     omega
   have : Fact (r + (n - r) = n) := ⟨Nat.add_sub_of_le d[(0 : Fin m)].isLt⟩
-  ((A : ℝ* ^ [n, m]) + (([i < n] [j < m] Bool.toNat (d[j] < i) : ℝ* ^ [n, m]) - (𝟙[n, m] : ℝ* ^ [n, m])) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × m)) + (([i < n] [j < m] Bool.toNat (d[j] < i) : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞).softmax ≈
     (↑(Matrix.vstack
-      (A[:r] : ℝ ^ [r, m]).softmax
+      (A[:r] : ℝ ^ (r × m)).softmax
       ([i < n - r] ((A[i + r]'(by omega))[:({j : Fin m | (d[j] : ℕ) < i + r} : Finset _).card].softmax ++ (0 : Fin (m - ({j : Fin m | (d[j] : ℕ) < i + r} : Finset _).card) → ℝ) : Fin m → ℝ)) :
-      ℝ ^ [n, m]) : ℝ* ^ [n, m]) := by
+      ℝ ^ (n × m)) : ℝ* ^ (n × m)) := by
 -- proof
   intro hlen r htop hr i j
   let k : Fin n → ℕ := [i < n] (univ.filter fun j : Fin m => d[j] < i).card
@@ -54,15 +57,15 @@ private lemma main
   let G := fun a : Fin n => (A[a][:k[a]].softmax ++ (0 : Fin (m - k[a]) → ℝ) : Fin m → ℝ)
   have hsplit :
     (Matrix.vstack
-      (A[:r] : ℝ ^ [r, m]).softmax
-      ([a < n - r] G ⟨a.val + r, by omega⟩) : ℝ ^ [n, m]) i j =
+      (A[:r] : ℝ ^ (r × m)).softmax
+      ([a < n - r] G ⟨a.val + r, by omega⟩) : ℝ ^ (n × m)) i j =
     (if i ≤ d[(0 : Fin m)] then F i else G i) j := by
     rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hr.out]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack, Matrix.of_apply,
       finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
     if hi : i ≤ d[(0 : Fin m)] then
       rw [dite_eq_left (by omega), ite_eq_left hi]
-      change Function.softmax ((A[:r] : ℝ ^ [r, m]) ⟨i.val, by omega⟩) j = Function.softmax A[i] j
+      change Function.softmax ((A[:r] : ℝ ^ (r × m)) ⟨i.val, by omega⟩) j = Function.softmax A[i] j
       apply congrArg (fun x : Fin m → ℝ => x.softmax j)
       refine (GetCast.eq.Get.of.Eq.fun htop.out (Function.getSliceFin A ⟨0, r, 1⟩) ⟨i.val, by omega⟩).trans ?_
       have hx := GetGetSlice.eq.Get_Add.of.GtSubMin.fun (j := 0) (n := r) (i := i.val)
@@ -73,8 +76,8 @@ private lemma main
       apply congrArg (fun a => G a j)
       apply Fin.ext
       exact Nat.sub_add_cancel (by omega : r ≤ i.val)
-  let Ξ : Bool ^ [n, m] := [i < n] [j < m] (d[j] < i)
-  let B : Bool ^ [n, m] := [_ < n] [k < m] decide (d[k] < i ∨ i ≤ d[(0 : Fin m)])
+  let Ξ : Bool ^ (n × m) := [i < n] [j < m] (d[j] < i)
+  let B : Bool ^ (n × m) := [_ < n] [k < m] decide (d[k] < i ∨ i ≤ d[(0 : Fin m)])
   have hb : ∀ r : Fin n, ∃ k : Fin m, B[r][k] := by
     exact fun _ => ⟨0, decide_eq_true (lt_or_ge d[(0 : Fin m)] i)⟩
   have hs := XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get A hb i j

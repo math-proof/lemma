@@ -15,9 +15,10 @@ public import Mathlib.Tactic.ComputeDegree
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Theorem.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo.Part10
+public import Def.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo.Part5
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinTwistCharTwo.lean -/
 /-

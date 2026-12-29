@@ -30,10 +30,12 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def ray34_KState {V : Type*} (G : SimpleGraph V) : Type _ :=
   { p : Set V × V // p.2 ∉ p.1 ∧ (ray34_AvoidCluster G p.1 p.2).Infinite }
 
 
+@[expose]
 noncomputable def ray34_kstep {V : Type*} [DecidableEq V] (G : SimpleGraph V) [LocallyFinite G]
     (s : ray34_KState G) : ray34_KState G :=
   ⟨(insert s.1.2 s.1.1, (ray34_konig_step s.2.1 s.2.2).choose),

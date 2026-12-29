@@ -1,5 +1,6 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Lt
+import Lemma.List.GetEraseIdx.eq.Get.of.Gt.GtLength
 import Lemma.List.GetSet.eq.Get.of.Lt.GtLength
 import Lemma.List.ProdDrop.dvd.ProdDropEraseIdx.of.Ge
 import Lemma.List.ProdDrop.eq.MulProdSDrop.of.Le
@@ -396,4 +397,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-18
--- updated on 2026-12-19
+-- updated on 2026-12-29

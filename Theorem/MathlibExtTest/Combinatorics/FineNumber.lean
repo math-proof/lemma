@@ -2,9 +2,9 @@
 module
 
 public import Def.Combinatorics.FineNumber
-public import Theorem.Finset.FineNumber
+public import Lemma.Finset.FineNumber
 public import Mathlib.Tactic
-open MetaMathlibExt
+open MetaMathlibExt Finset
 
 public section
 
@@ -16,7 +16,7 @@ example (n : Nat) :
 example (n : Nat) :
     fineNumber n = (1 / ((n : ℚ) + 1)) * ∑ i ∈ Finset.range (n + 1),
       (-2 : ℚ) ^ i * ((i : ℚ) + 1) * ((Nat.choose (2 * (n + 1)) (n - i) : ℕ) : ℚ) :=
-  fineNumber_eq_sum n
+  fineNumber_eq_sum (n := n)
 
 example :
     (-2 : ℚ) ^ (0 : Nat) * (((0 : Nat) : ℚ) + 1) *

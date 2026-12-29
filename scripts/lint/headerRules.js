@@ -3,7 +3,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { binderCommand, findTop, splitTop } from './scan.js';
+import { binderCommand, findTop, splitTop, publicSectionHeader, preambleCommand } from './scan.js';
 import { parseAst } from './astRules.js';
 import { Lean } from '../../server/parser/lean/base.js';
 
@@ -100,8 +100,6 @@ export function scanImportsAndOpens(P) {
 export function headerSpacing(ctx) {
     const { raw } = ctx.P;
     const isModuleFile = /^module\b/.test(raw[0]);
-    const isPublicSection = (s) => /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:noncomputable\s+)?section\b/.test(s);
-    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option|attribute)\b/.test(s);
     let i = isModuleFile ? 1 : 0;
     let last = i - 1;
     let continuation = false;
@@ -116,8 +114,8 @@ export function headerSpacing(ctx) {
             continuation = false;
             continue;
         }
-        const beforePublicSection = isPublicSection(s);
-        if (!beforePublicSection && !isCmd(s)) break;
+        const beforePublicSection = publicSectionHeader.test(s);
+        if (!beforePublicSection && !preambleCommand.test(s)) break;
         if (!warnedGap && last >= 0 && i > last + 1) {
             const afterModule = last === 0 && isModuleFile;
             ctx.warn(
@@ -147,6 +145,36 @@ export function headerSpacing(ctx) {
             `exactly two blank lines after the preamble before the rest of the file (got ${blanks})`,
             isModuleFile ? { fix: { blankLines: 2, at: last + 2 } } : {},
         );
+    }
+}
+
+/** Standalone module opens belong to the preamble. An initial anonymous
+ * public section is part of that preamble, including public meta section. */
+export function openHeader(ctx) {
+    let depth = 0, body = false, sectionLine;
+    for (const node of ctx.tree?.args ?? []) {
+        const type = node?.constructor?.name;
+        if (!type || ['LeanCaret', 'LeanLineComment', 'LeanBlockComment', 'LeanDocString', 'LeanImport'].includes(type)) continue;
+        if (type === 'LeanToken' && node.text === 'module') continue;
+        if (type === 'LeanEnd') {
+            if (depth) depth--;
+            else sectionLine = undefined;
+            continue;
+        }
+        if (type === 'LeanSection' || type === 'LeanNamespace') {
+            if (!body && !depth && !sectionLine && type === 'LeanSection' && /^public (?:meta )?section$/.test(String(node).trim()))
+                sectionLine = node.line;
+            else depth++;
+            continue;
+        }
+        if (type === 'LeanOpen' && !node.local && !node.localCommand) {
+            if (body && !depth)
+                ctx.warn('open-header', node.line, 1, `module-level \`${String(node).trim()}\` belongs in the header` +
+                    (sectionLine ? ` after the section on line ${sectionLine}` : ''));
+            continue;
+        }
+        if (['LeanSetOption', 'LeanAttribute'].includes(type) && !node.localCommand) continue;
+        body = true;
     }
 }
 

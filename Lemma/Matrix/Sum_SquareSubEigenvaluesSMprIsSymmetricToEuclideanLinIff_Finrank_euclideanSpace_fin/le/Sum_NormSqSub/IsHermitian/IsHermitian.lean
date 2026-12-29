@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.InnerProductSpace.HoffmanWielandt
 import Notation.Algebra.Power
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -10,7 +10,7 @@ import Syntax.Term.Pow_List
 @[path]
 private lemma main
   {n : ℕ}
-  {A B : ℂ ^ [n, n]}
+  {A B : ℂ ^ (n × n)}
 -- given
   (h_A : A.IsHermitian)
   (h_B : B.IsHermitian) :

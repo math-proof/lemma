@@ -11,7 +11,7 @@ set_option maxHeartbeats 950000
 
 private lemma log_entry
   [NeZero (n : ℕ)] [NeZero (l : ℕ)]
-  {i : Fin n} {A : ℝ ^ [n, n]} {B : ℝ* ^ [n, l ⊓ n]}
+  {i : Fin n} {A : ℝ ^ (n × n)} {B : ℝ* ^ (n × l ⊓ n)}
 -- given
   (h : Fin n → ℤ)
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) 1)
@@ -20,9 +20,9 @@ private lemma log_entry
       ↑(A r ⟨r.val + k.val - (l ⊓ n - 1), by omega⟩)
     else -∞) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
-  let z' : ℝ* ^ [n, l ⊓ n] := B - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+  let z' : ℝ* ^ (n × l ⊓ n) := B - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by rw [Set.mem_Ico] at h₀; omega
   have : (((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ) < l ⊓ n := by have := NeZero.pos l; rw [Set.mem_Ico] at h₀; omega
   Log.log z[i][(((i : ℤ) + h[i] : ℤ) : ℕ)] ≈ z'[i][(((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ)] := by
@@ -88,12 +88,12 @@ private lemma main
   [NeZero (n : ℕ)] [NeZero (l : ℕ)]
   {i : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : Fin n → ℤ)
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) 1) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   have : n > 0 := NeZero.pos n
   have : l > 0 := NeZero.pos l
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨by omega⟩
@@ -108,10 +108,10 @@ private lemma main
     intro i
     rw [LengthSlice.eq.SubMin]
     exact ⟨by omega⟩
-  let z' : ℝ* ^ [n, l ⊓ n] :=
+  let z' : ℝ* ^ (n × l ⊓ n) :=
     (Matrix.vstack
-        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((A : ℝ* ^ [n, n])[(i : ℕ), (0 : ℕ):(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-        ([i < n - l ⊓ n] ((A : ℝ* ^ [n, n])[(i + l ⊓ n : ℕ), (i + 1 : ℕ):(i + l ⊓ n + 1 : ℕ)] : Fin (l ⊓ n) → ℝ*)) : ℝ* ^ [n, l ⊓ n]) - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+        ([i < l ⊓ n] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ ((A : ℝ* ^ (n × n))[(i : ℕ), (0 : ℕ):(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+        ([i < n - l ⊓ n] ((A : ℝ* ^ (n × n))[(i + l ⊓ n : ℕ), (i + 1 : ℕ):(i + l ⊓ n + 1 : ℕ)] : Fin (l ⊓ n) → ℝ*)) : ℝ* ^ (n × l ⊓ n)) - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by rw [Set.mem_Ico] at h₀; omega
   have : (((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ) < l ⊓ n := by have := NeZero.pos l; rw [Set.mem_Ico] at h₀; omega
   Log.log z[i][(((i : ℤ) + h[i] : ℤ) : ℕ)] ≈ z'[i][(((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ)] := by
@@ -131,12 +131,12 @@ private lemma tf
   [NeZero (n : ℕ)] [NeZero (l : ℕ)]
   {i : Fin n}
 -- given
-  (A : ℝ ^ [n, n])
+  (A : ℝ ^ (n × n))
   (h : Fin n → ℤ)
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) 1) :
 -- imply
-  let z : ℝ* ^ [n, n] :=
-    ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax
+  let z : ℝ* ^ (n × n) :=
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
   have : Fact (l ⊓ n - 1 + (n + 1 - l ⊓ n) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (l ⊓ n - 1), Fact (Slice.length ⟨((0 : ℕ) : ℤ), ((i.val + 1 : ℕ) : ℤ), 1⟩ n = i + 1) := by
     intro i
@@ -155,11 +155,11 @@ private lemma tf
     have := NeZero.pos n
     have := inf_le_right (a := l) (b := n)
     omega
-  let z' : ℝ* ^ [n, l ⊓ n] :=
+  let z' : ℝ* ^ (n × l ⊓ n) :=
     (Matrix.vstack
-      ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ (((A : ℝ* ^ [n, n])[(i : ℕ)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
-      ([i < n + 1 - l ⊓ n] (((A : ℝ* ^ [n, n])[(i : ℕ) + l ⊓ n - 1]'(by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
-      ℝ* ^ [n, l ⊓ n]) - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
+      ([i < l ⊓ n - 1] (-∞ * (1 : Fin (l ⊓ n - i - 1) → ℝ*) ++ (((A : ℝ* ^ (n × n))[(i : ℕ)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[:(i + 1 : ℕ)] : Fin (i + 1) → ℝ*) : Fin (l ⊓ n) → ℝ*))
+      ([i < n + 1 - l ⊓ n] (((A : ℝ* ^ (n × n))[(i : ℕ) + l ⊓ n - 1]'(by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; omega))[i:(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ*)) :
+      ℝ* ^ (n × l ⊓ n)) - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by rw [Set.mem_Ico] at h₀; omega
   have : (((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ) < l ⊓ n := by have := NeZero.pos l; rw [Set.mem_Ico] at h₀; omega
   Log.log z[i][(((i : ℤ) + h[i] : ℤ) : ℕ)] ≈ z'[i][(((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ)] := by

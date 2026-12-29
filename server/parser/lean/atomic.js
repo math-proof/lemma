@@ -73,6 +73,8 @@ export class LeanCaret extends Lean {
         if (docstring || leading) node.kwargs.leading = leading;
         if (commentLine != null) node.line = commentLine;
         parent.replace(this, node);
+        // Let the normal newline handler establish the do body's indentation.
+        if (parent.parent instanceof L.LeanDo) return node;
         parent.push(this);
         // This caret was the comment's opening line. It is now the next
         // statement, which renders after the comment's full span. A one-line

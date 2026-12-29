@@ -1,4 +1,4 @@
-import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Defs.Part3
 
 
 @[path]
@@ -11,5 +11,17 @@ private lemma main
   unfold Tensor.OfVector
   simp
 
+@[path]
+private lemma ndarray
+-- given
+  (v : Fin n → NDArray α s) :
+-- imply
+  (NDArray.OfVector v).data =
+    cast (congrArg (fun k => Fin k → α) (List.prod_cons (a := n) (l := s)).symm)
+      (v.map NDArray.data).flatten := by
+-- proof
+  rfl
+
 
 -- created on 2025-11-01
+-- updated on 2026-12-28

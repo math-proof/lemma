@@ -44,6 +44,136 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem two_ne_zero_of_ringChar_ne_two (hchar : ringChar F ≠ 2) :
+    (2 : F) ≠ 0 := by
+  let _ : CharP F (ringChar F) := ringChar.charP F
+  intro htwo
+  have hdvd : ringChar F ∣ 2 :=
+    (CharP.cast_eq_zero_iff F (ringChar F) 2).mp htwo
+  obtain hone | htwoChar := (Nat.dvd_prime Nat.prime_two).mp hdvd
+  · have hcast : ((1 : ℕ) : F) = 0 :=
+      (CharP.cast_eq_zero_iff F (ringChar F) 1).mpr (by simp [hone])
+    exact (one_ne_zero : (1 : F) ≠ 0) (by simpa only [Nat.cast_one] using hcast)
+  · exact hchar htwoChar
+
+private theorem eval_frobeniusPolynomial [Finite F] (x : F) :
+    (frobeniusPolynomial : F[X]).eval x = 0 := by
+  let _ : Fintype F := Fintype.ofFinite F
+  unfold frobeniusPolynomial
+  rw [eval_sub, eval_pow, eval_X, Nat.card_eq_fintype_card,
+    FiniteField.pow_card, sub_self]
+
+private theorem eval_minusOneNumerator [Finite F]
+    (W : WeierstrassCurve F) (x : F) :
+    (minusOneNumerator W).eval x =
+      (cubic W).eval x * ((eulerPolynomial W).eval x + 1) ^ 2 := by
+  unfold minusOneNumerator
+  simp only [eval_sub, eval_mul, eval_pow, eval_add, eval_one]
+  rw [eval_frobeniusPolynomial]
+  ring
+
+private theorem squareFiber_natCard_eq_one [Finite F] (W : WeierstrassCurve F)
+    (x : F) (hzero : (cubic W).eval x = 0) :
+    Nat.card (squareFiber W x) = 1 := by
+  let _ : Nonempty (squareFiber W x) :=
+    ⟨⟨0, by simp [hzero]⟩⟩
+  let _ : Subsingleton (squareFiber W x) := ⟨by
+    intro y z
+    apply Subtype.ext
+    have hy : y.1 = 0 := sq_eq_zero_iff.mp (by simpa [hzero] using y.2)
+    have hz : z.1 = 0 := sq_eq_zero_iff.mp (by simpa [hzero] using z.2)
+    rw [hy, hz]⟩
+  exact Nat.card_unique
+
+private theorem squareFiber_natCard_eq_two [Finite F]
+    (hchar : ringChar F ≠ 2) (W : WeierstrassCurve F) (x : F)
+    (hzero : (cubic W).eval x ≠ 0)
+    (hsquare : IsSquare ((cubic W).eval x)) :
+    Nat.card (squareFiber W x) = 2 := by
+  classical
+  obtain ⟨r, hr⟩ := hsquare
+  have hrpow : r ^ 2 = (cubic W).eval x := by
+    simpa [pow_two] using hr.symm
+  have hrzero : r ≠ 0 := by
+    intro hr0
+    apply hzero
+    rw [← hrpow, hr0]
+    simp
+  have hneg : -r ≠ r := by
+    intro h
+    have htwo := two_ne_zero_of_ringChar_ne_two (F := F) hchar
+    have hadd : r + r = 0 := by
+      calc
+        r + r = -r + r := congrArg (fun z : F ↦ z + r) h.symm
+        _ = 0 := neg_add_cancel r
+    have hproduct : (2 : F) * r = 0 := by
+      rwa [two_mul]
+    exact hrzero ((mul_eq_zero.mp hproduct).resolve_left htwo)
+  let e : squareFiber W x ≃ Bool :=
+    { toFun := fun y ↦ if y.1 = r then true else false
+      invFun := fun b ↦ match b with
+        | true => ⟨r, hrpow⟩
+        | false => ⟨-r, by simpa using hrpow⟩
+      left_inv := by
+        intro y
+        have hy : y.1 = r ∨ y.1 = -r :=
+          (sq_eq_sq_iff_eq_or_eq_neg).mp (y.2.trans hrpow.symm)
+        apply Subtype.ext
+        obtain hy | hy := hy
+        · simp [hy]
+        · simp [hy, hneg]
+      right_inv := by
+        intro b
+        cases b <;> simp [hneg] }
+  simpa using Nat.card_congr e
+
+private theorem squareFiber_natCard_eq_zero [Finite F]
+    (W : WeierstrassCurve F) (x : F)
+    (hsquare : ¬IsSquare ((cubic W).eval x)) :
+    Nat.card (squareFiber W x) = 0 := by
+  let _ : IsEmpty (squareFiber W x) := ⟨fun y ↦ hsquare ⟨y.1, by
+    simpa [pow_two] using y.2.symm⟩⟩
+  exact Nat.card_eq_zero.mpr (Or.inl inferInstance)
+
+private theorem count_roots_frobeniusPolynomial [Finite F] (x : F) :
+    Multiset.count x (frobeniusPolynomial : F[X]).roots = 1 := by
+  let _ : Fintype F := Fintype.ofFinite F
+  unfold frobeniusPolynomial
+  rw [Nat.card_eq_fintype_card, FiniteField.roots_X_pow_card_sub_X]
+  simp
+
+private theorem count_roots_frobeniusPolynomial_sq [Finite F] (x : F) :
+    Multiset.count x ((frobeniusPolynomial : F[X]) ^ 2).roots = 2 := by
+  rw [Polynomial.roots_pow, Multiset.count_nsmul,
+    count_roots_frobeniusPolynomial]
+
+private theorem frobeniusPolynomial_ne_zero [Finite F] :
+    (frobeniusPolynomial : F[X]) ≠ 0 := by
+  intro hzero
+  have hcount := count_roots_frobeniusPolynomial (F := F) 0
+  rw [hzero] at hcount
+  simp at hcount
+
+private theorem squareFiber_natCard_le_two [Finite F]
+    (hchar : ringChar F ≠ 2) (W : WeierstrassCurve F) (x : F) :
+    Nat.card (squareFiber W x) ≤ 2 := by
+  by_cases hzero : (cubic W).eval x = 0
+  · rw [squareFiber_natCard_eq_one W x hzero]
+    omega
+  by_cases hsquare : IsSquare ((cubic W).eval x)
+  · rw [squareFiber_natCard_eq_two hchar W x hzero hsquare]
+  · rw [squareFiber_natCard_eq_zero W x hsquare]
+    omega
+
+private theorem frobeniusPolynomial_splits [Finite F] :
+    (frobeniusPolynomial : F[X]).Splits := by
+  let _ : Fintype F := Fintype.ofFinite F
+  rw [Polynomial.splits_iff_card_roots]
+  unfold frobeniusPolynomial
+  rw [Nat.card_eq_fintype_card, FiniteField.roots_X_pow_card_sub_X,
+    FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+  simp
+
 lemma count_roots_minusOneGCD [Finite F]
     (hchar : ringChar F ≠ 2) (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] (hcard : Nat.card F ≠ 3)

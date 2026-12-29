@@ -8,17 +8,12 @@ public import Lemma.Bool.Imp.Imp
 public import Def.Lean.Meta.Expr -- using Lean.Expr.is_Prop
 public import Def.Lean.FVarId
 public meta import Def.Tactic.Logic
-public import Syntax.Tactic.Logic.Mpr
+public import Syntax.Tactic.Mpr
+public import Def.Tactic
 
 @[expose] public section
 
 open Lean Elab.Tactic Meta Parser.Tactic
-
-
-@[tactic mpr]
-meta def evalMpr : Tactic
-| `(tactic| mpr [ $[ $h₀ ],* ] $[$loc:location]?) => employModusPonens `mpr h₀ loc true
-| _ => throwError "Usage: mpr [ <term>,+ ] at <location>?"
 
 
 def Eq.left {a b : α} (_ : a = b) : α := a

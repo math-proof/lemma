@@ -30,26 +30,26 @@ private lemma main
   {n r p : ℕ}
 -- given
   (k : Fin n)
-  (Q K : α ^ [n, r])
-  (V : α ^ [n, p]) :
+  (Q K : α ^ (n × r))
+  (V : α ^ (n × p)) :
 -- imply
   have : ∀ s : Fin (n + 1), Fact (Slice.length ⟨0, (s : ℤ), 1⟩ n = s.val) := by
     intro s
     exact ⟨by simpa [min_eq_left (Nat.le_of_lt_succ s.isLt)] using LengthSlice.eq.SubMin s.val n 0⟩
   let : CoeDep ℕ n (Fin (n + 1)) := ⟨⟨n, Nat.lt_succ_self n⟩⟩
   let : CoeDep (Fin n) k (Fin (n + 1)) := ⟨⟨k, Nat.lt_succ_of_lt k.isLt⟩⟩
-  let A (s : Fin (n + 1)) : α ^ [s, s] :=
-    ((Q[:s] : α ^ [s, r]) * (K[:s] : α ^ [s, r])ᵀ).tril
+  let A (s : Fin (n + 1)) : α ^ (s × s) :=
+    ((Q[:s] : α ^ (s × r)) * (K[:s] : α ^ (s × r))ᵀ).tril
   have : Fact (Slice.length ⟨0, (k : ℤ), 1⟩ n = k.val) := ⟨by simpa [min_eq_left k.isLt.le] using LengthSlice.eq.SubMin k.val n 0⟩
   have : Fact (k.val + (n - k.val) = n) := ⟨Nat.add_sub_of_le k.isLt.le⟩
-  let S (a b : ℕ) := (K[a:b] : α ^ [_, r])ᵀ * (V[a:b] : α ^ [_, p])
+  let S (a b : ℕ) := (K[a:b] : α ^ (_ × r))ᵀ * (V[a:b] : α ^ (_ × p))
   let Z (a b : ℕ) := K[a:b].sum
   A n / ((A n).sum₁ : Fin 1 → Fin n → α)ᵀ * V =
     (Matrix.vstack
-      (A k / ((A k).sum₁ : Fin 1 → Fin k → α)ᵀ * (V[:k] : α ^ [k, p]))
+      (A k / ((A k).sum₁ : Fin 1 → Fin k → α)ᵀ * (V[:k] : α ^ (k × p)))
       ([i < n - k]
         Q[(k : ℕ) + (i : ℕ)]'(by omega) ᵥ* (S 0 k + S k ((k : ℕ) + (i : ℕ) + 1)) / Q[(k : ℕ) + (i : ℕ)]'(by omega) ⬝ᵥ (Z 0 k + Z k ((k : ℕ) + (i : ℕ) + 1))) :
-      α ^ [n, p]) := by
+      α ^ (n × p)) := by
 -- proof
   intro hslen _ _ A _ _ S Z
   have : Fact (Slice.length ⟨0, (n : ℤ), 1⟩ n = n) := hslen (Fin.last n)
@@ -81,17 +81,17 @@ private lemma main
       rw [GetGet_Slice.eq.Get_Add.fun K j, GetGet_Slice.eq.Get_Add.fun V j]
       rfl
   have hget {s d : ℕ} [Fact (Slice.length ⟨0, (s : ℤ), 1⟩ n = s)] (hs : s ≤ n)
-    (X : α ^ [n, d]) (j : Fin s) : (X[:s] : α ^ [s, d])[j] = X[j.castLE hs] := by
+    (X : α ^ (n × d)) (j : Fin s) : (X[:s] : α ^ (s × d))[j] = X[j.castLE hs] := by
     have he : Slice.length ⟨0, (s : ℤ), 1⟩ n = s := Fact.out
     refine (GetCast.eq.Get.of.Eq.fun he X[:s] j).trans ?_
     refine (GetGet_Slice0.eq.Get.fun (b := s) X (j.cast he.symm)).trans ?_
     exact congrArg X (Fin.ext rfl)
   have hrow {s : ℕ} [Fact (Slice.length ⟨0, (s : ℤ), 1⟩ n = s)] (hs : s ≤ n) (j : Fin s) :
-    (A ⟨s, Nat.lt_succ_of_le hs⟩ / ((A ⟨s, Nat.lt_succ_of_le hs⟩).sum₁ : Fin 1 → Fin s → α)ᵀ * (V[:s] : α ^ [s, p]))[j] =
+    (A ⟨s, Nat.lt_succ_of_le hs⟩ / ((A ⟨s, Nat.lt_succ_of_le hs⟩).sum₁ : Fin 1 → Fin s → α)ᵀ * (V[:s] : α ^ (s × p)))[j] =
       (Q[j.castLE hs] ᵥ* (∑ t ∈ Iic (j.castLE hs), K[t] ᵥ*ᵥ V[t])) / (Q[j.castLE hs] ⬝ᵥ (∑ t ∈ Iic (j.castLE hs), K[t])) := by
-    let X : α ^ [s, r] := Q[:s]
-    let Y : α ^ [s, r] := K[:s]
-    let W : α ^ [s, p] := V[:s]
+    let X : α ^ (s × r) := Q[:s]
+    let Y : α ^ (s × r) := K[:s]
+    let W : α ^ (s × p) := V[:s]
     refine (congrFun (MulDiv_TSum₁.eq.Stack_DivSumS (fun q x => q ⬝ᵥ x) X Y W) j).trans ?_
     funext b
     rw [Matrix.of_apply]
@@ -112,7 +112,7 @@ private lemma main
     simp only [X, Y, W, hget hs, vecMul_sum, dotProduct_sum, ← vecMul_vecMulVec]
     rfl
   have hn := hrow (le_refl n) i
-  have hv : (V[:n] : α ^ [n, p]) = V := by
+  have hv : (V[:n] : α ^ (n × p)) = V := by
     funext j
     exact hget (le_refl n) V j
   rw [hv] at hn

@@ -17,14 +17,14 @@ private lemma main
 -- proof
   simp [Dot.dot]
   simp [Tensor.einsum]
-  apply EqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply EqCast.of.SEq.Eq (by simp [List.matmul_shape])
   erw [Select_0.eq.Cast_Get.of.GtGet_0.GtLength_0 (by grind) (by grind)]
   apply SEqCast.of.SEq.Eq (by simp)
   apply SEqGetS.of.SEq.GtLength (by rw [LengthBmm.eq.Length]; simp [Tensor.length])
   simp [Tensor.tensordot]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   rw [Matmul.eq.Cast_Bmm]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape])
   apply SEqBmmS.of.SEq.SEq _ (by rfl)
   have := Reshape.eq.Unsqueeze (A.resize 0 (k' ⊔ k)) 0
   simp at this
@@ -42,14 +42,14 @@ private lemma ndarray
 -- proof
   simp [Dot.dot]
   simp [NDArray.einsum]
-  apply EqCast.of.SEq.Eq (by simp [matmul_shape])
+  apply EqCast.of.SEq.Eq (by simp [List.matmul_shape])
   erw [Select_0.eq.Cast_Get.of.GtGet_0.GtLength_0.ndarray (by grind) (by grind)]
   apply SEqCast.of.SEq.Eq (by simp)
   apply SEqGetS.of.SEq.GtLength.ndarray (by rw [LengthBmm.eq.Length.ndarray]; simp [NDArray.length])
   simp [NDArray.tensordot]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape, matmul_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape, List.matmul_shape])
   rw [Matmul.eq.Cast_Bmm.ndarray]
-  apply SEq_Cast.of.SEq.Eq (by simp [broadcast_shape])
+  apply SEq_Cast.of.SEq.Eq (by simp [List.broadcast_shape])
   apply SEqBmmS.of.SEq.SEq.ndarray _ (SEq.of.Eq rfl)
   have := Reshape.eq.Unsqueeze.ndarray (A.resize 0 (k' ⊔ k)) 0
   simp at this

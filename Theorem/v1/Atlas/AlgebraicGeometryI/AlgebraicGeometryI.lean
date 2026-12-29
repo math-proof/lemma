@@ -204,7 +204,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalTheorem
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardGroup
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PluckerGr24
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PowerSeriesUFD
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PowerSeriesUFD
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PrincipalDivisorDegree
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveDefinitions
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersection
@@ -382,7 +382,17 @@ public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.DimensionDef
 public import Def.v1.Atlas.AlgebraicGeometryI.code.DimensionProduct
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.DimensionTheory
 public import Def.v1.Atlas.AlgebraicGeometryI.code.DirectLimitSections
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.DivisorsPicard.Part3
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.RingTheory.DedekindDomain.PID
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Abbrev.DivisorsPicard.Type.Type.Type
 public import Def.v1.Atlas.AlgebraicGeometryI.code.EffaceableUniversal
 public import Def.v1.Atlas.AlgebraicGeometryI.code.EllipticCurveSmooth.Part2
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.EllipticGroupStructure

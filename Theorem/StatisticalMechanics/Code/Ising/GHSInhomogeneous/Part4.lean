@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part3
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GHSLebowitz.Part11
 public import Theorem.StatisticalMechanics.Code.Ising.GHSInhomVertexPartition.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeRelabel
@@ -101,7 +105,7 @@ theorem ghsiAgreementProb_fkg (K : Sym2 V → ℝ) (hf : V → ℝ)
         rw [← ghsiTWeight_eq_wJ_restricted,
           ghsiTWeight_split]
         simp [fT]]
-      simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using hs
+      simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] using hs
     have hu : ghsiUZ G K (ghsLAgreeFinset q)ᶜ =
         Fintype.card T * ∑ su : U, fU su := by
       unfold ghsiUZ ZJ
@@ -115,7 +119,7 @@ theorem ghsiAgreementProb_fkg (K : Sym2 V → ℝ) (hf : V → ℝ)
         rw [← ghsiUWeight_eq_wJ,
           ghsiUWeight_split]
         simp [fU]]
-      simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using hs
+      simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] using hs
     have hcard : Fintype.card (ConfigSpace V) = Fintype.card T * Fintype.card U := by
       rw [Fintype.card_congr (ghsLSplitEquiv q), Fintype.card_prod]
     rw [ghsiSubsetMass_eq_four_mul_tZ_uZ, ht, hu, hmass, hcard]

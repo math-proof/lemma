@@ -1,7 +1,17 @@
 module
 
-public import Def.Algebra.BigOperators.Products
-public import Syntax.Data.Tensor.Stack
+public import Instance.Coe.Matrix_Fin.Tensor
+public import Instance.Coe.Tensor.Matrix_Fin
+public import Def.Data.Tensor.Eye
+public import Instance.LinearAlgebra.Matrix.Matmul
+public import Notation.Data.Dot
+public import Def.Function_Matrix_Fin.Matrix_Fin
+public meta import Lean
+public import Instance.Data.Tensor.Tensor
+public import Def.Data.Tensor.Defs.Part3
+public import Def.FunctionFin_Tensor.Tensor_Cons
+public import Def.Stack.Unexpander
+public import Def.Tensor.Unexpander
 public import Def.Data.Tensor.Inv
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
@@ -17,15 +27,15 @@ matrix power `X ^ d` with integer exponent `d`:
 -/
 noncomputable def Tensor.MatPow [CommRing α] [CharZero α] (X : Tensor α [n, n]) (d : Int) : Tensor α [n, n] :=
   if d ≥ 0 then
-    Tensor.matProd d.toNat (fun _ => X)
+    Function.matProd (n := n) (α := α) (m := d.toNat) (fun _ => X)
   else
-    Tensor.matProd (-d).toNat (fun _ => X.inv)
+    Function.matProd (n := n) (α := α) (m := (-d).toNat) (fun _ => X.inv)
 
 /-- Same integer matrix power as `Tensor.MatPow`, for `NDArray`. -/
 noncomputable def NDArray.MatPow [CommRing α] [CharZero α] (X : NDArray α [n, n]) (d : Int) : NDArray α [n, n] :=
   if d ≥ 0 then
-    NDArray.matProd d.toNat (fun _ => X)
+    Function.matProd (n := n) (α := α) (m := d.toNat) (fun _ => X)
   else
-    NDArray.matProd (-d).toNat (fun _ => X.inv)
+    Function.matProd (n := n) (α := α) (m := (-d).toNat) (fun _ => X.inv)
 
 

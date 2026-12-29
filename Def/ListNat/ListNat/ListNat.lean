@@ -1,5 +1,7 @@
 module
-public import Def.Data.List.Mul
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Order.Lattice.Nat
+public import Def.ListNat.ListNat.Nat
 @[expose] public section
 
 
@@ -11,8 +13,26 @@ Right-align the shapes (left-pad `1`s), then take `Nat.lcm` on each axis.
 -/
 def List.mul_shape (s s' : List ℕ) : List ℕ :=
   let n := s.length ⊔ s'.length
-  (Tensor.pad1 s n).zipWith Nat.lcm (Tensor.pad1 s' n)
+  (s.pad1 n).zipWith Nat.lcm (s'.pad1 n)
 
-namespace Tensor
-export List (mul_shape)
-end Tensor
+def List.broadcast_shape (s : List ℕ) (s' : List ℕ) : List ℕ :=
+  let ⟨batch_size, s, s'⟩ : List ℕ × List ℕ × List ℕ :=
+    if _ : s.length < s'.length then
+      ⟨s'.take (s'.length - s.length), s, (s'.drop (s'.length - s.length))⟩
+    else if _ : s.length > s'.length then
+      ⟨s.take (s.length - s'.length), (s.drop (s.length - s'.length)), s'⟩
+    else
+      ⟨[], s, s'⟩
+  batch_size ++ List.zipWith (fun a b => a ⊔ b) s s'
+
+def List.matmul_shape (s : List ℕ) (s' : List ℕ) : List ℕ :=
+  if h : s.length = 0 then
+    s' -- reduced to scalar product
+  else if h : s'.length = 0 then
+    s -- reduced to scalar product
+  else if h : s.length = 1 then
+    s'.eraseIdx (s'.length - 2)
+  else if h : s'.length = 1 then
+    s.eraseIdx (s.length - 1)
+  else
+    broadcast_shape (s.take (s.length - 2)) (s'.take (s'.length - 2)) ++ [s[s.length - 2], s'[s'.length - 1]]

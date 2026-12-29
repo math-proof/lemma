@@ -11,7 +11,7 @@ public import Theorem.v1.Atlas.NumberTheoryI.code.GroupCounts.Part4
 open scoped Classical
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCounts.lean -/
 /-

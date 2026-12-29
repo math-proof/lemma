@@ -8,7 +8,7 @@ This folder owns the algorithmic tools. A script may rewrite files outside `scri
 
 `node scripts/lint.js [--fix | --no-compile] <file-or-module>` checks the mechanically enforced style rules and prints `warning:LINE:COL: [rule-id] …`. Warnings do not fail the process and are not stored on the lemma row.
 
-- `--no-compile` skips `lake` / `lake env lean`. Use it when only the style warnings matter.
+- `--no-compile` skips compilation. Use it when only the style warnings matter.
 - `--fix` rewrites the fixable rules in place and stops before compiling. Fixable today: `attr-docstring-spacing`, `binder-nezero-fuse`, `header-spacing`, `paren-redundant-ascription`, `paren-redundant-arith`.
 - Tests: `node --test scripts/lint/*.test.js`.
 
@@ -36,4 +36,4 @@ The rule catalog is `scripts/lint/README.md`.
 - Offline modules that neither page loads live here too: `scripts/lean/cliInput.js`, `fingerprintPattern.js`, `lemmaFullTextSearch.js`, `parseLeanStub.js`, `readingHtml.js`, `sectionOpenWarnings.js`, and `scripts/parser/lean.open-in.regression.js`.
 - `*.test.js` under `scripts/` is the local test suite (gitignored). `node scripts/parser/lean/vecCons.latex.test.js` is one file; `node --test "scripts/parser/**/*.test.js"` runs that tree (a bare directory argument is not discovered on this Node).
 
-`lake build` and `lake env lean` stay available, and they are expensive. Do not start them to answer a style-lint question.
+For style-only questions, skip `lake build` and `lake env lean`.

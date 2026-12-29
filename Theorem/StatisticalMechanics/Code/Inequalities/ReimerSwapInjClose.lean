@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part5
 public import Mathlib.Combinatorics.Hall.Basic
 public import Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose

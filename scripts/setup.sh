@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 # usage:
 #   bash scripts/setup.sh [--clean|-clean] [vX.Y.Z]
+#   bash scripts/setup.sh --links-only
+# Rerun after changing lean-toolchain. --links-only uses the installed release
+# and skips package resets, downloads and builds.
+# Run full setup as the regular developer. Only cgroup installation uses sudo.
+# Whole GiB defaults (also accepted by scripts/installLeanBudget.sh):
+# LEAN_RAM_GIB=22 LEAN_COMBINED_GIB=32 LEAN_RESERVE_GIB=4 bash scripts/setup.sh
+# Reserve is the safety margin when lowering the combined RAM + swap cap.
+# LEAN_CGROUP_VERSION=auto prefers a delegated systemd user slice on v2,
+# then v1. Set v1 or v2 explicitly to require that backend.
 #
 # Setup for Linux/WSL: Lean toolchain (manual tarball), lean-toolchain, mathlib
 # tag, lake-manifest sync, packages, clean, cache, build.
@@ -9,43 +18,74 @@
 set -euo pipefail
 export LEAN_NUM_THREADS=2
 
+SCRIPT_DIR="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")"
+cd "$SCRIPT_DIR/.."
+[[ -f lean-toolchain ]] || { echo "Missing lean-toolchain" >&2; exit 1; }
+current_tc="$(tr -d '\r' < lean-toolchain)"
+versionRegex='^leanprover/lean4:(v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?)$'
 CLEAN=false
-VERSION="v4.35.0"
+LINKS_ONLY=false
+VERSION=""
 for arg in "$@"; do
   case "$arg" in
     --clean|-clean) CLEAN=true ;;
+    --links-only) LINKS_ONLY=true ;;
     v[0-9]*) VERSION="$arg" ;;
     *)
-      echo "usage: bash scripts/setup.sh [--clean|-clean] [vX.Y.Z]" >&2
+      echo "usage: bash scripts/setup.sh [--clean|-clean] [vX.Y.Z] | --links-only" >&2
       exit 1
       ;;
   esac
 done
 
-VERSION_NUMBER="${VERSION#v}"
-
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR/.."
-
-if [[ -f "$HOME/.elan/env" ]]; then
-  # shellcheck source=/dev/null
-  source "$HOME/.elan/env"
-fi
-
-if ! command -v elan >/dev/null 2>&1; then
-  echo "error: elan not found on PATH. Install elan first (https://github.com/leanprover/elan), then re-run." >&2
+if $LINKS_ONLY && [[ -n $VERSION || $CLEAN == true ]]; then
+  echo "--links-only uses lean-toolchain and cannot be combined with a version or --clean" >&2
   exit 1
+fi
+TOOLCHAIN=$current_tc
+if [[ -n $VERSION ]]; then TOOLCHAIN="leanprover/lean4:$VERSION"; fi
+if [[ ! $TOOLCHAIN =~ $versionRegex ]]; then
+  echo "Unsupported Lean toolchain: $TOOLCHAIN" >&2
+  exit 1
+fi
+VERSION=${BASH_REMATCH[1]}
+VERSION_NUMBER="${VERSION#v}"
+export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+export PATH="$ELAN_HOME/bin:$PATH"
+
+if (( EUID == 0 )) && ! $LINKS_ONLY; then
+  echo "Run setup as your regular user. Setup invokes sudo only for the memory budget." >&2
+  exit 1
+fi
+if [[ ! -x $ELAN_HOME/bin/elan ]] && ! command -v elan >/dev/null; then
+  if $LINKS_ONLY; then echo "Install Elan with full setup first" >&2; exit 1; fi
+  mkdir -p tmp
+  installer=$(mktemp tmp/elan-init.XXXXXXXX)
+  trap 'rm -f "$installer"' EXIT
+  curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 \
+    https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$installer"
+  sh "$installer" -y --default-toolchain none
+  rm -f "$installer"
+  trap - EXIT
+  hash -r
+fi
+elan --version
+if ! $LINKS_ONLY; then
+  bash "$SCRIPT_DIR/installLeanBudget.sh"
 fi
 
 # Manual Lean install. Do NOT use `elan toolchain install`
 # — it downloads via elan and fails on this network; we fetch the Linux tarball ourselves.
-TOOLCHAIN_ROOT="$HOME/.elan/toolchains"
+TOOLCHAIN_ROOT="$ELAN_HOME/toolchains"
 TARGET_NAME="leanprover--lean4---${VERSION}"
 TARGET_DIR="${TOOLCHAIN_ROOT}/${TARGET_NAME}"
 LEAN_BIN="${TARGET_DIR}/bin/lean"
 
-if [[ -x "$LEAN_BIN" ]]; then
+if [[ -x "$LEAN_BIN" && -x "$TARGET_DIR/bin/lake" ]]; then
   echo "Lean ${VERSION} is already installed, skipping installing."
+elif $LINKS_ONLY || [[ -L $LEAN_BIN || -L $TARGET_DIR/bin/lake ]]; then
+  echo "Missing or broken toolchain binaries in $TARGET_DIR/bin" >&2
+  exit 1
 else
   mkdir -p "$TOOLCHAIN_ROOT"
   TAR_FILE="lean-${VERSION_NUMBER}-linux.tar.zst"
@@ -80,18 +120,14 @@ else
   echo "✅ Lean ${VERSION} installed successfully."
 fi
 
-TOOLCHAIN="leanprover/lean4:${VERSION}"
+# Select this release even if an older setup pinned a directory override.
+ELAN_TOOLCHAIN="$TOOLCHAIN" bash "$SCRIPT_DIR/installLeanLinks.sh"
+elan override unset --path "$PWD"
+unset ELAN_TOOLCHAIN
+if [[ $LINKS_ONLY == true ]]; then exit 0; fi
 elan default "$TOOLCHAIN"
-elan override set "$TOOLCHAIN"
-elan override unset --nonexistent 2>/dev/null || true
-echo "✅ elan default and directory override set to ${TOOLCHAIN}"
 
 needs_clean=false
-if [[ ! -f lean-toolchain ]]; then
-  echo "error: lean-toolchain not found in $(pwd)" >&2
-  exit 1
-fi
-current_tc="$(tr -d '\r\n' < lean-toolchain)"
 if [[ "$current_tc" == "$TOOLCHAIN" ]]; then
   echo "leanprover/lean4:${VERSION} is already set in lean-toolchain, skipping"
 else
@@ -127,7 +163,6 @@ if [[ ! -f "${packagePath}/lean-toolchain" ]]; then
   bootstrap_mathlib
 fi
 
-versionRegex='leanprover/lean4:(v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?)'
 mathlib_tc="$(tr -d '\r\n' < "${packagePath}/lean-toolchain")"
 if [[ "$mathlib_tc" =~ $versionRegex ]]; then
   mathlibVersion="${BASH_REMATCH[1]}"
@@ -252,14 +287,6 @@ while IFS=$'\t' read -r url name rev; do
 done < <(jq -r '.packages[] | [.url, .name, .rev] | @tsv' lake-manifest.json)
 
 start_ts="$(date +%s)"
-if [[ "$needs_clean" == true || "$CLEAN" == true ]]; then
-  echo "Lean toolchain changed recently — running lake clean"
-  lake clean
-fi
-
-# Mathlib oleans come from the cache.
-echo "⏳ lake exe cache get..."
-lake exe cache get
 
 # Ensure Node v22.20.0 (needed to build ProofWidgets widget JS).
 NODE_VERSION="v22.20.0"
@@ -301,6 +328,15 @@ echo "node $(node -v), npm $(npm -v)"
 if ! grep -qs "${NODE_DIST}/bin" "$HOME/.bashrc"; then
   echo "hint: add to ~/.bashrc:  export PATH=\"\$HOME/.local/${NODE_DIST}/bin:\$PATH\""
 fi
+
+if [[ "$needs_clean" == true || "$CLEAN" == true ]]; then
+  echo "Lean toolchain changed recently — running lake clean"
+  lake clean
+fi
+
+# Mathlib oleans come from the cache.
+echo "⏳ lake exe cache get..."
+lake exe cache get
 
 # Build ProofWidgets (incl. widget JS) directly inside the package.
 pw_path=".lake/packages/proofwidgets"

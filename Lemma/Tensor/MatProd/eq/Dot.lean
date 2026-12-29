@@ -1,4 +1,6 @@
-import Lemma.Tensor.EqMatProd
+import Lemma.Tensor.EqDotEye
+import Lemma.Tensor.MatProd.eq.DotMatProd
+import Notation.Infixr.Dot
 import Instance.Data.Vector.Basic.Dot
 open Tensor
 
@@ -7,20 +9,18 @@ open Tensor
 private lemma main
   [Semiring α] [CharZero α]
   {m : ℕ}
+-- given
   (f : Fin 2 → Tensor α [m, m]) :
 -- imply
-  matProd 2 f = (f (0 : Fin 2)) ⬝ᵥ f 1 := by
+  (Function.matProd (n := m) (α := α) (m := 2) (fun i => f[i]) : Tensor α [m, m]) = f[0] ⬝ f[1] := by
 -- proof
-  apply MatProd.eq.DotMatProd.trans
-  have h : matProd 1 (fun i : Fin 1 => f i.castSucc) = f 0 := by
-    have hfun : (fun i : Fin 1 => f i.castSucc) = fun _ : Fin 1 => f 0 := by
-      funext i
-      fin_cases i
-      simp
-    rw [hfun]
-    exact EqMatProd (f (0 : Fin 2))
-  rw [h]
-  rfl
+  refine (MatProd.eq.DotMatProd (n := 1) (f := f)).trans ?_
+  refine congrArg (fun X : Tensor α [m, m] => X ⬝ f[1]) ?_
+  refine (MatProd.eq.DotMatProd (n := 0) (f := fun i => f[i.castSucc])).trans ?_
+  refine Eq.trans (congrArg (fun X : Tensor α [m, m] => X ⬝ f[0])
+    (MatProd.eq.DotMatProd.zero (fun i => f[i.castSucc.castSucc]))) ?_
+  exact EqDotEye f[0]
 
 
 -- created on 2020-11-16
+-- updated on 2026-12-29

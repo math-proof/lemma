@@ -1,73 +1,12 @@
-import Batteries.Data.List.Lemmas
-import Def.Data.Nat.Nat
-import Instance.Data.Vector.Vector
-import Lemma.Nat.Eq.Eq.UFn
-import Lemma.Nat.MulMul.eq.Mul_Mul
-import Lemma.Nat.Lt_Sub.of.LtAdd
-import Lemma.Nat.LtMod.of.Gt_0
-import Lemma.Nat.Gt_0.of.Ne_0
-import Lemma.Nat.Lt.of.Prod.eq.IteGt.Ne
-import Lemma.Nat.Max.of.Prod.eq.IteGt
-import Lemma.Nat.EqMulDiv.of.Dvd
-import Lemma.Int.NegSucc.eq.NegAdd_1
-import Lemma.List.ProdInsertIdx.eq.Prod
-import Lemma.List.ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength
-import Lemma.List.EraseIdx.eq.Cons_EraseIdxTail.of.GtLengthTail
-import Lemma.List.Prod.eq.Mul_ProdTail.of.GtLength_0
-import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx
-import Lemma.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
-import Lemma.List.SwapAppend.eq.Append_Swap.of.LeLength.LeLength
-import Lemma.List.ProdSwap.eq.Prod
-import Lemma.List.Rotate_Mod.eq.Rotate
-import Lemma.List.EqPermute
-import Lemma.List.EqTake.of.LeLength
-import Lemma.List.Drop.eq.Nil.of.LeLength
-import Lemma.List.LengthDrop.eq.SubLength
-import Lemma.List.Swap.eq.PermutePermute.of.Lt.GtLength
-import Lemma.List.Swap.of.Prod.eq.IteGt
-import Lemma.List.EqEraseIdx.of.LeLength
-import Lemma.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
-import Lemma.List.ProdPermute.eq.MulProd_ProdAppend
-import Lemma.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
-import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
-import Lemma.List.ProdTake_1.eq.HeadD_1
-import Lemma.List.Rotate.eq.AppendDrop__Take
-import Def.Data.Tensor.Defs.Part2
-import Instance.Zero.Tensor
-import Instance.One.Tensor
-import Instance.NatCast.Tensor
-import Instance.NNRatCast.Tensor
-import Instance.Add.Tensor
-import Instance.HAdd.Tensor.Type.Tensor
-import Instance.HAdd.Tensor.Tensor.Tensor
-import Instance.HSub.Tensor.Type.Tensor
-import Instance.HSub.Tensor.Tensor.Tensor
-import Instance.Mul.Tensor
-import Instance.HMul.Tensor.Tensor.Tensor
-import Instance.HMul.Type.Tensor.Tensor
-import Instance.HMul.Tensor.Type.Tensor
-import Instance.Div.Tensor
-import Instance.HDiv.Tensor.Type.Tensor
-import Instance.HDiv.Tensor.Tensor.Tensor
-import Instance.Neg.Tensor
-import Instance.Inv.Tensor
-import Instance.Sub.Tensor
-import Instance.SMul.Nat.Tensor
-import Instance.SMul.Int.Tensor
-import Instance.Pow.Tensor.Nat
-import Instance.Pow.Tensor.Int
 import Instance.HAppend.Tensor_Append_Cons.Tensor_Append_Cons.Tensor_Append_ConsAdd
-import Instance.LE.Tensor
-import Instance.LT.Tensor
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Def.Data.Tensor.Prod
-open Bool Fin
+open Bool Fin Int List Nat
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData)
-- [cast](?lemma=Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData)
+- [cast](?lemma=Tensor.DataAppend.eq.Cast_FlattenMap₂_CastS_SplitAtData)
 -/
 @[path, cast]
 private lemma main
@@ -86,6 +25,94 @@ private lemma main
   .
     grind
 
+@[path, cast]
+private lemma ndarray
+  {b_z : List ℕ}
+-- given
+  (A : NDArray α (b_z ++ m :: s))
+  (B : NDArray α (b_z ++ n :: s)) :
+-- imply
+  let a : Fin b_z.prod → Fin (m * s.prod) → α := cast (by simp) (Function.splitAt A.data b_z.length)
+  let b : Fin b_z.prod → Fin (n * s.prod) → α := cast (by simp) (Function.splitAt B.data b_z.length)
+  SEq (Vector := fun k => Fin k → α) (A ++ B).data (Function.flatten (Function.map₂ a HAppend.hAppend b)) := by
+-- proof
+  intro a b
+  refine ⟨?_, ?_⟩
+  ·
+    simp [List.prod_append, List.prod_cons, Nat.add_mul]
+  ·
+    have h_rows : (m + n) * s.prod = m * s.prod + n * s.prod :=
+      Nat.add_mul m n s.prod
+    have h_cast {p q : ℕ} (h : p = q) (v : Fin p → α) :
+      cast (congrArg (fun k => Fin k → α) h) v ≍ v := by
+      cases h
+      rfl
+    have h_cast_apply {p q : ℕ} (h : p = q) (f : Fin p → α) (j : Fin q) :
+      cast (congrArg (fun k => Fin k → α) h) f j = f (Fin.cast h.symm j) := by
+      subst h
+      rfl
+    let N := b_z.prod * ((m + n) * s.prod)
+    have hL : (b_z ++ (m + n) :: s).prod = N := by
+      simp [N, List.prod_append, List.prod_cons]
+    have hR : b_z.prod * (m * s.prod + n * s.prod) = N := by
+      simp [N, h_rows]
+    let lhs : Fin N → α := cast (congrArg (fun k => Fin k → α) hL) (A ++ B).data
+    let rhs : Fin N → α :=
+      cast (congrArg (fun k => Fin k → α) hR)
+        (Function.flatten (Function.map₂ a HAppend.hAppend b))
+    apply (h_cast hL (A ++ B).data).symm.trans
+    apply HEq.trans _ (h_cast hR _)
+    apply heq_of_eq
+    funext k
+    have hcastL := h_cast_apply hL (A ++ B).data k
+    have hcastR := h_cast_apply hR
+      (Function.flatten (Function.map₂ a HAppend.hAppend b)) k
+    change lhs k = rhs k
+    simp only [lhs, rhs]
+    rw [hcastL, hcastR]
+    simp only [HAppend.hAppend, Function.flatten, Function.map₂, a, b]
+    rw [h_cast_apply]
+    simp only [Function.flatten]
+    rw [h_cast_apply]
+    have hdiv : k.val / ((m + n) * s.prod) = k.val / (m * s.prod + n * s.prod) := by
+      rw [h_rows]
+    have hmod : k.val % ((m + n) * s.prod) = k.val % (m * s.prod + n * s.prod) := by
+      rw [h_rows]
+    simp [Fin.cast, finProdFinEquiv]
+    ·
+      have hkR : k.val < b_z.prod * (m * s.prod + n * s.prod) :=
+        Nat.lt_of_lt_of_eq k.isLt hR.symm
+      let kR' : Fin (b_z.prod * (m * s.prod + n * s.prod)) := ⟨k.val, hkR⟩
+      have hA : a k.divNat = a kR'.divNat := by
+        congr 1
+        apply Fin.ext
+        simp [Fin.divNat, kR', hdiv]
+      have hB : b k.divNat = b kR'.divNat := by
+        congr 1
+        apply Fin.ext
+        simp [Fin.divNat, kR', hdiv]
+      change (a k.divNat ++ b k.divNat) _ = (a _ ++ b _) _
+      rw [hA, hB]
+      simp [HAppend.hAppend, Fin.append, Fin.addCases]
+      if hlt : k.val % ((m + n) * s.prod) < m * s.prod then
+        have hlt' : k.val % (m * s.prod + n * s.prod) < m * s.prod := by
+          rwa [← hmod]
+        simp [hlt, hlt']
+        congr 1
+        apply Fin.ext
+        simp [Fin.modNat, hmod]
+      else
+        have hlt' : ¬ k.val % (m * s.prod + n * s.prod) < m * s.prod := by
+          rwa [← hmod]
+        simp [hlt, hlt']
+        congr 1
+        apply Fin.ext
+        simp [Fin.modNat, hmod]
+    ·
+      exact h_rows.symm
+    ·
+      exact hL.symm
+
 
 -- created on 2026-04-25
--- updated on 2026-12-14
+-- updated on 2026-12-28

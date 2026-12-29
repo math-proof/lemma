@@ -2,11 +2,11 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Remark_3_1
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Remark_3_1
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Remark_3_1
 
 public section
 
-open Matrix Finset BigOperators
+open Matrix Finset BigOperators Measure
 
 
 namespace Chapter3

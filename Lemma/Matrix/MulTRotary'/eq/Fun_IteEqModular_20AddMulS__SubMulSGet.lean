@@ -3,7 +3,10 @@ import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Mathlib
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Def.Fin.FinAdd
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open Fin Matrix
 open scoped Matrix
 set_option maxHeartbeats 500000

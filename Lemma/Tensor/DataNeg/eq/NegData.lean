@@ -1,6 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
 public import Instance.Data.Vector.Vector

@@ -33,7 +33,10 @@ public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part27
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part28
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
 public import Abbrev.LinearAlgebra.Matrix.Determinant.LGV2
-public import Syntax.LinearAlgebra.Matrix.Notation
+public meta import Lean
+public import Theorem.LinearAlgebra.Matrix.OfFun
+public import Syntax.Term.Stack
+public import Def.Matrix.Unexpander
 open scoped Matrix
 
 public section

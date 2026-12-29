@@ -7,7 +7,10 @@ import Instance.CoeDep.FunctionFin_Function.Type.Matrix_Fin
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
 import Lemma.Vector.EqGetIndices.of.Lt_Min
 import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open Matrix Vector Hyperreal List
 open scoped Matrix Transpose
 set_option maxHeartbeats 500000
@@ -33,38 +36,38 @@ private lemma main
   {n d_z : ℕ}
 -- given
   (k_n : k < n)
-  (A : ℝ ^ [n, n])
-  (V : ℝ ^ [n, d_z]) :
+  (A : ℝ ^ (n × n))
+  (V : ℝ ^ (n × d_z)) :
 -- imply
   have : Fact (k + (n - k) = n) := ⟨Nat.add_sub_of_le (Nat.le_of_lt k_n)⟩
   have : Fact (Slice.length ⟨(k : ℤ), (n : ℤ), 1⟩ n = n - k) :=
     ⟨by simp [LengthSlice.eq.SubMin]⟩
   have : Fact (Slice.length ⟨(0 : ℤ), (k : ℤ), 1⟩ n = k) :=
     ⟨by simp [LengthSlice.eq.Min, Nat.min_eq_left (Nat.le_of_lt k_n)]⟩
-  let A_h : ℝ ^ [k, n - k] := A[:k, k:].exp
-  let A_l : ℝ ^ [n - k, k] := A[k:, :k].exp
-  (((A : ℝ* ^ [n, n]) + ((Matrix.vstack
-    (Matrix.hstack (0 : ℝ* ^ [k, k]) (𝟙[k, n - k] : ℝ* ^ [k, n - k]))
-    (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ [n - k, k]) (0 : ℝ* ^ [n - k, n - k])) :
-    ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) ≈
+  let A_h : ℝ ^ (k × n - k) := A[:k, k:].exp
+  let A_l : ℝ ^ (n - k × k) := A[k:, :k].exp
+  (((A : ℝ* ^ (n × n)) + ((Matrix.vstack
+    (Matrix.hstack (0 : ℝ* ^ (k × k)) (𝟙[k, n - k] : ℝ* ^ (k × n - k)))
+    (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ (n - k × k)) (0 : ℝ* ^ (n - k × n - k))) :
+    ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) ≈
     ↑(Matrix.vstack
-      (A_h * (V[k:n] : ℝ ^ [n - k, d_z]) / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
-      (A_l * (V[:k] : ℝ ^ [k, d_z]) / ((A_l.sum₁ : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ) :
-      ℝ ^ [n, d_z]) := by
+      (A_h * (V[k:n] : ℝ ^ (n - k × d_z)) / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
+      (A_l * (V[:k] : ℝ ^ (k × d_z)) / ((A_l.sum₁ : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ) :
+      ℝ ^ (n × d_z)) := by
 -- proof
   intro _ _ _ A_h A_l
-  let Ξ : Bool ^ [n, n] :=
+  let Ξ : Bool ^ (n × n) :=
     [i < n] [j < n] decide ¬((i : ℕ) < k ↔ (j : ℕ) < k)
   have hmask :
     (Matrix.vstack
-      (Matrix.hstack (0 : ℝ* ^ [k, k]) (𝟙[k, n - k] : ℝ* ^ [k, n - k]))
-      (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ [n - k, k]) (0 : ℝ* ^ [n - k, n - k])) :
-      ℝ* ^ [n, n]) = (Ξ : ℝ* ^ [n, n]) := by
+      (Matrix.hstack (0 : ℝ* ^ (k × k)) (𝟙[k, n - k] : ℝ* ^ (k × n - k)))
+      (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ (n - k × k)) (0 : ℝ* ^ (n - k × n - k))) :
+      ℝ* ^ (n × n)) = (Ξ : ℝ* ^ (n × n)) := by
     ext i j
     have hnm : k + (n - k) = n := Nat.add_sub_of_le (Nat.le_of_lt k_n)
     have hcast {p p' q q' : ℕ} (hp : p = p') (hq : q = q')
-      (M : ℝ* ^ [p, q]) (x : Fin p') (y : Fin q') :
-      (cast (congrArg₂ (fun a b => ℝ* ^ [a, b]) hp hq) M) x y =
+      (M : ℝ* ^ (p × q)) (x : Fin p') (y : Fin q') :
+      (cast (congrArg₂ (fun a b => ℝ* ^ (a × b)) hp hq) M) x y =
         M ⟨x, hp ▸ x.isLt⟩ ⟨y, hq ▸ y.isLt⟩ := by
       subst hp
       subst hq
@@ -81,19 +84,19 @@ private lemma main
       refine ⟨⟨0, Nat.lt_trans (NeZero.pos k) k_n⟩, ?_⟩
       change decide ¬((i : ℕ) < k ↔ (0 : ℕ) < k) = true
       simp [hi, NeZero.pos k]
-  let E : ℝ ^ [n, n] := A.exp ⊙ Ξ
-  let M : ℝ ^ [n, n] := E / ((E.sum₁ : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+  let E : ℝ ^ (n × n) := A.exp ⊙ Ξ
+  let M : ℝ ^ (n × n) := E / ((E.sum₁ : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   have hsoft :
-    ((A : ℝ* ^ [n, n]) + ((Ξ : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
-      (M : ℝ* ^ [n, n]) :=
+    ((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+      (M : ℝ* ^ (n × n)) :=
     XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get A hΞ
   intro i a
   have hmul :
-    (((A : ℝ* ^ [n, n]) + ((Ξ : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) i a ≈ ↑((M * V) i a) := by
-    let S : ℝ* ^ [n, n] :=
-      (A : ℝ* ^ [n, n]) + ((Ξ : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞
+    (((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) i a ≈ ↑((M * V) i a) := by
+    let S : ℝ* ^ (n × n) :=
+      (A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞
     have hleft :
-      (S.softmax * (V : ℝ* ^ [n, d_z])) i a =
+      (S.softmax * (V : ℝ* ^ (n × d_z))) i a =
         ∑ q : Fin n, S.softmax i q * (V q a : ℝ*) := by
       rw [Matrix.mul_apply]
       apply Finset.sum_congr rfl
@@ -118,11 +121,11 @@ private lemma main
     rw [hleft]
     exact hsumcl.trans (XEq.of.Eq hsum_eq)
   have hLHS :
-    (((A : ℝ* ^ [n, n]) + ((Matrix.vstack
-      (Matrix.hstack (0 : ℝ* ^ [k, k]) (𝟙[k, n - k] : ℝ* ^ [k, n - k]))
-      (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ [n - k, k]) (0 : ℝ* ^ [n - k, n - k])) :
-      ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) i a =
-      (((A : ℝ* ^ [n, n]) + ((Ξ : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) i a := by
+    (((A : ℝ* ^ (n × n)) + ((Matrix.vstack
+      (Matrix.hstack (0 : ℝ* ^ (k × k)) (𝟙[k, n - k] : ℝ* ^ (k × n - k)))
+      (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ (n - k × k)) (0 : ℝ* ^ (n - k × n - k))) :
+      ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) i a =
+      (((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) i a := by
     simp only [hmask]
   rw [hLHS]
   refine hmul.trans (XEq.of.Eq ?_)
@@ -130,8 +133,8 @@ private lemma main
     by simp [LengthSlice.eq.Min, Nat.min_eq_left (Nat.le_of_lt k_n)]
   have ht : Slice.length ⟨(k : ℤ), (n : ℤ), 1⟩ n = n - k :=
     by simp [LengthSlice.eq.SubMin]
-  let Vh : ℝ ^ [k, d_z] := Matrix.reindex (finCongr hl) (Equiv.refl (Fin d_z)) (Matrix.of V[:k])
-  let Vt : ℝ ^ [n - k, d_z] := (V[k:n] : ℝ ^ [n - k, d_z])
+  let Vh : ℝ ^ (k × d_z) := Matrix.reindex (finCongr hl) (Equiv.refl (Fin d_z)) (Matrix.of V[:k])
+  let Vt : ℝ ^ (n - k × d_z) := (V[k:n] : ℝ ^ (n - k × d_z))
   have hVh : ∀ (x : Fin k) (b : Fin d_z), Vh x b = V ⟨x, by omega⟩ b := by
     intro x b
     simp only [Vh, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
@@ -149,10 +152,10 @@ private lemma main
     have hre :
       Vt =
         Matrix.reindex (finCongr ht) (Equiv.refl (Fin d_z))
-          (let s : ℝ ^ [_, _] := V[k:n]; s) := by
+          (let s : ℝ ^ (_ × _) := V[k:n]; s) := by
       unfold Vt
       exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq ht
-        (let s : ℝ ^ [_, _] := V[k:n]; s)
+        (let s : ℝ ^ (_ × _) := V[k:n]; s)
     simp only [hre]
     exact congrFun (Vector.GetGetSlice.eq.Get_Add.of.GtSubMin.fun
       (m := n) (n := n) (j := k) (i := (x : ℕ)) (by simp) V) b
@@ -186,7 +189,7 @@ private lemma main
     (Matrix.vstack
       (A_h * Vt / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
       (A_l * Vh / ((A_l.sum₁ : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ) :
-      ℝ ^ [n, d_z]) =
+      ℝ ^ (n × d_z)) =
       Matrix.reindex (finCongr (Nat.add_sub_of_le (Nat.le_of_lt k_n))) (Equiv.refl (Fin d_z))
         (Matrix.vstack
           (A_h * Vt / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
@@ -197,14 +200,15 @@ private lemma main
         (Matrix.vstack
           (A_h * Vt / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
           (A_l * Vh / ((A_l.sum₁ : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ))
-  have hVpre : (V[:k] : ℝ ^ [k, d_z]) = Vh := by
+  have hVpre : (V[:k] : ℝ ^ (k × d_z)) = Vh := by
     unfold Vh
     exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hl (Matrix.of V[:k])
   apply congrArg (fun x : ℝ => (x : ℝ*))
   have hMV : (M * V) i a = ∑ q : Fin n, M i q * V q a := Matrix.mul_apply
   rw [hMV]
   simp_rw [hM, hsumE]
-  rw [show (V[k:n] : ℝ ^ [n - k, d_z]) = Vt from rfl, hVpre]
+  dsimp only at hVpre hblock
+  rw [hVpre]
   if hi : (i : ℕ) < k then
     have hEleft (j : Fin k) : E i ⟨j, by omega⟩ = 0 := by
       have hiff : (i : ℕ) < k ↔ (j : ℕ) < k := iff_of_true hi j.isLt
@@ -230,7 +234,7 @@ private lemma main
       ((Matrix.vstack
         (A_h * Vt / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
         (A_l * Vh / ((A_l.sum₁ : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ) :
-        ℝ ^ [k + (n - k), d_z]).reindex
+        ℝ ^ (k + (n - k) × d_z)).reindex
           (finCongr (Nat.add_sub_of_le (Nat.le_of_lt k_n))) (Equiv.refl (Fin d_z))) i a
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.refl_symm, Equiv.refl_apply]
     rw [show ((finCongr (Nat.add_sub_of_le (Nat.le_of_lt k_n))).symm i : Fin (k + (n - k))) =
@@ -267,7 +271,7 @@ private lemma main
       ((Matrix.vstack
         (A_h * Vt / ((A_h.sum₁ : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
         (A_l * Vh / ((A_l.sum₁ : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ) :
-        ℝ ^ [k + (n - k), d_z]).reindex
+        ℝ ^ (k + (n - k) × d_z)).reindex
           (finCongr (Nat.add_sub_of_le (Nat.le_of_lt k_n))) (Equiv.refl (Fin d_z))) i a
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.refl_symm, Equiv.refl_apply]
     rw [show ((finCongr (Nat.add_sub_of_le (Nat.le_of_lt k_n))).symm i : Fin (k + (n - k))) =
@@ -279,4 +283,4 @@ private lemma main
 
 
 -- created on 2022-02-20
--- updated on 2026-12-24
+-- updated on 2026-12-28

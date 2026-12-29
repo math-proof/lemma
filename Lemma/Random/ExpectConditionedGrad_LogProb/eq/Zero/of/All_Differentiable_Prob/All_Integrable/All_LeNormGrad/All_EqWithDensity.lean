@@ -1,7 +1,7 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Syntax.Order.Sup
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Real.EqIntegral_ArgsIndentedSMul_FderivRealFun_LogProb.All_BddAbovePropertySetRangeFun_NormGrad_Prob.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
+import Lemma.Real.EqIntegral_SMul_FderivRealFun_LogProb.All_LtSup_NormGrad_Prob.All_IntegrableFun_SSupRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -94,7 +94,7 @@ private lemma main
         (M.prob θ y u •
           fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ) ∂ReferenceMeasure.measure = 0
     rw [integral_smul,
-      EqIntegral_ArgsIndentedSMul_FderivRealFun_LogProb.All_BddAbovePropertySetRangeFun_NormGrad_Prob.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
+      EqIntegral_SMul_FderivRealFun_LogProb.All_LtSup_NormGrad_Prob.All_IntegrableFun_SSupRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
         h₁ h₂ hBdd θ y,
       smul_zero]
 

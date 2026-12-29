@@ -180,7 +180,7 @@ export class LeanStatements extends LeanArgs {
         // `by\n  have := e; rw …` — `;` starts the next tactic of this block.
         // Bubbling to `by` lifts the whole block onto the `by` line (`by       have`).
         const p = this.parent;
-        if (p instanceof L.LeanBy || p instanceof L.LeanTacticBlock) {
+        if (p instanceof L.LeanBy || p instanceof L.LeanTacticBlock || p instanceof L.LeanDo) {
             let host = null;
             for (let i = this.args.length - 1; i >= 0; i--) {
                 const a = this.args[i];
@@ -353,6 +353,10 @@ export class LeanStatements extends LeanArgs {
     }
 
     insert_newline(caret, newline_count, indent, next) {
+        // A leading comment does not establish the column of the first do statement.
+        if (this.parent instanceof L.LeanDo && indent > this.parent.indent &&
+            ((this.parent.inlineFirst && this.args.length === 1) || this.args.every(arg => arg.is_comment())))
+            this.indent = indent;
         if (this.indent > indent) return super.insert_newline(caret, newline_count, indent, next);
         if (this.indent < indent) {
             if (leanIsInfixContinue(next)) {

@@ -1,11 +1,14 @@
 module
 public import Def.Data.Tensor.Defs
 public import Def.Data.Tensor.Defs.Part2
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 public import Def.Data.List.List.Basic
 public import Def.Data.Tensor.Resize
 public import Def.Data.Tensor.Shape
-public import Def.Data.Tensor.Sum
+public import Def.Data.Vector.Basic.Part2
+public import Init.Data.List.Nat.Prod
+public import Def.Tensor.Tensor_EraseIdx.Nat
 public import Def.Data.Tensor.Mean
 public import Def.Data.Tensor.Bmm
 public import Def.Data.Tensor.Prod

@@ -1,6 +1,6 @@
 module
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
-public import Syntax.Term.Pow_List
+public import Syntax.Term.Pow_Prod
 public import Lemma.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Polynomial Nat
 set_option maxHeartbeats 800000
@@ -28,19 +28,19 @@ private lemma main
       (Matrix.det fun (t j : Fin k) ↦ hasseDeriv t.val g[j]) := by
 -- proof
   classical
-  let V : MvPolynomial (Fin n) ℚ ^ [k, k] :=
+  let V : MvPolynomial (Fin n) ℚ ^ (k × k) :=
     fun s j ↦ rothMvHasse v[s] f[j]
-  let H : ℚ[X] ^ [k, k] :=
+  let H : ℚ[X] ^ (k × k) :=
     fun t j ↦ hasseDeriv t.val g[j]
-  let B : MvPolynomial (Fin (n + 1)) ℚ ^ [k, k] :=
+  let B : MvPolynomial (Fin (n + 1)) ℚ ^ (k × k) :=
     fun s t ↦ rothMvHasse
       (rothLastIndex v[s] 0 + rothLastIndex 0 t.val) P
-  let A : Polynomial (MvPolynomial (Fin n) ℚ) ^ [k, k] :=
+  let A : Polynomial (MvPolynomial (Fin n) ℚ) ^ (k × k) :=
     fun s t ↦ rothLastEquiv ℚ n
       (rothMvHasse (rothLastIndex v[s] t.val) P)
-  let VC : Polynomial (MvPolynomial (Fin n) ℚ) ^ [k, k] :=
+  let VC : Polynomial (MvPolynomial (Fin n) ℚ) ^ (k × k) :=
     fun s j ↦ C (V s j)
-  let HC : Polynomial (MvPolynomial (Fin n) ℚ) ^ [k, k] :=
+  let HC : Polynomial (MvPolynomial (Fin n) ℚ) ^ (k × k) :=
     fun j t ↦ map MvPolynomial.C (H t j)
   have hA : A = VC * HC := by
     funext s t

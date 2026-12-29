@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerPairWitnessClose.Part4
 public import Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part2
 open Finset MeasureTheory
@@ -24,11 +26,11 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma swapPair_fst (σ : ConfigSpace α × ConfigSpace α → (α → Bool))
-    (p : ConfigSpace α × ConfigSpace α) : (swapPair σ p).1 = swapGlue (σ p) p.1 p.2 := rfl
+    (p : ConfigSpace α × ConfigSpace α) : (swapPair σ p).1 = swapGlue (σ p) p.1 p.2 := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] lemma swapPair_snd (σ : ConfigSpace α × ConfigSpace α → (α → Bool))
-    (p : ConfigSpace α × ConfigSpace α) : (swapPair σ p).2 = swapGlue (σ p) p.2 p.1 := rfl
+    (p : ConfigSpace α × ConfigSpace α) : (swapPair σ p).2 = swapGlue (σ p) p.2 p.1 := by rfl
 
 
 end StatMech

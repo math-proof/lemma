@@ -19,7 +19,8 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
-public import Instance.AlgebraicGeometry.EllipticCurve.ManinTwist.Part2
+public import Theorem.AlgebraicGeometry.EllipticCurve.ManinTwist.Part4
+public import Instance.IsEllipticTwist
 open Polynomial
 open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 

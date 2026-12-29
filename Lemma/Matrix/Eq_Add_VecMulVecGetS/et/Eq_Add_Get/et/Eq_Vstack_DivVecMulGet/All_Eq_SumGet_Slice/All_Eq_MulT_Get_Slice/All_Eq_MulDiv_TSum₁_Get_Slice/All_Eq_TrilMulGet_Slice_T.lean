@@ -17,16 +17,16 @@ prefix and has size independent of the sequence length.
 private lemma main
   [Semifield α]
   {n r p : ℕ}
-  {A : (n : ℕ) → α ^ [n, n]}
-  {Y : (n : ℕ) → α ^ [n, p]}
+  {A : (n : ℕ) → α ^ (n × n)}
+  {Y : (n : ℕ) → α ^ (n × p)}
   {Q K Z : ℕ → Fin r → α}
   {V : ℕ → Fin p → α}
-  {S : ℕ → α ^ [r, p]}
+  {S : ℕ → α ^ (r × p)}
 -- given
-  (h₀ : ∀ n, A n = ((Q[:n] : α ^ [n, r]) * (K[:n] : α ^ [n, r])ᵀ).tril)
-  (h₁ : ∀ n, Y n = A n / ((A n).sum₁ : Fin 1 → Fin n → α)ᵀ * (V[:n] : α ^ [n, p]))
-  (h₂ : ∀ n, S n = (K[:n] : α ^ [n, r])ᵀ * (V[:n] : α ^ [n, p]))
-  (h₃ : ∀ n, Z n = (K[:n] : α ^ [n, r]).sum) :
+  (h₀ : ∀ n, A n = ((Q[:n] : α ^ (n × r)) * (K[:n] : α ^ (n × r))ᵀ).tril)
+  (h₁ : ∀ n, Y n = A n / ((A n).sum₁ : Fin 1 → Fin n → α)ᵀ * (V[:n] : α ^ (n × p)))
+  (h₂ : ∀ n, S n = (K[:n] : α ^ (n × r))ᵀ * (V[:n] : α ^ (n × p)))
+  (h₃ : ∀ n, Z n = (K[:n] : α ^ (n × r)).sum) :
 -- imply
   S (n + 1) = S n + K[n] ᵥ*ᵥ V[n] ∧
   Z (n + 1) = Z n + K[n] ∧
@@ -50,10 +50,10 @@ private lemma main
   have row {m : ℕ} (i : Fin m) :
     Y m i = Q[(i : ℕ)] ᵥ* S (i.val + 1) / Q[(i : ℕ)] ⬝ᵥ Z (i.val + 1) := by
     rw [h₁, h₀]
-    exact congrArg (fun X : α ^ [m, p] => X i) (MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0
-      (K := (K[:m] : α ^ [m, r])) (V := (V[:m] : α ^ [m, p]))
+    exact congrArg (fun X : α ^ (m × p) => X i) (MulDiv_TSum₁.eq.Stack_DivVecMulGetS.All_EqGet_Add_1AddGetS.All_EqGet_Add_1Add_VecMulVecGetS.EqGet_0.EqGet_0
+      (K := (K[:m] : α ^ (m × r))) (V := (V[:m] : α ^ (m × p)))
       (S := fun j => S j.val) (Z := fun j => Z j.val)
-      (Q[:m] : α ^ [m, r]) (by simpa using hs 0) (by simpa using hz 0)
+      (Q[:m] : α ^ (m × r)) (by simpa using hs 0) (by simpa using hz 0)
       (fun j => stepS j.val) (fun j => stepZ j.val))
   ext i b
   rw [row i]

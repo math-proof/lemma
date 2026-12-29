@@ -1,6 +1,6 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardRawNonbacktrackingSimple
-public import Instance.StatisticalMechanics.Code.FrontierA.KacWardAdaptivePatchedWalk.Part2
+public import Instance.Decidable.SliceUsesVerticalFirst
 
 
 @[expose] public section

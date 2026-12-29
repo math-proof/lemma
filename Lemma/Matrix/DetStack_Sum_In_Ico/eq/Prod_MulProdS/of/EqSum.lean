@@ -1,4 +1,4 @@
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
@@ -16,7 +16,10 @@ import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Order.Interval.Finset.Fin
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 open scoped Matrix
 open Polynomial Matrix Finset
 set_option maxHeartbeats 999999
@@ -152,12 +155,12 @@ private lemma falling_det_mul_Q
     (i : ℕ) ∉ Finset.Ico (off k) (∑ j ∈ Finset.Iic k, d[j]) := by
     intro hi
     exact hk (Eq.In_IcoSumS_Get.In_IcoSumS_Get (d := d) (t := i) (k₁ := k) (k₂ := block i) hi (hmem i))
-  let Φ : ℂ ^ [n, n] :=
+  let Φ : ℂ ^ (n × n) :=
     [t < n][i < n]
       (t : ℕ).descFactorial (ex i) * x[block i] ^ ((t : ℕ) - ex i)
-  let Ψ : ℂ ^ [n, n] :=
+  let Ψ : ℂ ^ (n × n) :=
     [t < n][i < n] ((t : ℕ) : ℂ) ^ ex i * x[block i] ^ (t : ℕ)
-  let T : ℂ ^ [n, n] :=
+  let T : ℂ ^ (n × n) :=
     [s < n][i < n]
       if block s = block i ∧ ex s ≤ ex i then
         Nat.stirlingSecond (ex i) (ex s) * x[block i] ^ ex s
@@ -315,7 +318,7 @@ private lemma falling_det_mul_Q
       simp [hT0]
   have hΨdet : Ψ.det = Φ.det * T.det := by
     rw [hmul, Matrix.det_mul]
-  let Mmono : ℂ ^ [n, n] :=
+  let Mmono : ℂ ^ (n × n) :=
     [i < n][j < n]
       ∑ k : Fin r,
         if (i : ℕ) ∈ Finset.Ico (∑ t ∈ Finset.Iio k, d[t]) (∑ t ∈ Finset.Iic k, d[t]) then
@@ -391,7 +394,7 @@ private lemma main
     ∏ i : Fin r, ∏ j ∈ Finset.Iio i, (subst (x[i] : ℂ) - subst (x[j] : ℂ)) ^ (d[i] * d[j])
   let Fact : ℂ := ∏ i : Fin r, ∏ j < d[i], ((j : ℕ).factorial)
   let Qp : ℂ[X] := ∏ i : Fin r, subst (x[i] : ℂ) ^ d[i].choose 2
-  let Mp : ℂ[X] ^ [n, n] :=
+  let Mp : ℂ[X] ^ (n × n) :=
     [t < n][i < n]
       ∑ k : Fin r,
         if (i : ℕ) ∈ Finset.Ico (∑ j ∈ Finset.Iio k, d[j]) (∑ j ∈ Finset.Iic k, d[j]) then

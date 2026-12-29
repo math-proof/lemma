@@ -12,7 +12,6 @@ namespace BlowupAtPoint
 /--
 [properTransform_contains_preimage_away](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 theorem properTransform_contains_preimage_away
   [CommRing R]
   {I : Ideal R}
@@ -31,7 +30,6 @@ namespace BlowupAtPoint
 /--
 [reesAlgebra_monomial_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 theorem reesAlgebra_monomial_mem
   [CommRing R]
   {I : Ideal R}
@@ -49,7 +47,6 @@ namespace BlowupAtPoint
 /--
 [mem_reesAlgebra_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 theorem mem_reesAlgebra_char
   [CommRing R]
   {I : Ideal R}
@@ -64,7 +61,6 @@ end BlowupAtPoint
 /--
 [reesDecomposeComponent_coe_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 private theorem reesDecomposeComponent_coe_coe_eq
   [CommRing R]
   {I : Ideal R}
@@ -78,7 +74,6 @@ private theorem reesDecomposeComponent_coe_coe_eq
 /--
 [coeff_coeAddMonoidHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 private theorem coeff_coeAddMonoidHom_eq
   [CommRing R]
   {I : Ideal R}
@@ -93,7 +88,6 @@ private theorem coeff_coeAddMonoidHom_eq
 /--
 [reesGrading_isInternal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 private theorem reesGrading_isInternal_eq
   [CommRing R]
   {I : Ideal R} :
@@ -105,7 +99,6 @@ private theorem reesGrading_isInternal_eq
 /--
 [reesGrading_one_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 private theorem reesGrading_one_mem_eq
   [CommRing R]
   {I : Ideal R} :
@@ -117,7 +110,6 @@ private theorem reesGrading_one_mem_eq
 /--
 [reesGrading_mul_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupAtPoint.lean)
 -/
-@[path]
 private theorem reesGrading_mul_mem_eq
   [CommRing R]
   {I : Ideal R}

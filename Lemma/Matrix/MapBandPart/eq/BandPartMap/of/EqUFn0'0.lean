@@ -1,6 +1,6 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped Matrix
 
@@ -18,7 +18,7 @@ private lemma main
   {m n : ℕ}
 -- given
   (hf : f 0 = 0)
-  (X : α ^ [m, n])
+  (X : α ^ (m × n))
   (l u d : ℕ) :
 -- imply
   (X.band_part l u d).map f = (X.map f).band_part l u d := by

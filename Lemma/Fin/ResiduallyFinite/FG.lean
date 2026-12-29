@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 
 
 /--
@@ -168,8 +168,8 @@ private lemma main
 -- proof
   classical
   obtain ⟨_, S, _, hS⟩ := Group.fg_iff'.mp h_FG
-  set E : ↥G → K ^ [n, n] :=
-    fun g => ((g : Matrix.GeneralLinearGroup (Fin n) K) : K ^ [n, n]) with hE
+  set E : ↥G → K ^ (n × n) :=
+    fun g => ((g : Matrix.GeneralLinearGroup (Fin n) K) : K ^ (n × n)) with hE
   set T : Finset K := (S.biUnion fun s => Finset.univ.biUnion fun i =>
     Finset.univ.image fun j => E s i j) ∪ S.image fun s => (E s).det⁻¹ with hT
   set R : Subalgebra ℤ K := Algebra.adjoin ℤ (↑T : Set K) with hR
@@ -184,12 +184,12 @@ private lemma main
     intro a
     simp only [hE]
     simp
-  have det_mem : ∀ B : K ^ [n, n], (∀ i j, B i j ∈ R) → B.det ∈ R := by
+  have det_mem : ∀ B : K ^ (n × n), (∀ i j, B i j ∈ R) → B.det ∈ R := by
     intro B hB
     rw [Matrix.det_apply]
     exact AddSubmonoid.sum_mem R.toAddSubmonoid (fun σ _ =>
       R.zsmul_mem (Submonoid.prod_mem R.toSubmonoid (fun i _ => hB _ _) : _ ∈ R) _)
-  have adj_mem : ∀ A : K ^ [n, n], (∀ i j, A i j ∈ R) →
+  have adj_mem : ∀ A : K ^ (n × n), (∀ i j, A i j ∈ R) →
     ∀ i j, A.adjugate i j ∈ R := by
     intro A hA i j
     rw [Matrix.adjugate_apply]
@@ -278,7 +278,7 @@ private lemma main
     intro hcon
     rw [hE] at hcon
     exact hg (Subtype.ext (Units.ext hcon))
-  have hex : ∃ i j, E g i j ≠ (1 : K ^ [n, n]) i j := by
+  have hex : ∃ i j, E g i j ≠ (1 : K ^ (n × n)) i j := by
     by_contra hcon
     apply hne
     apply Matrix.ext
@@ -286,25 +286,26 @@ private lemma main
     by_contra hneij
     exact hcon ⟨i, j, hneij⟩
   obtain ⟨i, j, hij⟩ := hex
-  have hr0 : E g i j - (1 : K ^ [n, n]) i j ≠ 0 := sub_ne_zero.mpr hij
-  have h1R : (1 : K ^ [n, n]) i j ∈ R := by
+  have hr0 : E g i j - (1 : K ^ (n × n)) i j ≠ 0 := sub_ne_zero.mpr hij
+  have h1R : (1 : K ^ (n × n)) i j ∈ R := by
+    dsimp only
     rw [Matrix.one_apply]
     split_ifs with hij2
     · exact one_mem R
     · exact zero_mem R
-  have hrR : E g i j - (1 : K ^ [n, n]) i j ∈ R :=
+  have hrR : E g i j - (1 : K ^ (n × n)) i j ∈ R :=
     sub_mem ((key g).1 i j) h1R
-  have hrnbot : (⟨E g i j - (1 : K ^ [n, n]) i j, hrR⟩ : ↥R) ∈ (⊥ : Ideal ↥R) →
+  have hrnbot : (⟨E g i j - (1 : K ^ (n × n)) i j, hrR⟩ : ↥R) ∈ (⊥ : Ideal ↥R) →
     False := by
     rw [Submodule.mem_bot]
     intro hcon
     apply hr0
     exact Subtype.ext_iff.mp hcon
-  have hrnjac : (⟨E g i j - (1 : K ^ [n, n]) i j, hrR⟩ : ↥R) ∉
+  have hrnjac : (⟨E g i j - (1 : K ^ (n × n)) i j, hrR⟩ : ↥R) ∉
     (⊥ : Ideal ↥R).jacobson := by
     rwa [hbot]
   obtain ⟨m, ⟨hle, hmax⟩, hrm⟩ : ∃ J : Ideal ↥R, (⊥ ≤ J ∧ J.IsMaximal) ∧
-    (⟨E g i j - (1 : K ^ [n, n]) i j, hrR⟩ : ↥R) ∉ J := by
+    (⟨E g i j - (1 : K ^ (n × n)) i j, hrR⟩ : ↥R) ∉ J := by
     by_contra hcon
     apply hrnjac
     apply Submodule.mem_sInf.mpr
@@ -327,11 +328,11 @@ private lemma main
     @ finite_of_finiteType_int (↥R ⧸ m) (Ideal.Quotient.field m)
       (Ideal.Quotient.algebra ℤ) hFTQ
   have := hFin
-  have : Finite ((↥R ⧸ m) ^ [n, n]) := Pi.finite
+  have : Finite ((↥R ⧸ m) ^ (n × n)) := Pi.finite
   have hunit : ∀ h : ↥G, IsUnit ((Ideal.Quotient.mk m).mapMatrix
     (fun i j => (⟨E h i j, (key h).1 i j⟩ : ↥R))) := by
     intro h
-    set M : ↥R ^ [n, n] :=
+    set M : ↥R ^ (n × n) :=
       fun i j => (⟨E h i j, (key h).1 i j⟩ : ↥R) with hM
     change IsUnit ((Ideal.Quotient.mk m).mapMatrix M)
     rw [Matrix.isUnit_iff_isUnit_det, ← RingHom.map_det]
@@ -361,12 +362,13 @@ private lemma main
   ·
     apply Units.ext
     rw [IsUnit.unit_spec]
-    set M1 : ↥R ^ [n, n] :=
+    set M1 : ↥R ^ (n × n) :=
       fun i j => (⟨E (1:↥G) i j, (key 1).1 i j⟩ : ↥R) with hM1
     change ((Ideal.Quotient.mk m).mapMatrix M1) = _
     have hmat1 : M1 = 1 := by
       ext i j
-      change E (1:↥G) i j = ((1 : ↥R ^ [n, n]) i j).val
+      change E (1:↥G) i j = ((1 : ↥R ^ (n × n)) i j).val
+      dsimp only
       rw [hEone, Matrix.one_apply, Matrix.one_apply]
       split_ifs with hij <;> rfl
     rw [RingHom.mapMatrix_apply, hmat1, Matrix.GeneralLinearGroup.coe_one,
@@ -375,11 +377,11 @@ private lemma main
     intro a b
     apply Units.ext
     rw [IsUnit.unit_spec, Matrix.GeneralLinearGroup.coe_mul, IsUnit.unit_spec, IsUnit.unit_spec]
-    set Ma : ↥R ^ [n, n] :=
+    set Ma : ↥R ^ (n × n) :=
       fun i j => (⟨E a i j, (key a).1 i j⟩ : ↥R) with hMa
-    set Mb : ↥R ^ [n, n] :=
+    set Mb : ↥R ^ (n × n) :=
       fun i j => (⟨E b i j, (key b).1 i j⟩ : ↥R) with hMb
-    set Mab : ↥R ^ [n, n] :=
+    set Mab : ↥R ^ (n × n) :=
       fun i j => (⟨E (a*b) i j, (key (a*b)).1 i j⟩ : ↥R) with hMab
     change ((Ideal.Quotient.mk m).mapMatrix Mab) =
       (Ideal.Quotient.mk m).mapMatrix Ma * (Ideal.Quotient.mk m).mapMatrix Mb
@@ -400,7 +402,7 @@ private lemma main
     rw [hmat]
   ·
     intro hcon
-    set Mg : ↥R ^ [n, n] :=
+    set Mg : ↥R ^ (n × n) :=
       fun a b => (⟨E g a b, (key g).1 a b⟩ : ↥R) with hMg
     have hentry : ∀ a b, ((Ideal.Quotient.mk m).mapMatrix Mg) a b =
       ((1 : Matrix.GeneralLinearGroup (Fin n) (↥R ⧸ m)) : Matrix _ _ _) a b := by
@@ -412,15 +414,15 @@ private lemma main
       exact hcc
     have h2 := hentry i j
     rw [RingHom.mapMatrix_apply, Matrix.map_apply] at h2
-    have hEeq : E g i j = E g i j - (1 : K ^ [n, n]) i j + (1 : K ^ [n, n]) i j :=
+    have hEeq : E g i j = E g i j - (1 : K ^ (n × n)) i j + (1 : K ^ (n × n)) i j :=
       (sub_add_cancel _ _).symm
     have hReq : Mg i j =
-      (⟨E g i j - (1 : K ^ [n, n]) i j, hrR⟩ : ↥R) + (⟨(1 : K ^ [n, n]) i j, h1R⟩ : ↥R) := by
+      (⟨E g i j - (1 : K ^ (n × n)) i j, hrR⟩ : ↥R) + (⟨(1 : K ^ (n × n)) i j, h1R⟩ : ↥R) := by
       apply Subtype.ext
       change E g i j = _
       exact hEeq
     rw [hReq, map_add] at h2
-    have h4 : (Ideal.Quotient.mk m) (⟨(1 : K ^ [n, n]) i j, h1R⟩ : ↥R) =
+    have h4 : (Ideal.Quotient.mk m) (⟨(1 : K ^ (n × n)) i j, h1R⟩ : ↥R) =
       ((1 : Matrix.GeneralLinearGroup (Fin n) (↥R ⧸ m)) : Matrix _ _ _) i j := by
       rw [Matrix.GeneralLinearGroup.coe_one]
       simp only [Matrix.one_apply]

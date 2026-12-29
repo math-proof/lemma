@@ -1,7 +1,7 @@
 import Lemma.Matrix.DetInterleave.eq.MulPowNeg1Sub_Det
 import Lemma.Nat.Delta.eq.Ite
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix Nat Fin
 
 
@@ -18,7 +18,7 @@ private lemma main
   | succ d ih =>
     cases d with
     | zero =>
-      have hP : (1 : ℕ).interleave (α := α) = (1 : α ^ [2, 2]) := by
+      have hP : (1 : ℕ).interleave (α := α) = (1 : α ^ (2 × 2)) := by
         ext i j
         fin_cases i <;> fin_cases j <;>
           simp [Nat.interleave, Delta.eq.Ite]

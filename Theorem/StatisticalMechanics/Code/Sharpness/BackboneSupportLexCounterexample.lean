@@ -3,7 +3,7 @@ import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexam
 import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part3
 import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP3Domain
-public import Instance.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample.Part3
+public import Instance.Decidable.ShbK4SelectsDirect03
 open Finset
 
 

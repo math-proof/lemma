@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
-public import Instance.StatisticalMechanics.Code.Foundations.CondDistribution.Part3
+public import Instance.IsMarkovKernel.ConfigSpace.ConfigSpace.OutsideSigma._.GibbsConditional
 open MeasureTheory ProbabilityTheory MeasurableSpace
 
 

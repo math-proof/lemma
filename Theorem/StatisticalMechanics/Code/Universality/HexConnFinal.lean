@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexConnFinal
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnAssembly
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2
 public import Def.StatisticalMechanics.Code.Universality.HexConnFinal

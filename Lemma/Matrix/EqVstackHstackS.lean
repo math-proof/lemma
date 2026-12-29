@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Mathlib.Data.Matrix.Basic
 open Matrix
 
@@ -23,9 +23,9 @@ private lemma main
 -- given
   (n m : ℕ) :
 -- imply
-  Matrix.vstack (Matrix.hstack (1 : α ^ [n, n]) (0 : α ^ [n, m]))
-    (Matrix.hstack (0 : α ^ [m, n]) (1 : α ^ [m, m])) =
-  (1 : α ^ [(n + m), (n + m)]) := by
+  Matrix.vstack (Matrix.hstack (1 : α ^ (n × n)) (0 : α ^ (n × m)))
+    (Matrix.hstack (0 : α ^ (m × n)) (1 : α ^ (m × m))) =
+  (1 : α ^ ((n + m) × (n + m))) := by
 -- proof
   ext i j
   simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply]

@@ -1,3 +1,4 @@
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.List.EraseIdxInsertIdx.eq.InsertIdxEraseIdx.of.Lt.GeLength
 import Lemma.List.GetInsertIdx.eq.Get.of.Lt.GeLength
 import Lemma.Nat.EqValCast.of.Lt.Eq
@@ -252,4 +253,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-26
--- updated on 2026-12-20
+-- updated on 2026-12-29

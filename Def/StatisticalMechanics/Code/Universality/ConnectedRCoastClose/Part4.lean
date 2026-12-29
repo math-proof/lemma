@@ -42,6 +42,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 def crr_leftFill (omega : ConfigSpace (Sym2 (Site 2))) (n : Int) : Set (Site 2) :=
   rect 0 n 0 n \ bac_rightComplement omega n
 

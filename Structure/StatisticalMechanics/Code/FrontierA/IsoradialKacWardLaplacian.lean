@@ -12,7 +12,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialCellularRibbonDuality.Part2
-public import Instance.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part3
+public import Instance.Fintype.FiniteCRSFWitnessFiber
 
 
 public section

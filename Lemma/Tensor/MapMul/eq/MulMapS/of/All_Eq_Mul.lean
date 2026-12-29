@@ -1,3 +1,4 @@
+import Def.Data.Tensor.Defs.Part3
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataMul.eq.MulDataS
 import Lemma.Vector.MapMul.eq.MulMapS.of.All_Eq_Mul
@@ -15,7 +16,7 @@ private lemma main
   [Mul β]
   {f : α → β}
 -- given
-  (hf : ∀ a b, f (a * b) = f a * f b)
+  (h_mul : ∀ a b, f (a * b) = f a * f b)
   (A B : Tensor α s) :
 -- imply
   (A * B).map f = A.map f * B.map f := by
@@ -23,7 +24,7 @@ private lemma main
   apply Eq.of.EqDataS
   simp [Tensor.map]
   rw [DataMul.eq.MulDataS]
-  apply MapMul.eq.MulMapS.of.All_Eq_Mul hf
+  apply Vector.MapMul.eq.MulMapS.of.All_Eq_Mul h_mul
 
 @[path, comm]
 private lemma ndarray
@@ -31,15 +32,15 @@ private lemma ndarray
   [Mul β]
   {f : α → β}
 -- given
-  (hf : ∀ a b, f (a * b) = f a * f b)
+  (h_mul : ∀ a b, f (a * b) = f a * f b)
   (A B : NDArray α s) :
 -- imply
   (A * B).map f = A.map f * B.map f := by
 -- proof
   apply congrArg NDArray.mk
   funext i
-  exact hf (A.data i) (B.data i)
+  exact h_mul (A.data i) (B.data i)
 
 
 -- created on 2026-07-29
--- updated on 2026-12-13
+-- updated on 2026-12-29

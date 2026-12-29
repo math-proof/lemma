@@ -6,7 +6,7 @@ import Lemma.Rat.LeCeil_Floor.is.Any_And_Dvd_AddSub
 import Mathlib.Algebra.Order.ZeroLEOne
 import Mathlib.Data.Matrix.Basic
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix Rat Set
 
 
@@ -27,7 +27,7 @@ private lemma main
 -- given
   (h : (i : ℕ) ≤ n - 1 + l) :
 -- imply
-  0 < ∑ j : Fin n, ((𝟙[m, n] : α ^ [m, n]).band_part l u) i j := by
+  0 < ∑ j : Fin n, ((𝟙[m, n] : α ^ (m × n)).band_part l u) i j := by
 -- proof
   let j : Fin n := if hlt : (i : ℕ) < n then ⟨(i : ℕ), hlt⟩ else ⟨n - 1, Nat.pred_lt (NeZero.ne n)⟩
   have hband : (j - i : ℤ) ∈ Icc (-(l : ℤ)) u := by

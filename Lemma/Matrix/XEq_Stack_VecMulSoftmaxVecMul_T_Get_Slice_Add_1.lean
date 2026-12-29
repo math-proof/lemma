@@ -13,11 +13,11 @@ The query rows in `Q` already include the attention scale.
 private lemma main
   {n d_z l : ℕ}
 -- given
-  (Q K V : ℝ ^ [n, d_z]) :
+  (Q K V : ℝ ^ (n × d_z)) :
 -- imply
-  (((Q * Kᵀ : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) ≈
+  (((Q * Kᵀ : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) ≈
     ↑([i < n] ((Q[i] ᵥ* K[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ).softmax ᵥ* V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) :
-        ℝ ^ [n, d_z]) :=
+        ℝ ^ (n × d_z)) :=
 -- proof
   XEqMulSoftmaxAdd_Mul_Infty_Stack_DivVecMulGetS_Slice_Add_1Sum (l := l) (Q * Kᵀ) V
 

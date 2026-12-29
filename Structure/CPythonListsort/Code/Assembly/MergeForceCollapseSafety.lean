@@ -3,6 +3,8 @@
 module
 
 public import Def.CPythonListsort.Code.Assembly.MergeAtSafety.Part4
+public import Def.CPythonListsort.Code.Assembly.MergeMemoryLifecycle.Part2
+public import Structure.CPythonListsort.TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess.MovementTraceSafe.EqFuelExhaustedTraceExecutionFalse.EqPushDepthsTraceExecution.allAccessesInBounds.tempPayloadAccessesLive
 public import Theorem.List.Atlas.CPythonListsort.Code.Policy.MergeForceCollapsePreservation
 public import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety
 /-!
@@ -22,6 +24,8 @@ public section
 
 
 namespace CPythonListsort
+
+open TempRangeInBounds.MergeMovementFrame.MovementAccessOnly.AccessTrace.HasAccess
 
 universe u v
 

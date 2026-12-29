@@ -1,5 +1,5 @@
 import Lemma.Matrix.All_Eq_0_And_All_Gt_0_And_Eq_Mul.of.IsCholeskyRec.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped ComplexOrder
 
@@ -7,7 +7,7 @@ open scoped ComplexOrder
 @[path]
 private lemma main
   {n : ℕ}
-  {A L : ℂ ^ [(n + 3), (n + 3)]}
+  {A L : ℂ ^ ((n + 3) × (n + 3))}
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin (n + 3) → ℂ, x ≠ 0 → 0 < star x ⬝ᵥ (A *ᵥ x))
@@ -42,7 +42,7 @@ private lemma main
 @[path]
 private lemma l00
   {n : ℕ}
-  {A L : ℂ ^ [(n + 3), (n + 3)]}
+  {A L : ℂ ^ ((n + 3) × (n + 3))}
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin (n + 3) → ℂ, x ≠ 0 → 0 < star x ⬝ᵥ (A *ᵥ x))
@@ -67,7 +67,7 @@ private lemma l00
 @[path]
 private lemma l22
   {n : ℕ}
-  {A L : ℂ ^ [(n + 3), (n + 3)]}
+  {A L : ℂ ^ ((n + 3) × (n + 3))}
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin (n + 3) → ℂ, x ≠ 0 → 0 < star x ⬝ᵥ (A *ᵥ x))

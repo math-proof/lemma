@@ -11,7 +11,7 @@ public import Theorem.StatisticalMechanics.Code.FK.Limits
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Foundations.MonotoneLimit
 public import Theorem.StatisticalMechanics.Code.Foundations.WeakConvergence
-public import Instance.StatisticalMechanics.Code.FK.FreeWeakLimit.Part2
+public import Instance.DecidableRel.AdjInnerGraphFree
 open MeasureTheory Filter Topology SimpleGraph
 open scoped BigOperators
 set_option linter.unusedSectionVars false

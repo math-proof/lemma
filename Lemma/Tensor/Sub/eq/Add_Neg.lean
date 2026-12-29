@@ -70,8 +70,11 @@ private lemma ndarray_nil
 -- proof
   apply congrArg NDArray.mk
   funext i
-  exact sub_eq_add_neg (X.data i) (Y.data i)
+  change Fin 1 at i
+  have hi : i = 0 := Subsingleton.elim _ _
+  subst i
+  exact _root_.sub_eq_add_neg (X.data (0 : Fin 1)) (Y.data (0 : Fin 1))
 
 
 -- created on 2025-12-04
--- updated on 2026-12-14
+-- updated on 2026-12-29

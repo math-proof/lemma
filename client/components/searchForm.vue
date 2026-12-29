@@ -170,7 +170,14 @@ const self = new Vue({
 				return 'search raw latex, e.g. a^{2}+b^{2}';
 			if (this.q)
 				return 'search a latex structure, e.g. a²+b²';
-			return 'search a path, a formula, or a sentence';
+			switch (document.documentElement.lang) {
+				case 'zh':
+					return '使用路径名、Lean 代码、LaTeX 公式或自然语言搜索';
+				case 'fr':
+					return 'Rechercher par chemin, code Lean, formule LaTeX ou en langage naturel';
+				default:
+					return 'search with path names, lean code, latex formula or natural language';
+			}
 		},
 
 		/** Tooltip: the latex commands this box accepts, one `command => symbol` per line. */

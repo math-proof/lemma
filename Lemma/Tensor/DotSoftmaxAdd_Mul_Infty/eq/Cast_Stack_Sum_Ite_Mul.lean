@@ -1,10 +1,11 @@
 import Lemma.Tensor.SoftmaxAdd_Mul_Infty.eq.Cast_Stack_Ite_Block
+import Lemma.Tensor.XEqGetS.of.XEq.GtLength
 import Lemma.Tensor.XEqDotS.of.XEq
 import Lemma.Tensor.MapDot.eq.DotMapS.of.All_Eq_Add.All_Eq_Mul
 import Lemma.Tensor.Dot.eq.Stack_Sum_MulGetS
 import Instance.Data.Vector.Basic.Dot
 open Tensor
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 500000
 
 
 private lemma sum_sc {m : ℕ} (h : Fin m → ℝ) : ((∑ k, h k : ℝ) : Tensor ℝ []) = ∑ k, ((h k : ℝ) : Tensor ℝ []) := by
@@ -59,21 +60,21 @@ private lemma row
   let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] (Bool.toNat (decide (P i j)))
   let A : Tensor ℝ* [n, m] := ([i < n] [j < m] (a i j : Tensor ℝ []) : Tensor ℝ [n, m])
   let Vᵢ : Tensor ℝ [m, d] := [j < m] [l < d] (v i j l : Tensor ℝ [])
-  ((A + (Ξ - 1) * ∞).softmax.get ⟨i, by grind⟩) ⬝ᵥ (Vᵢ : Tensor ℝ* [m, d]) ≈
+  ((A + (Ξ - 1) * ∞).softmax.get i) ⬝ᵥ (Vᵢ : Tensor ℝ* [m, d]) ≈
     ((([l < d] ((∑ j, (if P i j then w i j else 0) * v i j l : ℝ) : Tensor ℝ [])) : Tensor ℝ [d]) : Tensor ℝ* [d]) := by
 -- proof
   intro Ξ A Vᵢ
   have h0 := SoftmaxAdd_Mul_Infty.eq.Cast_Stack_Ite_Block (P := P) (a := a) (w := w) h_ne h
-  have h1 := XEqGetS.of.XEq.GtLength.fin (i := i) (by grind) h0
+  have h1 := XEqGetS.of.XEq.GtLength.fin (i := i) (by change (i : ℕ) < n; exact i.isLt) h0
   let X : Tensor ℝ [n, m] := [i < n] [j < m] (((if P i j then w i j else 0 : ℝ) : Tensor ℝ []))
   let B : Tensor ℝ [m] := [j < m] (((if P i j then w i j else 0 : ℝ)) : Tensor ℝ [])
-  have h2 : ((X : Tensor ℝ* [n, m])).get ⟨i, by grind⟩ = (B : Tensor ℝ* [m]) := by
-    have e1 : ((X : Tensor ℝ* [n, m])).get ⟨i, by grind⟩ = ((id (α := Tensor ℝ [m]) (X.get i) : Tensor ℝ [m]) : Tensor ℝ* [m]) :=
-      GetMap.eq.MapGet.fin X Hyperreal.ofReal ⟨i, by simp [Tensor.length]⟩
+  have h2 : ((X : Tensor ℝ* [n, m])).get i = (B : Tensor ℝ* [m]) := by
+    have e1 : ((X : Tensor ℝ* [n, m])).get i = ((id (α := Tensor ℝ [m]) (X.get i) : Tensor ℝ [m]) : Tensor ℝ* [m]) :=
+      GetMap.eq.MapGet.fin (X := X) Hyperreal.ofReal i
     rw [e1]
     congr 1
     exact EqGetStack.fin (fun i : Fin n => ([j < m] (((if P i j then w i j else 0 : ℝ) : Tensor ℝ [])) : Tensor ℝ [m])) i
-  rw [h2] at h1
+  have h1 := h1.trans (Tensor.XEq.of.Eq h2)
   have h3 := XEqDotS.of.XEq (X := Vᵢ) h1
   have h4 : (B : Tensor ℝ* [m]) ⬝ᵥ (Vᵢ : Tensor ℝ* [m, d]) = ((id (α := Tensor ℝ [d]) (B ⬝ᵥ Vᵢ) : Tensor ℝ [d]) : Tensor ℝ* [d]) := by
     have := MapDot.eq.DotMapS.of.All_Eq_Add.All_Eq_Mul (f := Hyperreal.ofReal) (fun a b => Hyperreal.coe_mul a b) (fun a b => Hyperreal.coe_add a b) B Vᵢ
@@ -106,7 +107,7 @@ private lemma main
     ((([i < n] [l < d] ((∑ j, (if P i j then w i j else 0) * v j l : ℝ) : Tensor ℝ [])) : Tensor ℝ [n, d]) : Tensor ℝ* [n, d]) := by
 -- proof
   intro Ξ A V
-  apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp [matmul_shape])
+  apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp [List.matmul_shape])
   intro i'
   have hi : (i' : ℕ) < n := i'.isLt
   let i : Fin n := ⟨i', hi⟩
@@ -115,7 +116,7 @@ private lemma main
     GetDot.eq.DotGet.fin _ _ i
   let Y : Tensor ℝ [n, d] := [i < n] [l < d] ((∑ j, (if P i j then w i j else 0) * v j l : ℝ) : Tensor ℝ [])
   have e2 : ((Y : Tensor ℝ* [n, d])).get i' = ((id (α := Tensor ℝ [d]) (Y.get i) : Tensor ℝ [d]) : Tensor ℝ* [d]) :=
-    GetMap.eq.MapGet.fin Y Hyperreal.ofReal i
+    GetMap.eq.MapGet.fin (X := Y) Hyperreal.ofReal i
   have e3 : Y.get i = ([l < d] ((∑ j, (if P i j then w i j else 0) * v j l : ℝ) : Tensor ℝ []) : Tensor ℝ [d]) :=
     EqGetStack.fin (fun i : Fin n => ([l < d] ((∑ j, (if P i j then w i j else 0) * v j l : ℝ) : Tensor ℝ []) : Tensor ℝ [d])) i
   have e4 : ((Y : Tensor ℝ* [n, d])).get i' = ((([l < d] ((∑ j, (if P i j then w i j else 0) * v j l : ℝ) : Tensor ℝ [])) : Tensor ℝ [d]) : Tensor ℝ* [d]) := by
@@ -126,4 +127,4 @@ private lemma main
 
 
 -- created on 2026-10-01
--- updated on 2026-11-13
+-- updated on 2026-12-29

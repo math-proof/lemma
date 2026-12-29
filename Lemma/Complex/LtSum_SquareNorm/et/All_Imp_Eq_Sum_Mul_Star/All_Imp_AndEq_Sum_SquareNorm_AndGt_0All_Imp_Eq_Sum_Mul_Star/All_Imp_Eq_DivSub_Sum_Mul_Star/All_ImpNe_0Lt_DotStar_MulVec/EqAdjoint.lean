@@ -1,5 +1,5 @@
 import Lemma.Matrix.Lt_Sum_SquareNorm.et.All_Eq_Sum_Mul_Star.of.All_And.All_Eq_Div.PosDef
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 open scoped ComplexOrder
 
@@ -7,7 +7,7 @@ open scoped ComplexOrder
 @[path]
 private lemma main
   {n : ℕ}
-  {A L : ℂ ^ [n, n]}
+  {A L : ℂ ^ (n × n)}
   {t : Fin n}
 -- given
   (h₀ : Aᴴ = A)

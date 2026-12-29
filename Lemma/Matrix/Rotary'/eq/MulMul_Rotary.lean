@@ -1,7 +1,7 @@
 import Mathlib.Data.Nat.Cast.Defs
 import Def.Nat.Matrix_FinAdd
 import Def.FunctionFin_Real.Matrix_Fin_Real
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Lemma.Matrix.Interleave.eq.KroneckerDelta_ToSplit
 import Lemma.Nat.Delta.eq.Ite
 open Fin Matrix Nat
@@ -71,7 +71,7 @@ private lemma toSplit_eq_natAdd_iff
 private lemma transpose_mul_interleave
   {d : ℕ}
 -- given
-  (R : ℝ ^ [(d + d), (d + d)]) :
+  (R : ℝ ^ ((d + d) × (d + d))) :
 -- imply
   (d.interleave (α := ℝ))ᵀ * R = R.submatrix Fin.toSplit id := by
 -- proof
@@ -93,7 +93,7 @@ private lemma transpose_mul_interleave
 private lemma submatrix_mul_interleave
   {d : ℕ}
 -- given
-  (R : ℝ ^ [(d + d), (d + d)]) :
+  (R : ℝ ^ ((d + d) × (d + d))) :
 -- imply
   R.submatrix Fin.toSplit id * d.interleave (α := ℝ) =
     R.submatrix Fin.toSplit Fin.toSplit := by

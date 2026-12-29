@@ -22,26 +22,26 @@ private lemma main
   [NeZero (n : ℕ)]
   {d_z : ℕ}
 -- given
-  (A : ℝ ^ [n, n])
-  (V : ℝ ^ [n, d_z]) :
+  (A : ℝ ^ (n × n))
+  (V : ℝ ^ (n × d_z)) :
 -- imply
-  let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).tril
+  let Ξ := (𝟙[n, n] : ℝ* ^ (n × n)).tril
   ∀ i a,
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
       ↑(∑ j : Fin n,
         (if 0 ≥ (j : ℤ) - (i : ℤ) then Real.exp (A i j) else 0) / (∑ j' : Fin n, if 0 ≥ (j' : ℤ) - (i : ℤ) then Real.exp (A i j') else 0) * V[j] a) := by
 -- proof
   intro Ξ i a
   have hband :
-    (𝟙[n, n] : ℝ* ^ [n, n]).tril =
-      (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 :=
+    (𝟙[n, n] : ℝ* ^ (n × n)).tril =
+      (𝟙[n, n] : ℝ* ^ (n × n)).band_part (n - 1) 0 :=
     (BandPart.of.Ge_Sub_1 (Nat.le_refl (n - 1))).symm
   have hslice :=
     XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
       (n := n) (d_z := d_z) (l := n - 1) (u := 0) A V
   have hLHS :
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) =
-      (((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) := by
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) =
+      (((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (n - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) := by
     simp only [Ξ, hband]
   rw [hLHS]
   refine (hslice i a).trans (XEq.of.Eq ?_)

@@ -12,6 +12,17 @@ private lemma main
 -- proof
   rw [h]
 
+@[path]
+private lemma ndarray
+  [CommRing α]
+  {A B : NDArray α s}
+-- given
+  (h : A = B) :
+-- imply
+  A.det = B.det := by
+-- proof
+  rw [h]
+
 
 -- created on 2020-02-10
--- updated on 2026-10-26
+-- updated on 2026-12-28

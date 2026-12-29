@@ -82,4 +82,4 @@ private lemma ndarray_une
 
 
 -- created on 2026-08-14
--- updated on 2026-12-28
+-- updated on 2026-12-29

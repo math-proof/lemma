@@ -1,10 +1,10 @@
+import Syntax.Term.Pow_Prod
 import Def.Data.Vector.Functions
 import Instance.Analysis.InnerProductSpace.EuclideanVec
 import Instance.Data.Pi.Sub
 import Instance.LinearAlgebra.Matrix.EuclideanVec
 import Lemma.Real.Grad.eq.Stack
-import Lemma.Real.Grad.Softmax.eq.Mul.Softmax
-import Syntax.Analysis.Calculus.Deriv.Operators
+import Instance.Analysis.SpecialFunctions.Exponential
 import Syntax.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -28,9 +28,9 @@ private lemma main
 -- imply
   ∇[x] (F x).softmax =
     (F x).softmax •
-      (∇[x] F x - (F x).softmax ᵥ* (∇[x] F x : Matrix (Fin n) (Fin n) ℝ)) := by
+      (∇[x] F x - (F x).softmax ᵥ* (∇[x] F x : ℝ ^ (n × n))) := by
 -- proof
-  have hM : (∇[x] F x : Matrix (Fin n) (Fin n) ℝ) =
+  have hM : (∇[x] F x : ℝ ^ (n × n)) =
     Matrix.of (fun i : Fin n => WithLp.ofLp (∇[x] F x i)) := rfl
   rw [hM]
   have h := differentiableAt_pi.mp h₀
@@ -40,32 +40,32 @@ private lemma main
     ((F x).softmax •
         (∇[x] F x - (F x).softmax ᵥ* Matrix.of (fun i : Fin n => WithLp.ofLp (∇[x] F x i)))) j =
       (F x).softmax j •
-        (∇[x] F x j -
-          WithLp.toLp 2 ((F x).softmax ᵥ* Matrix.of (fun i : Fin n => WithLp.ofLp (∇[x] F x i)))) :=
+        (∇[x] F x j - WithLp.toLp 2 ((F x).softmax ᵥ* Matrix.of (fun i : Fin n => WithLp.ofLp (∇[x] F x i)))) :=
     rfl
   rw [hR]
-  have hexp (z : ℝ) : Exp.exp z = z.exp := rfl
-  simp only [Function.softmax, hexp, PiLp.smul_apply, PiLp.sub_apply,
-    Matrix.vecMul_apply_eq_sum, Matrix.of_apply, smul_eq_mul, Grad.eq.Stack]
   let S := fun y : EuclideanSpace ℝ (Fin n) => ∑ i : Fin n, (F y i).exp
+  have hsoft (y : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
+    (F y).softmax i = (F y i).exp / S y := by
+    rw [Function.softmax, Function.sum, finsum_eq_sum_of_fintype]
+    rfl
+  simp only [hsoft, PiLp.smul_apply, PiLp.sub_apply,
+    Matrix.vecMul_apply_eq_sum, Matrix.of_apply, smul_eq_mul, Grad.eq.Stack]
   have hS : 0 < S x := Finset.sum_pos (fun i _ => Real.exp_pos _) ⟨j, Finset.mem_univ j⟩
   have hden : HasFDerivAt S
     (∑ i : Fin n, (F x i).exp • fderiv ℝ (fun y => F y i) x) x :=
     HasFDerivAt.fun_sum fun i _ => (h i).hasFDerivAt.exp
   have hq := (h j).hasFDerivAt.exp.fun_mul
     ((hasDerivAt_inv hS.ne').comp_hasFDerivAt x hden)
-  change fderiv ℝ (fun y => (F y j).exp * (S y)⁻¹) x _ = _
+  conv_lhs => simp only [div_eq_mul_inv]
   simp only [Function.comp_apply] at hq
   rw [hq.fderiv]
   simp only [add_apply, smul_apply,
     sum_apply, smul_eq_mul]
   simp_rw [div_mul_eq_mul_div]
   rw [← Finset.sum_div]
-  change _ = (F x j).exp *
-    (_ - (∑ i : Fin n, (F x i).exp * fderiv ℝ (fun y => F y i) x (EuclideanSpace.single k 1)) / S x) / S x
   field_simp [hS.ne']
   ring
 
 
 -- created on 2023-03-18
--- updated on 2026-11-20
+-- updated on 2026-12-29

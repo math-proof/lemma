@@ -1,4 +1,4 @@
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 import Lemma.Nat.Delta.eq.Ite
 import Lemma.Tensor.EqGet0_0
 import Lemma.Tensor.Eq.is.All_EqGetS
@@ -161,7 +161,7 @@ private lemma main
     apply Eq.trans hb
     simp at hR hR' ⊢
     erw [hR, hR']
-  _ = ((1 : Tensor α [] ^ [m + n, m + n]).submatrix id (finRotate (m + n) ^ m)).det := by
+  _ = ((1 : Tensor α [] ^ (m + n × m + n)).submatrix id (finRotate (m + n) ^ m)).det := by
     apply congrArg Matrix.det
     ext i j
     simp [Tensor.toMatrix, Matrix.submatrix, Matrix.one_apply]
@@ -407,7 +407,7 @@ private lemma ndarray
     apply Eq.trans hb
     simp at hR hR' ⊢
     erw [hR, hR']
-  _ = ((1 : NDArray α [] ^ [m + n, m + n]).submatrix id (finRotate (m + n) ^ m)).det := by
+  _ = ((1 : NDArray α [] ^ (m + n × m + n)).submatrix id (finRotate (m + n) ^ m)).det := by
     have hget : ∀ {a b : ℕ} (Z : NDArray α [a, b]) (i : Fin a) (j : Fin b), Z[i][j] = Z.toMatrix i j := by
       intro a b Z i j
       apply ndarray_data_injective

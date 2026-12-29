@@ -43,6 +43,216 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem eval_frobeniusTail (h k : F[X]) (x : F) (e : ℕ) :
+    (frobeniusTail h k e).eval x =
+      frobeniusValue (h.eval x) (k.eval x) e := by
+  induction e with
+  | zero => simp [frobeniusTail, frobeniusValue]
+  | succ e ih => simp [frobeniusTail, frobeniusValue, ih]
+
+private theorem eval_ordinaryU [Finite F] (W : WeierstrassCurve F) (x : F) :
+    (ordinaryU W).eval x =
+      x * frobeniusValue ((ordinaryH W).eval x) x
+        (charTwoExponent (F := F)) := by
+  simp only [ordinaryU, eval_mul, eval_X, eval_frobeniusTail]
+
+private theorem eval_ordinaryMinusOneNumerator [Finite F] [CharP F 2]
+    (W : WeierstrassCurve F) (x : F) :
+    (ordinaryMinusOneNumerator W).eval x =
+      x ^ 2 + x * frobeniusValue ((ordinaryH W).eval x) x
+        (charTwoExponent (F := F)) := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  have hxq : x ^ Nat.card F = x := by
+    rw [@Nat.card_eq_fintype_card F fintypeF]
+    exact FiniteField.pow_card x
+  have hx2q1 : x ^ (2 * Nat.card F + 1) = x ^ 3 := by
+    calc
+      x ^ (2 * Nat.card F + 1) = x ^ (2 * Nat.card F) * x := pow_succ _ _
+      _ = (x ^ Nat.card F) ^ 2 * x := by
+        rw [show 2 * Nat.card F = Nat.card F * 2 by omega, pow_mul]
+      _ = x ^ 3 := by rw [hxq]; ring
+  have hxq2 : x ^ (Nat.card F + 2) = x ^ 3 := by
+    rw [pow_add, hxq]
+    ring
+  have hxq1 : x ^ (Nat.card F + 1) = x ^ 2 := by
+    rw [pow_add, hxq]
+    ring
+  simp only [ordinaryMinusOneNumerator, eval_add, eval_pow, eval_X,
+    eval_ordinaryU, hx2q1, hxq2, hxq1]
+  have hcancel : x ^ 3 + x ^ 3 = 0 := CharTwo.add_self_eq_zero _
+  linear_combination hcancel
+
+private theorem eval_charTwoFrobeniusPolynomial [Finite F] (x : F) :
+    (charTwoFrobeniusPolynomial : F[X]).eval x = 0 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  unfold charTwoFrobeniusPolynomial
+  rw [eval_sub, eval_pow, eval_X, @Nat.card_eq_fintype_card F fintypeF,
+    FiniteField.pow_card, sub_self]
+
+private theorem charTwoFrobeniusPolynomial_ne_zero [Finite F] :
+    (charTwoFrobeniusPolynomial : F[X]) ≠ 0 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  have hdegree := FiniteField.X_pow_card_sub_X_natDegree_eq F
+    (@Fintype.one_lt_card F fintypeF _)
+  intro hzero
+  unfold charTwoFrobeniusPolynomial at hzero
+  rw [@Nat.card_eq_fintype_card F fintypeF] at hzero
+  rw [hzero] at hdegree
+  simp only [natDegree_zero] at hdegree
+  have hpos : 0 < Fintype.card F := Fintype.card_pos
+  omega
+
+private theorem count_roots_charTwoFrobeniusPolynomial [Finite F] (x : F) :
+    Multiset.count x (charTwoFrobeniusPolynomial : F[X]).roots = 1 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  unfold charTwoFrobeniusPolynomial
+  rw [@Nat.card_eq_fintype_card F fintypeF,
+    FiniteField.roots_X_pow_card_sub_X]
+  simp
+
+private theorem count_roots_charTwoFrobeniusPolynomial_sq [Finite F] (x : F) :
+    Multiset.count x ((charTwoFrobeniusPolynomial : F[X]) ^ 2).roots = 2 := by
+  rw [Polynomial.roots_pow, Multiset.count_nsmul,
+    count_roots_charTwoFrobeniusPolynomial]
+
+private theorem charTwoFrobeniusPolynomial_splits [Finite F] :
+    (charTwoFrobeniusPolynomial : F[X]).Splits := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  rw [Polynomial.splits_iff_card_roots]
+  unfold charTwoFrobeniusPolynomial
+  rw [@Nat.card_eq_fintype_card F fintypeF,
+    FiniteField.roots_X_pow_card_sub_X,
+    FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+  simp
+
+private theorem charTwoFiber_card_eq_one [Finite F] [CharP F 2] (c : F) :
+    Nat.card (charTwoFiber 0 c) = 1 := by
+  have hsquareInjective : Function.Injective (fun y : F ↦ y ^ 2) := by
+    intro y z hyz
+    obtain hyz | hyz := (sq_eq_sq_iff_eq_or_eq_neg.mp hyz)
+    · exact hyz
+    · simpa only [CharTwo.neg_eq] using hyz
+  obtain ⟨r, hr⟩ := Finite.surjective_of_injective hsquareInjective c
+  let _ : Nonempty (charTwoFiber 0 c) := ⟨⟨r, by simpa using hr⟩⟩
+  let _ : Subsingleton (charTwoFiber 0 c) := ⟨by
+    intro y z
+    apply Subtype.ext
+    apply hsquareInjective
+    simpa using y.property.trans z.property.symm⟩
+  exact Nat.card_unique
+
+private theorem charTwoFiber_card_le_two [Finite F] [CharP F 2]
+    (b c : F) : Nat.card (charTwoFiber b c) ≤ 2 := by
+  by_cases hb : b = 0
+  · subst b
+    rw [charTwoFiber_card_eq_one]
+    omega
+  by_cases hexists : ∃ y, y ^ 2 + b * y = c
+  · obtain ⟨r, hr⟩ := hexists
+    rw [charTwoFiber_card_eq_two hb hr]
+  · rw [charTwoFiber_card_eq_zero b c hexists]
+    omega
+
+private theorem rootMultiplicity_ordinaryNumerator_eq_zero [Finite F]
+    [CharP F 2] (W : WeierstrassCurve F) (x : F) (hx : x ≠ 0)
+    (hvalue : frobeniusValue ((ordinaryH W).eval x) x
+      (charTwoExponent (F := F)) = 0) :
+    Polynomial.rootMultiplicity x (ordinaryMinusOneNumerator W) = 0 := by
+  apply Polynomial.rootMultiplicity_eq_zero
+  intro hroot
+  have heval := eval_ordinaryMinusOneNumerator W x
+  rw [hvalue, mul_zero, add_zero] at heval
+  exact (pow_ne_zero 2 hx) (heval.symm.trans hroot)
+
+private theorem charTwo_natDegree_num_div (p q : F[X]) (hq : q ≠ 0) :
+    (RatFunc.num
+      (algebraMap F[X] (RatFunc F) p /
+        algebraMap F[X] (RatFunc F) q)).natDegree =
+      (p / gcd p q).natDegree := by
+  have hg : gcd p q ≠ 0 := by
+    intro hzero
+    exact hq ((gcd_eq_zero_iff _ _).mp hzero).2
+  have hgdivq : gcd p q ∣ q := gcd_dvd_right _ _
+  have hmul : gcd p q * (q / gcd p q) = q :=
+    EuclideanDomain.mul_div_cancel' hg hgdivq
+  have hquotient : q / gcd p q ≠ 0 := by
+    intro hzero
+    rw [hzero, mul_zero] at hmul
+    exact hq hmul.symm
+  rw [RatFunc.num_div, Polynomial.natDegree_C_mul]
+  exact inv_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hquotient)
+
+private theorem ordinaryPaperX_addX_Q_eq [CharP F 2]
+    (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJNeZeroNF]
+    {x y : RatFunc F} (hx : x ≠ RatFunc.X ^ 3) :
+    ordinaryPaperX
+      ((ordinaryTwist W).toAffine.addX x (RatFunc.X ^ 3)
+        ((ordinaryTwist W).toAffine.slope x (RatFunc.X ^ 3) y 0)) =
+      (ordinaryPaperY y /
+        (ordinaryPaperX x - RatFunc.X)) ^ 2 +
+        ordinaryPaperY y / (ordinaryPaperX x - RatFunc.X) +
+          RatFunc.C W.a₆ / RatFunc.X ^ 2 + ordinaryPaperX x := by
+  rw [WeierstrassCurve.Affine.slope_of_X_ne hx]
+  simp only [WeierstrassCurve.Affine.addX, ordinaryTwist, sub_zero]
+  unfold ordinaryPaperX ordinaryPaperY
+  field_simp [RatFunc.X_ne_zero, hx]
+  have htwo : (2 : RatFunc F) = 0 := CharTwo.two_eq_zero
+  simp only [sub_eq_add_neg, CharTwo.neg_eq]
+  linear_combination RatFunc.X ^ 3 * (x + RatFunc.X ^ 3) ^ 2 * htwo
+
+private theorem intDegree_pow {x : RatFunc F} (hx : x ≠ 0) (n : ℕ) :
+    (x ^ n).intDegree = (n : ℤ) * x.intDegree := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, RatFunc.intDegree_mul (pow_ne_zero n hx) hx, ih]
+    push_cast
+    ring
+
+private theorem ordinaryPaperX_pZeroX [Finite F] :
+    ordinaryPaperX (ordinaryPZeroX (F := F)) = RatFunc.X ^ Nat.card F := by
+  unfold ordinaryPaperX ordinaryPZeroX
+  rw [show Nat.card F + 2 = 2 + Nat.card F by omega, pow_add]
+  field_simp [RatFunc.X_ne_zero]
+
+private theorem ordinaryPaperY_neg_pZeroY [Finite F] [CharP F 2]
+    (W : WeierstrassCurve F) :
+    ordinaryPaperY
+      ((ordinaryTwist W).toAffine.negY (ordinaryPZeroX (F := F))
+        (ordinaryPZeroY W)) =
+    algebraMap F[X] (RatFunc F) (ordinaryU W) / RatFunc.X +
+      RatFunc.X ^ Nat.card F := by
+  simp only [WeierstrassCurve.Affine.negY, ordinaryTwist,
+    ordinaryPZeroX, ordinaryPZeroY, sub_eq_add_neg, CharTwo.neg_eq]
+  unfold ordinaryPaperY
+  rw [map_mul, map_pow, RatFunc.algebraMap_X]
+  field_simp [RatFunc.X_ne_zero]
+  ring
+
+private theorem algebraMap_charTwoFrobeniusPolynomial [Finite F] [CharP F 2] :
+    algebraMap F[X] (RatFunc F) charTwoFrobeniusPolynomial =
+      RatFunc.X ^ Nat.card F + RatFunc.X := by
+  simp only [charTwoFrobeniusPolynomial, sub_eq_add_neg, CharTwo.neg_eq,
+    map_add, map_pow, RatFunc.algebraMap_X]
+
+private theorem ordinaryPZeroX_ne_QX [Finite F] :
+    ordinaryPZeroX (F := F) ≠ RatFunc.X ^ 3 := by
+  intro heq
+  have hdegree := congrArg RatFunc.intDegree heq
+  simp only [ordinaryPZeroX] at hdegree
+  rw [intDegree_pow RatFunc.X_ne_zero,
+    intDegree_pow RatFunc.X_ne_zero] at hdegree
+  simp only [RatFunc.intDegree_X, mul_one] at hdegree
+  have hcard : 1 < Nat.card F := Finite.one_lt_card
+  omega
+
+private theorem ordinaryPointCount_eq_fiber_sum [Fintype F] [CharP F 2]
+    (W : WeierstrassCurve F) [W.IsCharTwoJNeZeroNF] [W.IsElliptic] :
+    Nat.card W.toAffine.Point =
+      (∑ x : F, Nat.card (charTwoFiber x ((ordinaryH W).eval x))) + 1 := by
+  rw [W.toAffine.natCard_point_eq_natCard_affineSolutions_add_one]
+  rw [Nat.card_congr (affineSolutionsEquivOrdinaryFibers W), Nat.card_sigma]
+
 lemma count_roots_ordinaryMinusOneGCD [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJNeZeroNF]
     (x : F) :

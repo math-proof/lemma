@@ -11,7 +11,7 @@ public import Theorem.StatisticalMechanics.Code.Percolation.ForestLeafCountClose
 public import Theorem.StatisticalMechanics.Code.Percolation.SingleLeafHallClose.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.BoundaryPruningClose.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.BKSpanningTreeClose.Part2
-public import Instance.StatisticalMechanics.Code.Percolation.OpenSpanningForestClose.Part2
+public import Instance.DecidableRel.AdjDsG
 open Set SimpleGraph Finset MeasureTheory
 open scoped BigOperators ENNReal NNReal
 open StatMech.Lattice StatMech.ConfigSpace

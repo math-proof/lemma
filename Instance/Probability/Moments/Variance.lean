@@ -1,14 +1,14 @@
 module
 
 public import Mathlib.Probability.Independence.Integration
-public import Syntax.Probability.Expectation.Elab
+public import Syntax.Probability.Expectation
 
 open MeasureTheory
 
 
 /-!
 [sympy.Variance / sympy.Covariance](https://github.com/sympy/sympy/blob/master/sympy/stats/symbolic_probability.py)
-for real random variables, built on `Expectation.ofRV` (the `𝔼[x: π](…)` of `Syntax.Probability.Expectation.Elab`)
+for real random variables, built on `Expectation.ofRV` (the `𝔼[x: π](…)` of `Syntax.Probability.Expectation`)
 with the `Expectation ℝ` (Bochner) instance. Only the weak `PSpace` is needed.
 -/
 

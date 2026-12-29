@@ -8,7 +8,7 @@ private lemma main
 -- given
   (A : Tensor α s)
   (B : Tensor α s')
-  (h : (mul_shape s s').prod = 0) :
+  (h : (List.mul_shape s s').prod = 0) :
 -- imply
   (A.mul B).data.val = [] := by
 -- proof
@@ -22,7 +22,7 @@ private lemma ndarray
 -- given
   (A : NDArray α s)
   (B : NDArray α s')
-  (h : (mul_shape s s').prod = 0) :
+  (h : (List.mul_shape s s').prod = 0) :
 -- imply
   (A.mul B).data =
     cast (congrArg (fun n => Fin n → α) h.symm) (fun i : Fin 0 => i.elim0) := by

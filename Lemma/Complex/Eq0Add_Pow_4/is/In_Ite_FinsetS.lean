@@ -1,5 +1,5 @@
 import Lemma.Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt
-import Lemma.Complex.ArgsIndentedIffEqAddAdd_Mul_Square_Tesseract_0Let.Ne_0
+import Lemma.Complex.EqAddAdd_Mul_Square_Tesseract_0.is.In_BraceDivS_2.Ne_0
 open Complex
 
 
@@ -36,7 +36,7 @@ private lemma main
     rw [hβ]
     rw [(by ring : γ + 0 * x + α * x² + x⁴ = γ + α * x² + x⁴), Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt]
   ·
-    rw [ArgsIndentedIffEqAddAdd_Mul_Square_Tesseract_0Let.Ne_0 hβ]
+    rw [EqAddAdd_Mul_Square_Tesseract_0.is.In_BraceDivS_2.Ne_0 hβ]
 
 
 -- created on 2018-11-27

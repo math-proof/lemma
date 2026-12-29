@@ -1,21 +1,9 @@
 node_modules
-dist/
+/dist/
 .lake
 test.*
 *.log
-*.sql
-# Schema DDL is source, not scratch: keep /scripts/sql versioned
-!/scripts/sql/**/*.sql
-# generated per-section test dumps stay local
-/scripts/sql/test*
 __pycache__
-*.echo.lean
-*.echo.lean.*.txt
-*.echo.lean.*.json
-*.zip
-*.aux
-*.out
-*.blg
 .arts
 .qoder
 _*
@@ -24,11 +12,8 @@ backup*
 *.bak
 *.bak.*
 .agent_tmp/
-.run.sh.flock
 tmp/
 
-# Node/lean.js unit tests (keep local; do not track)
-*.test.js
 .trae
 /py
 /assets

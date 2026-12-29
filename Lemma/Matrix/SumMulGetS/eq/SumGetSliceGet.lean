@@ -1,5 +1,5 @@
 import Lemma.Matrix.DotMulGetS.eq.DotGetSliceS
-import Syntax.Term.Pow_List
+import Syntax.Term.Pow_Prod
 open Matrix
 
 
@@ -17,7 +17,7 @@ private lemma main
   [Semiring α]
   {n l u : ℕ} [NeZero (l : ℕ)] [NeZero (u : ℕ)]
 -- given
-  (A : α ^ [n, n])
+  (A : α ^ (n × n))
   (i : Fin n) :
 -- imply
   let Ξ := (Matrix.of fun (_ : Fin n) (_ : Fin n) => (1 : α)).band_part (l - 1) (u - 1)

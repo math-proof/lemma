@@ -242,10 +242,11 @@ export class Lean_land extends LeanLogic {
      * `ℙ[π](x[:k] = «\sf{x}»[:k] ∧ y[:k] = «\sf{y}»[:k])` stores the joint
      * random vector as `{"Joint": [«\sf{x}»[:k], «\sf{y}»[:k]]}` — only the
      * right-hand sides of the conjoined equalities are fingerprinted.
-     * @param {{leaves: Map<string, number>, binders: string[]}} [ctx]
+     * Syntax paths retain the conjunction and both sides of each equality.
+     * @param {{leaves: Map<string, number>, binders?: string[], syntaxFingerprint?: boolean}} [ctx]
      */
     toJSON(ctx = { leaves: new Map() }) {
-        if (!this.probEventParent()) return super.toJSON(ctx);
+        if (ctx.syntaxFingerprint === true || !this.probEventParent()) return super.toJSON(ctx);
         const parts = [];
         const push = (node) => {
             let n = node;

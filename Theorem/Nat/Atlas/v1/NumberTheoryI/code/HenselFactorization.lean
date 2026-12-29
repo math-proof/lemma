@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.NumberTheoryI.code.HenselFactorization
+public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ScalingStep
 
 public section
 
@@ -12,7 +13,6 @@ open Polynomial IsLocalRing
 /--
 [hensel_kurschak_scaling_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselFactorization.lean)
 -/
-@[path]
 lemma hensel_kurschak_scaling_step
   [CommRing A]
   [IsDomain A]
@@ -36,7 +36,7 @@ lemma hensel_kurschak_scaling_step
 -- imply
   ∃ (g : A[X]), Irreducible g ∧ g.coeff 0 ∈ maximalIdeal A ∧ g.coeff g.natDegree ∈ maximalIdeal A ∧ (∃ i, ¬(g.coeff i ∈ maximalIdeal A)) :=
 -- proof
-  hensel_kurschak_scaling_step' f hirr hlead hconst hnotinA
+  hensel_kurschak_scaling_step' (f := f) hirr hlead hconst hnotinA
 section NormIntegrality
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsAdicComplete (maximalIdeal A) A]
@@ -50,7 +50,6 @@ omit [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [IsAdicComplete (maxi
 /--
 [norm_eq_minpoly_const_power](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselFactorization.lean)
 -/
-@[path]
 lemma norm_eq_minpoly_const_power
   [CommRing A]
   [IsDomain A]
@@ -85,7 +84,6 @@ lemma norm_eq_minpoly_const_power
 /--
 [norm_integral_of_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselFactorization.lean)
 -/
-@[path]
 lemma norm_integral_of_integral
   [CommRing A]
   [IsDomain A]
@@ -122,7 +120,6 @@ section IntegralClosureDVR
 /--
 [isDVR_of_local_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselFactorization.lean)
 -/
-@[path]
 lemma isDVR_of_local_dedekind
   {R : Type*}
   [CommRing R]
@@ -134,12 +131,12 @@ lemma isDVR_of_local_dedekind
 -- imply
   IsDiscreteValuationRing R :=
 -- proof
-  (IsDiscreteValuationRing.TFAE R hnotfield |>.out 2 0).mp ‹_›
+  (IsDiscreteValuationRing.TFAE R hnotfield |>.out 3 1).mp
+    (inferInstance : IsDedekindDomain R)
 
 /--
 [maximal_lies_over_in_AKLB](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselFactorization.lean)
 -/
-@[path]
 lemma maximal_lies_over_in_AKLB
   {A : Type*}
   [CommRing A]
@@ -197,7 +194,6 @@ lemma maximal_lies_over_in_AKLB
 /--
 [two_maximal_ideals_give_coprime_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselFactorization.lean)
 -/
-@[path]
 lemma two_maximal_ideals_give_coprime_factorization
   [CommRing A]
   [IsDomain A]
@@ -247,7 +243,8 @@ lemma two_maximal_ideals_give_coprime_factorization
           Ideal.Quotient.eq_zero_iff_mem.mpr hb₁, Polynomial.eval₂_at_zero] at h1
         exact h1
       rwa [Ideal.Quotient.eq_zero_iff_mem] at heval_zero
-    rwa [maximal_lies_over_in_AKLB A K L B 𝔮₁ h₁] at hmem
+    rwa [maximal_lies_over_in_AKLB (A := A) (K := K) (L := L) (B := B)
+      (𝔮 := 𝔮₁) h₁] at hmem
   have hf_bar_ne_zero : f_bar ≠ 0 :=
     (Polynomial.Monic.map π (minpoly.monic hbint)).ne_zero
   have hroot0 : f_bar.IsRoot 0 := by
@@ -272,7 +269,8 @@ lemma two_maximal_ideals_give_coprime_factorization
     rw [Polynomial.isUnit_iff] at hqu
     obtain ⟨r, hr_unit, hrq⟩ := hqu
     have hcomap₂ : Ideal.comap (algebraMap A B) 𝔮₂ = 𝔭 :=
-      maximal_lies_over_in_AKLB A K L B 𝔮₂ h₂
+      maximal_lies_over_in_AKLB (A := A) (K := K) (L := L) (B := B)
+        (𝔮 := 𝔮₂) h₂
     have hlift_cond : ∀ a ∈ 𝔭, ((Ideal.Quotient.mk 𝔮₂).comp (algebraMap A B)) a = 0 := by
       intro a ha
       simp only [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]

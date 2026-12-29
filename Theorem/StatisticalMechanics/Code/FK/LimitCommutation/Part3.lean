@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part4
+import all Def.StatisticalMechanics.Code.FK.LimitCommutation.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part4
 public import Def.StatisticalMechanics.Code.FK.LimitCommutation.Part3
 open MeasureTheory Filter Topology SimpleGraph Set

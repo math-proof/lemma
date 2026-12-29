@@ -20,7 +20,10 @@ import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Lattice
 import Mathlib.Tactic.Linarith
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lean
+import Theorem.LinearAlgebra.Matrix.OfFun
+import Syntax.Term.Stack
+import Def.Matrix.Unexpander
 import Mathlib.Order.Interval.Set.Defs
 open Matrix List Vector Fin Set Stack_IteIn_Ioo_Add.eq.AddVstackSStack_Append_0Stack_Append
 open scoped Matrix
@@ -35,7 +38,7 @@ private lemma main
   [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n : ℕ}
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
@@ -180,7 +183,7 @@ private lemma main
     have hi := i.isLt
     have := inf_le_right (a := u) (b := n)
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -188,20 +191,20 @@ private lemma main
       (Matrix.vstack
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
+        ℝ ^ (n × u ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + u ⊓ n - 1))
   A.band_part (l - 1) (u - 1) =
     ((Matrix.vstack
           ([i < l ⊓ n]
             (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
           ([i < n - l ⊓ n]
             ((0 : Fin (i + 1) → ℝ) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ) ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
-          ℝ ^ [n, n]) + (Matrix.vstack
+          ℝ ^ (n × n)) + (Matrix.vstack
             ([i < n - u ⊓ n]
               ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
             ([i < u ⊓ n]
               ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ) : Fin n → ℝ)) :
-            ℝ ^ [n, n])) := by
+            ℝ ^ (n × n))) := by
 -- proof
   intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ z
   ext i j
@@ -456,7 +459,7 @@ private lemma tf
   [NeZero (l : ℕ)] [NeZero (u : ℕ)]
   {n : ℕ}
 -- given
-  (A : ℝ ^ [n, n]) :
+  (A : ℝ ^ (n × n)) :
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
@@ -589,7 +592,7 @@ private lemma tf
     have hi := i.isLt
     have := inf_le_right (a := u) (b := n)
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
+  let z : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
     (Matrix.hstack (m := n) (n := l ⊓ n - 1)
       (Matrix.vstack
         ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i] : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
@@ -597,20 +600,20 @@ private lemma tf
       (Matrix.vstack
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
+        ℝ ^ (n × u ⊓ n)) :
+      ℝ ^ (n × l ⊓ n + u ⊓ n - 1))
   A.band_part (l - 1) (u - 1) =
     (Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - 1 - i : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
       ([i < n - (l ⊓ n - 1)]
         ((0 : Fin i → ℝ) ++ ((z[i + (l ⊓ n - 1)]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[0: (l ⊓ n - 1 : ℕ)] : Fin (l ⊓ n - 1) → ℝ) ++ (0 : Fin (n - i - (l ⊓ n - 1)) → ℝ) : Fin n → ℝ)) :
-      ℝ ^ [n, n]) + (Matrix.vstack
+      ℝ ^ (n × n)) + (Matrix.vstack
         ([i < n - (u ⊓ n - 1)]
           ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 : ℕ)] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
         ([i < u ⊓ n - 1]
           ((0 : Fin (n - (u ⊓ n - 1) + i) → ℝ) ++ ((z[n - (u ⊓ n - 1) + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - (i + 1) : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ) : Fin n → ℝ)) :
-        ℝ ^ [n, n]) := by
+        ℝ ^ (n × n)) := by
 -- proof
   intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ z
   rw [main]
